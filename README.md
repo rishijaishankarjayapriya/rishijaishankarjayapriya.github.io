@@ -47,7 +47,7 @@ existing one in the hero `<img>` tag, keeping the file well under 600 KB.
 
 ## Content notes
 
-- Contact is email and GitHub only — no phone number anywhere on the site.
+- Contact: phone +91 90470 70597 (tel link), email and GitHub.
 - Four flagship projects are presented as engineering case studies, each
   linking to its repository:
   - `agent-eval-observatory`

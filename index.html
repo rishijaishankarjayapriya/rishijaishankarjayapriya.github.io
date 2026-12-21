@@ -883,9 +883,10 @@ footer{padding:36px 0 48px}
     <div class="contact reveal">
       <p class="eyebrow">Contact</p>
       <h2 id="contact-h">Building something with LLMs? Let’s talk <em>engineering</em>.</h2>
-      <p>I’m based in Chennai and interested in AI/ML engineering roles and collaborations where Generative AI has to work reliably in production — RAG systems, agent workflows, evaluation and safety layers. The fastest way to reach me is email; my code and case-study repositories are on GitHub.</p>
+      <p>I’m based in Chennai and interested in AI/ML engineering roles and collaborations where Generative AI has to work reliably in production — RAG systems, agent workflows, evaluation and safety layers. Call or email me directly; my code and case-study repositories are on GitHub.</p>
       <div class="contact-links">
-        <a class="btn btn-solid" href="mailto:rishijaishankarjayapriya@gmail.com">rishijaishankarjayapriya@gmail.com</a>
+        <a class="btn btn-solid" href="tel:+919047070597">+91 90470 70597</a>
+        <a class="btn btn-ghost" href="mailto:rishijaishankarjayapriya@gmail.com">rishijaishankarjayapriya@gmail.com</a>
         <a class="btn btn-ghost" href="https://github.com/rishijaishankarjayapriya" target="_blank" rel="noopener">github.com/rishijaishankarjayapriya ↗</a>
       </div>
     </div>
@@ -896,7 +897,7 @@ footer{padding:36px 0 48px}
 <footer>
   <div class="wrap foot">
     <p>© <span id="year">2026</span> Rishi Jaishankar Jayapriya · AI/ML Engineer · Chennai, India</p>
-    <p><a href="mailto:rishijaishankarjayapriya@gmail.com">Email</a> · <a href="https://github.com/rishijaishankarjayapriya" target="_blank" rel="noopener">GitHub</a> · <a href="#top">Back to top ↑</a></p>
+    <p><a href="tel:+919047070597">+91 90470 70597</a> · <a href="mailto:rishijaishankarjayapriya@gmail.com">Email</a> · <a href="https://github.com/rishijaishankarjayapriya" target="_blank" rel="noopener">GitHub</a> · <a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 
@@ -976,13 +977,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
 "use strict";
 var KEY="rishi-portfolio-chat-v1";
 var launcher=document.getElementById("rishi-chat-launcher"),panel=document.getElementById("rishi-chat"),box=document.getElementById("rishi-chat-messages"),quick=document.getElementById("rishi-chat-quick"),form=document.getElementById("rishi-chat-form"),input=document.getElementById("rishi-chat-input");
-var EMAIL="rishijaishankarjayapriya@gmail.com",GH="https://github.com/rishijaishankarjayapriya";
+var EMAIL="rishijaishankarjayapriya@gmail.com",PHONE="+91 90470 70597",GH="https://github.com/rishijaishankarjayapriya";
 var answers=[
  {k:["skill","stack","technology","technologies","tools","language","python","langchain","langgraph","rag","fastapi"],t:"Rishi's core stack: Python, LangChain, LangGraph, RAG pipelines, vector search (FAISS/Chroma), LLM evaluation, FastAPI, embeddings and document intelligence.\n\nAlso: Django/Flask, PostgreSQL, Docker, React/JavaScript, scikit-learn, TensorFlow/PyTorch and Hugging Face."},
  {k:["project","flagship","built","portfolio","github","agent eval","voice interview","research analyst","prompt shield"],t:"Four flagship systems, each documented as a case study with an offline demo:\n\n1. Agent Eval Observatory — trace-level LLM evaluation and regression tracking.\n2. Voice Interview Coach AI — spoken mock interviews with rubric-based feedback.\n3. Autonomous Research Analyst — planner–researcher–critic agents writing cited briefs.\n4. Prompt Shield AI — layered defence against prompt injection and sensitive-data leaks.\n\n135 automated tests pass across the four. Code: "+GH},
  {k:["experience","work","job history","career","current role","years"],t:"Rishi is a Generative AI Developer since August 2024, with 2+ years building LLM-powered applications end to end — retrieval architecture, agent workflows, FastAPI services and evaluation loops.\n\nProfessional work centres on enterprise-style RAG assistants, multi-agent workflows, document-intelligence platforms and AI-powered automation. Based in Chennai, India."},
  {k:["education","degree","college","study","qualification","bsc"],t:"Education: B.Sc. Computer Science, Muthayammal College (2022–2025), 79%.\n\nFormal grounding in algorithms, data structures, databases and software engineering."},
- {k:["contact","email","reach","hire","interview","opportunity","role","available","open to"],t:"Rishi is open to AI/ML and Generative AI engineering roles where retrieval, agents, evaluation or LLM product quality matter.\n\nEmail: "+EMAIL+"\nGitHub: "+GH+"\n\nEmail is the fastest way to reach him."},
+ {k:["contact","email","phone","mobile","call","number","reach","hire","interview","opportunity","role","available","open to"],t:"Rishi is open to AI/ML and Generative AI engineering roles where retrieval, agents, evaluation or LLM product quality matter.\n\nPhone: "+PHONE+"\nEmail: "+EMAIL+"\nGitHub: "+GH+"\n\nCall or email — both reach him directly."},
  {k:["why hire","why rishi","strength","different","stand out"],t:"Why Rishi: he engineers LLM systems like products, not demos — retrieval that cites sources, agents with bounded observable behaviour, evaluation gates before release, and honest failure-mode thinking.\n\nProof on this page: 4 flagship systems, 135 automated tests, architecture and API docs for every system."},
  {k:["resume","cv"],t:"For Rishi's latest resume, please email "+EMAIL+" and he will share it directly. Meanwhile, this portfolio covers his skills, flagship projects and experience in detail."},
  {k:["location","where","chennai","remote","relocate"],t:"Rishi is based in Chennai, Tamil Nadu, India, and is open to AI/ML and Generative AI roles. For location or work-mode specifics, email "+EMAIL+"."},
@@ -996,13 +997,14 @@ function add(role,text,time,skipSave){
  var safe=text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  safe=safe.replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
  safe=safe.replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,'<a href="mailto:$1">$1</a>');
+ safe=safe.replace(/\+91 90470 70597/g,'<a href="tel:+919047070597">+91 90470 70597</a>');
  d.innerHTML=safe+'<span class="rc-time">'+d.dataset.time+"</span>";
  box.appendChild(d);box.scrollTop=box.scrollHeight;if(!skipSave)save();return d;
 }
 function reply(q){
  var s=q.toLowerCase(),best=null,score=0;
  answers.forEach(function(a){var sc=0;a.k.forEach(function(k){if(s.indexOf(k)>-1)sc+=k.length});if(sc>score){score=sc;best=a}});
- return best?best.t:"I can help with Rishi's skills, flagship projects, experience, education and contact details. Try one of the quick questions below — or email Rishi directly at "+EMAIL+" for anything else.";
+ return best?best.t:"I can help with Rishi's skills, flagship projects, experience, education and contact details. Try one of the quick questions below — or contact Rishi directly at "+PHONE+" / "+EMAIL+" for anything else.";
 }
 function ask(q){
  if(!q.trim())return;add("user",q.trim());input.value="";
