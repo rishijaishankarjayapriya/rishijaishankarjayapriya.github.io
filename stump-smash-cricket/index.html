@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stump Smash Cricket — Play Free</title>
+<meta name="description" content="Original arcade cricket batting game. Time your shots, chase targets, earn coins.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23d7263d'/><path d='M30 15 Q50 50 30 85 M70 15 Q50 50 70 85' stroke='white' stroke-width='5' fill='none' stroke-dasharray='7 6'/></svg>">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#071f18;--panel:#0e2f24;--panel2:#123c2e;--ink:#f4fff8;--mut:#a7c9b8;--acc:#ffd23f;--acc2:#2ee6a8;--red:#ff4d6d;--line:#1f5741}
+html,body{margin:0;padding:0;background:radial-gradient(120% 90% at 50% 0%,#14532d 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
+.wrap{max-width:520px;margin:0 auto;padding:10px 12px calc(16px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#d7263d,#8f1023);display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+h1{font-size:21px;margin:0;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:12px;margin-top:1px}
+.hud{margin-left:auto;display:flex;gap:6px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
+.iconbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer}
+.scorebar{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.card .lab{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.card .val{font-size:26px;font-weight:900;line-height:1.1}
+.card .val small{font-size:13px;color:var(--mut);font-weight:600}
+#targetCard .val{font-size:18px;padding-top:4px}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+canvas{display:block;width:100%;aspect-ratio:4/4.6;background:#0a5c36}
+@media(min-width:480px){canvas{aspect-ratio:4/4.1}}
+.banner{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(3,20,14,.45);backdrop-filter:blur(1px)}
+.banner.show{display:grid}
+.banner .big{font-size:54px;font-weight:1000;text-shadow:0 4px 0 rgba(0,0,0,.35);letter-spacing:.5px}
+.banner .small{font-size:15px;color:#eafff3;font-weight:700}
+.commentary{min-height:42px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:14px}
+.commentary b{color:var(--acc)}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.shot{background:var(--panel);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:9px 2px 7px;font-size:12px;font-weight:800;cursor:pointer}
+.shot .ic{display:block;font-size:19px;margin-bottom:2px}
+.shot.sel{border-color:var(--acc);background:#2a3d16;color:#fff7d6}
+.shot:disabled{opacity:.45}
+#hitBtn{width:100%;border:0;border-radius:18px;padding:17px;font-size:21px;font-weight:1000;letter-spacing:.06em;cursor:pointer;color:#231a00;background:linear-gradient(180deg,#ffe066,var(--acc));box-shadow:0 8px 0 #b8860b,0 16px 26px rgba(0,0,0,.4)}
+#hitBtn:active{transform:translateY(4px);box-shadow:0 4px 0 #b8860b}
+#hitBtn:disabled{filter:grayscale(.6);opacity:.6}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 8px;font-weight:800;font-size:14px;cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,#34f5b0,#12b981);color:#04241a;border:0}
+select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px;font-weight:700;width:100%}
+.setup{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.setup label{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+.adslot{margin-top:12px;border:1.5px dashed #3d7a5f;border-radius:14px;padding:12px;text-align:center;color:var(--mut);font-size:12px;background:rgba(255,255,255,.03)}
+.adslot b{color:#cfe9da;letter-spacing:.14em}
+.panel{display:none;margin-top:12px}
+.panel.show{display:block}
+.panel h2{font-size:16px;margin:0 0 8px}
+.balls{display:flex;flex-wrap:wrap;gap:5px}
+.ball{min-width:30px;height:30px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:13px}
+.ball.four{background:#14532d;border-color:var(--acc2);color:#b6ffe2}
+.ball.six{background:#5b21b6;border-color:#a78bfa;color:#ede9fe}
+.ball.wkt{background:#7f1d2d;border-color:var(--red);color:#ffe4e6}
+.ball.dot{color:var(--mut)}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.item .ic{font-size:34px}
+.item .nm{font-weight:800;margin:4px 0 2px}
+.item .pr{color:var(--acc);font-weight:800;font-size:13px}
+.item button{margin-top:8px;width:100%;border:0;border-radius:10px;padding:9px;font-weight:900;cursor:pointer;background:var(--acc);color:#231a00}
+.item button:disabled{background:#33503f;color:#9db8aa}
+.note{color:var(--mut);font-size:12px;line-height:1.5;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;padding:18px;z-index:20}
+.modal.show{display:grid}
+.modal .box{background:var(--panel2);border:1px solid var(--line);border-radius:20px;max-width:420px;width:100%;padding:22px;text-align:center}
+.modal .box h2{margin:0 0 8px}
+.progress{height:10px;background:#0a241b;border-radius:999px;overflow:hidden;margin:14px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .2s linear}
+footer{color:var(--mut);font-size:11px;text-align:center;margin-top:16px;line-height:1.6}
+.kbd{background:#0a241b;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">🏏</div>
+    <div>
+      <h1>Stump <span>Smash</span> Cricket</h1>
+      <div class="sub">Original arcade batting • worldwide</div>
+    </div>
+    <div class="hud">
+      <div class="chip" title="Coins">🪙 <span id="coins">0</span></div>
+      <button class="iconbtn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    </div>
+  </header>
+
+  <div class="scorebar">
+    <div class="card"><div class="lab">Score</div><div class="val"><span id="score">0</span><small>/<span id="wkts">0</span></small></div></div>
+    <div class="card"><div class="lab">Overs</div><div class="val" id="overs">0.0</div></div>
+    <div class="card" id="targetCard"><div class="lab">Target</div><div class="val" id="target">—</div></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="480" height="552"></canvas>
+    <div class="banner" id="banner"><div><div class="big" id="bannerBig">SIX!</div><div class="small" id="bannerSmall"></div></div></div>
+  </div>
+
+  <div class="commentary"><span>🎙️</span><span id="commentary">Pick a shot, watch the ball, tap <b>HIT</b> at the perfect moment!</span></div>
+
+  <div class="shots" id="shots" role="group" aria-label="Shot selection"></div>
+  <button id="hitBtn">🏏 HIT!</button>
+
+  <div class="setup">
+    <div><label for="oversSel">Overs</label><select id="oversSel"><option value="2">2 overs</option><option value="5" selected>5 overs</option><option value="10">10 overs</option></select></div>
+    <div><label for="diffSel">Difficulty</label><select id="diffSel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+    <div><label for="modeSel">Mode</label><select id="modeSel"><option value="innings" selected>Big score</option><option value="chase">Chase target</option></select></div>
+  </div>
+
+  <div class="row">
+    <button class="btn primary" id="newBtn">▶ New match</button>
+    <button class="btn" id="scoreBtn">📋 Scorecard</button>
+    <button class="btn" id="shopBtn">🛍️ Shop</button>
+  </div>
+  <div class="row">
+    <button class="btn" id="rewardBtn">🎁 Watch demo ad → +1 wicket</button>
+  </div>
+
+  <section class="panel card" id="scorePanel">
+    <h2>📋 Scorecard</h2>
+    <div id="scoreSummary" class="note" style="margin:0 0 8px"></div>
+    <div class="balls" id="balls"></div>
+  </section>
+
+  <section class="panel card" id="shopPanel">
+    <h2>🛍️ Bat shop <span style="color:var(--mut);font-size:12px">(coins you earn in-game)</span></h2>
+    <div class="shop" id="shop"></div>
+    <p class="note">Coin packs &amp; cosmetics purchases are a <b>preview only</b> in this prototype — no real payment is taken. In the Play Store version these become Google Play in-app purchases.</p>
+  </section>
+
+  <div class="adslot"><b>AD SLOT — DEMO</b><br>Banner ad placeholder. No real ads / no revenue in this prototype.<br>Play version: AdMob banner here.</div>
+
+  <p class="note">Controls: tap a shot (or keys <span class="kbd">1</span>–<span class="kbd">5</span>), then tap <b>HIT</b> / press <span class="kbd">Space</span> as the ball reaches the glowing zone. Perfect timing + right shot for the ball = boundaries. Wrong shot or wild timing = wicket risk!</p>
+  <footer>Stump Smash Cricket is an original game. Not affiliated with any league, team, player or other cricket game.<br>Best score: <span id="best">0</span> • Works offline after first load in the app version.</footer>
+</div>
+
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="Demo rewarded ad">
+  <div class="box">
+    <div style="font-size:44px">📺</div>
+    <h2>Demo rewarded ad</h2>
+    <p class="note" style="margin:0">This is a placeholder. In the Play Store version an AdMob rewarded video plays here and the player earns the reward — that is where ad revenue comes from.</p>
+    <div class="progress"><i id="adBar"></i></div>
+    <button class="btn primary" id="adClose" disabled>Please wait…</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- Pure game logic (unit-testable) ---------- */
+const SHOTS=[
+ {id:"defend",name:"Defend",icon:"🛡️",power:.15,risk:.02,good:["yorker","good"],bad:[]},
+ {id:"drive", name:"Drive", icon:"🚀",power:.75,risk:.10,good:["full","good"],bad:["short"]},
+ {id:"cut",   name:"Cut",   icon:"✂️",power:.65,risk:.12,good:["short","wide"],bad:["yorker"]},
+ {id:"pull",  name:"Pull",  icon:"💪",power:.85,risk:.16,good:["short"],bad:["yorker","full"]},
+ {id:"loft",  name:"Loft",  icon:"🌙",power:1.0,risk:.26,good:["full","good"],bad:["yorker","short"]}
+];
+const BALL_TYPES=["yorker","full","good","short","wide"];
+function pickBall(rng){const r=rng();return r<.16?"yorker":r<.42?"full":r<.72?"good":r<.9?"short":"wide";}
+/* timing: -1 (way early) .. 0 perfect .. 1 (way late). Returns {runs,wicket,label} */
+function resolveShot(shotId,ballType,timing,rng){
+  const shot=SHOTS.find(s=>s.id===shotId)||SHOTS[1];
+  const abs=Math.abs(timing);
+  const match=shot.good.includes(ballType)?1:shot.bad.includes(ballType)?-1:0;
+  if(abs>0.92){ // complete miss
+    const bowled=(ballType==="yorker"||ballType==="good"||ballType==="full")&&rng()<0.75;
+    return bowled?{runs:0,wicket:true,label:"BOWLED!"}:{runs:0,wicket:false,label:"Beaten! Dot ball"};
+  }
+  let quality=(1-abs)*0.75+match*0.18+shot.power*0.12; // ~0..1.05
+  let wicketP=shot.risk*(abs>0.55?2.2:abs>0.35?1.2:0.35)*(match<0?1.9:match>0?0.55:1);
+  if(shotId==="defend")wicketP=Math.min(wicketP,0.03);
+  if(rng()<wicketP)return{runs:0,wicket:true,label:shotId==="loft"?"Caught in the deep!":"OUT! Caught!"};
+  if(shotId==="defend")return{runs:quality>0.62&&rng()<0.6?1:0,wicket:false,label:"Solid defence"};
+  if(quality>0.88)return shot.power>0.8||rng()<0.55?{runs:6,wicket:false,label:"SIX! Huge!"}:{runs:4,wicket:false,label:"FOUR! Cracked away!"};
+  if(quality>0.72)return{runs:4,wicket:false,label:"FOUR!"};
+  if(quality>0.55)return{runs:rng()<0.4?3:2,wicket:false,label:"Good running!"};
+  if(quality>0.38)return{runs:1,wicket:false,label:"Worked away for 1"};
+  return{runs:rng()<0.35?1:0,wicket:false,label:"Mistimed… dot"};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={SHOTS,BALL_TYPES,pickBall,resolveShot};}
+
+/* ---------- Browser game ---------- */
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+const cv=$("game"),ctx=cv.getContext("2d");
+const DIFF={easy:{speed:.62,zone:.30},normal:{speed:.85,zone:.24},hard:{speed:1.12,zone:.18}};
+let S=null,anim=null,soundOn=localStorage.getItem("ss_sound")!=="off";
+let coins=+(localStorage.getItem("ss_coins")||0),best=+(localStorage.getItem("ss_best")||0);
+let owned=JSON.parse(localStorage.getItem("ss_owned")||'["classic"]'),equipped=localStorage.getItem("ss_bat")||"classic";
+const BATS=[
+ {id:"classic",name:"Classic Bat",icon:"🏏",price:0,color:"#d9a441"},
+ {id:"gold",name:"Golden Bat",icon:"✨🏏",price:150,color:"#ffd23f"},
+ {id:"neon",name:"Neon Bat",icon:"💜🏏",price:300,color:"#a78bfa"},
+ {id:"fire",name:"Fire Bat",icon:"🔥🏏",price:600,color:"#ff6b35"}
+];
+let audioCtx=null;
+function beep(f,d=.09,type="sine",g=.12){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),gn=audioCtx.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,audioCtx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(gn).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
+function save(){localStorage.setItem("ss_coins",coins);localStorage.setItem("ss_best",best);localStorage.setItem("ss_owned",JSON.stringify(owned));localStorage.setItem("ss_bat",equipped);$("coins").textContent=coins;$("best").textContent=best;}
+function newMatch(){
+  const overs=+$("oversSel").value,diff=$("diffSel").value,mode=$("modeSel").value;
+  S={score:0,wkts:0,balls:0,maxBalls:overs*6,maxWkts:10,overs,diff,mode,
+     target:mode==="chase"?Math.round(overs*(diff==="hard"?11:diff==="easy"?7:9))+1:null,
+     shot:"drive",phase:"ready",history:[],extraWicket:false,over:false};
+  $("commentary").innerHTML=mode==="chase"?`Chase <b>${S.target}</b> in ${overs} overs. You can do it!`:`${overs} overs. Smash as many as you can!`;
+  renderShots();updateHUD();draw(0);scheduleBall(700);
+}
+function updateHUD(){
+  $("score").textContent=S.score;$("wkts").textContent=S.wkts;
+  $("overs").textContent=Math.floor(S.balls/6)+"."+(S.balls%6);
+  $("target").textContent=S.target?S.target+" ("+Math.max(0,S.target-S.score)+" off "+Math.max(0,S.maxBalls-S.balls)+")":"—";
+  $("scoreSummary").textContent=`${S.score}/${S.wkts} in ${Math.floor(S.balls/6)}.${S.balls%6} overs`+(S.target?` • target ${S.target}`:"")+` • best ${best}`;
+  $("balls").innerHTML=S.history.map(h=>`<span class="ball ${h.wicket?"wkt":h.runs===6?"six":h.runs===4?"four":h.runs===0?"dot":""}">${h.wicket?"W":h.runs}</span>`).join("")||'<span class="note">No balls yet</span>';
+}
+function renderShots(){
+  $("shots").innerHTML=SHOTS.map((s,i)=>`<button class="shot ${S&&S.shot===s.id?"sel":""}" data-shot="${s.id}" aria-label="${s.name}"><span class="ic">${s.icon}</span>${s.name}</button>`).join("");
+  document.querySelectorAll(".shot").forEach(b=>b.onclick=()=>{if(S){S.shot=b.dataset.shot;renderShots();beep(520,.05);}});
+}
+let ball=null; // {t:0..1 progress to bat, type, speed, x drift}
+function scheduleBall(delay){
+  if(!S||S.over)return;S.phase="waiting";$("hitBtn").disabled=true;$("hitBtn").textContent="👀 Watch the ball…";
+  setTimeout(()=>{if(!S||S.over)return;startDelivery();},delay);
+}
+function startDelivery(){
+  const d=DIFF[S.diff];
+  ball={t:0,type:pickBall(Math.random),speed:d.speed*(0.9+Math.random()*0.25),drift:(Math.random()-0.5)*0.5,hitDone:false,fly:null};
+  S.phase="bowling";$("hitBtn").disabled=false;$("hitBtn").textContent="🏏 HIT!";
+  const t0=performance.now();let last=t0;
+  cancelAnimationFrame(anim);
+  const step=now=>{
+    const dt=Math.min(50,now-last);last=now;
+    if(ball&&!ball.fly){ball.t+=dt/1000*ball.speed;
+      if(ball.t>=1.18&&!ball.hitDone){ball.hitDone=true;applyResult(resolveShot(S.shot,ball.type,1,Math.random),true);}
+    }
+    if(ball&&ball.fly){ball.fly.t+=dt/1000*1.4;}
+    draw(now/1000);
+    if(S&&!S.over&&(ball&&(ball.t<1.3||(ball.fly&&ball.fly.t<1))))anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+function hit(){
+  if(!S||S.over||S.phase!=="bowling"||!ball||ball.hitDone)return;
+  ball.hitDone=true;
+  const zone=DIFF[S.diff].zone;
+  const timing=Math.max(-1,Math.min(1,(ball.t-0.92)/zone)); // perfect at t=.92
+  applyResult(resolveShot(S.shot,ball.type,timing,Math.random),false,timing);
+}
+function applyResult(res,left,timing=0){
+  S.balls++;S.score+=res.runs;if(res.wicket)S.wkts++;
+  S.history.push(res);
+  const earned=res.runs*2+(res.runs===6?10:res.runs===4?5:0);
+  coins+=earned;if(S.score>best)best=S.score;save();
+  if(ball)ball.fly={t:0,runs:res.runs,wicket:res.wicket,dir:SHOTS.find(s=>s.id===S.shot).id};
+  beep(res.wicket?160:res.runs>=4?880:res.runs>0?620:300,res.wicket?.35:.16,res.wicket?"sawtooth":"triangle",.14);
+  if(res.runs===6)setTimeout(()=>beep(1180,.2,"triangle",.12),120);
+  showBanner(res.wicket?"OUT! 😱":res.runs===6?"SIX! 🔥":res.runs===4?"FOUR! 💥":res.runs>0?res.runs+(res.runs===1?" run":" runs"):"Dot ball",
+             res.label+(earned?`  •  +${earned} 🪙`:""));
+  $("commentary").innerHTML=`<b>${res.label}</b> — ${S.score}/${S.wkts} (${Math.floor(S.balls/6)}.${S.balls%6} ov)`;
+  updateHUD();
+  const won=S.target&&S.score>=S.target;
+  const done=won||S.wkts>=S.maxWkts||S.balls>=S.maxBalls;
+  setTimeout(()=>{hideBanner();
+    if(done)endMatch(won);
+    else scheduleBall(450);
+  },1150);
+}
+function endMatch(won){
+  S.over=true;S.phase="done";$("hitBtn").disabled=true;$("hitBtn").textContent="🏁 Match over";
+  const msg=S.target?(won?"🏆 YOU WIN! Target chased!":"😢 Target missed. Try again!"):`🏁 Final score ${S.score}/${S.wkts}`;
+  showBanner(won||!S.target?"🏆":"💪",msg);beep(won?990:440,.4,"triangle",.14);
+  $("commentary").innerHTML=`<b>${msg}</b> Tap New match to play again.`;
+  setTimeout(hideBanner,2600);
+}
+function showBanner(big,small){$("bannerBig").textContent=big;$("bannerSmall").textContent=small;$("banner").classList.add("show");}
+function hideBanner(){$("banner").classList.remove("show");}
+
+/* ---------- Canvas drawing ---------- */
+function draw(time){
+  const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  // sky + stands
+  const sky=ctx.createLinearGradient(0,0,0,H*0.34);sky.addColorStop(0,"#0b2a4a");sky.addColorStop(1,"#17608f");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*0.34);
+  ctx.fillStyle="#f8fafc";for(let i=0;i<70;i++){const x=(i*67)%W,y=12+((i*37)%70);ctx.globalAlpha=.5+((i*13)%50)/100;ctx.fillRect(x,y,2,2);}ctx.globalAlpha=1;
+  // floodlights
+  [36,W-36].forEach(x=>{ctx.fillStyle="#334155";ctx.fillRect(x-3,44,6,90);ctx.fillStyle="#fef9c3";for(let r=0;r<3;r++)for(let c=0;c<3;c++){ctx.beginPath();ctx.arc(x-12+c*12,34+r*12,5,0,7);ctx.fill();}
+    const gl=ctx.createRadialGradient(x,40,4,x,40,120);gl.addColorStop(0,"rgba(254,249,195,.35)");gl.addColorStop(1,"rgba(254,249,195,0)");ctx.fillStyle=gl;ctx.fillRect(x-120,0,240,220);});
+  // crowd band
+  ctx.fillStyle="#123c2e";ctx.fillRect(0,H*0.24,W,H*0.10);
+  const cols=["#ffd23f","#2ee6a8","#ff4d6d","#60a5fa","#f8fafc"];
+  for(let i=0;i<260;i++){ctx.fillStyle=cols[i%5];ctx.globalAlpha=.75;ctx.beginPath();ctx.arc((i*29)%W,H*0.255+((i*17)%(H*0.07)),3,0,7);ctx.fill();}ctx.globalAlpha=1;
+  // outfield stripes
+  for(let i=0;i<8;i++){ctx.fillStyle=i%2?"#0e7a43":"#0a6536";ctx.beginPath();ctx.moveTo(W/2+(i-4)*W*0.34,H);ctx.lineTo(W/2+(i-3)*W*0.34,H);ctx.lineTo(W/2+(i-3)*26,H*0.34);ctx.lineTo(W/2+(i-4)*26,H*0.34);ctx.closePath();ctx.fill();}
+  // boundary rope
+  ctx.strokeStyle="#f8fafc";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(W/2,H*0.72,W*0.52,H*0.34,0,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+  // pitch
+  const px=W/2,topY=H*0.40,botY=H*0.94;
+  ctx.fillStyle="#e7c98a";ctx.beginPath();ctx.moveTo(px-26,topY);ctx.lineTo(px+26,topY);ctx.lineTo(px+86,botY);ctx.lineTo(px-86,botY);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3;
+  [[topY+16,30],[botY-34,72]].forEach(([y,hw])=>{ctx.beginPath();ctx.moveTo(px-hw,y);ctx.lineTo(px+hw,y);ctx.stroke();});
+  // timing zone glow near bat
+  if(S&&S.phase==="bowling"&&ball&&!ball.fly){
+    const zy=botY-58;ctx.fillStyle="rgba(46,230,168,.30)";ctx.beginPath();ctx.ellipse(px,zy,64,20,0,0,7);ctx.fill();
+    ctx.strokeStyle="#2ee6a8";ctx.lineWidth=2;ctx.stroke();
+  }
+  // stumps (far + near)
+  drawStumps(px,topY+8,.55);drawStumps(px-58,botY-26,1.15);
+  // bowler
+  const bowlT=ball&&!ball.fly?Math.min(1,ball.t*1.6):0;
+  drawPlayer(px+34,topY-6+bowlT*26,.62,"#2563eb","bowler",time);
+  // batsman
+  const swing=ball&&ball.fly?Math.min(1,ball.fly.t*3):0;
+  drawPlayer(px-8,botY-64,1.35,"#d7263d","bat",time,swing);
+  // ball
+  if(ball){
+    if(ball.fly){
+      const f=ball.fly,t=Math.min(1,f.t);
+      const dirs={defend:[.1,.25],drive:[.55,-1],cut:[-1,-.45],pull:[-.85,-.8],loft:[.25,-1.25]};
+      const d=dirs[f.dir]||[.4,-1],dist=f.wicket?30:f.runs>=4?330:f.runs>0?190:60;
+      const bx=px+d[0]*dist*t,by=(botY-58)+d[1]*dist*t+140*t*t*(f.runs===6?.25:1);
+      drawBall(bx,by,9);
+      if(f.runs>=4&&t>.75){ctx.font="900 30px system-ui";ctx.fillStyle="#ffd23f";ctx.textAlign="center";ctx.fillText(f.runs===6?"SIX!":"FOUR!",W/2,H*0.30);}
+    }else{
+      const t=Math.min(1.15,ball.t);
+      const bx=px+34+(px-34)*t+ball.drift*70*t*t+(ball.type==="wide"?52*t:0);
+      const bounce=ball.type==="short"?.55:ball.type==="yorker"?.96:.8;
+      const by=(topY+22)+((botY-58)-(topY+22))*t-Math.sin(Math.min(1,t/bounce)*Math.PI)*(ball.type==="short"?46:26)*(t<bounce?1:.3);
+      drawBall(bx,by,4+9*t);
+      // trail
+      ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,by-26*t);ctx.lineTo(bx,by);ctx.stroke();
+    }
+  }
+  // shot hint
+  if(S&&!S.over){ctx.font="800 15px system-ui";ctx.textAlign="left";ctx.fillStyle="rgba(3,20,14,.55)";roundRect(10,10,150,30,10);ctx.fill();
+    ctx.fillStyle="#fff";ctx.fillText("Shot: "+SHOTS.find(s=>s.id===S.shot).name,20,30);}
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawStumps(x,y,s){ctx.fillStyle="#fbbf24";[-10,0,10].forEach(o=>ctx.fillRect(x+o*s-2.5*s,y-34*s,5*s,34*s));ctx.fillRect(x-13*s,y-38*s,26*s,4*s);}
+function drawBall(x,y,r){ctx.fillStyle="#d7263d";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(1,r/5);ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,r*.72,0,7);ctx.stroke();ctx.setLineDash([]);}
+function drawPlayer(x,y,s,color,role,time,swing=0){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(0,44,24,7,0,0,7);ctx.fill();
+  const bob=Math.sin(time*6+x)*1.6;
+  // legs
+  ctx.strokeStyle="#1e293b";ctx.lineWidth=9;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-4,16+bob);ctx.lineTo(-13,42);ctx.moveTo(5,16+bob);ctx.lineTo(15,42);ctx.stroke();
+  // body jersey
+  ctx.fillStyle=color;roundRect(-15,-24+bob,30,44,12);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(-15,-2+bob,30,6);
+  // head + cap/helmet
+  ctx.fillStyle="#f2c49b";ctx.beginPath();ctx.arc(0,-38+bob,13,0,7);ctx.fill();
+  ctx.fillStyle=role==="bat"?"#111827":color;ctx.beginPath();ctx.arc(0,-42+bob,14,Math.PI,0);ctx.fill();ctx.fillRect(-14,-44+bob,28,5);
+  if(role==="bat"){ // bat swing
+    const ang=-0.7+swing*2.1;ctx.save();ctx.translate(14,-8+bob);ctx.rotate(ang);
+    const bat=BATS.find(b=>b.id===equipped)||BATS[0];
+    ctx.fillStyle="#8a5a2b";ctx.fillRect(-2,-4,5,16);
+    ctx.fillStyle=bat.color;roundRect(-6,10,13,44,5);ctx.fill();ctx.restore();
+    ctx.strokeStyle="#f2c49b";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(10,-14+bob);ctx.lineTo(18,-4+bob+swing*8);ctx.stroke();
+  }else{ // bowling arm up
+    ctx.strokeStyle="#f2c49b";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(12,-16+bob);ctx.lineTo(26,-40+bob);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-12,-16+bob);ctx.lineTo(-24,2+bob);ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------- Shop / ads demo / wiring ---------- */
+function renderShop(){
+  $("shop").innerHTML=BATS.map(b=>{
+    const has=owned.includes(b.id),eq=equipped===b.id;
+    return `<div class="item"><div class="ic">${b.icon}</div><div class="nm">${b.name}</div><div class="pr">${b.price?b.price+" 🪙":"Free"}</div>
+    <button data-bat="${b.id}" ${eq?"disabled":""}>${eq?"Equipped ✓":has?"Equip":"Buy with coins"}</button></div>`;
+  }).join("");
+  document.querySelectorAll("[data-bat]").forEach(btn=>btn.onclick=()=>{
+    const b=BATS.find(x=>x.id===btn.dataset.bat);
+    if(owned.includes(b.id)){equipped=b.id;}
+    else if(coins>=b.price){coins-=b.price;owned.push(b.id);equipped=b.id;beep(990,.18,"triangle");}
+    else{$("commentary").innerHTML=`Not enough coins for <b>${b.name}</b> — hit boundaries to earn more!`;beep(220,.15,"sawtooth");return;}
+    save();renderShop();draw(performance.now()/1000);
+  });
+}
+$("hitBtn").onclick=hit;
+$("newBtn").onclick=()=>{beep(660,.1);newMatch();};
+$("scoreBtn").onclick=()=>{$("scorePanel").classList.toggle("show");updateHUD();};
+$("shopBtn").onclick=()=>{$("shopPanel").classList.toggle("show");renderShop();};
+$("soundBtn").textContent=soundOn?"🔊":"🔇";
+$("soundBtn").onclick=()=>{soundOn=!soundOn;localStorage.setItem("ss_sound",soundOn?"on":"off");$("soundBtn").textContent=soundOn?"🔊":"🔇";if(soundOn)beep(760,.1);};
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"){e.preventDefault();hit();}
+  const n=parseInt(e.key);if(n>=1&&n<=5&&S){S.shot=SHOTS[n-1].id;renderShots();}
+});
+let adTimer=null;
+$("rewardBtn").onclick=()=>{
+  $("adModal").classList.add("show");$("adClose").disabled=true;$("adClose").textContent="Please wait…";
+  let p=0;$("adBar").style.width="0%";
+  clearInterval(adTimer);
+  adTimer=setInterval(()=>{p+=4;$("adBar").style.width=Math.min(100,p)+"%";
+    if(p>=100){clearInterval(adTimer);$("adClose").disabled=false;$("adClose").textContent="🎁 Claim +1 wicket";}},120);
+};
+$("adClose").onclick=()=>{
+  $("adModal").classList.remove("show");
+  if(S&&!S.over&&S.wkts>0){S.wkts--;S.history.push({runs:0,wicket:false,label:"revived"});$("commentary").innerHTML="<b>Reward claimed!</b> One wicket restored (demo ad).";}
+  else{coins+=25;$("commentary").innerHTML="<b>Reward claimed!</b> +25 🪙 (demo ad).";}
+  save();if(S)updateHUD();beep(1040,.2,"triangle");
+};
+save();renderShop();newMatch();
+}
+</script>
+</body>
+</html>
