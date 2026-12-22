@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var CREATOR_SHARE = 0.70, PLATFORM_SHARE = 0.30;
+  var CREATOR_SHARE = 0, PLATFORM_SHARE = 1; /* platform-owned agents: 100% revenue to Agent Bazaar */
 
   /* Country-tiered pricing. Base prices are in USD "credits value";
      each tier scales price to local purchasing power. fx = units per 1 USD (approx, display only). */
@@ -34,7 +34,7 @@
 
   function country(code){ return COUNTRIES.find(function(c){return c.code===code;}) || COUNTRIES[0]; }
 
-  /* priceUSD = creator's global base price per use. Local price = base * tier, converted. */
+  /* priceUSD = platform base price per use. Local price = base * tier, converted. */
   function localPrice(priceUSD, code){
     var c = country(code);
     var usd = priceUSD * c.tier;
@@ -62,7 +62,7 @@
   var PLANS = [
     { id:'free',  name:'Free',  priceUSD:0,    credits:20,   perks:['20 credits / month','All free agents','Community support'] },
     { id:'plus',  name:'Plus',  priceUSD:4.99, credits:500,  perks:['500 credits / month','All paid agents','Priority speed','No ads'] },
-    { id:'pro',   name:'Pro',   priceUSD:11.99,credits:2000, perks:['2,000 credits / month','All agents + early access','Creator tools + analytics','Featured listing discount'] }
+    { id:'pro',   name:'Pro',   priceUSD:11.99,credits:2000, perks:['2,000 credits / month','All agents + early access','Early access to new agents','Priority support'] }
   ];
   function plan(id){ return PLANS.find(function(p){return p.id===id;}) || PLANS[0]; }
 
@@ -125,7 +125,7 @@
     return Math.round((s/agent.reviews.length)*10)/10;
   }
 
-  /* Earnings projection for creators: uses/day * price * 30 days, split 70/30, avg tier factor */
+  /* Platform revenue projection: uses/day * price * 30 days, 100% to platform, avg tier factor */
   function projectEarnings(priceUSD, usesPerDay, avgTier){
     var gross = priceUSD * (avgTier==null?0.55:avgTier) * usesPerDay * 30;
     var sp = split(gross);

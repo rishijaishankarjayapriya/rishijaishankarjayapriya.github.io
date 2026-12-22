@@ -4,20 +4,20 @@ const C = window.ABCore;
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-/* ---------- seed agents: global creators, useful agents ---------- */
+/* ---------- seed agents: platform-owned originals by Agent Bazaar ---------- */
 const SEED = [
- {id:'resume-pro',icon:'📄',grad:'linear-gradient(135deg,#f59e0b,#ef4444)',name:'Resume Pro',category:'Jobs',creator:'Priya S.',country:'🇮🇳 India',priceUSD:0.49,uses:48210,tags:['resume','cv','ats','job'],tagline:'ATS-ready resume from your experience — in your language, in 2 minutes.',desc:'Paste your experience or old resume. Resume Pro rewrites it with strong action verbs, ATS keywords for your target role, and a clean one-page structure. Works for freshers and experienced professionals.',prompts:['Make my resume for a Python developer job','I am a fresher, B.Com graduate. Help me','Enakku resume ready pannu da, sales job-ku'],kind:'resume'},
- {id:'interview-coach',icon:'🎤',grad:'linear-gradient(135deg,#8b5cf6,#ec4899)',name:'Interview Coach',category:'Jobs',creator:'Marcus T.',country:'🇺🇸 USA',priceUSD:0.79,uses:31980,tags:['interview','mock','hr'],tagline:'Mock interviews with real questions, instant feedback, zero judgement.',desc:'Tell it your role. It asks real interview questions one by one, scores your answers, and shows exactly how to improve each one.',prompts:['Mock interview for data analyst','HR questions practice pannalam','Ask me tough questions'],kind:'interview'},
- {id:'kadai-bill',icon:'🧾',grad:'linear-gradient(135deg,#059669,#2dd4bf)',name:'Kadai Bill AI',category:'Business',creator:'Rishi J.',country:'🇮🇳 India',priceUSD:0.29,uses:96400,tags:['shop','bill','udhaar','stock','tamil'],tagline:'Voice-la order sollu, bill ready. Udhaar, stock, daily sales — ellame.',desc:'Built for small shops. Speak or type the order in Tamil, Tanglish or English — bill, udhaar ledger, stock alerts and daily profit are handled automatically.',prompts:['2 kg rice, 1 litre oil, total sollu','Ramesh udhaar evlo irukku?','Today sales summary'],kind:'shop'},
- {id:'maths-tutor',icon:'∑',grad:'linear-gradient(135deg,#2563eb,#06b6d4)',name:'Maths Tutor',category:'Education',creator:'Aisha K.',country:'🇰🇪 Kenya',priceUSD:0.39,uses:73150,tags:['maths','school','homework','exam'],tagline:'Step-by-step maths help that teaches, not just answers.',desc:'From fractions to calculus. Maths Tutor explains every step in simple words, then gives you a practice question to lock it in.',prompts:['Solve 3x + 7 = 22 step by step','Explain percentages with a shop example','Class 10 trigonometry help'],kind:'tutor'},
- {id:'reel-script',icon:'🎬',grad:'linear-gradient(135deg,#ec4899,#f43f5e)',name:'Reel Script AI',category:'Creator',creator:'Luna M.',country:'🇧🇷 Brazil',priceUSD:0.59,uses:58820,tags:['reels','shorts','script','viral'],tagline:'30-second hooks, scripts and captions that stop the scroll.',desc:'Give a topic. Get a hook, full script with timing, on-screen text and caption + hashtags — in your language and style.',prompts:['Reel script about AI jobs in Tanglish','Hook ideas for a cooking page','Caption for my travel reel'],kind:'reel'},
- {id:'english-speak',icon:'🗣️',grad:'linear-gradient(135deg,#0ea5e9,#6366f1)',name:'Speak English',category:'Education',creator:'Diego R.',country:'🇲🇽 Mexico',priceUSD:0.45,uses:66430,tags:['english','speaking','language'],tagline:'Daily speaking practice with gentle correction. Any mother tongue.',desc:'Chat in English, get corrected kindly, learn the phrase you actually needed. Built for Tamil, Hindi, Spanish, Arabic and 40+ mother tongues.',prompts:['Practice job interview English','Correct my sentence: I goed to market','Daily 5 phrases for office'],kind:'language'},
- {id:'money-mentor',icon:'💰',grad:'linear-gradient(135deg,#d97706,#84cc16)',name:'Money Mentor',category:'Finance',creator:'Grace N.',country:'🇳🇬 Nigeria',priceUSD:0.69,uses:41260,tags:['budget','savings','money','plan'],tagline:'A simple money plan for real incomes — budget, save, grow.',desc:'Tell your income and expenses. Get a practical budget, an emergency-fund target, and a savings plan that fits your country and currency. Education only, not financial advice.',prompts:['Budget plan for ₹25,000 salary','How to save for a bike in 6 months','Enakku monthly budget ready pannu'],kind:'money'},
- {id:'shop-poster',icon:'🎨',grad:'linear-gradient(135deg,#f97316,#db2777)',name:'Shop Poster AI',category:'Business',creator:'Kenji W.',country:'🇯🇵 Japan',priceUSD:0.55,uses:28940,tags:['poster','offer','design','marketing'],tagline:'Festival offers and shop posters in your language, ready to share.',desc:'Type your offer. Get poster copy, WhatsApp message text and a caption — sized and worded for your local customers.',prompts:['Diwali offer poster for my mobile shop','Pongal sale WhatsApp message','Bakery opening offer text'],kind:'poster'},
- {id:'exam-planner',icon:'📚',grad:'linear-gradient(135deg,#7c3aed,#2563eb)',name:'Exam Planner',category:'Education',creator:'Fatima A.',country:'🇪🇬 Egypt',priceUSD:0.35,uses:39510,tags:['exam','study','timetable'],tagline:'A study timetable that fits your real day — and keeps you on it.',desc:'Subjects, exam date, free hours. Exam Planner builds a revision timetable with spaced repetition and daily targets.',prompts:['Plan for board exam in 40 days','NEET revision timetable','Daily 3 hours, 5 subjects plan'],kind:'exam'},
- {id:'whatsapp-sales',icon:'💬',grad:'linear-gradient(135deg,#16a34a,#65a30d)',name:'WhatsApp Sales',category:'Business',creator:'Sari P.',country:'🇮🇩 Indonesia',priceUSD:0.65,uses:22480,tags:['whatsapp','sales','customers','reply'],tagline:'Polite, fast customer replies that close sales — in their language.',desc:'Paste a customer message. Get three reply options: friendly, short, and closing. Price objections handled without sounding pushy.',prompts:['Customer asks discount, reply ready pannu','Reply: Is this available?','Follow-up message for old customer'],kind:'sales'},
- {id:'home-chef',icon:'🍲',grad:'linear-gradient(135deg,#dc2626,#f59e0b)',name:'Home Chef',category:'Home',creator:'Mei L.',country:'🇸🇬 Singapore',priceUSD:0.25,uses:51770,tags:['recipe','cooking','food'],tagline:'What is in your fridge? Dinner is decided.',desc:'List your ingredients and time. Home Chef gives a tasty recipe with exact quantities and steps, in your language.',prompts:['Egg, tomato, onion — enna samaikalam?','15-minute dinner for 2','Healthy breakfast ideas'],kind:'chef'},
- {id:'story-maker',icon:'🌙',grad:'linear-gradient(135deg,#312e81,#9333ea)',name:'Story Maker',category:'Fun',creator:'Ivan P.',country:'🇺🇦 Ukraine',priceUSD:0,uses:87300,tags:['story','kids','bedtime','free'],tagline:'Free bedtime stories with your child as the hero. Any language.',desc:'Name, age, favourite animal — a gentle original story every night, in the language your family speaks at home.',prompts:['Story for Aarav, age 5, loves elephants','Tanglish-la oru kadhai sollu','Space adventure story'],kind:'story'}
+ {id:'resume-pro',icon:'📄',grad:'linear-gradient(135deg,#f59e0b,#ef4444)',name:'Resume Pro',category:'Jobs',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0.49,uses:48210,tags:['resume','cv','ats','job'],tagline:'ATS-ready resume from your experience — in your language, in 2 minutes.',desc:'Paste your experience or old resume. Resume Pro rewrites it with strong action verbs, ATS keywords for your target role, and a clean one-page structure. Works for freshers and experienced professionals.',prompts:['Make my resume for a Python developer job','I am a fresher, B.Com graduate. Help me','Enakku resume ready pannu da, sales job-ku'],kind:'resume'},
+ {id:'interview-coach',icon:'🎤',grad:'linear-gradient(135deg,#8b5cf6,#ec4899)',name:'Interview Coach',category:'Jobs',creator:'Agent Bazaar',country:'🇺🇸 USA',priceUSD:0.79,uses:31980,tags:['interview','mock','hr'],tagline:'Mock interviews with real questions, instant feedback, zero judgement.',desc:'Tell it your role. It asks real interview questions one by one, scores your answers, and shows exactly how to improve each one.',prompts:['Mock interview for data analyst','HR questions practice pannalam','Ask me tough questions'],kind:'interview'},
+ {id:'kadai-bill',icon:'🧾',grad:'linear-gradient(135deg,#059669,#2dd4bf)',name:'Kadai Bill AI',category:'Business',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0.29,uses:96400,tags:['shop','bill','udhaar','stock','tamil'],tagline:'Voice-la order sollu, bill ready. Udhaar, stock, daily sales — ellame.',desc:'Built for small shops. Speak or type the order in Tamil, Tanglish or English — bill, udhaar ledger, stock alerts and daily profit are handled automatically.',prompts:['2 kg rice, 1 litre oil, total sollu','Ramesh udhaar evlo irukku?','Today sales summary'],kind:'shop'},
+ {id:'maths-tutor',icon:'∑',grad:'linear-gradient(135deg,#2563eb,#06b6d4)',name:'Maths Tutor',category:'Education',creator:'Agent Bazaar',country:'🇰🇪 Kenya',priceUSD:0.39,uses:73150,tags:['maths','school','homework','exam'],tagline:'Step-by-step maths help that teaches, not just answers.',desc:'From fractions to calculus. Maths Tutor explains every step in simple words, then gives you a practice question to lock it in.',prompts:['Solve 3x + 7 = 22 step by step','Explain percentages with a shop example','Class 10 trigonometry help'],kind:'tutor'},
+ {id:'reel-script',icon:'🎬',grad:'linear-gradient(135deg,#ec4899,#f43f5e)',name:'Reel Script AI',category:'Creator',creator:'Agent Bazaar',country:'🇧🇷 Brazil',priceUSD:0.59,uses:58820,tags:['reels','shorts','script','viral'],tagline:'30-second hooks, scripts and captions that stop the scroll.',desc:'Give a topic. Get a hook, full script with timing, on-screen text and caption + hashtags — in your language and style.',prompts:['Reel script about AI jobs in Tanglish','Hook ideas for a cooking page','Caption for my travel reel'],kind:'reel'},
+ {id:'english-speak',icon:'🗣️',grad:'linear-gradient(135deg,#0ea5e9,#6366f1)',name:'Speak English',category:'Education',creator:'Agent Bazaar',country:'🇲🇽 Mexico',priceUSD:0.45,uses:66430,tags:['english','speaking','language'],tagline:'Daily speaking practice with gentle correction. Any mother tongue.',desc:'Chat in English, get corrected kindly, learn the phrase you actually needed. Built for Tamil, Hindi, Spanish, Arabic and 40+ mother tongues.',prompts:['Practice job interview English','Correct my sentence: I goed to market','Daily 5 phrases for office'],kind:'language'},
+ {id:'money-mentor',icon:'💰',grad:'linear-gradient(135deg,#d97706,#84cc16)',name:'Money Mentor',category:'Finance',creator:'Agent Bazaar',country:'🇳🇬 Nigeria',priceUSD:0.69,uses:41260,tags:['budget','savings','money','plan'],tagline:'A simple money plan for real incomes — budget, save, grow.',desc:'Tell your income and expenses. Get a practical budget, an emergency-fund target, and a savings plan that fits your country and currency. Education only, not financial advice.',prompts:['Budget plan for ₹25,000 salary','How to save for a bike in 6 months','Enakku monthly budget ready pannu'],kind:'money'},
+ {id:'shop-poster',icon:'🎨',grad:'linear-gradient(135deg,#f97316,#db2777)',name:'Shop Poster AI',category:'Business',creator:'Agent Bazaar',country:'🇯🇵 Japan',priceUSD:0.55,uses:28940,tags:['poster','offer','design','marketing'],tagline:'Festival offers and shop posters in your language, ready to share.',desc:'Type your offer. Get poster copy, WhatsApp message text and a caption — sized and worded for your local customers.',prompts:['Diwali offer poster for my mobile shop','Pongal sale WhatsApp message','Bakery opening offer text'],kind:'poster'},
+ {id:'exam-planner',icon:'📚',grad:'linear-gradient(135deg,#7c3aed,#2563eb)',name:'Exam Planner',category:'Education',creator:'Agent Bazaar',country:'🇪🇬 Egypt',priceUSD:0.35,uses:39510,tags:['exam','study','timetable'],tagline:'A study timetable that fits your real day — and keeps you on it.',desc:'Subjects, exam date, free hours. Exam Planner builds a revision timetable with spaced repetition and daily targets.',prompts:['Plan for board exam in 40 days','NEET revision timetable','Daily 3 hours, 5 subjects plan'],kind:'exam'},
+ {id:'whatsapp-sales',icon:'💬',grad:'linear-gradient(135deg,#16a34a,#65a30d)',name:'WhatsApp Sales',category:'Business',creator:'Agent Bazaar',country:'🇮🇩 Indonesia',priceUSD:0.65,uses:22480,tags:['whatsapp','sales','customers','reply'],tagline:'Polite, fast customer replies that close sales — in their language.',desc:'Paste a customer message. Get three reply options: friendly, short, and closing. Price objections handled without sounding pushy.',prompts:['Customer asks discount, reply ready pannu','Reply: Is this available?','Follow-up message for old customer'],kind:'sales'},
+ {id:'home-chef',icon:'🍲',grad:'linear-gradient(135deg,#dc2626,#f59e0b)',name:'Home Chef',category:'Home',creator:'Agent Bazaar',country:'🇸🇬 Singapore',priceUSD:0.25,uses:51770,tags:['recipe','cooking','food'],tagline:'What is in your fridge? Dinner is decided.',desc:'List your ingredients and time. Home Chef gives a tasty recipe with exact quantities and steps, in your language.',prompts:['Egg, tomato, onion — enna samaikalam?','15-minute dinner for 2','Healthy breakfast ideas'],kind:'chef'},
+ {id:'story-maker',icon:'🌙',grad:'linear-gradient(135deg,#312e81,#9333ea)',name:'Story Maker',category:'Fun',creator:'Agent Bazaar',country:'🇺🇦 Ukraine',priceUSD:0,uses:87300,tags:['story','kids','bedtime','free'],tagline:'Free bedtime stories with your child as the hero. Any language.',desc:'Name, age, favourite animal — a gentle original story every night, in the language your family speaks at home.',prompts:['Story for Aarav, age 5, loves elephants','Tanglish-la oru kadhai sollu','Space adventure story'],kind:'story'}
 ];
 SEED.forEach((a,i)=>{ a.rating=[4.8,4.7,4.9,4.8,4.6,4.7,4.6,4.5,4.7,4.6,4.8,4.9][i]; a.reviews=[
  {who:'Verified user',stars:5,text:'Exactly what it promised. Fast and in my own language.'},
@@ -27,14 +27,14 @@ SEED.forEach((a,i)=>{ a.rating=[4.8,4.7,4.9,4.8,4.6,4.7,4.6,4.5,4.7,4.6,4.8,4.9]
 
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
- en:{store:'Store',favorites:'Favorites',create:'Create',earn:'Earn',pricing:'Pricing',heroK:'Live marketplace · 70% to creators',heroH:'Create an AI agent.<br><span class="grad">Earn from the world.</span>',heroP:'Anyone can publish an AI agent — resume, tutor, shop, reels — and earn 70% every time someone on Earth uses it. Every language. Fair price in every country.',ctaCreate:'Create my agent',ctaBrowse:'Browse agents',searchPh:'Search agents, creators, skills…',trending:'Trending agents',trendingSub:'Most used this week, worldwide',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How earning works'},
- tanglish:{store:'Store',favorites:'Favorites',create:'Create',earn:'Earn',pricing:'Pricing',heroK:'Live marketplace · Creator-ku 70%',heroH:'AI agent create pannu.<br><span class="grad">World-la irundhu earn pannu.</span>',heroP:'Yaaru venaalum AI agent publish pannalam — resume, tutor, kadai, reels. World-la yaar use pannalum unakku 70% money varum. Ellaa language-um, ovvoru country-kum fair price.',ctaCreate:'En agent create pannu',ctaBrowse:'Agents paaru',searchPh:'Agent, creator, skill search pannu…',trending:'Trending agents',trendingSub:'Indha week world full use panna agents',perUse:'/ use',free:'FREE',useAgent:'Use pannu',how:'Earning epdi work aagum'},
- ta:{store:'கடை',favorites:'பிடித்தவை',create:'உருவாக்கு',earn:'சம்பாதி',pricing:'விலை',heroK:'நேரடி சந்தை · படைப்பாளருக்கு 70%',heroH:'AI agent உருவாக்குங்கள்.<br><span class="grad">உலகிலிருந்து சம்பாதியுங்கள்.</span>',heroP:'யாரும் AI agent வெளியிடலாம். உலகில் யார் பயன்படுத்தினாலும் உங்களுக்கு 70% கிடைக்கும். எல்லா மொழிகளும், ஒவ்வொரு நாட்டிற்கும் நியாயமான விலை.',ctaCreate:'என் agent உருவாக்கு',ctaBrowse:'Agents பார்',searchPh:'Agent, creator தேடுங்கள்…',trending:'பிரபல agents',trendingSub:'இந்த வாரம் உலகம் முழுவதும்',perUse:'/ பயன்பாடு',free:'இலவசம்',useAgent:'பயன்படுத்து',how:'சம்பாதிப்பது எப்படி'},
- hi:{store:'स्टोर',favorites:'पसंदीदा',create:'बनाएँ',earn:'कमाएँ',pricing:'कीमत',heroK:'लाइव मार्केटप्लेस · क्रिएटर को 70%',heroH:'AI agent बनाएँ।<br><span class="grad">दुनिया से कमाएँ।</span>',heroP:'कोई भी AI agent प्रकाशित कर सकता है और हर उपयोग पर 70% कमा सकता है। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'मेरा agent बनाएँ',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कमाई कैसे होती है'},
- es:{store:'Tienda',favorites:'Favoritos',create:'Crear',earn:'Ganar',pricing:'Precios',heroK:'Mercado en vivo · 70% para creadores',heroH:'Crea un agente de IA.<br><span class="grad">Gana desde el mundo.</span>',heroP:'Cualquiera puede publicar un agente de IA y ganar el 70% cada vez que alguien lo usa. Todos los idiomas, precio justo en cada país.',ctaCreate:'Crear mi agente',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo se gana'},
- ar:{store:'المتجر',favorites:'المفضلة',create:'إنشاء',earn:'اكسب',pricing:'الأسعار',heroK:'سوق مباشر · 70% للمبدعين',heroH:'أنشئ وكيل ذكاء اصطناعي.<br><span class="grad">واكسب من العالم.</span>',heroP:'يمكن لأي شخص نشر وكيل ذكاء اصطناعي وكسب 70% في كل مرة يستخدمه فيها أي شخص. كل اللغات، وسعر عادل في كل دولة.',ctaCreate:'أنشئ وكيلي',ctaBrowse:'تصفح الوكلاء',searchPh:'ابحث عن وكيل…',trending:'الوكلاء الرائجون',trendingSub:'الأكثر استخدامًا هذا الأسبوع',perUse:'/ استخدام',free:'مجاني',useAgent:'استخدم الوكيل',how:'كيف تكسب'},
- fr:{store:'Boutique',favorites:'Favoris',create:'Créer',earn:'Gagner',pricing:'Tarifs',heroK:'Marché en direct · 70% aux créateurs',heroH:'Créez un agent IA.<br><span class="grad">Gagnez depuis le monde entier.</span>',heroP:'Tout le monde peut publier un agent IA et gagner 70% à chaque utilisation. Toutes les langues, un prix juste dans chaque pays.',ctaCreate:'Créer mon agent',ctaBrowse:'Voir les agents',searchPh:'Rechercher un agent…',trending:'Agents tendance',trendingSub:'Les plus utilisés cette semaine',perUse:'/ usage',free:'GRATUIT',useAgent:'Utiliser',how:'Comment gagner'},
- pt:{store:'Loja',favorites:'Favoritos',create:'Criar',earn:'Ganhar',pricing:'Preços',heroK:'Mercado ao vivo · 70% para criadores',heroH:'Crie um agente de IA.<br><span class="grad">Ganhe do mundo todo.</span>',heroP:'Qualquer pessoa pode publicar um agente de IA e ganhar 70% a cada uso. Todos os idiomas, preço justo em cada país.',ctaCreate:'Criar meu agente',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes em alta',trendingSub:'Mais usados esta semana',perUse:'/ uso',free:'GRÁTIS',useAgent:'Usar agente',how:'Como ganhar'}
+ en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Agent Bazaar builds and owns every agent in this store — resume, tutor, shop, reels and more. You just use them: pay per use or subscribe. Every language, fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Most used this week, worldwide',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
+ tanglish:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Namma agents · Ellaa language-um',heroH:'Powerful AI agents.<br><span class="grad">Oru simple subscription.</span>',heroP:'Indha store-la irukura ellaa agents-um Agent Bazaar create panni own pandrom — resume, tutor, kadai, reels ellame. Nee use mattum pannu: per-use pay pannu illa subscribe pannu. Ellaa language-um, ovvoru country-kum fair price.',ctaCreate:'Idea suggest pannu',ctaBrowse:'Agents paaru',searchPh:'Agent, skill search pannu…',trending:'Trending agents',trendingSub:'Indha week world full use panna agents',perUse:'/ use',free:'FREE',useAgent:'Use pannu',how:'Epdi work aagum'},
+ ta:{store:'கடை',favorites:'பிடித்தவை',create:'யோசனை',earn:'பற்றி',pricing:'விலை',heroK:'எங்கள் agents · எல்லா மொழிகளும்',heroH:'சக்திவாய்ந்த AI agents.<br><span class="grad">ஒரே எளிய subscription.</span>',heroP:'இந்தக் கடையில் உள்ள எல்லா agents-உம் Agent Bazaar உருவாக்கி சொந்தமாக வைத்திருக்கிறது. நீங்கள் பயன்படுத்தினால் போதும் — per-use அல்லது subscription. எல்லா மொழிகளும், நியாயமான விலை.',ctaCreate:'யோசனை சொல்லுங்கள்',ctaBrowse:'Agents பார்',searchPh:'Agent தேடுங்கள்…',trending:'பிரபல agents',trendingSub:'இந்த வாரம் உலகம் முழுவதும்',perUse:'/ பயன்பாடு',free:'இலவசம்',useAgent:'பயன்படுத்து',how:'எப்படி வேலை செய்கிறது'},
+ hi:{store:'स्टोर',favorites:'पसंदीदा',create:'आइडिया',earn:'बारे में',pricing:'कीमत',heroK:'हमारे agents · हर भाषा',heroH:'शक्तिशाली AI agents।<br><span class="grad">एक आसान subscription।</span>',heroP:'इस स्टोर के सभी agents Agent Bazaar बनाता और own करता है। आप बस उपयोग करें — per-use या subscription। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'आइडिया दें',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कैसे काम करता है'},
+ es:{store:'Tienda',favorites:'Favoritos',create:'Idea',earn:'Info',pricing:'Precios',heroK:'Agentes propios · Todos los idiomas',heroH:'Agentes de IA potentes.<br><span class="grad">Una suscripción simple.</span>',heroP:'Agent Bazaar crea y es dueño de cada agente de esta tienda. Tú solo los usas: paga por uso o suscríbete. Todos los idiomas, precio justo en cada país.',ctaCreate:'Sugerir una idea',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo funciona'},
+ ar:{store:'المتجر',favorites:'المفضلة',create:'فكرة',earn:'حول',pricing:'الأسعار',heroK:'وكلاؤنا · كل اللغات',heroH:'وكلاء ذكاء اصطناعي أقوياء.<br><span class="grad">اشتراك واحد بسيط.</span>',heroP:'Agent Bazaar يبني ويمتلك كل وكيل في هذا المتجر. أنت تستخدم فقط: ادفع لكل استخدام أو اشترك. كل اللغات، وسعر عادل في كل دولة.',ctaCreate:'اقترح فكرة',ctaBrowse:'تصفح الوكلاء',searchPh:'ابحث عن وكيل…',trending:'الوكلاء الرائجون',trendingSub:'الأكثر استخدامًا هذا الأسبوع',perUse:'/ استخدام',free:'مجاني',useAgent:'استخدم الوكيل',how:'كيف يعمل'},
+ fr:{store:'Boutique',favorites:'Favoris',create:'Idée',earn:'À propos',pricing:'Tarifs',heroK:'Nos agents · Toutes les langues',heroH:'Des agents IA puissants.<br><span class="grad">Un abonnement simple.</span>',heroP:'Agent Bazaar crée et possède chaque agent de cette boutique. Vous les utilisez : paiement à l’usage ou abonnement. Toutes les langues, prix juste partout.',ctaCreate:'Suggérer une idée',ctaBrowse:'Voir les agents',searchPh:'Rechercher un agent…',trending:'Agents tendance',trendingSub:'Les plus utilisés cette semaine',perUse:'/ usage',free:'GRATUIT',useAgent:'Utiliser',how:'Comment ça marche'},
+ pt:{store:'Loja',favorites:'Favoritos',create:'Ideia',earn:'Sobre',pricing:'Preços',heroK:'Nossos agentes · Todos os idiomas',heroH:'Agentes de IA poderosos.<br><span class="grad">Uma assinatura simples.</span>',heroP:'A Agent Bazaar cria e é dona de cada agente desta loja. Você só usa: pague por uso ou assine. Todos os idiomas, preço justo em cada país.',ctaCreate:'Sugerir uma ideia',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes em alta',trendingSub:'Mais usados esta semana',perUse:'/ uso',free:'GRÁTIS',useAgent:'Usar agente',how:'Como funciona'}
 };
 const t = k => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 
@@ -48,11 +48,11 @@ function load(){
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
   return { v:1, view:'home', lang: I18N[navLang] ? navLang : 'en', country:'IN',
-    credits:20, plan:'free', favorites:[], myAgents:[], purchases:[], earnings:[],
-    reviews:{}, chats:{}, query:'', category:'All', creatorName:'' };
+    credits:20, plan:'free', favorites:[], ideas:[], purchases:[],
+    reviews:{}, chats:{}, query:'', category:'All' };
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
-function allAgents(){ return [...state.myAgents, ...SEED]; }
+function allAgents(){ return SEED; } /* platform-owned catalog only */
 function agentById(id){ return allAgents().find(a=>a.id===id); }
 function withReviews(a){ const extra = state.reviews[a.id]||[]; return {...a, reviews:[...extra, ...(a.reviews||[])]}; }
 
@@ -71,14 +71,13 @@ function fmtNum(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0
 /* ---------- views ---------- */
 function cardHTML(a){
   const fav = state.favorites.includes(a.id);
-  const mine = state.myAgents.some(m=>m.id===a.id);
   return `<article class="card" data-open="${a.id}" role="button" tabindex="0" aria-label="${esc(a.name)}">
     <button class="fav-btn ${fav?'on':''}" data-fav="${a.id}" aria-label="Favorite ${esc(a.name)}">${fav?'♥':'♡'}</button>
     <div class="avatar" style="background:${a.grad}">${a.icon}</div>
-    <h3>${esc(a.name)} ${mine?'<span class="badge live">YOURS</span>':''}</h3>
+    <h3>${esc(a.name)} <span class="badge">ORIGINAL</span></h3>
     <p class="tag">${esc(a.tagline)}</p>
     <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>${fmtNum(a.uses)} uses</span></div>
-    <div class="meta" style="margin-top:4px"><span>by ${esc(a.creator)}</span><span>${esc(a.country)}</span></div>
+    <div class="meta" style="margin-top:4px"><span>Agent Bazaar Original</span><span>${esc(a.country)}</span></div>
     <div class="price-row">${priceHTML(a)}<span class="badge">${esc(a.category)}</span></div>
   </article>`;
 }
@@ -99,7 +98,7 @@ function viewHome(){
       <div class="stats">
         <div class="stat"><b>${allAgents().length}</b><span>Agents live</span></div>
         <div class="stat"><b>${fmtNum(totalUses)}</b><span>Total uses</span></div>
-        <div class="stat"><b>70%</b><span>To creator</span></div>
+        <div class="stat"><b>20</b><span>Countries priced</span></div>
         <div class="stat"><b>32</b><span>Languages</span></div>
       </div>
       <div class="searchbar">
@@ -114,20 +113,17 @@ function viewHome(){
     <section class="section" id="store">
       <div class="section-head"><h2>${t('trending')}</h2><p>${t('trendingSub')}</p></div>
       ${list.length ? `<div class="grid">${list.map(cardHTML).join('')}</div>`
-        : `<div class="empty"><div class="big">🔍</div><h3>No agents found</h3><p>Try another word — or create this agent yourself and earn from it.</p><div class="mt"><button class="btn btn-primary" data-nav="create">+ ${t('ctaCreate')}</button></div></div>`}
+        : `<div class="empty"><div class="big">🔍</div><h3>No agents found</h3><p>Try another word — or suggest this idea and our team may build it.</p><div class="mt"><button class="btn btn-primary" data-nav="create">+ ${t('ctaCreate')}</button></div></div>`}
     </section>
 
     <section class="section">
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
-        <div class="how-card"><div class="num">1</div><h3>Create in minutes</h3><p>Name your agent, describe what it does, set your price. No coding. Your skill becomes an AI agent.</p></div>
-        <div class="how-card"><div class="num">2</div><h3>The world uses it</h3><p>Users in any country, any language, pay per use or subscribe. Price auto-adjusts to their country.</p></div>
-        <div class="how-card"><div class="num">3</div><h3>You earn 70%</h3><p>Every single use pays you again. Not one-time — repeat income while you sleep.</p></div>
+        <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
+        <div class="how-card"><div class="num">2</div><h3>Pay per use or subscribe</h3><p>Use credits for single tasks, or one subscription for everything. Price auto-adjusts to your country.</p></div>
+        <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>Tamil, Tanglish, Hindi, Spanish, Arabic — type how you speak. The agent replies in your language.</p></div>
       </div>
-      <div class="split-bar" aria-label="70 percent creator, 30 percent platform">
-        <div class="creator">Creator 70%</div><div class="platform">Bazaar 30%</div>
-      </div>
-      <p class="center" style="color:var(--faint);font-size:13px">Example: 100 uses/day at ${C.fmt(0.5,state.country)} ≈ <b style="color:var(--text)">${C.fmt(C.projectEarnings(0.5,100,1).creatorMonthly,state.country)}/month</b> to the creator.</p>
+      <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
     </section>
     ${footerHTML()}
   </div>`;
@@ -136,8 +132,8 @@ function viewHome(){
 function footerHTML(){
   return `<footer class="site">
     <b>Agent Bazaar</b> — AI agents by people, for the world.<br>
-    Creators earn 70% on every use · Platform keeps 30% · Prices auto-adjust by country · All languages welcome.<br>
-    <span class="badge demo">DEMO</span> Payments here are simulated — no real money moves yet. Your agents, favorites and credits are saved on this device.
+    All agents are built &amp; owned by Agent Bazaar · Use-only licence, no export/clone/resale · Prices auto-adjust by country · All languages welcome.<br>
+    <span class="badge demo">DEMO</span> Payments here are simulated — no real money moves yet. Your favorites, credits and idea submissions are saved on this device.
   </footer>`;
 }
 
@@ -165,7 +161,7 @@ function openAgent(id){
           ${starsHTML(C.avgRating(a))}<span>${C.avgRating(a)} (${a.reviews.length})</span><span>·</span>
           <span>${fmtNum(a.uses)} uses</span><span>·</span><span>${esc(a.category)}</span>
         </div>
-        <p class="sub" style="font-size:13px">by <b style="color:var(--text)">${esc(a.creator)}</b> · ${esc(a.country)}</p>
+        <p class="sub" style="font-size:13px"><b style="color:var(--text)">Agent Bazaar Original</b> · made for ${esc(a.country)} &amp; the world</p>
       </div>
       <button class="x-btn" data-close aria-label="Close">✕</button>
     </div>
@@ -174,7 +170,8 @@ function openAgent(id){
     <div class="mt">
       <div class="kv"><span>Price in ${C.country(state.country).name}</span><b>${a.priceUSD?C.fmt(a.priceUSD,state.country)+' '+t('perUse'):'FREE'}</b></div>
       <div class="kv"><span>Credits per message</span><b>${a.priceUSD?cost+' ◉':'0 ◉'}</b></div>
-      <div class="kv"><span>Creator earns</span><b>70% of every use</b></div>
+      <div class="kv"><span>Owner</span><b>Agent Bazaar (platform IP)</b></div>
+      <div class="kv"><span>Licence</span><b>Use only · no export / clone / resale</b></div>
       <div class="kv"><span>Your balance</span><b>${state.credits} ◉</b></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px">
@@ -260,7 +257,7 @@ function openChat(id){
       <div class="chat-head">
         <div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
         <div style="flex:1;min-width:0"><b>${esc(a.name)}</b>
-          <div style="color:var(--faint);font-size:12.5px">by ${esc(a.creator)} · ${a.priceUSD?cost+' ◉ / message':'FREE'} · any language</div></div>
+          <div style="color:var(--faint);font-size:12.5px">Agent Bazaar Original · ${a.priceUSD?cost+' ◉ / message':'FREE'} · any language</div></div>
         <button class="x-btn" data-close aria-label="Close chat">✕</button>
       </div>
       <div class="chat-log" id="chatLog"></div>
@@ -273,7 +270,7 @@ function openChat(id){
     </div>`);
   const log = $('#chatLog');
   const paintCost = ()=>{ $('#costLine').textContent = a.priceUSD
-    ? `Balance ${state.credits} ◉ · each message ${cost} ◉ · creator earns 70%`
+    ? `Balance ${state.credits} ◉ · each message ${cost} ◉ · Agent Bazaar Original`
     : `Free agent · balance ${state.credits} ◉`; };
   const addMsg = (who, text, lang)=>{
     const d=document.createElement('div'); d.className='msg '+who;
@@ -301,8 +298,6 @@ function openChat(id){
       state.credits -= cost;
       const usd = C.localPrice(a.priceUSD, state.country).usd;
       state.purchases.push({agentId:a.id, usd, at:Date.now()});
-      if (state.myAgents.some(m=>m.id===a.id))
-        state.earnings.push({agentId:a.id, usd:C.split(usd).creator, at:Date.now()});
       syncWallet(); paintCost();
     }
     const typing = addMsg('agent',''); typing.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
@@ -321,136 +316,89 @@ function openChat(id){
   setTimeout(()=>$('#chatText')?.focus(), 60);
 }
 
-/* ---------- create / publish ---------- */
-const ICONS = ['🤖','📄','🎓','🧾','🎬','💰','🎨','🍲','💬','🏋️','✈️','🏠','⚖️','🩺','🌱','🎵'];
-const GRADS = ['linear-gradient(135deg,#f59e0b,#ec4899)','linear-gradient(135deg,#8b5cf6,#2563eb)','linear-gradient(135deg,#059669,#2dd4bf)','linear-gradient(135deg,#dc2626,#f59e0b)','linear-gradient(135deg,#0ea5e9,#6366f1)','linear-gradient(135deg,#db2777,#9333ea)'];
+/* ---------- idea submission (optional; platform owns anything built) ---------- */
 function viewCreate(){
+  const ideas = state.ideas || [];
   return `<div class="view">
-    <section class="hero"><span class="kicker"><i></i>Creator studio</span>
-      <h1 style="font-size:clamp(30px,7.6vw,46px)">Your skill.<br><span class="grad">Your AI agent. Your income.</span></h1>
-      <p>Publish in minutes, no coding. Every use anywhere on Earth pays you <b style="color:var(--text)">70%</b> — again and again.</p>
+    <section class="hero"><span class="kicker"><i></i>Idea box</span>
+      <h1 style="font-size:clamp(30px,7.6vw,46px)">Got an agent idea?<br><span class="grad">Tell our team.</span></h1>
+      <p>Users don't create or own agents here — <b style="color:var(--text)">Agent Bazaar builds and owns every agent</b>. But if you suggest a great idea, our team may build it for the whole world.</p>
     </section>
     <div class="panel">
-      <h3>Publish a new agent</h3>
+      <h3>Suggest an idea</h3>
       <div class="two-col">
-        <div class="field"><label>Your name (creator)</label>
-          <input id="fCreator" placeholder="e.g. Rishi J." value="${esc(state.creatorName)}"></div>
-        <div class="field"><label>Agent name</label>
-          <input id="fName" placeholder="e.g. Resume Pro, Kadai Bill AI"></div>
-      </div>
-      <div class="field"><label>One-line promise</label>
-        <input id="fTag" placeholder="What result does the user get?"></div>
-      <div class="field"><label>Description</label>
-        <textarea id="fDesc" rows="3" placeholder="Who is it for? What does it do? Which languages?"></textarea></div>
-      <div class="two-col">
+        <div class="field"><label>Your name</label>
+          <input id="fName2" placeholder="e.g. Rishi J."></div>
         <div class="field"><label>Category</label>
           <select id="fCat">${C.CATEGORIES.slice(1).map(c=>`<option>${c}</option>`).join('')}</select></div>
-        <div class="field"><label>Icon</label>
-          <select id="fIcon">${ICONS.map(i=>`<option>${i}</option>`).join('')}</select></div>
       </div>
-      <div class="field"><label>Price per use (global base, USD) — <span id="priceEcho"></span></label>
-        <input type="range" id="fPrice" min="0" max="2" step="0.05" value="0.5">
-        <div class="hint" id="priceHint"></div>
-      </div>
-      <div class="field"><label>Example prompts (comma separated)</label>
-        <input id="fPrompts" placeholder="Help me with…, Enakku … ready pannu"></div>
-      <div class="note">💡 Price auto-adjusts by country: a $0.50 agent costs ${C.fmt(0.5,'IN')} in India, ${C.fmt(0.5,'US')} in the USA, ${C.fmt(0.5,'NG')} in Nigeria. You always earn 70% of what is charged.</div>
-      <button class="btn btn-primary btn-block mt" id="publishBtn">🚀 Publish agent — free</button>
+      <div class="field"><label>Agent idea</label>
+        <input id="fIdea" placeholder="e.g. Agent that prepares TNPSC exam notes in Tamil"></div>
+      <div class="field"><label>Who will use it? What problem does it solve?</label>
+        <textarea id="fWhy" rows="3" placeholder="Students, shop owners, mothers, drivers… tell us the real problem."></textarea></div>
+      <div class="note">📜 <b>Idea agreement:</b> By submitting, you agree Agent Bazaar may build, own, price and sell an agent based on this idea. All IP in the built agent belongs to Agent Bazaar. Submitting gives you <b>no ownership, no export/clone rights and no revenue share</b>, unless we sign a separate written agreement with you. We may credit you as the idea suggester.</div>
+      <div class="field"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+        <input type="checkbox" id="fAgree" style="width:20px;height:20px;flex:none;margin-top:1px">
+        <span>I understand and agree: the agent (if built) is owned by Agent Bazaar; I cannot own, export or take it away.</span></label></div>
+      <button class="btn btn-primary btn-block mt" id="ideaBtn">💡 Submit idea</button>
     </div>
-    ${state.myAgents.length?`<section class="section"><div class="section-head"><h2>Your agents</h2><p>${state.myAgents.length} live</p></div>
-      <div class="grid">${state.myAgents.map(cardHTML).join('')}</div></section>`:''}
+    ${ideas.length?`<section class="section"><div class="section-head"><h2>Your submitted ideas</h2><p>${ideas.length}</p></div>
+      <div class="panel" style="margin-top:0">${ideas.map(i=>`
+        <div class="list-row"><div class="avatar sm" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">💡</div>
+          <div class="grow"><b>${esc(i.idea)}</b><small>${esc(i.category)} · under review by Agent Bazaar team</small></div>
+          <span class="badge">SUBMITTED</span></div>`).join('')}</div></section>`:''}
     ${footerHTML()}
   </div>`;
 }
 function bindCreate(){
-  const price = $('#fPrice'); if(!price) return;
-  const echo = ()=>{
-    const p = parseFloat(price.value);
-    $('#priceEcho').textContent = p===0 ? 'FREE' : `$${p.toFixed(2)}`;
-    const proj = C.projectEarnings(p, 50);
-    $('#priceHint').innerHTML = p===0
-      ? 'Free agents grow fast — add a paid agent later.'
-      : `User pays ${C.fmt(p,state.country)} in ${C.country(state.country).name}. At 50 uses/day worldwide you earn ≈ <b style="color:var(--text)">$${proj.creatorMonthly}/month</b> (70%).`;
-  };
-  price.oninput = echo; echo();
-  $('#publishBtn').onclick = ()=>{
-    const name = $('#fName').value.trim(), tag = $('#fTag').value.trim();
-    if(!name || !tag){ toast('Agent name + one-line promise venum da'); return; }
-    const creator = $('#fCreator').value.trim() || 'You';
-    state.creatorName = creator;
-    const a = {
-      id:'my-'+Date.now().toString(36), icon:$('#fIcon').value,
-      grad:GRADS[state.myAgents.length % GRADS.length], name,
-      category:$('#fCat').value, creator, country:C.country(state.country).flag+' '+C.country(state.country).name,
-      priceUSD:parseFloat(price.value), uses:0, rating:5, reviews:[], kind:'custom',
-      tagline:tag, desc:$('#fDesc').value.trim()||tag,
-      tags:[name.toLowerCase()], prompts:$('#fPrompts').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3)
-    };
-    if(!a.prompts.length) a.prompts=['Hello, enna help panna mudiyum?','What can you do for me?'];
-    state.myAgents.unshift(a); save();
-    toast('🎉 Agent live da! World ippo use pannalam.');
-    nav('home'); setTimeout(()=>openAgent(a.id), 80);
+  const btn = $('#ideaBtn'); if(!btn) return;
+  btn.onclick = ()=>{
+    const idea = $('#fIdea').value.trim();
+    if(!idea){ toast('Idea sollu da 💡'); return; }
+    if(!$('#fAgree').checked){ toast('Agreement accept pannu da 📜'); return; }
+    state.ideas = state.ideas || [];
+    state.ideas.unshift({idea, category:$('#fCat').value, why:$('#fWhy').value.trim(),
+      name:$('#fName2').value.trim(), at:Date.now()});
+    save(); toast('💡 Idea submitted da! Team review pannum.');
+    render();
   };
 }
 
-/* ---------- creator dashboard ---------- */
+/* ---------- about / platform ---------- */
 function viewDashboard(){
-  const earned = state.earnings.reduce((s,e)=>s+e.usd,0);
-  const myUses = state.myAgents.reduce((s,a)=>s+a.uses,0) + state.purchases.filter(p=>state.myAgents.some(m=>m.id===p.agentId)).length;
-  const week = [42,58,51,73,66,91,84];
-  const max = Math.max(...week);
+  const totalUses = SEED.reduce((x,a)=>x+a.uses,0);
   return `<div class="view">
-    <section class="hero"><span class="kicker"><i></i>Creator dashboard</span>
-      <h1 style="font-size:clamp(30px,7.6vw,46px)">Earn <span class="grad">70%</span>,<br>every single use.</h1>
-      <p>Not one-time payment. Ovvoru use-kum money varum — while you sleep, while you work, world full irundhu.</p>
+    <section class="hero"><span class="kicker"><i></i>About Agent Bazaar</span>
+      <h1 style="font-size:clamp(30px,7.6vw,46px)">We build the agents.<br><span class="grad">You just use them.</span></h1>
+      <p>Agent Bazaar is a platform-owned AI agent store by <b style="color:var(--text)">Rishi Jaishankar Jayapriya</b>. Every agent is created, owned and improved by our team — users subscribe or pay per use, in any language, at a fair local price.</p>
     </section>
     <div class="dash-grid">
-      <div class="dash-card"><span>Earned (demo)</span><b>$${earned.toFixed(2)}</b><small>${C.fmt(earned/ (C.country(state.country).tier||1), state.country)} approx local</small></div>
-      <div class="dash-card"><span>Your agents</span><b>${state.myAgents.length}</b><small>${state.myAgents.length?'live in store':'publish your first'}</small></div>
-      <div class="dash-card"><span>Uses</span><b>${fmtNum(myUses)}</b><small>worldwide</small></div>
-      <div class="dash-card"><span>Your share</span><b>70%</b><small>platform 30%</small></div>
+      <div class="dash-card"><span>Agents live</span><b>${SEED.length}</b><small>all Bazaar Originals</small></div>
+      <div class="dash-card"><span>Total uses</span><b>${fmtNum(totalUses)}</b><small>worldwide</small></div>
+      <div class="dash-card"><span>Languages</span><b>32</b><small>incl. Tanglish</small></div>
+      <div class="dash-card"><span>Countries priced</span><b>20</b><small>local currency</small></div>
     </div>
-    <div class="panel"><h3>How a sale splits</h3>
-      <div class="split-bar"><div class="creator">You 70%</div><div class="platform">Bazaar 30%</div></div>
-      <p>User pays ${C.fmt(0.5,state.country)} in ${C.country(state.country).name} → you get 70%, Bazaar keeps 30% for servers, payments and bringing users. Payout to your bank/UPI after real payments launch.</p>
+    <div class="panel"><h3>🏛️ Ownership &amp; licence</h3>
+      <p>All agents, prompts, branding and IP belong to <b style="color:var(--text)">Agent Bazaar</b>. Your subscription or credits give you a <b style="color:var(--text)">use-only licence</b>: you may use the agents inside Agent Bazaar, but you may not export, clone, copy, resell, reverse-engineer or take any agent to another platform.</p>
+      <p class="mt">Idea suggestions are welcome in the Idea box. Submitting an idea does not create ownership, partnership or revenue rights — anything we build from it is owned by Agent Bazaar, unless a separate written agreement says otherwise.</p>
     </div>
-    <div class="panel"><h3>Earnings simulator</h3>
-      <div class="two-col">
-        <div class="field"><label>Price per use: <span id="simPriceEcho"></span></label>
-          <input type="range" id="simPrice" min="0.1" max="2" step="0.05" value="0.5"></div>
-        <div class="field"><label>Uses per day: <span id="simUsesEcho"></span></label>
-          <input type="range" id="simUses" min="5" max="1000" step="5" value="100"></div>
+    <div class="panel"><h3>💰 Where your money goes</h3>
+      <p>100% of subscription and per-use revenue goes to Agent Bazaar — it funds the AI running costs, new agents, and keeping prices fair in every country. No middlemen, no creator commissions to inflate your price.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-primary" data-nav="pricing">See plans</button>
+        <button class="btn btn-ghost" data-nav="home">Browse agents</button>
+        <button class="btn btn-ghost" data-nav="create">💡 Suggest an idea</button>
       </div>
-      <div id="simOut" class="mt"></div>
     </div>
-    <div class="panel"><h3>This week (demo chart)</h3>
-      <div class="bars">${week.map(v=>`<i style="height:${Math.round(v/max*100)}%"></i>`).join('')}</div>
-      <div class="bar-labels">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}</div>
+    <div class="panel"><h3>Our agents</h3>
+      ${SEED.map(a=>`<div class="list-row"><div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
+        <div class="grow"><b>${esc(a.name)}</b><small>Agent Bazaar Original · ${a.priceUSD?C.fmt(a.priceUSD,state.country)+' / use':'FREE'} · ${a.category}</small></div>
+        <button class="btn btn-ghost btn-small" data-open="${a.id}">Open</button></div>`).join('')}
     </div>
-    ${state.myAgents.length?`<section class="section"><div class="section-head"><h2>Your agents</h2></div>
-      <div class="panel" style="margin-top:0">${state.myAgents.map(a=>`
-        <div class="list-row"><div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
-          <div class="grow"><b>${esc(a.name)}</b><small>${a.priceUSD?C.fmt(a.priceUSD,state.country)+' / use':'FREE'} · ${a.category}</small></div>
-          <button class="btn btn-ghost btn-small" data-open="${a.id}">Open</button></div>`).join('')}</div></section>`
-      :`<div class="empty"><div class="big">🚀</div><h3>No agent yet da</h3><p>Your first agent is your first income stream.</p>
-        <div class="mt"><button class="btn btn-primary" data-nav="create">+ ${t('ctaCreate')}</button></div></div>`}
     ${footerHTML()}
   </div>`;
 }
-function bindDashboard(){
-  const p=$('#simPrice'), u=$('#simUses'); if(!p) return;
-  const out=()=>{
-    const price=parseFloat(p.value), uses=parseInt(u.value);
-    $('#simPriceEcho').textContent='$'+price.toFixed(2);
-    $('#simUsesEcho').textContent=uses;
-    const proj=C.projectEarnings(price,uses);
-    $('#simOut').innerHTML=`<div class="kv"><span>Gross / month</span><b>$${proj.grossMonthly.toLocaleString()}</b></div>
-      <div class="kv"><span>You earn (70%)</span><b style="color:var(--green)">$${proj.creatorMonthly.toLocaleString()} / month</b></div>
-      <div class="kv"><span>Bazaar (30%)</span><b>$${proj.platformMonthly.toLocaleString()} / month</b></div>
-      <p class="hint" style="color:var(--faint);font-size:12.5px;margin-top:8px">Estimate with average country pricing. Real income depends on uses — no guarantee.</p>`;
-  };
-  p.oninput=out; u.oninput=out; out();
-}
+function bindDashboard(){}
 
 /* ---------- pricing + demo checkout ---------- */
 function viewPricing(){
@@ -479,7 +427,7 @@ function viewPricing(){
       </div>
     </div>
     <div class="panel"><h3>Country price table</h3>
-      <p>Same $0.50 agent, local price everywhere. Creators earn 70% of the charged amount.</p>
+      <p>Same $0.50 agent, local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
       <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>$0.50 agent</th><th>Plus plan</th></tr></thead>
       <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
         <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmt(0.5,x.code)}</td><td>${C.fmt(4.99,x.code)}/mo</td></tr>`).join('')}
@@ -498,12 +446,12 @@ function openCheckout(title, amountUSD, onDone){
       <button class="x-btn" data-close aria-label="Close">✕</button></div>
     <div class="mt">
       <div class="kv"><span>Total (${C.country(state.country).name})</span><b>${local}</b></div>
-      <div class="kv"><span>Creator share (70%)</span><b>$${sp.creator.toFixed(2)}</b></div>
-      <div class="kv"><span>Bazaar share (30%)</span><b>$${sp.platform.toFixed(2)}</b></div>
+      <div class="kv"><span>Goes to</span><b>Agent Bazaar (100%)</b></div>
+      <div class="kv"><span>Licence</span><b>Use only · no export / clone</b></div>
       <div class="kv"><span>Method</span><b>UPI / Card / Wallet (demo)</b></div>
     </div>
     <button class="btn btn-primary btn-block mt" id="payBtn">Pay ${local} — demo</button>
-    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">Real payments launch with a payment gateway + creator payouts. This demo only updates your local balance.</p>
+    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">Real payments launch with a payment gateway (UPI/cards). This demo only updates your local balance.</p>
   `);
   $('#payBtn').onclick = ()=>{
     const b=$('#payBtn'); b.disabled=true; b.textContent='Processing…';

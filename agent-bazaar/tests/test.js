@@ -7,9 +7,10 @@ let pass = 0, fail = 0;
 function ok(name, cond){ if(cond){pass++;} else {fail++; console.log('FAIL:', name);} }
 function eq(name, a, b){ ok(`${name} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`, a === b); }
 
-/* 70/30 split */
-eq('creator share', C.CREATOR_SHARE, 0.7);
-let s = C.split(100); eq('split creator', s.creator, 70); eq('split platform', s.platform, 30);
+/* platform-owned: 100% revenue to Agent Bazaar */
+eq('creator share zero', C.CREATOR_SHARE, 0);
+eq('platform share 100', C.PLATFORM_SHARE, 1);
+let s = C.split(100); eq('split creator', s.creator, 0); eq('split platform', s.platform, 100);
 s = C.split(0.49); ok('split sums', Math.abs(s.creator + s.platform - 0.49) < 0.001);
 s = C.split(0); eq('split zero', s.creator + s.platform, 0);
 
@@ -61,7 +62,8 @@ eq('avg rating', C.avgRating({reviews:[{stars:5},{stars:4}]}), 4.5);
 eq('rating fallback', C.avgRating({rating:4.7,reviews:[]}), 4.7);
 const proj = C.projectEarnings(0.5, 100, 1);
 eq('projection gross', proj.grossMonthly, 1500);
-eq('projection creator 70%', proj.creatorMonthly, 1050);
+eq('projection creator zero', proj.creatorMonthly, 0);
+eq('projection platform 100%', proj.platformMonthly, 1500);
 ok('projection split sums', Math.abs(proj.creatorMonthly + proj.platformMonthly - proj.grossMonthly) < 0.01);
 
 /* file / feature audit */
@@ -73,10 +75,12 @@ for (const f of ['index.html','styles.css','core.js','app.js','manifest.webmanif
 JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8')); ok('manifest valid JSON', true);
 ok('viewport mobile', html.includes('viewport-fit=cover'));
 ok('manifest linked', html.includes('manifest.webmanifest'));
-for (const feat of ['viewHome','viewCreate','viewDashboard','viewPricing','viewFavorites','openAgent','openChat','openCheckout','localStorage','detectLanguage','DEMO','70%'])
+for (const feat of ['viewHome','viewCreate','viewDashboard','viewPricing','viewFavorites','openAgent','openChat','openCheckout','localStorage','detectLanguage','DEMO','platform-owned','no export','Idea agreement','Agent Bazaar Original'])
   ok('feature '+feat, app.includes(feat));
 ok('seed agents >= 12', (app.match(/id:'[a-z-]+',icon:/g)||[]).length >= 12);
 ok('no fake real payment claim', app.includes('no real money'));
+ok('no creator-earnings claim', !app.includes('70%'));
+ok('idea agreement checkbox', app.includes('fAgree'));
 ok('bottom nav', html.includes('bottomnav'));
 ok('language selector', html.includes('langSelect'));
 ok('country selector', html.includes('countrySelect'));
