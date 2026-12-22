@@ -77,7 +77,24 @@ ok('viewport mobile', html.includes('viewport-fit=cover'));
 ok('manifest linked', html.includes('manifest.webmanifest'));
 for (const feat of ['viewHome','viewCreate','viewDashboard','viewPricing','viewFavorites','openAgent','openChat','openCheckout','localStorage','detectLanguage','DEMO','platform-owned','no export','Idea agreement','Agent Bazaar Original'])
   ok('feature '+feat, app.includes(feat));
-ok('seed agents >= 12', (app.match(/id:'[a-z-]+',icon:/g)||[]).length >= 12);
+ok('seed agents >= 36', (app.match(/id:'[a-z-]+',icon:/g)||[]).length >= 36);
+eq('13 categories', C.CATEGORIES.length, 13);
+for (const cat of C.CATEGORIES.slice(1))
+  ok('category has agents: '+cat, app.includes(`category:'${cat}'`));
+ok('free agents >= 3', (app.match(/priceUSD:0,/g)||[]).length >= 3);
+ok('all agents platform-owned', !/creator:'(?!Agent Bazaar)/.test(app));
+/* exact pricing examples (India vs US) */
+eq('IN $0.49 agent', C.fmt(0.49,'IN'), '₹14');
+eq('US $0.49 agent', C.fmt(0.49,'US'), '$0.49');
+eq('IN $0.25 agent', C.fmt(0.25,'IN'), '₹7');
+eq('IN Plus', C.fmt(4.99,'IN'), '₹147');
+eq('US Plus', C.fmt(4.99,'US'), '$4.99');
+eq('IN Pro', C.fmt(11.99,'IN'), '₹353');
+eq('US Pro', C.fmt(11.99,'US'), '$11.99');
+eq('IN topup 100', C.fmt(1,'IN'), '₹29');
+eq('IN topup 500', C.fmt(5,'IN'), '₹147');
+eq('IN topup 1000', C.fmt(10,'IN'), '₹294');
+eq('free credits', C.plan('free').credits, 20);
 ok('no fake real payment claim', app.includes('no real money'));
 ok('no creator-earnings claim', !app.includes('70%'));
 ok('idea agreement checkbox', app.includes('fAgree'));

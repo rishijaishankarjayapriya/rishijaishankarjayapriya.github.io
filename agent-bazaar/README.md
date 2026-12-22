@@ -15,9 +15,11 @@ language, at a fair local price. All revenue goes to Agent Bazaar/Rishi.
   requires accepting this agreement before submitting.
 
 ## What works now (live PWA, zero cost)
-- **Store**: 12 Agent Bazaar Original agents (Resume Pro, Interview Coach,
-  Kadai Bill AI, Maths Tutor, Reel Script AI, Speak English, Money Mentor,
-  Shop Poster AI, Exam Planner, WhatsApp Sales, Home Chef, free Story Maker)
+- **Store**: 42 Agent Bazaar Original agents across 12 categories (Jobs,
+  Business, Education, Creator, Finance, Health, Home, Travel, Productivity,
+  Tech, Family, Fun) — incl. Resume Pro, Kadai Bill AI, Coding Mentor,
+  Translator Pro, Trip Planner, Email Writer, Fitness Coach and 3 free agents
+  (Story Maker, Daily Planner, Quiz Master)
 - **Search + categories**, favorites, ratings and reviews (post your own)
 - **Agent chat demo**: language auto-detect incl. Tanglish + Tamil/Hindi/
   Arabic/CJK scripts; replies adapt to your language; credits deduct per message
@@ -41,6 +43,10 @@ language, at a fair local price. All revenue goes to Agent Bazaar/Rishi.
 - 100% of subscription + per-use revenue → Agent Bazaar/Rishi
 - Country tiering: India ~0.35×, Nigeria ~0.30×, USA 1.0× of base price
 - Free tier: 20 credits/month hard cap — free users cannot create a bill
+- Exact prices: per use ₹6–₹29 in India / $0.19–$0.99 in USA (e.g. a $0.49
+  agent = ₹14 / $0.49; 17 credits IN, 49 credits US). Plus ₹147/mo IN /
+  $4.99 US (500 credits); Pro ₹353/mo IN / $11.99 US (2,000 credits).
+  Top-ups: 100◉ ₹29/$1 · 500◉ ₹147/$5 · 1,000◉ ₹294/$10.
 
 ## Run / test
 Open `index.html` via any static server. Tests: `node tests/test.js`.

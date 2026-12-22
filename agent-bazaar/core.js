@@ -39,10 +39,9 @@
     var c = country(code);
     var usd = priceUSD * c.tier;
     var local = usd * c.fx;
-    // friendly rounding
+    // friendly rounding: whole units for high-fx currencies (₹, ₦, Rp…), cents otherwise
     if (local >= 1000) local = Math.round(local/10)*10;
-    else if (local >= 100) local = Math.round(local);
-    else if (local >= 10) local = Math.round(local);
+    else if (c.fx >= 10) local = Math.round(local);
     else local = Math.round(local*100)/100;
     return { usd: Math.round(usd*100)/100, local: local, currency: c.currency, symbol: c.symbol };
   }
@@ -107,7 +106,7 @@
     ['vi','Tiếng Việt'],['th','ไทย Thai'],['nl','Nederlands'],['pl','Polski'],['uk','Українська']
   ];
 
-  var CATEGORIES = ['All','Jobs','Business','Education','Creator','Finance','Health','Home','Fun'];
+  var CATEGORIES = ['All','Jobs','Business','Education','Creator','Finance','Health','Home','Travel','Productivity','Tech','Family','Fun'];
 
   function searchAgents(agents, query, category){
     var q = (query||'').trim().toLowerCase();
