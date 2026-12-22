@@ -1,0 +1,15 @@
+const assert=require('assert');const g=require('../logic');
+assert.deepStrictEqual(g.ROOMS,[30,60,180,300]);
+assert.strictEqual(g.colorOf(0),'violet');assert.strictEqual(g.colorOf(5),'violet');
+assert.strictEqual(g.colorOf(1),'green');assert.strictEqual(g.colorOf(8),'red');
+assert.strictEqual(g.sizeOf(4),'small');assert.strictEqual(g.sizeOf(5),'big');
+assert.strictEqual(g.payout({type:'color',value:'green'},3,100),200);
+assert.strictEqual(g.payout({type:'color',value:'green'},5,100),150);
+assert.strictEqual(g.payout({type:'color',value:'red'},0,100),150);
+assert.strictEqual(g.payout({type:'color',value:'violet'},5,100),450);
+assert.strictEqual(g.payout({type:'number',value:7},7,100),900);
+assert.strictEqual(g.payout({type:'size',value:'big'},9,100),200);
+assert.strictEqual(g.payout({type:'size',value:'big'},2,100),0);
+const p=g.periodAt(61000,60);assert.strictEqual(p.start,60000);assert.strictEqual(p.end,120000);
+assert.strictEqual(g.validStake(100,1000),true);assert.strictEqual(g.validStake(100,50),false);
+console.log('ColourClash logic tests: 16 passed');
