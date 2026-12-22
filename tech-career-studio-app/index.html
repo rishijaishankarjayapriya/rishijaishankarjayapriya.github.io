@@ -93,6 +93,13 @@ label{color:var(--wine)}
 .royalGallery{display:block}.royalGallery .ceoFig{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,rgba(255,250,240,.16),rgba(201,162,75,.25));border:1.5px solid var(--gold);border-radius:22px;padding:10px;margin:0 0 12px}.royalGallery .ceoFig img{width:84px;height:104px;flex:0 0 84px;border-radius:60px 60px 14px 14px}.royalGallery .ceoFig figcaption{text-align:left;font-size:.82rem;text-transform:none;letter-spacing:0}.royalGallery .teamRow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.royalGallery .teamRow figure{margin:0}.royalGallery .teamRow img{height:86px}.royalGallery .teamRow figcaption{font-size:.56rem}
 .ceoCard{grid-column:1/-1;position:relative;border:2px solid var(--gold)}.ceoCard img{height:300px}.ceoBadge{position:absolute;top:12px;left:12px;z-index:2;background:linear-gradient(120deg,#f2c66d,#c9963c);color:#3d1226;font-weight:900;font-size:.72rem;padding:6px 12px;border-radius:99px;box-shadow:0 8px 20px #0005}
 button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
+
+.stage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#3d1226,#0b3b3a);min-height:230px;display:grid;place-items:center;color:#fffaf0}
+.presenter{font-size:4.2rem;text-align:center;animation:bob 2.6s ease-in-out infinite}.presenter span{display:block;font-size:.85rem;font-weight:900;letter-spacing:.12em}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.subtitle{position:absolute;left:12px;right:12px;bottom:12px;background:#000c;border-radius:12px;padding:9px 12px;text-align:center;font-weight:700}
+.lessonBtn{display:block;width:100%;text-align:left;margin:6px 0}
+.price{font-size:1.25rem;font-weight:950;color:var(--wine)}.mrp{text-decoration:line-through;opacity:.55}
 </style></head><body><main class="app">
 <header><div class="brand"><div class="logo">TCS</div><div><b>Tech Career Studio</b><br><small>Salem · Online + Offline</small></div></div><button class="pill" id="roleBtn" onclick="cycleRole()">Student</button></header>
 
@@ -105,6 +112,17 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
 </section>
 
 <section id="learn" class="view"><h1>Learn</h1><p class="muted">24 courses · Online anywhere + Offline Salem · Certificate on completion · Fees discussed personally.</p><input class="field" id="search" placeholder="Search Python, AI, Java..." oninput="renderCourses()"><div class="row" id="cats"></div><div id="courses"></div>
+<div class="card" id="recordedCard"><h2>🎬 Online Recorded Courses by Muse</h2><p class="muted small">10 recorded courses · each 2–3 hours curriculum · English default, Tamil & Hindi audio/subtitles/transcript in player. <b>Honest note:</b> full 2–3h rendered videos are in production — in-app player currently plays AI-presenter demo lesson segments with full curriculum, transcript, notes & quiz. First lesson of every course is FREE preview.</p><div id="recorded"></div></div>
+<div class="card hidden" id="playerCard"><div class="row between"><h2 id="plTitle">Lesson player</h2><button class="chip" onclick="closePlayer()">✕ Close</button></div>
+<div class="row" id="langRow"><button class="chip" data-lang="en" onclick="setLang('en')">English</button><button class="chip" data-lang="ta" onclick="setLang('ta')">தமிழ் Tamil</button><button class="chip" data-lang="hi" onclick="setLang('hi')">हिन्दी Hindi</button></div>
+<div class="stage"><div class="presenter" id="presenter">✨<span>Muse AI Presenter</span></div><div class="subtitle" id="subtitle"></div></div>
+<div class="progress"><i id="plBar"></i></div><p class="small muted" id="plMeta"></p>
+<div class="row"><button class="btn" id="playBtn" onclick="togglePlay()">▶ Play</button><button class="btn btn2" onclick="prevLesson()">⏮ Prev</button><button class="btn btn2" onclick="nextLesson()">Next ⏭</button><button class="btn btnTeal" onclick="completeLesson()">✓ Mark complete</button></div>
+<h3 id="lblTranscript">Transcript</h3><p id="transcript" class="muted"></p>
+<h3 id="lblNotes">Notes</h3><div id="notes"></div>
+<h3 id="lblQuiz">Quiz</h3><div id="quiz"></div>
+<div id="lessonList"></div>
+<p><button class="btn" onclick="certForCourse()">🏅 Certificate request</button></p></div>
 <div class="card"><h2>My batch</h2><p><b>GenAI Evening Batch</b> · Mon–Sat · 6:00–8:00 PM</p><p class="muted">Mentor: Mahitaa R · Mode: Online + Salem centre</p><button class="btn btnTeal" onclick="markAttendance()">Mark today attendance</button> <span id="attMsg" class="muted small"></span></div>
 <div class="card"><h2>Assignments</h2><div id="assignments"></div></div>
 <div class="card"><h2>Fees</h2><p>Fees are discussed personally based on your course and need. No fixed price list.</p><label>Demo amount paid (₹)</label><input class="field" id="feeAmt" type="number" placeholder="Enter amount"><button class="btn" onclick="feeReceipt()">Generate demo receipt</button><p id="feeOut" class="muted"></p><a class="btn btn2" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20fees%20details%20venum" target="_blank">Ask fees on WhatsApp</a></div>
@@ -185,6 +203,53 @@ function submitEnquiry(){let e={name:$('enqName').value.trim(),phone:$('enqPhone
 function addMsg(t,me){let d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=t;$('chatBox').appendChild(d);$('chatBox').scrollTop=99999}
 function botReply(q){q=q.toLowerCase();if(q.includes('fee')||q.includes('evlo'))return 'Fees course + unga need base panni personally discuss pannuvom da. Fixed price list illa. WhatsApp 9047070597.';if(q.includes('certificate'))return 'Course/internship complete panna certificate kidaikum da. Certify tab-la request panna, CEO/Admin Rishi access kudutha dhaan download + verify panna mudiyum.';if(q.includes('online')||q.includes('offline'))return 'Rendum irukku da — online anywhere, offline Salem centre. Centre 9 AM–8 PM open.';if(q.includes('placement')||q.includes('job'))return 'Resume, mock interview, referral guidance, roadmap ellame support pannuvom. Fake job guarantee solla maatom da.';if(q.includes('course'))return '24 courses irukku da — Python, Java, GenAI, Data Science, Full Stack innum neraya. Learn tab-la paaru.';if(q.includes('address')||q.includes('salem'))return '207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem 636304.';return 'Puriyudhu da. Course, fees, certificate, online class, placement — edhu venum-nu kelu. Direct help-ku WhatsApp 9047070597.'}
 function sendChat(){let v=$('chatIn').value.trim();if(!v)return;addMsg(v,1);$('chatIn').value='';setTimeout(()=>addMsg(botReply(v)),350)}function quickChat(v){$('chatIn').value=v;sendChat()}
+
+/* ===== Recorded courses by Muse (curriculum + AI presenter demo player) ===== */
+const RECORDED=[
+{id:'genai',t:'Generative AI Mastery',hrs:3,price:1999,mrp:4999,demand:'🔥 Highest demand',pts:['LLM basics & tokens','Prompt design','RAG with vector DB','LangChain & LangGraph agents','Fine-tuning & evals','Deploy GenAI apps']},
+{id:'prompt',t:'Prompt Engineering Pro',hrs:2,price:999,mrp:2499,demand:'🔥 Trending',pts:['Prompt structure','Few-shot & chain-of-thought','Business prompts','Image/video prompts','Automation prompts','Prompt portfolio']},
+{id:'python',t:'Python Zero to Hero',hrs:3,price:1499,mrp:3999,demand:'⭐ Evergreen',pts:['Variables & loops','Functions & OOP','Files & APIs','Data with Pandas','Automation scripts','Mini projects']},
+{id:'fullstack',t:'Full Stack Development',hrs:3,price:2499,mrp:5999,demand:'🔥 Highest demand',pts:['HTML/CSS/JS','React frontend','Node & Express','Databases','Auth & payments','Deploy live']},
+{id:'datasci',t:'Data Science Bootcamp',hrs:3,price:1999,mrp:4999,demand:'📈 Growing',pts:['Python for data','Pandas & visualisation','Statistics','SQL for analysts','ML intro','Dashboard project']},
+{id:'ml',t:'Machine Learning Practical',hrs:2.5,price:1999,mrp:4499,demand:'📈 Growing',pts:['ML workflow','Regression & classification','Model evaluation','Feature engineering','Deploy models','Capstone project']},
+{id:'react',t:'React JS Complete',hrs:2.5,price:1499,mrp:3499,demand:'⭐ Evergreen',pts:['Components & JSX','Hooks deep dive','Routing','API integration','State management','Build & deploy']},
+{id:'java',t:'Java Programming + DSA',hrs:3,price:1299,mrp:2999,demand:'⭐ Placement favourite',pts:['Core Java','OOP mastery','Collections','DSA patterns','Interview problems','Projects']},
+{id:'sqlbi',t:'SQL + Power BI Analyst',hrs:2,price:1199,mrp:2799,demand:'📈 Growing',pts:['SQL queries','Joins & window functions','Power BI basics','DAX measures','Dashboards','Analyst portfolio']},
+{id:'flutter',t:'Flutter App Development',hrs:2.5,price:1699,mrp:3999,demand:'🚀 Rising',pts:['Dart basics','Widgets & layouts','State management','Firebase','Play Store publish','App project']}];
+const CHAP=['Foundations','Core Skills','Hands-on Practice','Projects & Career'];
+RECORDED.forEach(c=>{c.lessons=[];c.pts.forEach((pt,i)=>{c.lessons.push({title:pt,chap:CHAP[Math.floor(i/2)]||CHAP[3],mins:Math.round(c.hrs*60/6)})})});
+S.owned=S.owned||{};S.lang=S.lang||'en';S.lessonDone=S.lessonDone||{};
+const LBL={en:{tr:'Transcript',no:'Notes',qz:'Quiz',play:'▶ Play',pause:'⏸ Pause',free:'FREE preview',locked:'🔒 Locked — purchase to unlock',buy:'Buy course (demo)',owned:'✅ Owned',demo:'Demo checkout — no real payment. Access unlocks on this device.',cert:'Certificate request',complete:'Lesson complete ✓',welcome:(c,l)=>`Welcome to ${c}. In this lesson we learn ${l}, step by step with examples.`,body:(l)=>`Key idea: ${l}. First understand the concept, then see a real example, then practice it yourself. This is the fastest way to master ${l}.`,note:(l)=>['Understand the core concept of '+l,'Follow the worked example','Practice task: apply '+l+' in a mini project'],quizQ:(l)=>`What is the best way to learn ${l}?`,opts:['Only watch videos','Concept + example + practice','Skip basics'],ans:1},
+ta:{tr:'உரை (Transcript)',no:'குறிப்புகள் (Notes)',qz:'வினாடி வினா (Quiz)',play:'▶ இயக்கு',pause:'⏸ நிறுத்து',free:'இலவச முன்னோட்டம்',locked:'🔒 பூட்டப்பட்டது — வாங்கினால் திறக்கும்',buy:'பாடத்தை வாங்கு (demo)',owned:'✅ வாங்கியது',demo:'Demo checkout — உண்மையான பணம் இல்லை. இந்த device-ல் access திறக்கும்.',cert:'சான்றிதழ் கோரிக்கை',complete:'பாடம் முடிந்தது ✓',welcome:(c,l)=>`${c} பாடத்திற்கு வரவேற்கிறோம். இந்த பாடத்தில் ${l} பற்றி எடுத்துக்காட்டுகளுடன் படிப்படியாக கற்றுக்கொள்வோம்.`,body:(l)=>`முக்கிய கருத்து: ${l}. முதலில் கருத்தை புரிந்துகொள்ளுங்கள், பிறகு உண்மையான எடுத்துக்காட்டை பாருங்கள், பிறகு நீங்களே பயிற்சி செய்யுங்கள்.`,note:(l)=>[l+' முக்கிய கருத்தை புரிந்துகொள்','எடுத்துக்காட்டை பின்தொடர்','பயிற்சி: '+l+' mini project-ல் பயன்படுத்து'],quizQ:(l)=>`${l} கற்றுக்கொள்ள சிறந்த வழி எது?`,opts:['வீடியோ மட்டும் பார்','கருத்து + எடுத்துக்காட்டு + பயிற்சி','அடிப்படையை தவிர்'],ans:1},
+hi:{tr:'ट्रांसक्रिप्ट',no:'नोट्स',qz:'क्विज़',play:'▶ चलाएँ',pause:'⏸ रोकें',free:'मुफ़्त झलक',locked:'🔒 लॉक है — खरीदने पर खुलेगा',buy:'कोर्स खरीदें (demo)',owned:'✅ खरीदा गया',demo:'Demo checkout — असली भुगतान नहीं। इस device पर access खुलेगा।',cert:'प्रमाणपत्र अनुरोध',complete:'पाठ पूर्ण ✓',welcome:(c,l)=>`${c} में आपका स्वागत है। इस पाठ में हम ${l} उदाहरणों के साथ चरण-दर-चरण सीखेंगे।`,body:(l)=>`मुख्य विचार: ${l}। पहले अवधारणा समझें, फिर असली उदाहरण देखें, फिर खुद अभ्यास करें।`,note:(l)=>[l+' की मुख्य अवधारणा समझें','उदाहरण का पालन करें','अभ्यास: '+l+' को mini project में लगाएँ'],quizQ:(l)=>`${l} सीखने का सबसे अच्छा तरीका क्या है?`,opts:['सिर्फ़ वीडियो देखें','अवधारणा + उदाहरण + अभ्यास','बेसिक्स छोड़ दें'],ans:1}};
+let curCourse=null,curLesson=0,playing=false,playTimer=null,playSec=0;
+function renderRecorded(){$('recorded').innerHTML=RECORDED.map(c=>`<article class="card"><span class="tag">${c.demand}</span><h3>${c.t}</h3><p class="muted small">🎬 ${c.hrs} hours · ${c.lessons.length} lessons · 4 chapters · EN/தமிழ்/हिन्दी<br>Chapters: ${CHAP.join(' → ')}</p><p><span class="price">₹${c.price.toLocaleString('en-IN')}</span> <span class="mrp">₹${c.mrp.toLocaleString('en-IN')}</span> <small class="muted">demand-based price</small></p><div class="row"><button class="btn btnTeal" onclick="openCourse('${c.id}',0)">▶ Free preview</button>${S.owned[c.id]?`<button class="btn" onclick="openCourse('${c.id}',1)">${LBL[S.lang].owned} — continue</button>`:`<button class="btn" onclick="buyCourse('${c.id}')">${LBL[S.lang].buy} ₹${c.price.toLocaleString('en-IN')}</button>`}</div></article>`).join('')}
+function buyCourse(id){S.owned[id]=true;save();renderRecorded();toast('✅ Demo purchase done — course unlocked on this device');openCourse(id,1)}
+function openCourse(id,li){curCourse=RECORDED.find(c=>c.id===id);curLesson=li||0;$('playerCard').classList.remove('hidden');renderLesson();$('playerCard').scrollIntoView({behavior:'smooth'})}
+function lessonLocked(){return curLesson>0&&!S.owned[curCourse.id]}
+function setLang(l){S.lang=l;save();renderRecorded();if(curCourse)renderLesson()}
+function renderLesson(){let c=curCourse,l=c.lessons[curLesson],t=LBL[S.lang];document.querySelectorAll('#langRow .chip').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
+$('plTitle').textContent=c.t;$('lblTranscript').textContent=t.tr;$('lblNotes').textContent=t.no;$('lblQuiz').textContent=t.qz;
+let locked=lessonLocked();
+$('plMeta').textContent=`${l.chap} · Lesson ${curLesson+1}/${c.lessons.length}: ${l.title} · ${l.mins} min · ${curLesson===0?t.free:locked?t.locked:t.owned}`;
+$('subtitle').textContent=locked?t.locked:t.welcome(c.t,l.title);
+$('transcript').textContent=locked?t.locked+' — '+t.demo:t.welcome(c.t,l.title)+' '+t.body(l.title);
+$('notes').innerHTML=locked?'':t.note(l.title).map(n=>`<p>• ${esc(n)}</p>`).join('');
+$('quiz').innerHTML=locked?'':`<p><b>${esc(t.quizQ(l.title))}</b></p>`+t.opts.map((o,i)=>`<button class="chip lessonBtn" onclick="answerQuiz(${i})">${esc(o)}</button>`).join('')+'<p id="quizOut"></p>';
+$('lessonList').innerHTML='<h3>Curriculum</h3>'+c.lessons.map((x,i)=>`<button class="chip lessonBtn ${i===curLesson?'on':''}" onclick="jumpLesson(${i})">${i===0?'▶':S.owned[c.id]?'▶':'🔒'} ${x.chap} · ${x.title} (${x.mins}m) ${S.lessonDone[c.id+':'+i]?'✓':''}</button>`).join('');
+playSec=0;$('plBar').style.width='0%';stopPlay()}
+function jumpLesson(i){curLesson=i;renderLesson()}
+function prevLesson(){if(curLesson>0){curLesson--;renderLesson()}}
+function nextLesson(){if(curLesson<curCourse.lessons.length-1){curLesson++;renderLesson()}}
+function answerQuiz(i){$('quizOut').textContent=i===LBL[S.lang].ans?'✅ Correct!':'❌ Try again da'}
+function completeLesson(){if(lessonLocked())return toast(LBL[S.lang].locked);S.lessonDone[curCourse.id+':'+curLesson]=true;save();toast(LBL[S.lang].complete);renderLesson()}
+function speakLesson(){try{let t=LBL[S.lang],l=curCourse.lessons[curLesson];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.welcome(curCourse.t,l.title)+' '+t.body(l.title));u.lang=S.lang==='ta'?'ta-IN':S.lang==='hi'?'hi-IN':'en-IN';speechSynthesis.speak(u)}catch(e){}}
+function togglePlay(){if(lessonLocked())return toast(LBL[S.lang].locked);playing=!playing;$('playBtn').textContent=playing?LBL[S.lang].pause:LBL[S.lang].play;if(playing){speakLesson();let total=curCourse.lessons[curLesson].mins*60;playTimer=setInterval(()=>{playSec+=15;$('plBar').style.width=Math.min(100,playSec/total*100)+'%';if(playSec>=total)stopPlay()},500)}else stopPlay()}
+function stopPlay(){playing=false;if(playTimer)clearInterval(playTimer);try{speechSynthesis.cancel()}catch(e){}let b=$('playBtn');if(b)b.textContent=LBL[S.lang].play}
+function closePlayer(){stopPlay();$('playerCard').classList.add('hidden')}
+function certForCourse(){if(curCourse){$('certCourse').value=[...$('certCourse').options].some(o=>o.value===curCourse.t)?curCourse.t:$('certCourse').value;go('certify');toast('🏅 Certificate request — CEO/Admin approval-ku apram dhaan download')}}
+renderRecorded();
+
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Vanakkam da 👋 Naan TCS AI. Course, fees, certificate, placement — Tanglish-laye kelu.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
