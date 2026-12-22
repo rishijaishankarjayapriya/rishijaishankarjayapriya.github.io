@@ -465,10 +465,10 @@ input,select,textarea{font-size:16px;min-height:48px}
 <button class="btn wa" type="submit">Request access →</button></form>
 <div id="reqResult" style="margin-top:14px"></div>
 <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-<h3>🔑 License key irukka?</h3>
+<h3>🔑 Access code / License key irukka?</h3>
 <form id="licenseForm" class="inline" style="grid-template-columns:1fr">
 <label>License email ID<input name="email" type="email" required autocomplete="email" placeholder="License vandha email ID"></label>
-<label>License key<input name="key" placeholder="KM-XXXXXX-XXXXXX-XXXXXX" required></label>
+<label>Access code (email-la vandhadhu) / License key<input name="key" placeholder="Paste emailed access code" required></label>
 <button class="btn gold" type="submit">🔓 Unlock Live Mode</button></form>
 <p class="note">License key unga email ID-ku tied — vera email-la work aagaadhu. Worldwide endha device-layum same email + key use pannalam.</p>
 </div>
@@ -486,17 +486,16 @@ input,select,textarea{font-size:16px;min-height:48px}
 <div id="adminList" style="margin-top:14px"></div>
 </div></div>
 
-<div class="card" style="margin-top:16px"><h3>💳 Worldwide Payment — Auto Access</h3>
-<p class="sub">Customer pay panna udane license auto-generate aagi registered email / WhatsApp-ku pogum, app auto-unlock aagum. <b>₹10 trial = 24 hours</b>, apram auto-expire aagum. India: <b>Razorpay (UPI/GPay/FamPay/cards)</b> · Worldwide: <b>Stripe</b> · Android app: <b>Google Play Billing</b>.</p>
+<div class="card" style="margin-top:16px"><h3>💳 UPI Payment — FamApp Email Auto-Verify</h3>
+<p class="sub">Exact <b>unique-paise amount</b> (eg ₹10.37 trial) UPI-la <b>9047070597@fam</b>-ku pay pannunga → email + UTR submit pannunga → <b>Email order record (required)</b> anuppunga. FamApp alert-la exact amount + UTR match aana (~5 min check) <b>access code email varum</b>, adha paste panna Live Mode unlock. <b>₹10.xx trial = 24 hours</b>, apram auto-expire, demo continue.</p>
 <form id="payForm" class="inline" style="grid-template-columns:1fr">
 <label>Shop name<input name="shop" required placeholder="eg: Sri Murugan Stores"></label>
 <label>Email ID (license indha mail-ku dhaan)<input name="email" type="email" required placeholder="shop@gmail.com"></label>
 <label>WhatsApp number (trial code indha number-kum varum)<input name="phone" inputmode="tel" placeholder="10-digit number"></label>
 <label>Plan<select name="plan"><option value="Trial ₹10 / 1 day" selected>⏱️ Trial ₹10 — 1 day (24 hours full Live Mode)</option><option value="Pilot ₹499/mo">Pilot ₹499/mo (first month ₹299)</option><option value="Popular ₹999/mo">Popular ₹999/mo</option><option value="Pro ₹1,499/mo">Pro ₹1,499/mo</option></select></label>
-<label>Payment method<select name="method"><option>Razorpay — UPI / GPay / FamPay / Card (India)</option><option>Stripe — Card worldwide</option><option>Google Play Billing — Android app</option></select></label>
-<button class="btn gold" type="submit">💳 Pay & auto-unlock</button></form>
+<button class="btn gold" type="submit">💳 Exact amount QR kaattu →</button></form>
 <div id="payResult" style="margin-top:14px"></div>
-<p class="note">⚠️ Honest: ippo payment gateway connect aagala — Pay tap panna <b>demo payment success flow</b> kaattum, real amount cut aagaadhu. Real auto-access-ku backend + Razorpay/Stripe/Play webhook connect pannanum (pilot-la). Design: Payment success → webhook verify → license generate (email-tied) → auto email + WhatsApp → app unlock. Payment fail/refund-na license auto-deactivate.</p>
+<p class="note">⏳ UTR submit panna <b>Pending Verification</b> dhaan — access unlock aagaadhu. Email order record anuppina dhaan automatic check nadakkum (WhatsApp backup mattum). Screenshot proof accept illa. Amount maathina / thappu UTR-na code varadhu.</p>
 </div>
 <p class="note" style="margin-top:14px">⚠️ Honest note: idhu local demo access control — indha device-laye save aagum. Real enforcement-ku backend + server license verification pilot-la connect pannanum; app code paakravar demo-va bypass panna mudiyum.</p>
 </section>
@@ -1940,6 +1939,14 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   const TRIAL_MS=24*60*60*1000;
   const trialKeyFor=(email,expiresAt)=>{const e=normEmail(email),x=Number(expiresAt).toString(36).toUpperCase();return "KMT-"+x+"-"+hash(e+"|TRIAL|"+x)+"-"+hash2("10INR|"+e+"|"+x)};
   const parseTrialKey=(email,key)=>{const m=String(key||"").trim().toUpperCase().match(/^KMT-([0-9A-Z]+)-([0-9A-Z]{6})-([0-9A-Z]{6})$/);if(!m)return null;const expiresAt=parseInt(m[1],36);if(!Number.isFinite(expiresAt)||trialKeyFor(email,expiresAt)!==String(key).trim().toUpperCase())return null;return{expiresAt,expired:Date.now()>=expiresAt}};
+  /* FamApp email auto-verification (same system as Agent Bazaar / TCS) */
+  const PAY_UPI="9047070597@fam",VERIFY_EMAIL="rishijayapriya@gmail.com",ACCESS_PUBLIC_KEY={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};
+  const PLAN_INR=plan=>plan.indexOf("Trial")===0?10:plan.indexOf("Pilot")===0?499:plan.indexOf("Popular")===0?999:1499;
+  if(!A.payments)A.payments=[];
+  const pendingOrderText=x=>"PAYVERIFY\nAPP: kadaimate\nORDER_ID: "+x.orderId+"\nITEM: "+x.plan+"\nAMOUNT_PAISE: "+x.amountPaise+"\nEMAIL: "+x.email+"\nUTR: "+x.utr;
+  const shaHex=async x=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(x).trim().toLowerCase()));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")};
+  const b64uBytes=x=>{x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";return Uint8Array.from(atob(x),c=>c.charCodeAt(0))};
+  let payOrder=null;
   const fmtWhen=t=>new Date(t).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true})+" IST";
   const leftText=t=>{const ms=Math.max(0,t-Date.now()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return h>0?h+"h "+m+"m left":m+"m left"};
   function checkExpiry(){if(A.approved&&A.expiresAt&&Date.now()>=A.expiresAt){A.approved=false;A.expiredPlan=A.plan||"Trial ₹10 / 1 day";A.expiredAt=A.expiresAt;delete A.expiresAt;save();toast("⏱️ Trial mudinjiduchu — demo mode continue aagum. ₹10 marubadiyum pay panna 1 day Live Mode varum.");return true}return false}
@@ -2023,25 +2030,50 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       toast("👑 Approved — license ready ✓");}
 
     if(e.target.id==="payForm"){e.preventDefault();
-      const shop=String(f.get("shop")).trim(),email=normEmail(f.get("email")),plan=String(f.get("plan")),method=String(f.get("method")),phone=String(f.get("phone")||"").replace(/\D/g,"").slice(-10);
-      if(!validEmail(email)){toast("📧 Correct email ID podunga");return}
-      const isTrial=plan.indexOf("Trial")===0;
-      if(isTrial&&phone.length!==10){toast("📱 Trial code anuppa correct 10-digit WhatsApp number podunga");return}
-      const expiresAt=isTrial?Date.now()+TRIAL_MS:null;
-      const key=isTrial?trialKeyFor(email,expiresAt):licKeyForEmail(email);
-      const txn="DEMO-"+hash(email+Date.now());
-      if(!A.licenses.some(l=>l.key===key))A.licenses.push({shop,email,phone,key,plan,method,txn,amount:isTrial?10:undefined,expiresAt:expiresAt||undefined,time:Date.now()});
-      A.approved=true;A.email=email;A.shop=shop;A.key=key;A.plan=plan;if(expiresAt)A.expiresAt=expiresAt;else delete A.expiresAt;delete A.expiredAt;delete A.expiredPlan;save();drawAccess();renderAll();
-      const msg="Vanakkam 🙏 KadaiMate payment confirm aayiduchu (DEMO)!\nShop: "+shop+"\nPlan: "+plan+(isTrial?"\nAmount: ₹10\nValid: 24 hours, until "+fmtWhen(expiresAt):"")+"\nMethod: "+method+"\nRegistered email: "+email+(phone?"\nWhatsApp: "+phone:"")+"\nAccess code: "+key+"\nIndha code Access section-la email oda potta Live Mode unlock aagum: https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/#access";
-      $("#payResult").innerHTML=`<div class="live-banner">✅ DEMO PAYMENT CONFIRM — ${esc(plan)} · ${esc(method)}<br>${isTrial?`⏱️ 24 hours Live Mode auto-unlock aayiduchu · <b>${leftText(expiresAt)}</b> · Valid until ${fmtWhen(expiresAt)}`:"License auto-generate aayiduchu, app auto-unlock aayiduchu"} 🔓</div>
-      <p style="margin-top:10px">License (tied to <b>${esc(email)}</b>):</p><div class="keybox">${key}</div>
-      <div class="actions">${copyBtn("License copy",key)}${copyBtn("Receipt copy",msg)}
-      <a class="btn" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("KadaiMate license — "+shop)}&body=${encodeURIComponent(msg)}">📧 License email anupu →</a>
-      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${phone?("91"+phone):"919047070597"}?text=${encodeURIComponent(msg)}">📲 WhatsApp code anupu →</a></div>
-      <p class="note">Real-la: payment webhook vandha udane server license generate panni auto-email anuppum, Send tap thevai illa. Ippo demo — amount cut aagala.</p>`;
-      toast("💳 Demo payment success — Live unlocked ✓");}
+      const shop=String(f.get("shop")).trim(),email=normEmail(f.get("email")),plan=String(f.get("plan")),phone=String(f.get("phone")||"").replace(/\D/g,"").slice(-10);
+      if(!validEmail(email)){toast("📧 Correct email ID podunga — access code andha mail-ku dhaan varum");return}
+      if(plan.indexOf("Trial")===0&&phone.length!==10){toast("📱 Correct 10-digit WhatsApp number podunga");return}
+      const amountPaise=PLAN_INR(plan)*100+1+Math.floor(Math.random()*99);
+      payOrder={orderId:"KM-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000),shop,email,phone,plan,amountPaise};
+      const payable=(amountPaise/100).toFixed(2);
+      const intent="upi://pay?pa="+encodeURIComponent(PAY_UPI)+"&pn="+encodeURIComponent("KadaiMate AI")+"&am="+payable+"&cu=INR&tn="+encodeURIComponent("KadaiMate - "+plan+" "+payOrder.orderId);
+      $("#payResult").innerHTML=`<div class="demo-banner">💳 <b>${esc(plan)}</b> · Exact unique amount <b>₹${payable}</b> · Order ${payOrder.orderId}<br>UPI ID: <b>${PAY_UPI}</b> — amount maathadha, exact-aa pay pannunga.</div>
+      <div style="text-align:center;margin:12px 0"><img alt="UPI QR ₹${payable}" width="220" height="220" style="background:#fff;border-radius:16px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(intent)}"><p class="note">Scan QR — ₹${payable} prefilled</p></div>
+      <div class="actions"><a class="btn gold" href="${intent}">Pay ₹${payable} in UPI app</a>${copyBtn("UPI ID copy",PAY_UPI)}</div>
+      <label style="display:block;margin-top:12px">UTR / transaction ID (12-digit)<input id="payUtr" inputmode="numeric" placeholder="12-digit UTR" style="width:100%"></label>
+      <button type="button" class="btn gold" id="submitUtrBtn" style="margin-top:10px">Submit UTR for verification</button>
+      <p class="note">⏳ UTR submit panna Pending Verification dhaan. Apram Email order record anuppunga; FamApp alert exact ₹${payable} + UTR match aana access code email varum.</p>`;
+      $("#submitUtrBtn").onclick=()=>{
+        const utr=$("#payUtr").value.trim();
+        if(!/^[0-9]{12}$/.test(utr)){toast("Correct 12-digit UTR enter pannunga");return}
+        if(A.payments.some(x=>x.utr===utr&&(x.status==="approved"||x.status==="pending"))){toast("Indha UTR already use aayiduchu");return}
+        const req={...payOrder,utr,status:"pending",time:Date.now(),verification:"Pending FamApp email auto-verification — exact unique amount + UTR"};
+        A.payments.unshift(req);save();drawAccess();
+        $("#payResult").innerHTML=`<div class="demo-banner">⏳ <b>Pending Verification</b> — Live Mode innum unlock aagala.<br><b>Email order record (required)</b> anuppunga. FamApp alert-la ₹${(req.amountPaise/100).toFixed(2)} + UTR exact match aana access code <b>${esc(req.email)}</b>-ku email varum (~5 min check).</div>
+        <div class="actions" style="margin-top:12px"><a class="btn gold" href="mailto:${VERIFY_EMAIL}?subject=${encodeURIComponent("PAYVERIFY "+req.orderId)}&body=${encodeURIComponent(pendingOrderText(req))}">📧 Email order record (required)</a>
+        <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(req))}">WhatsApp backup record</a></div>
+        <p class="note">Code vandha mela irukra Access code box-la email + code paste panni unlock pannunga.</p>`;
+        toast("⏳ Pending Verification — email record anuppunga");};}
     if(e.target.id==="licenseForm"){e.preventDefault();
-      const email=normEmail(f.get("email")),key=String(f.get("key")).trim().toUpperCase();
+      const email=normEmail(f.get("email")),rawKey=String(f.get("key")).trim(),key=rawKey.toUpperCase();
+      if(rawKey.indexOf(".")>0){ /* FamApp signed access code */
+        (async()=>{try{
+          const[body,sig]=rawKey.split(".");
+          const k=await crypto.subtle.importKey("jwk",ACCESS_PUBLIC_KEY,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+          if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64uBytes(sig),new TextEncoder().encode(body)))throw 0;
+          const payload=JSON.parse(new TextDecoder().decode(b64uBytes(body)));
+          if(payload.app!=="kadaimate"||payload.exp*1000<Date.now())throw 0;
+          const x=A.payments.find(y=>y.orderId===payload.orderId&&y.status==="pending");
+          if(!x||payload.amountPaise!==x.amountPaise||payload.emailHash!==await shaHex(x.email)||payload.utrHash!==await shaHex(x.utr)||x.email!==email)throw 0;
+          if(A.payments.some(y=>y.utr===x.utr&&y.status==="approved"))throw 0;
+          x.status="approved";x.approvedBy="FamApp email auto-verification";
+          const isTrial=x.plan.indexOf("Trial")===0;
+          A.approved=true;A.email=x.email;A.shop=x.shop;A.key="FAMAPP-"+x.orderId;A.plan=x.plan;
+          A.expiresAt=Date.now()+(isTrial?TRIAL_MS:30*864e5);delete A.expiredAt;delete A.expiredPlan;
+          save();drawAccess();renderAll();
+          toast(isTrial?("⏱️ Trial Live Mode unlocked — "+leftText(A.expiresAt)):("🔓 "+x.plan+" unlocked — welcome "+x.shop+"!"));
+        }catch(_){toast("❌ Invalid / mismatched access code")}})();
+        return}
       if(!validEmail(email)){toast("📧 License email ID podunga");return}
       const trial=parseTrialKey(email,key);
       if(key.indexOf("KMT-")===0){
