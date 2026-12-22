@@ -107,6 +107,13 @@ ok('poster cards', app.includes('card-art') && css.includes('.card-art'));
 ok('spotlight stack', app.includes('spotlight') && css.includes('.spot-card'));
 ok('awning stripes', app.includes('awning') && css.includes('repeating-linear-gradient'));
 ok('light paper theme', css.includes('--paper:#f7f0e1'));
+/* ultra layer */
+for (const feat of ['BUNDLES','recommendedAgents','analyticsHTML','SpeechRecognition','speechSynthesis','data-bundle','For you','Bundles'])
+  ok('ultra '+feat, app.includes(feat));
+ok('4 bundles', (app.match(/id:'(job-hunter|shop-owner|student|creator)'/g)||[]).length === 4);
+ok('bundle css', css.includes('.bundle-card'));
+ok('voice css', css.includes('.mic-btn'));
+ok('analytics demo labeled', app.includes('DEMO DATA'));
 ok('language selector', html.includes('langSelect'));
 ok('country selector', html.includes('countrySelect'));
 ok('responsive grid', css.includes('auto-fill'));

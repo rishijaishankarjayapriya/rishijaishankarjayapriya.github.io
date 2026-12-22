@@ -56,6 +56,51 @@ SEED.forEach((a,i)=>{ a.rating=[4.8,4.7,4.9,4.8,4.6,4.7,4.6,4.5,4.7,4.6,4.8,4.9]
  {who:'Verified user',stars:4,text:'Very good. Waiting for voice mode.'}
 ];});
 
+
+/* ---------- ultra: bundles, workflows, recommendations, analytics ---------- */
+const BUNDLES = [
+ {id:'job-hunter',icon:'🎯',name:'Job Hunter Pack',priceUSD:1.49,agents:['resume-pro','cover-letter','linkedin-profile','interview-coach'],desc:'Resume → cover letter → LinkedIn → mock interview. One workflow, job-ready.',steps:['Resume Pro builds ATS resume','Cover Letter AI writes the letter','LinkedIn Profile Pro upgrades profile','Interview Coach runs mock rounds']},
+ {id:'shop-owner',icon:'🏪',name:'Shop Owner Pack',priceUSD:1.29,agents:['kadai-bill','invoice-maker','shop-poster','whatsapp-sales'],desc:'Billing, invoices, posters and customer replies for your kadai.',steps:['Kadai Bill AI handles daily billing','Invoice Maker creates quotations','Shop Poster AI makes offers','WhatsApp Sales closes customers']},
+ {id:'student',icon:'🎓',name:'Student Success Pack',priceUSD:0.99,agents:['maths-tutor','science-tutor','exam-planner','english-speak'],desc:'Maths, science, exam plan and spoken English — full study system.',steps:['Tutors teach step by step','Exam Planner builds timetable','Speak English daily practice']},
+ {id:'creator',icon:'🎬',name:'Creator Growth Pack',priceUSD:1.19,agents:['reel-script','youtube-titles','podcast-script','logo-brief'],desc:'Reels, YouTube, podcast and brand — content engine for creators.',steps:['Reel Script AI hooks','YouTube Title AI packaging','Podcast Script AI episodes','Logo & Brand Brief identity']}
+];
+function recommendedAgents(){
+  const favCats = state.favorites.map(id=>agentById(id)?.category).filter(Boolean);
+  const usedCats = (state.purchases||[]).map(p=>agentById(p.agentId)?.category).filter(Boolean);
+  const score = a => a.uses/1000 + (favCats.includes(a.category)?60:0) + (usedCats.includes(a.category)?40:0)
+    + (state.favorites.includes(a.id)?-999:0) + (a.priceUSD===0?15:0);
+  return [...allAgents()].sort((x,y)=>score(y)-score(x)).slice(0,8);
+}
+function bundleHTML(b){
+  const list = b.agents.map(agentById).filter(Boolean);
+  const separate = list.reduce((s,x)=>s+x.priceUSD,0);
+  return `<article class="bundle-card">
+    <div class="bundle-head"><span class="bundle-icon">${b.icon}</span>
+      <div><h3>${esc(b.name)}</h3><small>${list.length} agents · workflow included</small></div></div>
+    <p>${esc(b.desc)}</p>
+    <div class="bundle-agents">${list.map(x=>`<button class="bundle-chip" data-open="${x.id}">${x.icon} ${esc(x.name)}</button>`).join('')}</div>
+    <ol class="bundle-steps">${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="price-row"><span class="price">${C.fmt(b.priceUSD,state.country)} <small>bundle · separate ${C.fmt(separate,state.country)}</small></span>
+    <button class="btn btn-primary btn-small" data-bundle="${b.id}">Get pack</button></div>
+  </article>`;
+}
+function analyticsHTML(){
+  const byCat = {};
+  SEED.forEach(x=>{ byCat[x.category]=(byCat[x.category]||0)+x.uses; });
+  const rows = Object.entries(byCat).sort((x,y)=>y[1]-x[1]).slice(0,8);
+  const max = rows[0][1];
+  const proj = C.projectEarnings(0.49, 500, 0.55);
+  return `<div class="panel"><h3>📈 Marketplace analytics <span class="badge demo">DEMO DATA</span></h3>
+    <p>Category demand across the bazaar (seed launch data, not real traffic).</p>
+    <div class="ana-bars">${rows.map(([cat,v])=>`
+      <div class="ana-row"><span>${cat}</span><div class="ana-track"><i style="width:${Math.round(v/max*100)}%"></i></div><b>${fmtNum(v)}</b></div>`).join('')}
+    </div>
+    <div class="kv"><span>Projection: 500 uses/day at $0.49 avg</span><b>$${proj.grossMonthly.toLocaleString()}/month gross</b></div>
+    <div class="kv"><span>To Agent Bazaar (100%)</span><b>$${proj.platformMonthly.toLocaleString()}/month</b></div>
+    <p class="mt" style="font-size:12.5px">Projection is illustrative only — not a guarantee of income.</p>
+  </div>`;
+}
+
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
  en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Agent Bazaar builds and owns every agent in this store — resume, tutor, shop, reels and more. You just use them: pay per use or subscribe. Every language, fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Most used this week, worldwide',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
@@ -160,6 +205,14 @@ function viewHome(){
         : `<div class="empty"><div class="big">🔍</div><h3>No agents found</h3><p>Try another word — or suggest this idea and our team may build it.</p><div class="mt"><button class="btn btn-primary" data-nav="create">+ ${t('ctaCreate')}</button></div></div>`}
     </section>
 
+    <section class="section">
+      <div class="section-head"><h2>✦ For you</h2><p>Smart picks from your favorites &amp; usage</p></div>
+      <div class="rail-scroll">${recommendedAgents().map(cardHTML).join('')}</div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>🧺 Bundles &amp; workflows</h2><p>Agents that work together, cheaper together</p></div>
+      <div class="bundle-grid">${BUNDLES.map(bundleHTML).join('')}</div>
+    </section>
     <section class="section">
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
@@ -307,9 +360,11 @@ function openChat(id){
       <div class="chat-log" id="chatLog"></div>
       <div class="quick-row">${(a.prompts||[]).map(p=>`<button class="chip" data-quick="${esc(p)}">${esc(p)}</button>`).join('')}</div>
       <div class="chat-input">
-        <textarea id="chatText" rows="1" placeholder="Type in any language… Tanglish-um okay da" aria-label="Message"></textarea>
+        <button class="mic-btn" id="chatMic" aria-label="Voice input" title="Speak">🎙️</button>
+        <textarea id="chatText" rows="1" placeholder="Type or speak — any language, Tanglish-um okay da" aria-label="Message"></textarea>
         <button class="send-btn" id="chatSend" aria-label="Send">➤</button>
       </div>
+      <label class="speak-toggle"><input type="checkbox" id="speakToggle"> 🔊 Read replies aloud</label>
       <div class="cost-line" id="costLine"></div>
     </div>`);
   const log = $('#chatLog');
@@ -350,11 +405,28 @@ function openChat(id){
       typing.innerHTML = esc(reply).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
       log.scrollTop = log.scrollHeight;
       state.chats[id].push({who:'agent',text:reply});
+      if ($('#speakToggle')?.checked && 'speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(reply.replace(/[*#]/g,''));
+        u.lang = lang==='ta'||lang==='tanglish' ? 'ta-IN' : 'en-IN';
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      }
       save();
     }, 750);
     save();
   };
   $('#chatSend').onclick = ()=>send();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $('#chatMic');
+  if (!SR && mic) { mic.disabled = true; mic.title = 'Voice not supported in this browser'; mic.style.opacity = .45; }
+  if (SR && mic) mic.onclick = () => {
+    const rec = new SR();
+    rec.lang = state.lang==='ta'||state.lang==='tanglish' ? 'ta-IN' : (state.lang==='en' ? 'en-IN' : state.lang);
+    rec.interimResults = false;
+    mic.classList.add('listening'); mic.textContent = '🔴';
+    rec.onresult = e => { const txt = e.results[0][0].transcript; $('#chatText').value = txt; send(txt); };
+    rec.onend = rec.onerror = () => { mic.classList.remove('listening'); mic.textContent = '🎙️'; };
+    try { rec.start(); toast('🎙️ Pesu da… listening'); } catch(e) {}
+  };
   $('#chatText').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); }});
   document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>send(b.dataset.quick));
   setTimeout(()=>$('#chatText')?.focus(), 60);
@@ -434,6 +506,7 @@ function viewDashboard(){
         <button class="btn btn-ghost" data-nav="create">💡 Suggest an idea</button>
       </div>
     </div>
+    ${analyticsHTML()}
     <div class="panel"><h3>Our agents</h3>
       ${SEED.map(a=>`<div class="list-row"><div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
         <div class="grow"><b>${esc(a.name)}</b><small>Agent Bazaar Original · ${a.priceUSD?C.fmt(a.priceUSD,state.country)+' / use':'FREE'} · ${a.category}</small></div>
@@ -566,6 +639,14 @@ function bindDynamic(root){
     openCheckout(p.name+' plan — monthly', p.priceUSD, ()=>{
       state.plan=p.id; state.credits+=p.credits; save(); syncWallet();
       toast(`🎉 ${p.name} active (demo) · +${p.credits} ◉`); render();
+    });
+  });
+  root.querySelectorAll('[data-bundle]').forEach(b=>b.onclick=()=>{
+    const pack=BUNDLES.find(x=>x.id===b.dataset.bundle); if(!pack) return;
+    openCheckout(pack.name+' — bundle', pack.priceUSD, ()=>{
+      const credits = pack.agents.reduce((s,id)=>s+C.creditsFor(agentById(id).priceUSD,state.country)*10,0);
+      state.credits += credits; save(); syncWallet();
+      toast(`🧺 ${pack.name} active (demo) · +${credits} ◉ for pack agents`); render();
     });
   });
   root.querySelectorAll('[data-topup]').forEach(b=>b.onclick=()=>{

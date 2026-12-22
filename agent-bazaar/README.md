@@ -52,3 +52,12 @@ language, at a fair local price. All revenue goes to Agent Bazaar/Rishi.
 Open `index.html` via any static server. Tests: `node tests/test.js`.
 
 Standalone product (not listed on Tech Career Studio products page).
+
+## Ultra layer (v5)
+- Sunlit Souk redesign: Fraunces serif + Space Grotesk, ivory/ink/saffron,
+  awning stripes, ticker, side-rail menu (desktop), ticket dock (mobile),
+  collectible poster cards, floating spotlight stack.
+- Voice: mic input (Web Speech API where supported) + read-replies-aloud toggle.
+- Smart "For you" recommendations from favorites/usage (on-device).
+- 4 bundles/workflows (Job Hunter, Shop Owner, Student, Creator) with demo checkout.
+- Analytics panel with category demand bars + illustrative projection (demo data).
