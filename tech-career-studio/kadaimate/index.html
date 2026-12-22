@@ -618,30 +618,66 @@ const timeStr=t=>new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"
 const dateStr=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 
 /* ---- Tanglish / Tamil / English order parser ---- */
-const NUMWORDS={oru:1,ondru:1,rendu:2,irandu:2,moonu:3,moonru:3,naalu:4,naangu:4,anju:5,ainthu:5,aaru:6,ezhu:7,ettu:8,onbadhu:9,pathu:10,arai:0.5,kaal:0.25,mukkaal:0.75,half:0.5,quarter:0.25,one:1,two:2,three:3,four:4,five:5,six:6};
+const NUMWORDS={oru:1,ondru:1,rendu:2,irandu:2,moonu:3,moonru:3,naalu:4,naangu:4,anju:5,ainthu:5,aaru:6,ezhu:7,ettu:8,onbadhu:9,pathu:10,arai:0.5,kaal:0.25,mukkaal:0.75,half:0.5,quarter:0.25,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+const aliasHit=(text,alias)=>{const a=alias.toLowerCase();
+  if(/^[\x00-\x7F]+$/.test(a))return new RegExp("(?<![a-z])"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z])").test(text);
+  return text.includes(a)};
 function parseOrder(text){
-  const clean=" "+text.toLowerCase().replace(/[.,!?;:]/g," , ")+" ";
+  let clean=" "+String(text??"").toLowerCase()
+    .replace(/[௦-௯]/g,d=>"0123456789"["௦௧௨௩௪௫௬௭௮௯".indexOf(d)])
+    .replace(/½/g," 1/2 ").replace(/¼/g," 1/4 ").replace(/¾/g," 3/4 ")
+    .replace(/(\d)\.(\d)/g,"$1§$2")               // protect decimal point (0.5 kg)
+    .replace(/[.,!?;:]/g," , ").replace(/§/g,".")+" ";
   const segments=clean.split(/,|\band\b|\baprom\b|\bplus\b|\+|\bmattrum\b/).map(s=>s.trim()).filter(Boolean);
   const found=[],unknown=[];
   for(const seg of segments){
-    let best=null;
+    // all alias matches with word boundaries (price!=rice, teapot!=tea)
+    let matches=[];
     for(const p of S.products)for(const a of p.aliases){
-      if(seg.includes(a.toLowerCase())&&(!best||a.length>best.alias.length))best={p,alias:a};
+      const al=a.toLowerCase();let idx=0;
+      while(true){const i=seg.indexOf(al,idx);if(i<0)break;
+        const before=i?seg[i-1]:" ",after=seg[i+al.length]||" ";
+        const ascii=/^[\x00-\x7F]+$/.test(al);
+        if(!ascii||(!/[a-z]/.test(before)&&!/[a-z]/.test(after)))matches.push({p,start:i,end:i+al.length,alias:al});
+        idx=i+al.length;}
     }
-    if(!best){if(seg.length>2)unknown.push(seg);continue}
-    let qty=null;
-    const num=seg.match(/(\d+(?:\.\d+)?)/);if(num)qty=parseFloat(num[1]);
-    if(qty===null)for(const[w,v]of Object.entries(NUMWORDS))if(new RegExp("\\b"+w+"\\b").test(seg)){qty=v;break}
-    if(qty===null)qty=1;
-    // unit conversion
-    if(/(^|[^a-z])g\b|\bgrams?\b|\bgm\b/.test(seg)&&best.p.unit==="kg")qty=qty/1000;
-    if(/(^|[^a-z])ml\b/.test(seg)&&best.p.unit==="litre")qty=qty/1000;
-    if(/dozen/.test(seg)&&best.p.unit==="pc")qty=qty*12;
-    if(/dozen/.test(seg)&&best.p.unit==="dozen")qty=qty;
-    qty=Math.round(qty*1000)/1000;
-    const ex=found.find(f=>f.pid===best.p.id);
-    if(ex)ex.qty=Math.round((ex.qty+qty)*1000)/1000;
-    else found.push({pid:best.p.id,qty,price:best.p.price,cost:best.p.cost});
+    if(!matches.length){if(seg.length>2)unknown.push(seg);continue}
+    matches.sort((x,y)=>x.start-y.start||(y.end-y.start)-(x.end-x.start));
+    // drop overlaps; merge same-product neighbours ("sunflower oil","tea thool","vazhai pazham")
+    const occ=[];
+    for(const m of matches){
+      const last=occ[occ.length-1];
+      if(last&&m.start<last.end)continue;
+      if(last&&last.p.id===m.p.id&&/^[\s-]*$/.test(seg.slice(last.end,m.start))){last.end=m.end;continue}
+      occ.push({...m});
+    }
+    // quantity tokens: fractions, decimals, integers, number-words (+unit word after)
+    const qtys=[];const qre=/(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)|\b(oru|ondru|rendu|irandu|moonu|moonru|naalu|naangu|anju|ainthu|aaru|ezhu|ettu|onbadhu|pathu|arai|kaal|mukkaal|half|quarter|one|two|three|four|five|six|seven|eight|nine|ten)\b/g;
+    let qm;
+    while((qm=qre.exec(seg))){
+      let v=qm[1]!=null?(+qm[2]?+qm[1]/+qm[2]:0):qm[3]!=null?parseFloat(qm[3]):NUMWORDS[qm[4]];
+      const after=seg.slice(qre.lastIndex,qre.lastIndex+14);
+      const unit=(after.match(/^\s*(kg|kgs|grams?|gm|g|ml|litres?|l|dozen|packets?|pcs?|pieces?)\b/)||[])[1]||"";
+      qtys.push({v,start:qm.index,end:qre.lastIndex,unit,used:false});
+    }
+    // direction: segment starting with qty => "2 kg arisi 1 litre paal"; starting with alias => "arisi 2 kg, paal 1"
+    const qtyFirst=qtys.length&&qtys[0].start<occ[0].start;
+    for(const o of occ){
+      let q=null;
+      if(qtyFirst)q=qtys.find(t=>!t.used&&t.end<=o.start+0&&t.start<o.start&&!occ.some(x=>x!==o&&x.end<=t.start&&x.start<o.start&&qtys.some(u=>!u.used&&u!==t&&u.start<x.start)))||qtys.filter(t=>!t.used&&t.start<o.start).pop();
+      if(!q)q=qtys.find(t=>!t.used&&t.start>=o.end);
+      if(!q)q=qtys.filter(t=>!t.used).pop();
+      let qty=q?q.v:1;const unit=q?q.unit:"";if(q)q.used=true;
+      if((unit==="g"||unit==="gm"||unit==="gram"||unit==="grams")&&o.p.unit==="kg")qty=qty/1000;
+      if(unit==="ml"&&o.p.unit==="litre")qty=qty/1000;
+      if(unit==="dozen"&&o.p.unit==="pc")qty=qty*12;
+      qty=Math.round(qty*1000)/1000;
+      if(!(qty>0)||!Number.isFinite(qty))continue;
+      qty=Math.min(qty,99999);
+      const ex=found.find(f=>f.pid===o.p.id);
+      if(ex)ex.qty=Math.round((ex.qty+qty)*1000)/1000;
+      else found.push({pid:o.p.id,qty,price:o.p.price,cost:o.p.cost});
+    }
   }
   return{items:found,unknown};
 }
@@ -1131,7 +1167,7 @@ function aiAnswer(qRaw){
     const tot=S.products.reduce((s,p)=>s+forecast(p).revenue,0);
     return{text:`🔮 Adutha 7 days forecast sales: ~${inr(tot)} (confidence ~${Math.round(forecast(S.products[0]).confidence)}%)\nTop demand:\n${top.map(x=>"• "+x.p.name+" — "+fmtQty(x.f.qty,x.p.unit)+" (~"+inr(x.f.revenue)+")").join("\n")}\nWeekend demand adhigam, Friday stock ready veinga.`};
   }
-  const _pm=S.products.find(p=>p.aliases.some(a=>q.includes(a.toLowerCase())));
+  const _pm=S.products.find(p=>p.aliases.some(a=>aliasHit(q,a)));
   if(_pm&&has("evlo","stock")&&!has("low","reorder")){const f=forecast(_pm),r=reorderPlan(_pm),e=expiryRisk(_pm);return{text:`${_pm.emoji} ${_pm.name}: stock ${fmtQty(_pm.stock,_pm.unit)}, price ${inr(_pm.price)}/${_pm.unit}\nDaily demand ~${fmtQty(dailyDemand(_pm),_pm.unit)} · ${f.coverDays} days cover · 7-day forecast ${fmtQty(f.qty,_pm.unit)} (~${inr(f.revenue)})\n${r.need?"📦 Reorder "+fmtQty(r.need,_pm.unit):"✅ Reorder thevai illa"} · Expiry ${e.daysLeft} days (${e.level})`}}
   if(has("reorder","order pannanum","stock low","low stock","mudiyap","stock enna","stock evlo")){
     const list=S.products.map(p=>({p,r:reorderPlan(p)})).filter(x=>x.r.need>0).sort((a,b)=>b.r.priority-a.r.priority).slice(0,5);
@@ -1146,10 +1182,10 @@ function aiAnswer(qRaw){
     const churn=S.customers.map(c=>({c,i:customerIntel(c)})).sort((a,b)=>b.i.churn-a.i.churn)[0];
     return{text:`🎁 Dynamic offers:\n${offers.map(o=>"• "+o.type+": "+(o.bundle?o.p.name+" + "+o.bundle.name:o.p.name)+" "+o.disc+"% off → "+inr(o.newPrice)+" ("+o.reason+")").join("\n")}\n👥 Churn risk adhigam: ${churn.c.name} (${churn.i.churn}%, ${churn.i.recency} days varala) — offer anupunga.`};
   }
-  const pmatch=S.products.find(p=>p.aliases.some(a=>q.includes(a.toLowerCase())));
+  const pmatch=S.products.find(p=>p.aliases.some(a=>aliasHit(q,a)));
   if(pmatch){const f=forecast(pmatch),r=reorderPlan(pmatch),e=expiryRisk(pmatch);
     return{text:`${pmatch.emoji} ${pmatch.name}: stock ${fmtQty(pmatch.stock,pmatch.unit)}, price ${inr(pmatch.price)}/${pmatch.unit}\nDaily demand ~${fmtQty(dailyDemand(pmatch),pmatch.unit)} · ${f.coverDays} days cover · 7-day forecast ${fmtQty(f.qty,pmatch.unit)} (~${inr(f.revenue)})\n${r.need?"📦 Reorder "+fmtQty(r.need,pmatch.unit)+" (cost "+inr(r.cost)+")":"✅ Reorder thevai illa"} · Expiry ${e.daysLeft} days (${e.level})`};}
-  if(has("vanakkam","hi","hello","hey"))
+  if(/\b(vanakkam|hi|hello|hey)\b/.test(q))
     return{text:"Vanakkam anna 🙏 Sales, stock, udhaar, forecast, offer — edhu venumnaalum kelunga. Order-um poda mudiyum: “2 kg arisi order podu”."};
   if(has("report","export","download"))
     return{text:"📥 AI Brain page keezha Export buttons irukku — Sales CSV, Stock CSV, Full JSON report download pannalam."};
@@ -1165,9 +1201,9 @@ function sendAIChat(text){
   text=(text||"").trim();if(!text)return;
   S.aiChat.push({from:"in",text});
   const ans=aiAnswer(text);
-  S.aiChat.push({from:"out",text:ans.text});
+  S.aiChat.push({from:"out",text:typeof ans==="string"?ans:(ans&&ans.text)||"Mannichidunga 🙏 marubadiyum kelunga"});
   S.aiChat=S.aiChat.slice(-40);save();
-  if(ans.refresh){renderAll();showView("ai")}else renderAI();
+  if(ans&&ans.refresh){renderAll();showView("ai")}else renderAI();
   const b=$("#aiChatBody");if(b)b.scrollTop=b.scrollHeight;
   if(aiVoiceOut)speakAI(ans.text);
 }
@@ -1695,6 +1731,7 @@ function drawWizard(){
 if(typeof aiAnswer==="function"){
   const _ai=aiAnswer;
   aiAnswer=function(q){
+    migrateMega();
     const t=String(q).toLowerCase(),m=M();
     if(/delivery|deliver|rider|eta/.test(t)){
       const a=S.orders.filter(o=>o.status!=="Delivered");
