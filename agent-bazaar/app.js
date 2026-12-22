@@ -601,7 +601,7 @@ function openCheckout(title, amountUSD, onDone, meta){
     <div class="center mt"><div id="upiQr" aria-label="UPI QR code for ${C.fmtPaise(amountPaise)}"></div><p style="color:var(--muted);font-size:13px">Scan QR — exact unique amount ${C.fmtPaise(amountPaise)} prefilled. Amount maathadha.</p></div>
     <a class="btn btn-primary btn-block mt" href="${intent}">Pay ${C.fmtPaise(amountPaise)} in UPI app</a>
     <button class="btn btn-ghost btn-block mt" id="copyUpiBtn" type="button">Copy UPI ID</button>
-    <label style="display:block;margin-top:14px">Your email<input class="field" id="payEmail" type="email" placeholder="you@example.com" style="width:100%"></label>
+    <label style="display:block;margin-top:14px">Your email<input class="field" id="payEmail" type="email" placeholder="you@example.com" value="${(window.agentbazaarUser&&window.agentbazaarUser.email)||''}" style="width:100%"></label>
     <label style="display:block;margin-top:10px">UTR / transaction ID<input class="field" id="payUtr" placeholder="12-digit UTR" style="width:100%"></label>
     <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">✅ Paid — UTR submit, verify pannunga</button>
     <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">UTR submission does NOT unlock access. Send the email order record next; FamApp alert exact amount + UTR match aana access code email varum.</p>
