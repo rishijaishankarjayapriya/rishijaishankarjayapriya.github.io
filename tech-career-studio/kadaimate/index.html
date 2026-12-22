@@ -447,7 +447,7 @@ input,select,textarea{font-size:16px;min-height:48px}
 
 <section class="section" id="access">
 <h2>🔐 Owner Access Control</h2>
-<p class="sub">Customer access request pannuvanga → <b>Rishi approve</b> pannuvaaru → license key varum → approved shop-ku live features unlock. Approve aagala-na <b>unlimited demo mode</b> — ellam modules-um try pannalam, limit illa.</p>
+<p class="sub">Customer email ID oda request pannuvanga (code auto-generate) → <b>Rishi approve</b> pannuvaaru → email-tied license key varum, worldwide use pannalam → approved shop-ku live features unlock. Approve aagala-na <b>unlimited demo mode</b> — ellam modules-um try pannalam, limit illa.</p>
 <div id="accessState"></div>
 <div class="access-grid">
 <div class="card"><h3>🙋 Customer — Request Access</h3>
@@ -455,20 +455,29 @@ input,select,textarea{font-size:16px;min-height:48px}
 <label>Shop name<input name="shop" required placeholder="eg: Sri Murugan Stores"></label>
 <label>Owner name<input name="owner" required placeholder="Unga peru"></label>
 <label>WhatsApp number<input name="phone" required inputmode="tel" placeholder="10-digit number"></label>
+<label>Email ID (license indha mail-ku dhaan tied) 🌍<input name="email" type="email" required autocomplete="email" placeholder="eg: shop@gmail.com"></label>
 <label>Area / City<input name="area" placeholder="eg: Alagapuram, Salem"></label>
+<div id="autoReqPreview" class="note" style="margin:4px 0">✨ Shop + WhatsApp + Email fill panna request code <b>auto-generate</b> aagum.</div>
 <button class="btn wa" type="submit">Request access →</button></form>
 <div id="reqResult" style="margin-top:14px"></div>
 <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
 <h3>🔑 License key irukka?</h3>
-<form id="licenseForm" class="inline" style="grid-template-columns:1fr auto">
-<input name="key" placeholder="KM-XXXX-XXXX-XXXX" required><button class="btn gold" type="submit">Unlock</button></form>
+<form id="licenseForm" class="inline" style="grid-template-columns:1fr">
+<label>License email ID<input name="email" type="email" required autocomplete="email" placeholder="License vandha email ID"></label>
+<label>License key<input name="key" placeholder="KM-XXXXXX-XXXXXX-XXXXXX" required></label>
+<button class="btn gold" type="submit">🔓 Unlock Live Mode</button></form>
+<p class="note">License key unga email ID-ku tied — vera email-la work aagaadhu. Worldwide endha device-layum same email + key use pannalam.</p>
 </div>
 <div class="card"><h3>👑 Rishi Admin Panel</h3>
 <p class="note">Owner only. Customer request code paste panni approve panna license key generate aagum. Demo admin PIN pilot-la maathiduvinga.</p>
 <form id="adminForm" class="inline" style="grid-template-columns:1fr">
 <label>Admin PIN<input name="pin" type="password" inputmode="numeric" required placeholder="••••"></label>
-<label>Customer request code<input name="req" required placeholder="REQ-XXXXXX"></label>
-<button class="btn gold" type="submit">✅ Approve & generate license</button></form>
+<label>Customer request code<input name="req" required placeholder="REQ-XXXXXX-XXXXXX"></label>
+<label>Customer email ID<input name="email" type="email" placeholder="customer@gmail.com (license tied)"></label>
+<label>Customer WhatsApp (country code oda, eg 919876543210)<input name="phone" inputmode="tel" placeholder="919876543210"></label>
+<label>Shop name<input name="shop" placeholder="Customer shop name"></label>
+<button class="btn gold" type="submit">✅ Approve & auto-generate license</button></form>
+<p class="note">Request indha device-la irundha email/phone auto-fill aagum. Illa-na customer WhatsApp-la anuppina details podunga — code verify panni license generate aagum.</p>
 <div id="adminResult" style="margin-top:14px"></div>
 <div id="adminList" style="margin-top:14px"></div>
 </div></div>
@@ -1898,50 +1907,103 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 })();
 
 
-/* ===== Owner access control (local demo) ===== */
+/* ===== Owner access control (local demo, email-tied license) ===== */
 (function(){
   if(!S.access)S.access={approved:false,requests:[],licenses:[]};
   const A=S.access;
-  const hash=str=>{let h=5381;for(const c of String(str))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().padStart(6,"0").slice(0,6)};
-  const reqCode=r=>"REQ-"+hash(r.shop+r.phone);
-  const licKey=r=>"KM-"+hash(r.shop+r.phone+"KADAI")+"-"+hash(r.phone+r.shop+"MATE")+"-"+hash(r.shop+"ULTRA"+r.phone);
+  const normEmail=e=>String(e||"").trim().toLowerCase();
+  const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normEmail(e));
+  const hash=str=>{let h1=5381,h2=52711;const t=String(str);for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)+h2+c*31+i)>>>0}return (h1.toString(36).toUpperCase().padStart(6,"0").slice(0,6))};
+  const hash2=str=>{let h=2166136261;const t=String(str);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(6,"0").slice(0,6)};
+  /* Request code includes email hash: REQ-<email+phone hash>-<shop+email hash> */
+  const reqCode=r=>"REQ-"+hash(normEmail(r.email)+"|"+r.phone)+"-"+hash2(r.shop+"|"+normEmail(r.email));
+  /* License tied ONLY to customer email -> same key verifies worldwide, any device */
+  const licKeyForEmail=email=>{const e=normEmail(email);return "KM-"+hash(e+"|KADAI")+"-"+hash2(e+"|MATE")+"-"+hash("ULTRA|"+e)};
+  const copyBtn=(label,text)=>`<button type="button" class="btn" data-copy="${esc(text)}">📋 ${label}</button>`;
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;
+    const t=b.getAttribute("data-copy");
+    try{await navigator.clipboard.writeText(t);toast("📋 Copy aayiduchu ✓")}
+    catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("📋 Copy aayiduchu ✓")}catch(__){toast("Copy mudiyala — long-press panni copy pannunga")}ta.remove()}
+  });
   function drawAccess(){
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
-      ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · License ${esc(A.key||"")} · Ellam live features open.</div>`
-      :`<div class="demo-banner">🧪 UNLIMITED DEMO MODE — ellam 15 modules, AI chatbot, POS, export ellame limit illaama try pannunga. Live mode (unga real shop data + pilot setup) Rishi approve panna dhaan unlock aagum.</div>`;
+      ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · License ${esc(A.key||"")} · Ellam live features open.</div>`
+      :`<div class="demo-banner">🧪 UNLIMITED DEMO MODE — ellam modules, AI chatbot, POS, export ellame limit illaama try pannunga. Live mode Rishi approve panni email-tied license kudutha dhaan unlock aagum.</div>`;
     const list=$("#adminList");
-    if(list)list.innerHTML=A.requests.length?("<b>Requests ("+A.requests.length+")</b>"+A.requests.slice(-6).reverse().map(r=>
-      `<div class="row"><div class="grow"><b>${esc(r.shop)}</b><small>${esc(r.owner)} · ${esc(r.phone)} · ${esc(r.area||"")}</small></div><span class="tag gold">${reqCode(r)}</span></div>`).join("")):"";
+    if(list)list.innerHTML=A.requests.length?("<b>Requests ("+A.requests.length+") — tap panna admin form auto-fill</b>"+A.requests.slice(-6).reverse().map((r,i)=>
+      `<div class="row"><div class="grow"><b>${esc(r.shop)}</b><small>${esc(r.owner)} · ${esc(r.email||"")} · ${esc(r.phone)} · ${esc(r.area||"")}</small></div><button type="button" class="tag gold" data-reqfill="${A.requests.length-1-i}" style="cursor:pointer;border:none">${reqCode(r)}</button></div>`).join("")):"";
   }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest("[data-reqfill]");if(!b)return;
+    const r=A.requests[+b.getAttribute("data-reqfill")];if(!r)return;
+    const f=$("#adminForm");if(!f)return;
+    f.req.value=reqCode(r);f.email.value=r.email||"";f.phone.value="91"+r.phone;f.shop.value=r.shop;
+    toast("👑 Admin form auto-fill aayiduchu — PIN potu Approve tap pannunga");
+  });
+  /* Auto-generate request code preview as customer types */
+  const reqForm=$("#accessReqForm");
+  if(reqForm)reqForm.addEventListener("input",()=>{
+    const shop=reqForm.shop.value.trim(),phone=reqForm.phone.value.replace(/\D/g,"").slice(-10),email=normEmail(reqForm.email.value);
+    const pv=$("#autoReqPreview");if(!pv)return;
+    if(shop&&phone.length===10&&validEmail(email)){
+      const code=reqCode({shop,phone,email});
+      pv.innerHTML=`✨ Unga request code auto-generate aayiduchu: <b style="font-size:1.15em">${code}</b> <span class="note">(email hash included)</span>`;
+    }else pv.innerHTML="✨ Shop + WhatsApp + Email fill panna request code <b>auto-generate</b> aagum.";
+  });
   document.addEventListener("submit",e=>{
     const f=new FormData(e.target);
     if(e.target.id==="accessReqForm"){e.preventDefault();
       const r={shop:String(f.get("shop")).trim(),owner:String(f.get("owner")).trim(),
-        phone:String(f.get("phone")).replace(/\D/g,"").slice(-10),area:String(f.get("area")||"").trim(),time:Date.now()};
+        phone:String(f.get("phone")).replace(/\D/g,"").slice(-10),email:normEmail(f.get("email")),
+        area:String(f.get("area")||"").trim(),time:Date.now()};
       if(r.phone.length!==10){toast("📱 Correct 10-digit WhatsApp number podunga");return}
-      A.requests.push(r);save();drawAccess();
+      if(!validEmail(r.email)){toast("📧 Correct email ID podunga — license adhu-ku dhaan tied");return}
+      if(!A.requests.some(x=>x.email===r.email&&x.phone===r.phone))A.requests.push(r);
+      save();drawAccess();
       const code=reqCode(r);
-      $("#reqResult").innerHTML=`<div class="keybox">${code}</div><p class="note" style="margin-top:10px">Indha request code Rishi-ku WhatsApp anupunga. Approve panna license key varum.</p>
-      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent("Hi Rishi, KadaiMate access request: "+r.shop+" ("+r.owner+", "+r.phone+", "+r.area+") Code: "+code)}">WhatsApp Rishi →</a>`;
+      const msg="Hi Rishi, KadaiMate access request:\nShop: "+r.shop+"\nOwner: "+r.owner+"\nEmail: "+r.email+"\nWhatsApp: "+r.phone+"\nArea: "+r.area+"\nRequest code: "+code;
+      $("#reqResult").innerHTML=`<p><b>✅ Request code auto-generate aayiduchu</b> (email hash included):</p><div class="keybox">${code}</div>
+      <p class="note" style="margin-top:10px">Indha code Rishi-ku anupunga. Approve panna unga <b>${esc(r.email)}</b> email-ku tied license key varum.</p>
+      <div class="actions">${copyBtn("Code copy",code)}${copyBtn("Full message copy",msg)}
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(msg)}">📲 WhatsApp Rishi →</a>
+      <a class="btn" href="mailto:rishijaishankarjayapriya@gmail.com?subject=${encodeURIComponent("KadaiMate access request "+code)}&body=${encodeURIComponent(msg)}">📧 Email Rishi →</a></div>
+      <p class="note">WhatsApp / Email tap panna message pre-filled-aa open aagum, Send tap pannunga. True auto-email (send tap illaama) backend connect panna dhaan mudiyum — pilot-la varum.</p>`;
       toast("🙋 Access request ready ✓");}
     if(e.target.id==="adminForm"){e.preventDefault();
       if(String(f.get("pin"))!=="9047"){$("#adminResult").innerHTML='<div class="alert red">❌ Wrong admin PIN</div>';return}
       const code=String(f.get("req")).trim().toUpperCase();
-      const r=A.requests.find(x=>reqCode(x)===code);
-      if(!r){$("#adminResult").innerHTML='<div class="alert red">❌ Indha device-la andha request illa. Customer shop + phone details vachu key generate panna, request inga first submit pannanum (demo local).</div>';return}
-      const key=licKey(r);A.licenses.push({shop:r.shop,phone:r.phone,key,time:Date.now()});save();
-      $("#adminResult").innerHTML=`<p><b>${esc(r.shop)}</b> approved ✅ License key:</p><div class="keybox">${key}</div>
-      <div class="actions"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${r.phone}?text=${encodeURIComponent("Vanakkam "+r.owner+" 🙏 KadaiMate access approved! Unga license key: "+key+" App-la Access section-la paste panni unlock pannunga: https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/#access")}">Customer-ku WhatsApp key anupu →</a></div>`;
+      let r=A.requests.find(x=>reqCode(x)===code);
+      if(!r){
+        const email=normEmail(f.get("email")),phone=String(f.get("phone")||"").replace(/\D/g,"").slice(-10),shop=String(f.get("shop")||"").trim();
+        if(!validEmail(email)||phone.length!==10||!shop){
+          $("#adminResult").innerHTML='<div class="alert red">❌ Request indha device-la illa. Customer email ID + WhatsApp + shop name podunga — code verify panni license generate pannuven.</div>';return}
+        r={shop,owner:"",phone,email,area:""};
+        if(reqCode(r)!==code){
+          $("#adminResult").innerHTML='<div class="alert red">❌ Request code details-oda match aagala. Email / phone / shop name customer anuppina maariye exact-aa podunga.</div>';return}
+      }
+      if(!validEmail(r.email)){$("#adminResult").innerHTML='<div class="alert red">❌ Customer email ID illa — license email-ku tied, email kandipa venum.</div>';return}
+      const key=licKeyForEmail(r.email);
+      if(!A.licenses.some(l=>l.key===key))A.licenses.push({shop:r.shop,phone:r.phone,email:r.email,key,time:Date.now()});
+      save();drawAccess();
+      const waPhone=String(f.get("phone")||"").replace(/\D/g,"")||("91"+r.phone);
+      const msg="Vanakkam "+(r.owner||"anna")+" 🙏 KadaiMate access approved!\nShop: "+r.shop+"\nLicense email: "+r.email+"\nLicense key: "+key+"\nApp-la Access section-la email + key paste panni unlock pannunga: https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/#access";
+      $("#adminResult").innerHTML=`<p><b>${esc(r.shop)}</b> approved ✅ License auto-generate aayiduchu (tied to <b>${esc(r.email)}</b>):</p><div class="keybox">${key}</div>
+      <div class="actions">${copyBtn("License copy",key)}${copyBtn("Full message copy",msg)}
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}">📲 Customer-ku WhatsApp key →</a>
+      <a class="btn" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent("KadaiMate license approved — "+r.shop)}&body=${encodeURIComponent(msg)}">📧 Customer-ku Email key →</a></div>
+      <p class="note">WhatsApp / Email tap panna pre-filled-aa open aagum, Send tap pannunga. True auto-email-ku backend thevai (pilot).</p>`;
       toast("👑 Approved — license ready ✓");}
     if(e.target.id==="licenseForm"){e.preventDefault();
-      const key=String(f.get("key")).trim().toUpperCase();
-      const lic=A.licenses.find(l=>l.key===key)||A.requests.map(r=>({shop:r.shop,key:licKey(r)})).find(l=>l.key===key);
-      if(!lic){toast("❌ License key correct illa");return}
-      A.approved=true;A.shop=lic.shop;A.key=key;save();drawAccess();renderAll();
-      toast("🔓 Live mode unlocked — welcome "+lic.shop+"!");}
+      const email=normEmail(f.get("email")),key=String(f.get("key")).trim().toUpperCase();
+      if(!validEmail(email)){toast("📧 License email ID podunga");return}
+      if(licKeyForEmail(email)!==key){toast("❌ Indha email-ku indha license key correct illa");return}
+      const lic=A.licenses.find(l=>l.key===key)||A.requests.find(x=>x.email===email);
+      A.approved=true;A.email=email;A.shop=(lic&&lic.shop)||A.shop||"Approved shop";A.key=key;save();drawAccess();renderAll();
+      toast("🔓 Live mode unlocked — welcome "+A.shop+"!");}
   });
-  /* Demo unlimited: no feature blocking. Live mode only after Rishi approval. */
+  /* Demo unlimited: no feature blocking. Live mode only after Rishi approval (email-tied license). */
   drawAccess();
 })();
 
