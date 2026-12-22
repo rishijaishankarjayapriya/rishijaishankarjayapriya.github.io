@@ -7,6 +7,8 @@
 <meta name="description" content="KadaiMate AI by Tech Career Studio: WhatsApp orders in Tamil/Tanglish, auto bill, udhaar ledger, stock alerts and daily sales & profit summary for India's small shops. Live working demo.">
 <meta name="theme-color" content="#07271c">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="color-scheme" content="dark light">
+<link rel="dns-prefetch" href="https://wa.me">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307271c'/><text x='50' y='68' font-size='52' text-anchor='middle'>🛒</text></svg>">
 <style>
@@ -185,6 +187,7 @@ body.light td{border-bottom-color:#12291c12}
 .perm td{text-align:center}.perm td:first-child{text-align:left}
 .tier{font-size:1.6rem}
 .view{content-visibility:auto}
+@media(max-width:640px){/* perf: lighter blur on phones */.top,.nav,.bottomnav,.card,.hero-card,.shop-card{backdrop-filter:blur(6px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tilt:hover{transform:none}}
 @media(max-width:640px){.pos-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wrap{padding-bottom:96px}}
 
@@ -263,12 +266,12 @@ input,select,textarea{background:#fff;color:var(--ink)}
 body{background:#eef4ee}
 .wrap{max-width:1180px;padding:16px 16px 120px}
 .top-in{max-width:1180px}
-#splash{position:fixed;inset:0;z-index:300;animation:splashOut .5s ease 1.4s forwards;background:linear-gradient(160deg,#063d28,#0b7a4b 60%,#d99a2b 150%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
+#splash{position:fixed;inset:0;z-index:300;animation:splashOut .35s ease .6s forwards;background:linear-gradient(160deg,#063d28,#0b7a4b 60%,#d99a2b 150%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 #splash .slogo{width:96px;height:96px;margin:auto;border-radius:28px;background:#ffffff22;border:2px solid #ffd98a;display:grid;place-items:center;font-size:52px;animation:floaty 1.6s ease-in-out infinite}
 #splash h1{margin:18px 0 6px;font-size:2.4rem;letter-spacing:-.03em}#splash p{color:#dff3e4;margin:0}
-#splash .bar{width:150px;height:6px;background:#ffffff33;border-radius:99px;margin:24px auto 0;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:#ffd98a;border-radius:99px;animation:sload 1.2s ease forwards}
+#splash .bar{width:150px;height:6px;background:#ffffff33;border-radius:99px;margin:24px auto 0;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:#ffd98a;border-radius:99px;animation:sload .5s ease forwards}
 @keyframes sload{to{width:100%}}
 .app-home{margin-bottom:16px}
 .greet{background:linear-gradient(135deg,#063d28,#0b7a4b 65%,#18b85c);color:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
@@ -365,7 +368,7 @@ input,select,textarea{font-size:16px;min-height:48px}
 
 <main class="wrap">
 
-<div id="splash" aria-hidden="true"><div><div class="slogo">🛒</div><h1>KadaiMate AI</h1><p>Unga kadai, ippo smart kadai.</p><div class="bar"><i></i></div></div></div><script>setTimeout(function(){var x=document.getElementById("splash");if(x)x.classList.add("hide")},900);</script>
+<div id="splash" aria-hidden="true"><div><div class="slogo">🛒</div><h1>KadaiMate AI</h1><p>Unga kadai, ippo smart kadai.</p><div class="bar"><i></i></div></div></div><script>setTimeout(function(){var x=document.getElementById("splash");if(x)x.classList.add("hide")},450);</script>
 <section class="app-home" id="appHome">
  <div class="greet"><small>Vanakkam 👋 · KadaiMate App</small><h1>Innaiki unga kadaikku enna venum?</h1><p>Order, bill, udhaar, stock, profit — customer thevai first, ellame clear-aa inga irukku.</p></div>
  <div class="needs">
@@ -2190,8 +2193,8 @@ if(!M().onboarded)setTimeout(openOnboarding,900);
   if(o)document.querySelector("#homeOrders").textContent=o.textContent;
   if(u)document.querySelector("#homeUdhaar").textContent=u.textContent;
   if(l)document.querySelector("#homeLow").textContent=l.textContent;}
- setInterval(sync,800);sync();
- setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),1350);
+ setInterval(()=>{if(!document.hidden)sync()},2500);sync();
+ setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),500);
 })();
 </script>
 </body>
