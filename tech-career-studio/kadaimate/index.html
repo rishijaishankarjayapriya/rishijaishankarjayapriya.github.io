@@ -1791,5 +1791,122 @@ if(!M().onboarded)setTimeout(openOnboarding,900);
 })();
 </script>
 
+
+<style>
+.pro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.pro-grid input,.pro-grid select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff;color:#123}
+#scanVideo{width:100%;border-radius:14px;background:#111;aspect-ratio:4/3;object-fit:cover}
+.guide{border-top:1px solid var(--line);padding:10px 0}.guide summary{cursor:pointer;font-weight:800}
+</style>
+<script>
+(function(){
+ const nav=document.querySelector("#mainNav");
+ const b=document.createElement("button");b.dataset.view="pro";b.textContent="🚀 Pro Tools";nav.appendChild(b);
+ const sec=document.createElement("section");sec.className="view";sec.id="view-pro";document.querySelector("main.wrap").appendChild(sec);
+ let stream=null,detector=null;
+ const gstOrder=()=>S.orders.find(o=>o.id===document.querySelector("#gstOrder")?.value)||S.orders[0];
+ function invoiceHTML(thermal){
+   const o=gstOrder();if(!o)return "Order illa";
+   const rate=parseFloat(document.querySelector("#gstRate")?.value||5);
+   const gstin=document.querySelector("#gstin")?.value||"33XXXXX0000X1Z5 (demo)";
+   const base=o.total/(1+rate/100),tax=o.total-base,c=cust(o.customerId);
+   const rows=o.items.map(i=>{const pr=prod(i.pid);return `<tr><td>${esc(pr?pr.name:i.pid)}</td><td>${i.qty}</td><td>${inr(i.price)}</td><td>${inr(i.qty*i.price)}</td></tr>`}).join("");
+   return `<div style="font-family:Arial;max-width:${thermal?300:720}px;margin:auto;color:#111">
+   <h2 style="text-align:center;margin:4px">${esc(S.shop.name)}</h2><p style="text-align:center;margin:2px">${esc(S.shop.area)} · ${esc(S.shop.phone)}<br>GSTIN: ${esc(gstin)}<br><b>${thermal?"THERMAL BILL":"GST TAX INVOICE"}</b> #${o.id.toUpperCase()} · ${new Date(o.time).toLocaleString("en-IN")}</p>
+   <p>Customer: <b>${esc(c.name)}</b> ${esc(c.area||"")}</p>
+   <table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${rows}</table>
+   <p style="text-align:right">Taxable: ${inr(base)}<br>CGST ${rate/2}%: ${inr(tax/2)}<br>SGST ${rate/2}%: ${inr(tax/2)}<br><b>Total: ${inr(o.total)}</b> (${esc(o.pay)})</p>
+   <p style="text-align:center">Nandri! Marubadiyum vaanga 🙏<br><small>Demo invoice — real GST filing-ku CA/accountant confirm pannunga.</small></p></div>`;
+ }
+ function printDoc(thermal){const w=window.open("","_blank");if(!w){toast("Popup allow pannunga print-ku");return}
+   w.document.write(`<html><head><title>KadaiMate Invoice</title><style>@media print{body{margin:${thermal?"4mm":"14mm"}}}</style></head><body>${invoiceHTML(thermal)}<script>onload=()=>print()<\/script></body></html>`);w.document.close();}
+ function download(name,text,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ function tallyCSV(){
+   const rows=[["Date","Voucher Type","Voucher No","Party Name","Item Name","Quantity","Rate","Amount","GST Rate %","Payment Mode"]];
+   S.orders.forEach(o=>o.items.forEach(i=>rows.push([new Date(o.time).toISOString().slice(0,10),"Sales",o.id.toUpperCase(),cust(o.customerId).name,prod(i.pid)?.name||i.pid,i.qty,i.price,(i.qty*i.price).toFixed(2),5,o.pay])));
+   return rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+ }
+ const market=[
+  ["Salem Provision Wholesale","Rice, dal, oil","Alagapuram","₹54/kg rice (demo)","919047070597"],
+  ["Fairlands Fresh Mart Wholesale","Vegetables, banana","Fairlands","Daily rate (demo)","919047070597"],
+  ["Shevapet General Traders","Soap, biscuits, salt","Shevapet","Bulk offer (demo)","919047070597"],
+  ["Five Roads Dairy Supply","Milk, curd, paneer","Five Roads","₹24/litre milk (demo)","919047070597"]];
+ function renderPro(){
+  sec.innerHTML=`<h2 class="sec">🚀 Pro Tools <small>GST · barcode · printer · Tally · GPS · marketplace · setup guides — zero-cost demo</small></h2>
+  <div class="pro-grid">
+   <div class="card"><h3>🧾 GST Invoice + 🖨️ Printer Bill</h3>
+    <label>Order<select id="gstOrder">${S.orders.map(o=>`<option value="${o.id}">#${o.id} · ${esc(cust(o.customerId).name)} · ${inr(o.total)}</option>`).join("")}</select></label>
+    <label>GSTIN<input id="gstin" placeholder="33ABCDE1234F1Z5"></label>
+    <label>GST rate<select id="gstRate"><option>0</option><option selected>5</option><option>12</option><option>18</option></select></label>
+    <div class="actions"><button class="btn gold" id="printGST">🧾 GST invoice print</button><button class="btn" id="printThermal">🖨️ 80mm thermal bill</button></div>
+    <p class="note">Browser print-la printer select pannunga. Demo GSTIN podaathinga real bill-la.</p></div>
+   <div class="card"><h3>📷 Barcode Scanner</h3><video id="scanVideo" playsinline muted></video>
+    <input id="barcodeInput" placeholder="Barcode / product name type pannunga (eg rice)">
+    <div class="actions"><button class="btn gold" id="startScan">📷 Camera scan</button><button class="btn" id="manualBarcode">POS cart-la add</button><button class="btn" id="stopScan">Stop</button></div>
+    <p class="note" id="scanStatus">Camera scan Chrome Android-la BarcodeDetector support irundha work aagum; illana manual entry.</p></div>
+   <div class="card"><h3>📥 Tally Export</h3><p class="note">Sales vouchers CSV — Tally / Excel import-ku ready format.</p>
+    <div class="actions"><button class="btn gold" id="tallyBtn">⬇️ Tally CSV download</button></div>
+    <p class="note">${S.orders.length} orders export aagum. Accountant Tally mapping confirm pannanum.</p></div>
+   <div class="card"><h3>📍 Delivery GPS</h3>
+    <label>Customer<select id="gpsCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.area)}</option>`).join("")}</select></label>
+    <div class="actions"><button class="btn gold" id="gpsBtn">📍 En location + route</button><a class="btn" target="_blank" rel="noopener" id="gpsMap" href="https://www.google.com/maps/search/?api=1&query=Salem">🗺️ Google Maps</a></div>
+    <p class="note" id="gpsStatus">GPS permission kudutha current location link + customer area route varum. Live rider tracking backend pilot-la.</p></div>
+   <div class="card" style="grid-column:span 2"><h3>🏪 Supplier Marketplace <small>(demo listings)</small></h3>
+    ${market.map(m=>`<div class="row"><div class="grow"><b>${m[0]}</b><small>${m[1]} · ${m[2]} · ${m[3]}</small></div>
+    <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/${m[4]}?text=${encodeURIComponent("Vanakkam, KadaiMate marketplace-la "+m[0]+" price details venum.")}">Enquiry →</a></div>`).join("")}
+    <p class="note">Real supplier onboarding + price verify pannina dhaan live marketplace. Ippo demo listings, fake order illa.</p></div>
+   <div class="card" style="grid-column:span 2"><h3>🛠️ Live Setup Guides <small>honest — pilot-la connect aagum</small></h3>
+    ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer order direct KadaiMate-ku. Cost: Meta conversation charges, pilot-la confirm."],
+       ["💳 Real UPI","Shop UPI ID / Razorpay-Cashfree payment link + webhook verify → payment auto confirm. Demo-la real money illa."],
+       ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → supplier bill photo-la irundhu items, qty, expiry auto entry."],
+       ["📱 Android APK","Capacitor wrap → signed AAB/APK → Play Store closed testing. Ippo PWA install ready."],
+       ["🖥️ Desktop App","Tauri/Electron wrap Windows/Mac/Linux + printer support. Ippo desktop PWA install pannalam."],
+       ["☁️ Backend + License","API + database + Rishi admin approve → server license verify, cloud sync, multi-device, audit log."]]
+      .map(g=>`<details class="guide"><summary>${g[0]}</summary><p class="note">${g[1]}</p></details>`).join("")}
+    <p class="note">Full docs: <a href="docs/SETUP_GUIDES.md">SETUP_GUIDES.md</a> · <a href="docs/BACKEND_LICENSE.md">BACKEND_LICENSE.md</a></p></div>
+  </div>`;
+  document.querySelector("#printGST").onclick=()=>printDoc(false);
+  document.querySelector("#printThermal").onclick=()=>printDoc(true);
+  document.querySelector("#tallyBtn").onclick=()=>{download("kadaimate-tally-sales.csv",tallyCSV());toast("📥 Tally CSV downloaded")};
+  const addCode=code=>{
+    code=String(code||"").trim().toLowerCase();if(!code)return;
+    const p=S.products.find(x=>x.id===code||x.name.toLowerCase().includes(code)||x.aliases.some(a=>a.toLowerCase()===code));
+    if(!p){toast("❌ Product kandupidika mudiyala: "+code);return}
+    if(!S.mega)S.mega={};if(!S.mega.posCart)S.mega.posCart=[];
+    const ex=S.mega.posCart.find(i=>i.pid===p.id);ex?ex.qty++:S.mega.posCart.push({pid:p.id,qty:1});
+    save();renderAll();showView("pos");toast("📷 "+p.name+" POS cart-la add aayiduchu ✓");
+  };
+  document.querySelector("#manualBarcode").onclick=()=>addCode(document.querySelector("#barcodeInput").value);
+  document.querySelector("#stopScan").onclick=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;toast("📷 Scanner stopped")};
+  document.querySelector("#startScan").onclick=async()=>{
+    const st=document.querySelector("#scanStatus");
+    if(!("BarcodeDetector" in window)){st.textContent="⚠️ Indha browser-la barcode detector illa — manual entry use pannunga (Chrome Android try pannunga).";return}
+    try{detector=new BarcodeDetector({formats:["ean_13","ean_8","code_128","qr_code"]});
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+      const v=document.querySelector("#scanVideo");v.srcObject=stream;await v.play();st.textContent="📷 Scanning… barcode camera munnadi kaatunga";
+      const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);
+        if(codes.length){stream.getTracks().forEach(t=>t.stop());stream=null;addCode(codes[0].rawValue);return}}catch(e){}
+        requestAnimationFrame(tick)};tick();
+    }catch(e){st.textContent="⚠️ Camera permission illa — manual entry use pannunga."}
+  };
+  document.querySelector("#gpsBtn").onclick=()=>{
+    const c=cust(document.querySelector("#gpsCust").value),st=document.querySelector("#gpsStatus");
+    const dest=encodeURIComponent((c.area||"Salem")+", Salem, Tamil Nadu");
+    document.querySelector("#gpsMap").href="https://www.google.com/maps/dir/?api=1&destination="+dest;
+    if(!navigator.geolocation){st.textContent="GPS support illa — Maps route link use pannunga.";return}
+    st.textContent="📍 Location edukuren…";
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const {latitude:la,longitude:lo}=pos.coords;
+      const link=`https://www.google.com/maps/dir/?api=1&origin=${la},${lo}&destination=${dest}`;
+      document.querySelector("#gpsMap").href=link;
+      st.innerHTML=`✅ Location ready (${la.toFixed(5)}, ${lo.toFixed(5)}) · <a target="_blank" rel="noopener" href="${link}">Route open pannunga</a> · <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Delivery location route: "+link)}">WhatsApp share</a>`;
+    },()=>{st.textContent="⚠️ GPS permission denied — Maps route link use pannunga."},{timeout:8000});
+  };
+ }
+ renderPro();
+ const old=renderAll;renderAll=function(){old();renderPro()};
+})();
+</script>
+
 </body>
 </html>
