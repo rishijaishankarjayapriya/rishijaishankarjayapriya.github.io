@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KadaiMate AI — WhatsApp Shop Manager for Small Shops | Tech Career Studio</title>
+<meta name="description" content="KadaiMate AI by Tech Career Studio: WhatsApp orders in Tamil/Tanglish, auto bill, udhaar ledger, stock alerts and daily sales & profit summary for India's small shops. Live working demo.">
+<meta name="theme-color" content="#07271c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307271c'/><text x='50' y='68' font-size='52' text-anchor='middle'>🛒</text></svg>">
+<style>
+:root{--bg:#061a13;--bg2:#0a2a1e;--card:#0e3325;--card2:#123c2b;--line:#1d5240;--ink:#f2f7f0;--muted:#a9c4b2;--gold:#f2c66d;--green:#25d366;--green2:#128c7e;--red:#ff7a6b;--amber:#ffb84d;--radius:18px;--shadow:0 18px 44px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#14532d66,transparent),radial-gradient(700px 420px at -10% 10%,#f2c66d22,transparent),var(--bg);color:var(--ink);min-height:100vh}
+a{color:var(--gold)}button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,26,19,.86);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#14532d,#0a2a1e);border:1.5px solid var(--gold);display:grid;place-items:center;font-size:24px;flex:none}
+.brand b{font-size:1.22rem;letter-spacing:.2px}.brand b span{color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:.76rem}
+.top-right{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:.78rem}
+.pill.live{color:#0b2e1f;background:var(--green);border-color:var(--green);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:650;transition:.18s;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,#f2c66d,#e08a3c);color:#241505;border:none}
+.btn.wa{background:var(--green);color:#06281a;border:none}
+.btn.ghost{background:transparent}.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{border-color:#7a352c;color:var(--red)}
+.wrap{max-width:1240px;margin:auto;padding:22px 18px 110px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:stretch;margin-bottom:20px}
+.hero-card{background:linear-gradient(150deg,#0f3d2a,#082418 65%);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);line-height:1.6;margin:0 0 18px;max-width:60ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.shop-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.shop-card h3{margin:0 0 4px}.shop-card p{color:var(--muted);margin:0 0 14px;font-size:.9rem;line-height:1.55}
+.shop-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:.92rem}
+.shop-row span{color:var(--muted)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px;position:sticky;top:71px;z-index:40;background:rgba(6,26,19,.9);backdrop-filter:blur(12px);padding:10px;border:1px solid var(--line);border-radius:16px}
+.nav button{flex:1;min-width:118px;border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 8px;border-radius:11px;cursor:pointer;font-weight:700}
+.nav button.on{background:linear-gradient(135deg,#14532d,#0e3325);color:var(--ink);border-color:var(--gold)}
+.view{display:none;animation:fade .25s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.kpi small{color:var(--muted);display:block;margin-bottom:7px;font-weight:650}
+.kpi b{font-size:1.75rem}.kpi .sub{color:var(--muted);font-size:.85rem;margin-top:5px}
+.kpi .up{color:var(--green);font-weight:700}
+.cols2{grid-template-columns:1.15fr .85fr}.cols2r{grid-template-columns:.9fr 1.1fr}
+h2.sec{margin:26px 0 14px;font-size:1.35rem}h2.sec small{color:var(--muted);font-size:.85rem;font-weight:500}
+.card h3{margin:0 0 14px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #ffffff14}
+.row:first-of-type{border-top:none}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#1d6a4a,#0e3325);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--gold);flex:none}
+.row .grow{flex:1;min-width:0}.row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--muted)}
+.tag{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.green{color:#06281a;background:var(--green);border:none}.tag.amber{color:#2b1a02;background:var(--amber);border:none}
+.tag.red{color:#fff;background:#c0392b;border:none}.tag.gold{color:#241505;background:var(--gold);border:none}
+.alert{border:1px solid #7a5a1e;background:#3a2c0d;border-radius:14px;padding:13px 15px;color:#ffe1a8;margin-bottom:10px;line-height:1.5}
+.alert.red{border-color:#7a352c;background:#3a1712;color:#ffc4bb}
+.note{color:var(--muted);font-size:.86rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid #ffffff10;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.qtybtn{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font-weight:800}
+.stockbar{height:7px;background:#ffffff18;border-radius:99px;overflow:hidden;min-width:70px}
+.stockbar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.stockbar i.low{background:var(--amber)}.stockbar i.out{background:var(--red)}
+form.inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+label{font-size:.82rem;color:var(--muted);display:grid;gap:6px;font-weight:650}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.search{margin-bottom:14px}
+/* WhatsApp simulator */
+.phone{background:#0b141a;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:560px}
+.wa-head{background:#1f2c34;padding:13px 16px;display:flex;gap:12px;align-items:center}
+.wa-head b{display:block}.wa-head small{color:#8696a0}
+.wa-body{flex:1;padding:18px 14px;background:radial-gradient(circle at 20% 10%,#ffffff08 0 2px,transparent 3px) 0 0/46px 46px,#0b141a;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:520px}
+.msg{max-width:84%;padding:10px 13px;border-radius:13px;line-height:1.55;font-size:.94rem;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.msg.in{background:#1f2c34;align-self:flex-start;border-top-left-radius:3px}
+.msg.out{background:#005c4b;align-self:flex-end;border-top-right-radius:3px}
+.msg small{display:block;text-align:right;color:#ffffff90;font-size:.68rem;margin-top:4px}
+.msg .bill{font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.wa-foot{background:#1f2c34;padding:11px;display:flex;gap:9px;align-items:flex-end}
+.wa-foot textarea{flex:1;background:#2a3942;border:none;border-radius:22px;padding:12px 16px;resize:none;max-height:110px}
+.iconbtn{width:47px;height:47px;border-radius:50%;border:none;cursor:pointer;font-size:20px;flex:none;display:grid;place-items:center}
+.iconbtn.mic{background:#2a3942;color:#fff}.iconbtn.send{background:var(--green);color:#06281a}
+.iconbtn.listening{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-size:.86rem}
+.chip:hover{border-color:var(--gold)}
+.billbox{background:#fffdf4;color:#1c2419;border-radius:16px;padding:20px;font-family:ui-monospace,Menlo,monospace;box-shadow:var(--shadow)}
+.billbox h3{text-align:center;margin:0 0 2px;font-family:inherit}
+.billbox .c{text-align:center;color:#5b6a58;font-size:.82rem}
+.billbox hr{border:none;border-top:1px dashed #b9c4b2;margin:12px 0}
+.bill-line{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:.9rem}
+.bill-total{font-weight:800;font-size:1.05rem}
+.upi{background:#eef6ee;border:1px dashed #7aa87f;border-radius:12px;padding:12px;margin-top:12px;font-size:.8rem;word-break:break-all}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:190px;padding-top:16px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar i{width:100%;max-width:52px;background:linear-gradient(180deg,var(--gold),#b97e26);border-radius:9px 9px 3px 3px;display:block;min-height:6px}
+.bar.today i{background:linear-gradient(180deg,var(--green),var(--green2))}
+.bar small{color:var(--muted);font-size:.75rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#eafff1;color:#07301d;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:var(--shadow);z-index:99;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:30px 18px 44px;color:var(--muted);text-align:center;line-height:1.7;font-size:.9rem}
+@media(max-width:920px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.cols2,.cols2r{grid-template-columns:1fr}.nav{top:68px}.nav button{min-width:31%}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:1.35rem}.brand small{display:none}.pill.hideS{display:none}table{font-size:.85rem}.hideM{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<div class="logo">🛒</div>
+<div class="brand"><b>Kadai<span>Mate</span> AI</b><small>WhatsApp shop manager · by Tech Career Studio, Salem</small></div>
+<div class="top-right">
+<span class="pill live">● LIVE DEMO</span>
+<span class="pill hideS" id="todayPill"></span>
+<a class="btn small ghost" href="../products.html">← TCS Products</a>
+</div></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="hero-card">
+<h1>Ungal kadai, <em>WhatsApp-la</em> smart manager.</h1>
+<p>Customers order in Tamil / Tanglish voice or text — KadaiMate understands, makes the bill, tracks <b>udhaar</b>, warns on low stock and sends your daily sales &amp; profit summary. No new app for customers. No computer needed.</p>
+<div class="hero-actions">
+<button class="btn wa" data-goto="orders">💬 Try WhatsApp order</button>
+<button class="btn gold" data-goto="dashboard">📊 Open dashboard</button>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20enakku%20kadai%20irukku.%20KadaiMate%20AI%20pilot-la%20join%20panna%20details%20venum.">Join Salem pilot →</a>
+</div>
+<p class="note" style="margin-top:16px">✅ This is a real working demo — orders, bills, udhaar, stock and profit all update live and save on this device. Demo shop data only; no real payment is collected here.</p>
+</div>
+<aside class="shop-card">
+<h3>🏪 <span id="shopName"></span></h3>
+<p id="shopMeta"></p>
+<div class="shop-row"><span>WhatsApp orders today</span><b id="shopOrders">–</b></div>
+<div class="shop-row"><span>Udhaar outstanding</span><b id="shopUdhaar">–</b></div>
+<div class="shop-row"><span>Low-stock items</span><b id="shopLow">–</b></div>
+<div class="shop-row"><span>Data saved</span><b>On this device ✓</b></div>
+<div class="actions"><button class="btn small danger" id="resetDemo">↺ Reset demo data</button></div>
+</aside>
+</section>
+
+<nav class="nav" id="mainNav">
+<button data-view="dashboard" class="on">📊 Dashboard</button>
+<button data-view="orders">💬 WhatsApp Orders</button>
+<button data-view="udhaar">📒 Udhaar Ledger</button>
+<button data-view="stock">📦 Stock</button>
+<button data-view="customers">👥 Customers</button>
+<button data-view="reports">📈 Sales &amp; Profit</button>
+</nav>
+
+<section class="view on" id="view-dashboard"></section>
+<section class="view" id="view-orders"></section>
+<section class="view" id="view-udhaar"></section>
+<section class="view" id="view-stock"></section>
+<section class="view" id="view-customers"></section>
+<section class="view" id="view-reports"></section>
+</main>
+
+<footer>
+<b style="color:var(--ink)">KadaiMate AI</b> — an original product by <a href="../">Tech Career Studio</a>, Salem · Call / WhatsApp <a href="tel:+919047070597">90470 70597</a><br>
+Live working demo with sample shop data saved only in your browser. UPI links shown are demo placeholders — no real money moves in this demo.<br>
+Want KadaiMate for your shop? <a target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20KadaiMate%20AI%20en%20kadaikku%20venum.%20Details%20sollunga.">Chat on WhatsApp →</a>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ KadaiMate AI — working demo engine ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const fmtQty=(q,u)=>{const n=Math.round(q*100)/100;return n+" "+u};
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+
+function seed(){
+  const P=(id,name,ta,emoji,price,cost,stock,unit,low,aliases)=>({id,name,ta,emoji,price,cost,stock,unit,low,aliases});
+  const products=[
+    P("rice","Rice (Ponni)","அரிசி","🍚",62,54,48,"kg",10,["rice","arisi","அரிசி","ponni"]),
+    P("milk","Milk","பால்","🥛",28,24,22,"litre",8,["milk","paal","பால்"]),
+    P("sugar","Sugar","சர்க்கரை","🍬",46,40,14,"kg",5,["sugar","sakkarai","சர்க்கரை","cheeni"]),
+    P("oil","Sunflower Oil","எண்ணெய்","🫙",145,128,9,"litre",6,["oil","ennai","எண்ணெய்","sunflower"]),
+    P("dal","Toor Dal","பருப்பு","🫘",158,138,7,"kg",5,["dal","paruppu","பருப்பு","toor"]),
+    P("atta","Atta","கோதுமை மாவு","🌾",52,44,26,"kg",8,["atta","godhumai","கோதுமை"]),
+    P("egg","Eggs","முட்டை","🥚",7,5.5,84,"pc",30,["egg","eggs","muttai","முட்டை"]),
+    P("banana","Banana","வாழைப்பழம்","🍌",60,45,6,"dozen",4,["banana","vazhai","vaazhai","வாழை","pazham"]),
+    P("tomato","Tomato","தக்காளி","🍅",34,25,11,"kg",6,["tomato","thakkali","தக்காளி"]),
+    P("onion","Onion","வெங்காயம்","🧅",38,29,16,"kg",8,["onion","vengayam","வெங்காயம்"]),
+    P("potato","Potato","உருளைக்கிழங்கு","🥔",36,27,13,"kg",6,["potato","urulai","உருளை"]),
+    P("tea","Tea Powder","தேயிலை","🍵",240,205,1.5,"kg",2,["tea","thool","தேயிலை","chai"]),
+    P("coffee","Coffee Powder","காபி","☕",420,360,2,"kg",1.5,["coffee","kaapi","காபி"]),
+    P("soap","Bathing Soap","சோப்பு","🧼",38,30,40,"pc",12,["soap","sopu","சோப்பு"]),
+    P("biscuit","Biscuits","பிஸ்கட்","🍪",20,15,3,"packet",10,["biscuit","biscuits","பிஸ்கட்"]),
+    P("salt","Salt","உப்பு","🧂",24,18,18,"kg",5,["salt","uppu","உப்பு"]),
+  ];
+  const customers=[
+    {id:"c1",name:"Meena Akka",phone:"98430 11223",area:"Om Sakthi Nagar"},
+    {id:"c2",name:"Rajendran Anna",phone:"94432 44556",area:"Boominaickenpatti"},
+    {id:"c3",name:"Priya Madam",phone:"97890 77889",area:"Alagapuram"},
+    {id:"c4",name:"Kumar (Tea Stall)",phone:"96290 33445",area:"Main Road"},
+    {id:"c5",name:"Selvi Amma",phone:"98945 66778",area:"Om Sakthi Nagar"},
+  ];
+  const now=Date.now(),h=3600e3;
+  const mk=(id,cid,items,hrs,pay,status)=>{const its=items.map(([pid,qty])=>{const p=products.find(x=>x.id===pid);return{pid,qty,price:p.price,cost:p.cost}});
+    return{id,customerId:cid,items:its,total:its.reduce((s,i)=>s+i.qty*i.price,0),profit:its.reduce((s,i)=>s+i.qty*(i.price-i.cost),0),time:now-hrs*h,pay,status}};
+  const orders=[
+    mk("o1","c1",[["rice",2],["milk",1],["sugar",0.5]],4.5,"UPI","Delivered"),
+    mk("o2","c4",[["tea",0.5],["sugar",2],["milk",3]],3.2,"Cash","Delivered"),
+    mk("o3","c3",[["egg",12],["banana",1],["tomato",1]],1.6,"UPI","Delivered"),
+    mk("o4","c2",[["oil",1],["dal",1],["onion",2]],0.7,"Udhaar","Packed"),
+  ];
+  const d=86400e3;
+  const udhaar=[
+    {id:"u1",customerId:"c2",amount:486,note:"Oil + dal + onion (today order)",date:now,due:now+7*d,paid:0},
+    {id:"u2",customerId:"c5",amount:640,note:"Monthly provisions",date:now-12*d,due:now-2*d,paid:200},
+    {id:"u3",customerId:"c4",amount:315,note:"Tea stall weekly",date:now-5*d,due:now+2*d,paid:0},
+    {id:"u4",customerId:"c1",amount:180,note:"Rice + milk",date:now-20*d,due:now-13*d,paid:180},
+  ];
+  const days=["Mon","Tue","Wed","Thu","Fri","Sat"];
+  const history=days.map((day,i)=>({day,sales:[2840,3120,2690,3480,4210,4960][i],profit:[512,574,468,636,782,905][i],orders:[21,24,19,27,33,38][i]}));
+  return{shop:{name:"Sri Murugan Stores",area:"Om Sakthi Nagar, Salem",phone:"90470 70597",upi:"srimurugan-stores@okhdfcbank"},
+    products,customers,orders,udhaar,history,
+    chat:[{from:"in",text:"Vanakkam anna 🙏 2 kg arisi, 1 litre paal, arai kg sakkarai anupunga",time:now-4.5*h},
+          {from:"out",text:"Sari Meena Akka ✅ Bill ready — total ₹175. Delivery 30 mins-la varum.",time:now-4.45*h}],
+    activity:[{text:"📦 Order #o4 packed for Rajendran Anna (udhaar)",time:now-0.7*h},
+              {text:"⚠️ Biscuits stock low — 3 packets left",time:now-1.2*h},
+              {text:"💰 UPI payment received ₹164 from Priya Madam",time:now-1.6*h}],
+    seq:100};
+}
+const KEY="kadaimate-v1";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+save();
+const prod=id=>S.products.find(p=>p.id===id);
+const cust=id=>S.customers.find(c=>c.id===id)||{name:"Walk-in customer",phone:"",area:""};
+const udhaarBalance=cid=>S.udhaar.filter(u=>u.customerId===cid).reduce((s,u)=>s+(u.amount-u.paid),0);
+const totalUdhaar=()=>S.customers.reduce((s,c)=>s+udhaarBalance(c.id),0);
+const lowStock=()=>S.products.filter(p=>p.stock<=p.low);
+const todayOrders=()=>S.orders.filter(o=>new Date(o.time).toDateString()===new Date().toDateString());
+const todaySales=()=>todayOrders().reduce((s,o)=>s+o.total,0);
+const todayProfit=()=>todayOrders().reduce((s,o)=>s+o.profit,0);
+function log(text){S.activity.unshift({text,time:Date.now()});S.activity=S.activity.slice(0,30)}
+const timeStr=t=>new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+const dateStr=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+
+/* ---- Tanglish / Tamil / English order parser ---- */
+const NUMWORDS={oru:1,ondru:1,rendu:2,irandu:2,moonu:3,moonru:3,naalu:4,naangu:4,anju:5,ainthu:5,aaru:6,ezhu:7,ettu:8,onbadhu:9,pathu:10,arai:0.5,kaal:0.25,mukkaal:0.75,half:0.5,quarter:0.25,one:1,two:2,three:3,four:4,five:5,six:6};
+function parseOrder(text){
+  const clean=" "+text.toLowerCase().replace(/[.,!?;:]/g," , ")+" ";
+  const segments=clean.split(/,|\band\b|\baprom\b|\bplus\b|\+|\bmattrum\b/).map(s=>s.trim()).filter(Boolean);
+  const found=[],unknown=[];
+  for(const seg of segments){
+    let best=null;
+    for(const p of S.products)for(const a of p.aliases){
+      if(seg.includes(a.toLowerCase())&&(!best||a.length>best.alias.length))best={p,alias:a};
+    }
+    if(!best){if(seg.length>2)unknown.push(seg);continue}
+    let qty=null;
+    const num=seg.match(/(\d+(?:\.\d+)?)/);if(num)qty=parseFloat(num[1]);
+    if(qty===null)for(const[w,v]of Object.entries(NUMWORDS))if(new RegExp("\\b"+w+"\\b").test(seg)){qty=v;break}
+    if(qty===null)qty=1;
+    // unit conversion
+    if(/(^|[^a-z])g\b|\bgrams?\b|\bgm\b/.test(seg)&&best.p.unit==="kg")qty=qty/1000;
+    if(/(^|[^a-z])ml\b/.test(seg)&&best.p.unit==="litre")qty=qty/1000;
+    if(/dozen/.test(seg)&&best.p.unit==="pc")qty=qty*12;
+    if(/dozen/.test(seg)&&best.p.unit==="dozen")qty=qty;
+    qty=Math.round(qty*1000)/1000;
+    const ex=found.find(f=>f.pid===best.p.id);
+    if(ex)ex.qty=Math.round((ex.qty+qty)*1000)/1000;
+    else found.push({pid:best.p.id,qty,price:best.p.price,cost:best.p.cost});
+  }
+  return{items:found,unknown};
+}
+function billText(order,customer){
+  const lines=order.items.map(i=>{const p=prod(i.pid);return `${p.emoji} ${p.name} — ${fmtQty(i.qty,p.unit)} × ${inr(i.price)} = ${inr(i.qty*i.price)}`});
+  return `🧾 ${S.shop.name}\n${S.shop.area}\nCustomer: ${customer.name}\n${"—".repeat(24)}\n${lines.join("\n")}\n${"—".repeat(24)}\nTOTAL: ${inr(order.total)}\nPayment: ${order.pay}\nNandri! 🙏 KadaiMate AI`;
+}
+function upiLink(order){
+  return `upi://pay?pa=${encodeURIComponent(S.shop.upi)}&pn=${encodeURIComponent(S.shop.name)}&am=${order.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent("KadaiMate bill "+order.id)}`;
+}
+
+/* ---- Renderers ---- */
+let currentBill=null, chatCustomer="c1";
+function renderHeader(){
+  $("#todayPill").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  $("#shopName").textContent=S.shop.name;
+  $("#shopMeta").textContent=S.shop.area+" · WhatsApp "+S.shop.phone+" · Open 7 AM – 10 PM";
+  $("#shopOrders").textContent=todayOrders().length;
+  $("#shopUdhaar").textContent=inr(totalUdhaar());
+  $("#shopLow").textContent=lowStock().length+" items";
+}
+function orderRow(o){
+  const c=cust(o.customerId);
+  const items=o.items.map(i=>prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ");
+  const tag=o.status==="Delivered"?"green":o.status==="Packed"?"amber":"gold";
+  return `<div class="row"><div class="avatar">${esc(c.name[0]||"?")}</div>
+  <div class="grow"><b>${esc(c.name)} · ${inr(o.total)}</b><small>${esc(items)} · ${timeStr(o.time)} · ${esc(o.pay)}</small></div>
+  <span class="tag ${tag}">${esc(o.status)}</span>
+  ${o.status!=="Delivered"?`<button class="btn small" data-deliver="${o.id}">Deliver ✓</button>`:""}</div>`;
+}
+function renderDashboard(){
+  const low=lowStock(),overdue=S.udhaar.filter(u=>u.amount>u.paid&&u.due<Date.now());
+  $("#view-dashboard").innerHTML=`
+  <div class="grid kpis">
+    <div class="card kpi"><small>💰 Today's sales</small><b>${inr(todaySales())}</b><div class="sub"><span class="up">▲ live</span> · ${todayOrders().length} orders</div></div>
+    <div class="card kpi"><small>📈 Today's profit (est.)</small><b>${inr(todayProfit())}</b><div class="sub">Margin ${todaySales()?Math.round(todayProfit()/todaySales()*100):0}%</div></div>
+    <div class="card kpi"><small>📒 Udhaar outstanding</small><b>${inr(totalUdhaar())}</b><div class="sub">${overdue.length} overdue · tap Udhaar tab</div></div>
+    <div class="card kpi"><small>📦 Low-stock alerts</small><b>${low.length}</b><div class="sub">${low.slice(0,2).map(p=>esc(p.name)).join(", ")||"All good ✓"}</div></div>
+  </div>
+  <h2 class="sec">Shop pulse <small>— ellame oru paarvaiyil</small></h2>
+  <div class="grid cols2">
+    <div class="card"><h3>🧾 Recent orders</h3>${[...S.orders].sort((a,b)=>b.time-a.time).slice(0,5).map(orderRow).join("")||'<p class="note">No orders yet. WhatsApp tab-la order try pannunga!</p>'}
+      <div class="actions"><button class="btn wa small" data-goto="orders">💬 New WhatsApp order</button><button class="btn small" data-goto="reports">📈 Full report</button></div></div>
+    <div>
+      ${low.length?`<div class="alert">⚠️ <b>Stock alert:</b> ${low.map(p=>`${esc(p.name)} (${fmtQty(p.stock,p.unit)} left)`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="stock">Reorder list paaru →</button></div></div>`:""}
+      ${overdue.length?`<div class="alert red">📒 <b>Udhaar overdue:</b> ${overdue.map(u=>`${esc(cust(u.customerId).name)} ${inr(u.amount-u.paid)}`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="udhaar">Polite reminder anupu →</button></div></div>`:""}
+      <div class="card"><h3>🔔 Recent activity</h3>${S.activity.slice(0,6).map(a=>`<div class="row"><div class="grow"><b style="white-space:normal;font-weight:600">${esc(a.text)}</b><small>${dateStr(a.time)} · ${timeStr(a.time)}</small></div></div>`).join("")}</div>
+    </div>
+  </div>`;
+}
+function chatHTML(){
+  return S.chat.map(m=>`<div class="msg ${m.from}">${esc(m.text)}<small>${timeStr(m.time)}${m.from==="out"?" ✓✓":""}</small></div>`).join("");
+}
+function renderOrders(){
+  const c=cust(chatCustomer);
+  $("#view-orders").innerHTML=`
+  <h2 class="sec" style="margin-top:0">💬 WhatsApp order simulator <small>— customer Tamil/Tanglish-la order panna, KadaiMate bill ready pannum</small></h2>
+  <div class="grid cols2r">
+    <div>
+      <label style="margin-bottom:10px">Customer (yaar order pandraanga?)
+        <select id="chatCustomer">${S.customers.map(x=>`<option value="${x.id}" ${x.id===chatCustomer?"selected":""}>${esc(x.name)} — ${esc(x.area)}</option>`).join("")}</select></label>
+      <div class="phone">
+        <div class="wa-head"><div class="avatar">${esc(c.name[0])}</div><div><b>${esc(c.name)}</b><small>online · WhatsApp order</small></div>
+        <span class="tag green" style="margin-left:auto">KadaiMate AI</span></div>
+        <div class="wa-body" id="waBody">${chatHTML()}</div>
+        <div class="wa-foot">
+          <button class="iconbtn mic" id="micBtn" title="Voice order (Tamil)">🎙️</button>
+          <textarea id="waInput" rows="1" placeholder="Order type pannunga… eg: rendu kg arisi, 1 litre paal"></textarea>
+          <button class="iconbtn send" id="waSend" title="Send order">➤</button>
+        </div>
+      </div>
+      <div class="chips">
+        ${["2 kg arisi, 1 litre paal, arai kg sakkarai","rendu dozen muttai, 1 dozen vazhai pazham","500g paruppu, 1 litre ennai, 2 kg vengayam","oru kg thakkali, kaal kg tea thool, 2 packet biscuit","அரிசி 3 kg, பால் 2 litre, முட்டை 6"].map(q=>`<button class="chip" data-sample="${esc(q)}">${esc(q)}</button>`).join("")}
+      </div>
+      <p class="note">🎙️ Voice: mic tap panni Tamil/Tanglish pesunga (Chrome-la best). Illana type pannunga — rendu-me KadaiMate purinjikkum. Try: “rendu kg arisi”, “arai kg sakkarai”, “500g paruppu”.</p>
+    </div>
+    <div id="billPanel">${currentBill?billHTML(currentBill):`<div class="card"><h3>🧾 Bill inga varum</h3><p class="note">Left side-la customer order anupina, KadaiMate items purinjittu bill, profit, stock check ellame inga kaattum. Apram neenga <b>Confirm order</b>, <b>Udhaar-la podu</b>, illa <b>WhatsApp bill anupu</b> panna mudiyum.</p>
+    <div class="alert">💡 Demo note: UPI link oru placeholder dhaan — indha demo-la real payment nadakkaadhu. Pilot shops-ku unga real UPI ID connect panniduvom.</div></div>`}</div>
+  </div>`;
+  const b=$("#waBody");if(b)b.scrollTop=b.scrollHeight;
+}
+function billHTML(o){
+  const c=cust(o.customerId);
+  const stockWarn=o.items.filter(i=>prod(i.pid).stock<i.qty);
+  return `<div class="billbox"><h3>🧾 ${esc(S.shop.name)}</h3><div class="c">${esc(S.shop.area)} · ${dateStr(o.time)} ${timeStr(o.time)}</div>
+  <div class="c">Customer: ${esc(c.name)} · Bill #${esc(o.id)}</div><hr>
+  ${o.items.map(i=>{const p=prod(i.pid);return `<div class="bill-line"><span>${p.emoji} ${esc(p.name)} ${fmtQty(i.qty,p.unit)} × ${inr(i.price)}</span><b>${inr(i.qty*i.price)}</b></div>`}).join("")}
+  <hr><div class="bill-line bill-total"><span>TOTAL</span><span>${inr(o.total)}</span></div>
+  <div class="bill-line"><span>Shop profit (est.)</span><span>${inr(o.profit)}</span></div>
+  ${stockWarn.length?`<div class="alert red" style="margin-top:12px">⚠️ Stock pathaadhu: ${stockWarn.map(i=>esc(prod(i.pid).name)+" ("+fmtQty(prod(i.pid).stock,prod(i.pid).unit)+" dhaan irukku)").join(", ")}</div>`:""}
+  <div class="upi"><b>UPI payment link (demo placeholder):</b><br>${esc(upiLink(o))}<br><span style="color:#5b6a58">No real payment in demo. Pilot-la unga shop UPI ID varum.</span></div>
+  </div>
+  <div class="actions">
+    <button class="btn wa" data-confirm="UPI">✅ Confirm · UPI</button>
+    <button class="btn gold" data-confirm="Cash">💵 Confirm · Cash</button>
+    <button class="btn" data-confirm="Udhaar">📒 Udhaar-la podu</button>
+  </div>
+  <div class="actions">
+    <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(billText(o,c)+"\nUPI (demo): "+upiLink(o))}">💬 WhatsApp bill anupu</a>
+    <button class="btn small ghost" id="copyBill">📋 Copy bill</button>
+    <button class="btn small ghost" id="cancelBill">✕ Cancel</button>
+  </div>`;
+}
+function submitOrder(text){
+  text=(text||"").trim();if(!text)return;
+  S.chat.push({from:"in",text,time:Date.now()});
+  const{items,unknown}=parseOrder(text);
+  if(!items.length){
+    S.chat.push({from:"out",text:"Mannichidunga 🙏 enakku puriyala. Ipdi sollunga: “2 kg arisi, 1 litre paal” — illa product peru + alavu type pannunga.",time:Date.now()});
+    save();renderOrders();return;
+  }
+  const o={id:"KM"+(++S.seq),customerId:chatCustomer,items,
+    total:items.reduce((s,i)=>s+i.qty*i.price,0),profit:items.reduce((s,i)=>s+i.qty*(i.price-i.cost),0),
+    time:Date.now(),pay:"UPI",status:"New"};
+  currentBill=o;
+  const names=items.map(i=>prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ");
+  S.chat.push({from:"out",text:`Sari ${cust(chatCustomer).name} ✅\n${names}\nTotal: ${inr(o.total)}\nBill ready! UPI / Cash / Udhaar — epdi pay pandreenga?${unknown.length?"\n(Puriyaadhadhu: "+unknown.join(", ")+" — konjam clear-aa sollunga)":""}`,time:Date.now()});
+  save();renderOrders();toast("🧾 Bill ready — "+inr(o.total));
+}
+function confirmBill(pay){
+  if(!currentBill)return;
+  const o=currentBill;o.pay=pay;o.status="Packed";
+  o.items.forEach(i=>{const p=prod(i.pid);p.stock=Math.max(0,Math.round((p.stock-i.qty)*1000)/1000)});
+  S.orders.push(o);
+  if(pay==="Udhaar")S.udhaar.push({id:"u"+(++S.seq),customerId:o.customerId,amount:o.total,note:"WhatsApp order #"+o.id,date:Date.now(),due:Date.now()+7*86400e3,paid:0});
+  log(`🧾 Order #${o.id} confirmed (${pay}) — ${cust(o.customerId).name} ${inr(o.total)}`);
+  S.chat.push({from:"out",text:pay==="Udhaar"?`Udhaar book-la potuten 📒 ${inr(o.total)} — 7 days-la settle pannidunga. Nandri! 🙏`:`Payment confirm ✅ ${inr(o.total)} (${pay}). Order pack pandren, seekiram delivery varum! 🚴`,time:Date.now()});
+  currentBill=null;save();renderAll();toast("✅ Order confirmed · stock & sales updated");
+}
+
+function renderUdhaar(){
+  const rows=S.customers.map(c=>({c,bal:udhaarBalance(c.id),
+    entries:S.udhaar.filter(u=>u.customerId===c.id&&u.amount>u.paid).sort((a,b)=>a.due-b.due)})).filter(r=>r.bal>0)
+    .sort((a,b)=>b.bal-a.bal);
+  const collected=S.udhaar.reduce((s,u)=>s+u.paid,0);
+  $("#view-udhaar").innerHTML=`
+  <h2 class="sec" style="margin-top:0">📒 Udhaar ledger <small>— notebook marandhuruvaanga, KadaiMate marakkaadhu</small></h2>
+  <div class="grid kpis" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card kpi"><small>Total outstanding</small><b>${inr(totalUdhaar())}</b><div class="sub">${rows.length} customers</div></div>
+    <div class="card kpi"><small>Collected so far</small><b>${inr(collected)}</b><div class="sub">Ledger-la record aayirukku ✓</div></div>
+    <div class="card kpi"><small>Overdue</small><b>${S.udhaar.filter(u=>u.amount>u.paid&&u.due<Date.now()).length}</b><div class="sub">Polite reminder ready</div></div>
+  </div>
+  <div class="grid cols2" style="margin-top:16px">
+  <div class="card"><h3>Balances</h3>
+  ${rows.map(({c,bal,entries})=>{const over=entries.some(u=>u.due<Date.now());
+    const msg=`Vanakkam ${c.name} 🙏 ${S.shop.name}-la unga udhaar balance ${inr(bal)} irukku. Mudinja indha vaaram settle pannidunga, romba nandri! — KadaiMate AI`;
+    return `<div class="row"><div class="avatar">${esc(c.name[0])}</div>
+    <div class="grow"><b>${esc(c.name)} · ${inr(bal)}</b><small>${entries.map(u=>esc(u.note)+" ("+inr(u.amount-u.paid)+", due "+dateStr(u.due)+")").join(" · ")}</small></div>
+    ${over?'<span class="tag red">OVERDUE</span>':''}
+    <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">💬 Remind</a>
+    <button class="btn small gold" data-pay-udhaar="${c.id}">Paid ✓</button></div>`}).join("")||'<p class="note">Udhaar ellam clear! 🎉</p>'}
+  </div>
+  <div class="card"><h3>➕ Pudhu udhaar entry</h3>
+    <form class="inline" id="udhaarForm" style="grid-template-columns:1fr">
+      <label>Customer<select name="customerId">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+      <label>Amount (₹)<input name="amount" type="number" min="1" step="any" required placeholder="500"></label>
+      <label>Note<input name="note" placeholder="Monthly provisions"></label>
+      <label>Due in (days)<input name="days" type="number" min="1" value="7"></label>
+      <button class="btn gold" type="submit">📒 Ledger-la podu</button>
+    </form>
+    <p class="note" style="margin-top:12px">“Paid ✓” tap panna andha customer-oda pazhaiya udhaar mudhal-la settle aagum. Reminder WhatsApp-la polite-aa pogum — sanda varadhu, panam varum 😄</p>
+  </div></div>`;
+}
+function renderStock(){
+  const low=lowStock();
+  const reorder=low.map(p=>`• ${p.name} — ippo ${fmtQty(p.stock,p.unit)}, order ${fmtQty(Math.max(p.low*3-p.stock,0),p.unit)}`).join("\n");
+  $("#view-stock").innerHTML=`
+  <h2 class="sec" style="margin-top:0">📦 Stock <small>— enna irukku, enna mudiyap pogudhu</small></h2>
+  ${low.length?`<div class="alert">⚠️ <b>${low.length} items low stock:</b> ${low.map(p=>esc(p.name)).join(", ")}
+    <div class="actions"><a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Reorder list — "+S.shop.name+"\n"+reorder)}">💬 Reorder list WhatsApp-la anupu</a>
+    <button class="btn small" id="copyReorder">📋 Copy reorder list</button></div></div>`:'<div class="alert" style="border-color:var(--line);background:var(--card);color:var(--ink)">✅ Stock ellam nalla irukku.</div>'}
+  <div class="card">
+    <input class="search" id="stockSearch" placeholder="🔍 Product search… (rice, paal, soap)">
+    <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="hideM">Price</th><th>Stock</th><th></th><th>Adjust</th></tr></thead>
+    <tbody id="stockBody">${stockRows("")}</tbody></table></div>
+    <form class="inline" id="productForm">
+      <label>Product name<input name="name" required placeholder="Groundnut Oil"></label>
+      <label>Price ₹<input name="price" type="number" min="0" step="any" required></label>
+      <label>Cost ₹<input name="cost" type="number" min="0" step="any" required></label>
+      <label>Stock<input name="stock" type="number" min="0" step="any" required></label>
+      <label>Unit<select name="unit"><option>kg</option><option>litre</option><option>pc</option><option>packet</option><option>dozen</option></select></label>
+      <button class="btn gold" type="submit" style="align-self:end">➕ Add product</button>
+    </form>
+  </div>`;
+  $("#stockSearch").addEventListener("input",e=>{$("#stockBody").innerHTML=stockRows(e.target.value)});
+  const cr=$("#copyReorder");if(cr)cr.onclick=()=>{navigator.clipboard?.writeText("Reorder list — "+S.shop.name+"\n"+reorder);toast("📋 Reorder list copied")};
+}
+function stockRows(q){
+  q=q.toLowerCase();
+  return S.products.filter(p=>!q||p.name.toLowerCase().includes(q)||p.aliases.join(" ").includes(q)).map(p=>{
+    const pct=Math.min(100,p.stock/Math.max(p.low*4,1)*100);
+    const cls=p.stock===0?"out":p.stock<=p.low?"low":"";
+    return `<tr><td><b>${p.emoji} ${esc(p.name)}</b><br><small style="color:var(--muted)">${esc(p.ta)} · cost ${inr(p.cost)}</small></td>
+    <td class="hideM">${inr(p.price)}/${esc(p.unit)}</td>
+    <td><b>${fmtQty(p.stock,p.unit)}</b> ${p.stock<=p.low?'<span class="tag amber">LOW</span>':""}<div class="stockbar"><i class="${cls}" style="width:${pct}%"></i></div></td>
+    <td class="hideM" style="color:var(--muted)">alert ≤ ${fmtQty(p.low,p.unit)}</td>
+    <td><button class="qtybtn" data-stock="${p.id}|-1">−</button> <button class="qtybtn" data-stock="${p.id}|1">+</button></td></tr>`}).join("")
+    ||'<tr><td colspan="5" class="note">Product kidaikala.</td></tr>';
+}
+function renderCustomers(){
+  $("#view-customers").innerHTML=`
+  <h2 class="sec" style="margin-top:0">👥 Customers <small>— yaar regular, yaar udhaar, yaarkku offer anupalam</small></h2>
+  <div class="grid cols2">
+  <div class="card"><h3>Customer list</h3>
+  ${S.customers.map(c=>{const os=S.orders.filter(o=>o.customerId===c.id);
+    const spent=os.reduce((s,o)=>s+o.total,0),bal=udhaarBalance(c.id);
+    const offer=`Vanakkam ${c.name} 🎉 ${S.shop.name}-la indha vaaram unga regular items-ku special price! WhatsApp-la order pannunga, veetukke delivery. — KadaiMate AI`;
+    return `<div class="row"><div class="avatar">${esc(c.name[0])}</div>
+    <div class="grow"><b>${esc(c.name)}</b><small>${esc(c.area)} · ${esc(c.phone)} · ${os.length} orders · spent ${inr(spent)}${bal?` · udhaar <b style="color:var(--amber)">${inr(bal)}</b>`:""}</small></div>
+    <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(offer)}">🎁 Offer</a></div>`}).join("")}
+  </div>
+  <div class="card"><h3>➕ Pudhu customer</h3>
+    <form class="inline" id="customerForm" style="grid-template-columns:1fr">
+      <label>Name<input name="name" required placeholder="Anitha Akka"></label>
+      <label>WhatsApp number<input name="phone" inputmode="tel" placeholder="98XXX XXXXX"></label>
+      <label>Area<input name="area" placeholder="Om Sakthi Nagar"></label>
+      <button class="btn gold" type="submit">👥 Add customer</button>
+    </form>
+    <p class="note" style="margin-top:12px">🎁 Offer button repeat customers-ku festival / weekly offer message ready pannum. Pilot-la unga real customer numbers-ku direct-aa pogum.</p>
+  </div></div>`;
+}
+function renderReports(){
+  const week=[...S.history,{day:"Today",sales:todaySales(),profit:todayProfit(),orders:todayOrders().length}];
+  const max=Math.max(...week.map(d=>d.sales),1);
+  const split={Cash:0,UPI:0,Udhaar:0};todayOrders().forEach(o=>split[o.pay]=(split[o.pay]||0)+o.total);
+  const top={};S.orders.forEach(o=>o.items.forEach(i=>{top[i.pid]=(top[i.pid]||0)+i.qty*i.price}));
+  const topList=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const summary=`📊 ${S.shop.name} — Daily Summary (${dateStr(Date.now())})\nSales: ${inr(todaySales())} · Profit (est.): ${inr(todayProfit())}\nOrders: ${todayOrders().length} · Udhaar outstanding: ${inr(totalUdhaar())}\nLow stock: ${lowStock().map(p=>p.name).join(", ")||"none"}\n— KadaiMate AI`;
+  $("#view-reports").innerHTML=`
+  <h2 class="sec" style="margin-top:0">📈 Sales &amp; profit <small>— daily summary WhatsApp-la unga phone-ke varum</small></h2>
+  <div class="grid kpis">
+    <div class="card kpi"><small>Today sales</small><b>${inr(todaySales())}</b><div class="sub">${todayOrders().length} orders</div></div>
+    <div class="card kpi"><small>Today profit (est.)</small><b>${inr(todayProfit())}</b><div class="sub">Cost price base-la</div></div>
+    <div class="card kpi"><small>7-day sales</small><b>${inr(week.reduce((s,d)=>s+d.sales,0))}</b><div class="sub">${week.reduce((s,d)=>s+d.orders,0)} orders</div></div>
+    <div class="card kpi"><small>7-day profit (est.)</small><b>${inr(week.reduce((s,d)=>s+d.profit,0))}</b><div class="sub">Udhaar outstanding ${inr(totalUdhaar())}</div></div>
+  </div>
+  <div class="grid cols2" style="margin-top:16px">
+    <div class="card"><h3>📊 Last 7 days sales</h3>
+      <div class="chart">${week.map(d=>`<div class="bar ${d.day==="Today"?"today":""}"><small>${inr(d.sales)}</small><i style="height:${Math.max(4,d.sales/max*130)}px"></i><small>${d.day}<br>${d.orders} orders</small></div>`).join("")}</div>
+      <p class="note">Past days demo history; “Today” unga demo orders-la irundhu live-aa update aagum.</p></div>
+    <div>
+      <div class="card"><h3>💳 Today payment split</h3>
+      ${Object.entries(split).map(([k,v])=>`<div class="row"><div class="grow"><b>${k}</b></div><b>${inr(v)}</b></div>`).join("")}
+      <h3 style="margin-top:20px">🏆 Top products (demo orders)</h3>
+      ${topList.map(([pid,v])=>`<div class="row"><div class="grow"><b>${prod(pid).emoji} ${esc(prod(pid).name)}</b></div><b>${inr(v)}</b></div>`).join("")||'<p class="note">Innum orders illa.</p>'}
+      </div>
+      <div class="card" style="margin-top:16px"><h3>📲 Daily summary message</h3>
+      <div class="msg out" style="max-width:100%">${esc(summary)}</div>
+      <div class="actions"><a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary)}">💬 WhatsApp-la anupu</a>
+      <button class="btn small" id="copySummary">📋 Copy summary</button></div></div>
+    </div>
+  </div>`;
+  $("#copySummary").onclick=()=>{navigator.clipboard?.writeText(summary);toast("📋 Daily summary copied")};
+}
+function renderAll(){renderHeader();renderDashboard();renderOrders();renderUdhaar();renderStock();renderCustomers();renderReports()}
+function showView(v){
+  $$("#mainNav button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
+  window.scrollTo({top:document.querySelector(".nav").offsetTop-80,behavior:"smooth"});
+}
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("#mainNav button");if(nav)return showView(nav.dataset.view);
+  const go=e.target.closest("[data-goto]");if(go)return showView(go.dataset.goto);
+  const sample=e.target.closest("[data-sample]");if(sample)return submitOrder(sample.dataset.sample);
+  const conf=e.target.closest("[data-confirm]");if(conf)return confirmBill(conf.dataset.confirm);
+  const del=e.target.closest("[data-deliver]");
+  if(del){const o=S.orders.find(x=>x.id===del.dataset.deliver);o.status="Delivered";log(`🚴 Order #${o.id} delivered — ${cust(o.customerId).name}`);save();renderAll();toast("🚴 Delivered ✓");return}
+  const pay=e.target.closest("[data-pay-udhaar]");
+  if(pay){const cid=pay.dataset.payUdhaar;let bal=udhaarBalance(cid);
+    const amt=prompt(cust(cid).name+" evlo pay pannaanga? (Balance "+inr(bal)+")",bal);
+    if(amt===null)return;let left=Math.min(parseFloat(amt)||0,bal);
+    if(left<=0)return toast("Amount sariya podunga");
+    for(const u of S.udhaar.filter(u=>u.customerId===cid&&u.amount>u.paid).sort((a,b)=>a.date-b.date)){
+      const take=Math.min(left,u.amount-u.paid);u.paid+=take;left-=take;if(!left)break}
+    log(`💰 Udhaar collected ${inr(parseFloat(amt))} from ${cust(cid).name}`);save();renderAll();toast("💰 Udhaar payment recorded ✓");return}
+  const st=e.target.closest("[data-stock]");
+  if(st){const[id,delta]=st.dataset.stock.split("|");const p=prod(id);
+    const step=p.unit==="pc"||p.unit==="packet"?1:0.5;
+    p.stock=Math.max(0,Math.round((p.stock+Number(delta)*step)*1000)/1000);save();renderAll();return}
+  if(e.target.id==="waSend")return submitOrder($("#waInput").value);
+  if(e.target.id==="copyBill"&&currentBill){navigator.clipboard?.writeText(billText(currentBill,cust(currentBill.customerId)));toast("📋 Bill copied");return}
+  if(e.target.id==="cancelBill"){currentBill=null;renderOrders();toast("Bill cancelled");return}
+  if(e.target.id==="micBtn")return voiceOrder();
+  if(e.target.id==="resetDemo"){if(confirm("Demo data reset pannava? Unga demo orders/entries ellam poirum.")){S=seed();currentBill=null;save();renderAll();toast("↺ Demo reset aayiduchu")}return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="chatCustomer"){chatCustomer=e.target.value;renderOrders()}});
+document.addEventListener("keydown",e=>{
+  if(e.target.id==="waInput"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitOrder(e.target.value)}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  if(e.target.id==="udhaarForm"){
+    S.udhaar.push({id:"u"+(++S.seq),customerId:f.get("customerId"),amount:parseFloat(f.get("amount")),note:f.get("note")||"Udhaar",date:Date.now(),due:Date.now()+parseFloat(f.get("days")||7)*86400e3,paid:0});
+    log(`📒 Udhaar ${inr(parseFloat(f.get("amount")))} — ${cust(f.get("customerId")).name}`);save();renderAll();toast("📒 Udhaar ledger-la potuten");
+  }
+  if(e.target.id==="productForm"){
+    const name=String(f.get("name")).trim();
+    S.products.push({id:"p"+(++S.seq),name,ta:name,emoji:"🛍️",price:parseFloat(f.get("price")),cost:parseFloat(f.get("cost")),stock:parseFloat(f.get("stock")),unit:f.get("unit"),low:5,aliases:[name.toLowerCase()]});
+    save();renderAll();toast("🛍️ Product added");
+  }
+  if(e.target.id==="customerForm"){
+    S.customers.push({id:"c"+(++S.seq),name:String(f.get("name")).trim(),phone:String(f.get("phone")||""),area:String(f.get("area")||"Salem")});
+    save();renderAll();toast("👥 Customer added");
+  }
+});
+function voiceOrder(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("🎙️ Indha browser-la voice illa — Chrome-la try pannunga, illa type pannunga");return}
+  const btn=$("#micBtn");btn.classList.add("listening");btn.textContent="🔴";
+  const rec=new SR();rec.lang="ta-IN";rec.interimResults=false;
+  rec.onresult=ev=>{const t=ev.results[0][0].transcript;$("#waInput").value=t;submitOrder(t)};
+  rec.onerror=()=>toast("🎙️ Voice puriyala — marupadiyum pesunga illa type pannunga");
+  rec.onend=()=>{btn.classList.remove("listening");btn.textContent="🎙️"};
+  try{rec.start();toast("🎙️ Pesunga… “rendu kg arisi, oru litre paal”")}catch(err){btn.classList.remove("listening")}
+}
+renderAll();
+</script>
+</body>
+</html>
