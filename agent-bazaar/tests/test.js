@@ -99,6 +99,14 @@ ok('no fake real payment claim', app.includes('no real money'));
 ok('no creator-earnings claim', !app.includes('70%'));
 ok('idea agreement checkbox', app.includes('fAgree'));
 ok('bottom nav', html.includes('bottomnav'));
+/* Sunlit Souk redesign */
+ok('serif display font', html.includes('Fraunces') && css.includes('--serif'));
+ok('side rail menu', html.includes('railnav') && css.includes('.railnav'));
+ok('ticker', html.includes('tickerTrack'));
+ok('poster cards', app.includes('card-art') && css.includes('.card-art'));
+ok('spotlight stack', app.includes('spotlight') && css.includes('.spot-card'));
+ok('awning stripes', app.includes('awning') && css.includes('repeating-linear-gradient'));
+ok('light paper theme', css.includes('--paper:#f7f0e1'));
 ok('language selector', html.includes('langSelect'));
 ok('country selector', html.includes('countrySelect'));
 ok('responsive grid', css.includes('auto-fill'));

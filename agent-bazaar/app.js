@@ -104,12 +104,16 @@ function cardHTML(a){
   const fav = state.favorites.includes(a.id);
   return `<article class="card" data-open="${a.id}" role="button" tabindex="0" aria-label="${esc(a.name)}">
     <button class="fav-btn ${fav?'on':''}" data-fav="${a.id}" aria-label="Favorite ${esc(a.name)}">${fav?'♥':'♡'}</button>
-    <div class="avatar" style="background:${a.grad}">${a.icon}</div>
-    <h3>${esc(a.name)} <span class="badge">ORIGINAL</span></h3>
-    <p class="tag">${esc(a.tagline)}</p>
-    <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>${fmtNum(a.uses)} uses</span></div>
-    <div class="meta" style="margin-top:4px"><span>Agent Bazaar Original</span><span>${esc(a.country)}</span></div>
-    <div class="price-row">${priceHTML(a)}<span class="badge">${esc(a.category)}</span></div>
+    <div class="card-art" style="background:${a.grad}">
+      <span class="stamp">ORIGINAL</span><span class="art-icon">${a.icon}</span>
+    </div>
+    <div class="card-body">
+      <h3>${esc(a.name)}</h3>
+      <p class="tag">${esc(a.tagline)}</p>
+      <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>${fmtNum(a.uses)} uses</span></div>
+      <div class="meta" style="margin-top:4px"><span>Agent Bazaar Original</span><span>${esc(a.country)}</span></div>
+      <div class="price-row">${priceHTML(a)}<span class="badge">${esc(a.category)}</span></div>
+    </div>
   </article>`;
 }
 
@@ -119,13 +123,22 @@ function viewHome(){
   const totalUses = allAgents().reduce((s,a)=>s+a.uses,0);
   return `<div class="view">
     <section class="hero">
+      <div class="awning" aria-hidden="true"></div>
+      <div class="hero-grid"><div>
       <span class="kicker"><i></i>${t('heroK')}</span>
       <h1>${t('heroH')}</h1>
       <p>${t('heroP')}</p>
       <div class="hero-cta">
         <button class="btn btn-primary" data-nav="create">+ ${t('ctaCreate')}</button>
-        <a class="btn btn-ghost" href="#store">${t('ctaBrowse')}</a>
-      </div>
+        <a class="btn btn-ghost" href="#store">${t('ctaBrowse')} ↓</a>
+      </div></div>
+      <div class="spotlight" aria-label="Featured agents">
+        ${[...allAgents()].sort((x,y)=>y.uses-x.uses).slice(0,3).map(x=>`
+        <article class="spot-card" data-open="${x.id}" role="button" tabindex="0" aria-label="${esc(x.name)}">
+          <div class="spot-art" style="background:${x.grad}">${x.icon}</div>
+          <div class="spot-body"><b>${esc(x.name)}</b><small>${esc(x.tagline)}</small></div>
+        </article>`).join('')}
+      </div></div>
       <div class="stats">
         <div class="stat"><b>${allAgents().length}</b><span>Agents live</span></div>
         <div class="stat"><b>${fmtNum(totalUses)}</b><span>Total uses</span></div>
@@ -133,7 +146,7 @@ function viewHome(){
         <div class="stat"><b>32</b><span>Languages</span></div>
       </div>
       <div class="searchbar">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#123332" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchInput" type="search" placeholder="${t('searchPh')}" value="${esc(state.query)}" aria-label="Search agents">
       </div>
       <div class="chips" role="tablist" aria-label="Categories">
@@ -585,8 +598,11 @@ function bindDynamic(root){
     save(); render();
     toast(`${C.country(state.country).flag} Prices now in ${C.country(state.country).currency}`);
   };
-  document.querySelectorAll('.topbar [data-nav], .bottomnav [data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
+  document.querySelectorAll('.topbar [data-nav], .bottomnav [data-nav], .railnav [data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
   $('#walletChip').onclick=()=>nav('pricing');
+  const tick = '42 platform-owned agents ✦ All languages ✦ Tanglish welcome ✦ Fair price every country ✦ 3 free agents ✦ ';
+  const tt = document.getElementById('tickerTrack');
+  if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
