@@ -6,6 +6,7 @@
 <title>KadaiMate AI — Smart Shop App</title>
 <meta name="description" content="KadaiMate AI by Tech Career Studio: WhatsApp orders in Tamil/Tanglish, auto bill, udhaar ledger, stock alerts and daily sales & profit summary for India's small shops. Live working demo.">
 <meta name="theme-color" content="#07271c">
+<meta name="app-version" content="auth15">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark light">
 <link rel="dns-prefetch" href="https://wa.me">
@@ -354,6 +355,29 @@ input,select,textarea{font-size:16px;min-height:48px}
  .msg{max-width:90%}
  .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:1.28rem}
 }
+/* ===== Audit auth15: mobile 320-430 no-overflow ===== */
+html,body{overflow-x:clip}
+img{max-width:100%}
+.msg{overflow-wrap:anywhere}
+.toast{overflow-wrap:anywhere}
+.wa-foot textarea,.chat-foot input,.voicebox input{min-width:0}
+.voicebox{flex-wrap:wrap}
+.today-strip div{min-width:0}.today-strip b{overflow-wrap:anywhere}
+.sticky-total>span{min-width:0}
+.fab{max-width:calc(100vw - 28px)}
+@media(max-width:1023px){.chat-panel{height:min(560px,calc(100dvh - 250px))}}
+@media(max-width:640px){
+ .row{flex-wrap:wrap}.row .grow{flex:1 1 140px}
+ .cart-line{flex-wrap:wrap}.cart-line .grow{min-width:110px}
+ .ai-hero{padding:18px}
+ .shop-row b{text-align:right;overflow-wrap:anywhere}
+}
+@media(max-width:640px){.pro-grid>*{grid-column:auto!important}}
+@media(max-width:480px){
+ .pill.live{display:none}
+ .top-right a[href="../products.html"]{display:none}
+ .brand b{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -379,6 +403,7 @@ input,select,textarea{font-size:16px;min-height:48px}
   <button class="need" data-goto="stock"><span class="ic" style="background:#e3f2fd">📦</span><b>Stock</b><span>Low stock alert, reorder list</span><span class="go">Stock paaru →</span></button>
   <button class="need" data-goto="reports"><span class="ic" style="background:#e7f6ec">📈</span><b>Sales & Profit</b><span>Innaiki evlo sale, evlo profit</span><span class="go">Report paaru →</span></button>
   <button class="need" data-goto="delivery"><span class="ic" style="background:#fff4d6">🚴</span><b>Delivery</b><span>Rider stage, customer update</span><span class="go">Track pannu →</span></button>
+  <button class="need" data-goto="landing"><span class="ic" style="background:#fff4d6">⏱️</span><b>₹10 Trial / Live</b><span>1 day Live Mode, UPI pay + access code</span><span class="go">Trial start →</span></button>
   <button class="need" data-goto="pro"><span class="ic" style="background:#ffe9f3">🚀</span><b>Pro Tools</b><span>GST, barcode, printer, Tally</span><span class="go">Tools open →</span></button>
  </div>
  <div class="today-strip"><div><small>Orders today</small><b id="homeOrders">–</b></div><div><small>Udhaar pending</small><b id="homeUdhaar">–</b></div><div><small>Low stock</small><b id="homeLow">–</b></div></div>
@@ -450,7 +475,7 @@ input,select,textarea{font-size:16px;min-height:48px}
 <button type="button" id="kadaimateGuest" style="padding:9px 16px;border-radius:99px;border:2px dashed #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Guest / Demo →</button>
 </div>
 <form data-aform="login">
-<label style="display:block;font-weight:800;margin:8px 0 4px">Email<input name="id" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<label style="display:block;font-weight:800;margin:8px 0 4px">Email / Phone<input name="id" type="text" inputmode="email" autocomplete="username" required placeholder="you@example.com / 9876543210" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
 <label style="display:block;font-weight:800;margin:8px 0 4px">Password<input name="pw" type="password" required placeholder="Password" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
 <button style="margin-top:12px;padding:13px 22px;border:0;border-radius:99px;background:#ffd98a;color:#2a1a02;font-weight:950;cursor:pointer">Login →</button>
 </form>
@@ -469,17 +494,18 @@ var APP="kadaimate",UK=APP+"-users",SK=APP+"-session";
 var root=document.getElementById(APP+"Auth");if(!root)return;
 var $=function(id){return document.getElementById(id)};
 var msg=function(t){$ (APP+"AuthMsg").textContent=t};
-function users(){try{return JSON.parse(localStorage.getItem(UK)||"[]")}catch(e){return[]}}
+function users(){try{var u=JSON.parse(localStorage.getItem(UK)||"[]");return Array.isArray(u)?u:[]}catch(e){return[]}}
 function saveUsers(u){localStorage.setItem(UK,JSON.stringify(u))}
-function session(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
+function session(){try{var u=JSON.parse(localStorage.getItem(SK)||"null");return u&&typeof u==="object"?u:null}catch(e){return null}}
+function escH(x){return String(x??"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function setSession(u){localStorage.setItem(SK,JSON.stringify(u));window[APP+"User"]=u;draw();document.dispatchEvent(new CustomEvent(APP+"-login",{detail:u}))}
-async function sha(x){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(x)));return Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,"0")}).join("")}
-function normPhone(p){p=String(p||"").replace(/\D/g,"");if(p.length===12&&p.indexOf("91")===0)p=p.slice(2);return p}
+async function sha(x){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(x)));return Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,"0")}).join("")}catch(e){var h1=5381,h2=52711,t=String(x);for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)+h2+c*31+i)>>>0}return "local"+h1.toString(16)+h2.toString(16)}}
+function normPhone(p){p=String(p||"").replace(/\D/g,"");if(p.length===12&&p.indexOf("91")===0)p=p.slice(2);if(p.length===11&&p.indexOf("0")===0)p=p.slice(1);return p}
 function validPhone(p){return /^[6-9][0-9]{9}$/.test(normPhone(p))}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||"").trim())}
 function draw(){
  var s=session(),st=$(APP+"AuthStatus");
- if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+s.name+"</b> · "+s.email+" · "+s.phone+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Logout</button>';
+ if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+escH(s.name)+"</b> · "+escH(s.email)+" · "+escH(s.phone)+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Logout</button>';
   $(APP+"AuthForms").style.display="none";
   $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Guest/demo continue pannalam.")};
  }else{st.textContent=s&&s.guest?"🧪 Guest / Demo mode — signup panna payment + certificate unga email-ku tied aagum.":"Login / Signup pannunga — payment, access code, certificate unga registered email-ku dhaan pogum.";
@@ -493,7 +519,7 @@ root.querySelectorAll("[data-atab]").forEach(function(b){b.onclick=function(){
 $(APP+"Guest").onclick=function(){setSession({guest:true,name:"Guest"});msg("🧪 Guest/demo entry — ellame try pannalam.")};
 root.querySelector('[data-aform="login"]').onsubmit=async function(e){e.preventDefault();
  var f=new FormData(e.target),id=String(f.get("id")).trim().toLowerCase(),pw=String(f.get("pw"));
- var u=users().find(function(x){return x.email===id});
+ var u=users().find(function(x){return x.email===id||x.phone===normPhone(id)});
  if(!u)return msg("⚠️ Account kandupudikala — signup pannunga.");
  if(u.pwHash!==await sha(u.email+"|"+pw))return msg("⚠️ Password thappu.");
  setSession({name:u.name,phone:u.phone,email:u.email});msg("✅ Welcome "+u.name+"!")};
@@ -642,7 +668,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
 const todayKey=()=>new Date().toISOString().slice(0,10);
-const fmtQty=(q,u)=>{const n=Math.round(q*100)/100;return n+" "+u};
+const fmtQty=(q,u)=>{const n=Math.round((Number(q)||0)*100)/100;return n+" "+(u||"")};
 let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
 
 function seed(){
@@ -700,11 +726,20 @@ function seed(){
     seq:100};
 }
 const KEY="kadaimate-v1";
+function sanitizeState(x){
+  const base=seed();
+  if(!x||typeof x!=="object"||Array.isArray(x))return base;
+  const out={...base,...x};
+  ["products","customers","orders","udhaar","history","chat","activity"].forEach(k=>{if(!Array.isArray(out[k]))out[k]=base[k]});
+  out.shop={...base.shop,...(x.shop&&typeof x.shop==="object"?x.shop:{})};
+  if(!Number.isFinite(out.seq))out.seq=base.seq;
+  return out;
+}
 let S;
-try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+try{S=sanitizeState(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=seed()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 save();
-const prod=id=>S.products.find(p=>p.id===id);
+const prod=id=>S.products.find(p=>p.id===id)||{id,name:String(id||"Item"),ta:"",emoji:"🛍️",price:0,cost:0,stock:0,unit:"",low:0,aliases:[]};
 const cust=id=>S.customers.find(c=>c.id===id)||{name:"Walk-in customer",phone:"",area:""};
 const udhaarBalance=cid=>S.udhaar.filter(u=>u.customerId===cid).reduce((s,u)=>s+(u.amount-u.paid),0);
 const totalUdhaar=()=>S.customers.reduce((s,c)=>s+udhaarBalance(c.id),0);
@@ -832,6 +867,7 @@ function chatHTML(){
 }
 function renderOrders(){
   const c=cust(chatCustomer);
+  const waDraft=$("#waInput")?$("#waInput").value:"";
   $("#view-orders").innerHTML=`
   <h2 class="sec" style="margin-top:0">💬 WhatsApp order simulator <small>— customer Tamil/Tanglish-la order panna, KadaiMate bill ready pannum</small></h2>
   ${currentBill?`<button type="button" class="sticky-total" data-scroll-to="billPanel" aria-label="Bill total ${inr(currentBill.total)}, bill paakka tap pannunga"><span><small>🧾 Bill total · ${esc(cust(currentBill.customerId).name)}</small><b>${inr(currentBill.total)}</b></span><span class="go">Bill paaru ↓</span></button>`:""}
@@ -845,7 +881,7 @@ function renderOrders(){
         <div class="wa-body" id="waBody">${chatHTML()}</div>
         <div class="wa-foot">
           <button class="iconbtn mic" id="micBtn" title="Voice order (Tamil)">🎙️</button>
-          <textarea id="waInput" rows="1" placeholder="Order type pannunga… eg: rendu kg arisi, 1 litre paal"></textarea>
+          <textarea id="waInput" rows="1" placeholder="Order type pannunga… eg: rendu kg arisi, 1 litre paal">${esc(waDraft)}</textarea>
           <button class="iconbtn send" id="waSend" title="Send order">➤</button>
         </div>
       </div>
@@ -943,6 +979,7 @@ function renderUdhaar(){
     <p class="note" style="margin-top:12px">“Paid ✓” tap panna andha customer-oda pazhaiya udhaar mudhal-la settle aagum. Reminder WhatsApp-la polite-aa pogum — sanda varadhu, panam varum 😄</p>
   </div></div>`;
 }
+let stockQuery="";
 function renderStock(){
   const low=lowStock();
   const reorder=low.map(p=>`• ${p.name} — ippo ${fmtQty(p.stock,p.unit)}, order ${fmtQty(Math.max(p.low*3-p.stock,0),p.unit)}`).join("\n");
@@ -952,9 +989,9 @@ function renderStock(){
     <div class="actions"><a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Reorder list — "+S.shop.name+"\n"+reorder)}">💬 Reorder list WhatsApp-la anupu</a>
     <button class="btn small" id="copyReorder">📋 Copy reorder list</button></div></div>`:'<div class="alert" style="border-color:var(--line);background:var(--card);color:var(--ink)">✅ Stock ellam nalla irukku.</div>'}
   <div class="card">
-    <input class="search" id="stockSearch" placeholder="🔍 Product search… (rice, paal, soap)">
+    <input class="search" id="stockSearch" value="${esc(stockQuery)}" placeholder="🔍 Product search… (rice, paal, soap)">
     <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="hideM">Price</th><th>Stock</th><th></th><th>Adjust</th></tr></thead>
-    <tbody id="stockBody">${stockRows("")}</tbody></table></div>
+    <tbody id="stockBody">${stockRows(stockQuery)}</tbody></table></div>
     <form class="inline" id="productForm">
       <label>Product name<input name="name" required placeholder="Groundnut Oil"></label>
       <label>Price ₹<input name="price" type="number" min="0" step="any" required></label>
@@ -964,7 +1001,7 @@ function renderStock(){
       <button class="btn gold" type="submit" style="align-self:end">➕ Add product</button>
     </form>
   </div>`;
-  $("#stockSearch").addEventListener("input",e=>{$("#stockBody").innerHTML=stockRows(e.target.value)});
+  $("#stockSearch").addEventListener("input",e=>{stockQuery=e.target.value;$("#stockBody").innerHTML=stockRows(stockQuery)});
   const cr=$("#copyReorder");if(cr)cr.onclick=()=>{navigator.clipboard?.writeText("Reorder list — "+S.shop.name+"\n"+reorder);toast("📋 Reorder list copied")};
 }
 function stockRows(q){
@@ -1055,7 +1092,7 @@ document.addEventListener("click",e=>{
     if(left<=0)return toast("Amount sariya podunga");
     for(const u of S.udhaar.filter(u=>u.customerId===cid&&u.amount>u.paid).sort((a,b)=>a.date-b.date)){
       const take=Math.min(left,u.amount-u.paid);u.paid+=take;left-=take;if(!left)break}
-    log(`💰 Udhaar collected ${inr(parseFloat(amt))} from ${cust(cid).name}`);save();renderAll();toast("💰 Udhaar payment recorded ✓");return}
+    log(`💰 Udhaar collected ${inr(Math.min(parseFloat(amt)||0,bal))} from ${cust(cid).name}`);save();renderAll();toast("💰 Udhaar payment recorded ✓");return}
   const st=e.target.closest("[data-stock]");
   if(st){const[id,delta]=st.dataset.stock.split("|");const p=prod(id);
     const step=p.unit==="pc"||p.unit==="packet"?1:0.5;
@@ -1064,7 +1101,7 @@ document.addEventListener("click",e=>{
   if(e.target.id==="copyBill"&&currentBill){navigator.clipboard?.writeText(billText(currentBill,cust(currentBill.customerId)));toast("📋 Bill copied");return}
   if(e.target.id==="cancelBill"){currentBill=null;renderOrders();toast("Bill cancelled");return}
   if(e.target.id==="micBtn")return voiceOrder();
-  if(e.target.id==="resetDemo"){if(confirm("Demo data reset pannava? Unga demo orders/entries ellam poirum.")){S=seed();currentBill=null;save();renderAll();toast("↺ Demo reset aayiduchu")}return}
+  if(e.target.id==="resetDemo"){if(confirm("Demo data reset pannava? Unga demo orders/entries ellam poirum. (Login + Live access safe-aa irukkum)")){const keepAccess=S.access,keepOnboarded=S.mega&&S.mega.onboarded;S=seed();if(keepAccess)S.access=keepAccess;if(keepOnboarded){S.mega=S.mega||{};S.mega.onboarded=true}currentBill=null;save();renderAll();toast("↺ Demo reset aayiduchu")}return}
 });
 document.addEventListener("change",e=>{if(e.target.id==="chatCustomer"){chatCustomer=e.target.value;renderOrders()}});
 document.addEventListener("keydown",e=>{
@@ -1073,21 +1110,25 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault();const f=new FormData(e.target);
   if(e.target.id==="udhaarForm"){
-    S.udhaar.push({id:"u"+(++S.seq),customerId:f.get("customerId"),amount:parseFloat(f.get("amount")),note:f.get("note")||"Udhaar",date:Date.now(),due:Date.now()+parseFloat(f.get("days")||7)*86400e3,paid:0});
-    log(`📒 Udhaar ${inr(parseFloat(f.get("amount")))} — ${cust(f.get("customerId")).name}`);save();renderAll();toast("📒 Udhaar ledger-la potuten");
+    const amt=parseFloat(f.get("amount"));if(!(amt>0)||!Number.isFinite(amt))return toast("Correct amount podunga");
+    S.udhaar.push({id:"u"+(++S.seq),customerId:f.get("customerId"),amount:amt,note:f.get("note")||"Udhaar",date:Date.now(),due:Date.now()+Math.min(365,Math.max(1,parseFloat(f.get("days"))||7))*86400e3,paid:0});
+    log(`📒 Udhaar ${inr(amt)} — ${cust(f.get("customerId")).name}`);save();renderAll();toast("📒 Udhaar ledger-la potuten");
   }
   if(e.target.id==="productForm"){
     const name=String(f.get("name")).trim();
+    if(!name||[f.get("price"),f.get("cost"),f.get("stock")].some(v=>!(parseFloat(v)>=0)))return toast("Product details correct-aa podunga");
     S.products.push({id:"p"+(++S.seq),name,ta:name,emoji:"🛍️",price:parseFloat(f.get("price")),cost:parseFloat(f.get("cost")),stock:parseFloat(f.get("stock")),unit:f.get("unit"),low:5,aliases:[name.toLowerCase()]});
     save();renderAll();toast("🛍️ Product added");
   }
   if(e.target.id==="customerForm"){
+    if(!String(f.get("name")||"").trim())return toast("Customer name podunga");
     S.customers.push({id:"c"+(++S.seq),name:String(f.get("name")).trim(),phone:String(f.get("phone")||""),area:String(f.get("area")||"Salem")});
     save();renderAll();toast("👥 Customer added");
   }
 });
 function voiceOrder(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!$("#micBtn"))return;
   if(!SR){toast("🎙️ Indha browser-la voice illa — Chrome-la try pannunga, illa type pannunga");return}
   const btn=$("#micBtn");btn.classList.add("listening");btn.textContent="🔴";
   const rec=new SR();rec.lang="ta-IN";rec.interimResults=false;
@@ -1098,10 +1139,12 @@ function voiceOrder(){
 }
 /* ===== KadaiMate AI Brain engine (real calculations from shop data) ===== */
 let shopKey=localStorage.getItem("kadaimate-shop")||"main";
+if(!["main","branch2","branch3"].includes(shopKey))shopKey="main";
 const SHOPS={main:{name:"Sri Murugan Stores",area:"Om Sakthi Nagar, Salem",mult:1},
   branch2:{name:"Sri Murugan Stores — Branch 2",area:"Alagapuram, Salem",mult:0.62},
   branch3:{name:"KadaiMate Pilot Shop — Erode",area:"Erode (pilot)",mult:1.35}};
 function save(){try{localStorage.setItem("kadaimate-v1-"+shopKey,JSON.stringify(S));if(shopKey==="main")localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(shopKey!=="main"){try{const _loaded=JSON.parse(localStorage.getItem("kadaimate-v1-"+shopKey));if(_loaded)S=sanitizeState(_loaded)}catch(e){}}
 const PERISH={milk:2,banana:3,tomato:4,egg:9,potato:12,onion:14,biscuit:21,rice:60,sugar:60,oil:45,dal:50,atta:35,tea:40,coffee:40,soap:90,salt:90};
 const BASEDEMAND={rice:6,milk:9,sugar:2.5,oil:1.6,dal:1.2,atta:3,egg:28,banana:2.2,tomato:3.4,onion:4,potato:3.2,tea:.35,coffee:.22,soap:3.5,biscuit:6,salt:1.1};
 function migrateAI(){
@@ -1228,7 +1271,7 @@ function aiAnswer(qRaw){
   const q=" "+qRaw.toLowerCase()+" ";
   const has=(...ws)=>ws.some(w=>q.includes(w));
   // ACTION: create order
-  if(has("order podu","order create","order pannu","create order","order add")||parseOrder(qRaw).items.length&&has("order")){
+  if(has("order podu","order create","order pannu","create order","order add","order seiyu")&&!has("status","track","delivery","eta")){
     const{items}=parseOrder(qRaw);
     if(items.length){
       const custMatch=S.customers.find(c=>q.includes(c.name.toLowerCase().split(" ")[0]));
@@ -1300,11 +1343,12 @@ function sendAIChat(text){
   text=(text||"").trim();if(!text)return;
   S.aiChat.push({from:"in",text});
   const ans=aiAnswer(text);
-  S.aiChat.push({from:"out",text:typeof ans==="string"?ans:(ans&&ans.text)||"Mannichidunga 🙏 marubadiyum kelunga"});
+  const txt=typeof ans==="string"?ans:(ans&&ans.text)||"Mannichidunga 🙏 marubadiyum kelunga";
+  S.aiChat.push({from:"out",text:txt});
   S.aiChat=S.aiChat.slice(-40);save();
   if(ans&&ans.refresh){renderAll();showView("ai")}else renderAI();
   const b=$("#aiChatBody");if(b)b.scrollTop=b.scrollHeight;
-  if(aiVoiceOut)speakAI(ans.text);
+  if(aiVoiceOut)speakAI(txt);
 }
 function aiChatHTML(){
   return `<div class="card" id="aiChatCard"><h3>🤖 KadaiMate AI Chatbot <span class="badge-ai">Tanglish · தமிழ் · English</span></h3>
@@ -1463,7 +1507,7 @@ function exportReport(kind){
 function switchShop(key){
   save();shopKey=key;localStorage.setItem("kadaimate-shop",key);
   let loaded=null;try{loaded=JSON.parse(localStorage.getItem("kadaimate-v1-"+key))}catch(e){}
-  if(loaded){S=loaded}else{S=seed();const m=SHOPS[key].mult;
+  if(loaded){S=sanitizeState(loaded)}else{S=seed();const m=SHOPS[key].mult;
     S.shop={...S.shop,name:SHOPS[key].name,area:SHOPS[key].area};
     S.products.forEach(p=>p.stock=r2(p.stock*m));}
   migrateAI();currentBill=null;save();renderAll();showView("ai");
@@ -1497,7 +1541,7 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("submit",e=>{
   if(e.target.id==="ocrManual"){e.preventDefault();const f=new FormData(e.target);
-    const p=prod(f.get("pid"));p.stock=r2(p.stock+parseFloat(f.get("qty")));
+    const p=prod(f.get("pid"));const oq=parseFloat(f.get("qty"));if(!(oq>0))return toast("Correct qty podunga");p.stock=r2(p.stock+oq);
     p.expiryDate=Date.now()+parseFloat(f.get("exp")||30)*86400e3;
     log(`📦 Stock add ${p.name} +${f.get("qty")} ${p.unit} (bill entry)`);save();renderAll();showView("ai");
     toast("📦 "+p.name+" stock update aayiduchu");}
@@ -1527,13 +1571,16 @@ function migrateMega(){
   if(!m.campaigns)m.campaigns=[
     {id:"cp1",name:"Weekend Fresh Offer",segment:"All customers",channel:"WhatsApp",when:"Saturday 8 AM",status:"Scheduled",msg:"Vanakkam 🙏 Weekend offer: kaai-kari + pazham 10% off. WhatsApp-la order pannunga!"},
     {id:"cp2",name:"Udhaar Gentle Reminder",segment:"Udhaar balance > ₹0",channel:"WhatsApp",when:"Monday 10 AM",status:"Draft",msg:"Vanakkam, unga udhaar balance settle panna mudiyuma? Nandri 🙏"}];
-  if(!m.posCart)m.posCart=[];
-  if(!m.deliveries)m.deliveries={};
-  if(!m.role)m.role="Owner";
+  if(!Array.isArray(m.staff))m.staff=[];
+  if(!Array.isArray(m.suppliers))m.suppliers=[];
+  if(!Array.isArray(m.campaigns))m.campaigns=[];
+  if(!Array.isArray(m.posCart))m.posCart=[];
+  if(!m.deliveries||typeof m.deliveries!=="object")m.deliveries={};
+  if(!["Owner","Manager","Cashier","Rider"].includes(m.role))m.role="Owner";
   if(m.theme==null)m.theme="dark";
   if(m.onboarded==null)m.onboarded=false;
-  if(!m.loyaltyBonus)m.loyaltyBonus={};
-  if(!m.purchaseOrders)m.purchaseOrders=[];
+  if(!m.loyaltyBonus||typeof m.loyaltyBonus!=="object")m.loyaltyBonus={};
+  if(!Array.isArray(m.purchaseOrders))m.purchaseOrders=[];
 }
 const PERMS={Owner:["POS","Discount","Udhaar","Reports","Staff","Settings"],Manager:["POS","Discount","Udhaar","Reports"],Cashier:["POS"],Rider:["Delivery"]};
 const can=p=>PERMS[M().role].includes(p)||M().role==="Owner";
@@ -1558,17 +1605,18 @@ document.title="KadaiMate AI Pro — A–Z Advanced Shop OS | Tech Career Studio
 function kpi(label,val,sub){return `<div class="card kpi tilt"><small>${label}</small><b>${val}</b><div class="sub">${sub||""}</div></div>`}
 function renderPOS(){
   const m=M(),cart=m.posCart;
+  const prevCust=$("#posCust")?.value,prevSearch=$("#posSearch")?.value||"";
   const sub=cart.reduce((s,i)=>s+i.qty*prod(i.pid).price,0);
-  const disc=can("Discount")?parseFloat($("#posDisc")?.value||0):0;
-  const gst=parseFloat($("#posGst")?.value||0);
-  const total=Math.max(0,sub*(1-disc/100)*(1+gst/100));
+  const disc=can("Discount")?Math.min(50,Math.max(0,parseFloat($("#posDisc")?.value)||0)):0;
+  const gst=Math.min(28,Math.max(0,parseFloat($("#posGst")?.value)||0));
+  const total=Math.round(Math.max(0,sub*(1-disc/100)*(1+gst/100))*100)/100;
   $("#view-pos").innerHTML=`
   <h2 class="sec">🧾 POS Billing <small>tap product → bill ready · role: ${esc(m.role)}${can("Discount")?"":" · discount locked for this role"}</small></h2>
   ${cart.length?`<button type="button" class="sticky-total" data-scroll-to="posCartCard" aria-label="Cart total ${inr(total)}, checkout panna tap pannunga"><span><small>🛒 Cart total · ${cart.reduce((s,i)=>s+i.qty,0)} items</small><b>${inr(total)}</b></span><span class="go">Checkout ↓</span></button>`:""}
   <div class="grid cols2">
    <div class="card"><h3>Products — tap to add</h3>
-    <input class="search" id="posSearch" placeholder="🔍 Search product / Tanglish name…" aria-label="Search products">
-    <div class="pos-grid" id="posGrid">${posGrid("")}</div></div>
+    <input class="search" id="posSearch" value="${esc(prevSearch)}" placeholder="🔍 Search product / Tanglish name…" aria-label="Search products">
+    <div class="pos-grid" id="posGrid">${posGrid(prevSearch.toLowerCase())}</div></div>
    <div class="card" id="posCartCard"><h3>🛒 Cart (${cart.length} items)</h3>
     ${cart.length?cart.map(i=>{const p=prod(i.pid);return `<div class="cart-line"><span style="font-size:24px">${p.emoji}</span>
       <div class="grow" style="flex:1"><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${inr(p.price)}/${p.unit}</small></div>
@@ -1577,7 +1625,7 @@ function renderPOS(){
       <b style="min-width:74px;text-align:right">${inr(i.qty*p.price)}</b></div>`}).join("")
       :`<p class="note">Cart empty. Left side product tap pannunga, illa barcode scan (pilot-la camera scan varum).</p>`}
     <form class="inline pos-form" style="grid-template-columns:1fr 1fr 1fr">
-     <label>Customer<select id="posCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ⭐${loyaltyPts(c.id)}</option>`).join("")}<option value="walkin">Walk-in customer</option></select></label>
+     <label>Customer<select id="posCust">${S.customers.map(c=>`<option value="${c.id}" ${c.id===prevCust?"selected":""}>${esc(c.name)} · ⭐${loyaltyPts(c.id)}</option>`).join("")}<option value="walkin" ${prevCust==="walkin"?"selected":""}>Walk-in customer</option></select></label>
      <label>Discount %<input id="posDisc" type="number" min="0" max="50" value="${disc}" ${can("Discount")?"":"disabled"}></label>
      <label>GST %<select id="posGst"><option value="0">0% (exempt)</option><option value="5" ${gst===5?"selected":""}>5%</option><option value="12" ${gst===12?"selected":""}>12%</option></select></label>
     </form>
@@ -1605,13 +1653,17 @@ function posGrid(q){
 }
 function posCheckout(pay){
   const m=M();if(!m.posCart.length)return toast("Cart empty da — product add pannunga");
-  const cid=$("#posCust").value,disc=can("Discount")?parseFloat($("#posDisc").value||0):0,gst=parseFloat($("#posGst").value||0);
+  const cid=$("#posCust").value;
+  if(pay==="Udhaar"&&cid==="walkin")return toast("📒 Udhaar-ku customer select pannunga — walk-in customer-ku udhaar poda mudiyaadhu");
+  const disc=can("Discount")?Math.min(50,Math.max(0,parseFloat($("#posDisc").value)||0)):0,gst=Math.min(28,Math.max(0,parseFloat($("#posGst").value)||0));
+  const sub=m.posCart.reduce((s,i)=>s+i.qty*prod(i.pid).price,0);
+  const total=Math.round(Math.max(0,sub*(1-disc/100)*(1+gst/100))*100)/100;
   const items=m.posCart.map(i=>{const p=prod(i.pid);p.stock=Math.max(0,Math.round((p.stock-i.qty)*1000)/1000);
-    return{pid:i.pid,qty:i.qty,price:Math.round(p.price*(1-disc/100)*(1+gst/100)*100)/100,cost:p.cost}});
-  const total=items.reduce((s,i)=>s+i.qty*i.price,0),profit=items.reduce((s,i)=>s+i.qty*(i.price-i.cost),0);
+    return{pid:i.pid,qty:i.qty,price:p.price,cost:p.cost}});
+  const profit=Math.round((total-items.reduce((s,i)=>s+i.qty*i.cost,0))*100)/100;
   const o={id:"o"+(++S.seq),customerId:cid,items,total,profit,time:Date.now(),pay,status:pay==="Udhaar"?"Packed":"Delivered",channel:"POS",staff:m.role};
   S.orders.unshift(o);
-  if(pay==="Udhaar"&&cid!=="walkin")S.udhaar.push({id:"u"+(++S.seq),customerId:cid,amount:Math.round(total),note:"POS bill "+o.id,date:Date.now(),due:Date.now()+7*86400e3,paid:0});
+  if(pay==="Udhaar"&&cid!=="walkin")S.udhaar.push({id:"u"+(++S.seq),customerId:cid,amount:total,note:"POS bill "+o.id,date:Date.now(),due:Date.now()+7*86400e3,paid:0});
   const st=m.staff.find(s=>s.role===m.role);if(st)st.sales+=total;
   log(`🧾 POS bill ${o.id} ${inr(total)} (${pay}) — ${cust(cid).name}`);
   m.posCart=[];save();renderAll();showView("pos");
@@ -1660,8 +1712,8 @@ function renderSuppliers(){
     <label>Terms<input name="terms" placeholder="7 days credit"></label>
     <button class="btn gold" type="submit">+ Add supplier</button></form></div>
   <div class="card"><h3>📋 AI Purchase Order draft</h3>
-   ${poItems.length?`<table><tr><th>Product</th><th>Order qty</th><th>Est. cost</th></tr>
-    ${poItems.map(x=>`<tr><td>${x.p.emoji} ${esc(x.p.name)}</td><td>${fmtQty(x.r.need,x.p.unit)}</td><td>${inr(x.r.need*x.p.cost)}</td></tr>`).join("")}</table>
+   ${poItems.length?`<div style="overflow-x:auto"><table><tr><th>Product</th><th>Order qty</th><th>Est. cost</th></tr>
+    ${poItems.map(x=>`<tr><td>${x.p.emoji} ${esc(x.p.name)}</td><td>${fmtQty(x.r.need,x.p.unit)}</td><td>${inr(x.r.need*x.p.cost)}</td></tr>`).join("")}</table></div>
     <div class="shop-row"><span>Estimated PO total</span><b>${inr(poItems.reduce((s,x)=>s+x.r.need*x.p.cost,0))}</b></div>
     <div class="actions"><button class="btn gold" id="createPO">Create purchase order</button>
     <button class="btn wa" id="poWhatsApp">💬 Send PO on WhatsApp</button></div>`
@@ -1829,7 +1881,7 @@ function drawWizard(){
 /* ---- smarter chatbot: new intents wrap aiAnswer ---- */
 if(typeof aiAnswer==="function"){
   const _ai=aiAnswer;
-  aiAnswer=function(q){
+  const _wrapped=function(q){
     migrateMega();
     const t=String(q).toLowerCase(),m=M();
     if(/delivery|deliver|rider|eta/.test(t)){
@@ -1864,13 +1916,16 @@ if(typeof aiAnswer==="function"){
       return `🧠 KadaiMate A–Z: Dashboard, WhatsApp Orders, Udhaar, Stock, Customers, Sales, AI Brain, POS Billing, Delivery, Suppliers, Team & Roles, Loyalty, Campaigns, Analytics Pro, Setup/PWA.\nKelunga: sales, stock, udhaar, forecast, delivery, supplier, loyalty, campaign, analytics — Tanglish/Tamil/English.`;
     return _ai(q);
   };
+  aiAnswer=function(q){const r=_wrapped(q);return typeof r==="string"?{text:r}:r};
 }
 
 /* ---- events ---- */
 document.addEventListener("click",e=>{
   const m=M();
   const add=e.target.closest("[data-pos-add]");
-  if(add){const ex=m.posCart.find(i=>i.pid===add.dataset.posAdd);
+  if(add){const p=prod(add.dataset.posAdd);const ex=m.posCart.find(i=>i.pid===add.dataset.posAdd);
+    if(p.stock<=0)return toast("📦 "+p.name+" stock illa — reorder pannunga");
+    if(ex&&ex.qty>=Math.ceil(p.stock))return toast("📦 "+p.name+" stock "+fmtQty(p.stock,p.unit)+" dhaan irukku");
     if(ex)ex.qty++;else m.posCart.push({pid:add.dataset.posAdd,qty:1});
     save();renderPOS();return}
   const pq=e.target.closest("[data-pos-qty]");
@@ -1957,7 +2012,7 @@ function installPWA(){
   else toast("📲 Chrome menu → Install app / Add to Home screen tap pannunga");
 }
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=auth15").catch(()=>{});
 }
 
 
@@ -1978,7 +2033,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const txt=typeof ans==="string"?ans:(ans&&ans.text)||String(ans);
     S.aiChat.push({from:"out",text:txt});S.aiChat=S.aiChat.slice(-40);save();draw();
     if(ans&&ans.refresh)renderAll();
-    try{speakAI(txt)}catch(e){}
+    try{if(typeof aiVoiceOut==="undefined"||aiVoiceOut)speakAI(txt)}catch(e){}
   }
   $("#fabChat").addEventListener("click",()=>{panel.classList.toggle("open");draw();input.focus()});
   $("#chatClose").addEventListener("click",()=>panel.classList.remove("open"));
@@ -1991,7 +2046,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const r=new SR();r.lang="ta-IN";r.interimResults=false;
     r.onresult=ev=>ask(ev.results[0][0].transcript);
     r.onerror=()=>toast("🎙️ Voice puriyala, marubadiyum try pannunga");
-    r.start();toast("🎙️ Pesunga anna…");
+    try{r.start();toast("🎙️ Pesunga anna…")}catch(e){toast("🎙️ Voice start aagala — type pannunga")}
   });
   draw();
 })();
@@ -1999,10 +2054,14 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 
 /* ===== Owner access control (local demo, email-tied license) ===== */
 (function(){
-  if(!S.access)S.access={approved:false,requests:[],licenses:[]};
+  if(!S.access||typeof S.access!=="object")S.access={approved:false,requests:[],licenses:[]};
   const A=S.access;
+  if(!Array.isArray(A.requests))A.requests=[];
+  if(!Array.isArray(A.licenses))A.licenses=[];
   const normEmail=e=>String(e||"").trim().toLowerCase();
   const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normEmail(e));
+  const normPhone10=p=>{let d=String(p||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("91"))d=d.slice(2);if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d};
+  const validPhone10=p=>/^[6-9][0-9]{9}$/.test(normPhone10(p));
   const hash=str=>{let h1=5381,h2=52711;const t=String(str);for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)+h2+c*31+i)>>>0}return (h1.toString(36).toUpperCase().padStart(6,"0").slice(0,6))};
   const hash2=str=>{let h=2166136261;const t=String(str);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(6,"0").slice(0,6)};
   /* Request code includes email hash: REQ-<email+phone hash>-<shop+email hash> */
@@ -2016,7 +2075,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   /* FamApp email auto-verification (same system as Agent Bazaar / TCS) */
   const PAY_UPI="9047070597@fam",VERIFY_EMAIL="rishijayapriya@gmail.com",ACCESS_PUBLIC_KEY={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};
   const PLAN_INR=plan=>plan.indexOf("Trial")===0?10:plan.indexOf("Pilot")===0?499:plan.indexOf("Popular")===0?999:1499;
-  if(!A.payments)A.payments=[];
+  if(!Array.isArray(A.payments))A.payments=[];
   const pendingOrderText=x=>"PAYVERIFY\nAPP: kadaimate\nORDER_ID: "+x.orderId+"\nITEM: "+x.plan+"\nAMOUNT_PAISE: "+x.amountPaise+"\nEMAIL: "+x.email+"\nUTR: "+x.utr;
   const shaHex=async x=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(x).trim().toLowerCase()));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")};
   const b64uBytes=x=>{x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";return Uint8Array.from(atob(x),c=>c.charCodeAt(0))};
@@ -2035,7 +2094,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     checkExpiry();
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
-      ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ${esc(A.key||"")}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · Ellam live features open.</div>`
+      ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ••••${esc(String(A.key||"").slice(-4))}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · Ellam live features open.</div>`
       :(A.expiredAt?`<div class="demo-banner">⏱️ <b>${esc(A.expiredPlan||"Trial")} expired</b> (${fmtWhen(A.expiredAt)}). Demo mode continue aagum — ₹10 pay panna marubadiyum 24 hours Live Mode auto-unlock aagum.</div>`
       :`<div class="demo-banner">🧪 UNLIMITED DEMO MODE — ellam modules, AI chatbot, POS, export ellame limit illaama try pannunga. <b>₹10 / 1 day trial</b> pay panna 24 hours Live Mode auto-unlock aagum.</div>`);
     const list=$("#adminList");
@@ -2063,9 +2122,9 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const f=new FormData(e.target);
     if(e.target.id==="accessReqForm"){e.preventDefault();
       const r={shop:String(f.get("shop")).trim(),owner:String(f.get("owner")).trim(),
-        phone:String(f.get("phone")).replace(/\D/g,"").slice(-10),email:normEmail(f.get("email")),
+        phone:normPhone10(f.get("phone")),email:normEmail(f.get("email")),
         area:String(f.get("area")||"").trim(),time:Date.now()};
-      if(r.phone.length!==10){toast("📱 Correct 10-digit WhatsApp number podunga");return}
+      if(!validPhone10(r.phone)){toast("📱 Correct Indian WhatsApp number podunga (10-digit, 6-9 start)");return}
       if(!validEmail(r.email)){toast("📧 Correct email ID podunga — license adhu-ku dhaan tied");return}
       if(!A.requests.some(x=>x.email===r.email&&x.phone===r.phone))A.requests.push(r);
       save();drawAccess();
@@ -2083,8 +2142,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       const code=String(f.get("req")).trim().toUpperCase();
       let r=A.requests.find(x=>reqCode(x)===code);
       if(!r){
-        const email=normEmail(f.get("email")),phone=String(f.get("phone")||"").replace(/\D/g,"").slice(-10),shop=String(f.get("shop")||"").trim();
-        if(!validEmail(email)||phone.length!==10||!shop){
+        const email=normEmail(f.get("email")),phone=normPhone10(f.get("phone")),shop=String(f.get("shop")||"").trim();
+        if(!validEmail(email)||!validPhone10(phone)||!shop){
           $("#adminResult").innerHTML='<div class="alert red">❌ Request indha device-la illa. Customer email ID + WhatsApp + shop name podunga — code verify panni license generate pannuven.</div>';return}
         r={shop,owner:"",phone,email,area:""};
         if(reqCode(r)!==code){
@@ -2094,7 +2153,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       const key=licKeyForEmail(r.email);
       if(!A.licenses.some(l=>l.key===key))A.licenses.push({shop:r.shop,phone:r.phone,email:r.email,key,time:Date.now()});
       save();drawAccess();
-      const waPhone=String(f.get("phone")||"").replace(/\D/g,"")||("91"+r.phone);
+      const waPhone="91"+normPhone10(f.get("phone")||r.phone);
       const msg="Vanakkam "+(r.owner||"anna")+" 🙏 KadaiMate access approved!\nShop: "+r.shop+"\nLicense email: "+r.email+"\nLicense key: "+key+"\nApp-la Access section-la email + key paste panni unlock pannunga: https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/#access";
       $("#adminResult").innerHTML=`<p><b>${esc(r.shop)}</b> approved ✅ License auto-generate aayiduchu (tied to <b>${esc(r.email)}</b>):</p><div class="keybox">${key}</div>
       <div class="actions">${copyBtn("License copy",key)}${copyBtn("Full message copy",msg)}
@@ -2104,9 +2163,11 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       toast("👑 Approved — license ready ✓");}
 
     if(e.target.id==="payForm"){e.preventDefault();
-      const shop=String(f.get("shop")).trim(),email=normEmail(f.get("email")),plan=String(f.get("plan")),phone=String(f.get("phone")||"").replace(/\D/g,"").slice(-10);
+      const shop=String(f.get("shop")).trim(),email=normEmail(f.get("email")),plan=String(f.get("plan")),phone=normPhone10(f.get("phone"));
       if(!validEmail(email)){toast("📧 Correct email ID podunga — access code andha mail-ku dhaan varum");return}
-      if(plan.indexOf("Trial")===0&&phone.length!==10){toast("📱 Correct 10-digit WhatsApp number podunga");return}
+      if(window.kadaimateUser&&window.kadaimateUser.email&&window.kadaimateUser.email!==email){toast("📧 Registered email ("+window.kadaimateUser.email+") use pannunga — access code adhu-ku dhaan tied");return}
+      if(plan.indexOf("Trial")===0&&!validPhone10(phone)){toast("📱 Correct Indian WhatsApp number podunga (10-digit, 6-9 start)");return}
+      if(phone&&!validPhone10(phone)){toast("📱 Correct Indian WhatsApp number podunga (10-digit, 6-9 start)");return}
       const amountPaise=PLAN_INR(plan)*100+1+Math.floor(Math.random()*99);
       payOrder={orderId:"KM-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000),shop,email,phone,plan,amountPaise};
       const payable=(amountPaise/100).toFixed(2);
@@ -2116,7 +2177,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       <div class="actions"><a class="btn gold" href="${intent}">Pay ₹${payable} in UPI app</a>${copyBtn("UPI ID copy",PAY_UPI)}</div>
       <label style="display:block;margin-top:12px">UTR / transaction ID (12-digit)<input id="payUtr" inputmode="numeric" placeholder="12-digit UTR" style="width:100%"></label>
       <button type="button" class="btn gold" id="submitUtrBtn" style="margin-top:10px">✅ Paid — UTR submit, verify pannunga</button>
-      <p class="note">⏳ UTR submit panna Pending Verification dhaan. Apram Email order record anuppunga; FamApp alert exact ₹${payable} + UTR match aana access code email varum.</p>`;
+      <p class="note">⏳ UTR submit panna Pending Verification dhaan. Apram Email order record anuppunga; FamApp alert exact ₹${payable} + UTR match aana access code email varum. <b>Indha pudhu QR / exact amount dhaan use pannunga — pazhaiya QR pay pannadha.</b></p>`;
       $("#submitUtrBtn").onclick=()=>{
         const utr=$("#payUtr").value.trim();
         if(!/^[0-9]{12}$/.test(utr)){toast("Correct 12-digit UTR enter pannunga");return}
@@ -2129,14 +2190,14 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
         <p class="note">Code vandha mela irukra Access code box-la email + code paste panni unlock pannunga.</p>`;
         toast("⏳ Verifying payment — email record anuppunga");};}
     if(e.target.id==="licenseForm"){e.preventDefault();
-      const email=normEmail(f.get("email")),rawKey=String(f.get("key")).trim(),key=rawKey.toUpperCase();
+      const email=normEmail(f.get("email")),rawKey=String(f.get("key")).replace(/\s+/g,""),key=rawKey.toUpperCase();
       if(rawKey.indexOf(".")>0){ /* FamApp signed access code */
         (async()=>{try{
           const[body,sig]=rawKey.split(".");
           const k=await crypto.subtle.importKey("jwk",ACCESS_PUBLIC_KEY,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
           if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64uBytes(sig),new TextEncoder().encode(body)))throw 0;
           const payload=JSON.parse(new TextDecoder().decode(b64uBytes(body)));
-          if(payload.app!=="kadaimate"||payload.exp*1000<Date.now())throw 0;
+          if(payload.app!=="kadaimate"||!Number.isFinite(payload.exp)||payload.exp*1000<Date.now()||!payload.orderId||!payload.emailHash||!payload.utrHash)throw 0;
           const x=A.payments.find(y=>y.orderId===payload.orderId&&y.status==="pending");
           if(!x||payload.amountPaise!==x.amountPaise||payload.emailHash!==await shaHex(x.email)||payload.utrHash!==await shaHex(x.utr)||x.email!==email)throw 0;
           if(A.payments.some(y=>y.utr===x.utr&&y.status==="approved"))throw 0;
@@ -2159,20 +2220,21 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       toast(trial?("⏱️ ₹10 trial Live Mode unlocked — "+leftText(trial.expiresAt)):"🔓 Live mode unlocked — welcome "+A.shop+"!");}
   });
   /* Demo unlimited: no feature blocking. ₹10 trial auto-expires after 24 hours. */
-  document.addEventListener("kadaimate-login",e=>{if(e.detail&&e.detail.email){document.querySelectorAll('input[name="email"]').forEach(i=>i.value=e.detail.email)}});drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
+  document.addEventListener("kadaimate-login",e=>{if(e.detail&&e.detail.email){document.querySelectorAll('input[name="email"]').forEach(i=>i.value=e.detail.email)}});if(window.kadaimateUser&&window.kadaimateUser.email)document.querySelectorAll('input[name="email"]').forEach(i=>{if(!i.value)i.value=window.kadaimateUser.email});drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
 })();
 
 /* ---- hook into renderAll + first run ---- */
 const _renderAll=renderAll;
 renderAll=function(){_renderAll();renderMega()};
 migrateMega();applyTheme();renderMega();
-if(!M().onboarded)setTimeout(openOnboarding,900);
+if(!M().onboarded&&window.kadaimateUser)setTimeout(openOnboarding,900);
+  document.addEventListener("kadaimate-login",()=>{if(!M().onboarded)setTimeout(openOnboarding,700)});
 })();
 </script>
 
 
 <style>
-.pro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.pro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
 .pro-grid input,.pro-grid select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff;color:#123}
 #scanVideo{width:100%;border-radius:14px;background:#111;aspect-ratio:4/3;object-fit:cover}
 .guide{border-top:1px solid var(--line);padding:10px 0}.guide summary{cursor:pointer;font-weight:800}
@@ -2237,7 +2299,7 @@ if(!M().onboarded)setTimeout(openOnboarding,900);
     <p class="note">Real supplier onboarding + price verify pannina dhaan live marketplace. Ippo demo listings, fake order illa.</p></div>
    <div class="card" style="grid-column:span 2"><h3>🛠️ Live Setup Guides <small>honest — pilot-la connect aagum</small></h3>
     ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer order direct KadaiMate-ku. Cost: Meta conversation charges, pilot-la confirm."],
-       ["💳 Real UPI","Shop UPI ID / Razorpay-Cashfree payment link + webhook verify → payment auto confirm. Demo-la real money illa."],
+       ["💳 Real UPI","Exact unique-paise UPI (9047070597@fam) + UTR + PAYVERIFY email → FamApp alert match aana signed access code email varum. No payment gateway."],
        ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → supplier bill photo-la irundhu items, qty, expiry auto entry."],
        ["📱 Android APK","Capacitor wrap → signed AAB/APK → Play Store closed testing. Ippo PWA install ready."],
        ["🖥️ Desktop App","Tauri/Electron wrap Windows/Mac/Linux + printer support. Ippo desktop PWA install pannalam."],
@@ -2318,6 +2380,9 @@ if(!M().onboarded)setTimeout(openOnboarding,900);
   if(u)document.querySelector("#homeUdhaar").textContent=u.textContent;
   if(l)document.querySelector("#homeLow").textContent=l.textContent;}
  setInterval(()=>{if(!document.hidden)sync()},2500);sync();
+ const _hash=(location.hash||"").replace("#","");
+ if(["access","pricing","download","faq","features","tour"].includes(_hash)){go("landing");setTimeout(()=>document.getElementById(_hash)?.scrollIntoView({behavior:"smooth"}),80)}
+ else if(labels[_hash]&&_hash!=="landing")go(_hash);
  setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),500);
 })();
 </script>
