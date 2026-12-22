@@ -303,6 +303,54 @@ body{background:#eef4ee}
  footer{padding-bottom:120px}
 }
 @media(max-width:520px){.today-strip{grid-template-columns:1fr 1fr 1fr;gap:8px}.today-strip b{font-size:1rem}.need{padding:15px 12px}.greet{padding:20px}}
+
+/* ===== Bill amount visibility + mobile small-things audit ===== */
+.bill-total-hero,.pos-total-hero{background:linear-gradient(135deg,#063d28,#0b7a4b 65%,#128c7e);color:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;text-align:center;box-shadow:0 14px 34px rgba(11,122,75,.32)}
+.bill-total-hero small,.pos-total-hero small{display:block;color:#cfe9d6;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem}
+.bill-total-hero strong,.pos-total-hero strong{display:block;font-family:Inter,system-ui,sans-serif;font-size:clamp(2.35rem,11vw,3.4rem);line-height:1.05;font-weight:950;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bill-total-hero span,.pos-total-hero span{color:#dff3e4;font-size:.86rem;font-weight:700}
+.bill-line{align-items:baseline;font-size:.98rem;padding:6px 0}
+.bill-line>span{min-width:0;overflow-wrap:anywhere}
+.bill-line>b,.cart-line>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bill-line>b{font-size:1.02rem}
+.bill-total{border-top:2px solid #1c2419;padding-top:10px;margin-top:4px;font-size:1.25rem}
+.bill-total span:last-child{font-size:1.55rem;font-weight:950;white-space:nowrap}
+.sticky-total{position:sticky;top:76px;z-index:35;width:100%;border:2px solid #ffd98a;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:linear-gradient(135deg,#063d28,#0b7a4b);color:#fff;border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 16px 38px rgba(11,122,75,.35)}
+.sticky-total small{display:block;color:#cfe9d6;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem}
+.sticky-total b{font-size:clamp(1.65rem,8vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sticky-total .go{flex:none;background:#ffd98a;color:#2a1a02;border-radius:999px;padding:10px 13px;font-weight:950;font-size:.86rem}
+.checkout-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.checkout-actions .btn{min-height:58px;font-size:1.02rem;font-weight:900;padding:12px 10px}
+.checkout-actions .pay-amt{display:block;font-size:1.18rem;font-variant-numeric:tabular-nums}
+.btn{min-height:44px}.btn.small{min-height:44px;padding:9px 13px}
+.qtybtn{width:44px;height:44px;font-size:1.15rem;flex:none}
+.stepper b{min-width:28px;text-align:center;font-size:1.05rem}
+.chip{min-height:44px}
+input,select,textarea{font-size:16px;min-height:48px}
+.cart-line{gap:8px;padding:12px 0}
+.cart-line>b{font-size:1.06rem;min-width:78px;text-align:right}
+.row b{white-space:normal;overflow:visible;text-overflow:clip}
+.kpi b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.shop-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.toast{z-index:190;font-size:1.02rem;line-height:1.4}
+@media(max-width:1023px){
+ .sticky-total{top:68px}
+ .toast{bottom:calc(154px + env(safe-area-inset-bottom));width:max-content}
+}
+@media(max-width:640px){
+ .top-in{padding:10px 12px;gap:9px}.logo{width:40px;height:40px;font-size:21px}
+ .brand b{font-size:1.05rem;white-space:nowrap}.top-right{gap:6px}
+ .top-right .pill.live{font-size:.66rem;padding:5px 8px}
+ .top-right .btn.small{padding:7px 9px;font-size:.78rem}
+ .card{padding:16px}.billbox{padding:16px 14px}
+ .pos-form{grid-template-columns:1fr!important}
+ .checkout-actions{grid-template-columns:1fr}
+ .actions .btn{flex:1 1 auto}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .wa-foot{gap:7px;padding:9px}.iconbtn{width:48px;height:48px}
+ .msg{max-width:90%}
+ .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:1.28rem}
+}
 </style>
 </head>
 <body>
@@ -651,6 +699,7 @@ function renderOrders(){
   const c=cust(chatCustomer);
   $("#view-orders").innerHTML=`
   <h2 class="sec" style="margin-top:0">💬 WhatsApp order simulator <small>— customer Tamil/Tanglish-la order panna, KadaiMate bill ready pannum</small></h2>
+  ${currentBill?`<button type="button" class="sticky-total" data-scroll-to="billPanel" aria-label="Bill total ${inr(currentBill.total)}, bill paakka tap pannunga"><span><small>🧾 Bill total · ${esc(cust(currentBill.customerId).name)}</small><b>${inr(currentBill.total)}</b></span><span class="go">Bill paaru ↓</span></button>`:""}
   <div class="grid cols2r">
     <div>
       <label style="margin-bottom:10px">Customer (yaar order pandraanga?)
@@ -679,17 +728,18 @@ function billHTML(o){
   const c=cust(o.customerId);
   const stockWarn=o.items.filter(i=>prod(i.pid).stock<i.qty);
   return `<div class="billbox"><h3>🧾 ${esc(S.shop.name)}</h3><div class="c">${esc(S.shop.area)} · ${dateStr(o.time)} ${timeStr(o.time)}</div>
-  <div class="c">Customer: ${esc(c.name)} · Bill #${esc(o.id)}</div><hr>
+  <div class="c">Customer: ${esc(c.name)} · Bill #${esc(o.id)}</div>
+  <div class="bill-total-hero" aria-label="Total amount ${inr(o.total)}"><small>Total amount · customer pay pannanum</small><strong>${inr(o.total)}</strong><span>${o.items.length} item${o.items.length===1?"":"s"} · UPI / Cash / Udhaar</span></div><hr>
   ${o.items.map(i=>{const p=prod(i.pid);return `<div class="bill-line"><span>${p.emoji} ${esc(p.name)} ${fmtQty(i.qty,p.unit)} × ${inr(i.price)}</span><b>${inr(i.qty*i.price)}</b></div>`}).join("")}
   <hr><div class="bill-line bill-total"><span>TOTAL</span><span>${inr(o.total)}</span></div>
   <div class="bill-line"><span>Shop profit (est.)</span><span>${inr(o.profit)}</span></div>
   ${stockWarn.length?`<div class="alert red" style="margin-top:12px">⚠️ Stock pathaadhu: ${stockWarn.map(i=>esc(prod(i.pid).name)+" ("+fmtQty(prod(i.pid).stock,prod(i.pid).unit)+" dhaan irukku)").join(", ")}</div>`:""}
   <div class="upi"><b>UPI payment link (demo placeholder):</b><br>${esc(upiLink(o))}<br><span style="color:#5b6a58">No real payment in demo. Pilot-la unga shop UPI ID varum.</span></div>
   </div>
-  <div class="actions">
-    <button class="btn wa" data-confirm="UPI">✅ Confirm · UPI</button>
-    <button class="btn gold" data-confirm="Cash">💵 Confirm · Cash</button>
-    <button class="btn" data-confirm="Udhaar">📒 Udhaar-la podu</button>
+  <div class="actions checkout-actions">
+    <button class="btn wa" data-confirm="UPI"><span>✅ Confirm · UPI<span class="pay-amt">${inr(o.total)}</span></span></button>
+    <button class="btn gold" data-confirm="Cash"><span>💵 Confirm · Cash<span class="pay-amt">${inr(o.total)}</span></span></button>
+    <button class="btn" data-confirm="Udhaar"><span>📒 Udhaar-la podu<span class="pay-amt">${inr(o.total)}</span></span></button>
   </div>
   <div class="actions">
     <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(billText(o,c)+"\nUPI (demo): "+upiLink(o))}">💬 WhatsApp bill anupu</a>
@@ -712,6 +762,7 @@ function submitOrder(text){
   const names=items.map(i=>prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ");
   S.chat.push({from:"out",text:`Sari ${cust(chatCustomer).name} ✅\n${names}\nTotal: ${inr(o.total)}\nBill ready! UPI / Cash / Udhaar — epdi pay pandreenga?${unknown.length?"\n(Puriyaadhadhu: "+unknown.join(", ")+" — konjam clear-aa sollunga)":""}`,time:Date.now()});
   save();renderOrders();toast("🧾 Bill ready — "+inr(o.total));
+  setTimeout(()=>$("#billPanel")?.scrollIntoView({behavior:"smooth",block:"start"}),60);
 }
 function confirmBill(pay){
   if(!currentBill)return;
@@ -858,6 +909,7 @@ document.addEventListener("click",e=>{
   const nav=e.target.closest("#mainNav button");if(nav)return showView(nav.dataset.view);
   const go=e.target.closest("[data-goto]");if(go)return showView(go.dataset.goto);
   const sample=e.target.closest("[data-sample]");if(sample)return submitOrder(sample.dataset.sample);
+  const sc=e.target.closest("[data-scroll-to]");if(sc)return document.getElementById(sc.dataset.scrollTo)?.scrollIntoView({behavior:"smooth",block:"start"});
   const conf=e.target.closest("[data-confirm]");if(conf)return confirmBill(conf.dataset.confirm);
   const del=e.target.closest("[data-deliver]");
   if(del){const o=S.orders.find(x=>x.id===del.dataset.deliver);o.status="Delivered";log(`🚴 Order #${o.id} delivered — ${cust(o.customerId).name}`);save();renderAll();toast("🚴 Delivered ✓");return}
@@ -1377,31 +1429,32 @@ function renderPOS(){
   const total=Math.max(0,sub*(1-disc/100)*(1+gst/100));
   $("#view-pos").innerHTML=`
   <h2 class="sec">🧾 POS Billing <small>tap product → bill ready · role: ${esc(m.role)}${can("Discount")?"":" · discount locked for this role"}</small></h2>
+  ${cart.length?`<button type="button" class="sticky-total" data-scroll-to="posCartCard" aria-label="Cart total ${inr(total)}, checkout panna tap pannunga"><span><small>🛒 Cart total · ${cart.reduce((s,i)=>s+i.qty,0)} items</small><b>${inr(total)}</b></span><span class="go">Checkout ↓</span></button>`:""}
   <div class="grid cols2">
    <div class="card"><h3>Products — tap to add</h3>
     <input class="search" id="posSearch" placeholder="🔍 Search product / Tanglish name…" aria-label="Search products">
     <div class="pos-grid" id="posGrid">${posGrid("")}</div></div>
-   <div class="card"><h3>🛒 Cart (${cart.length} items)</h3>
+   <div class="card" id="posCartCard"><h3>🛒 Cart (${cart.length} items)</h3>
     ${cart.length?cart.map(i=>{const p=prod(i.pid);return `<div class="cart-line"><span style="font-size:24px">${p.emoji}</span>
       <div class="grow" style="flex:1"><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${inr(p.price)}/${p.unit}</small></div>
       <span class="stepper"><button class="qtybtn" data-pos-qty="${i.pid}|-1" aria-label="decrease">−</button><b>${i.qty}</b>
       <button class="qtybtn" data-pos-qty="${i.pid}|1" aria-label="increase">+</button></span>
       <b style="min-width:74px;text-align:right">${inr(i.qty*p.price)}</b></div>`}).join("")
       :`<p class="note">Cart empty. Left side product tap pannunga, illa barcode scan (pilot-la camera scan varum).</p>`}
-    <form class="inline" style="grid-template-columns:1fr 1fr 1fr">
+    <form class="inline pos-form" style="grid-template-columns:1fr 1fr 1fr">
      <label>Customer<select id="posCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ⭐${loyaltyPts(c.id)}</option>`).join("")}<option value="walkin">Walk-in customer</option></select></label>
      <label>Discount %<input id="posDisc" type="number" min="0" max="50" value="${disc}" ${can("Discount")?"":"disabled"}></label>
      <label>GST %<select id="posGst"><option value="0">0% (exempt)</option><option value="5" ${gst===5?"selected":""}>5%</option><option value="12" ${gst===12?"selected":""}>12%</option></select></label>
     </form>
     <div class="shop-row"><span>Subtotal</span><b>${inr(sub)}</b></div>
     <div class="shop-row"><span>Discount ${disc}% · GST ${gst}%</span><b>${inr(total-sub)}</b></div>
-    <div class="shop-row" style="font-size:1.15rem"><span><b>TOTAL</b></span><b style="color:var(--gold)">${inr(total)}</b></div>
+    <div class="pos-total-hero" aria-label="Total amount ${inr(total)}"><small>Total amount · customer pay pannanum</small><strong>${inr(total)}</strong><span>${cart.reduce((s,i)=>s+i.qty,0)} items · Cash / UPI / Udhaar</span></div>
     <p class="note">⭐ Loyalty: indha bill-ku ${Math.floor(total/10)} points earn aagum (₹10 = 1 point).</p>
-    <div class="actions">
-     <button class="btn gold" data-pos-pay="Cash">💵 Cash checkout</button>
-     <button class="btn wa" data-pos-pay="UPI">📱 UPI checkout</button>
-     <button class="btn" data-pos-pay="Udhaar" ${can("Udhaar")?"":"disabled title='Udhaar permission illa'"}>📒 Udhaar-la podu</button>
-     <button class="btn ghost" id="posClear">Clear</button>
+    <div class="actions checkout-actions">
+     <button class="btn gold" data-pos-pay="Cash"><span>💵 Cash checkout<span class="pay-amt">${inr(total)}</span></span></button>
+     <button class="btn wa" data-pos-pay="UPI"><span>📱 UPI checkout<span class="pay-amt">${inr(total)}</span></span></button>
+     <button class="btn" data-pos-pay="Udhaar" ${can("Udhaar")?"":"disabled title='Udhaar permission illa'"}><span>📒 Udhaar-la podu<span class="pay-amt">${inr(total)}</span></span></button>
+     <button class="btn ghost" id="posClear">Clear cart</button>
     </div>
     <p class="note">Demo checkout — stock, sales, profit, loyalty ellame real-aa update aagum. Real UPI collection pilot-la shop UPI ID connect panna dhaan.</p>
    </div></div>`;
@@ -1887,7 +1940,7 @@ if(!M().onboarded)setTimeout(openOnboarding,900);
    <h2 style="text-align:center;margin:4px">${esc(S.shop.name)}</h2><p style="text-align:center;margin:2px">${esc(S.shop.area)} · ${esc(S.shop.phone)}<br>GSTIN: ${esc(gstin)}<br><b>${thermal?"THERMAL BILL":"GST TAX INVOICE"}</b> #${o.id.toUpperCase()} · ${new Date(o.time).toLocaleString("en-IN")}</p>
    <p>Customer: <b>${esc(c.name)}</b> ${esc(c.area||"")}</p>
    <table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${rows}</table>
-   <p style="text-align:right">Taxable: ${inr(base)}<br>CGST ${rate/2}%: ${inr(tax/2)}<br>SGST ${rate/2}%: ${inr(tax/2)}<br><b>Total: ${inr(o.total)}</b> (${esc(o.pay)})</p>
+   <p style="text-align:right">Taxable: ${inr(base)}<br>CGST ${rate/2}%: ${inr(tax/2)}<br>SGST ${rate/2}%: ${inr(tax/2)}<br><b style="font-size:22px">TOTAL: ${inr(o.total)}</b> (${esc(o.pay)})</p>
    <p style="text-align:center">Nandri! Marubadiyum vaanga 🙏<br><small>Demo invoice — real GST filing-ku CA/accountant confirm pannunga.</small></p></div>`;
  }
  function printDoc(thermal){const w=window.open("","_blank");if(!w){toast("Popup allow pannunga print-ku");return}
