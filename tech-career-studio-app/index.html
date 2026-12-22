@@ -248,6 +248,151 @@ draw();
 <section id="admission" class="view"><h1>Admission / Enquiry</h1><div class="card"><label>Your name</label><input class="field" id="enqName"><label>Phone / WhatsApp</label><input class="field" id="enqPhone"><label>Interested in</label><select class="field" id="enqCourse"></select><label>Mode</label><select class="field" id="enqMode"><option>Online</option><option>Offline Salem</option><option>Both / Not sure</option></select><label>Message</label><textarea class="field" id="enqMsg" rows="3"></textarea><button class="btn" onclick="submitEnquiry()">Save + WhatsApp enquiry</button><p class="muted small">Saved on this device and opened in WhatsApp for you to send. Fees discussed personally.</p></div></section>
 
 <section id="support" class="view"><h1>Support chat</h1><div class="card"><div class="chatBox" id="chatBox"></div><div class="row"><input class="field" id="chatIn" placeholder="Tanglish-la kelunga da..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div><div class="row"><button class="chip" onclick="quickChat('Course fees evlo?')">Fees</button><button class="chip" onclick="quickChat('Certificate kidaikuma?')">Certificate</button><button class="chip" onclick="quickChat('Online class iruka?')">Online</button><button class="chip" onclick="quickChat('Placement support iruka?')">Placement</button></div></div><a class="btn btnTeal" target="_blank" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20enakku%20help%20venum">Chat on WhatsApp</a></section>
+<!-- TCS ID CARDS + PORTAL v1 -->
+<style>
+.portalBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.portalBtns button{padding:14px 6px;border-radius:60px 60px 16px 16px;border:1.5px solid var(--gold);background:#fffaf0;color:var(--wine);font-weight:900;cursor:pointer;font-family:Jost,sans-serif}
+.portalBtns button.on{background:linear-gradient(180deg,var(--wine2),var(--wine));color:var(--gold2)}
+.idCard{border-radius:26px;padding:18px;margin:12px 0;position:relative;overflow:hidden;max-width:100%}
+.idCard .idTop{display:flex;gap:14px;align-items:center}
+.idCard img.idPhoto{width:92px;height:112px;object-fit:cover;object-position:top;flex:0 0 92px}
+.idCard h3{margin:2px 0;font-size:1.15rem;overflow-wrap:anywhere}
+.idCard .idMeta{font-size:.82rem;line-height:1.55}
+.idQr{width:74px;height:74px;flex:0 0 74px;background:#fff;padding:5px;border-radius:10px;display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr)}
+.idQr i{background:transparent}.idQr i.f{background:#1c0a14}
+.idStudent{background:linear-gradient(155deg,#fffaf0,#f3e3bd);border:2px solid var(--gold);color:var(--wine)}
+.idStudent img.idPhoto{border:3px solid var(--gold);border-radius:60px 60px 14px 14px}
+.idStaff{background:linear-gradient(155deg,#0d4f42,#08352c);border:2px solid #2e8b74;color:#eafff8}
+.idStaff img.idPhoto{border:3px solid #e8cf8f;border-radius:14px}
+.idCeo{background:linear-gradient(155deg,#5c1a35,#2b0f1c 60%,#1c0a14);border:2.5px solid var(--gold);color:var(--ivory);box-shadow:0 18px 40px rgba(61,18,38,.35)}
+.idCeo img.idPhoto{border:3px solid var(--gold);border-radius:70px 70px 16px 16px}
+.idBadge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.idStudent .idBadge{background:var(--wine);color:var(--gold2)}
+.idStaff .idBadge{background:#e8cf8f;color:#08352c}
+.idCeo .idBadge{background:linear-gradient(120deg,#f2c66d,#c9963c);color:#3d1226}
+.staffGrid{display:grid;grid-template-columns:1fr;gap:4px}
+.attRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(201,162,75,.35);flex-wrap:wrap}
+.updItem{padding:10px 0;border-bottom:1px solid rgba(201,162,75,.35)}
+@media(max-width:430px){.portalBtns{grid-template-columns:1fr 1fr 1fr;gap:6px}.portalBtns button{font-size:.8rem;padding:12px 2px}.idCard .idTop{gap:10px}.idCard img.idPhoto{width:76px;height:96px;flex-basis:76px}.idQr{width:60px;height:60px;flex-basis:60px}}
+</style>
+<section id="idcards" class="view"><h1>ID Cards & Entry</h1>
+<p class="muted">Student ID auto-create aagum · Staff entry vera · CEO entry vera. Ellame indha device-la local-aa dhaan save aagum (backend vandha dhaan ellarukum sync aagum).</p>
+<div class="card"><h2>🚪 Entry Portal</h2>
+<div class="portalBtns">
+<button id="pbStudent" onclick="portalMode('student')">🎓 Student</button>
+<button id="pbStaff" onclick="portalMode('staff')">🧑‍🏫 Staff</button>
+<button id="pbCeo" onclick="portalMode('ceo')">👑 CEO</button>
+</div>
+<div id="portalForm"></div>
+<div id="portalDash"></div>
+</div>
+<div class="card"><h2>📣 Studio Updates</h2><div id="updatesList"></div>
+<div id="updatePost" class="hidden"><label>Post update (Staff / CEO)</label><input class="field" id="updateText" placeholder="New batch / holiday / workshop update…"><button class="btn" onclick="postUpdate()">Post update</button></div>
+</div>
+<div class="card"><h2>🎓 My Student ID Card <small class="muted">(auto-created)</small></h2>
+<label>Course</label><select class="field" id="myIdCourse" onchange="saveMyId()"></select>
+<label>Batch</label><select class="field" id="myIdBatch" onchange="saveMyId()"><option>Morning Batch · 9–11 AM</option><option>Afternoon Batch · 2–4 PM</option><option selected>Evening Batch · 6–8 PM</option><option>Weekend Batch · Sat–Sun</option><option>Online Batch</option></select>
+<label>Photo (optional)</label><input class="field" id="myIdPhoto" type="file" accept="image/*" onchange="myIdPhotoUp(this)">
+<div id="studentIdWrap"></div>
+<button class="btn" onclick="downloadStudentId()">⬇ Download Student ID</button>
+</div>
+<div class="card"><h2>👑 CEO ID Card</h2><div id="ceoIdWrap"></div>
+<button class="btn" onclick="downloadPersonId(0)">⬇ Download CEO ID</button></div>
+<div class="card"><h2>🧑‍🏫 Staff ID Cards</h2><div class="staffGrid" id="staffIdWrap"></div></div>
+<p class="muted small" style="text-align:center">© 2026 Tech Career Studio. Product of Tech Career Studio.</p>
+</section>
+<script>
+/* ===== TCS ID cards + Staff/CEO portal (local-only) ===== */
+(function(){
+if(!Array.isArray(S.updates))S.updates=[{t:'Admissions open — online + offline Salem. Fees discussed personally.',by:'Tech Career Studio',at:Date.now()}];
+if(!S.myId||typeof S.myId!=='object')S.myId={};
+if(!S.staffAtt||typeof S.staffAtt!=='object')S.staffAtt={};
+function hashN(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h}
+function qrHtml(seed){let h=hashN(seed),cells='';for(let i=0;i<441;i++){h=(h*1103515245+12345)>>>0;let r=Math.floor(i/21),c=i%21;let corner=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);let f=corner?((r%6!==0&&c%6!==0)||r===0||c===0||r===6||c===6||c===20||r===20):((h>>16)&1);cells+='<i class="'+(f?'f':'')+'"></i>'}return '<div class="idQr" title="ID code">'+cells+'</div>'}
+function stuUser(){let u=window.tcsUser;if(u&&u.email)return u;try{let s=JSON.parse(localStorage.getItem('tcs-session')||'null');if(s&&s.email)return s}catch(e){}return{name:'Demo Student',email:'demo@student',phone:''}}
+function stuIdNo(u){return 'TCS-STU-2026-'+String(1000+(hashN((u.email||u.name).toLowerCase())%9000))}
+window.saveMyId=function(){S.myId.course=$('myIdCourse').value;S.myId.batch=$('myIdBatch').value;save();renderStudentId()};
+window.myIdPhotoUp=function(inp){let f=inp.files&&inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{S.myId.photo=r.result;save();renderStudentId();toast('📸 Photo ID card-la add aachu')};r.readAsDataURL(f)};
+function renderStudentId(){let u=stuUser();let course=S.myId.course||'Generative AI';let batch=S.myId.batch||'Evening Batch · 6–8 PM';let id=stuIdNo(u);
+let photo=S.myId.photo?'<img class="idPhoto" src="'+S.myId.photo+'" alt="">':'<div class="idPhoto" style="width:92px;height:112px;flex:0 0 92px;border:3px solid var(--gold);border-radius:60px 60px 14px 14px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:#fff">🎓</div>';
+$('studentIdWrap').innerHTML='<div class="idCard idStudent"><span class="idBadge">🎓 Student ID</span><div class="idTop" style="margin-top:12px">'+photo+'<div style="flex:1;min-width:0"><small>TECH CAREER STUDIO · SALEM</small><h3>'+esc(u.name)+'</h3><div class="idMeta"><b>'+esc(course)+'</b><br>'+esc(batch)+'<br>ID: <b>'+id+'</b> · Valid: Course period<br>'+esc(u.email||'')+'<br>Call/WhatsApp: 9047070597</div></div>'+qrHtml(id+u.email)+'</div><small>Product of Tech Career Studio · Scan code = ID verify (demo)</small></div>'}
+function personCard(i){let t=TEAM[i];let isCeo=i===0;let id=(isCeo?'TCS-CEO-001':'TCS-STAFF-2026-'+String(100+i));
+return '<div class="idCard '+(isCeo?'idCeo':'idStaff')+'"><span class="idBadge">'+(isCeo?'👑 Founder & CEO':'🧑‍🏫 Staff ID')+'</span><div class="idTop" style="margin-top:12px"><img class="idPhoto" src="'+t[2]+'" alt="'+esc(t[0])+'"><div style="flex:1;min-width:0"><small>TECH CAREER STUDIO · SALEM</small><h3>'+esc(t[0])+'</h3><div class="idMeta"><b>'+esc(t[1])+'</b><br>ID: <b>'+id+'</b><br>207 JJDR Nivas, Om Sakthi Nagar, Salem 636304<br>Open 9 AM–8 PM · 9047070597</div></div>'+qrHtml(id+t[0])+'</div><small>Product of Tech Career Studio</small></div>'}
+function renderPeople(){$('ceoIdWrap').innerHTML=personCard(0);
+$('staffIdWrap').innerHTML=TEAM.slice(1).map((t,i)=>personCard(i+1)+'<button class="btn btnTeal" onclick="downloadPersonId('+(i+1)+')">⬇ Download '+esc(t[0])+' ID</button>').join('')}
+/* canvas download */
+function drawQr(x,seed,px,py,size){let h=hashN(seed),cell=size/21;x.fillStyle='#fff';x.fillRect(px-6,py-6,size+12,size+12);x.fillStyle='#1c0a14';for(let i=0;i<441;i++){h=(h*1103515245+12345)>>>0;let r=Math.floor(i/21),c=i%21;let corner=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);let f=corner?((r%6!==0&&c%6!==0)||r===0||c===0||r===6||c===6||c===20||r===20):((h>>16)&1);if(f)x.fillRect(px+c*cell,py+r*cell,cell,cell)}}
+function cardCanvas(kind,name,role,id,photoSrc,extra,done){let cv=document.createElement('canvas');cv.width=1000;cv.height=620;let x=cv.getContext('2d');
+let cols={student:['#fffaf0','#f3e3bd','#3d1226'],staff:['#0d4f42','#08352c','#eafff8'],ceo:['#5c1a35','#1c0a14','#f7efdd']}[kind];
+let g=x.createLinearGradient(0,0,1000,620);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,1000,620);
+x.strokeStyle='#c9a24b';x.lineWidth=10;x.strokeRect(14,14,972,592);x.fillStyle=cols[2];
+x.font='900 34px Georgia';x.fillText(kind==='ceo'?'👑 FOUNDER & CEO':kind==='staff'?'STAFF ID CARD':'STUDENT ID CARD',48,78);
+x.font='700 26px Georgia';x.fillText('TECH CAREER STUDIO · SALEM',48,120);
+x.font='900 52px Georgia';x.fillText(name.slice(0,26),300,220);
+x.font='700 32px Georgia';x.fillText(role.slice(0,38),300,272);
+x.font='28px Georgia';x.fillText('ID: '+id,300,330);x.fillText(extra.slice(0,42),300,376);
+x.font='24px Georgia';x.fillText('207 JJDR Nivas, Salem 636304 · 9 AM–8 PM',300,430);x.fillText('Call/WhatsApp: 9047070597',300,468);
+x.font='italic 24px Georgia';x.fillText('Product of Tech Career Studio',48,566);
+drawQr(x,id+name,820,400,130);
+function finish(){let a=document.createElement('a');a.download='TCS-'+kind+'-ID-'+name.replace(/\W+/g,'-')+'.png';a.href=cv.toDataURL('image/png');a.click();toast('⬇ ID card download aachu')}
+if(photoSrc){let im=new Image();im.onload=()=>{x.save();x.beginPath();x.rect(48,160,220,270);x.clip();x.drawImage(im,48,160,220,270);x.restore();x.strokeStyle='#c9a24b';x.lineWidth=6;x.strokeRect(48,160,220,270);finish()};im.onerror=finish;im.src=photoSrc}
+else{x.font='120px Georgia';x.fillText('🎓',80,340);finish()}}
+window.downloadStudentId=function(){let u=stuUser();cardCanvas('student',u.name,S.myId.course||'Generative AI',stuIdNo(u),S.myId.photo||'',S.myId.batch||'Evening Batch')};
+window.downloadPersonId=function(i){let t=TEAM[i];cardCanvas(i===0?'ceo':'staff',t[0],t[1],i===0?'TCS-CEO-001':'TCS-STAFF-2026-'+String(100+i),t[2],'Tech Career Studio, Salem')};
+/* portal */
+let portal={mode:'student',who:''};try{portal=JSON.parse(localStorage.getItem('tcs-portal')||'{"mode":"student","who":""}')}catch(e){}
+function savePortal(){localStorage.setItem('tcs-portal',JSON.stringify(portal))}
+async function shaT(x){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return 'h'+hashN(x)}}
+window.portalMode=function(m){portal.mode=m;if(m==='student')portal.who='';savePortal();renderPortal()};
+function setRoleUI(){let lbl=portal.mode==='ceo'?'👑 CEO':portal.mode==='staff'?'🧑‍🏫 Staff':'Student';
+S.role=portal.mode==='student'?'Student':'Admin';save();
+let b=$('roleBtn');if(b)b.textContent=lbl;let ac=$('adminCard');if(ac)ac.style.opacity=portal.mode==='student'?.55:1;
+$('updatePost').classList.toggle('hidden',portal.mode==='student')}
+function renderPortal(){['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
+let f=$('portalForm'),d=$('portalDash');
+if(portal.mode==='student'){let u=stuUser();f.innerHTML='<p class="muted">🎓 Student entry — home-la login/signup pannunga, ID card automatic-aa create aagum. Ippo: <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p>';d.innerHTML='';setRoleUI();renderStudentId();return}
+if(portal.mode==='staff'&&!portal.who){f.innerHTML='<label>Staff select pannunga</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff password (first time neengale create pannunga)</label><input class="field" id="staffPw" type="password" placeholder="Password"><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">Local device password dhaan — backend vandha dhaan real staff login.</p>';d.innerHTML='';setRoleUI();return}
+if(portal.mode==='ceo'&&!portal.who){f.innerHTML='<label>CEO password (first time Rishi create pannunga)</label><input class="field" id="ceoPw" type="password" placeholder="CEO password"><button class="btn" onclick="ceoEnter()">👑 CEO Entry →</button><p class="muted small">Local device password dhaan — vera device-la vera password set aagum, careful.</p>';d.innerHTML='';setRoleUI();return}
+/* logged in staff/ceo dashboard */
+let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
+f.innerHTML='<p>✅ <b>'+esc(who)+'</b> · '+(portal.mode==='ceo'?'👑 CEO mode':'🧑‍🏫 Staff mode')+' <button class="chip" onclick="portalExit()">Exit</button></p>';
+let users=[];try{users=JSON.parse(localStorage.getItem('tcs-users')||'[]')}catch(e){}
+let students=users.length?users.map(u=>u.name):['Demo Student','Student A','Student B'];
+let today=new Date().toISOString().slice(0,10);if(!S.staffAtt[today])S.staffAtt[today]={};
+d.innerHTML='<h3>📋 Today Attendance ('+today+')</h3>'+students.map(n=>'<div class="attRow"><span>'+esc(n)+'</span><button class="chip '+(S.staffAtt[today][n]?'on':'')+'" onclick="toggleAtt(\''+esc(n).replace(/'/g,"\\'")+'\')">'+(S.staffAtt[today][n]?'✅ Present':'Mark present')+'</button></div>').join('')
++'<h3>⚡ Quick professional actions</h3><div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" onclick="go(\'more\')">📊 Admin / Certificates</button><button class="chip" onclick="go(\'learn\')">📚 Batches</button><button class="chip" onclick="go(\'admission\')">✍️ Enquiries</button></div>'
++(portal.mode==='ceo'?'<p class="muted small">👑 CEO: certificate grant/revoke + payment approve ellame More → Admin dashboard-la irukku.</p>':'');
+setRoleUI()}
+window.portalExit=function(){portal.who='';portal.mode='student';savePortal();renderPortal();toast('Student mode-ku vandhachu')};
+window.toggleAtt=function(n){let today=new Date().toISOString().slice(0,10);S.staffAtt[today][n]=!S.staffAtt[today][n];save();renderPortal()};
+window.staffEnter=async function(){let name=$('staffSel').value,pw=$('staffPw').value;if(pw.length<4)return toast('⚠️ Password min 4 characters');
+let store={};try{store=JSON.parse(localStorage.getItem('tcs-staff-pw')||'{}')}catch(e){}
+let h=await shaT(name+'|'+pw);
+if(!store[name]){store[name]=h;localStorage.setItem('tcs-staff-pw',JSON.stringify(store));toast('🔐 Staff password create aachu — nyabagam vechuko')}
+else if(store[name]!==h)return toast('⚠️ Staff password thappu');
+portal.who=name;savePortal();renderPortal();toast('✅ Welcome '+name)};
+window.ceoEnter=async function(){let pw=$('ceoPw').value;if(pw.length<4)return toast('⚠️ Password min 4 characters');
+let h=await shaT('ceo|'+pw),saved=localStorage.getItem('tcs-ceo-pw');
+if(!saved){localStorage.setItem('tcs-ceo-pw',h);toast('🔐 CEO password create aachu — nyabagam vechuko')}
+else if(saved!==h)return toast('⚠️ CEO password thappu');
+portal.who='Rishi';savePortal();renderPortal();toast('👑 Welcome CEO Rishi')};
+/* updates */
+function renderUpdates(){let html=S.updates.slice(0,10).map(u=>'<div class="updItem"><b>'+esc(u.t)+'</b><br><small class="muted">'+esc(u.by||'Tech Career Studio')+' · '+new Date(u.at).toLocaleDateString('en-IN')+'</small></div>').join('')||'<p class="muted">Updates illa.</p>';
+$('updatesList').innerHTML=html;let hu=$('homeUpdates');if(hu)hu.innerHTML=html}
+window.postUpdate=function(){if(portal.mode==='student')return toast('🔐 Staff/CEO entry-la dhaan update post panna mudiyum');
+let t=$('updateText').value.trim();if(t.length<3)return toast('⚠️ Update type pannunga');
+S.updates.unshift({t:t,by:portal.mode==='ceo'?'👑 CEO Rishi':'🧑‍🏫 '+portal.who,at:Date.now()});
+S.notices.unshift(t);save();$('updateText').value='';renderUpdates();if(typeof renderNotices==='function')renderNotices();toast('📣 Update post aachu')};
+/* init */
+$('myIdCourse').innerHTML=COURSES.map(c=>'<option>'+esc(c[0])+'</option>').join('');
+if(S.myId.course)$('myIdCourse').value=S.myId.course;if(S.myId.batch)$('myIdBatch').value=S.myId.batch;
+let mg=$('moreGrid');if(mg){let b=document.createElement('button');b.className='tile';b.innerHTML='<span style="font-size:1.5rem">🪪</span><br><b>ID Cards & Entry</b>';b.onclick=()=>go('idcards');mg.appendChild(b)}
+let dr=document.querySelector('.drawer');if(dr){let b=document.createElement('button');b.className='mitem';b.textContent='🪪 ID Cards · Staff/CEO Entry';b.onclick=()=>menuGo('idcards');dr.insertBefore(b,dr.querySelector('a.btn'))}
+let nt=$('notices');if(nt&&!$('homeUpdates')){let h=document.createElement('div');h.innerHTML='<h2>📣 Studio Updates</h2><div class="card" id="homeUpdates"></div>';nt.parentNode.insertBefore(h,nt.nextSibling)}
+document.addEventListener('tcs-login',()=>{renderStudentId();if(portal.mode==='student')renderPortal()});
+renderStudentId();renderPeople();renderPortal();renderUpdates();
+})();
+</script>
 </main>
 <div class="drawerWrap" id="drawerWrap"><div class="scrim" onclick="toggleMenu(false)"></div><aside class="drawer"><h2 style="color:var(--gold2)">Royal Menu</h2><p class="muted" style="color:#e9dcc0">Tech Career Studio · Salem<br>Daily 9 AM–8 PM</p>
 <button class="mitem" onclick="menuGo('home')">♛ Palace Home</button><button class="mitem" onclick="menuGo('learn')">📜 Courses & Batches</button><button class="mitem" onclick="menuGo('career')">⚔ Career Court</button><button class="mitem" onclick="menuGo('certify')">🏅 Certificates & ID</button><button class="mitem" onclick="menuGo('studio')">🏰 Studio · Services · Products</button><button class="mitem" onclick="menuGo('admission')">✍ Admission</button><button class="mitem" onclick="menuGo('support')">💬 Support</button><button class="mitem" onclick="menuGo('more')">👑 Team · Gallery · Admin</button>
