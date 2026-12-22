@@ -2041,7 +2041,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       <div style="text-align:center;margin:12px 0"><img alt="UPI QR ₹${payable}" width="220" height="220" style="background:#fff;border-radius:16px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(intent)}"><p class="note">Scan QR — ₹${payable} prefilled</p></div>
       <div class="actions"><a class="btn gold" href="${intent}">Pay ₹${payable} in UPI app</a>${copyBtn("UPI ID copy",PAY_UPI)}</div>
       <label style="display:block;margin-top:12px">UTR / transaction ID (12-digit)<input id="payUtr" inputmode="numeric" placeholder="12-digit UTR" style="width:100%"></label>
-      <button type="button" class="btn gold" id="submitUtrBtn" style="margin-top:10px">Submit UTR for verification</button>
+      <button type="button" class="btn gold" id="submitUtrBtn" style="margin-top:10px">✅ Paid — UTR submit, verify pannunga</button>
       <p class="note">⏳ UTR submit panna Pending Verification dhaan. Apram Email order record anuppunga; FamApp alert exact ₹${payable} + UTR match aana access code email varum.</p>`;
       $("#submitUtrBtn").onclick=()=>{
         const utr=$("#payUtr").value.trim();
@@ -2049,11 +2049,11 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
         if(A.payments.some(x=>x.utr===utr&&(x.status==="approved"||x.status==="pending"))){toast("Indha UTR already use aayiduchu");return}
         const req={...payOrder,utr,status:"pending",time:Date.now(),verification:"Pending FamApp email auto-verification — exact unique amount + UTR"};
         A.payments.unshift(req);save();drawAccess();
-        $("#payResult").innerHTML=`<div class="demo-banner">⏳ <b>Pending Verification</b> — Live Mode innum unlock aagala.<br><b>Email order record (required)</b> anuppunga. FamApp alert-la ₹${(req.amountPaise/100).toFixed(2)} + UTR exact match aana access code <b>${esc(req.email)}</b>-ku email varum (~5 min check).</div>
+        $("#payResult").innerHTML=`<div class="demo-banner" style="text-align:center"><style>@keyframes pvspin{to{transform:rotate(360deg)}}.pv-spin{width:44px;height:44px;margin:6px auto;border-radius:50%;border:5px solid #0003;border-top-color:#0b7a4b;animation:pvspin .9s linear infinite}</style><div class="pv-spin" aria-hidden="true"></div><h3 style="margin:8px 0">Wait few minutes, we are verifying your payment</h3>⏳ <b>Pending Verification</b> — Live Mode innum unlock aagala.<br>1) Keezha <b>Email order record (required)</b> tap panni send pannunga.<br>2) FamApp alert-la ₹${(req.amountPaise/100).toFixed(2)} + UTR exact match aana access code <b>${esc(req.email)}</b>-ku email varum (2 min-ku oru check, inbox/spam paarunga).<br>3) Code vandha mela Access code box-la paste pannunga — appove unlock.</div>
         <div class="actions" style="margin-top:12px"><a class="btn gold" href="mailto:${VERIFY_EMAIL}?subject=${encodeURIComponent("PAYVERIFY "+req.orderId)}&body=${encodeURIComponent(pendingOrderText(req))}">📧 Email order record (required)</a>
         <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(req))}">WhatsApp backup record</a></div>
         <p class="note">Code vandha mela irukra Access code box-la email + code paste panni unlock pannunga.</p>`;
-        toast("⏳ Pending Verification — email record anuppunga");};}
+        toast("⏳ Verifying payment — email record anuppunga");};}
     if(e.target.id==="licenseForm"){e.preventDefault();
       const email=normEmail(f.get("email")),rawKey=String(f.get("key")).trim(),key=rawKey.toUpperCase();
       if(rawKey.indexOf(".")>0){ /* FamApp signed access code */
