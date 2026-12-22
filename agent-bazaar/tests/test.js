@@ -23,7 +23,8 @@ ok('fmt INR symbol', C.fmt(0.5,'IN').startsWith('₹'));
 ok('fmt USD symbol', C.fmt(0.5,'US').startsWith('$'));
 ok('unknown country falls back', C.country('XX').code === 'IN');
 ok('free stays free', C.localPrice(0,'IN').local === 0);
-eq('credits minimum 49', C.creditsFor(0), 49);
+eq('free demo agent costs 0 credits', C.creditsFor(0), 0);
+eq('paid minimum 49 credits', C.creditsFor(0.19), 49);
 eq('credits universal', C.creditsFor(0.49,'US'), C.creditsFor(0.49,'IN'));
 
 /* plans */
@@ -84,12 +85,12 @@ for (const cat of C.CATEGORIES.slice(1))
 ok('starter agents >= 3', (app.match(/priceUSD:0,/g)||[]).length >= 3);
 ok('all agents platform-owned', !/creator:'(?!Agent Bazaar)/.test(app));
 /* exact pricing examples (India vs US) */
-eq('IN starter agent min ₹49', C.fmtAgent(0,'IN'), '₹49');
+eq('IN paid starter min ₹49', C.fmtAgent(0.19,'IN'), '₹49');
 eq('IN $0.49-tier agent', C.fmtAgent(0.49,'IN'), '₹79');
-eq('US starter agent premium', C.fmtAgent(0,'US'), '$4.99');
+eq('US paid starter premium', C.fmtAgent(0.19,'US'), '$4.99');
 eq('US premium agent', C.fmtAgent(0.99,'US'), '$12.99');
 eq('IN premium agent', C.fmtAgent(0.99,'IN'), '₹129');
-ok('all agent tiers >= ₹49', [0,.19,.25,.49,.99].every(x=>C.creditsFor(x)>=49));
+ok('all paid tiers >= ₹49, free = 0', [.19,.25,.49,.99].every(x=>C.creditsFor(x)>=49) && C.creditsFor(0)===0);
 /* developed countries: same $4.99-$12.99 USD-equivalent session range */
 for (const code of ['US','GB','DE','AE','SG','JP','KR','AU','CA']) {
   eq(code+' developed group', C.country(code).group, 'developed');
@@ -98,12 +99,17 @@ for (const code of ['US','GB','DE','AE','SG','JP','KR','AU','CA']) {
   eq(code+' Plus USD equiv', C.planUSD('plus',code), 19.99);
   eq(code+' Pro USD equiv', C.planUSD('pro',code), 39.99);
 }
-eq('GB starter session', C.fmtAgent(0,'GB'), '£3.94');
+eq('GB starter session', C.fmtAgent(0.19,'GB'), '£3.94');
 eq('DE premium session', C.fmtAgent(0.99,'DE'), '€11.95');
 eq('CA Plus', C.fmtPlan('plus','CA'), 'C$27.19');
 eq('AU Pro', C.fmtPlan('pro','AU'), 'A$60.78');
-eq('JP starter session', C.fmtAgent(0,'JP'), '¥773');
+eq('JP starter session', C.fmtAgent(0.19,'JP'), '¥773');
 eq('SG premium session', C.fmtAgent(0.99,'SG'), 'S$17.41');
+/* demo regression: fresh user can actually try */
+ok('fresh user gets 49 trial credits', app.includes('credits:49, trialGranted:true'));
+ok('no 20-credit fresh state', !app.includes('credits:20'));
+ok('hero demo button wired', app.includes('data-demo') && app.includes('[data-demo]'));
+ok('free demo CTA label', app.includes('Try demo FREE'));
 eq('AE Plus', C.fmtPlan('plus','AE'), 'د.إ73.36');
 /* developing moderate, emerging lower, India fixed */
 eq('BR developing starter USD equiv', C.creditsUSD(49,'BR'), 2.5);
@@ -128,13 +134,13 @@ eq('checkout USD value IN Plus', C.fmtUSDValue(C.planUSD('plus','IN'),'IN'), '�
 eq('checkout USD value US topup', C.fmtUSDValue(C.creditPackUSD(350,'US'),'US'), '$34.99');
 ok('cards use session pricing', app.includes('C.fmtAgent(a.priceUSD, state.country)'));
 ok('checkout country-adjusted', app.includes('C.fmtUSDValue(amountUSD, state.country)') && app.includes("C.planUSD(p.id, state.country)"));
-ok('v11 cache bust', html.includes('styles.css?v=11') && html.includes('app.js?v=11') && html.includes('core.js?v=11') && app.includes('sw.js?v=11'));
+ok('v14 cache bust', html.includes('styles.css?v=14') && html.includes('app.js?v=14') && html.includes('core.js?v=14') && app.includes('sw.js?v=14'));
 ok('mobile rail hidden critical', html.includes('.railnav{display:none!important}'));
 ok('session pricing copy', app.includes('up to 10 messages') && app.includes('49 trial credits'));
 ok('manual UPI id', C.PAYMENT.manualUpiId==='9047070597@fam' && app.includes('Copy UPI ID'));
 ok('upi intent amount', C.upiIntent(294,'Plus').includes('pa=9047070597%40fam') && C.upiIntent(294,'Plus').includes('am=294'));
 ok('email utr validation', C.validEmail('a@b.com') && !C.validEmail('bad') && C.validUTR('123456789012') && !C.validUTR('x'));
-ok('utr pending verification', app.includes('Pending Verification') && app.includes("status:'pending'") && app.includes('data-payapprove') && app.includes('data-payreject') && app.includes('data-payrevoke') && app.includes('wa.me/919047070597') && !app.includes('access auto-unlocked'));
+ok('utr pending verification', app.includes('Pending Verification') && app.includes("status:'pending'") && !app.includes('data-payapprove') && app.includes('wa.me/919047070597') && !app.includes('access auto-unlocked'));
 ok('dynamic upi qr', app.includes('upiQr') && app.includes('qr.addData(intent)') && app.includes('exact unique amount'));
 ok('famapp auto verify', C.uniquePayablePaise(49,37)===4937 && C.fmtPaise(4937)==='₹49.37' && app.includes('PAYVERIFY') && app.includes('accessCodeIn') && app.includes('redeemAccessCode') && app.includes('Email order record'));
 ok('utr 12 digit only', !C.validUTR('12345') && !C.validUTR('abcdefghijkl'));
@@ -165,5 +171,7 @@ ok('reduced motion', css.includes('prefers-reduced-motion'));
 new Function(app.replace("'use strict';",'')); ok('app.js parses', true);
 new Function(fs.readFileSync(path.join(root,'core.js'),'utf8')); ok('core.js parses', true);
 
+ok('no self admin-approve in public app', !app.includes('data-payapprove') && !app.includes('Admin approve'));
 console.log(`\nAgent Bazaar tests: ${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
+

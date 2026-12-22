@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.webmanifest?v=13">
-<link rel="icon" href="icon.svg?v=13" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=13">
+<link rel="manifest" href="manifest.webmanifest?v=14">
+<link rel="icon" href="icon.svg?v=14" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=14">
 <meta property="og:title" content="Agent Bazaar — Powerful AI agents. One simple subscription.">
 <meta property="og:description" content="Platform-owned AI agents in every language. Pay per use or subscribe — fair price in every country.">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@ body{margin:0}
 .top-actions{display:flex;gap:8px;min-width:0}
 @media(max-width:700px){.top-actions{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pill-select{min-width:0}.pill-select select{width:100%;min-width:0}}
 </style>
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -108,7 +108,10 @@ function draw(){
  if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+s.name+"</b> · "+s.email+" · "+s.phone+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Logout</button>';
   $(APP+"AuthForms").style.display="none";
   $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Guest/demo continue pannalam.")};
- }else{st.textContent=s&&s.guest?"🧪 Guest / Demo mode — signup panna payment + certificate unga email-ku tied aagum.":"Login / Signup pannunga — payment, access code, certificate unga registered email-ku dhaan pogum.";
+ }else if(s&&s.guest){st.innerHTML='🧪 Guest / Demo mode — FREE demo agents + 49 trial credits. <button type="button" id="'+APP+'ShowAuth" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Login / Signup</button>';
+  $(APP+"AuthForms").style.display="none";
+  $(APP+"ShowAuth").onclick=function(){$(APP+"AuthForms").style.display=""};
+ }else{st.textContent="Login / Signup pannunga — illa Guest/Demo click panni free-aa try pannunga.";
   $(APP+"AuthForms").style.display="";}
 }
 window[APP+"User"]=session();
@@ -116,7 +119,7 @@ root.querySelectorAll("[data-atab]").forEach(function(b){b.onclick=function(){
  root.querySelectorAll("[data-aform]").forEach(function(f){f.style.display=f.getAttribute("data-aform")===b.getAttribute("data-atab")?"":"none"});
  root.querySelectorAll("[data-atab]").forEach(function(x){x.style.background="transparent";x.style.color="#173f3a"});
  b.style.background="#173f3a";b.style.color="#ffd98a";}});
-$(APP+"Guest").onclick=function(){setSession({guest:true,name:"Guest"});msg("🧪 Guest/demo entry — ellame try pannalam.")};
+$(APP+"Guest").onclick=function(){setSession({guest:true,name:"Guest"});msg("🧪 Guest/demo entry — ellame try pannalam.");$(APP+"AuthForms").style.display="none";var a=document.getElementById("app");if(a)a.scrollIntoView({behavior:"smooth"})};
 root.querySelector('[data-aform="login"]').onsubmit=async function(e){e.preventDefault();
  var f=new FormData(e.target),id=String(f.get("id")).trim().toLowerCase(),pw=String(f.get("pw"));
  var u=users().find(function(x){return x.email===id});
@@ -151,7 +154,7 @@ draw();
 <div id="toastRoot" aria-live="polite"></div>
 
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="core.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="core.js?v=14"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

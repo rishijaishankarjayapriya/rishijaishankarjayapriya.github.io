@@ -121,11 +121,11 @@ let state = load();
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('agent-bazaar-v1') || 'null');
-    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.credits || s.credits < 49) s.credits = 49; return s; }
+    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.trialGranted) { s.credits = Math.max(s.credits||0, 49); s.trialGranted = true; } return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
   return { v:2, sessions:{}, view:'home', lang: I18N[navLang] ? navLang : 'en', country:'IN',
-    credits:20, plan:'starter', paymentRequests:[], favorites:[], ideas:[], purchases:[],
+    credits:49, trialGranted:true, plan:'starter', paymentRequests:[], favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
@@ -140,7 +140,7 @@ function toast(msg){
 }
 function starsHTML(r){ const f=Math.round(r); return `<span class="stars" aria-label="${r} stars">${'★'.repeat(f)}${'☆'.repeat(5-f)}</span>`; }
 function priceHTML(a){
-  if (!a.priceUSD) return `<span class="free-badge">${t('starter')}</span>`;
+  if (!a.priceUSD) return `<span class="free-badge">FREE DEMO</span>`;
   return `<span class="price">${C.fmtAgent(a.priceUSD, state.country)} <small>${t('perUse')}</small></span>`;
 }
 function fmtNum(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k' : String(n); }
@@ -159,7 +159,7 @@ function cardHTML(a){
       <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>${fmtNum(a.uses)} uses</span></div>
       <ul class="card-outcomes">${outcomesFor(a).slice(0,2).map(x=>`<li>✓ ${esc(x)}</li>`).join('')}</ul>
       <div class="price-row">${priceHTML(a)}<span class="badge">${esc(a.category)}</span></div>
-      <span class="card-cta">Use now · ${C.creditsFor(a.priceUSD)} ◉ →</span>
+      <span class="card-cta">${a.priceUSD ? `Use now · ${C.creditsFor(a.priceUSD)} ◉ →` : '▶ Try demo FREE →'}</span>
       <small class="card-note">1 session = up to 10 messages · preview free</small>
     </div>
   </article>`;
@@ -177,7 +177,8 @@ function viewHome(){
       <h1>${t('heroH')}</h1>
       <p>${t('heroP')}</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0,state.country)} ↓</a>
+        <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0.19,state.country)} ↓</a>
+        <button class="btn btn-ghost" data-demo="story-maker">▶ Try demo FREE</button>
         <button class="btn btn-ghost" data-nav="pricing">49 ◉ free trial</button>
       </div></div>
       <div class="spotlight" aria-label="Featured agents">
@@ -220,7 +221,7 @@ function viewHome(){
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
         <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
-        <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0,state.country)}</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
+        <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0.19,state.country)}</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
         <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>Tamil, Tanglish, Hindi, Spanish, Arabic — type how you speak. The agent replies in your language.</p></div>
       </div>
       <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
@@ -233,7 +234,7 @@ function footerHTML(){
   return `<footer class="site">
     <b>Agent Bazaar</b> — AI agents by people, for the world.<br>
     All agents are built &amp; owned by Agent Bazaar · Use-only licence, no export/clone/resale · Prices auto-adjust by country · All languages welcome.<br>
-    <span class="badge demo">DEMO</span> Payments here are simulated — no real money moves yet. Your favorites, credits and idea submissions are saved on this device.
+    <span class="badge demo">DEMO</span> Paid access unlocks only after FamApp email verification (exact amount + UTR) and access code entry. Your favorites, credits and idea submissions are saved on this device.
   </footer>`;
 }
 
@@ -278,7 +279,7 @@ function openAgent(id){
       <div class="kv"><span>Your balance</span><b>${state.credits} ◉</b></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px">
-      <button class="btn btn-primary" style="flex:1" data-chat="${a.id}">💬 Use now · ${C.fmtAgent(a.priceUSD,state.country)}</button>
+      <button class="btn btn-primary" style="flex:1" data-chat="${a.id}">${a.priceUSD ? `💬 Use now · ${C.fmtAgent(a.priceUSD,state.country)}` : '▶ Try demo FREE'}</button>
       <button class="btn btn-ghost" data-fav="${a.id}" aria-label="Favorite">${fav?'♥':'♡'}</button>
     </div>
     <h3 style="margin-top:24px;font-size:16px">Reviews</h3>
@@ -360,7 +361,7 @@ function openChat(id){
       <div class="chat-head">
         <div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
         <div style="flex:1;min-width:0"><b>${esc(a.name)}</b>
-          <div style="color:var(--faint);font-size:12.5px">Agent Bazaar Original · ${cost} ◉ / session · any language</div></div>
+          <div style="color:var(--faint);font-size:12.5px">Agent Bazaar Original · ${cost ? cost+' ◉ / session' : 'FREE DEMO'} · any language</div></div>
         <button class="x-btn" data-close aria-label="Close chat">✕</button>
       </div>
       <div class="chat-log" id="chatLog"></div>
@@ -377,7 +378,7 @@ function openChat(id){
   const paintCost = ()=>{ const left = state.sessions[id]||0;
     $('#costLine').textContent = left>0
       ? `Session active · ${left} messages left · balance ${state.credits} ◉`
-      : `Balance ${state.credits} ◉ · one session ${cost} ◉ = up to 10 messages`; };
+      : cost ? `Balance ${state.credits} ◉ · one session ${cost} ◉ = up to 10 messages` : `FREE DEMO · balance ${state.credits} ◉ · up to 10 messages per session`; };
   const addMsg = (who, text, lang)=>{
     const d=document.createElement('div'); d.className='msg '+who;
     d.innerHTML = esc(text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>') +
@@ -533,8 +534,8 @@ function viewPricing(){
   return `<div class="view">
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
-      <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
-      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. FamApp email auto-verification checks exact unique amount + UTR about every 5 minutes; access code is emailed on match. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
+      <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0.19,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
+      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. FamApp email auto-verification checks exact unique amount + UTR about every 2 minutes; access code is emailed on match. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
       ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
@@ -548,21 +549,21 @@ function viewPricing(){
       </div>`).join('')}
     </div>
     <div class="panel"><h3>Top up credits (manual UPI)</h3>
-      <p>Every agent session costs <b>49–129 credits</b> (₹49–₹129 in India; ${C.fmtAgent(0,'US')}–${C.fmtAgent(0.99,'US')} in the USA). One session includes up to 10 messages. New users get 49 trial credits.</p>
+      <p>Free demo agents cost 0 credits. Paid agent sessions cost <b>49–129 credits</b> (₹49–₹129 in India; ${C.fmtAgent(0.19,'US')}–${C.fmtAgent(0.99,'US')} in the USA). One session includes up to 10 messages. New users get 49 trial credits.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         ${[100,350,800].map(n=>`<button class="btn btn-ghost" data-topup="${n}">+${n} ◉ · ${C.fmtCredits(n,state.country)}</button>`).join('')}
       </div>
     </div>
     <div class="panel"><h3>Payment requests</h3>
       ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ${C.fmtPaise(r.amountPaise||r.amountINR*100)} · Order ${esc(r.orderId||r.id)} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='pending'?'⏳ Pending Verification — no access yet':r.status==='approved'?'✅ Approved — access unlocked':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a>${r.status==='pending'?`<button class="btn btn-primary btn-small" data-payapprove="${r.id}">Admin approve (FamPay checked)</button><button class="btn btn-ghost btn-small" data-payreject="${r.id}">Reject</button>`:''}${r.status==='approved'?`<button class="btn btn-ghost btn-small" data-payrevoke="${r.id}">Admin revoke / report mismatch</button>`:''}</div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a></div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
       <p style="color:var(--faint);font-size:12.5px">Pending Verification: no credits/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
     </div>
     <div class="panel"><h3>Access code</h3><p>After FamApp email verification, access code un email-ku varum. Inga paste pannu.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
       <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
       <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Premium session</th><th>Plus plan</th><th>Pro plan</th></tr></thead>
       <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
-        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmtAgent(0,x.code)}</td><td>${C.fmtAgent(0.99,x.code)}</td><td>${C.fmtPlan('plus',x.code)}/mo</td><td>${C.fmtPlan('pro',x.code)}/mo</td></tr>`).join('')}
+        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmtAgent(0.19,x.code)}</td><td>${C.fmtAgent(0.99,x.code)}</td><td>${C.fmtPlan('plus',x.code)}/mo</td><td>${C.fmtPlan('pro',x.code)}/mo</td></tr>`).join('')}
       </tbody></table></div>
     </div>
     ${footerHTML()}
@@ -677,10 +678,8 @@ function bindDynamic(root){
     el.onkeydown=e=>{ if(e.key==='Enter') openAgent(el.dataset.open); };
   });
   root.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
+  root.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>openChat(b.dataset.demo));
   const rb=root.querySelector('#redeemAccessBtn'); if(rb)rb.onclick=()=>redeemAccessCode(root.querySelector('#accessCodeIn').value);
-  root.querySelectorAll('[data-payapprove]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payapprove); if(r&&r.status==='pending'){ r.status='approved'; r.approvedBy='Rishi/Admin'; save(); applyEntitlement(r.meta); syncWallet(); render(); toast('✅ Payment approved — access unlocked'); }});
-  root.querySelectorAll('[data-payreject]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payreject); if(r&&r.status==='pending'){ r.status='rejected'; save(); render(); toast('❌ Payment rejected — no access'); }});
-  root.querySelectorAll('[data-payrevoke]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payrevoke); if(r&&r.status==='approved'){ r.status='revoked'; if(r.meta&&r.meta.type==='credits') state.credits=Math.max(0,state.credits-r.meta.credits); if(r.meta&&r.meta.type==='plan'){ const p=C.plan(r.meta.planId); state.credits=Math.max(0,state.credits-p.credits); state.plan='starter'; } save(); syncWallet(); render(); toast('🔒 Access revoked — payment mismatch'); }});
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
     if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
@@ -735,6 +734,6 @@ function bindDynamic(root){
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=11').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=14').catch(()=>{});
   }
 })();

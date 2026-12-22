@@ -83,6 +83,7 @@
      The same conversion prices bundles and credit top-ups. */
   var MIN_INDIA_PRICE = 49;
   function creditsFor(priceUSD){
+    if (!priceUSD) return 0; /* free/demo agents: truly free, no credits */
     var step = Math.max(0, Math.round(((priceUSD || 0) - 0.19) / 0.10));
     return Math.min(129, MIN_INDIA_PRICE + step * 10);
   }
