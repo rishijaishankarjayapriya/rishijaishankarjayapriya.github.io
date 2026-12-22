@@ -86,18 +86,49 @@ ok('all agents platform-owned', !/creator:'(?!Agent Bazaar)/.test(app));
 /* exact pricing examples (India vs US) */
 eq('IN starter agent min ₹49', C.fmtAgent(0,'IN'), '₹49');
 eq('IN $0.49-tier agent', C.fmtAgent(0.49,'IN'), '₹79');
-eq('US starter agent', C.fmtAgent(0,'US'), '$1.67');
+eq('US starter agent premium', C.fmtAgent(0,'US'), '$4.99');
+eq('US premium agent', C.fmtAgent(0.99,'US'), '$12.99');
 eq('IN premium agent', C.fmtAgent(0.99,'IN'), '₹129');
 ok('all agent tiers >= ₹49', [0,.19,.25,.49,.99].every(x=>C.creditsFor(x)>=49));
-eq('IN Plus', C.fmt(9.99,'IN'), '₹294');
-eq('US Plus', C.fmt(9.99,'US'), '$9.99');
-eq('IN Pro', C.fmt(19.99,'IN'), '₹588');
-eq('US Pro', C.fmt(19.99,'US'), '$19.99');
+/* developed countries: same $4.99-$12.99 USD-equivalent session range */
+for (const code of ['US','GB','DE','AE','SG','JP','KR','AU','CA']) {
+  eq(code+' developed group', C.country(code).group, 'developed');
+  eq(code+' starter USD equiv', C.creditsUSD(49,code), 4.99);
+  eq(code+' premium USD equiv', C.creditsUSD(129,code), 12.99);
+  eq(code+' Plus USD equiv', C.planUSD('plus',code), 19.99);
+  eq(code+' Pro USD equiv', C.planUSD('pro',code), 39.99);
+}
+eq('GB starter session', C.fmtAgent(0,'GB'), '£3.94');
+eq('DE premium session', C.fmtAgent(0.99,'DE'), '€11.95');
+eq('CA Plus', C.fmtPlan('plus','CA'), 'C$27.19');
+eq('AU Pro', C.fmtPlan('pro','AU'), 'A$60.78');
+eq('JP starter session', C.fmtAgent(0,'JP'), '¥773');
+eq('SG premium session', C.fmtAgent(0.99,'SG'), 'S$17.41');
+eq('AE Plus', C.fmtPlan('plus','AE'), 'د.إ73.36');
+/* developing moderate, emerging lower, India fixed */
+eq('BR developing starter USD equiv', C.creditsUSD(49,'BR'), 2.5);
+eq('BR developing premium USD equiv', C.creditsUSD(129,'BR'), 6.5);
+eq('NG emerging starter USD equiv', C.creditsUSD(49,'NG'), 1.5);
+ok('developing between emerging and developed',
+  C.creditsUSD(49,'NG') < C.creditsUSD(49,'BR') && C.creditsUSD(49,'BR') < C.creditsUSD(49,'US'));
+eq('IN Plus', C.fmtPlan('plus','IN'), '₹294');
+eq('US Plus', C.fmtPlan('plus','US'), '$19.99');
+eq('IN Pro', C.fmtPlan('pro','IN'), '₹588');
+eq('US Pro', C.fmtPlan('pro','US'), '$39.99');
 eq('IN topup 100', C.fmtCredits(100,'IN'), '₹100');
 eq('IN topup 350', C.fmtCredits(350,'IN'), '₹350');
+eq('US topup 100', C.fmtCredits(100,'US'), '$9.99');
+eq('US topup 350', C.fmtCredits(350,'US'), '$34.99');
+eq('US topup 800', C.fmtCredits(800,'US'), '$79.99');
 eq('free trial credits', C.plan('free').credits, 49);
 ok('bundle min ₹149', C.bundleCredits([0,0]) >= 149);
-ok('v6 cache bust', html.includes('styles.css?v=6') && html.includes('app.js?v=6'));
+eq('bundle min IN', C.fmtCredits(149,'IN'), '₹149');
+eq('bundle min US', C.fmtCredits(149,'US'), '$14.99');
+eq('checkout USD value IN Plus', C.fmtUSDValue(C.planUSD('plus','IN'),'IN'), '₹294');
+eq('checkout USD value US topup', C.fmtUSDValue(C.creditPackUSD(350,'US'),'US'), '$34.99');
+ok('cards use session pricing', app.includes('C.fmtAgent(a.priceUSD, state.country)'));
+ok('checkout country-adjusted', app.includes('C.fmtUSDValue(amountUSD, state.country)') && app.includes("C.planUSD(p.id, state.country)"));
+ok('v7 cache bust', html.includes('styles.css?v=7') && html.includes('app.js?v=7') && html.includes('core.js?v=7') && app.includes('sw.js?v=7'));
 ok('mobile rail hidden critical', html.includes('.railnav{display:none!important}'));
 ok('session pricing copy', app.includes('up to 10 messages') && app.includes('49 trial credits'));
 ok('no fake real payment claim', app.includes('no real money'));

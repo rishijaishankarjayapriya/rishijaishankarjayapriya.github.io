@@ -59,10 +59,10 @@ SEED.forEach((a,i)=>{ a.rating=[4.8,4.7,4.9,4.8,4.6,4.7,4.6,4.5,4.7,4.6,4.8,4.9]
 
 /* ---------- ultra: bundles, workflows, recommendations, analytics ---------- */
 const BUNDLES = [
- {id:'job-hunter',icon:'🎯',name:'Job Hunter Pack',priceUSD:1.49,agents:['resume-pro','cover-letter','linkedin-profile','interview-coach'],desc:'Resume → cover letter → LinkedIn → mock interview. One workflow, job-ready.',steps:['Resume Pro builds ATS resume','Cover Letter AI writes the letter','LinkedIn Profile Pro upgrades profile','Interview Coach runs mock rounds']},
- {id:'shop-owner',icon:'🏪',name:'Shop Owner Pack',priceUSD:1.29,agents:['kadai-bill','invoice-maker','shop-poster','whatsapp-sales'],desc:'Billing, invoices, posters and customer replies for your kadai.',steps:['Kadai Bill AI handles daily billing','Invoice Maker creates quotations','Shop Poster AI makes offers','WhatsApp Sales closes customers']},
- {id:'student',icon:'🎓',name:'Student Success Pack',priceUSD:0.99,agents:['maths-tutor','science-tutor','exam-planner','english-speak'],desc:'Maths, science, exam plan and spoken English — full study system.',steps:['Tutors teach step by step','Exam Planner builds timetable','Speak English daily practice']},
- {id:'creator',icon:'🎬',name:'Creator Growth Pack',priceUSD:1.19,agents:['reel-script','youtube-titles','podcast-script','logo-brief'],desc:'Reels, YouTube, podcast and brand — content engine for creators.',steps:['Reel Script AI hooks','YouTube Title AI packaging','Podcast Script AI episodes','Logo & Brand Brief identity']}
+ {id:'job-hunter',icon:'🎯',name:'Job Hunter Pack',priceUSD:22.99,agents:['resume-pro','cover-letter','linkedin-profile','interview-coach'],desc:'Resume → cover letter → LinkedIn → mock interview. One workflow, job-ready.',steps:['Resume Pro builds ATS resume','Cover Letter AI writes the letter','LinkedIn Profile Pro upgrades profile','Interview Coach runs mock rounds']},
+ {id:'shop-owner',icon:'🏪',name:'Shop Owner Pack',priceUSD:20.99,agents:['kadai-bill','invoice-maker','shop-poster','whatsapp-sales'],desc:'Billing, invoices, posters and customer replies for your kadai.',steps:['Kadai Bill AI handles daily billing','Invoice Maker creates quotations','Shop Poster AI makes offers','WhatsApp Sales closes customers']},
+ {id:'student',icon:'🎓',name:'Student Success Pack',priceUSD:19.99,agents:['maths-tutor','science-tutor','exam-planner','english-speak'],desc:'Maths, science, exam plan and spoken English — full study system.',steps:['Tutors teach step by step','Exam Planner builds timetable','Speak English daily practice']},
+ {id:'creator',icon:'🎬',name:'Creator Growth Pack',priceUSD:22.99,agents:['reel-script','youtube-titles','podcast-script','logo-brief'],desc:'Reels, YouTube, podcast and brand — content engine for creators.',steps:['Reel Script AI hooks','YouTube Title AI packaging','Podcast Script AI episodes','Logo & Brand Brief identity']}
 ];
 function recommendedAgents(){
   const favCats = state.favorites.map(id=>agentById(id)?.category).filter(Boolean);
@@ -90,13 +90,13 @@ function analyticsHTML(){
   SEED.forEach(x=>{ byCat[x.category]=(byCat[x.category]||0)+x.uses; });
   const rows = Object.entries(byCat).sort((x,y)=>y[1]-x[1]).slice(0,8);
   const max = rows[0][1];
-  const proj = C.projectEarnings(2.99, 500, 0.55);
+  const proj = C.projectEarnings(7.99, 500, 0.55);
   return `<div class="panel"><h3>📈 Marketplace analytics <span class="badge demo">DEMO DATA</span></h3>
     <p>Category demand across the bazaar (seed launch data, not real traffic).</p>
     <div class="ana-bars">${rows.map(([cat,v])=>`
       <div class="ana-row"><span>${cat}</span><div class="ana-track"><i style="width:${Math.round(v/max*100)}%"></i></div><b>${fmtNum(v)}</b></div>`).join('')}
     </div>
-    <div class="kv"><span>Projection: 500 sessions/day at $2.99 avg</span><b>$${proj.grossMonthly.toLocaleString()}/month gross</b></div>
+    <div class="kv"><span>Projection: 500 sessions/day at $7.99 avg</span><b>$${proj.grossMonthly.toLocaleString()}/month gross</b></div>
     <div class="kv"><span>To Agent Bazaar (100%)</span><b>$${proj.platformMonthly.toLocaleString()}/month</b></div>
     <p class="mt" style="font-size:12.5px">Projection is illustrative only — not a guarantee of income.</p>
   </div>`;
@@ -141,7 +141,7 @@ function toast(msg){
 function starsHTML(r){ const f=Math.round(r); return `<span class="stars" aria-label="${r} stars">${'★'.repeat(f)}${'☆'.repeat(5-f)}</span>`; }
 function priceHTML(a){
   if (!a.priceUSD) return `<span class="free-badge">${t('starter')}</span>`;
-  return `<span class="price">${C.fmt(a.priceUSD, state.country)} <small>${t('perUse')}</small></span>`;
+  return `<span class="price">${C.fmtAgent(a.priceUSD, state.country)} <small>${t('perUse')}</small></span>`;
 }
 function fmtNum(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k' : String(n); }
 
@@ -220,7 +220,7 @@ function viewHome(){
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
         <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
-        <div class="how-card"><div class="num">2</div><h3>One session from ₹49</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
+        <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0,state.country)}</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
         <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>Tamil, Tanglish, Hindi, Spanish, Arabic — type how you speak. The agent replies in your language.</p></div>
       </div>
       <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
@@ -403,7 +403,7 @@ function openChat(id){
     if (!(state.sessions[id]>0)){
       state.credits -= cost;
       state.sessions[id] = 10;
-      const usd = C.localPrice(C.agentBaseUSD(a.priceUSD), state.country).usd;
+      const usd = C.creditsUSD(cost, state.country);
       state.purchases.push({agentId:a.id, usd, at:Date.now()});
       toast(`Session started · ${cost} ◉ · 10 messages included`);
     }
@@ -533,14 +533,14 @@ function viewPricing(){
   return `<div class="view">
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
-      <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India.</p>
+      <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
       <p class="mt"><span class="badge demo">DEMO PAYMENT</span> <span style="color:var(--muted);font-size:13.5px">No real money moves in this demo. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
       ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
         ${state.plan===p.id?'<span class="badge live current-tag">CURRENT</span>':''}
         <div class="plan-name">${p.name}</div>
-        <div class="plan-price">${p.priceUSD?C.fmt(p.priceUSD,state.country):C.fmt(0,state.country)}<small> / month</small></div>
+        <div class="plan-price">${C.fmtPlan(p.id,state.country)}<small> / month</small></div>
         <div style="color:var(--muted);font-size:13.5px">${p.credits.toLocaleString()} credits monthly</div>
         <ul>${p.perks.map(x=>`<li>${x}</li>`).join('')}</ul>
         <button class="btn ${p.id==='plus'?'btn-primary':'btn-ghost'} btn-block" data-plan="${p.id}" ${state.plan===p.id?'disabled':''}>
@@ -554,10 +554,10 @@ function viewPricing(){
       </div>
     </div>
     <div class="panel"><h3>Country price table</h3>
-      <p>Starter agent session (₹49 in India), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
-      <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Plus plan</th></tr></thead>
+      <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
+      <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Premium session</th><th>Plus plan</th><th>Pro plan</th></tr></thead>
       <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
-        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmtAgent(0,x.code)}</td><td>${C.fmt(9.99,x.code)}/mo</td></tr>`).join('')}
+        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmtAgent(0,x.code)}</td><td>${C.fmtAgent(0.99,x.code)}</td><td>${C.fmtPlan('plus',x.code)}/mo</td><td>${C.fmtPlan('pro',x.code)}/mo</td></tr>`).join('')}
       </tbody></table></div>
     </div>
     ${footerHTML()}
@@ -565,8 +565,8 @@ function viewPricing(){
 }
 
 function openCheckout(title, amountUSD, onDone){
-  const local = C.fmt(amountUSD, state.country);
-  const sp = C.split(C.localPrice(amountUSD, state.country).usd);
+  const local = C.fmtUSDValue(amountUSD, state.country);
+  const sp = C.split(amountUSD);
   openModal(`
     <div class="modal-head"><div class="grow"><h2>${esc(title)}</h2>
       <p class="sub"><span class="badge demo">DEMO CHECKOUT</span> Simulated payment — no card, no real money.</p></div>
@@ -646,7 +646,7 @@ function bindDynamic(root){
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
     if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
-    openCheckout(p.name+' plan — monthly', p.priceUSD, ()=>{
+    openCheckout(p.name+' plan — monthly', C.planUSD(p.id, state.country), ()=>{
       state.plan=p.id; state.credits+=p.credits; save(); syncWallet();
       toast(`🎉 ${p.name} active (demo) · +${p.credits} ◉`); render();
     });
@@ -654,7 +654,7 @@ function bindDynamic(root){
   root.querySelectorAll('[data-bundle]').forEach(b=>b.onclick=()=>{
     const pack=BUNDLES.find(x=>x.id===b.dataset.bundle); if(!pack) return;
     const packCredits = C.bundleCredits(pack.agents.map(id=>agentById(id).priceUSD));
-    openCheckout(pack.name+' — bundle', C.creditPackUSD(packCredits), ()=>{
+    openCheckout(pack.name+' — bundle', C.creditPackUSD(packCredits, state.country), ()=>{
       const credits = packCredits;
       state.credits += credits; save(); syncWallet();
       toast(`🧺 ${pack.name} active (demo) · +${credits} ◉ for pack agents`); render();
@@ -662,7 +662,7 @@ function bindDynamic(root){
   });
   root.querySelectorAll('[data-topup]').forEach(b=>b.onclick=()=>{
     const n=parseInt(b.dataset.topup);
-    openCheckout(n+' credits top-up', C.creditPackUSD(n), ()=>{
+    openCheckout(n+' credits top-up', C.creditPackUSD(n, state.country), ()=>{
       state.credits+=n; save(); syncWallet(); toast(`+${n} ◉ added (demo)`); render();
     });
   });
@@ -692,11 +692,11 @@ function bindDynamic(root){
   };
   document.querySelectorAll('.topbar [data-nav], .bottomnav [data-nav], .railnav [data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
   $('#walletChip').onclick=()=>nav('pricing');
-  const tick = '42 platform-owned agents ✦ Sessions from ₹49 ✦ 49 free trial credits ✦ All languages ✦ Tanglish welcome ✦ ';
+  const tick = '42 platform-owned agents ✦ Sessions ₹49 India · $4.99 USA ✦ 49 free trial credits ✦ All languages ✦ Tanglish welcome ✦ ';
   const tt = document.getElementById('tickerTrack');
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=7').catch(()=>{});
   }
 })();

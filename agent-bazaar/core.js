@@ -7,49 +7,59 @@
 
   var CREATOR_SHARE = 0, PLATFORM_SHARE = 1; /* platform-owned agents: 100% revenue to Agent Bazaar */
 
-  /* Country-tiered pricing. Base prices are in USD "credits value";
-     each tier scales price to local purchasing power. fx = units per 1 USD (approx, display only). */
+  /* Country-group pricing (v7): India stays ₹49 minimum. Developed countries
+     pay premium USD-equivalent prices; developing/emerging markets pay moderate
+     purchasing-power prices. fx = local units per 1 USD (approx, display only).
+     tier = share of the developed-country USD-equivalent price. */
   var COUNTRIES = [
-    { code:'IN', name:'India',        flag:'🇮🇳', currency:'INR', symbol:'₹',  fx:84,   tier:0.35, lang:'ta' },
-    { code:'US', name:'United States',flag:'🇺🇸', currency:'USD', symbol:'$',  fx:1,    tier:1.00, lang:'en' },
-    { code:'GB', name:'United Kingdom',flag:'🇬🇧',currency:'GBP', symbol:'£',  fx:0.79, tier:0.95, lang:'en' },
-    { code:'DE', name:'Germany / EU', flag:'🇩🇪', currency:'EUR', symbol:'€',  fx:0.92, tier:0.92, lang:'de' },
-    { code:'AE', name:'UAE',          flag:'🇦🇪', currency:'AED', symbol:'د.إ',fx:3.67, tier:0.90, lang:'ar' },
-    { code:'SG', name:'Singapore',    flag:'🇸🇬', currency:'SGD', symbol:'S$', fx:1.34, tier:0.95, lang:'en' },
-    { code:'BR', name:'Brazil',       flag:'🇧🇷', currency:'BRL', symbol:'R$', fx:5.1,  tier:0.50, lang:'pt' },
-    { code:'MX', name:'Mexico',       flag:'🇲🇽', currency:'MXN', symbol:'$',  fx:17,   tier:0.50, lang:'es' },
-    { code:'NG', name:'Nigeria',      flag:'🇳🇬', currency:'NGN', symbol:'₦',  fx:1550, tier:0.30, lang:'en' },
-    { code:'KE', name:'Kenya',        flag:'🇰🇪', currency:'KES', symbol:'KSh',fx:129,  tier:0.30, lang:'sw' },
-    { code:'ID', name:'Indonesia',    flag:'🇮🇩', currency:'IDR', symbol:'Rp', fx:15800,tier:0.35, lang:'id' },
-    { code:'PH', name:'Philippines',  flag:'🇵🇭', currency:'PHP', symbol:'₱',  fx:58,   tier:0.40, lang:'tl' },
-    { code:'PK', name:'Pakistan',     flag:'🇵🇰', currency:'PKR', symbol:'Rs', fx:278,  tier:0.28, lang:'ur' },
-    { code:'BD', name:'Bangladesh',   flag:'🇧🇩', currency:'BDT', symbol:'৳',  fx:117,  tier:0.28, lang:'bn' },
-    { code:'JP', name:'Japan',        flag:'🇯🇵', currency:'JPY', symbol:'¥',  fx:155,  tier:0.90, lang:'ja' },
-    { code:'KR', name:'South Korea',  flag:'🇰🇷', currency:'KRW', symbol:'₩',  fx:1360, tier:0.85, lang:'ko' },
-    { code:'AU', name:'Australia',    flag:'🇦🇺', currency:'AUD', symbol:'A$', fx:1.52, tier:0.95, lang:'en' },
-    { code:'CA', name:'Canada',       flag:'🇨🇦', currency:'CAD', symbol:'C$', fx:1.36, tier:0.92, lang:'en' },
-    { code:'ZA', name:'South Africa', flag:'🇿🇦', currency:'ZAR', symbol:'R',  fx:18,   tier:0.45, lang:'en' },
-    { code:'EG', name:'Egypt',        flag:'🇪🇬', currency:'EGP', symbol:'E£', fx:48,   tier:0.30, lang:'ar' }
+    { code:'IN', name:'India',        flag:'🇮🇳', currency:'INR', symbol:'₹',  fx:84,   tier:0.12, group:'india', lang:'ta' },
+    { code:'US', name:'United States',flag:'🇺🇸', currency:'USD', symbol:'$',  fx:1,    tier:1.00, group:'developed', lang:'en' },
+    { code:'GB', name:'United Kingdom',flag:'🇬🇧',currency:'GBP', symbol:'£',  fx:0.79, tier:1.00, group:'developed', lang:'en' },
+    { code:'DE', name:'Germany / EU', flag:'🇩🇪', currency:'EUR', symbol:'€',  fx:0.92, tier:1.00, group:'developed', lang:'de' },
+    { code:'AE', name:'UAE',          flag:'🇦🇪', currency:'AED', symbol:'د.إ',fx:3.67, tier:1.00, group:'developed', lang:'ar' },
+    { code:'SG', name:'Singapore',    flag:'🇸🇬', currency:'SGD', symbol:'S$', fx:1.34, tier:1.00, group:'developed', lang:'en' },
+    { code:'BR', name:'Brazil',       flag:'🇧🇷', currency:'BRL', symbol:'R$', fx:5.1,  tier:0.50, group:'developing', lang:'pt' },
+    { code:'MX', name:'Mexico',       flag:'🇲🇽', currency:'MXN', symbol:'$',  fx:17,   tier:0.50, group:'developing', lang:'es' },
+    { code:'NG', name:'Nigeria',      flag:'🇳🇬', currency:'NGN', symbol:'₦',  fx:1550, tier:0.30, group:'emerging', lang:'en' },
+    { code:'KE', name:'Kenya',        flag:'🇰🇪', currency:'KES', symbol:'KSh',fx:129,  tier:0.30, group:'emerging', lang:'sw' },
+    { code:'ID', name:'Indonesia',    flag:'🇮🇩', currency:'IDR', symbol:'Rp', fx:15800,tier:0.42, group:'developing', lang:'id' },
+    { code:'PH', name:'Philippines',  flag:'🇵🇭', currency:'PHP', symbol:'₱',  fx:58,   tier:0.45, group:'developing', lang:'tl' },
+    { code:'PK', name:'Pakistan',     flag:'🇵🇰', currency:'PKR', symbol:'Rs', fx:278,  tier:0.26, group:'emerging', lang:'ur' },
+    { code:'BD', name:'Bangladesh',   flag:'🇧🇩', currency:'BDT', symbol:'৳',  fx:117,  tier:0.26, group:'emerging', lang:'bn' },
+    { code:'JP', name:'Japan',        flag:'🇯🇵', currency:'JPY', symbol:'¥',  fx:155,  tier:1.00, group:'developed', lang:'ja' },
+    { code:'KR', name:'South Korea',  flag:'🇰🇷', currency:'KRW', symbol:'₩',  fx:1360, tier:1.00, group:'developed', lang:'ko' },
+    { code:'AU', name:'Australia',    flag:'🇦🇺', currency:'AUD', symbol:'A$', fx:1.52, tier:1.00, group:'developed', lang:'en' },
+    { code:'CA', name:'Canada',       flag:'🇨🇦', currency:'CAD', symbol:'C$', fx:1.36, tier:1.00, group:'developed', lang:'en' },
+    { code:'ZA', name:'South Africa', flag:'🇿🇦', currency:'ZAR', symbol:'R',  fx:18,   tier:0.45, group:'developing', lang:'en' },
+    { code:'EG', name:'Egypt',        flag:'🇪🇬', currency:'EGP', symbol:'E£', fx:48,   tier:0.30, group:'emerging', lang:'ar' }
   ];
 
   function country(code){ return COUNTRIES.find(function(c){return c.code===code;}) || COUNTRIES[0]; }
 
-  /* priceUSD = platform base price per use. Local price = base * tier, converted. */
+  function roundLocal(c, local){
+    if (!local) return 0;
+    if (local >= 1000) return Math.round(local/10)*10;
+    if (c.fx >= 10) return Math.round(local);
+    return Math.round(local*100)/100;
+  }
+  function formatLocal(c, local){
+    var n = local >= 100 ? local.toLocaleString('en-US') : local;
+    return c.symbol + n;
+  }
+  /* Convert an already country-adjusted USD-equivalent amount to local display. */
+  function priceFromUSD(usd, code){
+    var c = country(code);
+    var local = roundLocal(c, usd * c.fx);
+    return { usd: Math.round(usd*100)/100, local: local, currency: c.currency,
+      symbol: c.symbol, group: c.group, formatted: formatLocal(c, local) };
+  }
+  function fmtUSDValue(usd, code){ return priceFromUSD(usd, code).formatted; }
+  /* Generic developed-base price scaled by country tier (analytics/legacy). */
   function localPrice(priceUSD, code){
     var c = country(code);
-    var usd = priceUSD * c.tier;
-    var local = usd * c.fx;
-    // friendly rounding: whole units for high-fx currencies (₹, ₦, Rp…), cents otherwise
-    if (local >= 1000) local = Math.round(local/10)*10;
-    else if (c.fx >= 10) local = Math.round(local);
-    else local = Math.round(local*100)/100;
-    return { usd: Math.round(usd*100)/100, local: local, currency: c.currency, symbol: c.symbol };
+    return priceFromUSD(priceUSD * c.tier, code);
   }
-  function fmt(priceUSD, code){
-    var p = localPrice(priceUSD, code);
-    var n = p.local >= 100 ? p.local.toLocaleString('en-US') : p.local;
-    return p.symbol + n;
-  }
+  function fmt(priceUSD, code){ return localPrice(priceUSD, code).formatted; }
 
   /* 70/30 split on the USD-equivalent amount actually charged */
   function split(amountUSD){
@@ -60,33 +70,61 @@
 
   var PLANS = [
     { id:'free',  name:'Free Trial', priceUSD:0, credits:49, perks:['49 trial credits','One starter agent session','Preview every agent free','Community support'] },
-    { id:'plus',  name:'Plus',  priceUSD:9.99, credits:350, perks:['350 credits / month','About 3–7 agent sessions','All 42 agents','Priority speed'] },
-    { id:'pro',   name:'Pro',   priceUSD:19.99,credits:800, perks:['800 credits / month','About 7–16 agent sessions','All agents + early access','Priority support'] }
+    { id:'plus',  name:'Plus',  priceUSD:19.99, credits:350, perks:['350 credits / month','About 3–7 agent sessions','All 42 agents','Priority speed'] },
+    { id:'pro',   name:'Pro',   priceUSD:39.99,credits:800, perks:['800 credits / month','About 7–16 agent sessions','All agents + early access','Priority support'] }
   ];
   function plan(id){ return PLANS.find(function(p){return p.id===id;}) || PLANS[0]; }
 
   /* One-time use = one agent session (up to 10 messages).
-     Minimum India price is ₹49. Credits are universal: 1 credit = ₹1 in India,
-     so an agent costs the same credits in every country; cash price is tiered. */
+     Credits are universal (49-129 per session) and India is exactly ₹1/credit,
+     so the India minimum stays ₹49. Cash conversion is by country group:
+       developed: 49cr=$4.99 equiv ... 129cr=$12.99 equiv
+       developing: ~42-50% of developed; emerging: ~26-30% of developed.
+     The same conversion prices bundles and credit top-ups. */
   var MIN_INDIA_PRICE = 49;
   function creditsFor(priceUSD){
-    var tier = Math.max(0, Math.round(((priceUSD || 0) - 0.19) / 0.10));
-    return Math.min(129, MIN_INDIA_PRICE + tier * 10);
+    var step = Math.max(0, Math.round(((priceUSD || 0) - 0.19) / 0.10));
+    return Math.min(129, MIN_INDIA_PRICE + step * 10);
   }
-  function agentBaseUSD(priceUSD){ return creditsFor(priceUSD) / 29.4; }
-  function fmtAgent(priceUSD, code){
-    if ((code || 'IN') === 'IN') return '₹' + creditsFor(priceUSD);
-    return fmt(agentBaseUSD(priceUSD), code);
+  function developedCreditsUSD(credits){
+    if (!credits) return 0;
+    return Math.ceil(credits / 10) - 0.01; /* 49->$4.99, 100->$9.99, 129->$12.99 */
   }
+  function creditsUSD(credits, code){
+    var c = country(code);
+    if (!credits) return 0;
+    if (c.code === 'IN') return credits / c.fx; /* exactly ₹1 per credit */
+    return Math.round(developedCreditsUSD(credits) * c.tier * 100) / 100;
+  }
+  function priceForCredits(credits, code){
+    var p = priceFromUSD(creditsUSD(credits, code), code);
+    p.credits = credits;
+    return p;
+  }
+  function agentBaseUSD(priceUSD){ return developedCreditsUSD(creditsFor(priceUSD)); }
+  function fmtAgent(priceUSD, code){ return fmtCredits(creditsFor(priceUSD), code); }
   function bundleCredits(priceUSDList){
     var separate = priceUSDList.reduce(function(sum,x){ return sum + creditsFor(x); }, 0);
     return Math.max(149, Math.round(separate * 0.70 / 10) * 10 - 1);
   }
-  function fmtCredits(credits, code){
-    if ((code || 'IN') === 'IN') return '₹' + credits;
-    return fmt(credits / 29.4, code);
+  function fmtCredits(credits, code){ return priceForCredits(credits, code).formatted; }
+  function creditPackUSD(credits, code){ return creditsUSD(credits, code); }
+
+  /* Subscriptions: India fixed ₹294/₹588; developed $19.99/$39.99 equivalent;
+     developing/emerging scale from the developed price by country tier. */
+  var INDIA_PLAN_INR = { plus:294, pro:588 };
+  function planUSD(id, code){
+    var c = country(code), p = plan(id);
+    if (!p.priceUSD) return 0;
+    if (c.code === 'IN') return INDIA_PLAN_INR[p.id] / c.fx;
+    return Math.round(p.priceUSD * c.tier * 100) / 100;
   }
-  function creditPackUSD(credits){ return credits / 29.4; }
+  function priceForPlan(id, code){
+    var p = priceFromUSD(planUSD(id, code), code);
+    p.plan = id;
+    return p;
+  }
+  function fmtPlan(id, code){ return priceForPlan(id, code).formatted; }
 
   /* Language detection: script ranges + Tanglish (Tamil written in Latin letters) heuristics */
   var TANGLISH = /\b(da|daa|bro|enna|epdi|eppadi|venum|vendum|illa|illai|aama|aamaa|pannu|panna|pandren|panniten|sollu|sollunga|romba|konjam|nalla|super|spr|paaru|vaanga|poonga|seiyya|mudiyum|theriyum|naan|neenga|avanga|idhu|adhu|eppo|enga|yaaru|evlo|kasu|velai|saapadu|kadai|namma|ungal|enakku|unakku|puriyudhu|ketta|paatha|vandhu|poidu|irukku|irukken|dhaan|thaan|mattum|kuda|apram|aprarn|iniki|naalaiku|nethu)\b/i;
@@ -153,6 +191,9 @@
     CREATOR_SHARE:CREATOR_SHARE, PLATFORM_SHARE:PLATFORM_SHARE,
     COUNTRIES:COUNTRIES, country:country, localPrice:localPrice, fmt:fmt,
     split:split, PLANS:PLANS, plan:plan, creditsFor:creditsFor, MIN_INDIA_PRICE:MIN_INDIA_PRICE,
+    priceFromUSD:priceFromUSD, fmtUSDValue:fmtUSDValue, developedCreditsUSD:developedCreditsUSD,
+    creditsUSD:creditsUSD, priceForCredits:priceForCredits, planUSD:planUSD,
+    priceForPlan:priceForPlan, fmtPlan:fmtPlan,
     agentBaseUSD:agentBaseUSD, fmtAgent:fmtAgent, bundleCredits:bundleCredits, fmtCredits:fmtCredits, creditPackUSD:creditPackUSD,
     detectLanguage:detectLanguage, LANGUAGES:LANGUAGES, CATEGORIES:CATEGORIES,
     searchAgents:searchAgents, avgRating:avgRating, projectEarnings:projectEarnings

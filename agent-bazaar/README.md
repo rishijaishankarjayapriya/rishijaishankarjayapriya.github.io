@@ -41,12 +41,17 @@ language, at a fair local price. All revenue goes to Agent Bazaar/Rishi.
 
 ## Economics
 - 100% of subscription + per-use revenue → Agent Bazaar/Rishi
-- Country tiering: India ~0.35×, Nigeria ~0.30×, USA 1.0× of base price
+- Country groups: India fixed low price; developed countries (USA, UK, EU,
+  UAE, Singapore, Japan, South Korea, Australia, Canada) premium; developing
+  countries moderate (~42–50% of developed); emerging markets lower (~26–30%).
 - Free trial: 49 credits (one starter session) hard cap — free users cannot create a bill
 - Exact prices: one session (up to 10 messages) ₹49–₹129 in India /
-  $1.67–$4.39 in USA. Credits are universal (49–129◉; 1◉ = ₹1 in India).
-  Plus ₹294/mo IN / $9.99 US (350 credits); Pro ₹588/mo IN / $19.99 US
-  (800 credits). Top-ups: 100◉ ₹100 · 350◉ ₹350 · 800◉ ₹800 in India.
+  $4.99–$12.99 in the USA (same USD-equivalent range across developed
+  countries, converted to local currency). Credits are universal
+  (49–129◉ per session; 1◉ = ₹1 in India).
+  Plus ₹294/mo IN / $19.99 US (350 credits); Pro ₹588/mo IN / $39.99 US
+  (800 credits). Top-ups: 100◉ ₹100/$9.99 · 350◉ ₹350/$34.99 ·
+  800◉ ₹800/$79.99 (India/USA). Bundles from ₹149 / $14.99.
 
 ## Run / test
 Open `index.html` via any static server. Tests: `node tests/test.js`.
@@ -66,3 +71,10 @@ Standalone product (not listed on Tech Career Studio products page).
 - Clean responsive header/nav, side rail desktop-only, versioned assets and
   network-first service worker to prevent old/new CSS cache mixing.
 - Every agent card/detail shows outcomes, example prompts and session price.
+
+## v7 developed-country pricing
+- India unchanged: sessions ₹49–₹129, Plus ₹294/mo, Pro ₹588/mo.
+- Developed countries upgraded to $4.99–$12.99 USD-equivalent sessions,
+  Plus $19.99/mo and Pro $39.99/mo equivalent, converted to local currency.
+- Developing countries moderate, emerging markets lower; bundles and
+  top-ups use the same country-group credit conversion as sessions.
