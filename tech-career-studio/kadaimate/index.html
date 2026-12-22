@@ -441,6 +441,7 @@ input,select,textarea{font-size:16px;min-height:48px}
 <h2>Simple pricing. Salem pilot open.</h2>
 <p class="sub">Pilot pricing suggestion — final price shop size paathu confirm pannuvom. Demo-la no payment; real pilot-la dhaan subscription start aagum.</p>
 <div class="price-grid">
+<div class="price"><span class="tag gold">⏱️ 1 DAY TRIAL</span><div class="amt">₹10<small>/1 day</small></div><ul><li>Full Live Mode — 24 hours</li><li>Payment confirm aana auto-access</li><li>Code registered email / WhatsApp-ku varum</li><li>24 hours apram auto-expire, demo continue</li></ul><a class="btn gold" href="#access">₹10 trial start pannunga →</a></div>
 <div class="price"><span class="tag gold">FIRST 10 SHOPS</span><div class="amt">₹499<small>/mo</small></div><ul><li>First month ₹299</li><li>WhatsApp orders + bill</li><li>Udhaar + stock alerts</li><li>Free setup & training</li></ul><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%2C%20KadaiMate%20Salem%20pilot%20%E2%82%B9499%20plan%20details%20venum.">Join pilot →</a></div>
 <div class="price hot"><span class="tag gold">MOST POPULAR</span><div class="amt">₹999<small>/mo</small></div><ul><li>Everything in Pilot</li><li>AI Brain + chatbot</li><li>POS + delivery + loyalty</li><li>Daily profit summary</li></ul><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%2C%20KadaiMate%20%E2%82%B9999%20plan%20details%20venum.">Book demo →</a></div>
 <div class="price"><span class="tag gold">PRO</span><div class="amt">₹1,499<small>/mo</small></div><ul><li>Multi-shop + team roles</li><li>Campaigns + analytics pro</li><li>Supplier management</li><li>Priority support</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%2C%20KadaiMate%20Pro%20details%20venum.">Talk to us →</a></div>
@@ -486,11 +487,12 @@ input,select,textarea{font-size:16px;min-height:48px}
 </div></div>
 
 <div class="card" style="margin-top:16px"><h3>💳 Worldwide Payment — Auto Access</h3>
-<p class="sub">Customer pay panna udane license auto-generate aagi email-ku pogum, app auto-unlock aagum. India: <b>Razorpay (UPI/GPay/FamPay/cards)</b> · Worldwide: <b>Stripe</b> · Android app: <b>Google Play Billing</b>.</p>
+<p class="sub">Customer pay panna udane license auto-generate aagi registered email / WhatsApp-ku pogum, app auto-unlock aagum. <b>₹10 trial = 24 hours</b>, apram auto-expire aagum. India: <b>Razorpay (UPI/GPay/FamPay/cards)</b> · Worldwide: <b>Stripe</b> · Android app: <b>Google Play Billing</b>.</p>
 <form id="payForm" class="inline" style="grid-template-columns:1fr">
 <label>Shop name<input name="shop" required placeholder="eg: Sri Murugan Stores"></label>
 <label>Email ID (license indha mail-ku dhaan)<input name="email" type="email" required placeholder="shop@gmail.com"></label>
-<label>Plan<select name="plan"><option value="Pilot ₹499/mo">Pilot ₹499/mo (first month ₹299)</option><option value="Popular ₹999/mo">Popular ₹999/mo</option><option value="Pro ₹1,499/mo">Pro ₹1,499/mo</option></select></label>
+<label>WhatsApp number (trial code indha number-kum varum)<input name="phone" inputmode="tel" placeholder="10-digit number"></label>
+<label>Plan<select name="plan"><option value="Trial ₹10 / 1 day" selected>⏱️ Trial ₹10 — 1 day (24 hours full Live Mode)</option><option value="Pilot ₹499/mo">Pilot ₹499/mo (first month ₹299)</option><option value="Popular ₹999/mo">Popular ₹999/mo</option><option value="Pro ₹1,499/mo">Pro ₹1,499/mo</option></select></label>
 <label>Payment method<select name="method"><option>Razorpay — UPI / GPay / FamPay / Card (India)</option><option>Stripe — Card worldwide</option><option>Google Play Billing — Android app</option></select></label>
 <button class="btn gold" type="submit">💳 Pay & auto-unlock</button></form>
 <div id="payResult" style="margin-top:14px"></div>
@@ -1934,6 +1936,13 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   const reqCode=r=>"REQ-"+hash(normEmail(r.email)+"|"+r.phone)+"-"+hash2(r.shop+"|"+normEmail(r.email));
   /* License tied ONLY to customer email -> same key verifies worldwide, any device */
   const licKeyForEmail=email=>{const e=normEmail(email);return "KM-"+hash(e+"|KADAI")+"-"+hash2(e+"|MATE")+"-"+hash("ULTRA|"+e)};
+  /* ₹10 / 1-day trial: expiry encoded in key so it verifies on any device, then auto-expires */
+  const TRIAL_MS=24*60*60*1000;
+  const trialKeyFor=(email,expiresAt)=>{const e=normEmail(email),x=Number(expiresAt).toString(36).toUpperCase();return "KMT-"+x+"-"+hash(e+"|TRIAL|"+x)+"-"+hash2("10INR|"+e+"|"+x)};
+  const parseTrialKey=(email,key)=>{const m=String(key||"").trim().toUpperCase().match(/^KMT-([0-9A-Z]+)-([0-9A-Z]{6})-([0-9A-Z]{6})$/);if(!m)return null;const expiresAt=parseInt(m[1],36);if(!Number.isFinite(expiresAt)||trialKeyFor(email,expiresAt)!==String(key).trim().toUpperCase())return null;return{expiresAt,expired:Date.now()>=expiresAt}};
+  const fmtWhen=t=>new Date(t).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true})+" IST";
+  const leftText=t=>{const ms=Math.max(0,t-Date.now()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return h>0?h+"h "+m+"m left":m+"m left"};
+  function checkExpiry(){if(A.approved&&A.expiresAt&&Date.now()>=A.expiresAt){A.approved=false;A.expiredPlan=A.plan||"Trial ₹10 / 1 day";A.expiredAt=A.expiresAt;delete A.expiresAt;save();toast("⏱️ Trial mudinjiduchu — demo mode continue aagum. ₹10 marubadiyum pay panna 1 day Live Mode varum.");return true}return false}
   const copyBtn=(label,text)=>`<button type="button" class="btn" data-copy="${esc(text)}">📋 ${label}</button>`;
   document.addEventListener("click",async e=>{
     const b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;
@@ -1942,10 +1951,12 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("📋 Copy aayiduchu ✓")}catch(__){toast("Copy mudiyala — long-press panni copy pannunga")}ta.remove()}
   });
   function drawAccess(){
+    checkExpiry();
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
-      ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · License ${esc(A.key||"")} · Ellam live features open.</div>`
-      :`<div class="demo-banner">🧪 UNLIMITED DEMO MODE — ellam modules, AI chatbot, POS, export ellame limit illaama try pannunga. Live mode Rishi approve panni email-tied license kudutha dhaan unlock aagum.</div>`;
+      ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ${esc(A.key||"")}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · Ellam live features open.</div>`
+      :(A.expiredAt?`<div class="demo-banner">⏱️ <b>${esc(A.expiredPlan||"Trial")} expired</b> (${fmtWhen(A.expiredAt)}). Demo mode continue aagum — ₹10 pay panna marubadiyum 24 hours Live Mode auto-unlock aagum.</div>`
+      :`<div class="demo-banner">🧪 UNLIMITED DEMO MODE — ellam modules, AI chatbot, POS, export ellame limit illaama try pannunga. <b>₹10 / 1 day trial</b> pay panna 24 hours Live Mode auto-unlock aagum.</div>`);
     const list=$("#adminList");
     if(list)list.innerHTML=A.requests.length?("<b>Requests ("+A.requests.length+") — tap panna admin form auto-fill</b>"+A.requests.slice(-6).reverse().map((r,i)=>
       `<div class="row"><div class="grow"><b>${esc(r.shop)}</b><small>${esc(r.owner)} · ${esc(r.email||"")} · ${esc(r.phone)} · ${esc(r.area||"")}</small></div><button type="button" class="tag gold" data-reqfill="${A.requests.length-1-i}" style="cursor:pointer;border:none">${reqCode(r)}</button></div>`).join("")):"";
@@ -2012,30 +2023,37 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       toast("👑 Approved — license ready ✓");}
 
     if(e.target.id==="payForm"){e.preventDefault();
-      const shop=String(f.get("shop")).trim(),email=normEmail(f.get("email")),plan=String(f.get("plan")),method=String(f.get("method"));
+      const shop=String(f.get("shop")).trim(),email=normEmail(f.get("email")),plan=String(f.get("plan")),method=String(f.get("method")),phone=String(f.get("phone")||"").replace(/\D/g,"").slice(-10);
       if(!validEmail(email)){toast("📧 Correct email ID podunga");return}
-      const key=licKeyForEmail(email);
+      const isTrial=plan.indexOf("Trial")===0;
+      if(isTrial&&phone.length!==10){toast("📱 Trial code anuppa correct 10-digit WhatsApp number podunga");return}
+      const expiresAt=isTrial?Date.now()+TRIAL_MS:null;
+      const key=isTrial?trialKeyFor(email,expiresAt):licKeyForEmail(email);
       const txn="DEMO-"+hash(email+Date.now());
-      if(!A.licenses.some(l=>l.key===key))A.licenses.push({shop,email,key,plan,method,txn,time:Date.now()});
-      A.approved=true;A.email=email;A.shop=shop;A.key=key;save();drawAccess();renderAll();
-      const msg="Vanakkam 🙏 KadaiMate payment success (DEMO)!\nShop: "+shop+"\nPlan: "+plan+"\nMethod: "+method+"\nLicense email: "+email+"\nLicense key: "+key+"\nApp auto-unlock aayiduchu: https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/#access";
-      $("#payResult").innerHTML=`<div class="live-banner">✅ DEMO PAYMENT SUCCESS — ${esc(plan)} · ${esc(method)}<br>License auto-generate aayiduchu, app auto-unlock aayiduchu 🔓</div>
+      if(!A.licenses.some(l=>l.key===key))A.licenses.push({shop,email,phone,key,plan,method,txn,amount:isTrial?10:undefined,expiresAt:expiresAt||undefined,time:Date.now()});
+      A.approved=true;A.email=email;A.shop=shop;A.key=key;A.plan=plan;if(expiresAt)A.expiresAt=expiresAt;else delete A.expiresAt;delete A.expiredAt;delete A.expiredPlan;save();drawAccess();renderAll();
+      const msg="Vanakkam 🙏 KadaiMate payment confirm aayiduchu (DEMO)!\nShop: "+shop+"\nPlan: "+plan+(isTrial?"\nAmount: ₹10\nValid: 24 hours, until "+fmtWhen(expiresAt):"")+"\nMethod: "+method+"\nRegistered email: "+email+(phone?"\nWhatsApp: "+phone:"")+"\nAccess code: "+key+"\nIndha code Access section-la email oda potta Live Mode unlock aagum: https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/#access";
+      $("#payResult").innerHTML=`<div class="live-banner">✅ DEMO PAYMENT CONFIRM — ${esc(plan)} · ${esc(method)}<br>${isTrial?`⏱️ 24 hours Live Mode auto-unlock aayiduchu · <b>${leftText(expiresAt)}</b> · Valid until ${fmtWhen(expiresAt)}`:"License auto-generate aayiduchu, app auto-unlock aayiduchu"} 🔓</div>
       <p style="margin-top:10px">License (tied to <b>${esc(email)}</b>):</p><div class="keybox">${key}</div>
       <div class="actions">${copyBtn("License copy",key)}${copyBtn("Receipt copy",msg)}
       <a class="btn" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("KadaiMate license — "+shop)}&body=${encodeURIComponent(msg)}">📧 License email anupu →</a>
-      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(msg)}">📲 WhatsApp receipt →</a></div>
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${phone?("91"+phone):"919047070597"}?text=${encodeURIComponent(msg)}">📲 WhatsApp code anupu →</a></div>
       <p class="note">Real-la: payment webhook vandha udane server license generate panni auto-email anuppum, Send tap thevai illa. Ippo demo — amount cut aagala.</p>`;
       toast("💳 Demo payment success — Live unlocked ✓");}
     if(e.target.id==="licenseForm"){e.preventDefault();
       const email=normEmail(f.get("email")),key=String(f.get("key")).trim().toUpperCase();
       if(!validEmail(email)){toast("📧 License email ID podunga");return}
-      if(licKeyForEmail(email)!==key){toast("❌ Indha email-ku indha license key correct illa");return}
+      const trial=parseTrialKey(email,key);
+      if(key.indexOf("KMT-")===0){
+        if(!trial){toast("❌ Indha email-ku indha trial code correct illa");return}
+        if(trial.expired){A.approved=false;A.expiredPlan="Trial ₹10 / 1 day";A.expiredAt=trial.expiresAt;delete A.expiresAt;save();drawAccess();toast("⏱️ Indha ₹10 trial code expire aayiduchu — marubadiyum ₹10 pay pannunga");return}
+      }else if(licKeyForEmail(email)!==key){toast("❌ Indha email-ku indha license key correct illa");return}
       const lic=A.licenses.find(l=>l.key===key)||A.requests.find(x=>x.email===email);
-      A.approved=true;A.email=email;A.shop=(lic&&lic.shop)||A.shop||"Approved shop";A.key=key;save();drawAccess();renderAll();
-      toast("🔓 Live mode unlocked — welcome "+A.shop+"!");}
+      A.approved=true;A.email=email;A.shop=(lic&&lic.shop)||A.shop||"Approved shop";A.key=key;A.plan=trial?"Trial ₹10 / 1 day":((lic&&lic.plan)||"License");if(trial)A.expiresAt=trial.expiresAt;else delete A.expiresAt;delete A.expiredAt;delete A.expiredPlan;save();drawAccess();renderAll();
+      toast(trial?("⏱️ ₹10 trial Live Mode unlocked — "+leftText(trial.expiresAt)):"🔓 Live mode unlocked — welcome "+A.shop+"!");}
   });
-  /* Demo unlimited: no feature blocking. Live mode only after Rishi approval (email-tied license). */
-  drawAccess();
+  /* Demo unlimited: no feature blocking. ₹10 trial auto-expires after 24 hours. */
+  drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
 })();
 
 /* ---- hook into renderAll + first run ---- */

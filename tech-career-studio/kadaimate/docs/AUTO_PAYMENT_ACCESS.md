@@ -17,3 +17,11 @@
 ## Ippo status (honest)
 Demo flow app-la irukku: Pay tap → demo success → license auto-generate → auto-unlock → email/WhatsApp prefilled.
 Real amount cut aagaadhu, gateway connect aagala. Pilot customer + KYC/bank ready aana Razorpay first connect pannalam.
+
+
+## ₹10 / 1-day trial
+
+- Plan: **Trial ₹10 / 1 day** — full Live Mode for exactly 24 hours from payment confirmation.
+- Flow: customer enters shop + registered email + WhatsApp → pays ₹10 (Razorpay UPI/GPay/FamPay in India; Stripe/Play Billing where applicable) → payment webhook confirms → server generates an expiry-encoded, email-tied trial code → code is sent automatically to the registered email and WhatsApp number → customer enters email + code in Access (or the app auto-unlocks on the paying device).
+- Expiry: at 24 hours the trial auto-expires, Live Mode locks, and unlimited demo mode continues. Paying ₹10 again starts a fresh 24-hour trial. Expired trial codes are rejected.
+- Honest status: gateway/backend not connected yet, so the current in-app flow is a demo payment confirmation (no amount is cut) with prefilled email/WhatsApp code delivery. True automatic sending needs the payment webhook + email/WhatsApp provider connected in pilot.
