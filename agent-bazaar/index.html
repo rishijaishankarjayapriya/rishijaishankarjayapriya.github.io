@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Bazaar — AI Agents by People, for the World</title>
+<meta name="description" content="Agent Bazaar is the global marketplace where anyone creates an AI agent and earns 70% every time the world uses it. All languages. Country-fair pricing.">
+<meta name="theme-color" content="#0b0620">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:title" content="Agent Bazaar — Create an AI agent. Earn from the world.">
+<meta property="og:description" content="Anyone can publish an AI agent and earn 70% on every use. All languages, country-fair pricing.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <button class="brand" data-nav="home" aria-label="Agent Bazaar home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="30" height="30"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M6 20 L24 6 L42 20 L38 20 L38 40 L10 40 L10 20 Z" fill="url(#bg1)"/><circle cx="24" cy="29" r="6.5" fill="#0b0620"/><circle cx="21.5" cy="28" r="1.6" fill="#fff"/><circle cx="26.5" cy="28" r="1.6" fill="#fff"/></svg>
+    </span>
+    <span class="brand-text">Agent<em>Bazaar</em></span>
+  </button>
+  <div class="top-actions">
+    <label class="pill-select" title="Language">
+      <span aria-hidden="true">🌐</span>
+      <select id="langSelect" aria-label="Language"></select>
+    </label>
+    <label class="pill-select" title="Country pricing">
+      <span id="countryFlag" aria-hidden="true">🇮🇳</span>
+      <select id="countrySelect" aria-label="Country pricing"></select>
+    </label>
+    <button class="wallet-chip" id="walletChip" data-nav="pricing" title="Your credits">
+      <span class="coin" aria-hidden="true">◉</span><span id="walletCredits">20</span>
+    </button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<nav class="bottomnav" aria-label="Main">
+  <button data-nav="home" class="bn-item"><span class="bn-ico">⌂</span><span data-i18n="store">Store</span></button>
+  <button data-nav="favorites" class="bn-item"><span class="bn-ico">♥</span><span data-i18n="favorites">Favorites</span></button>
+  <button data-nav="create" class="bn-item bn-create"><span class="bn-plus">+</span><span data-i18n="create">Create</span></button>
+  <button data-nav="dashboard" class="bn-item"><span class="bn-ico">◈</span><span data-i18n="earn">Earn</span></button>
+  <button data-nav="pricing" class="bn-item"><span class="bn-ico">◉</span><span data-i18n="pricing">Pricing</span></button>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
