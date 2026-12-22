@@ -534,7 +534,7 @@ function viewPricing(){
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
       <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
-      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — access unlocks after manual verification. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
+      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — valid unique UTR auto-unlocks instantly. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
       ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
@@ -554,9 +554,9 @@ function viewPricing(){
       </div>
     </div>
     <div class="panel"><h3>Payment requests</h3>
-      ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ₹${r.amountINR} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='approved'?'✅ Approved':r.status==='rejected'?'❌ Rejected':'⏳ Pending manual verification'}</b></div>
-      ${r.status==='pending'?`<div style="display:flex;gap:8px;margin:6px 0 12px"><button class="btn btn-ghost btn-small" data-payapprove="${r.id}">Admin approve (this device)</button><button class="btn btn-ghost btn-small" data-payreject="${r.id}">Reject</button></div>`:''}`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
-      <p style="color:var(--faint);font-size:12.5px">Manual verification: Rishi checks the UPI credit/UTR, then approval unlocks access. This device panel is for the local pilot; backend sync comes later.</p>
+      ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ₹${r.amountINR} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='approved'?'✅ Auto-unlocked (UTR format checked)':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
+      ${r.status==='approved'?`<div style="display:flex;gap:8px;margin:6px 0 12px"><button class="btn btn-ghost btn-small" data-payrevoke="${r.id}">Admin revoke / report mismatch</button></div>`:''}`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
+      <p style="color:var(--faint);font-size:12.5px">Manual verification: UTR format/uniqueness check auto-unlocks; this is not bank verification. Admin can revoke/report mismatch. This device panel is for the local pilot; backend sync comes later.</p>
     </div>
     <div class="panel"><h3>Country price table</h3>
       <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
@@ -581,7 +581,7 @@ function openCheckout(title, amountUSD, onDone, meta){
   const intent = C.upiIntent(amountINR, 'Agent Bazaar - '+title);
   openModal(`
     <div class="modal-head"><div class="grow"><h2>${esc(title)}</h2>
-      <p class="sub"><span class="badge demo">MANUAL UPI VERIFICATION</span> Pay first, submit UTR, access unlocks after approval.</p></div>
+      <p class="sub"><span class="badge demo">MANUAL UPI VERIFICATION</span> Pay first, submit UTR, valid unique UTR auto-unlocks instantly.</p></div>
       <button class="x-btn" data-close aria-label="Close">✕</button></div>
     <div class="mt">
       <div class="kv"><span>Total (${C.country(state.country).name})</span><b>${local}</b></div>
@@ -595,8 +595,8 @@ function openCheckout(title, amountUSD, onDone, meta){
     <button class="btn btn-ghost btn-block mt" id="copyUpiBtn" type="button">Copy UPI ID</button>
     <label style="display:block;margin-top:14px">Your email<input class="field" id="payEmail" type="email" placeholder="you@example.com" style="width:100%"></label>
     <label style="display:block;margin-top:10px">UTR / transaction ID<input class="field" id="payUtr" placeholder="12-digit UTR" style="width:100%"></label>
-    <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">Submit for manual verification</button>
-    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">No instant unlock on UTR submit. Rishi manually verifies the FamPay/UPI credit first.</p>
+    <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">Submit UTR & auto-unlock</button>
+    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">UTR format + uniqueness check only — this is not bank verification. Access auto-unlocks now; admin can revoke if payment does not match.</p>
   `);
   try{ const qr=qrcode(0,'M'); qr.addData(intent); qr.make(); $('#upiQr').innerHTML=qr.createSvgTag({cellSize:5,margin:12,scalable:true}); const svg=$('#upiQr svg'); if(svg){svg.style.width='220px';svg.style.height='220px';svg.style.background='#fff';svg.style.borderRadius='16px';} }catch(e){ $('#upiQr').innerHTML='<img alt="UPI QR" width="220" height="220" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(intent)+'">'; }
   $('#copyUpiBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText(C.PAYMENT.manualUpiId); toast('UPI ID copied'); }catch(e){ toast(C.PAYMENT.manualUpiId); } };
@@ -604,8 +604,9 @@ function openCheckout(title, amountUSD, onDone, meta){
     const email=$('#payEmail').value.trim(), utr=$('#payUtr').value.trim();
     if(!C.validEmail(email)) return toast('Correct email enter pannu da');
     if(!C.validUTR(utr)) return toast('Correct UTR enter pannu da');
-    state.paymentRequests.unshift({id:'pay-'+Date.now(),title,amountINR,local,email,utr,status:'pending',meta:meta||null,at:new Date().toISOString()});
-    save(); closeModal(); toast('⏳ Payment submitted — pending manual verification'); nav('pricing');
+    if(state.paymentRequests.some(r=>r.utr.toLowerCase()===utr.toLowerCase() && r.status==='approved')) return toast('This UTR was already used');
+    state.paymentRequests.unshift({id:'pay-'+Date.now(),title,amountINR,local,email,utr,status:'approved',meta:meta||null,at:new Date().toISOString(),verification:'UTR format/uniqueness only — not bank verification'});
+    save(); closeModal(); toast('✅ UTR accepted — access auto-unlocked'); applyEntitlement(meta);
   };
 }
 
@@ -666,8 +667,7 @@ function bindDynamic(root){
     el.onkeydown=e=>{ if(e.key==='Enter') openAgent(el.dataset.open); };
   });
   root.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
-  root.querySelectorAll('[data-payapprove]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payapprove); if(r&&r.status==='pending'){ r.status='approved'; save(); applyEntitlement(r.meta); toast('✅ Payment approved — access unlocked'); }});
-  root.querySelectorAll('[data-payreject]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payreject); if(r){ r.status='rejected'; save(); render(); toast('Payment request rejected'); }});
+  root.querySelectorAll('[data-payrevoke]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payrevoke); if(r&&r.status==='approved'){ r.status='revoked'; if(r.meta&&r.meta.type==='credits') state.credits=Math.max(0,state.credits-r.meta.credits); if(r.meta&&r.meta.type==='plan'){ const p=C.plan(r.meta.planId); state.credits=Math.max(0,state.credits-p.credits); state.plan='starter'; } save(); syncWallet(); render(); toast('🔒 Access revoked — payment mismatch'); }});
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
     if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
@@ -722,6 +722,6 @@ function bindDynamic(root){
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=8').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=9').catch(()=>{});
   }
 })();

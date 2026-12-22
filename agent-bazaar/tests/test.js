@@ -128,13 +128,13 @@ eq('checkout USD value IN Plus', C.fmtUSDValue(C.planUSD('plus','IN'),'IN'), 'â‚
 eq('checkout USD value US topup', C.fmtUSDValue(C.creditPackUSD(350,'US'),'US'), '$34.99');
 ok('cards use session pricing', app.includes('C.fmtAgent(a.priceUSD, state.country)'));
 ok('checkout country-adjusted', app.includes('C.fmtUSDValue(amountUSD, state.country)') && app.includes("C.planUSD(p.id, state.country)"));
-ok('v8 cache bust', html.includes('styles.css?v=8') && html.includes('app.js?v=8') && html.includes('core.js?v=8') && app.includes('sw.js?v=8'));
+ok('v8 cache bust', html.includes('styles.css?v=9') && html.includes('app.js?v=9') && html.includes('core.js?v=9') && app.includes('sw.js?v=9'));
 ok('mobile rail hidden critical', html.includes('.railnav{display:none!important}'));
 ok('session pricing copy', app.includes('up to 10 messages') && app.includes('49 trial credits'));
 ok('manual UPI id', C.PAYMENT.manualUpiId==='9047070597@fam' && app.includes('Copy UPI ID'));
 ok('upi intent amount', C.upiIntent(294,'Plus').includes('pa=9047070597%40fam') && C.upiIntent(294,'Plus').includes('am=294'));
 ok('email utr validation', C.validEmail('a@b.com') && !C.validEmail('bad') && C.validUTR('123456789012') && !C.validUTR('x'));
-ok('pending manual verification', app.includes('pending manual verification') && app.includes('paymentRequests'));
+ok('utr auto unlock', app.includes('auto-unlocked') && app.includes('already used') && app.includes('not bank verification') && app.includes('data-payrevoke'));
 ok('dynamic upi qr', app.includes('upiQr') && app.includes('qr.addData(intent)') && app.includes('exact amount'));
 ok('no razorpay', !/razorpay/i.test(app) && !/razorpay/i.test(fs.readFileSync(path.join(root,'core.js'),'utf8')));
 ok('no creator-earnings claim', !app.includes('70%'));
