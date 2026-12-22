@@ -35,8 +35,7 @@ language, at a fair local price. All revenue goes to Agent Bazaar/Rishi.
 - Payments are **simulated** — clearly labeled DEMO. No real money moves.
 - Agent replies are a local simulated brain, not a live LLM.
 - Seed uses/reviews are launch content, not real store traffic.
-- To go fully live: LLM API (paid per use from subscription revenue), payment
-  gateway (Razorpay/Stripe), backend accounts, moderation, terms/privacy pages.
+- To go fully live: LLM API (paid per use from subscription revenue), manual UPI verification, backend accounts, moderation, terms/privacy pages.
   Operating cost target: ≤10% of revenue; ₹0 before revenue.
 
 ## Economics

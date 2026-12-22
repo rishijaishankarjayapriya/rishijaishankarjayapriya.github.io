@@ -187,7 +187,20 @@
     return { grossMonthly: Math.round(gross*100)/100, creatorMonthly: sp.creator, platformMonthly: sp.platform };
   }
 
+  var PAYMENT = {
+    manualUpiId: '9047070597@fam', payeeName: 'Rishi Jaishankar Jayapriya'
+  };
+  function upiIntent(amountINR, note){
+    var am = Math.max(1, Math.round(Number(amountINR)||0));
+    return 'upi://pay?pa=' + encodeURIComponent(PAYMENT.manualUpiId) +
+      '&pn=' + encodeURIComponent(PAYMENT.payeeName) + '&am=' + am +
+      '&cu=INR&tn=' + encodeURIComponent(note || 'Agent Bazaar');
+  }
+  function validEmail(x){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(x||'').trim()); }
+  function validUTR(x){ return /^[A-Za-z0-9]{6,30}$/.test(String(x||'').trim()); }
+
   return {
+    PAYMENT:PAYMENT, upiIntent:upiIntent, validEmail:validEmail, validUTR:validUTR,
     CREATOR_SHARE:CREATOR_SHARE, PLATFORM_SHARE:PLATFORM_SHARE,
     COUNTRIES:COUNTRIES, country:country, localPrice:localPrice, fmt:fmt,
     split:split, PLANS:PLANS, plan:plan, creditsFor:creditsFor, MIN_INDIA_PRICE:MIN_INDIA_PRICE,

@@ -121,11 +121,11 @@ let state = load();
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('agent-bazaar-v1') || 'null');
-    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; if (!s.credits || s.credits < 49) s.credits = 49; return s; }
+    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.credits || s.credits < 49) s.credits = 49; return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
   return { v:2, sessions:{}, view:'home', lang: I18N[navLang] ? navLang : 'en', country:'IN',
-    credits:20, plan:'starter', favorites:[], ideas:[], purchases:[],
+    credits:20, plan:'starter', paymentRequests:[], favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
@@ -534,7 +534,7 @@ function viewPricing(){
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
       <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
-      <p class="mt"><span class="badge demo">DEMO PAYMENT</span> <span style="color:var(--muted);font-size:13.5px">No real money moves in this demo. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
+      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — access unlocks after manual verification. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
       ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
@@ -544,14 +544,19 @@ function viewPricing(){
         <div style="color:var(--muted);font-size:13.5px">${p.credits.toLocaleString()} credits monthly</div>
         <ul>${p.perks.map(x=>`<li>${x}</li>`).join('')}</ul>
         <button class="btn ${p.id==='plus'?'btn-primary':'btn-ghost'} btn-block" data-plan="${p.id}" ${state.plan===p.id?'disabled':''}>
-          ${state.plan===p.id?'Current plan':(p.priceUSD?'Subscribe — demo':'Switch to Free')}</button>
+          ${state.plan===p.id?'Current plan':(p.priceUSD?'Subscribe — UPI':'Switch to Free')}</button>
       </div>`).join('')}
     </div>
-    <div class="panel"><h3>Top up credits (demo)</h3>
+    <div class="panel"><h3>Top up credits (manual UPI)</h3>
       <p>Every agent session costs <b>49–129 credits</b> (₹49–₹129 in India; ${C.fmtAgent(0,'US')}–${C.fmtAgent(0.99,'US')} in the USA). One session includes up to 10 messages. New users get 49 trial credits.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         ${[100,350,800].map(n=>`<button class="btn btn-ghost" data-topup="${n}">+${n} ◉ · ${C.fmtCredits(n,state.country)}</button>`).join('')}
       </div>
+    </div>
+    <div class="panel"><h3>Payment requests</h3>
+      ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ₹${r.amountINR} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='approved'?'✅ Approved':r.status==='rejected'?'❌ Rejected':'⏳ Pending manual verification'}</b></div>
+      ${r.status==='pending'?`<div style="display:flex;gap:8px;margin:6px 0 12px"><button class="btn btn-ghost btn-small" data-payapprove="${r.id}">Admin approve (this device)</button><button class="btn btn-ghost btn-small" data-payreject="${r.id}">Reject</button></div>`:''}`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
+      <p style="color:var(--faint);font-size:12.5px">Manual verification: Rishi checks the UPI credit/UTR, then approval unlocks access. This device panel is for the local pilot; backend sync comes later.</p>
     </div>
     <div class="panel"><h3>Country price table</h3>
       <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
@@ -564,25 +569,43 @@ function viewPricing(){
   </div>`;
 }
 
-function openCheckout(title, amountUSD, onDone){
+function applyEntitlement(meta){
+  if(!meta) return;
+  if(meta.type==='plan'){ const p=C.plan(meta.planId); state.plan=p.id; state.credits+=p.credits; toast(`🎉 ${p.name} active · +${p.credits} ◉`); }
+  else if(meta.type==='credits'){ state.credits+=meta.credits; toast(`+${meta.credits} ◉ added`); }
+  save(); syncWallet(); render();
+}
+function openCheckout(title, amountUSD, onDone, meta){
   const local = C.fmtUSDValue(amountUSD, state.country);
-  const sp = C.split(amountUSD);
+  const amountINR = Math.max(49, Math.round(amountUSD * 84));
+  const intent = C.upiIntent(amountINR, 'Agent Bazaar - '+title);
   openModal(`
     <div class="modal-head"><div class="grow"><h2>${esc(title)}</h2>
-      <p class="sub"><span class="badge demo">DEMO CHECKOUT</span> Simulated payment — no card, no real money.</p></div>
+      <p class="sub"><span class="badge demo">MANUAL UPI VERIFICATION</span> Pay first, submit UTR, access unlocks after approval.</p></div>
       <button class="x-btn" data-close aria-label="Close">✕</button></div>
     <div class="mt">
       <div class="kv"><span>Total (${C.country(state.country).name})</span><b>${local}</b></div>
+      <div class="kv"><span>UPI amount</span><b>₹${amountINR.toLocaleString('en-IN')}</b></div>
+      <div class="kv"><span>UPI ID</span><b>${C.PAYMENT.manualUpiId}</b></div>
       <div class="kv"><span>Goes to</span><b>Agent Bazaar (100%)</b></div>
       <div class="kv"><span>Licence</span><b>Use only · no export / clone</b></div>
-      <div class="kv"><span>Method</span><b>UPI / Card / Wallet (demo)</b></div>
     </div>
-    <button class="btn btn-primary btn-block mt" id="payBtn">Pay ${local} — demo</button>
-    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">Real payments launch with a payment gateway (UPI/cards). This demo only updates your local balance.</p>
+    <div class="center mt"><div id="upiQr" aria-label="UPI QR code for ₹${amountINR}"></div><p style="color:var(--muted);font-size:13px">Scan QR — exact amount ₹${amountINR.toLocaleString('en-IN')} prefilled</p></div>
+    <a class="btn btn-primary btn-block mt" href="${intent}">Pay ₹${amountINR.toLocaleString('en-IN')} in UPI app</a>
+    <button class="btn btn-ghost btn-block mt" id="copyUpiBtn" type="button">Copy UPI ID</button>
+    <label style="display:block;margin-top:14px">Your email<input class="field" id="payEmail" type="email" placeholder="you@example.com" style="width:100%"></label>
+    <label style="display:block;margin-top:10px">UTR / transaction ID<input class="field" id="payUtr" placeholder="12-digit UTR" style="width:100%"></label>
+    <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">Submit for manual verification</button>
+    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">No instant unlock on UTR submit. Rishi manually verifies the FamPay/UPI credit first.</p>
   `);
-  $('#payBtn').onclick = ()=>{
-    const b=$('#payBtn'); b.disabled=true; b.textContent='Processing…';
-    setTimeout(()=>{ closeModal(); onDone(); }, 800);
+  try{ const qr=qrcode(0,'M'); qr.addData(intent); qr.make(); $('#upiQr').innerHTML=qr.createSvgTag({cellSize:5,margin:12,scalable:true}); const svg=$('#upiQr svg'); if(svg){svg.style.width='220px';svg.style.height='220px';svg.style.background='#fff';svg.style.borderRadius='16px';} }catch(e){ $('#upiQr').innerHTML='<img alt="UPI QR" width="220" height="220" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(intent)+'">'; }
+  $('#copyUpiBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText(C.PAYMENT.manualUpiId); toast('UPI ID copied'); }catch(e){ toast(C.PAYMENT.manualUpiId); } };
+  $('#submitUtrBtn').onclick=()=>{
+    const email=$('#payEmail').value.trim(), utr=$('#payUtr').value.trim();
+    if(!C.validEmail(email)) return toast('Correct email enter pannu da');
+    if(!C.validUTR(utr)) return toast('Correct UTR enter pannu da');
+    state.paymentRequests.unshift({id:'pay-'+Date.now(),title,amountINR,local,email,utr,status:'pending',meta:meta||null,at:new Date().toISOString()});
+    save(); closeModal(); toast('⏳ Payment submitted — pending manual verification'); nav('pricing');
   };
 }
 
@@ -643,13 +666,15 @@ function bindDynamic(root){
     el.onkeydown=e=>{ if(e.key==='Enter') openAgent(el.dataset.open); };
   });
   root.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
+  root.querySelectorAll('[data-payapprove]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payapprove); if(r&&r.status==='pending'){ r.status='approved'; save(); applyEntitlement(r.meta); toast('✅ Payment approved — access unlocked'); }});
+  root.querySelectorAll('[data-payreject]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payreject); if(r){ r.status='rejected'; save(); render(); toast('Payment request rejected'); }});
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
     if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
     openCheckout(p.name+' plan — monthly', C.planUSD(p.id, state.country), ()=>{
       state.plan=p.id; state.credits+=p.credits; save(); syncWallet();
-      toast(`🎉 ${p.name} active (demo) · +${p.credits} ◉`); render();
-    });
+      toast(`🎉 ${p.name} active · +${p.credits} ◉`); render();
+    }, {type:'plan',planId:p.id});
   });
   root.querySelectorAll('[data-bundle]').forEach(b=>b.onclick=()=>{
     const pack=BUNDLES.find(x=>x.id===b.dataset.bundle); if(!pack) return;
@@ -657,14 +682,14 @@ function bindDynamic(root){
     openCheckout(pack.name+' — bundle', C.creditPackUSD(packCredits, state.country), ()=>{
       const credits = packCredits;
       state.credits += credits; save(); syncWallet();
-      toast(`🧺 ${pack.name} active (demo) · +${credits} ◉ for pack agents`); render();
-    });
+      toast(`🧺 ${pack.name} active · +${credits} ◉`); render();
+    }, {type:'credits',credits:packCredits});
   });
   root.querySelectorAll('[data-topup]').forEach(b=>b.onclick=()=>{
     const n=parseInt(b.dataset.topup);
     openCheckout(n+' credits top-up', C.creditPackUSD(n, state.country), ()=>{
-      state.credits+=n; save(); syncWallet(); toast(`+${n} ◉ added (demo)`); render();
-    });
+      state.credits+=n; save(); syncWallet(); toast(`+${n} ◉ added`); render();
+    }, {type:'credits',credits:n});
   });
 }
 
@@ -697,6 +722,6 @@ function bindDynamic(root){
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=7').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=8').catch(()=>{});
   }
 })();
