@@ -2261,6 +2261,7 @@ if(!M().onboarded&&window.kadaimateUser)setTimeout(openOnboarding,900);
  }
  function printDoc(thermal){const w=window.open("","_blank");if(!w){toast("Popup allow pannunga print-ku");return}
    w.document.write(`<html><head><title>KadaiMate Invoice</title><style>@media print{body{margin:${thermal?"4mm":"14mm"}}}</style></head><body>${invoiceHTML(thermal)}<scr"+"ipt>onload=()=>print()</scr"+"ipt>
+<footer style="text-align:center;padding:16px 16px 96px;font-size:.78rem;color:#2e7d4f">© 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
 </body></html>`);w.document.close();}
  function download(name,text,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
  function tallyCSV(){
