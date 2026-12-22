@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KadaiMate AI — WhatsApp Shop Manager for Small Shops | Tech Career Studio</title>
+<title>KadaiMate AI Brain — Super Advanced AI Shop Manager for Small Shops | Tech Career Studio</title>
 <meta name="description" content="KadaiMate AI by Tech Career Studio: WhatsApp orders in Tamil/Tanglish, auto bill, udhaar ledger, stock alerts and daily sales & profit summary for India's small shops. Live working demo.">
 <meta name="theme-color" content="#07271c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307271c'/><text x='50' y='68' font-size='52' text-anchor='middle'>🛒</text></svg>">
@@ -109,6 +109,37 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 footer{border-top:1px solid var(--line);padding:30px 18px 44px;color:var(--muted);text-align:center;line-height:1.7;font-size:.9rem}
 @media(max-width:920px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.cols2,.cols2r{grid-template-columns:1fr}.nav{top:68px}.nav button{min-width:31%}}
 @media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:1.35rem}.brand small{display:none}.pill.hideS{display:none}table{font-size:.85rem}.hideM{display:none}}
+
+/* ===== KadaiMate AI Brain — super advanced ===== */
+.ai-hero{background:linear-gradient(135deg,#123c2b,#07271c 55%,#3a2c0d);border:1px solid var(--gold);border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.ai-hero:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,#f2c66d22,transparent 30%);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-hero>*{position:relative}
+.ai-orb{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b8,#f2c66d 45%,#128c7e);display:grid;place-items:center;font-size:36px;animation:floaty 3s ease-in-out infinite;box-shadow:0 0 44px #f2c66d66}
+@keyframes floaty{50%{transform:translateY(-8px) scale(1.04)}}
+.gauge{height:12px;background:#ffffff18;border-radius:99px;overflow:hidden}
+.gauge i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green2),var(--green),var(--gold));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.risk-hi{color:var(--red);font-weight:800}.risk-md{color:var(--amber);font-weight:800}.risk-lo{color:var(--green);font-weight:800}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.insight{border-left:4px solid var(--gold);background:linear-gradient(160deg,var(--card2),var(--card));border-radius:14px;padding:16px;animation:fade .5s both}
+.insight:nth-child(2){animation-delay:.08s}.insight:nth-child(3){animation-delay:.16s}.insight:nth-child(4){animation-delay:.24s}
+.insight b.impact{color:var(--gold);font-size:1.15rem}
+.spark{width:100%;height:120px}
+.fbar{display:flex;align-items:flex-end;gap:8px;height:130px}
+.fbar .fb{flex:1;text-align:center}
+.fbar .fb i{display:block;background:linear-gradient(180deg,var(--gold),#128c7e);border-radius:8px 8px 3px 3px;margin:auto;width:78%;animation:grow 1s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}}
+.fbar small{color:var(--muted);font-size:.72rem}
+.voicebox{display:flex;gap:10px;align-items:center}
+.voicebox input{flex:1}
+.orb-btn{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#1d6a4a,#07271c);font-size:24px;cursor:pointer;flex:none}
+.orb-btn.listening{animation:pulse 1s infinite;border-color:var(--red)}
+.ai-answer{background:#005c4b;border-radius:14px;padding:15px;line-height:1.65;white-space:pre-wrap;margin-top:12px}
+.ocr-drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.ocr-drop img{max-width:100%;max-height:220px;border-radius:12px;margin-top:12px}
+.shop-switch{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.badge-ai{background:linear-gradient(135deg,#f2c66d,#e08a3c);color:#241505;font-weight:900;border-radius:999px;padding:5px 12px;font-size:.75rem}
+@media(max-width:640px){.nav button{min-width:30%}}
 </style>
 </head>
 <body>
@@ -129,6 +160,7 @@ footer{border-top:1px solid var(--line);padding:30px 18px 44px;color:var(--muted
 <div class="hero-actions">
 <button class="btn wa" data-goto="orders">💬 Try WhatsApp order</button>
 <button class="btn gold" data-goto="dashboard">📊 Open dashboard</button>
+<button class="btn" data-goto="ai">🧠 AI Brain — forecast &amp; profit</button>
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20enakku%20kadai%20irukku.%20KadaiMate%20AI%20pilot-la%20join%20panna%20details%20venum.">Join Salem pilot →</a>
 </div>
 <p class="note" style="margin-top:16px">✅ This is a real working demo — orders, bills, udhaar, stock and profit all update live and save on this device. Demo shop data only; no real payment is collected here.</p>
@@ -151,6 +183,7 @@ footer{border-top:1px solid var(--line);padding:30px 18px 44px;color:var(--muted
 <button data-view="stock">📦 Stock</button>
 <button data-view="customers">👥 Customers</button>
 <button data-view="reports">📈 Sales &amp; Profit</button>
+<button data-view="ai">🧠 AI Brain</button>
 </nav>
 
 <section class="view on" id="view-dashboard"></section>
@@ -159,6 +192,7 @@ footer{border-top:1px solid var(--line);padding:30px 18px 44px;color:var(--muted
 <section class="view" id="view-stock"></section>
 <section class="view" id="view-customers"></section>
 <section class="view" id="view-reports"></section>
+<section class="view" id="view-ai"></section>
 </main>
 
 <footer>
@@ -588,6 +622,414 @@ function voiceOrder(){
   rec.onend=()=>{btn.classList.remove("listening");btn.textContent="🎙️"};
   try{rec.start();toast("🎙️ Pesunga… “rendu kg arisi, oru litre paal”")}catch(err){btn.classList.remove("listening")}
 }
+/* ===== KadaiMate AI Brain engine (real calculations from shop data) ===== */
+let shopKey=localStorage.getItem("kadaimate-shop")||"main";
+const SHOPS={main:{name:"Sri Murugan Stores",area:"Om Sakthi Nagar, Salem",mult:1},
+  branch2:{name:"Sri Murugan Stores — Branch 2",area:"Alagapuram, Salem",mult:0.62},
+  branch3:{name:"KadaiMate Pilot Shop — Erode",area:"Erode (pilot)",mult:1.35}};
+function save(){try{localStorage.setItem("kadaimate-v1-"+shopKey,JSON.stringify(S));if(shopKey==="main")localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const PERISH={milk:2,banana:3,tomato:4,egg:9,potato:12,onion:14,biscuit:21,rice:60,sugar:60,oil:45,dal:50,atta:35,tea:40,coffee:40,soap:90,salt:90};
+const BASEDEMAND={rice:6,milk:9,sugar:2.5,oil:1.6,dal:1.2,atta:3,egg:28,banana:2.2,tomato:3.4,onion:4,potato:3.2,tea:.35,coffee:.22,soap:3.5,biscuit:6,salt:1.1};
+function migrateAI(){
+  const d=86400e3;
+  S.products.forEach((p,i)=>{
+    if(!p.expiryDate)p.expiryDate=Date.now()+Math.max(1,(PERISH[p.id]??30)-((i*3)%3))*d;
+    if(p.baseDemand==null)p.baseDemand=BASEDEMAND[p.id]??Math.max(.4,p.stock/14);
+  });
+  S.customers.forEach((c,i)=>{
+    if(c.lastVisitDays==null)c.lastVisitDays=[1,2,3,1,16][i]??(3+i*4);
+    if(c.visits==null)c.visits=[26,18,14,31,7][i]??8;
+  });
+  if(!S.reminders)S.reminders=[];
+  if(!S.aiChat)S.aiChat=[{from:"out",text:"Vanakkam anna 🙏 Naan KadaiMate AI. “Innaiki sales evlo?”, “Stock low edhu?”, “Udhaar yaar evlo?”, “Naalaikku forecast” — Tanglish / Tamil / English-la kelunga. Voice-um pesalam 🎙️"}];
+}
+migrateAI();
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const r2=n=>Math.round(n*100)/100;
+function trendFactor(){
+  const h=S.history;if(h.length<2)return 1;
+  const first=h.slice(0,3).reduce((s,x)=>s+x.sales,0)/3,last=h.slice(-3).reduce((s,x)=>s+x.sales,0)/3;
+  return clamp(last/Math.max(first,1),0.8,1.35);
+}
+function soldQty(pid){return S.orders.reduce((s,o)=>s+o.items.filter(i=>i.pid===pid).reduce((a,i)=>a+i.qty,0),0)}
+function dailyDemand(p){
+  const observed=soldQty(p.id); // today's demo orders as signal
+  return r2((p.baseDemand*0.72+observed*0.28)*trendFactor());
+}
+const WEEKDAY=[0.92,0.95,1,1.02,1.08,1.22,1.16]; // Sun..Sat
+function forecast(p,days=7){
+  const base=dailyDemand(p);let qty=0;const daily=[];
+  for(let i=1;i<=days;i++){const dt=new Date(Date.now()+i*86400e3);
+    const q=r2(base*WEEKDAY[dt.getDay()]*(1+i*0.004));daily.push({date:dt,qty:q,revenue:r2(q*p.price)});qty+=q}
+  return{qty:r2(qty),revenue:r2(qty*p.price),profit:r2(qty*(p.price-p.cost)),daily,
+    coverDays:p.stock>0?r2(p.stock/Math.max(base,.01)):0,confidence:clamp(88-Math.abs(trendFactor()-1)*60,62,94)};
+}
+function reorderPlan(p){
+  const f=forecast(p),lead=2,safety=1.5,rop=r2(dailyDemand(p)*(lead+safety));
+  const need=Math.max(0,Math.ceil(f.qty-p.stock));
+  const priority=p.stock<=rop?clamp(100-f.coverDays*14,35,99):clamp(45-f.coverDays*4,5,44);
+  return{rop,need,cost:r2(need*p.cost),priority:Math.round(priority),coverDays:f.coverDays};
+}
+function expiryRisk(p){
+  const daysLeft=Math.ceil((p.expiryDate-Date.now())/86400e3);
+  const value=r2(p.stock*p.cost);
+  const level=daysLeft<=2?"HIGH":daysLeft<=5?"MEDIUM":"LOW";
+  const margin=p.price?((p.price-p.cost)/p.price*100):0;
+  const discount=level==="HIGH"?clamp(Math.floor(margin-4),5,35):level==="MEDIUM"?clamp(Math.floor(margin/2),0,20):0;
+  return{daysLeft,value,level,discount,sellThrough:r2(forecast(p,Math.max(daysLeft,1)).qty)};
+}
+function customerIntel(c){
+  const os=S.orders.filter(o=>o.customerId===c.id);
+  const spent=os.reduce((s,o)=>s+o.total,0),bal=udhaarBalance(c.id);
+  const recency=c.lastVisitDays,freq=c.visits+os.length;
+  let repeat=42+Math.min(freq,30)*1.15-recency*2.1-(bal>400?9:bal>0?4:0)+(spent>300?6:0);
+  repeat=Math.round(clamp(repeat,4,97));
+  const churn=100-repeat;
+  const avgBasket=os.length?spent/os.length:260;
+  const nextIn=Math.max(1,Math.round(30/Math.max(freq/3,1)-recency*0.3));
+  return{spent,bal,recency,freq,repeat,churn,avgBasket:r2(avgBasket),nextIn,
+    ltv30:r2(avgBasket*(freq/6)*repeat/100)};
+}
+function dynamicOffers(){
+  const out=[];
+  S.products.forEach(p=>{
+    const e=expiryRisk(p),f=forecast(p),margin=(p.price-p.cost)/p.price*100;
+    const slow=f.coverDays>18;
+    if((e.level!=="LOW"||slow)&&margin>10){
+      const disc=e.discount||clamp(Math.floor(margin/2.4),5,22);
+      const lift=1+disc*0.045,extraQty=r2(dailyDemand(p)*7*(lift-1));
+      out.push({type:e.level!=="LOW"?"Expiry clearance":"Slow-mover push",p,disc,
+        newPrice:r2(p.price*(1-disc/100)),extraQty,extraProfit:r2(extraQty*(p.price*(1-disc/100)-p.cost)),
+        reason:e.level!=="LOW"?`Expiry ${e.daysLeft} days, ${inr(e.value)} stock risk`:`${f.coverDays} days stock cover — cash locked`});
+    }
+  });
+  // bundle from co-occurrence
+  const pairs={};
+  S.orders.forEach(o=>{const ids=o.items.map(i=>i.pid);
+    for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const k=[ids[i],ids[j]].sort().join("+");pairs[k]=(pairs[k]||0)+1}});
+  const topPair=Object.entries(pairs).sort((a,b)=>b[1]-a[1])[0];
+  if(topPair){const[a,b]=topPair[0].split("+").map(prod);
+    if(a&&b)out.push({type:"Smart bundle",p:a,disc:8,newPrice:r2((a.price+b.price)*0.92),
+      extraQty:topPair[1]*3,extraProfit:r2((a.price+b.price)*0.08*topPair[1]*2),
+      reason:`${a.name} + ${b.name} serndhu vaanguraanga (${topPair[1]}× orders)`,bundle:b});}
+  return out.sort((x,y)=>y.extraProfit-x.extraProfit).slice(0,5);
+}
+function profitOptimizer(){
+  return S.products.map(p=>{
+    const base=dailyDemand(p),elasticity=p.price>150?-0.85:-1.25;
+    let best={price:p.price,profit:r2(base*(p.price-p.cost)),change:0};
+    for(const ch of[-12,-8,-5,-3,3,5,8,12,15]){
+      const np=r2(p.price*(1+ch/100));if(np<=p.cost*1.03)continue;
+      const q=base*Math.pow(np/p.price,elasticity);
+      const profit=r2(q*(np-p.cost));
+      if(profit>best.profit)best={price:np,profit,change:ch};
+    }
+    return{p,best,current:r2(base*(p.price-p.cost)),gain:r2((best.profit-base*(p.price-p.cost))*30)};
+  }).sort((a,b)=>b.gain-a.gain);
+}
+function aiInsights(){
+  const ins=[];
+  const reorders=S.products.map(p=>({p,r:reorderPlan(p)})).filter(x=>x.r.need>0).sort((a,b)=>b.r.priority-a.r.priority);
+  if(reorders[0])ins.push({icon:"📦",title:`${reorders[0].p.name} seekiram mudiyum`,impact:reorders[0].r.need*reorders[0].p.price,
+    text:`Stock ${fmtQty(reorders[0].p.stock,reorders[0].p.unit)} dhaan, ${reorders[0].r.coverDays} days cover. Ippo ${fmtQty(reorders[0].r.need,reorders[0].p.unit)} order panna stock-out loss thadukkalam.`});
+  const exp=S.products.map(p=>({p,e:expiryRisk(p)})).filter(x=>x.e.level==="HIGH").sort((a,b)=>b.e.value-a.e.value);
+  if(exp[0])ins.push({icon:"⏰",title:`${exp[0].p.name} expiry risk`,impact:exp[0].e.value,
+    text:`${exp[0].e.daysLeft} days-la expiry, ${inr(exp[0].e.value)} cost stock. ${exp[0].e.discount}% offer potta seekiram sell aagum.`});
+  const churn=S.customers.map(c=>({c,i:customerIntel(c)})).sort((a,b)=>b.i.churn-a.i.churn);
+  if(churn[0]&&churn[0].i.churn>45)ins.push({icon:"👥",title:`${churn[0].c.name} varaama pogalam`,impact:churn[0].i.ltv30,
+    text:`${churn[0].i.recency} days-aa varala, churn risk ${churn[0].i.churn}%. Oru offer / nalla vaarthai WhatsApp anupunga.`});
+  const opt=profitOptimizer().find(x=>x.gain>40);
+  if(opt)ins.push({icon:"💹",title:`${opt.p.name} price optimize pannalam`,impact:opt.gain,
+    text:`${inr(opt.p.price)} → ${inr(opt.best.price)} (${opt.best.change>0?"+":""}${opt.best.change}%) panna month-ku ~${inr(opt.gain)} extra profit estimate.`});
+  const f7=S.products.reduce((s,p)=>s+forecast(p).revenue,0);
+  ins.push({icon:"🔮",title:"Adutha 7 days forecast",impact:f7,
+    text:`Expected sales ~${inr(f7)}, trend factor ${trendFactor().toFixed(2)}×. Weekend demand adhigam — Friday stock ready veinga.`});
+  if(totalUdhaar()>0)ins.push({icon:"📒",title:"Udhaar cash lock aayirukku",impact:totalUdhaar(),
+    text:`${inr(totalUdhaar())} outstanding. Polite reminders anupina cash flow improve aagum.`});
+  return ins.sort((a,b)=>b.impact-a.impact).slice(0,6);
+}
+/* ===== Advanced AI chatbot (Tanglish / Tamil / English) ===== */
+function detectLang(t){return /[\u0B80-\u0BFF]/.test(t)?"ta":/\b(enna|evlo|yaar|innaiki|naalaikku|pannu|sollu|irukku|venum|stock|udhaar)\b/i.test(t)?"tanglish":"en"}
+function aiAnswer(qRaw){
+  const q=" "+qRaw.toLowerCase()+" ";
+  const has=(...ws)=>ws.some(w=>q.includes(w));
+  // ACTION: create order
+  if(has("order podu","order create","order pannu","create order","order add")||parseOrder(qRaw).items.length&&has("order")){
+    const{items}=parseOrder(qRaw);
+    if(items.length){
+      const custMatch=S.customers.find(c=>q.includes(c.name.toLowerCase().split(" ")[0]));
+      const o={id:"KM"+(++S.seq),customerId:custMatch?custMatch.id:chatCustomer,items,
+        total:items.reduce((s,i)=>s+i.qty*i.price,0),profit:items.reduce((s,i)=>s+i.qty*(i.price-i.cost),0),
+        time:Date.now(),pay:has("udhaar")?"Udhaar":has("cash")?"Cash":"UPI",status:"Packed"};
+      items.forEach(i=>{const p=prod(i.pid);p.stock=Math.max(0,r2(p.stock-i.qty))});
+      S.orders.push(o);
+      if(o.pay==="Udhaar")S.udhaar.push({id:"u"+(++S.seq),customerId:o.customerId,amount:o.total,note:"AI chat order #"+o.id,date:Date.now(),due:Date.now()+7*86400e3,paid:0});
+      log(`🤖 AI chatbot order #${o.id} — ${cust(o.customerId).name} ${inr(o.total)}`);save();
+      return{text:`✅ Order create panniten anna!\n${items.map(i=>prod(i.pid).emoji+" "+prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ")}\nCustomer: ${cust(o.customerId).name} · Total ${inr(o.total)} · ${o.pay}\nStock update aayiduchu. Dashboard-la paarunga.`,refresh:true};
+    }
+    return{text:"Order poda items sollunga anna — eg: “Meena-ku 2 kg arisi, 1 litre paal order podu”."};
+  }
+  // ACTION: reminder
+  if(has("remind","reminder","ninaivu","nyabagam")){
+    const custMatch=S.customers.find(c=>q.includes(c.name.toLowerCase().split(" ")[0]));
+    const bal=custMatch?udhaarBalance(custMatch.id):totalUdhaar();
+    S.reminders.push({id:"r"+(++S.seq),text:qRaw,customerId:custMatch?custMatch.id:null,time:Date.now()});
+    log("🔔 AI reminder set"+(custMatch?" — "+custMatch.name:""));save();
+    return{text:`🔔 Reminder set panniten${custMatch?" — "+custMatch.name:""}.\n${custMatch?`Udhaar balance: ${inr(bal)}. Polite WhatsApp: “Vanakkam ${custMatch.name} 🙏 ${S.shop.name}-la unga udhaar ${inr(bal)} irukku, mudinja indha vaaram settle pannidunga.”`:"Udhaar tab-la yaarkku venumo reminder anupalam."}`,refresh:true};
+  }
+  if(has("sales","viyabaram","vittadhu","revenue","innaiki evlo"))
+    return{text:`💰 Innaiki sales: ${inr(todaySales())} (${todayOrders().length} orders)\nProfit (est.): ${inr(todayProfit())} · Margin ${todaySales()?Math.round(todayProfit()/todaySales()*100):0}%\n7-day sales: ${inr(S.history.reduce((s,d)=>s+d.sales,0)+todaySales())}`};
+  if(has("profit","labam","laabam")){
+    const opt=profitOptimizer()[0];
+    return{text:`📈 Innaiki profit (est.): ${inr(todayProfit())}\nPeriya chance: ${opt.p.name} price ${inr(opt.p.price)} → ${inr(opt.best.price)} panna month ~${inr(opt.gain)} extra profit varalam (elasticity model).`};
+  }
+  if(has("udhaar","kadan","credit","yaar evlo")){
+    const rows=S.customers.map(c=>({c,bal:udhaarBalance(c.id)})).filter(r=>r.bal>0).sort((a,b)=>b.bal-a.bal);
+    return{text:`📒 Total udhaar: ${inr(totalUdhaar())}\n${rows.map(r=>"• "+r.c.name+" — "+inr(r.bal)).join("\n")||"Ellam clear 🎉"}\nReminder venumna “Selvi-ku reminder podu” nu sollunga.`};
+  }
+  if(has("forecast","naalaikku","next week","adutha","demand")){
+    const top=S.products.map(p=>({p,f:forecast(p)})).sort((a,b)=>b.f.revenue-a.f.revenue).slice(0,4);
+    const tot=S.products.reduce((s,p)=>s+forecast(p).revenue,0);
+    return{text:`🔮 Adutha 7 days forecast sales: ~${inr(tot)} (confidence ~${Math.round(forecast(S.products[0]).confidence)}%)\nTop demand:\n${top.map(x=>"• "+x.p.name+" — "+fmtQty(x.f.qty,x.p.unit)+" (~"+inr(x.f.revenue)+")").join("\n")}\nWeekend demand adhigam, Friday stock ready veinga.`};
+  }
+  const _pm=S.products.find(p=>p.aliases.some(a=>q.includes(a.toLowerCase())));
+  if(_pm&&has("evlo","stock")&&!has("low","reorder")){const f=forecast(_pm),r=reorderPlan(_pm),e=expiryRisk(_pm);return{text:`${_pm.emoji} ${_pm.name}: stock ${fmtQty(_pm.stock,_pm.unit)}, price ${inr(_pm.price)}/${_pm.unit}\nDaily demand ~${fmtQty(dailyDemand(_pm),_pm.unit)} · ${f.coverDays} days cover · 7-day forecast ${fmtQty(f.qty,_pm.unit)} (~${inr(f.revenue)})\n${r.need?"📦 Reorder "+fmtQty(r.need,_pm.unit):"✅ Reorder thevai illa"} · Expiry ${e.daysLeft} days (${e.level})`}}
+  if(has("reorder","order pannanum","stock low","low stock","mudiyap","stock enna","stock evlo")){
+    const list=S.products.map(p=>({p,r:reorderPlan(p)})).filter(x=>x.r.need>0).sort((a,b)=>b.r.priority-a.r.priority).slice(0,5);
+    return{text:`📦 Smart reorder list:\n${list.map(x=>"• "+x.p.name+" — ippo "+fmtQty(x.p.stock,x.p.unit)+" ("+x.r.coverDays+" days), order "+fmtQty(x.r.need,x.p.unit)+" · cost "+inr(x.r.cost)+" · priority "+x.r.priority+"%").join("\n")||"Stock ellam ok ✅"}`};
+  }
+  if(has("expiry","expire","ketta","waste")){
+    const list=S.products.map(p=>({p,e:expiryRisk(p)})).filter(x=>x.e.level!=="LOW").sort((a,b)=>a.e.daysLeft-b.e.daysLeft);
+    return{text:`⏰ Expiry risk:\n${list.map(x=>"• "+x.p.name+" — "+x.e.daysLeft+" days, "+inr(x.e.value)+" stock risk, "+x.e.discount+"% offer suggest pandren").join("\n")||"Expiry risk edhuvum illa ✅"}`};
+  }
+  if(has("offer","discount","churn","customer","varaama","repeat")){
+    const offers=dynamicOffers().slice(0,3);
+    const churn=S.customers.map(c=>({c,i:customerIntel(c)})).sort((a,b)=>b.i.churn-a.i.churn)[0];
+    return{text:`🎁 Dynamic offers:\n${offers.map(o=>"• "+o.type+": "+(o.bundle?o.p.name+" + "+o.bundle.name:o.p.name)+" "+o.disc+"% off → "+inr(o.newPrice)+" ("+o.reason+")").join("\n")}\n👥 Churn risk adhigam: ${churn.c.name} (${churn.i.churn}%, ${churn.i.recency} days varala) — offer anupunga.`};
+  }
+  const pmatch=S.products.find(p=>p.aliases.some(a=>q.includes(a.toLowerCase())));
+  if(pmatch){const f=forecast(pmatch),r=reorderPlan(pmatch),e=expiryRisk(pmatch);
+    return{text:`${pmatch.emoji} ${pmatch.name}: stock ${fmtQty(pmatch.stock,pmatch.unit)}, price ${inr(pmatch.price)}/${pmatch.unit}\nDaily demand ~${fmtQty(dailyDemand(pmatch),pmatch.unit)} · ${f.coverDays} days cover · 7-day forecast ${fmtQty(f.qty,pmatch.unit)} (~${inr(f.revenue)})\n${r.need?"📦 Reorder "+fmtQty(r.need,pmatch.unit)+" (cost "+inr(r.cost)+")":"✅ Reorder thevai illa"} · Expiry ${e.daysLeft} days (${e.level})`};}
+  if(has("vanakkam","hi","hello","hey"))
+    return{text:"Vanakkam anna 🙏 Sales, stock, udhaar, forecast, offer — edhu venumnaalum kelunga. Order-um poda mudiyum: “2 kg arisi order podu”."};
+  if(has("report","export","download"))
+    return{text:"📥 AI Brain page keezha Export buttons irukku — Sales CSV, Stock CSV, Full JSON report download pannalam."};
+  const ins=aiInsights()[0];
+  return{text:`Puriyudhu anna 🤔 Indha kelvi-ku direct data illa, aana ippo periya insight idhu:\n${ins.icon} ${ins.title} — ${ins.text}\nTry: “innaiki sales evlo”, “stock low edhu”, “udhaar yaar evlo”, “forecast sollu”, “offer enna podalam”.`};
+}
+function speakAI(text){
+  try{const u=new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,₹%]/gu," "));
+    u.lang=/[\u0B80-\u0BFF]/.test(text)?"ta-IN":"en-IN";u.rate=1.02;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+let aiVoiceOut=true;
+function sendAIChat(text){
+  text=(text||"").trim();if(!text)return;
+  S.aiChat.push({from:"in",text});
+  const ans=aiAnswer(text);
+  S.aiChat.push({from:"out",text:ans.text});
+  S.aiChat=S.aiChat.slice(-40);save();
+  if(ans.refresh){renderAll();showView("ai")}else renderAI();
+  const b=$("#aiChatBody");if(b)b.scrollTop=b.scrollHeight;
+  if(aiVoiceOut)speakAI(ans.text);
+}
+function aiChatHTML(){
+  return `<div class="card" id="aiChatCard"><h3>🤖 KadaiMate AI Chatbot <span class="badge-ai">Tanglish · தமிழ் · English</span></h3>
+  <div class="wa-body" id="aiChatBody" style="border-radius:16px;min-height:260px;max-height:380px">
+  ${S.aiChat.map(m=>`<div class="msg ${m.from}">${esc(m.text)}</div>`).join("")}</div>
+  <div class="chips">${["Innaiki sales evlo?","Stock low edhu?","Udhaar yaar evlo?","Naalaikku forecast sollu","Offer enna podalam?","Meena-ku 2 kg arisi, 1 litre paal order podu","Selvi-ku udhaar reminder podu"].map(q=>`<button class="chip" data-aiq="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+  <div class="voicebox">
+    <button class="orb-btn" id="aiMic" title="Voice-la kelunga">🎙️</button>
+    <input id="aiInput" placeholder="Kelunga… sales / stock / udhaar / forecast / order podu">
+    <button class="btn wa" id="aiSend">Send ➤</button>
+    <button class="btn small" id="aiVoiceToggle" title="Voice reply on/off">${aiVoiceOut?"🔊":"🔇"}</button>
+  </div>
+  <p class="note" style="margin-top:10px">Chatbot unga shop data-la irundhu dhaan answer pannum — sales, stock, udhaar, profit, forecast, reorder, offers. Order create + reminder actions-um pannum. Voice input Tamil (ta-IN), voice reply-um varum.</p></div>`;
+}
+/* ===== AI Brain view ===== */
+function renderAI(){
+  const el=$("#view-ai");if(!el)return;
+  const ins=aiInsights();
+  const fTot=S.products.reduce((s,p)=>s+forecast(p).revenue,0);
+  const fProfit=S.products.reduce((s,p)=>s+forecast(p).profit,0);
+  const reorder=S.products.map(p=>({p,r:reorderPlan(p),f:forecast(p)})).filter(x=>x.r.need>0).sort((a,b)=>b.r.priority-a.r.priority);
+  const reorderCost=reorder.reduce((s,x)=>s+x.r.cost,0);
+  const expiry=S.products.map(p=>({p,e:expiryRisk(p)})).sort((a,b)=>a.e.daysLeft-b.e.daysLeft);
+  const expiryValue=expiry.filter(x=>x.e.level!=="LOW").reduce((s,x)=>s+x.e.value,0);
+  const offers=dynamicOffers(),opts=profitOptimizer();
+  const custs=S.customers.map(c=>({c,i:customerIntel(c)})).sort((a,b)=>b.i.churn-a.i.churn);
+  // 7-day total forecast bars
+  const days=[];for(let i=1;i<=7;i++){const dt=new Date(Date.now()+i*86400e3);
+    days.push({label:dt.toLocaleDateString("en-IN",{weekday:"short"}),
+      rev:S.products.reduce((s,p)=>s+forecast(p).daily[i-1].revenue,0)})}
+  const maxRev=Math.max(...days.map(d=>d.rev),1);
+  const health=Math.round(clamp(100-reorder.length*4-expiry.filter(x=>x.e.level==="HIGH").length*7-custs.filter(x=>x.i.churn>60).length*5+(todayProfit()>0?8:0),18,98));
+  el.innerHTML=`
+  <div class="ai-hero"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <div class="ai-orb">🧠</div>
+    <div style="flex:1;min-width:240px"><span class="badge-ai">SUPER ADVANCED AI</span>
+    <h2 style="margin:8px 0 6px;font-size:1.7rem">KadaiMate AI Brain</h2>
+    <p class="note" style="font-size:.95rem">Forecast · smart reorder · expiry risk · churn prediction · dynamic offers · profit optimizer — ellame unga shop data-la irundhu real calculations. Demo data, honest estimates.</p></div>
+    <div style="min-width:200px;flex:.6"><small style="color:var(--muted);font-weight:700">🏪 Shop health score</small>
+    <div style="font-size:2.2rem;font-weight:900">${health}<span style="font-size:1rem;color:var(--muted)">/100</span></div>
+    <div class="gauge"><i style="width:${health}%"></i></div></div>
+  </div>
+  <div class="shop-switch" style="margin-top:18px"><b>🏬 Multi-shop:</b>
+    <select id="shopSwitch" style="max-width:340px">${Object.entries(SHOPS).map(([k,v])=>`<option value="${k}" ${k===shopKey?"selected":""}>${esc(v.name)} — ${esc(v.area)}</option>`).join("")}</select>
+    <span class="note">Ovvoru shop-kum separate data save aagum (demo).</span></div></div>
+
+  <div class="grid kpis" style="margin-top:16px">
+    <div class="card kpi"><small>🔮 7-day forecast sales</small><b>${inr(fTot)}</b><div class="sub">Profit ~${inr(fProfit)}</div></div>
+    <div class="card kpi"><small>📦 Smart reorder cost</small><b>${inr(reorderCost)}</b><div class="sub">${reorder.length} items order pannanum</div></div>
+    <div class="card kpi"><small>⏰ Expiry value at risk</small><b>${inr(expiryValue)}</b><div class="sub">${expiry.filter(x=>x.e.level!=="LOW").length} items watch</div></div>
+    <div class="card kpi"><small>💹 Profit optimizer gain</small><b>${inr(opts.reduce((s,x)=>s+Math.max(x.gain,0),0))}<span style="font-size:.85rem">/mo</span></b><div class="sub">Price tune panna estimate</div></div>
+  </div>
+
+  <h2 class="sec">⚡ AI Insights <small>— ₹ impact order-la</small></h2>
+  <div class="ai-grid">${ins.map(x=>`<div class="insight"><div>${x.icon} <b>${esc(x.title)}</b></div>
+    <p class="note" style="margin:8px 0">${esc(x.text)}</p><b class="impact">~${inr(x.impact)}</b> <small style="color:var(--muted)">impact</small></div>`).join("")}</div>
+
+  <div style="margin-top:18px">${aiChatHTML()}</div>
+
+  <h2 class="sec">🔮 Demand forecast <small>— adutha 7 days, weekday + trend model</small></h2>
+  <div class="grid cols2">
+    <div class="card"><h3>Daily forecast revenue</h3>
+      <div class="fbar">${days.map(d=>`<div class="fb"><small>${inr(Math.round(d.rev))}</small><i style="height:${Math.max(8,d.rev/maxRev*88)}px"></i><small>${d.label}</small></div>`).join("")}</div>
+      <p class="note">Trend factor ${trendFactor().toFixed(2)}× (last 7 days sales-la irundhu). Weekend demand adhigam.</p></div>
+    <div class="card"><h3>Top forecast products</h3>
+      ${S.products.map(p=>({p,f:forecast(p)})).sort((a,b)=>b.f.revenue-a.f.revenue).slice(0,6).map(x=>`
+      <div class="row"><div class="grow"><b>${x.p.emoji} ${esc(x.p.name)}</b><small>7-day demand ${fmtQty(x.f.qty,x.p.unit)} · stock ${fmtQty(x.p.stock,x.p.unit)} · ${x.f.coverDays} days cover · confidence ${Math.round(x.f.confidence)}%</small>
+      <div class="gauge" style="margin-top:6px"><i style="width:${clamp(x.f.coverDays/10*100,3,100)}%"></i></div></div><b>${inr(x.f.revenue)}</b></div>`).join("")}
+    </div>
+  </div>
+
+  <h2 class="sec">📦 Smart reorder <small>— lead time 2 days + safety stock</small></h2>
+  <div class="card"><div style="overflow-x:auto"><table><thead><tr><th>Product</th><th>Stock / cover</th><th>Reorder point</th><th>Order qty</th><th>Cost</th><th>Priority</th></tr></thead><tbody>
+  ${reorder.slice(0,8).map(x=>`<tr><td><b>${x.p.emoji} ${esc(x.p.name)}</b></td><td>${fmtQty(x.p.stock,x.p.unit)} · ${x.r.coverDays}d</td>
+  <td>${fmtQty(x.r.rop,x.p.unit)}</td><td><b>${fmtQty(x.r.need,x.p.unit)}</b></td><td>${inr(x.r.cost)}</td>
+  <td><span class="${x.r.priority>70?"risk-hi":x.r.priority>45?"risk-md":"risk-lo"}">${x.r.priority}%</span></td></tr>`).join("")||'<tr><td colspan="6" class="note">Reorder thevai illa ✅</td></tr>'}
+  </tbody></table></div>
+  <div class="actions"><a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Smart reorder — "+S.shop.name+"\n"+reorder.map(x=>"• "+x.p.name+" "+fmtQty(x.r.need,x.p.unit)+" ("+inr(x.r.cost)+")").join("\n")+"\nTotal: "+inr(reorderCost))}">💬 Supplier-ku WhatsApp anupu</a></div></div>
+
+  <div class="grid cols2" style="margin-top:18px">
+    <div class="card"><h3>⏰ Expiry risk radar</h3>
+    ${expiry.slice(0,6).map(x=>`<div class="row"><div class="grow"><b>${x.p.emoji} ${esc(x.p.name)}</b>
+      <small>${x.e.daysLeft} days left · stock ${fmtQty(x.p.stock,x.p.unit)} · sell-through ~${fmtQty(x.e.sellThrough,x.p.unit)}</small></div>
+      <span class="${x.e.level==="HIGH"?"risk-hi":x.e.level==="MEDIUM"?"risk-md":"risk-lo"}">${x.e.level}</span>
+      <b>${inr(x.e.value)}</b>${x.e.discount?`<span class="tag gold">${x.e.discount}% offer</span>`:""}</div>`).join("")}
+    <p class="note">Expiry dates demo seed; pilot-la supplier bill-la irundhu varum.</p></div>
+    <div class="card"><h3>👥 Customer churn / repeat prediction</h3>
+    ${custs.map(x=>`<div class="row"><div class="avatar">${esc(x.c.name[0])}</div>
+      <div class="grow"><b>${esc(x.c.name)}</b><small>${x.i.recency}d varala · ${x.i.freq} visits · avg basket ${inr(x.i.avgBasket)} · next order ~${x.i.nextIn}d</small>
+      <div class="gauge" style="margin-top:6px"><i style="width:${x.i.repeat}%"></i></div></div>
+      <div style="text-align:right"><span class="${x.i.churn>55?"risk-hi":x.i.churn>35?"risk-md":"risk-lo"}">Churn ${x.i.churn}%</span><br><small style="color:var(--muted)">Repeat ${x.i.repeat}%</small></div></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="grid cols2" style="margin-top:18px">
+    <div class="card"><h3>🎁 Dynamic offers (margin-safe)</h3>
+    ${offers.map(o=>`<div class="row"><div class="grow"><b>${o.bundle?esc(o.p.name)+" + "+esc(o.bundle.name):o.p.emoji+" "+esc(o.p.name)} — ${o.disc}% off</b>
+      <small>${esc(o.type)} · ${esc(o.reason)} · expected +${fmtQty(o.extraQty,o.p.unit)} sales</small></div>
+      <div style="text-align:right"><b>${inr(o.newPrice)}</b><br><small style="color:var(--green)">+${inr(o.extraProfit)} profit</small></div></div>`).join("")||'<p class="note">Offer thevai illa.</p>'}
+    </div>
+    <div class="card"><h3>💹 Profit optimizer (price elasticity)</h3>
+    ${opts.slice(0,6).map(x=>`<div class="row"><div class="grow"><b>${x.p.emoji} ${esc(x.p.name)}</b>
+      <small>Daily profit ${inr(x.current)} → ${inr(x.best.profit)} at ${inr(x.best.price)} (${x.best.change>0?"+":""}${x.best.change}%)</small></div>
+      <b style="color:${x.gain>0?"var(--green)":"var(--muted)"}">+${inr(Math.max(x.gain,0))}/mo</b></div>`).join("")}
+    <p class="note">Estimate dhaan — price change panna munnaadi customer reaction paarunga.</p></div>
+  </div>
+
+  <div class="grid cols2" style="margin-top:18px">
+    <div class="card"><h3>🧾 OCR bill scan</h3>
+      <div class="ocr-drop">📸 Supplier bill photo upload pannunga<br>
+      <input type="file" id="ocrFile" accept="image/*" style="margin-top:12px">
+      <div id="ocrPreview"></div></div>
+      <div class="alert" style="margin-top:12px">Honest demo note: OCR engine innum connect pannala — photo preview dhaan varum, auto-read pannaadhu. Pilot-la OCR connect panni bill-la irundhu stock + expiry auto-entry varum. Ippo keezha manual-aa add pannalam.</div>
+      <form class="inline" id="ocrManual">
+        <label>Product<select name="pid">${S.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label>
+        <label>Qty vandhadhu<input name="qty" type="number" step="any" min="0" required></label>
+        <label>Expiry (days)<input name="exp" type="number" min="1" value="30"></label>
+        <button class="btn gold" type="submit" style="align-self:end">📦 Stock-la add pannu</button>
+      </form></div>
+    <div class="card"><h3>📥 Reports export</h3>
+      <p class="note">Unga shop data download pannunga — accountant / bank loan / supplier ellathukkum use aagum.</p>
+      <div class="actions">
+        <button class="btn gold" data-export="sales">📊 Sales CSV</button>
+        <button class="btn" data-export="stock">📦 Stock + forecast CSV</button>
+        <button class="btn" data-export="udhaar">📒 Udhaar CSV</button>
+        <button class="btn" data-export="json">🧠 Full AI report JSON</button>
+        <button class="btn ghost" onclick="window.print()">🖨️ Print report</button>
+      </div>
+      <h3 style="margin-top:22px">🔔 AI reminders (${S.reminders.length})</h3>
+      ${S.reminders.slice(-4).reverse().map(r=>`<div class="row"><div class="grow"><b style="white-space:normal;font-weight:600">${esc(r.text)}</b><small>${dateStr(r.time)} ${timeStr(r.time)}</small></div></div>`).join("")||'<p class="note">Chatbot-la “reminder podu” nu sollunga.</p>'}
+    </div>
+  </div>`;
+  const b=$("#aiChatBody");if(b)b.scrollTop=b.scrollHeight;
+}
+function downloadFile(name,content,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("📥 "+name+" download aayiduchu");
+}
+function exportReport(kind){
+  const csv=rows=>rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  if(kind==="sales")downloadFile("kadaimate-sales.csv",csv([["Order","Customer","Total","Profit","Payment","Status","Time"],
+    ...S.orders.map(o=>[o.id,cust(o.customerId).name,o.total,r2(o.profit),o.pay,o.status,new Date(o.time).toISOString()])]),"text/csv");
+  if(kind==="stock")downloadFile("kadaimate-stock-forecast.csv",csv([["Product","Stock","Unit","Price","Cost","Daily demand","7d forecast","Cover days","Reorder qty","Expiry days"],
+    ...S.products.map(p=>{const f=forecast(p),r=reorderPlan(p),e=expiryRisk(p);
+      return[p.name,p.stock,p.unit,p.price,p.cost,dailyDemand(p),f.qty,f.coverDays,r.need,e.daysLeft]})]),"text/csv");
+  if(kind==="udhaar")downloadFile("kadaimate-udhaar.csv",csv([["Customer","Amount","Paid","Balance","Note","Due"],
+    ...S.udhaar.map(u=>[cust(u.customerId).name,u.amount,u.paid,u.amount-u.paid,u.note,new Date(u.due).toISOString()])]),"text/csv");
+  if(kind==="json")downloadFile("kadaimate-ai-report.json",JSON.stringify({shop:S.shop,generated:new Date().toISOString(),
+    today:{sales:todaySales(),profit:todayProfit(),orders:todayOrders().length},
+    forecast7d:{revenue:r2(S.products.reduce((s,p)=>s+forecast(p).revenue,0))},
+    insights:aiInsights(),offers:dynamicOffers().map(o=>({type:o.type,product:o.p.name,discount:o.disc,newPrice:o.newPrice,reason:o.reason})),
+    customers:S.customers.map(c=>({name:c.name,...customerIntel(c)})),
+    note:"Demo data — honest estimates, no real payment."},null,2),"application/json");
+}
+function switchShop(key){
+  save();shopKey=key;localStorage.setItem("kadaimate-shop",key);
+  let loaded=null;try{loaded=JSON.parse(localStorage.getItem("kadaimate-v1-"+key))}catch(e){}
+  if(loaded){S=loaded}else{S=seed();const m=SHOPS[key].mult;
+    S.shop={...S.shop,name:SHOPS[key].name,area:SHOPS[key].area};
+    S.products.forEach(p=>p.stock=r2(p.stock*m));}
+  migrateAI();currentBill=null;save();renderAll();showView("ai");
+  toast("🏬 "+SHOPS[key].name+" open panniten");
+}
+document.addEventListener("click",e=>{
+  const q=e.target.closest("[data-aiq]");if(q)return sendAIChat(q.dataset.aiq);
+  if(e.target.id==="aiSend")return sendAIChat($("#aiInput").value);
+  if(e.target.id==="aiVoiceToggle"){aiVoiceOut=!aiVoiceOut;e.target.textContent=aiVoiceOut?"🔊":"🔇";if(!aiVoiceOut)try{speechSynthesis.cancel()}catch(err){}return}
+  if(e.target.id==="aiMic"){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR)return toast("🎙️ Voice indha browser-la illa — Chrome try pannunga");
+    const btn=e.target;btn.classList.add("listening");
+    const rec=new SR();rec.lang="ta-IN";
+    rec.onresult=ev=>sendAIChat(ev.results[0][0].transcript);
+    rec.onerror=()=>toast("🎙️ Voice puriyala, marupadiyum pesunga");
+    rec.onend=()=>btn.classList.remove("listening");
+    try{rec.start();toast("🎙️ Pesunga… “innaiki sales evlo?”")}catch(err){btn.classList.remove("listening")}
+    return}
+  const ex=e.target.closest("[data-export]");if(ex)return exportReport(ex.dataset.export);
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.id==="aiInput"&&e.key==="Enter"){e.preventDefault();sendAIChat(e.target.value)}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="shopSwitch")switchShop(e.target.value);
+  if(e.target.id==="ocrFile"&&e.target.files[0]){
+    const url=URL.createObjectURL(e.target.files[0]);
+    $("#ocrPreview").innerHTML=`<img src="${url}" alt="Bill preview"><p class="note">Bill photo ready ✓ OCR pilot-la connect aagum — ippo manual entry use pannunga.</p>`;
+  }
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id==="ocrManual"){e.preventDefault();const f=new FormData(e.target);
+    const p=prod(f.get("pid"));p.stock=r2(p.stock+parseFloat(f.get("qty")));
+    p.expiryDate=Date.now()+parseFloat(f.get("exp")||30)*86400e3;
+    log(`📦 Stock add ${p.name} +${f.get("qty")} ${p.unit} (bill entry)`);save();renderAll();showView("ai");
+    toast("📦 "+p.name+" stock update aayiduchu");}
+});
+function renderAll(){renderHeader();renderDashboard();renderOrders();renderUdhaar();renderStock();renderCustomers();renderReports();renderAI()}
+
 renderAll();
 </script>
 </body>
