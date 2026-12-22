@@ -437,6 +437,80 @@ input,select,textarea{font-size:16px;min-height:48px}
 <button class="tour-step" data-goto="pos"><b>Step 4 · POS</b><p>Counter bill + loyalty points try pannunga.</p></button>
 </div></section>
 
+
+<!-- ===== Login / Signup (kadaimate) ===== -->
+<div id="kadaimateAuth" style="background:linear-gradient(145deg,#063d28,#0b7a4b);color:#fff;border-radius:24px;padding:20px;margin:16px 0;border:2px solid #f2c66d">
+<h2 style="margin:0 0 4px">🛒 KadaiMate Owner Login</h2>
+<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Shop owner account — Live Mode, trial code ellame unga registered email-ku tied.<br>Account indha device-laye save aagum (local-only, backend innum illa). Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
+<div id="kadaimateAuthStatus" style="font-weight:800;margin-bottom:10px"></div>
+<div id="kadaimateAuthForms">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button type="button" data-atab="login" style="padding:9px 16px;border-radius:99px;border:2px solid #f2c66d;background:#ffd98a;color:#2a1a02;font-weight:900;cursor:pointer">Login</button>
+<button type="button" data-atab="signup" style="padding:9px 16px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Signup</button>
+<button type="button" id="kadaimateGuest" style="padding:9px 16px;border-radius:99px;border:2px dashed #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Guest / Demo →</button>
+</div>
+<form data-aform="login">
+<label style="display:block;font-weight:800;margin:8px 0 4px">Email<input name="id" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<label style="display:block;font-weight:800;margin:8px 0 4px">Password<input name="pw" type="password" required placeholder="Password" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<button style="margin-top:12px;padding:13px 22px;border:0;border-radius:99px;background:#ffd98a;color:#2a1a02;font-weight:950;cursor:pointer">Login →</button>
+</form>
+<form data-aform="signup" style="display:none">
+<label style="display:block;font-weight:800;margin:8px 0 4px">Name<input name="name" required placeholder="Unga peru" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<label style="display:block;font-weight:800;margin:8px 0 4px">Phone (Indian mobile)<input name="phone" required inputmode="tel" placeholder="9876543210" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<label style="display:block;font-weight:800;margin:8px 0 4px">Email<input name="email" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<label style="display:block;font-weight:800;margin:8px 0 4px">Password (min 6)<input name="pw" type="password" required minlength="6" placeholder="Password create pannunga" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
+<button style="margin-top:12px;padding:13px 22px;border:0;border-radius:99px;background:#ffd98a;color:#2a1a02;font-weight:950;cursor:pointer">Signup →</button>
+</form>
+<p id="kadaimateAuthMsg" style="font-weight:800;margin-top:12px"></p>
+</div></div>
+<script>
+(function(){
+var APP="kadaimate",UK=APP+"-users",SK=APP+"-session";
+var root=document.getElementById(APP+"Auth");if(!root)return;
+var $=function(id){return document.getElementById(id)};
+var msg=function(t){$ (APP+"AuthMsg").textContent=t};
+function users(){try{return JSON.parse(localStorage.getItem(UK)||"[]")}catch(e){return[]}}
+function saveUsers(u){localStorage.setItem(UK,JSON.stringify(u))}
+function session(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
+function setSession(u){localStorage.setItem(SK,JSON.stringify(u));window[APP+"User"]=u;draw();document.dispatchEvent(new CustomEvent(APP+"-login",{detail:u}))}
+async function sha(x){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(x)));return Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,"0")}).join("")}
+function normPhone(p){p=String(p||"").replace(/\D/g,"");if(p.length===12&&p.indexOf("91")===0)p=p.slice(2);return p}
+function validPhone(p){return /^[6-9][0-9]{9}$/.test(normPhone(p))}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||"").trim())}
+function draw(){
+ var s=session(),st=$(APP+"AuthStatus");
+ if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+s.name+"</b> · "+s.email+" · "+s.phone+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Logout</button>';
+  $(APP+"AuthForms").style.display="none";
+  $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Guest/demo continue pannalam.")};
+ }else{st.textContent=s&&s.guest?"🧪 Guest / Demo mode — signup panna payment + certificate unga email-ku tied aagum.":"Login / Signup pannunga — payment, access code, certificate unga registered email-ku dhaan pogum.";
+  $(APP+"AuthForms").style.display="";}
+}
+window[APP+"User"]=session();
+root.querySelectorAll("[data-atab]").forEach(function(b){b.onclick=function(){
+ root.querySelectorAll("[data-aform]").forEach(function(f){f.style.display=f.getAttribute("data-aform")===b.getAttribute("data-atab")?"":"none"});
+ root.querySelectorAll("[data-atab]").forEach(function(x){x.style.background="transparent";x.style.color="#fff"});
+ b.style.background="#ffd98a";b.style.color="#2a1a02";}});
+$(APP+"Guest").onclick=function(){setSession({guest:true,name:"Guest"});msg("🧪 Guest/demo entry — ellame try pannalam.")};
+root.querySelector('[data-aform="login"]').onsubmit=async function(e){e.preventDefault();
+ var f=new FormData(e.target),id=String(f.get("id")).trim().toLowerCase(),pw=String(f.get("pw"));
+ var u=users().find(function(x){return x.email===id});
+ if(!u)return msg("⚠️ Account kandupudikala — signup pannunga.");
+ if(u.pwHash!==await sha(u.email+"|"+pw))return msg("⚠️ Password thappu.");
+ setSession({name:u.name,phone:u.phone,email:u.email});msg("✅ Welcome "+u.name+"!")};
+root.querySelector('[data-aform="signup"]').onsubmit=async function(e){e.preventDefault();
+ var f=new FormData(e.target),name=String(f.get("name")).trim(),phone=normPhone(f.get("phone")),email=String(f.get("email")).trim().toLowerCase(),pw=String(f.get("pw"));
+ if(name.length<2)return msg("⚠️ Name correct-aa podunga.");
+ if(!validPhone(phone))return msg("⚠️ Correct Indian mobile number podunga (10-digit, 6-9 start).");
+ if(!validEmail(email))return msg("⚠️ Correct email podunga.");
+ if(pw.length<6)return msg("⚠️ Password min 6 characters.");
+ var us=users();
+ if(us.some(function(x){return x.email===email||x.phone===phone}))return msg("⚠️ Indha email/phone already registered — login pannunga.");
+ us.push({name:name,phone:phone,email:email,pwHash:await sha(email+"|"+pw),at:Date.now()});saveUsers(us);
+ setSession({name:name,phone:phone,email:email});msg("✅ Signup done — welcome "+name+"!")};
+draw();
+})();
+</script>
+
 <section class="section" id="pricing">
 <h2>Simple pricing. Salem pilot open.</h2>
 <p class="sub">Pilot pricing suggestion — final price shop size paathu confirm pannuvom. Demo-la no payment; real pilot-la dhaan subscription start aagum.</p>
@@ -2085,7 +2159,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       toast(trial?("⏱️ ₹10 trial Live Mode unlocked — "+leftText(trial.expiresAt)):"🔓 Live mode unlocked — welcome "+A.shop+"!");}
   });
   /* Demo unlimited: no feature blocking. ₹10 trial auto-expires after 24 hours. */
-  drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
+  document.addEventListener("kadaimate-login",e=>{if(e.detail&&e.detail.email){document.querySelectorAll('input[name="email"]').forEach(i=>i.value=e.detail.email)}});drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
 })();
 
 /* ---- hook into renderAll + first run ---- */
