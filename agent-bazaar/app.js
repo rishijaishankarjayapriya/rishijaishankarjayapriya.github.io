@@ -17,7 +17,7 @@ const SEED = [
  {id:'exam-planner',icon:'📚',grad:'linear-gradient(135deg,#7c3aed,#2563eb)',name:'Exam Planner',category:'Education',creator:'Agent Bazaar',country:'🇪🇬 Egypt',priceUSD:0.35,uses:39510,tags:['exam','study','timetable'],tagline:'A study timetable that fits your real day — and keeps you on it.',desc:'Subjects, exam date, free hours. Exam Planner builds a revision timetable with spaced repetition and daily targets.',prompts:['Plan for board exam in 40 days','NEET revision timetable','Daily 3 hours, 5 subjects plan'],kind:'exam'},
  {id:'whatsapp-sales',icon:'💬',grad:'linear-gradient(135deg,#16a34a,#65a30d)',name:'WhatsApp Sales',category:'Business',creator:'Agent Bazaar',country:'🇮🇩 Indonesia',priceUSD:0.65,uses:22480,tags:['whatsapp','sales','customers','reply'],tagline:'Polite, fast customer replies that close sales — in their language.',desc:'Paste a customer message. Get three reply options: friendly, short, and closing. Price objections handled without sounding pushy.',prompts:['Customer asks discount, reply ready pannu','Reply: Is this available?','Follow-up message for old customer'],kind:'sales'},
  {id:'home-chef',icon:'🍲',grad:'linear-gradient(135deg,#dc2626,#f59e0b)',name:'Home Chef',category:'Home',creator:'Agent Bazaar',country:'🇸🇬 Singapore',priceUSD:0.25,uses:51770,tags:['recipe','cooking','food'],tagline:'What is in your fridge? Dinner is decided.',desc:'List your ingredients and time. Home Chef gives a tasty recipe with exact quantities and steps, in your language.',prompts:['Egg, tomato, onion — enna samaikalam?','15-minute dinner for 2','Healthy breakfast ideas'],kind:'chef'},
- {id:'story-maker',icon:'🌙',grad:'linear-gradient(135deg,#312e81,#9333ea)',name:'Story Maker',category:'Fun',creator:'Agent Bazaar',country:'🇺🇦 Ukraine',priceUSD:0,uses:87300,tags:['story','kids','bedtime','free'],tagline:'Free bedtime stories with your child as the hero. Any language.',desc:'Name, age, favourite animal — a gentle original story every night, in the language your family speaks at home.',prompts:['Story for Aarav, age 5, loves elephants','Tanglish-la oru kadhai sollu','Space adventure story'],kind:'story'},
+ {id:'story-maker',icon:'🌙',grad:'linear-gradient(135deg,#312e81,#9333ea)',name:'Story Maker',category:'Fun',creator:'Agent Bazaar',country:'🇺🇦 Ukraine',priceUSD:0,uses:87300,tags:['story','kids','bedtime','starter'],tagline:'Bedtime stories with your child as the hero. Any language.',desc:'Name, age, favourite animal — a gentle original story every night, in the language your family speaks at home.',prompts:['Story for Aarav, age 5, loves elephants','Tanglish-la oru kadhai sollu','Space adventure story'],kind:'story'},
  {id:'cover-letter',icon:'✉️',grad:'linear-gradient(135deg,#0f766e,#22c55e)',name:'Cover Letter AI',category:'Jobs',creator:'Agent Bazaar',country:'🌍 Global',priceUSD:0.39,uses:18420,tags:['cover letter','job','application','hindi','spanish'],tagline:'A sharp cover letter for any job — Hindi, Spanish, Tanglish, any language.',desc:'Paste the job post and your experience. Get a one-page cover letter that sounds human, not copy-paste.',prompts:['Cover letter for bank clerk job','Carta de presentación para ventas','Enakku cover letter ready pannu da'],kind:'resume'},
  {id:'linkedin-profile',icon:'💼',grad:'linear-gradient(135deg,#0369a1,#38bdf8)',name:'LinkedIn Profile Pro',category:'Jobs',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0.49,uses:21360,tags:['linkedin','headline','profile','personal brand'],tagline:'Headline, About and posts that make recruiters stop and read.',desc:'Turn your experience into a searchable LinkedIn headline, a strong About section and a week of post ideas.',prompts:['LinkedIn headline for AI engineer','About section ready pannu','5 post ideas for my profile'],kind:'resume'},
  {id:'freelance-proposal',icon:'🚀',grad:'linear-gradient(135deg,#7c2d12,#f97316)',name:'Freelance Proposal AI',category:'Jobs',creator:'Agent Bazaar',country:'🇵🇰 Pakistan',priceUSD:0.59,uses:15840,tags:['freelance','proposal','upwork','client','urdu'],tagline:'Winning proposals for freelance gigs, in the client’s language.',desc:'Paste the gig. Get a proposal with a hook, plan, timeline and price framing that clients actually reply to.',prompts:['Proposal for logo design gig','Client-ku reply ready pannu','Mujhe proposal chahiye'],kind:'sales'},
@@ -45,8 +45,8 @@ const SEED = [
  {id:'visa-checklist',icon:'🛂',grad:'linear-gradient(135deg,#0f172a,#0ea5e9)',name:'Visa Checklist AI',category:'Travel',creator:'Agent Bazaar',country:'🇵🇭 Philippines',priceUSD:0.55,uses:10430,tags:['visa','passport','documents','travel','checklist'],tagline:'Document checklists and form help for visa applications.',desc:'Step-by-step document lists and common-mistake warnings. Always verify on the official embassy website.',prompts:['Tourist visa documents checklist','Passport renewal steps','Visa form help pannu'],kind:'custom'},
  {id:'email-writer',icon:'📧',grad:'linear-gradient(135deg,#334155,#94a3b8)',name:'Email Writer Pro',category:'Productivity',creator:'Agent Bazaar',country:'🇩🇪 Germany',priceUSD:0.35,uses:31460,tags:['email','office','formal','writing'],tagline:'Polite, clear office emails in seconds.',desc:'Leave requests, follow-ups, complaints, thank-you notes — tone matched to your boss, client or teacher.',prompts:['Leave email for 2 days','Follow-up mail ready pannu','Complaint email to bank'],kind:'custom'},
  {id:'meeting-notes',icon:'🗒️',grad:'linear-gradient(135deg,#3b0764,#a855f7)',name:'Meeting Notes AI',category:'Productivity',creator:'Agent Bazaar',country:'🇸🇬 Singapore',priceUSD:0.49,uses:12980,tags:['meeting','notes','summary','tasks','office'],tagline:'Messy meeting talk in — decisions and tasks out.',desc:'Paste notes or transcript. Get summary, decisions, owners and deadlines, ready to share with the team.',prompts:['Summarise these meeting notes','Action items ready pannu','Minutes format for school meeting'],kind:'custom'},
- {id:'daily-planner',icon:'📅',grad:'linear-gradient(135deg,#831843,#f472b6)',name:'Daily Planner',category:'Productivity',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0,uses:36520,tags:['planner','day','habits','free','routine'],tagline:'Free. Your whole day planned in one message.',desc:'Tell your tasks and free time. Get a realistic day plan with breaks, priorities and a night review.',prompts:['Plan my day: gym, office, study','Naalaiku plan ready pannu da','Exam week routine'],kind:'exam'},
- {id:'quiz-master',icon:'❓',grad:'linear-gradient(135deg,#701a75,#e879f9)',name:'Quiz Master',category:'Fun',creator:'Agent Bazaar',country:'🇪🇬 Egypt',priceUSD:0,uses:29410,tags:['quiz','gk','fun','free','game'],tagline:'Free quizzes for family, class and friends.',desc:'GK, movies, cricket, science — questions with answers hidden until you guess, in any language.',prompts:['10 GK questions in Tamil','Cricket quiz da','Quiz for kids age 8'],kind:'story'},
+ {id:'daily-planner',icon:'📅',grad:'linear-gradient(135deg,#831843,#f472b6)',name:'Daily Planner',category:'Productivity',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0,uses:36520,tags:['planner','day','habits','starter','routine'],tagline:'Your whole day planned in one message.',desc:'Tell your tasks and free time. Get a realistic day plan with breaks, priorities and a night review.',prompts:['Plan my day: gym, office, study','Naalaiku plan ready pannu da','Exam week routine'],kind:'exam'},
+ {id:'quiz-master',icon:'❓',grad:'linear-gradient(135deg,#701a75,#e879f9)',name:'Quiz Master',category:'Fun',creator:'Agent Bazaar',country:'🇪🇬 Egypt',priceUSD:0,uses:29410,tags:['quiz','gk','fun','starter','game'],tagline:'Quizzes for family, class and friends.',desc:'GK, movies, cricket, science — questions with answers hidden until you guess, in any language.',prompts:['10 GK questions in Tamil','Cricket quiz da','Quiz for kids age 8'],kind:'story'},
  {id:'birthday-wish',icon:'🎂',grad:'linear-gradient(135deg,#9a3412,#fdba74)',name:'Birthday Wish AI',category:'Family',creator:'Agent Bazaar',country:'🌍 Global',priceUSD:0.19,uses:24780,tags:['birthday','wish','message','family','love'],tagline:'Heart-touching wishes for every relation.',desc:'Mom, friend, boss, partner — wishes in Tamil, Tanglish, Hindi, Arabic, Spanish and more, funny or emotional.',prompts:['Birthday wish for amma in Tanglish','Funny wish for best friend','Feliz cumpleaños mensaje'],kind:'story'}
 
 ];
@@ -68,20 +68,21 @@ function recommendedAgents(){
   const favCats = state.favorites.map(id=>agentById(id)?.category).filter(Boolean);
   const usedCats = (state.purchases||[]).map(p=>agentById(p.agentId)?.category).filter(Boolean);
   const score = a => a.uses/1000 + (favCats.includes(a.category)?60:0) + (usedCats.includes(a.category)?40:0)
-    + (state.favorites.includes(a.id)?-999:0) + (a.priceUSD===0?15:0);
+    + (state.favorites.includes(a.id)?-999:0) ;
   return [...allAgents()].sort((x,y)=>score(y)-score(x)).slice(0,8);
 }
 function bundleHTML(b){
   const list = b.agents.map(agentById).filter(Boolean);
-  const separate = list.reduce((s,x)=>s+x.priceUSD,0);
+  const separateCredits = list.reduce((s,x)=>s+C.creditsFor(x.priceUSD),0);
+  const packCredits = C.bundleCredits(list.map(x=>x.priceUSD));
   return `<article class="bundle-card">
     <div class="bundle-head"><span class="bundle-icon">${b.icon}</span>
       <div><h3>${esc(b.name)}</h3><small>${list.length} agents · workflow included</small></div></div>
     <p>${esc(b.desc)}</p>
     <div class="bundle-agents">${list.map(x=>`<button class="bundle-chip" data-open="${x.id}">${x.icon} ${esc(x.name)}</button>`).join('')}</div>
     <ol class="bundle-steps">${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-    <div class="price-row"><span class="price">${C.fmt(b.priceUSD,state.country)} <small>bundle · separate ${C.fmt(separate,state.country)}</small></span>
-    <button class="btn btn-primary btn-small" data-bundle="${b.id}">Get pack</button></div>
+    <div class="price-row"><span class="price">${C.fmtCredits(packCredits,state.country)} <small>pack · separate ${C.fmtCredits(separateCredits,state.country)} · save ${C.fmtCredits(separateCredits-packCredits,state.country)}</small></span>
+    <button class="btn btn-primary btn-small" data-bundle="${b.id}">Get pack · ${packCredits} ◉</button></div>
   </article>`;
 }
 function analyticsHTML(){
@@ -89,13 +90,13 @@ function analyticsHTML(){
   SEED.forEach(x=>{ byCat[x.category]=(byCat[x.category]||0)+x.uses; });
   const rows = Object.entries(byCat).sort((x,y)=>y[1]-x[1]).slice(0,8);
   const max = rows[0][1];
-  const proj = C.projectEarnings(0.49, 500, 0.55);
+  const proj = C.projectEarnings(2.99, 500, 0.55);
   return `<div class="panel"><h3>📈 Marketplace analytics <span class="badge demo">DEMO DATA</span></h3>
     <p>Category demand across the bazaar (seed launch data, not real traffic).</p>
     <div class="ana-bars">${rows.map(([cat,v])=>`
       <div class="ana-row"><span>${cat}</span><div class="ana-track"><i style="width:${Math.round(v/max*100)}%"></i></div><b>${fmtNum(v)}</b></div>`).join('')}
     </div>
-    <div class="kv"><span>Projection: 500 uses/day at $0.49 avg</span><b>$${proj.grossMonthly.toLocaleString()}/month gross</b></div>
+    <div class="kv"><span>Projection: 500 sessions/day at $2.99 avg</span><b>$${proj.grossMonthly.toLocaleString()}/month gross</b></div>
     <div class="kv"><span>To Agent Bazaar (100%)</span><b>$${proj.platformMonthly.toLocaleString()}/month</b></div>
     <p class="mt" style="font-size:12.5px">Projection is illustrative only — not a guarantee of income.</p>
   </div>`;
@@ -115,16 +116,16 @@ const I18N = {
 const t = k => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 
 /* ---------- state ---------- */
-const LS_KEY = 'agent-bazaar-v1';
+const LS_KEY = 'agent-bazaar-v2';
 let state = load();
 function load(){
   try{
-    const s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-    if (s && s.v === 1) return s;
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('agent-bazaar-v1') || 'null');
+    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; if (!s.credits || s.credits < 49) s.credits = 49; return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
-  return { v:1, view:'home', lang: I18N[navLang] ? navLang : 'en', country:'IN',
-    credits:20, plan:'free', favorites:[], ideas:[], purchases:[],
+  return { v:2, sessions:{}, view:'home', lang: I18N[navLang] ? navLang : 'en', country:'IN',
+    credits:20, plan:'starter', favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
@@ -139,7 +140,7 @@ function toast(msg){
 }
 function starsHTML(r){ const f=Math.round(r); return `<span class="stars" aria-label="${r} stars">${'★'.repeat(f)}${'☆'.repeat(5-f)}</span>`; }
 function priceHTML(a){
-  if (!a.priceUSD) return `<span class="free-badge">${t('free')}</span>`;
+  if (!a.priceUSD) return `<span class="free-badge">${t('starter')}</span>`;
   return `<span class="price">${C.fmt(a.priceUSD, state.country)} <small>${t('perUse')}</small></span>`;
 }
 function fmtNum(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k' : String(n); }
@@ -156,8 +157,10 @@ function cardHTML(a){
       <h3>${esc(a.name)}</h3>
       <p class="tag">${esc(a.tagline)}</p>
       <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>${fmtNum(a.uses)} uses</span></div>
-      <div class="meta" style="margin-top:4px"><span>Agent Bazaar Original</span><span>${esc(a.country)}</span></div>
+      <ul class="card-outcomes">${outcomesFor(a).slice(0,2).map(x=>`<li>✓ ${esc(x)}</li>`).join('')}</ul>
       <div class="price-row">${priceHTML(a)}<span class="badge">${esc(a.category)}</span></div>
+      <span class="card-cta">Use now · ${C.creditsFor(a.priceUSD)} ◉ →</span>
+      <small class="card-note">1 session = up to 10 messages · preview free</small>
     </div>
   </article>`;
 }
@@ -174,8 +177,8 @@ function viewHome(){
       <h1>${t('heroH')}</h1>
       <p>${t('heroP')}</p>
       <div class="hero-cta">
-        <button class="btn btn-primary" data-nav="create">+ ${t('ctaCreate')}</button>
-        <a class="btn btn-ghost" href="#store">${t('ctaBrowse')} ↓</a>
+        <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0,state.country)} ↓</a>
+        <button class="btn btn-ghost" data-nav="pricing">49 ◉ free trial</button>
       </div></div>
       <div class="spotlight" aria-label="Featured agents">
         ${[...allAgents()].sort((x,y)=>y.uses-x.uses).slice(0,3).map(x=>`
@@ -217,7 +220,7 @@ function viewHome(){
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
         <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
-        <div class="how-card"><div class="num">2</div><h3>Pay per use or subscribe</h3><p>Use credits for single tasks, or one subscription for everything. Price auto-adjusts to your country.</p></div>
+        <div class="how-card"><div class="num">2</div><h3>One session from ₹49</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
         <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>Tamil, Tanglish, Hindi, Spanish, Arabic — type how you speak. The agent replies in your language.</p></div>
       </div>
       <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
@@ -262,17 +265,20 @@ function openAgent(id){
       </div>
       <button class="x-btn" data-close aria-label="Close">✕</button>
     </div>
+    <div class="detail-art" style="background:${a.grad}"><span>${a.icon}</span><b>${esc(a.name)}</b><small>Preview free · pay only when you run it</small></div>
     <p class="sub" style="margin-top:16px">${esc(a.desc)}</p>
+    <div class="outcome-box"><h3>What you get in one session</h3><ul>${outcomesFor(a).map(x=>`<li>✓ ${esc(x)}</li>`).join('')}<li>✓ Up to 10 messages with this agent</li><li>✓ Reply in your language — Tanglish welcome</li></ul></div>
+    <div class="example-box"><b>Try asking:</b>${(a.prompts||[]).map(x=>`<span>“${esc(x)}”</span>`).join('')}</div>
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px">${(a.tags||[]).map(x=>`<span class="badge">#${esc(x)}</span>`).join('')}</div>
     <div class="mt">
-      <div class="kv"><span>Price in ${C.country(state.country).name}</span><b>${a.priceUSD?C.fmt(a.priceUSD,state.country)+' '+t('perUse'):'FREE'}</b></div>
-      <div class="kv"><span>Credits per message</span><b>${a.priceUSD?cost+' ◉':'0 ◉'}</b></div>
+      <div class="kv"><span>One session in ${C.country(state.country).name}</span><b>${C.fmtAgent(a.priceUSD,state.country)}</b></div>
+      <div class="kv"><span>Credits (up to 10 messages)</span><b>${cost} ◉</b></div>
       <div class="kv"><span>Owner</span><b>Agent Bazaar (platform IP)</b></div>
       <div class="kv"><span>Licence</span><b>Use only · no export / clone / resale</b></div>
       <div class="kv"><span>Your balance</span><b>${state.credits} ◉</b></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px">
-      <button class="btn btn-primary" style="flex:1" data-chat="${a.id}">💬 ${t('useAgent')}</button>
+      <button class="btn btn-primary" style="flex:1" data-chat="${a.id}">💬 Use now · ${C.fmtAgent(a.priceUSD,state.country)}</button>
       <button class="btn btn-ghost" data-fav="${a.id}" aria-label="Favorite">${fav?'♥':'♡'}</button>
     </div>
     <h3 style="margin-top:24px;font-size:16px">Reviews</h3>
@@ -354,7 +360,7 @@ function openChat(id){
       <div class="chat-head">
         <div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
         <div style="flex:1;min-width:0"><b>${esc(a.name)}</b>
-          <div style="color:var(--faint);font-size:12.5px">Agent Bazaar Original · ${a.priceUSD?cost+' ◉ / message':'FREE'} · any language</div></div>
+          <div style="color:var(--faint);font-size:12.5px">Agent Bazaar Original · ${cost} ◉ / session · any language</div></div>
         <button class="x-btn" data-close aria-label="Close chat">✕</button>
       </div>
       <div class="chat-log" id="chatLog"></div>
@@ -368,9 +374,10 @@ function openChat(id){
       <div class="cost-line" id="costLine"></div>
     </div>`);
   const log = $('#chatLog');
-  const paintCost = ()=>{ $('#costLine').textContent = a.priceUSD
-    ? `Balance ${state.credits} ◉ · each message ${cost} ◉ · Agent Bazaar Original`
-    : `Free agent · balance ${state.credits} ◉`; };
+  const paintCost = ()=>{ const left = state.sessions[id]||0;
+    $('#costLine').textContent = left>0
+      ? `Session active · ${left} messages left · balance ${state.credits} ◉`
+      : `Balance ${state.credits} ◉ · one session ${cost} ◉ = up to 10 messages`; };
   const addMsg = (who, text, lang)=>{
     const d=document.createElement('div'); d.className='msg '+who;
     d.innerHTML = esc(text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>') +
@@ -386,19 +393,22 @@ function openChat(id){
   const send = (preset)=>{
     const ta = $('#chatText');
     const text = (preset ?? ta.value).trim(); if(!text) return;
-    if (a.priceUSD && state.credits < cost){
+    if (!(state.sessions[id]>0) && state.credits < cost){
       toast('Credits mudinjudhu da — top up pannu ◉'); closeModal(); nav('pricing'); return;
     }
     ta.value='';
     const lang = C.detectLanguage(text);
     addMsg('user', text, lang);
     state.chats[id].push({who:'user',text,lang});
-    if (a.priceUSD){
+    if (!(state.sessions[id]>0)){
       state.credits -= cost;
-      const usd = C.localPrice(a.priceUSD, state.country).usd;
+      state.sessions[id] = 10;
+      const usd = C.localPrice(C.agentBaseUSD(a.priceUSD), state.country).usd;
       state.purchases.push({agentId:a.id, usd, at:Date.now()});
-      syncWallet(); paintCost();
+      toast(`Session started · ${cost} ◉ · 10 messages included`);
     }
+    state.sessions[id] -= 1;
+    syncWallet(); paintCost();
     const typing = addMsg('agent',''); typing.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
     setTimeout(()=>{
       const reply = agentReply(a, text, lang);
@@ -509,7 +519,7 @@ function viewDashboard(){
     ${analyticsHTML()}
     <div class="panel"><h3>Our agents</h3>
       ${SEED.map(a=>`<div class="list-row"><div class="avatar sm" style="background:${a.grad}">${a.icon}</div>
-        <div class="grow"><b>${esc(a.name)}</b><small>Agent Bazaar Original · ${a.priceUSD?C.fmt(a.priceUSD,state.country)+' / use':'FREE'} · ${a.category}</small></div>
+        <div class="grow"><b>${esc(a.name)}</b><small>Agent Bazaar Original · ${C.fmtAgent(a.priceUSD,state.country)} / session · ${a.category}</small></div>
         <button class="btn btn-ghost btn-small" data-open="${a.id}">Open</button></div>`).join('')}
     </div>
     ${footerHTML()}
@@ -523,7 +533,7 @@ function viewPricing(){
   return `<div class="view">
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
-      <p>Pay per use with credits, or subscribe monthly. Prices auto-adjust to ${c.name} — same agent, local price.</p>
+      <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India.</p>
       <p class="mt"><span class="badge demo">DEMO PAYMENT</span> <span style="color:var(--muted);font-size:13.5px">No real money moves in this demo. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
@@ -538,16 +548,16 @@ function viewPricing(){
       </div>`).join('')}
     </div>
     <div class="panel"><h3>Top up credits (demo)</h3>
-      <p>1 credit = $0.01 of agent usage. An agent message costs 7–35 credits in India (₹6–₹29 per use) and 19–99 credits in the USA ($0.19–$0.99 per use). Free agents cost 0 credits.</p>
+      <p>Every agent session costs <b>49–129 credits</b> (₹49–₹129 in India; ${C.fmtAgent(0,'US')}–${C.fmtAgent(0.99,'US')} in the USA). One session includes up to 10 messages. New users get 49 trial credits.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        ${[100,500,1000].map(n=>`<button class="btn btn-ghost" data-topup="${n}">+${n} ◉ · ${C.fmt(n/100,state.country)}</button>`).join('')}
+        ${[100,350,800].map(n=>`<button class="btn btn-ghost" data-topup="${n}">+${n} ◉ · ${C.fmtCredits(n,state.country)}</button>`).join('')}
       </div>
     </div>
     <div class="panel"><h3>Country price table</h3>
-      <p>Same $0.50 agent, local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
-      <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>$0.50 agent</th><th>Plus plan</th></tr></thead>
+      <p>Starter agent session (₹49 in India), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
+      <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Plus plan</th></tr></thead>
       <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
-        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmt(0.5,x.code)}</td><td>${C.fmt(4.99,x.code)}/mo</td></tr>`).join('')}
+        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmtAgent(0,x.code)}</td><td>${C.fmt(9.99,x.code)}/mo</td></tr>`).join('')}
       </tbody></table></div>
     </div>
     ${footerHTML()}
@@ -635,7 +645,7 @@ function bindDynamic(root){
   root.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
-    if(!p.priceUSD){ state.plan='free'; save(); toast('Free plan active'); render(); return; }
+    if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
     openCheckout(p.name+' plan — monthly', p.priceUSD, ()=>{
       state.plan=p.id; state.credits+=p.credits; save(); syncWallet();
       toast(`🎉 ${p.name} active (demo) · +${p.credits} ◉`); render();
@@ -643,15 +653,16 @@ function bindDynamic(root){
   });
   root.querySelectorAll('[data-bundle]').forEach(b=>b.onclick=()=>{
     const pack=BUNDLES.find(x=>x.id===b.dataset.bundle); if(!pack) return;
-    openCheckout(pack.name+' — bundle', pack.priceUSD, ()=>{
-      const credits = pack.agents.reduce((s,id)=>s+C.creditsFor(agentById(id).priceUSD,state.country)*10,0);
+    const packCredits = C.bundleCredits(pack.agents.map(id=>agentById(id).priceUSD));
+    openCheckout(pack.name+' — bundle', C.creditPackUSD(packCredits), ()=>{
+      const credits = packCredits;
       state.credits += credits; save(); syncWallet();
       toast(`🧺 ${pack.name} active (demo) · +${credits} ◉ for pack agents`); render();
     });
   });
   root.querySelectorAll('[data-topup]').forEach(b=>b.onclick=()=>{
     const n=parseInt(b.dataset.topup);
-    openCheckout(n+' credits top-up', n/100, ()=>{
+    openCheckout(n+' credits top-up', C.creditPackUSD(n), ()=>{
       state.credits+=n; save(); syncWallet(); toast(`+${n} ◉ added (demo)`); render();
     });
   });
@@ -681,11 +692,11 @@ function bindDynamic(root){
   };
   document.querySelectorAll('.topbar [data-nav], .bottomnav [data-nav], .railnav [data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
   $('#walletChip').onclick=()=>nav('pricing');
-  const tick = '42 platform-owned agents ✦ All languages ✦ Tanglish welcome ✦ Fair price every country ✦ 3 free agents ✦ ';
+  const tick = '42 platform-owned agents ✦ Sessions from ₹49 ✦ 49 free trial credits ✦ All languages ✦ Tanglish welcome ✦ ';
   const tt = document.getElementById('tickerTrack');
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
   }
 })();

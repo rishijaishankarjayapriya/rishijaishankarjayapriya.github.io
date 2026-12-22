@@ -59,16 +59,34 @@
   }
 
   var PLANS = [
-    { id:'free',  name:'Free',  priceUSD:0,    credits:20,   perks:['20 credits / month','All free agents','Community support'] },
-    { id:'plus',  name:'Plus',  priceUSD:4.99, credits:500,  perks:['500 credits / month','All paid agents','Priority speed','No ads'] },
-    { id:'pro',   name:'Pro',   priceUSD:11.99,credits:2000, perks:['2,000 credits / month','All agents + early access','Early access to new agents','Priority support'] }
+    { id:'free',  name:'Free Trial', priceUSD:0, credits:49, perks:['49 trial credits','One starter agent session','Preview every agent free','Community support'] },
+    { id:'plus',  name:'Plus',  priceUSD:9.99, credits:350, perks:['350 credits / month','About 3–7 agent sessions','All 42 agents','Priority speed'] },
+    { id:'pro',   name:'Pro',   priceUSD:19.99,credits:800, perks:['800 credits / month','About 7–16 agent sessions','All agents + early access','Priority support'] }
   ];
   function plan(id){ return PLANS.find(function(p){return p.id===id;}) || PLANS[0]; }
 
-  /* Credits: 1 credit = $0.01 of agent usage value. Per-use cost in credits from USD price. */
-  function creditsFor(priceUSD, code){
-    return Math.max(1, Math.round(localPrice(priceUSD, code).usd * 100));
+  /* One-time use = one agent session (up to 10 messages).
+     Minimum India price is ₹49. Credits are universal: 1 credit = ₹1 in India,
+     so an agent costs the same credits in every country; cash price is tiered. */
+  var MIN_INDIA_PRICE = 49;
+  function creditsFor(priceUSD){
+    var tier = Math.max(0, Math.round(((priceUSD || 0) - 0.19) / 0.10));
+    return Math.min(129, MIN_INDIA_PRICE + tier * 10);
   }
+  function agentBaseUSD(priceUSD){ return creditsFor(priceUSD) / 29.4; }
+  function fmtAgent(priceUSD, code){
+    if ((code || 'IN') === 'IN') return '₹' + creditsFor(priceUSD);
+    return fmt(agentBaseUSD(priceUSD), code);
+  }
+  function bundleCredits(priceUSDList){
+    var separate = priceUSDList.reduce(function(sum,x){ return sum + creditsFor(x); }, 0);
+    return Math.max(149, Math.round(separate * 0.70 / 10) * 10 - 1);
+  }
+  function fmtCredits(credits, code){
+    if ((code || 'IN') === 'IN') return '₹' + credits;
+    return fmt(credits / 29.4, code);
+  }
+  function creditPackUSD(credits){ return credits / 29.4; }
 
   /* Language detection: script ranges + Tanglish (Tamil written in Latin letters) heuristics */
   var TANGLISH = /\b(da|daa|bro|enna|epdi|eppadi|venum|vendum|illa|illai|aama|aamaa|pannu|panna|pandren|panniten|sollu|sollunga|romba|konjam|nalla|super|spr|paaru|vaanga|poonga|seiyya|mudiyum|theriyum|naan|neenga|avanga|idhu|adhu|eppo|enga|yaaru|evlo|kasu|velai|saapadu|kadai|namma|ungal|enakku|unakku|puriyudhu|ketta|paatha|vandhu|poidu|irukku|irukken|dhaan|thaan|mattum|kuda|apram|aprarn|iniki|naalaiku|nethu)\b/i;
@@ -134,7 +152,8 @@
   return {
     CREATOR_SHARE:CREATOR_SHARE, PLATFORM_SHARE:PLATFORM_SHARE,
     COUNTRIES:COUNTRIES, country:country, localPrice:localPrice, fmt:fmt,
-    split:split, PLANS:PLANS, plan:plan, creditsFor:creditsFor,
+    split:split, PLANS:PLANS, plan:plan, creditsFor:creditsFor, MIN_INDIA_PRICE:MIN_INDIA_PRICE,
+    agentBaseUSD:agentBaseUSD, fmtAgent:fmtAgent, bundleCredits:bundleCredits, fmtCredits:fmtCredits, creditPackUSD:creditPackUSD,
     detectLanguage:detectLanguage, LANGUAGES:LANGUAGES, CATEGORIES:CATEGORIES,
     searchAgents:searchAgents, avgRating:avgRating, projectEarnings:projectEarnings
   };

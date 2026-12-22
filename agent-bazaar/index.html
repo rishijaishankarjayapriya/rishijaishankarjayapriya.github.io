@@ -9,13 +9,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=6">
 <meta property="og:title" content="Agent Bazaar — Powerful AI agents. One simple subscription.">
 <meta property="og:description" content="Platform-owned AI agents in every language. Pay per use or subscribe — fair price in every country.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="styles.css">
+<style id="critical-v6">
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0}
+.railnav{display:none!important}
+@media(min-width:1024px){.railnav{display:flex!important}.bottomnav{display:none!important}}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.05;white-space:nowrap}
+.brand-text small{display:block}
+.top-actions{display:flex;gap:8px;min-width:0}
+@media(max-width:700px){.top-actions{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pill-select{min-width:0}.pill-select select{width:100%;min-width:0}}
+</style>
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -46,7 +58,7 @@
       <select id="countrySelect" aria-label="Country pricing"></select>
     </label>
     <button class="wallet-chip" id="walletChip" data-nav="pricing" title="Your credits">
-      <span class="coin" aria-hidden="true">◉</span><span id="walletCredits">20</span>
+      <span class="coin" aria-hidden="true">◉</span><span id="walletCredits">49</span>
     </button>
   </div>
 </header>
@@ -64,7 +76,7 @@
 <div id="modalRoot"></div>
 <div id="toastRoot" aria-live="polite"></div>
 
-<script src="core.js"></script>
-<script src="app.js"></script>
+<script src="core.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

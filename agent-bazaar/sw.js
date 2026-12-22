@@ -1,5 +1,5 @@
-const CACHE = 'agent-bazaar-v5';
-const ASSETS = ['./', 'index.html', 'styles.css', 'core.js', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+const CACHE = 'agent-bazaar-v6';
+const ASSETS = ['./?v=6','index.html?v=6','styles.css?v=6','core.js?v=6','app.js?v=6','manifest.webmanifest?v=6','icon.svg?v=6'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -10,11 +10,19 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+  const url = new URL(e.request.url);
+  const networkFirst = e.request.mode === 'navigate' || /\.(?:html|css|js)$/.test(url.pathname);
+  if (networkFirst) {
+    e.respondWith(fetch(e.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match('index.html')))
-  );
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=6'))));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(e.request, copy));
+    return res;
+  })));
 });
