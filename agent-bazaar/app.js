@@ -534,7 +534,7 @@ function viewPricing(){
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
       <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
-      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. Access only after Rishi/Admin approves in FamPay. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
+      <p class="mt"><span class="badge demo">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. FamApp email auto-verification checks exact unique amount + UTR about every 5 minutes; access code is emailed on match. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
       ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
@@ -554,11 +554,11 @@ function viewPricing(){
       </div>
     </div>
     <div class="panel"><h3>Payment requests</h3>
-      ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ₹${r.amountINR} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='pending'?'⏳ Pending Verification — no access yet':r.status==='approved'?'✅ Approved — access unlocked':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent('Agent Bazaar payment verification\nItem: '+r.title+'\nAmount: ₹'+r.amountINR+'\nEmail: '+r.email+'\nUTR: '+r.utr+'\nFamPay-la check panni approve pannunga')}">WhatsApp notify Rishi</a>${r.status==='pending'?`<button class="btn btn-primary btn-small" data-payapprove="${r.id}">Admin approve (FamPay checked)</button><button class="btn btn-ghost btn-small" data-payreject="${r.id}">Reject</button>`:''}${r.status==='approved'?`<button class="btn btn-ghost btn-small" data-payrevoke="${r.id}">Admin revoke / report mismatch</button>`:''}</div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
-      <p style="color:var(--faint);font-size:12.5px">Pending Verification: no credits/plan until Rishi/Admin checks FamPay and approves. Admin can approve, reject or revoke. This device panel is for the local pilot; backend sync comes later.</p>
+      ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ${C.fmtPaise(r.amountPaise||r.amountINR*100)} · Order ${esc(r.orderId||r.id)} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='pending'?'⏳ Pending Verification — no access yet':r.status==='approved'?'✅ Approved — access unlocked':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a>${r.status==='pending'?`<button class="btn btn-primary btn-small" data-payapprove="${r.id}">Admin approve (FamPay checked)</button><button class="btn btn-ghost btn-small" data-payreject="${r.id}">Reject</button>`:''}${r.status==='approved'?`<button class="btn btn-ghost btn-small" data-payrevoke="${r.id}">Admin revoke / report mismatch</button>`:''}</div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
+      <p style="color:var(--faint);font-size:12.5px">Pending Verification: no credits/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
     </div>
-    <div class="panel"><h3>Country price table</h3>
+    <div class="panel"><h3>Access code</h3><p>After FamApp email verification, access code un email-ku varum. Inga paste pannu.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
       <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
       <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Premium session</th><th>Plus plan</th><th>Pro plan</th></tr></thead>
       <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
@@ -575,28 +575,36 @@ function applyEntitlement(meta){
   else if(meta.type==='credits'){ state.credits+=meta.credits; toast(`+${meta.credits} ◉ added`); }
   save(); syncWallet(); render();
 }
+
+function pendingOrderText(r){return 'PAYVERIFY\nAPP: agent-bazaar\nORDER_ID: '+(r.orderId||r.id)+'\nITEM: '+r.title+'\nAMOUNT_PAISE: '+(r.amountPaise||r.amountINR*100)+'\nEMAIL: '+r.email+'\nUTR: '+r.utr;}
+async function shaHex(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(x).trim().toLowerCase()));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');}
+function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0));}
+async function redeemAccessCode(code){try{const [body,sig]=String(code||'').trim().split('.');if(!body||!sig)throw 0;const key=await crypto.subtle.importKey('jwk',C.PAYMENT.accessPublicKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(body));if(!ok)throw 0;const payload=JSON.parse(new TextDecoder().decode(b64uBytes(body)));if(payload.app!=='agent-bazaar'||payload.exp*1000<Date.now())throw 0;const r=state.paymentRequests.find(x=>(x.orderId||x.id)===payload.orderId&&x.status==='pending');if(!r)throw 0;if(payload.amountPaise!==(r.amountPaise||r.amountINR*100)||payload.emailHash!==await shaHex(r.email)||payload.utrHash!==await shaHex(r.utr))throw 0;if(state.paymentRequests.some(x=>x.utr===r.utr&&x.status==='approved'))throw 0;r.status='approved';r.approvedBy='FamApp email auto-verification';save();applyEntitlement(r.meta);toast('✅ Access code verified — unlocked');}catch(e){toast('Invalid / mismatched access code');}}
 function openCheckout(title, amountUSD, onDone, meta){
   const local = C.fmtUSDValue(amountUSD, state.country);
   const amountINR = Math.max(49, Math.round(amountUSD * 84));
-  const intent = C.upiIntent(amountINR, 'Agent Bazaar - '+title);
+  const orderId='AB-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
+  const amountPaise=C.uniquePayablePaise(amountINR,1+Math.floor(Math.random()*99));
+  const payable=(amountPaise/100).toFixed(2);
+  const intent = C.upiIntent(payable, 'Agent Bazaar - '+title+' '+orderId);
   openModal(`
     <div class="modal-head"><div class="grow"><h2>${esc(title)}</h2>
-      <p class="sub"><span class="badge demo">MANUAL UPI VERIFICATION</span> Pay first, submit UTR. No access yet — Pending Verification until Rishi/Admin checks FamPay and approves.</p></div>
+      <p class="sub"><span class="badge demo">FAMAPP EMAIL AUTO-VERIFY</span> Pay exact unique amount, submit UTR + email order record. Access code emailed only on exact FamApp amount + UTR match.</p></div>
       <button class="x-btn" data-close aria-label="Close">✕</button></div>
     <div class="mt">
       <div class="kv"><span>Total (${C.country(state.country).name})</span><b>${local}</b></div>
-      <div class="kv"><span>UPI amount</span><b>₹${amountINR.toLocaleString('en-IN')}</b></div>
+      <div class="kv"><span>Exact unique UPI amount</span><b>${C.fmtPaise(amountPaise)}</b></div><div class="kv"><span>Order ID</span><b>${orderId}</b></div>
       <div class="kv"><span>UPI ID</span><b>${C.PAYMENT.manualUpiId}</b></div>
       <div class="kv"><span>Goes to</span><b>Agent Bazaar (100%)</b></div>
       <div class="kv"><span>Licence</span><b>Use only · no export / clone</b></div>
     </div>
-    <div class="center mt"><div id="upiQr" aria-label="UPI QR code for ₹${amountINR}"></div><p style="color:var(--muted);font-size:13px">Scan QR — exact amount ₹${amountINR.toLocaleString('en-IN')} prefilled</p></div>
-    <a class="btn btn-primary btn-block mt" href="${intent}">Pay ₹${amountINR.toLocaleString('en-IN')} in UPI app</a>
+    <div class="center mt"><div id="upiQr" aria-label="UPI QR code for ${C.fmtPaise(amountPaise)}"></div><p style="color:var(--muted);font-size:13px">Scan QR — exact unique amount ${C.fmtPaise(amountPaise)} prefilled. Amount maathadha.</p></div>
+    <a class="btn btn-primary btn-block mt" href="${intent}">Pay ${C.fmtPaise(amountPaise)} in UPI app</a>
     <button class="btn btn-ghost btn-block mt" id="copyUpiBtn" type="button">Copy UPI ID</button>
     <label style="display:block;margin-top:14px">Your email<input class="field" id="payEmail" type="email" placeholder="you@example.com" style="width:100%"></label>
     <label style="display:block;margin-top:10px">UTR / transaction ID<input class="field" id="payUtr" placeholder="12-digit UTR" style="width:100%"></label>
     <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">Submit UTR for verification</button>
-    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">UTR submission does NOT unlock access. Rishi/Admin checks FamPay first, then approves. WhatsApp notify link is shown after submission.</p>
+    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">UTR submission does NOT unlock access. Send the email order record next; FamApp alert exact amount + UTR match aana access code email varum.</p>
   `);
   try{ const qr=qrcode(0,'M'); qr.addData(intent); qr.make(); $('#upiQr').innerHTML=qr.createSvgTag({cellSize:5,margin:12,scalable:true}); const svg=$('#upiQr svg'); if(svg){svg.style.width='220px';svg.style.height='220px';svg.style.background='#fff';svg.style.borderRadius='16px';} }catch(e){ $('#upiQr').innerHTML='<img alt="UPI QR" width="220" height="220" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(intent)+'">'; }
   $('#copyUpiBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText(C.PAYMENT.manualUpiId); toast('UPI ID copied'); }catch(e){ toast(C.PAYMENT.manualUpiId); } };
@@ -605,9 +613,9 @@ function openCheckout(title, amountUSD, onDone, meta){
     if(!C.validEmail(email)) return toast('Correct email enter pannu da');
     if(!C.validUTR(utr)) return toast('Correct UTR enter pannu da');
     if(state.paymentRequests.some(r=>r.utr.toLowerCase()===utr.toLowerCase() && (r.status==='approved'||r.status==='pending'))) return toast('This UTR was already used');
-    const req={id:'pay-'+Date.now(),title,amountINR,local,email,utr,status:'pending',meta:meta||null,at:new Date().toISOString(),verification:'Pending Verification — Rishi/Admin must check FamPay before approval'};
+    const req={id:'pay-'+Date.now(),orderId,title,amountINR,amountPaise,local,email,utr,status:'pending',meta:meta||null,at:new Date().toISOString(),verification:'Pending FamApp email auto-verification — exact unique amount + UTR'};
     state.paymentRequests.unshift(req); save();
-    openModal(`<div class="panel" style="text-align:center"><h3>⏳ Pending Verification</h3><p>UTR submitted. <b>Access innum unlock aagala.</b><br>Rishi FamPay-la ₹${amountINR} / UTR ${esc(utr)} check panni approve panna dhaan access varum.</p><p>${esc(email)}</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent('Agent Bazaar payment verification\nItem: '+title+'\nAmount: ₹'+amountINR+'\nEmail: '+email+'\nUTR: '+utr+'\nFamPay-la check panni approve pannunga')}">WhatsApp notify Rishi</a><button class="btn btn-ghost btn-block mt" onclick="document.querySelector('#modalRoot').innerHTML=''">Close</button></div>`);
+    openModal(`<div class="panel" style="text-align:center"><h3>⏳ Pending Verification</h3><p>UTR submitted. <b>Access innum unlock aagala.</b><br>Email order record anuppu. FamApp alert-la ${C.fmtPaise(amountPaise)} + UTR exact match aana access code email varum.</p><p>${esc(email)}</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+orderId)}&body=${encodeURIComponent(pendingOrderText(req))}">Email order record (required)</a><a class="btn btn-ghost btn-block mt" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(req))}">WhatsApp backup record</a><button class="btn btn-ghost btn-block mt" onclick="document.querySelector('#modalRoot').innerHTML=''">Close</button></div>`);
     toast('⏳ Pending Verification — approval-ku wait pannu');
   };
 }
@@ -669,6 +677,7 @@ function bindDynamic(root){
     el.onkeydown=e=>{ if(e.key==='Enter') openAgent(el.dataset.open); };
   });
   root.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
+  const rb=root.querySelector('#redeemAccessBtn'); if(rb)rb.onclick=()=>redeemAccessCode(root.querySelector('#accessCodeIn').value);
   root.querySelectorAll('[data-payapprove]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payapprove); if(r&&r.status==='pending'){ r.status='approved'; r.approvedBy='Rishi/Admin'; save(); applyEntitlement(r.meta); syncWallet(); render(); toast('✅ Payment approved — access unlocked'); }});
   root.querySelectorAll('[data-payreject]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payreject); if(r&&r.status==='pending'){ r.status='rejected'; save(); render(); toast('❌ Payment rejected — no access'); }});
   root.querySelectorAll('[data-payrevoke]').forEach(b=>b.onclick=()=>{ const r=state.paymentRequests.find(x=>x.id===b.dataset.payrevoke); if(r&&r.status==='approved'){ r.status='revoked'; if(r.meta&&r.meta.type==='credits') state.credits=Math.max(0,state.credits-r.meta.credits); if(r.meta&&r.meta.type==='plan'){ const p=C.plan(r.meta.planId); state.credits=Math.max(0,state.credits-p.credits); state.plan='starter'; } save(); syncWallet(); render(); toast('🔒 Access revoked — payment mismatch'); }});
@@ -726,6 +735,6 @@ function bindDynamic(root){
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=10').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=11').catch(()=>{});
   }
 })();

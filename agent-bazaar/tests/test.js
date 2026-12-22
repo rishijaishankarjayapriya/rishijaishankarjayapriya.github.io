@@ -128,14 +128,16 @@ eq('checkout USD value IN Plus', C.fmtUSDValue(C.planUSD('plus','IN'),'IN'), 'â‚
 eq('checkout USD value US topup', C.fmtUSDValue(C.creditPackUSD(350,'US'),'US'), '$34.99');
 ok('cards use session pricing', app.includes('C.fmtAgent(a.priceUSD, state.country)'));
 ok('checkout country-adjusted', app.includes('C.fmtUSDValue(amountUSD, state.country)') && app.includes("C.planUSD(p.id, state.country)"));
-ok('v10 cache bust', html.includes('styles.css?v=10') && html.includes('app.js?v=10') && html.includes('core.js?v=10') && app.includes('sw.js?v=10'));
+ok('v11 cache bust', html.includes('styles.css?v=11') && html.includes('app.js?v=11') && html.includes('core.js?v=11') && app.includes('sw.js?v=11'));
 ok('mobile rail hidden critical', html.includes('.railnav{display:none!important}'));
 ok('session pricing copy', app.includes('up to 10 messages') && app.includes('49 trial credits'));
 ok('manual UPI id', C.PAYMENT.manualUpiId==='9047070597@fam' && app.includes('Copy UPI ID'));
 ok('upi intent amount', C.upiIntent(294,'Plus').includes('pa=9047070597%40fam') && C.upiIntent(294,'Plus').includes('am=294'));
 ok('email utr validation', C.validEmail('a@b.com') && !C.validEmail('bad') && C.validUTR('123456789012') && !C.validUTR('x'));
 ok('utr pending verification', app.includes('Pending Verification') && app.includes("status:'pending'") && app.includes('data-payapprove') && app.includes('data-payreject') && app.includes('data-payrevoke') && app.includes('wa.me/919047070597') && !app.includes('access auto-unlocked'));
-ok('dynamic upi qr', app.includes('upiQr') && app.includes('qr.addData(intent)') && app.includes('exact amount'));
+ok('dynamic upi qr', app.includes('upiQr') && app.includes('qr.addData(intent)') && app.includes('exact unique amount'));
+ok('famapp auto verify', C.uniquePayablePaise(49,37)===4937 && C.fmtPaise(4937)==='â‚¹49.37' && app.includes('PAYVERIFY') && app.includes('accessCodeIn') && app.includes('redeemAccessCode') && app.includes('Email order record'));
+ok('utr 12 digit only', !C.validUTR('12345') && !C.validUTR('abcdefghijkl'));
 ok('no razorpay', !/razorpay/i.test(app) && !/razorpay/i.test(fs.readFileSync(path.join(root,'core.js'),'utf8')));
 ok('no creator-earnings claim', !app.includes('70%'));
 ok('idea agreement checkbox', app.includes('fAgree'));

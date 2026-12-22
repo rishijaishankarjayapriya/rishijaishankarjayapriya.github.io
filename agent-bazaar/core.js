@@ -188,7 +188,7 @@
   }
 
   var PAYMENT = {
-    manualUpiId: '9047070597@fam', payeeName: 'Rishi Jaishankar Jayapriya'
+    manualUpiId: '9047070597@fam', payeeName: 'Rishi Jaishankar Jayapriya', verifyEmail:'rishijayapriya@gmail.com', accessPublicKey:{"kty": "EC", "x": "2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA", "y": "dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc", "crv": "P-256"}
   };
   function upiIntent(amountINR, note){
     var am = Math.max(1, Math.round(Number(amountINR)||0));
@@ -197,10 +197,12 @@
       '&cu=INR&tn=' + encodeURIComponent(note || 'Agent Bazaar');
   }
   function validEmail(x){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(x||'').trim()); }
-  function validUTR(x){ return /^[A-Za-z0-9]{6,30}$/.test(String(x||'').trim()); }
+  function validUTR(x){ return /^[0-9]{12}$/.test(String(x||'').trim()); }
+  function uniquePayablePaise(baseINR,paise){return Math.round(baseINR)*100+Math.max(1,Math.min(99,paise||1));}
+  function fmtPaise(p){return '₹'+(p/100).toFixed(2);}
 
   return {
-    PAYMENT:PAYMENT, upiIntent:upiIntent, validEmail:validEmail, validUTR:validUTR,
+    PAYMENT:PAYMENT, upiIntent:upiIntent, validEmail:validEmail, validUTR:validUTR, uniquePayablePaise:uniquePayablePaise, fmtPaise:fmtPaise,
     CREATOR_SHARE:CREATOR_SHARE, PLATFORM_SHARE:PLATFORM_SHARE,
     COUNTRIES:COUNTRIES, country:country, localPrice:localPrice, fmt:fmt,
     split:split, PLANS:PLANS, plan:plan, creditsFor:creditsFor, MIN_INDIA_PRICE:MIN_INDIA_PRICE,
