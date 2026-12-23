@@ -734,7 +734,7 @@ function renderStats(){
  const a=localStorage.getItem('jm_ats');$('st-ats').textContent=a?a+'%':'—';
 }
 $('t-date').value=new Date().toISOString().slice(0,10);
-renderJobs();renderStats();renderUser();/* No login wall: opens straight into the tools. Login is only for buying a plan. */
+renderJobs();renderStats();renderUser();/* Mandatory login gate applies before opening. */
 function genEmail(){
  const n=$('e-name').value.trim()||'Your Name',c=$('e-company').value.trim()||'your company',r=$('e-role').value.trim()||'the open role',
  sk=$('e-skills').value.trim(),ach=$('e-ach').value.trim(),ph=$('e-phone').value.trim(),lk=$('e-link').value.trim();

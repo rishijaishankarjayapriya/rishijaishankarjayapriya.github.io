@@ -210,7 +210,7 @@ try{
 <header><div class="brand"><div class="logo"><img src="https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg" alt="Virelion Technologies logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block"></div><div><b>Virelion Technologies</b><br><small>Salem · Online + Offline</small></div></div><button class="pill" id="roleBtn" onclick="go('idcards')">Student</button></header>
 
 <section id="home" class="view on">
-<div class="hero"><div class="eyebrow">Learn · Build · Launch</div><h1>Your career,<br><em>royally built.</em></h1><p class="muted">Courses, batches, attendance, projects, internships, jobs and certificates — everything in one place.</p><div class="row"><button class="btn" onclick="go('learn')">▶ Explore courses — first lesson FREE</button><button class="btn btn2" onclick="go('admission')">Admission enquiry</button></div><p class="muted small" style="margin-top:10px"><strong>Log in</strong> to view courses. Login is only needed to buy a course / get a certificate. Fees are discussed personally for your course — no fixed price list.</p></div>
+<div class="hero"><div class="eyebrow">Learn · Build · Launch</div><h1>Your career,<br><em>royally built.</em></h1><p class="muted">Courses, batches, attendance, projects, internships, jobs and certificates — everything in one place.</p><div class="row"><button class="btn" onclick="go('learn')">▶ Explore courses — first lesson FREE</button><button class="btn btn2" onclick="go('admission')">Admission enquiry</button></div><p class="muted small" style="margin-top:10px"><strong>Login is required</strong> to use this app — sign in with Google or email to view courses, buy a course and get a certificate. Fees are discussed personally for your course — no fixed price list.</p></div>
 
 <div class="grid3"><div class="card stat"><b>24</b><br><small>Courses</small></div><div class="card stat"><b>2</b><br><small>Modes</small></div><div class="card stat"><b>9–8</b><br><small>Open daily</small></div></div>
 <div class="card"><div class="row between"><div><small class="muted">Your progress</small><h3 id="dashName">Welcome 👋</h3></div><span class="tag" id="dashCourse">Generative AI</span></div><div class="progress"><i id="progBar" style="width:0%"></i></div><p class="muted small"><span id="progText">0</span>% completed · Attendance <b id="attText">—</b> · Your progress will appear here once class starts</p></div>
@@ -219,7 +219,7 @@ try{
 </section>
 
 <section id="learn" class="view"><h1>Learn</h1><p class="muted">24 courses · Online anywhere + Offline Salem · Certificate on completion · Fees discussed personally.</p><input class="field" id="search" placeholder="Search Python, AI, Java..." oninput="renderCourses()"><div class="row" id="cats"></div><div id="courses"></div>
-<div class="card" id="recordedCard"><h2>🎬 Online Recorded Courses by Muse</h2><p class="muted small">10 recorded courses · each 2–3 hours curriculum · English audio/subtitles/transcript in player. <b>Honest note:</b> full 2–3h rendered videos are in production — in-app player currently plays AI-presenter demo lesson segments with full curriculum, transcript, notes & quiz. First lesson of every course is FREE preview. <b>🔒 Watch in app only — course videos are NEVER downloadable.</b> Certificate: complete all lessons + pass the assessment (quiz) and your certificate will be generated and sent to your registered email.</p><input class="field" type="search" placeholder="🔍 Search recorded courses…" aria-label="Search recorded courses" oninput="var n=window.tcsFilter?tcsFilter(this,'#recorded article'):1;var e=document.getElementById('recEmpty');if(e)e.style.display=n?'none':'block'"><p class="muted" id="recEmpty" style="display:none">🔍 No recorded course matches that search. Try another name.</p><div id="recorded"></div></div>
+<div class="card" id="recordedCard"><h2>🎬 Online Recorded Courses by Muse</h2><p class="muted small">10 recorded courses · each 2–3 hours curriculum · English visual video lessons with on-screen coding, explanation, subtitles and transcript in player. <b>Honest note:</b> full 2–3h rendered videos are in production — in-app player currently plays AI-presenter demo lesson segments with full curriculum, transcript, notes & quiz. First lesson of every course is FREE preview. <b>🔒 Watch in app only — course videos are NEVER downloadable.</b> Certificate: complete all lessons + pass the assessment (quiz) and your certificate will be generated and sent to your registered email.</p><input class="field" type="search" placeholder="🔍 Search recorded courses…" aria-label="Search recorded courses" oninput="var n=window.tcsFilter?tcsFilter(this,'#recorded article'):1;var e=document.getElementById('recEmpty');if(e)e.style.display=n?'none':'block'"><p class="muted" id="recEmpty" style="display:none">🔍 No recorded course matches that search. Try another name.</p><div id="recorded"></div></div>
 <div class="card hidden" id="coursePayCard"><h2>💳 UPI + FamApp email auto-verify</h2><p class="muted small"><b>Pending Verification:</b> pay the exact unique amount, then submit your email + UTR. When the FamApp alert matches the exact amount + UTR, your access code will arrive by email.</p><div id="coursePayBody"></div></div>
 <div class="card" id="accessCodeCard"><h2>🔑 Access code</h2><p class="muted small">After payment verification, your access code will arrive at your registered email. Paste the code here to unlock the course — no need to click Buy again.</p><input class="field" id="accessCodeIn" placeholder="Paste emailed access code" autocomplete="off"><button class="btn" onclick="redeemAccessCode()">Unlock course with access code</button></div>
 <div class="card hidden" id="playerCard" oncontextmenu="return false" ondragstart="return false" style="user-select:none;-webkit-user-select:none"><div class="row between"><h2 id="plTitle">Lesson player</h2><button class="chip" onclick="closePlayer()">✕ Close</button></div>
@@ -366,7 +366,7 @@ window.downloadStudentId=function(){if(!S.myId.photo){toast('📸 Photo is manda
 window.downloadPersonId=function(i){let t=TEAM[i];cardCanvas(i===0?'ceo':'staff',t[0],t[1],i===0?'VIR-CEO-001':'VIR-STAFF-2026-'+String(100+i),t[2],'Virelion Technologies, Salem')};
 /* portal */
 let portal={mode:'student',who:'',email:''};try{portal=JSON.parse(localStorage.getItem('tcs-portal')||'{"mode":"student","who":"","email":""}')}catch(e){}
-const CEO_EMAILS=['rishijaishankarjayapriya@gmail.com','vireliontechnologies@gmail.com'];
+const CEO_EMAILS=['rishijaishankarjayapriya@gmail.com','vireliontechnologies@gmail.com','rishuapp.official@gmail.com','rishijayapriya@gmail.com'];
 const STAFF_PUBLIC_KEY={kty:'EC',x:'xsOWeG5t1ZnckupAUyF2yBKfEdcggyI08TiX_mFq1a8',y:'PpJo3RfFyB66N-YEI6j1h6h-ioF-SyTKZ9Dm88nEJWQ',crv:'P-256'};
 const STAFF_PASSWORD_SALT='tcs-staff-password-v2-2026';
 const STAFF_PASSWORD_HASH='c6a2d65cd88b8bbaf668c7db90b390c97d4d1b82809e288b10ee59bfc87e00a4';
@@ -556,7 +556,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am Virelion AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=english4').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix1').catch(()=>{});
 
 /* Virelion AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -1215,4 +1215,112 @@ setTimeout(check,1800);
 })();
 </script>
 <!--/tcs-login-visible-->
+
+<!-- virelion-azfix1 -->
+<style id="virelion-azfix1-css">
+/* bottom nav removed — left drawer only */
+#nav,.nav[aria-label="Royal Crown Dock"]{display:none!important}
+.app{padding-bottom:110px!important}
+header{flex-wrap:wrap}
+header .brand{min-width:0;flex:1 1 auto}
+header .brand b{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+header .brand small{white-space:normal}
+#roleBtn{flex:0 0 auto;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:430px){header .brand b{font-size:.92rem}.logo{width:42px;height:42px;flex:0 0 42px}}
+/* floating Admission must not cover content/forms */
+#tcs-quick-add{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+body:has(.drawerWrap.open) #tcs-quick-add,body:has(.aiPanel.open) #tcs-quick-add,body:has(#tcs-profile-menu.open) #tcs-quick-add{display:none!important}
+.aiFab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+.aiPanel{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+/* visual code lesson stage */
+#codeStage{display:none;margin-top:12px;background:#0b1020;border:1px solid #2dd4bf55;border-radius:18px;overflow:hidden;text-align:left}
+#codeStage.on{display:block}
+#codeStage .csHead{display:flex;justify-content:space-between;padding:10px 14px;background:#111a30;color:#f2c66d;font-weight:900;font-size:.82rem}
+#codeStage pre{margin:0;padding:14px;color:#a7f3d0;font:600 .86rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:150px}
+#codeStage .csLine{opacity:.25;transition:opacity .4s}
+#codeStage .csLine.on{opacity:1}
+#codeStage .csExplain{padding:12px 14px;background:#fffaf0;color:#3d1226;font-weight:700;line-height:1.5}
+.stage{min-height:150px!important}
+.presenter{font-size:2.6rem!important}
+</style>
+<script id="virelion-azfix1-js">
+(function(){
+/* ---- Staff identity by login email: no asking again inside ---- */
+var STAFF_BY_EMAIL={'gobikakt24@gmail.com':'Gobika K'};
+var CEO_BY_EMAIL={'rishijaishankarjayapriya@gmail.com':1,'vireliontechnologies@gmail.com':1,'rishuapp.official@gmail.com':1,'rishijayapriya@gmail.com':1};
+function email(){var u=window.tcsUser;if(u&&u.email)return String(u.email).toLowerCase();
+ try{var pr=JSON.parse(localStorage.getItem('tcs_profile_tcsapp')||'null');if(pr&&pr.email)return String(pr.email).toLowerCase()}catch(e){}
+ try{var ss=JSON.parse(localStorage.getItem('tcs-session')||'null');if(ss&&ss.email)return String(ss.email).toLowerCase()}catch(e){}return ''}
+function applyIdentity(){
+ var em=email();if(!em)return;
+ if(CEO_BY_EMAIL[em]){try{localStorage.setItem('tcs-portal',JSON.stringify({mode:'ceo',who:'Rishi',email:em,account:em}))}catch(e){}
+  if(window.portalMode)portalMode('ceo');}
+ else if(STAFF_BY_EMAIL[em]){var who=STAFF_BY_EMAIL[em];
+  if(window.__tcsStaffPortalSet)__tcsStaffPortalSet(who,em);
+  else try{localStorage.setItem('tcs-portal',JSON.stringify({mode:'staff',who:who,email:em,account:em}))}catch(e){}}
+ else return;
+ /* show that person's ID card at top of portal dashboard */
+ var tries=0;var iv=setInterval(function(){tries++;var d=document.getElementById('portalDash');if(!d||document.getElementById('myStaffId'))return;
+  var wrap=document.getElementById(CEO_BY_EMAIL[em]?'ceoIdWrap':'staffIdWrap');
+  var html='';
+  if(CEO_BY_EMAIL[em]&&wrap)html=wrap.innerHTML;
+  else if(wrap){var cards=wrap.querySelectorAll('.idCard');for(var i=0;i<cards.length;i++){if(cards[i].textContent.indexOf(STAFF_BY_EMAIL[em])>-1){html=cards[i].outerHTML;break}}}
+  if(html&&d){var div=document.createElement('div');div.id='myStaffId';div.innerHTML='<h3>🪪 My ID Card</h3>'+html;d.insertBefore(div,d.firstChild);clearInterval(iv)}if(tries>12)clearInterval(iv)},700);
+}
+document.addEventListener('tcs-login',function(){setTimeout(applyIdentity,300)});
+setTimeout(applyIdentity,1200);setTimeout(applyIdentity,3000);
+
+/* ---- Visual video lesson: on-screen coding + explanation ---- */
+var CODE={
+genai:['prompt = "Explain RAG in simple words"','answer = llm.generate(prompt)','print(answer)  # AI reply appears here'],
+prompt:['role = "You are a career coach"','task = "Write a 3-line resume summary"','prompt = role + "\\n" + task','print(prompt)'],
+python:['name = "Rishi"','for day in range(1, 4):','    print(name, "Day", day)','# Output: Rishi Day 1 ...'],
+fullstack:['<button onclick="buy()">Buy course</button>','<script>','function buy(){ alert("Order placed!") }','<\/script>'],
+datasci:['import pandas as pd','df = pd.read_csv("sales.csv")','print(df.groupby("city").sum())'],
+ml:['from sklearn.linear_model import LinearRegression','model = LinearRegression()','model.fit(X_train, y_train)','print(model.predict(X_test))'],
+react:['function App(){','  const [count,setCount] = useState(0)','  return <button onClick={()=>setCount(count+1)}>{count}</button>','}'],
+java:['public class Main {','  public static void main(String[] a){','    System.out.println("Hello Virelion");','  }','}'],
+sqlbi:['SELECT city, SUM(sales) AS total','FROM orders','GROUP BY city','ORDER BY total DESC;'],
+flutter:['Widget build(BuildContext context) {','  return Scaffold(','    appBar: AppBar(title: Text("Virelion")),','  );','}']};
+var timer=null;
+function ensureStage(){
+ var card=document.getElementById('playerCard');if(!card)return null;
+ var cs=document.getElementById('codeStage');
+ if(!cs){cs=document.createElement('div');cs.id='codeStage';
+  cs.innerHTML='<div class="csHead"><span>▶ VIDEO LESSON · LIVE CODING</span><span id="csFile">lesson.py</span></div><pre id="csCode"></pre><div class="csExplain" id="csExplain"></div>';
+  var stage=card.querySelector('.stage');if(stage&&stage.parentNode)stage.parentNode.insertBefore(cs,stage.nextSibling);else card.appendChild(cs);}
+ return cs;}
+function lessonInfo(){
+ var title=(document.getElementById('plTitle')||{}).textContent||'';
+ var meta=(document.getElementById('plMeta')||{}).textContent||'';
+ var key='python';var t=title.toLowerCase();
+ if(/generative|genai/.test(t))key='genai';else if(/prompt/.test(t))key='prompt';
+ else if(/full stack/.test(t))key='fullstack';else if(/data science/.test(t))key='datasci';
+ else if(/machine/.test(t))key='ml';else if(/react/.test(t))key='react';
+ else if(/java/.test(t))key='java';else if(/sql|power bi/.test(t))key='sqlbi';
+ else if(/flutter/.test(t))key='flutter';
+ return {title:title,meta:meta,lines:CODE[key]};}
+function renderCode(step){
+ var cs=ensureStage();if(!cs)return;cs.classList.add('on');
+ var info=lessonInfo();
+ var pre=document.getElementById('csCode');
+ pre.innerHTML=info.lines.map(function(l,i){return '<div class="csLine'+(i<=step?' on':'')+'">'+l.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'}).join('');
+ var cur=info.lines[Math.min(step,info.lines.length-1)];
+ document.getElementById('csExplain').textContent='👀 Watch the code: "'+cur.trim()+'" — this line is explained in the lesson audio and subtitles below. '+info.meta;
+}
+var origToggle=window.togglePlay;
+if(typeof origToggle==='function'&&!origToggle.__azfix){
+ window.togglePlay=function(){var r=origToggle.apply(this,arguments);
+  var btn=document.getElementById('playBtn');var playing=btn&&/Pause/.test(btn.textContent);
+  if(timer)clearInterval(timer);
+  if(playing){var step=0;renderCode(0);
+   timer=setInterval(function(){step++;var info=lessonInfo();if(step>=info.lines.length)step=info.lines.length-1;renderCode(step)},3500);}
+  return r;};
+ window.togglePlay.__azfix=1;}
+/* show visual stage as soon as a lesson opens (not audio-only) */
+setInterval(function(){var card=document.getElementById('playerCard');
+ if(card&&!card.classList.contains('hidden')){var cs=document.getElementById('codeStage');if(!cs||!cs.classList.contains('on'))renderCode(0)}},1500);
+})();
+</script>
+<!-- /virelion-azfix1 -->
 </body></html>

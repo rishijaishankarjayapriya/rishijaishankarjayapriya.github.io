@@ -805,7 +805,7 @@ function addTopic(){
 function toggleTopic(id){const t=topics.find(x=>x.id===id);if(t){t.done=!t.done;saveTopics();if(t.done)toast('✅ Done — next topic!')}}
 function delTopic(id){const i=topics.findIndex(x=>x.id===id);if(i<0)return;const gone=topics[i];tcsConfirmDelete('topic “'+gone.name+'”',()=>{topics.splice(i,1);saveTopics();tcsUndo('Topic deleted',()=>{topics.splice(Math.min(i,topics.length),0,gone);saveTopics()})})}
 renderTopics();renderUser();
-/* No login wall: opens straight into the tools. Login is only for buying a plan. */
+/* Mandatory login gate applies before opening. */
 try{const saved=JSON.parse(localStorage.getItem('sm_notes')||'null');if(saved&&saved.text){$('n-title').value=saved.title||'';$('n-text').value=saved.text;analyse()}}catch(e){}
 
 /* ===== My Class: medium + standard + syllabus upload + step learning + video lesson ===== */
