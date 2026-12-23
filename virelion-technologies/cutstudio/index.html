@@ -28,8 +28,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="azfix1">
-<script>window.__CUTSTUDIO_VERSION='azfix1';</script>
+<meta name="app-version" content="azfix2">
+<script>window.__CUTSTUDIO_VERSION='azfix2';</script>
 <title>CutStudio — Browser Video Editor | Virelion Technologies</title>
 <meta name="description" content="CutStudio by Virelion Technologies: trim, filter, text overlay, captions and export video right in your browser. Files never leave your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -411,7 +411,7 @@ try{
 <script id="tcs-wave2-js">
 (function(){
 var SLUG="cutstudio",NAME="CutStudio";
-/* azfix1: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
+/* azfix2: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
 var ALLOW=["cutstudio_projects"];
 function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!==null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
@@ -419,6 +419,7 @@ function download(blob,fn){var a=document.createElement("a");a.href=URL.createOb
 function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
  if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
  else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"})+" (IST)"+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsBackupStatus=status;
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
@@ -466,7 +467,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <b>CutStudio</b> — browser video editor for creators worldwide.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> • <a href="privacy.html">Privacy Policy</a><br>
 Privacy: video files are processed on your device and never uploaded anywhere. Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
-<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix1</span>
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix2</span>
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
@@ -669,7 +670,7 @@ function saveProject(){const name=(($("projName").value||"").trim().slice(0,80))
  const list=projects().filter(p=>p.name!==name);
  list.unshift({name:name,at:Date.now(),settings:projSettings()});
  localStorage.setItem(APP+"_projects",JSON.stringify(list.slice(0,30)));
- renderProjects();toast("Project saved 💾 "+name);}
+ renderProjects();if(window.tcsBackupStatus)tcsBackupStatus();toast("Project saved 💾 "+name);}
 function loadProject(i){const p=projects()[i];if(!p)return;const s=p.settings||{};
  $("ovText").value=s.ovText||"";$("ovSize").value=s.ovSize||26;$("ovColor").value=s.ovColor||"#ffffff";
  $("ovPos").value=s.ovPos||"bottom";if(s.ovFont)$("ovFont").value=s.ovFont;$("ovBg").checked=!!s.ovBg;
@@ -874,7 +875,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
   </div>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
-  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix1</div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix2</div>
  </div>
 </div>
 <button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
@@ -1344,15 +1345,15 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<style id="cutstudio-azfix1-css">
-.proj{min-width:0}.proj span{min-width:0;overflow-wrap:anywhere}
+<style id="cutstudio-azfix2-css">
+.proj{min-width:0}.proj>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.proj>span:last-child{flex:0 0 auto;white-space:nowrap}
 .transport .seg{flex-wrap:wrap}.hooks{overflow-wrap:anywhere}
 #hook-search{margin:10px 0}
 @media(max-width:480px){.topbar{gap:8px}.logo{font-size:20px}.plan .amt{font-size:34px}
  .stage.r916{width:min(300px,100%)}#tcsRedeemOpen{max-width:44vw}}
 </style>
-<script id="cutstudio-azfix1-js">
-/* azfix1: hook search (trim + clear), service worker registration */
+<script id="cutstudio-azfix2-js">
+/* azfix2: hook search (trim + clear), service worker registration */
 (function(){
  var inp=document.getElementById('hook-search'),clr=document.getElementById('hook-search-clear');
  function hookSearch(){if(!inp)return;var q=(inp.value||'').trim().toLowerCase(),shown=0;
@@ -1363,7 +1364,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   if(nm)nm.style.display=(q&&!shown)?'block':'none';}
  if(inp){inp.oninput=hookSearch;window.__csHookSearch=hookSearch;}
  if(clr)clr.onclick=function(){if(inp){inp.value='';hookSearch();inp.focus();}};
- if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});}catch(e){}}
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix2').catch(function(){});}catch(e){}}
 })();
 </script>
 </body>
