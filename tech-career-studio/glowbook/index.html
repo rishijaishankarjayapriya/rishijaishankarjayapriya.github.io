@@ -70,7 +70,7 @@ section.view.on{display:block}
 .svc .dur{font-size:.82rem;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .stylist{text-align:center}
 .avatar{width:74px;height:74px;border-radius:50%;margin:0 auto .7rem;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:#fff}
-.sample-tag{display:inline-block;background:var(--blush);color:var(--rose-d);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem}
+.plan-tag{display:inline-block;background:var(--blush);color:var(--rose-d);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem}
 table{width:100%;border-collapse:collapse;font-size:.96rem}
 th{text-align:left;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;color:var(--mut);padding:.6rem .5rem;border-bottom:2px solid var(--line)}
 td{padding:.65rem .5rem;border-bottom:1px solid #f4e6df;vertical-align:top}
@@ -287,7 +287,7 @@ try{
       <button class="btn sm" onclick="document.getElementById('addSvc').scrollIntoView({behavior:'smooth'})">+ Add service</button></div>
       <input class="tcs-search" type="search" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid>.card','svcNoResult')" aria-label="Search services">
       <div class="grid g3" id="svcGrid"></div><div class="tcs-noresult" id="svcNoResult">No service matches your search.</div>
-      <h3 class="serif mt" style="font-size:1.6rem;margin-top:2rem">Stylists <span class="sample-tag">Sample staff</span></h3>
+      <h3 class="serif mt" style="font-size:1.6rem;margin-top:2rem">Stylists</h3>
       <p style="color:var(--mut);margin:.3rem 0 1rem">Add your own team members.</p>
       <div class="grid g4" id="stylistGrid"></div>
       <div class="card mt" id="addSvc">
@@ -361,13 +361,13 @@ try{
       <div class="sec-head"><div><h2>Memberships &amp; GlowBook plans</h2><p>Customer membership packages + a GlowBook subscription for your salon. Simple pricing — start with the trial.</p></div></div>
       <h3 class="serif" style="font-size:1.5rem;margin-bottom:1rem">Customer membership packages</h3>
       <div class="grid g3 mb">
-        <div class="card plan"><span class="sample-tag">Silver</span><div class="amt">₹999<small> / 6 months</small></div>
+        <div class="card plan"><span class="plan-tag">Silver</span><div class="amt">₹999<small> / 6 months</small></div>
           <ul><li>10% off every visit</li><li>Free haircut on birthday</li><li>Priority slots</li></ul>
           <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
-        <div class="card plan"><span class="sample-tag">Gold</span><div class="amt">₹1,999<small> / 6 months</small></div>
+        <div class="card plan"><span class="plan-tag">Gold</span><div class="amt">₹1,999<small> / 6 months</small></div>
           <ul><li>15% off every visit</li><li>1 free facial</li><li>Priority slots + free head massage</li></ul>
           <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
-        <div class="card plan"><span class="sample-tag">Platinum</span><div class="amt">₹3,499<small> / 6 months</small></div>
+        <div class="card plan"><span class="plan-tag">Platinum</span><div class="amt">₹3,499<small> / 6 months</small></div>
           <ul><li>20% off every visit</li><li>2 free facials + bridal trial</li><li>VIP slots, companion pass</li></ul>
           <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
       </div>
@@ -480,7 +480,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer>
       <b>GlowBook</b> — salon booking, billing &amp; memberships — easy in English.<br>
       © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
-      Sample labels: stylists &amp; services marked SAMPLE are examples; your data stays on this device. Payment unlocks only on an exact amount + exact UTR match.
+      Your services, stylists and customers are your own data. Payment unlocks only on an exact amount + exact UTR match.
     </footer>
   </main>
 </div>
@@ -519,30 +519,9 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");c
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
 
 /* ---------- data ---------- */
-const DEFAULT_SERVICES=[
- {name:"Signature Haircut",cat:"Hair",price:399,dur:45,desc:"Consultation + cut + wash + styling"},
- {name:"Hair Spa Ritual",cat:"Hair",price:999,dur:60,desc:"Deep repair spa + head massage"},
- {name:"Global Hair Colour",cat:"Hair",price:2499,dur:120,desc:"Ammonia-free colour + gloss finish"},
- {name:"Keratin Smoothening",cat:"Hair",price:3999,dur:180,desc:"Frizz-free smooth finish, 3-4 months"},
- {name:"Glow Facial",cat:"Skin",price:1299,dur:60,desc:"Clean-up, exfoliation, glow mask"},
- {name:"HydraFacial",cat:"Skin",price:2499,dur:75,desc:"Deep hydration + instant glow"},
- {name:"Bridal Makeup",cat:"Bridal",price:9999,dur:180,desc:"HD makeup + hairstyle + draping"},
- {name:"Party Makeup",cat:"Bridal",price:1999,dur:75,desc:"Glam look + hairstyle"},
- {name:"Manicure + Pedicure",cat:"Nails",price:899,dur:60,desc:"Spa soak, scrub, polish"},
- {name:"Gel Nail Extensions",cat:"Nails",price:1499,dur:90,desc:"Extensions + gel polish + art"},
- {name:"Aroma Body Spa",cat:"Spa",price:1799,dur:60,desc:"Full-body relaxation massage"},
- {name:"Bridal Glow Package",cat:"Package",price:14999,dur:300,desc:"Facial + spa + makeup + hairstyle + nails"}
-];
-const SAMPLE_STYLISTS=[
- {name:"Anitha (Sample)",role:"Senior Stylist",color:"linear-gradient(135deg,#c96f5a,#a94f3b)",sample:1},
- {name:"Karthik (Sample)",role:"Hair Colour Expert",color:"linear-gradient(135deg,#332c2e,#211d1e)",sample:1},
- {name:"Divya (Sample)",role:"Skin & Bridal Artist",color:"linear-gradient(135deg,#c9a24b,#a97f2c)",sample:1},
- {name:"Rahul (Sample)",role:"Spa Therapist",color:"linear-gradient(135deg,#2e7d5b,#1f5c42)",sample:1}
-];
-let stylists=(store.get("stylists",[])||[]).filter(x=>!x.sample);
+let stylists=(store.get("stylists",[])||[]).filter(x=>!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name||""));
 let photoData="";
 function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — service will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
-function clearSample(){services=services.filter(x=>!x.sample&&!DEFAULT_SERVICES.some(d=>d.name===x.name));stylists=stylists.filter(x=>!x.sample&&!/\(Demo\)|\(Sample\)/.test(x.name));store.set("services",services);store.set("stylists",stylists);renderServices();updateBkSummary();go("services");toast("Sample data cleared — add your first service");setTimeout(()=>$("nsName").focus(),350)}
 const SLOTS=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
 const PLANS=[
  {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Bookings + billing","1 stylist"]},
@@ -550,8 +529,7 @@ const PLANS=[
  {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Memberships + discounts","WhatsApp reminders","5 stylists","Day summary reports"]},
  {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Unlimited stylists","Multi-branch ready","Priority support","Custom packages"]}
 ];
-DEFAULT_SERVICES.forEach(x=>x.sample=1);
-let services=(store.get("services",[])||[]).filter(x=>!x.sample&&!DEFAULT_SERVICES.some(d=>d.name===x.name));
+let services=(store.get("services",[])||[]).filter(x=>!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name||""));
 let bookings=store.get("bookings",[]);
 let customers=store.get("customers",[]);
 let bills=store.get("bills",[]);
@@ -573,8 +551,8 @@ function go(view){
 /* ---------- renderers ---------- */
 function svcOptions(sel){sel.innerHTML=services.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+" — "+inr(s.price)+" ("+s.dur+" min)</option>").join("")}
 function renderServices(){
-  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(s.photo?'<img src="'+s.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+s.dur+' min</span>'+(s.sample?' <span class="sample-tag">Sample</span>':"")+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button>'+(s.sample?"":' <button class="btn ghost sm mt" onclick="tcsDelService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Delete</button>')+'</div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br><b>＋ Add your first service</b> below — name, price, photo optional.</div>';
-  $("stylistGrid").innerHTML=stylists.length?stylists.map(s=>'<div class="card stylist"><div class="avatar" style="background:'+s.color+'">'+esc(s.name[0])+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.role)+'</p>'+(s.sample?'<span class="sample-tag mt">Sample staff</span>':"")+'</div>').join(""):'<div class="card empty">No stylists yet — bookings will use “Any stylist”.</div>';
+  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(s.photo?'<img src="'+s.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+s.dur+' min</span>'+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button>'+' <button class="btn ghost sm mt" onclick="tcsDelService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Delete</button>'+'</div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br><b>＋ Add your first service</b> below — name, price, photo optional.</div>';
+  $("stylistGrid").innerHTML=stylists.length?stylists.map(s=>'<div class="card stylist"><div class="avatar" style="background:'+s.color+'">'+esc(s.name[0])+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.role)+'</p>'+'</div>').join(""):'<div class="card empty">No stylists yet — bookings will use “Any stylist”.</div>';
   svcOptions($("bkService"));svcOptions($("blService"));
   $("bkStylist").innerHTML=stylists.length?stylists.map(s=>'<option>'+esc(s.name)+"</option>").join(""):'<option>Any stylist</option>';
   $("pillSvc").textContent=services.length;
@@ -694,7 +672,7 @@ function renderBills(){
 /* plans + checkout */
 function renderPlans(){
   $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
-    +'<span class="sample-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
+    +'<span class="plan-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
     +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
     +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trial":"Choose "+p.name)+"</button></div>").join("");
 }

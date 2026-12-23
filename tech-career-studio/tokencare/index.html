@@ -330,8 +330,6 @@ try{
       <button class="btn secondary" type="button" data-goto="queue">+ Add first patient token</button></div>
       <p class="muted" id="setupStatus" style="margin-top:8px"></p>
     </div>
-    <div class="note warn hidden" id="sampleBanner" style="margin-top:14px"><b>DEMO — sample data is showing.</b> Every sample patient is labelled “(Sample)” and is not a real patient.
-      <div class="actions" style="margin-top:8px"><button class="btn" type="button" id="clearDemoBtn">Clear demo, start my own →</button></div></div>
 
     <!-- AUTH -->
     
@@ -343,10 +341,9 @@ try{
     </div>
 
     <div class="card" style="margin-top:18px">
-      <h3>See it with sample data (DEMO)</h3>
-      <p class="muted" style="margin-top:6px">TokenCare starts empty — no fake patients. Load clearly labelled sample data to see how it works, then clear it in one tap and start your own.</p>
+      <h3>Your clinic data</h3>
+      <p class="muted" style="margin-top:6px">TokenCare starts empty — add your own doctor, patients and tokens. Your data stays in your account on this device.</p>
       <div class="actions">
-        <button class="btn secondary" type="button" id="loadSampleBtn">Load sample data (DEMO)</button>
         <button class="btn danger" type="button" id="clearAllBtn">Clear all my local data</button>
       </div>
     </div>
@@ -962,23 +959,7 @@ function renderStats(){
   $("statBilled").textContent=money(bills.filter(function(x){return x.date===t}).reduce(function(s,b){return s+b.total},0));
 }
 
-/* Sample data + clear */
-$("loadSampleBtn").addEventListener("click",function(){
-  if(!confirm("Load DEMO sample data? Every sample patient is labelled (Sample) and can be cleared in one tap."))return;
-  var t=todayStr();
-  patients.push(
-    {id:uid(),name:"(Sample) Kumar",phone:"9876543210",age:"42",gender:"Male",notes:"Sample patient — clear demo anytime",created:Date.now()},
-    {id:uid(),name:"(Sample) Anitha",phone:"9876543211",age:"31",gender:"Female",notes:"Sample patient — clear demo anytime",created:Date.now()}
-  );
-  var max=todaysTokens().reduce(function(m,x){return Math.max(m,x.token)},0);
-  tokens.push(
-    {id:uid(),token:max+1,name:"(Sample) Kumar",phone:"9876543210",reason:"Sample: review visit",status:"waiting",date:t,created:Date.now()},
-    {id:uid(),token:max+2,name:"(Sample) Anitha",phone:"9876543211",reason:"Sample: general visit",status:"waiting",date:t,created:Date.now()}
-  );
-  appts.push({id:uid(),patient:"(Sample) Anitha",phone:"9876543211",doctor:"(Sample) Dr. Priya",date:t,time:"18:30",reason:"Sample follow-up",created:Date.now()});
-  persistData("tokencare_patients",patients);persistData("tokencare_tokens",tokens);persistData("tokencare_appts",appts);
-  renderAll();toast("DEMO sample data loaded — labelled (Sample). Clear it anytime.");
-});
+/* Clear local data */
 $("clearAllBtn").addEventListener("click",function(){
   if(!confirm("Delete all local TokenCare data? This cannot be undone."))return;
   ["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_users","tokencare_session","tokencare_setup"].forEach(function(k){localStorage.removeItem(k)});
@@ -1035,9 +1016,8 @@ $("verifyForm").addEventListener("submit",function(e){
 });
 
 /* Init */
-function hasSample(){var s=function(x){return /\(Sample\)|Sample:/.test(JSON.stringify(x))};return tokens.some(s)||appts.some(s)||patients.some(s)}
-function renderAll(){renderQueue();renderAppts();renderPatients();renderBill();renderStats();$("sampleBanner").classList.toggle("hidden",!hasSample())}
-/* Clinic setup: doctor/service/fee, saved in this browser, replaces sample defaults */
+function renderAll(){renderQueue();renderAppts();renderPatients();renderBill();renderStats()}
+/* Clinic setup: doctor/service/fee, saved in this browser, used for appointments and bills */
 function applySetup(){var st=load("tokencare_setup",null);if(!st)return;$("setupClinic").value=st.clinic||"";$("setupDoctor").value=st.doctor||"";$("setupService").value=st.service||"";$("setupFee").value=st.fee||"";
  if(st.doctor)$("aDoctor").value=st.doctor;if(st.clinic)$("waClinic").value=st.clinic;if(st.fee)$("bFee").value=st.fee;
  $("setupStatus").textContent="Saved ✓ "+[st.clinic,st.doctor,st.service,st.fee?("₹"+st.fee):""].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";renderBill()}
@@ -1045,10 +1025,6 @@ $("saveSetupBtn").addEventListener("click",function(){var st={clinic:$("setupCli
  if(!st.doctor||!st.fee){toast("Add your doctor name and consultation fee");return}
  save("tokencare_setup",st);applySetup();toast("Clinic setup saved ✓ Ready in under 2 minutes")});
 $("setupHeroBtn").addEventListener("click",function(){$("setupCard").scrollIntoView({behavior:"smooth"});$("setupDoctor").focus()});
-$("clearDemoBtn").addEventListener("click",function(){var keep=function(x){return !/\(Sample\)|Sample:/.test(JSON.stringify(x))};
- tokens=tokens.filter(keep);appts=appts.filter(keep);patients=patients.filter(keep);bills=bills.filter(keep);
- persistData("tokencare_tokens",tokens);persistData("tokencare_appts",appts);persistData("tokencare_patients",patients);persistData("tokencare_bills",bills);
- renderAll();$("setupCard").scrollIntoView({behavior:"smooth"});$("setupDoctor").focus();toast("Demo cleared ✓ Now add your own doctor, service and fee")});
 applySetup();
 $("aDate").value=todayStr();
 renderSession();
