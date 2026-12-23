@@ -298,7 +298,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </svg></span></div><b style="color:#e7c87e">RentNest</b> — Salem real-estate assistant.<br>
 Privacy: listings, leads and bookings save in this device’s browser only; nothing is sent to a server. Only the PAYVERIFY email you send is used for payment verification.<br>
 <a href="../">← Virelion Technologies</a> &nbsp;•&nbsp; <a href="../#products">All products</a><br><br>
-© 2026 Virelion Technologies. Product of Virelion Technologies.</div></footer>
+📧 vireliontechnologies@gmail.com &nbsp;·&nbsp; 📱 9047070597<br><br>© 2026 Virelion Technologies. Product of Virelion Technologies.</div></footer>
 
 
 
@@ -966,7 +966,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 <div class="tc-head"><div>🤖</div><div><b>RentNest AI</b><small>Salem listings, visits & leads · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
 (function(){var CFG={"slug": "rentnest", "name": "RentNest", "tag": "Salem listings, visits & leads", "topics": [["listing", "Browse Salem homes with rent, deposit and area details."], ["visit", "Book a visit for a home you like and track it."], ["emi", "EMI calculator compares buying vs renting cost."], ["lead", "Owners and brokers manage enquiries in the leads section."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
@@ -977,9 +977,9 @@ function reply(q){q=(' '+q.toLowerCase()+' ');
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
- if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
- if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|not working|broken/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. Please ask me in English — I will help you.';
+ if(/hi|hello|hey|greetings/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
