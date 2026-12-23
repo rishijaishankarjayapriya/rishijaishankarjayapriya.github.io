@@ -144,6 +144,24 @@ function priceHTML(a){
   return `<span class="price">${C.fmtAgent(a.priceUSD, state.country)} <small>${t('perUse')}</small></span>`;
 }
 function fmtNum(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k' : String(n); }
+function outcomesFor(a){
+  const byKind = {
+    resume:['ATS-ready structure','Strong action verbs','Role-matched keywords'],
+    interview:['Real interview questions','Answer scoring','Clear improvement tips'],
+    shop:['Fast billing and totals','Udhaar tracking','Daily sales summary'],
+    tutor:['Step-by-step explanation','Simple examples','Practice question'],
+    reel:['Scroll-stopping hook','Timed script','Caption and hashtags'],
+    language:['Gentle correction','Useful daily phrases','Speaking confidence'],
+    money:['Practical budget plan','Savings target','Simple next steps'],
+    poster:['Ready poster copy','WhatsApp offer text','Caption and hashtags'],
+    exam:['Revision timetable','Daily targets','Spaced repetition'],
+    sales:['Polite customer replies','Short and closing options','Follow-up message'],
+    chef:['Recipe from your ingredients','Exact quantities','Clear cooking steps'],
+    story:['Original personalised story','Your language','Ready to read aloud'],
+    custom:['Clear step-by-step output','Practical next action','Reply in your language']
+  };
+  return byKind[a && a.kind] || byKind.custom;
+}
 
 /* ---------- views ---------- */
 function cardHTML(a){
@@ -748,6 +766,6 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=15').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=16').catch(()=>{});
   }
 })();
