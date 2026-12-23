@@ -603,7 +603,7 @@ try{
 <div class="card"><h3>👑 Rishi Admin Panel</h3>
 <p class="note">Owner only. Paste the customer request code and approve to generate the license key. Change the demo admin PIN in the pilot.</p>
 <form id="adminForm" class="inline" style="grid-template-columns:1fr">
-<label>Admin PIN<input name="pin" type="password" inputmode="numeric" required placeholder="••••"></label>
+<label>Admin PIN<input name="pin" type="password" inputmode="numeric" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter PIN"></label>
 <label>Customer request code<input name="req" required placeholder="REQ-XXXXXX-XXXXXX"></label>
 <label>Customer email ID<input name="email" type="email" placeholder="customer@gmail.com (license tied)"></label>
 <label>Customer WhatsApp (with country code, e.g. 919876543210)<input name="phone" inputmode="tel" placeholder="919876543210"></label>
@@ -678,9 +678,9 @@ Want KadaiMate for your shop? <a target="_blank" rel="noopener" href="https://wa
 /* ============ KadaiMate AI — working demo engine ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const inr=n=>{const v=Number(n);return "₹"+(Number.isFinite(v)?v:0).toLocaleString("en-IN",{maximumFractionDigits:2})};
 const todayKey=()=>new Date().toISOString().slice(0,10);
-const fmtQty=(q,u)=>{const n=Math.round((Number(q)||0)*100)/100;return n+" "+(u||"")};
+const fmtQty=(q,u)=>{const v=Number(q);const n=Math.round((Number.isFinite(v)?v:0)*100)/100;return n+" "+(u||"")};
 let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
 
 function seed(){
@@ -777,6 +777,35 @@ const NUMWORDS={half:0.5,quarter:0.25,one:1,two:2,three:3,four:4,five:5,six:6,se
 const aliasHit=(text,alias)=>{const a=alias.toLowerCase();
   if(/^[\x00-\x7F]+$/.test(a))return new RegExp("(?<![a-z])"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z])").test(text);
   return text.includes(a)};
+
+const COMMON_ORDER_ITEMS=[
+ {name:"Rice",unit:"kg",emoji:"🍚",aliases:["rice"]},
+ {name:"Milk",unit:"litre",emoji:"🥛",aliases:["milk"]},
+ {name:"Sugar",unit:"kg",emoji:"🍬",aliases:["sugar"]},
+ {name:"Eggs",unit:"pc",emoji:"🥚",aliases:["eggs","egg"]},
+ {name:"Bananas",unit:"pc",emoji:"🍌",aliases:["bananas","banana"]},
+ {name:"Lentils",unit:"kg",emoji:"🫘",aliases:["lentils","lentil","dal"]},
+ {name:"Oil",unit:"litre",emoji:"🫙",aliases:["oil"]},
+ {name:"Onion",unit:"kg",emoji:"🧅",aliases:["onion","onions"]},
+ {name:"Tomato",unit:"kg",emoji:"🍅",aliases:["tomato","tomatoes"]},
+ {name:"Tea Powder",unit:"kg",emoji:"🍵",aliases:["tea powder","tea"]},
+ {name:"Biscuits",unit:"packet",emoji:"🍪",aliases:["biscuits","biscuit"]},
+ {name:"Soap",unit:"pc",emoji:"🧼",aliases:["soap"]},
+ {name:"Salt",unit:"kg",emoji:"🧂",aliases:["salt"]},
+ {name:"Potato",unit:"kg",emoji:"🥔",aliases:["potato","potatoes"]},
+ {name:"Flour",unit:"kg",emoji:"🌾",aliases:["flour","atta"]},
+ {name:"Coffee Powder",unit:"kg",emoji:"☕",aliases:["coffee powder","coffee"]}
+];
+function ensureOrderProducts(text){
+  const lower=" "+String(text||"").toLowerCase()+" ";
+  COMMON_ORDER_ITEMS.forEach(item=>{
+    const hit=item.aliases.find(a=>aliasHit(lower,a));
+    if(!hit)return;
+    let p=S.products.find(x=>(x.name||"").toLowerCase().includes(hit)||(x.aliases||[]).some(a=>String(a).toLowerCase()===hit));
+    if(p){p.aliases=Array.isArray(p.aliases)?p.aliases:[];item.aliases.forEach(a=>{if(!p.aliases.includes(a))p.aliases.push(a)});return}
+    S.products.push({id:"common-"+item.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"),name:item.name,ta:item.name,emoji:item.emoji,price:0,cost:0,stock:0,unit:item.unit,low:0,aliases:[...item.aliases],own:true,baseDemand:0.4,expiryDate:Date.now()+30*86400e3});
+  });
+}
 function parseOrder(text){
   let clean=" "+String(text??"").toLowerCase()
     .replace(/[\u0BE6-\u0BEF]/g,d=>String(d.charCodeAt(0)-0x0BE6))
@@ -788,7 +817,7 @@ function parseOrder(text){
   for(const seg of segments){
     // all alias matches with word boundaries (price!=rice, teapot!=tea)
     let matches=[];
-    for(const p of S.products)for(const a of p.aliases){
+    for(const p of S.products)for(const a of (p.aliases||[])){
       const al=a.toLowerCase();let idx=0;
       while(true){const i=seg.indexOf(al,idx);if(i<0)break;
         const before=i?seg[i-1]:" ",after=seg[i+al.length]||" ";
@@ -838,7 +867,7 @@ function parseOrder(text){
 }
 function billText(order,customer){
   const lines=order.items.map(i=>{const p=prod(i.pid);return `${p.emoji} ${p.name} — ${fmtQty(i.qty,p.unit)} × ${inr(i.price)} = ${inr(i.qty*i.price)}`});
-  return `🧾 ${S.shop.name}\n${S.shop.area}\nCustomer: ${customer.name}\n${"—".repeat(24)}\n${lines.join("\n")}\n${"—".repeat(24)}\nTOTAL: ${inr(order.total)}\nPayment: ${order.pay}\nNandri! 🙏 KadaiMate AI`;
+  return `🧾 ${S.shop.name}\n${S.shop.area}\nCustomer: ${customer.name}\n${"—".repeat(24)}\n${lines.join("\n")}\n${"—".repeat(24)}\nTOTAL: ${inr(order.total)}\nPayment: ${order.pay}\nThank you! 🙏 KadaiMate AI`;
 }
 function upiLink(order){
   return `upi://pay?pa=${encodeURIComponent(S.shop.upi)}&pn=${encodeURIComponent(S.shop.name)}&am=${order.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent("KadaiMate bill "+order.id)}`;
@@ -879,7 +908,7 @@ function renderDashboard(){
     <div>
       ${low.length?`<div class="alert">⚠️ <b>Stock alert:</b> ${low.map(p=>`${esc(p.name)} (${fmtQty(p.stock,p.unit)} left)`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="stock">View reorder list →</button></div></div>`:""}
       ${overdue.length?`<div class="alert red">📒 <b>Credit overdue:</b> ${overdue.map(u=>`${esc(cust(u.customerId).name)} ${inr(u.amount-u.paid)}`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="udhaar">Send polite reminder →</button></div></div>`:""}
-      <div class="card"><h3>🔔 Recent activity</h3>${S.activity.slice(0,6).map(a=>`<div class="row"><div class="grow"><b style="white-space:normal;font-weight:600">${esc(a.text)}</b><small>${dateStr(a.time)} · ${timeStr(a.time)}</small></div></div>`).join("")}</div>
+      <div class="card"><h3>🔔 Recent activity</h3>${S.activity.slice(0,6).map((a,ai)=>`<div class="row"><div class="grow"><b style="white-space:normal;font-weight:600">${esc(a.text)}</b><small>${dateStr(a.time)} · ${timeStr(a.time)}</small></div><button class="btn small ghost" data-del-activity="${ai}" aria-label="Delete activity entry" title="Delete activity entry">🗑</button></div>`).join("")||'<p class="note">No activity yet.</p>'}</div>
     </div>
   </div>`;
 }
@@ -901,7 +930,7 @@ function renderOrders(){
         <span class="tag green" style="margin-left:auto">KadaiMate AI</span></div>
         <div class="wa-body" id="waBody">${chatHTML()}</div>
         <div class="wa-foot">
-          <button class="iconbtn mic" id="micBtn" title="Voice order (Tamil)">🎙️</button>
+          <button class="iconbtn mic" id="micBtn" title="Voice order (English)">🎙️</button>
           <textarea id="waInput" rows="1" placeholder="Type the order… e.g. 2 kg rice, 1 litre milk">${esc(waDraft)}</textarea>
           <button class="iconbtn send" id="waSend" title="Send order">➤</button>
         </div>
@@ -944,6 +973,7 @@ function billHTML(o){
 function submitOrder(text){
   text=(text||"").trim();if(!text)return;
   S.chat.push({from:"in",text,time:Date.now()});
+  ensureOrderProducts(text);
   const{items,unknown}=parseOrder(text);
   if(!items.length){
     S.chat.push({from:"out",text:"Sorry 🙏 I did not understand. Say it like: “2 kg rice, 1 litre milk” — or type product name + quantity.",time:Date.now()});
@@ -954,7 +984,7 @@ function submitOrder(text){
     time:Date.now(),pay:"UPI",status:"New"};
   currentBill=o;
   const names=items.map(i=>prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ");
-  S.chat.push({from:"out",text:`Sari ${cust(chatCustomer).name} ✅\n${names}\nTotal: ${inr(o.total)}\nBill ready! UPI / Cash / Credit — how would you like to pay?${unknown.length?"\n(Not understood: "+unknown.join(", ")+" — please say it more clearly)":""}`,time:Date.now()});
+  S.chat.push({from:"out",text:`Okay ${cust(chatCustomer).name} ✅\n${names}\nTotal: ${inr(o.total)}\nBill ready! UPI / Cash / Credit — how would you like to pay?${items.some(i=>!(i.price>0))?"\nPrice is not set for: "+items.filter(i=>!(i.price>0)).map(i=>prod(i.pid).name).join(", ")+" — set the price in Stock.":""}${unknown.length?"\n(Not understood: "+unknown.join(", ")+" — please say it more clearly)":""}`,time:Date.now()});
   save();renderOrders();toast("🧾 Bill ready — "+inr(o.total));
   setTimeout(()=>$("#billPanel")?.scrollIntoView({behavior:"smooth",block:"start"}),60);
 }
@@ -994,12 +1024,12 @@ function renderUdhaar(){
   <div class="card"><h3>➕ New credit entry</h3>
     <form class="inline" id="udhaarForm" style="grid-template-columns:1fr">
       ${S.customers.length?`<label>Customer<select name="customerId">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>`:`<p class="note">First add a customer on the Customers page, then you can add a credit entry.</p>`}
-      <label>Amount (₹)<input name="amount" type="number" min="1" step="any" required placeholder="500"></label>
-      <label>Note<input name="note" placeholder="Monthly provisions"></label>
+      <label>Amount (₹)<input name="amount" type="number" min="1" step="any" required placeholder="Enter amount"></label>
+      <label>Note<input name="note" placeholder="Note (optional)"></label>
       <label>Due in (days)<input name="days" type="number" min="1" value="7"></label>
       <button class="btn gold" type="submit">📒 Add to ledger</button>
     </form>
-    <p class="note" style="margin-top:12px">Tap “Paid ✓” and that customer’s oldest credit settles first. Reminders go politely on WhatsApp — no arguments, money comes back 😄</p>
+    <p class="note" style="margin-top:12px">Tap “Paid ✓”, then tap again to confirm — the full balance settles, oldest credit first. Reminders go politely on WhatsApp — no arguments, money comes back 😄</p>
   </div></div>`;
 }
 let stockQuery="";
@@ -1012,7 +1042,7 @@ function renderStock(){
     <div class="actions"><a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Reorder list — "+S.shop.name+"\n"+reorder)}">💬 Send reorder list on WhatsApp</a>
     <button class="btn small" id="copyReorder">📋 Copy reorder list</button></div></div>`:'<div class="alert" style="border-color:var(--line);background:var(--card);color:var(--ink)">✅ Stock is all healthy.</div>'}
   <div class="card">
-    <input class="search" id="stockSearch" value="${esc(stockQuery)}" placeholder="🔍 Product search… (rice, paal, soap)">
+    <input class="search" id="stockSearch" value="${esc(stockQuery)}" placeholder="🔍 Product search… (rice, milk, soap)">
     <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="hideM">Price</th><th>Stock</th><th></th><th>Adjust / Delete</th></tr></thead>
     <tbody id="stockBody">${stockRows(stockQuery)}</tbody></table></div>
     <form class="inline" id="productForm">
@@ -1058,7 +1088,7 @@ function renderCustomers(){
     <form class="inline" id="customerForm" style="grid-template-columns:1fr">
       <label>Name<input name="name" required placeholder="Customer name"></label>
       <label>WhatsApp number<input name="phone" inputmode="tel" placeholder="98XXX XXXXX"></label>
-      <label>Area<input name="area" placeholder="Om Sakthi Nagar"></label>
+      <label>Area<input name="area" placeholder="Customer area / city"></label>
       <button class="btn gold" type="submit">👥 Add customer</button>
     </form>
     <p class="note" style="margin-top:12px">🎁 The Offer button prepares festival / weekly offer messages for repeat customers. In the pilot it goes directly to your real customer numbers.</p>
@@ -1111,14 +1141,19 @@ document.addEventListener("click",e=>{
   const conf=e.target.closest("[data-confirm]");if(conf)return confirmBill(conf.dataset.confirm);
   const del=e.target.closest("[data-deliver]");
   if(del){const o=S.orders.find(x=>x.id===del.dataset.deliver);o.status="Delivered";log(`🚴 Order #${o.id} delivered — ${cust(o.customerId).name}`);save();renderAll();toast("🚴 Delivered ✓");return}
+  const delAct=e.target.closest("[data-del-activity]");
+  if(delAct){const idx=Number(delAct.dataset.delActivity);const gone=S.activity[idx];if(gone){S.activity.splice(idx,1);save();renderAll();if(window.tcsUndo)tcsUndo("Activity entry deleted",()=>{S.activity.splice(Math.min(idx,S.activity.length),0,gone);save();renderAll()});else toast("Activity entry deleted ✓")}return}
   const pay=e.target.closest("[data-pay-udhaar]");
-  if(pay){const cid=pay.dataset.payUdhaar;let bal=udhaarBalance(cid);
-    const amt=prompt(cust(cid).name+" how much did they pay? (Balance "+inr(bal)+")",bal);
-    if(amt===null)return;let left=Math.min(parseFloat(amt)||0,bal);
-    if(left<=0)return toast("Enter a valid amount");
+  if(pay){const cid=pay.dataset.payUdhaar;const bal=udhaarBalance(cid);
+    if(!(bal>0))return toast("No credit balance for this customer");
+    if(pay.dataset.armed!=="1"){pay.dataset.armed="1";pay.textContent="Confirm paid "+inr(bal)+"?";
+      toast("Tap again to confirm full payment of "+inr(bal)+" from "+cust(cid).name);
+      setTimeout(()=>{if(pay.isConnected&&pay.dataset.armed==="1"){pay.dataset.armed="";pay.textContent="Paid ✓"}},5000);return}
+    let left=bal;
     for(const u of S.udhaar.filter(u=>u.customerId===cid&&u.amount>u.paid).sort((a,b)=>a.date-b.date)){
       const take=Math.min(left,u.amount-u.paid);u.paid+=take;left-=take;if(!left)break}
-    log(`💰 Credit collected ${inr(Math.min(parseFloat(amt)||0,bal))} from ${cust(cid).name}`);save();renderAll();toast("💰 Credit payment recorded ✓");return}
+    log(`💰 Credit collected ${inr(bal)} from ${cust(cid).name}`);save();renderAll();
+    toast("💰 "+cust(cid).name+" paid "+inr(bal)+" ✓ Balance "+inr(udhaarBalance(cid)));return}
   const st=e.target.closest("[data-stock]");
   if(st){const[id,delta]=st.dataset.stock.split("|");const p=prod(id);
     const step=p.unit==="pc"||p.unit==="packet"?1:0.5;
@@ -1147,12 +1182,12 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="productForm"){
     const name=String(f.get("name")).trim();
     if(!name||[f.get("price"),f.get("cost"),f.get("stock")].some(v=>!(parseFloat(v)>=0)))return toast("Enter correct product details");
-    S.products.push({id:"p"+(++S.seq),name,ta:name,emoji:"🛍️",price:parseFloat(f.get("price")),cost:parseFloat(f.get("cost")),stock:parseFloat(f.get("stock")),unit:f.get("unit"),low:5,aliases:[name.toLowerCase()]});
+    S.products.push({id:"p"+(++S.seq),name,ta:name,emoji:"🛍️",price:parseFloat(f.get("price")),cost:parseFloat(f.get("cost")),stock:parseFloat(f.get("stock")),unit:f.get("unit"),low:5,aliases:[name.toLowerCase()],own:true,baseDemand:Math.max(0.4,(parseFloat(f.get("stock"))||0)/14),expiryDate:Date.now()+30*86400e3});
     save();renderAll();toast("🛍️ Product added");
   }
   if(e.target.id==="customerForm"){
     if(!String(f.get("name")||"").trim())return toast("Enter the customer name");
-    S.customers.push({id:"c"+(++S.seq),name:String(f.get("name")).trim(),phone:String(f.get("phone")||""),area:String(f.get("area")||"Salem")});
+    S.customers.push({id:"c"+(++S.seq),name:String(f.get("name")).trim(),phone:String(f.get("phone")||""),area:String(f.get("area")||""),lastVisitDays:null,visits:0});
     save();renderAll();toast("👥 Customer added");
   }
 });
@@ -1170,26 +1205,31 @@ function voiceOrder(){
 /* ===== KadaiMate AI Brain engine (real calculations from shop data) ===== */
 let shopKey=localStorage.getItem("kadaimate-shop")||"main";
 if(!["main","branch2","branch3"].includes(shopKey))shopKey="main";
-const SHOPS={main:{name:"Sri Murugan Stores",area:"Om Sakthi Nagar, Salem",mult:1},
-  branch2:{name:"Sri Murugan Stores — Branch 2",area:"Alagapuram, Salem",mult:0.62},
-  branch3:{name:"KadaiMate Pilot Shop — Erode",area:"Erode (pilot)",mult:1.35}};
+const SHOPS={main:{name:"Main shop",area:"",mult:1},
+  branch2:{name:"Branch 2",area:"",mult:0.62},
+  branch3:{name:"Branch 3",area:"",mult:1.35}};
 function save(){try{localStorage.setItem("kadaimate-v1-"+shopKey,JSON.stringify(S));if(shopKey==="main")localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(shopKey!=="main"){try{const _loaded=JSON.parse(localStorage.getItem("kadaimate-v1-"+shopKey));if(_loaded)S=sanitizeState(_loaded)}catch(e){}}
 const PERISH={milk:2,banana:3,tomato:4,egg:9,potato:12,onion:14,biscuit:21,rice:60,sugar:60,oil:45,dal:50,atta:35,tea:40,coffee:40,soap:90,salt:90};
 const BASEDEMAND={rice:6,milk:9,sugar:2.5,oil:1.6,dal:1.2,atta:3,egg:28,banana:2.2,tomato:3.4,onion:4,potato:3.2,tea:.35,coffee:.22,soap:3.5,biscuit:6,salt:1.1};
 function migrateAI(){
   const d=86400e3;
-  S.products.forEach((p,i)=>{
-    if(!p.expiryDate)p.expiryDate=Date.now()+Math.max(1,(PERISH[p.id]??30)-((i*3)%3))*d;
-    if(p.baseDemand==null)p.baseDemand=BASEDEMAND[p.id]??Math.max(.4,p.stock/14);
+  S.products.forEach(p=>{
+    p.price=Number.isFinite(+p.price)?Math.max(0,+p.price):0;
+    p.cost=Number.isFinite(+p.cost)?Math.max(0,+p.cost):0;
+    p.stock=Number.isFinite(+p.stock)?Math.max(0,+p.stock):0;
+    p.low=Number.isFinite(+p.low)?Math.max(0,+p.low):0;
+    if(!Array.isArray(p.aliases)||!p.aliases.length)p.aliases=[String(p.name||"item").toLowerCase()];
+    if(!p.emoji)p.emoji="🛍️";
+    if(!Number.isFinite(+p.expiryDate)||+p.expiryDate<=0)p.expiryDate=Date.now()+30*d;
+    if(!Number.isFinite(+p.baseDemand)||+p.baseDemand<=0)p.baseDemand=Math.max(.4,p.stock/14);
   });
-  S.customers.forEach((c,i)=>{
-    if(c.lastVisitDays==null)c.lastVisitDays=[1,2,3,1,16][i]??(3+i*4);
-    if(c.visits==null)c.visits=[26,18,14,31,7][i]??8;
+  S.customers.forEach(c=>{
+    c.lastVisitDays=Number.isFinite(+c.lastVisitDays)&&c.lastVisitDays!==null?Math.max(0,+c.lastVisitDays):null;
+    c.visits=Number.isFinite(+c.visits)?Math.max(0,+c.visits):0;
   });
   if(!S.reminders)S.reminders=[];
   if(!Array.isArray(S.aiChat)||!S.aiChat.length)S.aiChat=[{from:"out",text:"Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤"}];
-  /* english4: stored Tanglish greeting must never survive a reload/cloud restore */
   S.aiChat=S.aiChat.map(m=>{if(m&&typeof m.text==="string"&&/(Vanakkam|anna 🙏 Naan|Naan KadaiMate|Innaiki sales evlo|Stock low edhu|Udhaar yaar evlo|Naalaik+u forecast|kelunga|Voice-um pesalam)/.test(m.text))return{...m,text:"Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤"};return m});
   if(Array.isArray(S.chat))S.chat=S.chat.map(m=>{if(m&&typeof m.text==="string"&&window.__virelionScrubString)return{...m,text:window.__virelionScrubString(m.text)};return m});
 }
@@ -1203,47 +1243,55 @@ function trendFactor(){
 }
 function soldQty(pid){return S.orders.reduce((s,o)=>s+o.items.filter(i=>i.pid===pid).reduce((a,i)=>a+i.qty,0),0)}
 function dailyDemand(p){
-  const observed=soldQty(p.id); // today's demo orders as signal
-  return r2((p.baseDemand*0.72+observed*0.28)*trendFactor());
+  const base=Number.isFinite(+p.baseDemand)&&+p.baseDemand>0?+p.baseDemand:Math.max(.4,(Number.isFinite(+p.stock)?+p.stock:0)/14);
+  const observed=soldQty(p.id);
+  const v=(base*0.72+(Number.isFinite(observed)?observed:0)*0.28)*trendFactor();
+  return r2(Number.isFinite(v)?Math.max(0,v):0);
 }
 const WEEKDAY=[0.92,0.95,1,1.02,1.08,1.22,1.16]; // Sun..Sat
 function forecast(p,days=7){
+  const price=Number.isFinite(+p.price)?Math.max(0,+p.price):0,cost=Number.isFinite(+p.cost)?Math.max(0,+p.cost):0,stock=Number.isFinite(+p.stock)?Math.max(0,+p.stock):0;
   const base=dailyDemand(p);let qty=0;const daily=[];
   for(let i=1;i<=days;i++){const dt=new Date(Date.now()+i*86400e3);
-    const q=r2(base*WEEKDAY[dt.getDay()]*(1+i*0.004));daily.push({date:dt,qty:q,revenue:r2(q*p.price)});qty+=q}
-  return{qty:r2(qty),revenue:r2(qty*p.price),profit:r2(qty*(p.price-p.cost)),daily,
-    coverDays:p.stock>0?r2(p.stock/Math.max(base,.01)):0,confidence:clamp(88-Math.abs(trendFactor()-1)*60,62,94)};
+    const q=r2(base*WEEKDAY[dt.getDay()]*(1+i*0.004));daily.push({date:dt,qty:q,revenue:r2(q*price)});qty+=q}
+  return{qty:r2(qty),revenue:r2(qty*price),profit:r2(qty*(price-cost)),daily,
+    coverDays:stock>0?r2(stock/Math.max(base,.01)):0,confidence:clamp(88-Math.abs(trendFactor()-1)*60,62,94)};
 }
 function reorderPlan(p){
   const f=forecast(p),lead=2,safety=1.5,rop=r2(dailyDemand(p)*(lead+safety));
-  const need=Math.max(0,Math.ceil(f.qty-p.stock));
-  const priority=p.stock<=rop?clamp(100-f.coverDays*14,35,99):clamp(45-f.coverDays*4,5,44);
-  return{rop,need,cost:r2(need*p.cost),priority:Math.round(priority),coverDays:f.coverDays};
+  const stock=Number.isFinite(+p.stock)?Math.max(0,+p.stock):0,cost=Number.isFinite(+p.cost)?Math.max(0,+p.cost):0;
+  const need=Math.max(0,Math.ceil(f.qty-stock));
+  const priority=stock<=rop?clamp(100-f.coverDays*14,35,99):clamp(45-f.coverDays*4,5,44);
+  return{rop,need,cost:r2(need*cost),priority:Math.round(Number.isFinite(priority)?priority:0),coverDays:f.coverDays};
 }
 function expiryRisk(p){
-  const daysLeft=Math.ceil((p.expiryDate-Date.now())/86400e3);
-  const value=r2(p.stock*p.cost);
+  const expiry=Number.isFinite(+p.expiryDate)&&+p.expiryDate>0?+p.expiryDate:Date.now()+30*86400e3;
+  const daysLeft=Math.max(0,Math.ceil((expiry-Date.now())/86400e3));
+  const stock=Number.isFinite(+p.stock)?Math.max(0,+p.stock):0,cost=Number.isFinite(+p.cost)?Math.max(0,+p.cost):0,price=Number.isFinite(+p.price)?Math.max(0,+p.price):0;
+  const value=r2(stock*cost);
   const level=daysLeft<=2?"HIGH":daysLeft<=5?"MEDIUM":"LOW";
-  const margin=p.price?((p.price-p.cost)/p.price*100):0;
+  const margin=price>0?((price-cost)/price*100):0;
   const discount=level==="HIGH"?clamp(Math.floor(margin-4),5,35):level==="MEDIUM"?clamp(Math.floor(margin/2),0,20):0;
-  return{daysLeft,value,level,discount,sellThrough:r2(forecast(p,Math.max(daysLeft,1)).qty)};
+  return{daysLeft,value,level,discount:Math.max(0,discount),sellThrough:r2(forecast(p,Math.max(daysLeft,1)).qty)};
 }
 function customerIntel(c){
   const os=S.orders.filter(o=>o.customerId===c.id);
-  const spent=os.reduce((s,o)=>s+o.total,0),bal=udhaarBalance(c.id);
-  const recency=c.lastVisitDays,freq=c.visits+os.length;
-  let repeat=42+Math.min(freq,30)*1.15-recency*2.1-(bal>400?9:bal>0?4:0)+(spent>300?6:0);
+  const spent=os.reduce((s,o)=>s+(Number.isFinite(+o.total)?+o.total:0),0),bal=udhaarBalance(c.id);
+  const recency=os.length?(Number.isFinite(+c.lastVisitDays)&&c.lastVisitDays!==null?Math.max(0,+c.lastVisitDays):0):null;
+  const freq=(Number.isFinite(+c.visits)?Math.max(0,+c.visits):0)+os.length;
+  if(!os.length)return{spent:0,bal,recency:null,freq,repeat:0,churn:0,avgBasket:0,nextIn:null,ltv30:0,orders:0};
+  let repeat=42+Math.min(freq,30)*1.15-(recency||0)*2.1-(bal>400?9:bal>0?4:0)+(spent>300?6:0);
   repeat=Math.round(clamp(repeat,4,97));
   const churn=100-repeat;
-  const avgBasket=os.length?spent/os.length:260;
-  const nextIn=Math.max(1,Math.round(30/Math.max(freq/3,1)-recency*0.3));
+  const avgBasket=spent/os.length;
+  const nextIn=Math.max(1,Math.round(30/Math.max(freq/3,1)-(recency||0)*0.3));
   return{spent,bal,recency,freq,repeat,churn,avgBasket:r2(avgBasket),nextIn,
-    ltv30:r2(avgBasket*(freq/6)*repeat/100)};
+    ltv30:r2(avgBasket*(freq/6)*repeat/100),orders:os.length};
 }
 function dynamicOffers(){
   const out=[];
   S.products.forEach(p=>{
-    const e=expiryRisk(p),f=forecast(p),margin=(p.price-p.cost)/p.price*100;
+    const e=expiryRisk(p),f=forecast(p),margin=p.price>0?(p.price-p.cost)/p.price*100:0;
     const slow=f.coverDays>18;
     if((e.level!=="LOW"||slow)&&margin>10){
       const disc=e.discount||clamp(Math.floor(margin/2.4),5,22);
@@ -1261,20 +1309,24 @@ function dynamicOffers(){
   if(topPair){const[a,b]=topPair[0].split("+").map(prod);
     if(a&&b)out.push({type:"Smart bundle",p:a,disc:8,newPrice:r2((a.price+b.price)*0.92),
       extraQty:topPair[1]*3,extraProfit:r2((a.price+b.price)*0.08*topPair[1]*2),
-      reason:`${a.name} + ${b.name} serndhu vaanguraanga (${topPair[1]}× orders)`,bundle:b});}
+      reason:`${a.name} + ${b.name} are often bought together (${topPair[1]}× orders)`,bundle:b});}
   return out.sort((x,y)=>y.extraProfit-x.extraProfit).slice(0,5);
 }
 function profitOptimizer(){
   return S.products.map(p=>{
-    const base=dailyDemand(p),elasticity=p.price>150?-0.85:-1.25;
-    let best={price:p.price,profit:r2(base*(p.price-p.cost)),change:0};
+    const price=Number.isFinite(+p.price)?Math.max(0,+p.price):0,cost=Number.isFinite(+p.cost)?Math.max(0,+p.cost):0;
+    const base=dailyDemand(p);
+    if(!(price>0))return{p,best:{price:0,profit:0,change:0},current:0,gain:0};
+    const elasticity=price>150?-0.85:-1.25;
+    let best={price,profit:r2(base*(price-cost)),change:0};
     for(const ch of[-12,-8,-5,-3,3,5,8,12,15]){
-      const np=r2(p.price*(1+ch/100));if(np<=p.cost*1.03)continue;
-      const q=base*Math.pow(np/p.price,elasticity);
-      const profit=r2(q*(np-p.cost));
-      if(profit>best.profit)best={price:np,profit,change:ch};
+      const np=r2(price*(1+ch/100));if(np<=cost*1.03||!(np>0))continue;
+      const q=base*Math.pow(np/price,elasticity);
+      const profit=r2(q*(np-cost));
+      if(Number.isFinite(profit)&&profit>best.profit)best={price:np,profit,change:ch};
     }
-    return{p,best,current:r2(base*(p.price-p.cost)),gain:r2((best.profit-base*(p.price-p.cost))*30)};
+    const current=r2(base*(price-cost));
+    return{p,best,current,gain:r2((best.profit-current)*30)};
   }).sort((a,b)=>b.gain-a.gain);
 }
 function aiInsights(){
@@ -1286,8 +1338,8 @@ function aiInsights(){
   if(exp[0])ins.push({icon:"⏰",title:`${exp[0].p.name} expiry risk`,impact:exp[0].e.value,
     text:`Expires in ${exp[0].e.daysLeft} days, ${inr(exp[0].e.value)} of stock. A ${exp[0].e.discount}% offer will help it sell faster.`});
   const churn=S.customers.map(c=>({c,i:customerIntel(c)})).sort((a,b)=>b.i.churn-a.i.churn);
-  if(churn[0]&&churn[0].i.churn>45)ins.push({icon:"👥",title:`${churn[0].c.name} may stop coming`,impact:churn[0].i.ltv30,
-    text:`${churn[0].i.recency} days since last visit, churn risk ${churn[0].i.churn}%. Send an offer or a friendly WhatsApp message.`});
+  if(churn[0]&&churn[0].i.orders>0&&churn[0].i.churn>45)ins.push({icon:"👥",title:`${churn[0].c.name} may stop coming`,impact:churn[0].i.ltv30,
+    text:`${churn[0].i.recency??"—"} days since last visit, churn risk ${churn[0].i.churn}%. Send an offer or a friendly WhatsApp message.`});
   const opt=profitOptimizer().find(x=>x.gain>40);
   if(opt)ins.push({icon:"💹",title:`${opt.p.name} price can be optimized`,impact:opt.gain,
     text:`${inr(opt.p.price)} → ${inr(opt.best.price)} (${opt.best.change>0?"+":""}${opt.best.change}%) could add ~${inr(opt.gain)} extra profit per month (estimate).`});
@@ -1305,6 +1357,7 @@ function aiAnswer(qRaw){
   const has=(...ws)=>ws.some(w=>q.includes(w));
   // ACTION: create order
   if(has("order create","place order","create order","order add","order seiyu")&&!has("status","track","delivery","eta")){
+    ensureOrderProducts(qRaw);
     const{items}=parseOrder(qRaw);
     if(items.length){
       const custMatch=S.customers.find(c=>q.includes(c.name.toLowerCase().split(" ")[0]));
@@ -1317,7 +1370,7 @@ function aiAnswer(qRaw){
       log(`🤖 AI chatbot order #${o.id} — ${cust(o.customerId).name} ${inr(o.total)}`);save();
       return{text:`✅ Order created!\n${items.map(i=>prod(i.pid).emoji+" "+prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ")}\nCustomer: ${cust(o.customerId).name} · Total ${inr(o.total)} · ${o.pay}\nStock updated. See it on the Dashboard.`,refresh:true};
     }
-    return{text:"Tell me the items to order — e.g. “Order 2 kg rice, 1 litre milk for Meena”."};
+    return{text:"Tell me the items to order — e.g. “Order 2 kg rice, 1 litre milk”."};
   }
   // ACTION: reminder
   if(has("remind","reminder","ninaivu","nyabagam")){
@@ -1331,18 +1384,20 @@ function aiAnswer(qRaw){
     return{text:`💰 Today's sales: ${inr(todaySales())} (${todayOrders().length} orders)\nProfit (est.): ${inr(todayProfit())} · Margin ${todaySales()?Math.round(todayProfit()/todaySales()*100):0}%\n7-day sales: ${inr(S.history.reduce((s,d)=>s+d.sales,0)+todaySales())}`};
   if(has("profit","labam","laabam")){
     const opt=profitOptimizer()[0];
+    if(!opt||!(opt.p.price>0))return{text:`📈 Today's profit (est.): ${inr(todayProfit())}\nAdd products with prices in Stock to see price-optimization suggestions.`};
     return{text:`📈 Today's profit (est.): ${inr(todayProfit())}\nBig chance: ${opt.p.name} price ${inr(opt.p.price)} → ${inr(opt.best.price)} could add ~${inr(opt.gain)} extra profit per month (elasticity model).`};
   }
   if(has("credit","owes","balance")){
     const rows=S.customers.map(c=>({c,bal:udhaarBalance(c.id)})).filter(r=>r.bal>0).sort((a,b)=>b.bal-a.bal);
-    return{text:`📒 Total credit: ${inr(totalUdhaar())}\n${rows.map(r=>"• "+r.c.name+" — "+inr(r.bal)).join("\n")||"All clear 🎉"}\nSay “set a reminder for Selvi” if you want a reminder.`};
+    return{text:`📒 Total credit: ${inr(totalUdhaar())}\n${rows.map(r=>"• "+r.c.name+" — "+inr(r.bal)).join("\n")||"All clear 🎉"}\nSay “set a credit reminder” if you want a reminder.`};
   }
   if(has("forecast","next week","demand")){
+    if(!S.products.length)return{text:"🔮 Forecast tomorrow: ₹0\nAdd products in Stock first — then KadaiMate can forecast demand from your own shop data."};
     const top=S.products.map(p=>({p,f:forecast(p)})).sort((a,b)=>b.f.revenue-a.f.revenue).slice(0,4);
     const tot=S.products.reduce((s,p)=>s+forecast(p).revenue,0);
     return{text:`🔮 Next 7 days forecast sales: ~${inr(tot)} (confidence ~${Math.round(forecast(S.products[0]).confidence)}%)\nTop demand:\n${top.map(x=>"• "+x.p.name+" — "+fmtQty(x.f.qty,x.p.unit)+" (~"+inr(x.f.revenue)+")").join("\n")}\nWeekend demand is higher, keep stock ready by Friday.`};
   }
-  const _pm=S.products.find(p=>p.aliases.some(a=>aliasHit(q,a)));
+  const _pm=S.products.find(p=>(p.aliases||[]).some(a=>aliasHit(q,a)));
   if(_pm&&has("stock")&&!has("low","reorder")){const f=forecast(_pm),r=reorderPlan(_pm),e=expiryRisk(_pm);return{text:`${_pm.emoji} ${_pm.name}: stock ${fmtQty(_pm.stock,_pm.unit)}, price ${inr(_pm.price)}/${_pm.unit}\nDaily demand ~${fmtQty(dailyDemand(_pm),_pm.unit)} · ${f.coverDays} days cover · 7-day forecast ${fmtQty(f.qty,_pm.unit)} (~${inr(f.revenue)})\n${r.need?"📦 Reorder "+fmtQty(r.need,_pm.unit):"✅ No reorder needed"} · Expiry ${e.daysLeft} days (${e.level})`}}
   if(has("reorder","stock low","low stock")){
     const list=S.products.map(p=>({p,r:reorderPlan(p)})).filter(x=>x.r.need>0).sort((a,b)=>b.r.priority-a.r.priority).slice(0,5);
@@ -1354,10 +1409,10 @@ function aiAnswer(qRaw){
   }
   if(has("offer","discount","churn","customer","repeat")){
     const offers=dynamicOffers().slice(0,3);
-    const churn=S.customers.map(c=>({c,i:customerIntel(c)})).sort((a,b)=>b.i.churn-a.i.churn)[0];
-    return{text:`🎁 Dynamic offers:\n${offers.map(o=>"• "+o.type+": "+(o.bundle?o.p.name+" + "+o.bundle.name:o.p.name)+" "+o.disc+"% off → "+inr(o.newPrice)+" ("+o.reason+")").join("\n")}\n👥 Highest churn risk: ${churn.c.name} (${churn.i.churn}%, ${churn.i.recency} days since last visit) — send an offer.`};
+    const churn=S.customers.map(c=>({c,i:customerIntel(c)})).filter(x=>x.i.orders>0).sort((a,b)=>b.i.churn-a.i.churn)[0];
+    return{text:`🎁 Dynamic offers:\n${offers.length?offers.map(o=>"• "+o.type+": "+(o.bundle?o.p.name+" + "+o.bundle.name:o.p.name)+" "+o.disc+"% off → "+inr(o.newPrice)+" ("+o.reason+")").join("\n"):"No offer needed right now — add priced products and orders first."}${churn?`\n👥 Highest churn risk: ${churn.c.name} (${churn.i.churn}%, ${churn.i.recency??"—"} days since last visit) — send an offer.`:""}`};
   }
-  const pmatch=S.products.find(p=>p.aliases.some(a=>aliasHit(q,a)));
+  const pmatch=S.products.find(p=>(p.aliases||[]).some(a=>aliasHit(q,a)));
   if(pmatch){const f=forecast(pmatch),r=reorderPlan(pmatch),e=expiryRisk(pmatch);
     return{text:`${pmatch.emoji} ${pmatch.name}: stock ${fmtQty(pmatch.stock,pmatch.unit)}, price ${inr(pmatch.price)}/${pmatch.unit}\nDaily demand ~${fmtQty(dailyDemand(pmatch),pmatch.unit)} · ${f.coverDays} days cover · 7-day forecast ${fmtQty(f.qty,pmatch.unit)} (~${inr(f.revenue)})\n${r.need?"📦 Reorder "+fmtQty(r.need,pmatch.unit)+" (cost "+inr(r.cost)+")":"✅ No reorder needed"} · Expiry ${e.daysLeft} days (${e.level})`};}
   if(/\b(hi|hello|hey)\b/.test(q))
@@ -1387,7 +1442,7 @@ function aiChatHTML(){
   return `<div class="card" id="aiChatCard"><h3>🤖 KadaiMate AI Chatbot <span class="badge-ai">English</span></h3>
   <div class="wa-body" id="aiChatBody" style="border-radius:16px;min-height:260px;max-height:380px">
   ${S.aiChat.map(m=>`<div class="msg ${m.from}">${esc(m.text)}</div>`).join("")}</div>
-  <div class="chips">${["How much did we sell today?","What stock is low?","Who owes credit?","Tomorrow forecast","What offer can we run?","Order 2 kg rice and 1 litre milk for Meena","Send Selvi a credit reminder"].map(q=>`<button class="chip" data-aiq="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+  <div class="chips">${["How much did we sell today?","What stock is low?","Who owes credit?","Tomorrow forecast","What offer can we run?","Order 2 kg rice and 1 litre milk","Set a credit reminder"].map(q=>`<button class="chip" data-aiq="${esc(q)}">${esc(q)}</button>`).join("")}</div>
   <div class="voicebox">
     <button class="orb-btn" id="aiMic" title="Ask by voice">🎙️</button>
     <input id="aiInput" placeholder="Ask… sales / stock / credit / forecast / place an order">
@@ -1425,7 +1480,7 @@ function renderAI(){
     <div class="gauge"><i style="width:${health}%"></i></div></div>
   </div>
   <div class="shop-switch" style="margin-top:18px"><b>🏬 Multi-shop:</b>
-    <select id="shopSwitch" style="max-width:340px">${Object.entries(SHOPS).map(([k,v])=>`<option value="${k}" ${k===shopKey?"selected":""}>${esc(v.name)} — ${esc(v.area)}</option>`).join("")}</select>
+    <select id="shopSwitch" style="max-width:340px">${Object.entries(SHOPS).map(([k,v])=>`<option value="${k}" ${k===shopKey?"selected":""}>${esc(k==="main"?(S.shop.name||v.name):v.name)}${(k==="main"?S.shop.area:v.area)?" — "+esc(k==="main"?S.shop.area:v.area):""}</option>`).join("")}</select>
     <span class="note">Separate data is saved for each shop (demo).</span></div></div>
 
   <div class="grid kpis" style="margin-top:16px">
@@ -1449,7 +1504,7 @@ function renderAI(){
     <div class="card"><h3>Top forecast products</h3>
       ${S.products.map(p=>({p,f:forecast(p)})).sort((a,b)=>b.f.revenue-a.f.revenue).slice(0,6).map(x=>`
       <div class="row"><div class="grow"><b>${x.p.emoji} ${esc(x.p.name)}</b><small>7-day demand ${fmtQty(x.f.qty,x.p.unit)} · stock ${fmtQty(x.p.stock,x.p.unit)} · ${x.f.coverDays} days cover · confidence ${Math.round(x.f.confidence)}%</small>
-      <div class="gauge" style="margin-top:6px"><i style="width:${clamp(x.f.coverDays/10*100,3,100)}%"></i></div></div><b>${inr(x.f.revenue)}</b></div>`).join("")}
+      <div class="gauge" style="margin-top:6px"><i style="width:${clamp(x.f.coverDays/10*100,3,100)}%"></i></div></div><b>${inr(x.f.revenue)}</b></div>`).join("")||'<p class="note">Add products in Stock to see the forecast.</p>'}
     </div>
   </div>
 
@@ -1466,13 +1521,13 @@ function renderAI(){
     ${expiry.slice(0,6).map(x=>`<div class="row"><div class="grow"><b>${x.p.emoji} ${esc(x.p.name)}</b>
       <small>${x.e.daysLeft} days left · stock ${fmtQty(x.p.stock,x.p.unit)} · sell-through ~${fmtQty(x.e.sellThrough,x.p.unit)}</small></div>
       <span class="${x.e.level==="HIGH"?"risk-hi":x.e.level==="MEDIUM"?"risk-md":"risk-lo"}">${x.e.level}</span>
-      <b>${inr(x.e.value)}</b>${x.e.discount?`<span class="tag gold">${x.e.discount}% offer</span>`:""}</div>`).join("")}
+      <b>${inr(x.e.value)}</b>${x.e.discount?`<span class="tag gold">${x.e.discount}% offer</span>`:""}</div>`).join("")||'<p class="note">No products yet — expiry risk appears after you add stock.</p>'}
     <p class="note">Expiry dates are demo seed; in the pilot they come from supplier bills.</p></div>
     <div class="card"><h3>👥 Customer churn / repeat prediction</h3>
     ${custs.map(x=>`<div class="row"><div class="avatar">${esc(x.c.name[0])}</div>
-      <div class="grow"><b>${esc(x.c.name)}</b><small>${x.i.recency}d since last visit · ${x.i.freq} visits · avg basket ${inr(x.i.avgBasket)} · next order ~${x.i.nextIn}d</small>
+      <div class="grow"><b>${esc(x.c.name)}</b><small>${x.i.orders?`${x.i.recency??"—"}d since last visit · ${x.i.freq} visits · avg basket ${inr(x.i.avgBasket)} · next order ~${x.i.nextIn??"—"}d`:"No orders yet · avg basket —"}</small>
       <div class="gauge" style="margin-top:6px"><i style="width:${x.i.repeat}%"></i></div></div>
-      <div style="text-align:right"><span class="${x.i.churn>55?"risk-hi":x.i.churn>35?"risk-md":"risk-lo"}">Churn ${x.i.churn}%</span><br><small style="color:var(--muted)">Repeat ${x.i.repeat}%</small></div></div>`).join("")}
+      <div style="text-align:right"><span class="${x.i.orders?(x.i.churn>55?"risk-hi":x.i.churn>35?"risk-md":"risk-lo"):"risk-lo"}">${x.i.orders?"Churn "+x.i.churn+"%":"New customer"}</span><br><small style="color:var(--muted)">Repeat ${x.i.repeat}%</small></div></div>`).join("")}
     </div>
   </div>
 
@@ -1544,7 +1599,7 @@ function switchShop(key){
     S.shop={...S.shop,name:SHOPS[key].name,area:SHOPS[key].area};
     S.products.forEach(p=>p.stock=r2(p.stock*m));}
   migrateAI();currentBill=null;save();renderAll();showView("ai");
-  toast("🏬 "+SHOPS[key].name+" open panniten");
+  toast("🏬 "+(key==="main"?(S.shop.name||SHOPS[key].name):SHOPS[key].name)+" opened");
 }
 document.addEventListener("click",e=>{
   const q=e.target.closest("[data-aiq]");if(q)return sendAIChat(q.dataset.aiq);
@@ -1672,7 +1727,7 @@ function posGrid(q){
    .map(p=>`<button class="pos-item tilt" data-pos-add="${p.id}" aria-label="Add ${esc(p.name)}">
     <span class="em">${p.emoji}</span><b>${esc(p.name)}</b><small>${inr(p.price)}/${p.unit}</small><br>
     <span class="stk" style="color:${p.stock<=p.low?"var(--amber)":"var(--green)"}">${fmtQty(p.stock,p.unit)} stock</span></button>`).join("")
-   ||`<p class="note">Product kedakala.</p>`;
+   ||`<p class="note">No product found. Add it in Stock first.</p>`;
 }
 function posCheckout(pay){
   const m=M();if(!m.posCart.length)return toast("Cart is empty — add a product");
@@ -1706,7 +1761,7 @@ function renderDelivery(){
      <label style="display:inline-flex;align-items:center;gap:7px">Rider
       <select data-del-rider="${o.id}" style="width:auto;padding:8px"><option value="">Assign rider</option>${riders().map(r=>`<option ${r.name===d.rider?"selected":""}>${esc(r.name)}${r.present?"":" (absent)"}</option>`).join("")}</select></label>
      <label style="display:inline-flex;align-items:center;gap:7px">ETA mins<input type="number" min="1" max="600" value="${d.eta||""}" placeholder="—" data-del-eta="${o.id}" style="width:80px;padding:8px"></label>
-     <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/91${(c.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent("Hello "+c.name+" 🙏 Your KadaiMate order #"+o.id+" is now at the '"+stages[st]+"' stageku."+(d.eta?" ETA ~"+d.eta+" mins.":"")+" — "+S.shop.name)}">💬 WhatsApp tracking update</a>
+     <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/91${(c.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent("Hello "+c.name+" 🙏 Your KadaiMate order #"+o.id+" is now at the '"+stages[st]+"' stage."+(d.eta?" ETA ~"+d.eta+" mins.":"")+" — "+S.shop.name)}">💬 WhatsApp tracking update</a>
     </div></div>`};
   $("#view-delivery").innerHTML=`<h2 class="sec">🚴 Delivery Tracking <small>live stage flow · rider assign · WhatsApp update</small></h2>
    <div class="grid kpis" style="margin-bottom:16px">${kpi("Active deliveries",active.length,"packed / out for delivery")}
@@ -1794,13 +1849,13 @@ function renderCampaigns(){
   $("#view-campaigns").innerHTML=`<h2 class="sec">📣 Campaigns <small>WhatsApp offers · segment audience · honest reach estimate</small></h2>
   <div class="grid cols2"><div class="card"><h3>✨ Create campaign</h3>
    <form id="campaignForm" style="display:grid;gap:12px">
-    <label>Campaign name<input name="name" required placeholder="Pongal Special Offer"></label>
+    <label>Campaign name<input name="name" required placeholder="Festival Special Offer"></label>
     <label>Audience segment<select name="segment"><option>All customers</option><option>Credit balance &gt; ₹0</option><option>Gold loyalty members</option></select></label>
     <label>When<input name="when" placeholder="Friday 9 AM"></label>
     <label>WhatsApp message<textarea name="msg" rows="3" required placeholder="Hello 🙏 This week's special offer…"></textarea></label>
     <button class="btn gold" type="submit">📣 Create & schedule</button></form>
    <div class="chips">
-    <button class="chip" data-camp-preset="Festival Offer|Hello 🙏 Festival special: provisions full set 10% off. WhatsApp place ordernga!">🎉 Festival</button>
+    <button class="chip" data-camp-preset="Festival Offer|Hello 🙏 Festival special: full provisions set 10% off. Please place your order on WhatsApp!">🎉 Festival</button>
     <button class="chip" data-camp-preset="Clearance Sale|Hello 🙏 Stock clearance: selected items up to 20% off, today only!">🏷️ Clearance</button>
     <button class="chip" data-camp-preset="New Arrival|Hello 🙏 New stock has arrived! Fresh items ready. Please order.">🆕 New arrival</button>
    </div></div>
@@ -1809,7 +1864,7 @@ function renderCampaigns(){
     <div class="grow"><b>${esc(cp.name)}</b><small>${esc(cp.segment)} · ~${segCount(cp.segment)} customers · ${esc(cp.when||"—")}</small>
     <small style="display:block;margin-top:4px">“${esc(cp.msg)}”</small></div>
     <span class="tag ${cp.status==="Scheduled"?"gold":"amber"}">${esc(cp.status)}</span>
-    <button class="btn small wa" data-camp-send="${cp.id}">Send links</button></div>`).join("")}
+    <button class="btn small wa" data-camp-send="${cp.id}">Send links</button><button class="btn small ghost" data-camp-del="${cp.id}" aria-label="Delete campaign ${esc(cp.name)}">🗑 Delete</button></div>`).join("")||'<p class="note">No campaigns yet. Create your first campaign beside this.</p>'}
    <p class="note">Per-customer WhatsApp links are generated in the demo. Bulk broadcast only with WhatsApp Business API + opt-in in the pilot — we never spam.</p>
   </div></div><div id="campLinks"></div>`;
 }
@@ -1848,10 +1903,15 @@ function renderAnalytics(){
 }
 function renderSetup(){
   const m=M();
+  let _profile={};try{_profile=JSON.parse(localStorage.getItem("tcs_profile_kadaimate")||"{}")||{}}catch(e){}
+  if(_profile.business&&(!S.shop.name||S.shop.name==="My Shop"))S.shop.name=_profile.business;
+  if(_profile.area&&!S.shop.area)S.shop.area=_profile.area;
+  if(_profile.phone&&!S.shop.phone)S.shop.phone=_profile.phone;
   $("#view-setup").innerHTML=`<h2 class="sec">⚙️ Settings <small>shop profile · theme · accessibility</small></h2>
   <div class="grid cols2">
    <div class="card"><h3>🏪 Shop profile</h3>
     <form id="shopForm" style="display:grid;gap:12px">
+     <label>Owner name<input name="owner" value="${esc(_profile.name||"")}" placeholder="Your name"></label>
      <label>Shop name<input name="name" value="${esc(S.shop.name)}" required></label>
      <label>Area / address<input name="area" value="${esc(S.shop.area)}"></label>
      <label>WhatsApp phone<input name="phone" value="${esc(S.shop.phone)}"></label>
@@ -2003,9 +2063,16 @@ document.addEventListener("click",e=>{
   const lb=e.target.closest("[data-loyalty-bonus]");
   if(lb){const cid=lb.dataset.loyaltyBonus;m.loyaltyBonus[cid]=(m.loyaltyBonus[cid]||0)+100;
     save();renderAll();showView("loyalty");toast("⭐ "+cust(cid).name+" +100 bonus points");return}
+  const campDel=e.target.closest("[data-camp-del]");
+  if(campDel){const cp=m.campaigns.find(x=>x.id===campDel.dataset.campDel);if(!cp)return;
+    if(campDel.dataset.armed!=="1"){campDel.dataset.armed="1";campDel.textContent="Tap again to delete";
+      toast("Tap Delete again to remove campaign: "+cp.name);
+      setTimeout(()=>{if(campDel.isConnected&&campDel.dataset.armed==="1"){campDel.dataset.armed="";campDel.textContent="🗑 Delete"}},5000);return}
+    m.campaigns=m.campaigns.filter(x=>x.id!==cp.id);save();renderAll();showView("campaigns");
+    toast("📣 Campaign deleted: "+cp.name+" ✓");return}
   const preset=e.target.closest("[data-camp-preset]");
   if(preset){const[name,msg]=preset.dataset.campPreset.split("|");
-    const f=$("#campaignForm");f.name.value=name;f.msg.value=msg;f.when.value="Tomorrow 9 AM";toast("📣 Preset ready — create it");return}
+    const f=$("#campaignForm");f.querySelector('[name="name"]').value=name;f.querySelector('[name="msg"]').value=msg;f.querySelector('[name="when"]').value="Tomorrow 9 AM";toast("📣 Preset ready — create it");return}
   const cs=e.target.closest("[data-camp-send]");
   if(cs){const cp=m.campaigns.find(x=>x.id===cs.dataset.campSend);
     const aud=cp.segment.includes("Credit")?S.customers.filter(c=>udhaarBalance(c.id)>0)
@@ -2040,13 +2107,19 @@ document.addEventListener("submit",e=>{
     m.campaigns.unshift({id:"cp"+(++S.seq),name:String(f.get("name")),segment:String(f.get("segment")),channel:"WhatsApp",when:String(f.get("when")||"—"),status:"Scheduled",msg:String(f.get("msg"))});
     save();renderAll();showView("campaigns");toast("📣 Campaign scheduled ✓")}
   if(e.target.id==="shopForm"){e.preventDefault();
-    S.shop={name:String(f.get("name")),area:String(f.get("area")),phone:String(f.get("phone")),upi:String(f.get("upi"))};
+    S.shop={name:String(f.get("name")).trim(),area:String(f.get("area")).trim(),phone:String(f.get("phone")).trim(),upi:String(f.get("upi")).trim()};
+    try{const p=JSON.parse(localStorage.getItem("tcs_profile_kadaimate")||"{}")||{};
+      p.name=String(f.get("owner")||p.name||"").trim();p.business=S.shop.name;p.area=S.shop.area;p.phone=S.shop.phone;
+      localStorage.setItem("tcs_profile_kadaimate",JSON.stringify(p));
+      const t=document.getElementById("ownShopTitle");if(t)t.textContent="✅ "+S.shop.name+(S.shop.area?" · "+S.shop.area:"");
+      document.querySelectorAll(".pill.live").forEach(el=>el.textContent="● "+S.shop.name.toUpperCase());
+    }catch(err){}
     save();renderAll();showView("setup");toast("🏪 Shop profile saved ✓")}
 });
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=english4").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=azfix1").catch(()=>{});
 }
 
 
@@ -2090,6 +2163,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 (function(){
   if(!S.access||typeof S.access!=="object")S.access={approved:false,requests:[],licenses:[]};
   const A=S.access;
+  delete A.pin;delete A.adminPin;
+  try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/(^|[-_])pin($|[-_])/i.test(k))localStorage.removeItem(k)}}catch(e){}
   if(!Array.isArray(A.requests))A.requests=[];
   if(!Array.isArray(A.licenses))A.licenses=[];
   /* english4: old support email must never prefill Admin/customer fields */
@@ -2130,7 +2205,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   });
   function drawAccess(){
     checkExpiry();
-    const _af=$("#adminForm");const _ae=_af&&_af.querySelector('[name="email"]');if(_ae&&_ae.value===OLD_EMAIL)_ae.value="";
+    const _af=$("#adminForm");const _ae=_af&&_af.querySelector('[name="email"]');if(_ae&&_ae.value===OLD_EMAIL)_ae.value="";const _ap=_af&&_af.querySelector('[name="pin"]');if(_ap)_ap.value="";
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
       ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ••••${esc(String(A.key||"").slice(-4))}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · All live features are open.</div>`
@@ -2145,7 +2220,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const r=A.requests[+b.getAttribute("data-reqfill")];if(!r)return;
     const f=$("#adminForm");if(!f)return;
     const setF=(n,v)=>{const el=f.querySelector('[name="'+n+'"]');if(el)el.value=v};
-    setF("req",reqCode(r));setF("email",(r.email&&r.email!==OLD_EMAIL)?r.email:"");setF("phone","91"+r.phone);setF("shop",r.shop);
+    setF("pin","");setF("req",reqCode(r));setF("email",(r.email&&r.email!==OLD_EMAIL)?r.email:"");setF("phone","91"+r.phone);setF("shop",r.shop);
     toast("👑 Admin form auto-filled — enter PIN and tap Approve");
   });
   /* Auto-generate request code preview as customer types */
@@ -2178,7 +2253,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       <p class="note">Tap WhatsApp / Email and the message opens pre-filled; tap Send. True auto-email (without tapping send) needs the backend — coming in the pilot.</p>`;
       toast("🙋 Access request ready ✓");}
     if(e.target.id==="adminForm"){e.preventDefault();
-      if(String(f.get("pin"))!=="9047"){$("#adminResult").innerHTML='<div class="alert red">❌ Wrong admin PIN</div>';return}
+      const _pinInput=e.target.querySelector('[name="pin"]');const _pin=String(f.get("pin")||"");if(_pinInput)_pinInput.value="";if(_pin!=="9047"){$("#adminResult").innerHTML='<div class="alert red">❌ Wrong admin PIN</div>';return}
       const code=String(f.get("req")).trim().toUpperCase();
       let r=A.requests.find(x=>reqCode(x)===code);
       if(!r){
@@ -2316,24 +2391,19 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
    S.orders.forEach(o=>o.items.forEach(i=>rows.push([new Date(o.time).toISOString().slice(0,10),"Sales",o.id.toUpperCase(),cust(o.customerId).name,prod(i.pid)?.name||i.pid,i.qty,i.price,(i.qty*i.price).toFixed(2),5,o.pay])));
    return rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
  }
- const market=[
-  ["Salem Provision Wholesale","Rice, dal, oil","Alagapuram","₹54/kg rice (demo)","919047070597"],
-  ["Fairlands Fresh Mart Wholesale","Vegetables, banana","Fairlands","Daily rate (demo)","919047070597"],
-  ["Shevapet General Traders","Soap, biscuits, salt","Shevapet","Bulk offer (demo)","919047070597"],
-  ["Five Roads Dairy Supply","Milk, curd, paneer","Five Roads","₹24/litre milk (demo)","919047070597"]];
  function renderPro(){
   sec.innerHTML=`<h2 class="sec">🚀 Pro Tools <small>GST · barcode · printer · Tally · GPS · marketplace · setup guides — zero-cost demo</small></h2>
   <div class="pro-grid">
    <div class="card"><h3>🧾 GST Invoice + 🖨️ Printer Bill</h3>
     <label>Order<select id="gstOrder">${S.orders.map(o=>`<option value="${o.id}">#${o.id} · ${esc(cust(o.customerId).name)} · ${inr(o.total)}</option>`).join("")}</select></label>
-    <label>GSTIN<input id="gstin" placeholder="33ABCDE1234F1Z5"></label>
+    <label>GSTIN<input id="gstin" value="" autocomplete="off" placeholder="Enter your GSTIN (optional)"></label>
     <label>GST rate<select id="gstRate"><option>0</option><option selected>5</option><option>12</option><option>18</option></select></label>
     <div class="actions"><button class="btn gold" id="printGST">🧾 GST invoice print</button><button class="btn" id="printThermal">🖨️ 80mm thermal bill</button></div>
-    <p class="note">Select the printer in browser print. Do not put a demo GSTIN on a real bill.</p></div>
-   <div class="card"><h3>📷 Barcode Scanner</h3><video id="scanVideo" playsinline muted></video>
+    <p class="note">Select the printer in browser print. Enter your own GSTIN only if your shop is GST-registered.</p></div>
+   <div class="card"><h3>📷 Barcode Scanner</h3><video id="scanVideo" playsinline muted style="display:none;width:100%;border-radius:12px;background:#111"></video>
     <input id="barcodeInput" placeholder="Type barcode / product name (e.g. rice)">
     <div class="actions"><button class="btn gold" id="startScan">📷 Camera scan</button><button class="btn" id="manualBarcode">Add to POS cart</button><button class="btn" id="stopScan">Stop</button></div>
-    <p class="note" id="scanStatus">Camera scan works on Chrome Android with BarcodeDetector support; otherwise manual entry.</p></div>
+    <p class="note" id="scanStatus">Tap Camera scan — your browser will ask for camera permission. If permission is denied or scanning is not supported, type the barcode or product name above and tap Add to POS cart.</p></div>
    <div class="card"><h3>📥 Tally Export</h3><p class="note">Sales vouchers CSV — ready format for Tally / Excel import.</p>
     <div class="actions"><button class="btn gold" id="tallyBtn">⬇️ Tally CSV download</button></div>
     <p class="note">${S.orders.length} orders will be exported. Confirm Tally mapping with your accountant.</p></div>
@@ -2341,10 +2411,8 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
     <label>Customer<select id="gpsCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.area)}</option>`).join("")}</select></label>
     <div class="actions"><button class="btn gold" id="gpsBtn">📍 My location + route</button><a class="btn" target="_blank" rel="noopener" id="gpsMap" href="https://www.google.com/maps/search/?api=1&query=Salem">🗺️ Google Maps</a></div>
     <p class="note" id="gpsStatus">With GPS permission you get a current-location link + customer-area route. Live rider tracking comes with the backend pilot.</p></div>
-   <div class="card" style="grid-column:span 2"><h3>🏪 Supplier Marketplace <small>(demo listings)</small></h3>
-    ${market.map(m=>`<div class="row"><div class="grow"><b>${m[0]}</b><small>${m[1]} · ${m[2]} · ${m[3]}</small></div>
-    <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/${m[4]}?text=${encodeURIComponent("Hello, I want price details for "+m[0]+" on the KadaiMate marketplace.")}">Enquiry →</a></div>`).join("")}
-    <p class="note">Live marketplace only after real supplier onboarding + price verification. Demo listings for now, no fake orders.</p></div>
+   <div class="card" style="grid-column:span 2"><h3>🏪 Supplier Marketplace</h3>
+    <p class="note">No supplier listings yet. The marketplace opens only after real suppliers are onboarded and their prices are verified — no demo listings are shown as live.</p></div>
    <div class="card" style="grid-column:span 2"><h3>🛠️ Live Guides <small>honest — connects in the pilot</small></h3>
     ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer orders come directly to KadaiMate. Cost: Meta conversation charges, confirmed in the pilot."],
        ["💳 Real UPI","Exact unique-paise UPI (9047070597@fam) + UTR + PAYVERIFY email → FamApp alert matches, a signed access code is emailed. No payment gateway."],
@@ -2360,31 +2428,34 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
   document.querySelector("#tallyBtn").onclick=()=>{download("kadaimate-tally-sales.csv",tallyCSV());toast("📥 Tally CSV downloaded")};
   const addCode=code=>{
     code=String(code||"").trim().toLowerCase();if(!code)return;
-    const p=S.products.find(x=>x.id===code||x.name.toLowerCase().includes(code)||x.aliases.some(a=>a.toLowerCase()===code));
-    if(!p){toast("❌ Product kandupidika mudiyala: "+code);return}
+    const p=S.products.find(x=>x.id===code||x.name.toLowerCase().includes(code)||(x.aliases||[]).some(a=>String(a).toLowerCase()===code));
+    if(!p){toast("❌ Product not found: "+code);return}
     if(!S.mega)S.mega={};if(!S.mega.posCart)S.mega.posCart=[];
     const ex=S.mega.posCart.find(i=>i.pid===p.id);ex?ex.qty++:S.mega.posCart.push({pid:p.id,qty:1});
     save();renderAll();showView("pos");toast("📷 "+p.name+" added to POS cart ✓");
   };
   document.querySelector("#manualBarcode").onclick=()=>addCode(document.querySelector("#barcodeInput").value);
-  document.querySelector("#stopScan").onclick=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;toast("📷 Scanner stopped")};
+  document.querySelector("#stopScan").onclick=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;const v=document.querySelector("#scanVideo");if(v){v.srcObject=null;v.style.display="none"}const st=document.querySelector("#scanStatus");if(st)st.textContent="Scanner stopped. Tap Camera scan to start again, or type the barcode manually.";toast("📷 Scanner stopped")};
   document.querySelector("#startScan").onclick=async()=>{
-    const st=document.querySelector("#scanStatus");
-    if(!("BarcodeDetector" in window)){st.textContent="⚠️ No barcode detector in this browser — use manual entry (try Chrome Android).";return}
+    const st=document.querySelector("#scanStatus"),v=document.querySelector("#scanVideo");
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="⚠️ Camera is not available in this browser — type the barcode or product name above and tap Add to POS cart.";return}
+    if(!("BarcodeDetector" in window)){st.textContent="⚠️ Barcode scanning is not supported in this browser — type the barcode or product name above and tap Add to POS cart. Camera scan works best in Chrome on Android.";return}
+    st.textContent="📷 Asking for camera permission… please tap Allow.";
     try{detector=new BarcodeDetector({formats:["ean_13","ean_8","code_128","qr_code"]});
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-      const v=document.querySelector("#scanVideo");v.srcObject=stream;await v.play();st.textContent="📷 Scanning… hold the barcode in front of the camera";
+      v.style.display="block";v.srcObject=stream;await v.play();st.textContent="📷 Scanning… hold the barcode in front of the camera.";
       const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);
-        if(codes.length){stream.getTracks().forEach(t=>t.stop());stream=null;addCode(codes[0].rawValue);return}}catch(e){}
+        if(codes.length){stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.style.display="none";addCode(codes[0].rawValue);return}}catch(e){}
         requestAnimationFrame(tick)};tick();
-    }catch(e){st.textContent="⚠️ No camera permission — use manual entry."}
+    }catch(e){stream=null;v.srcObject=null;v.style.display="none";
+      st.textContent=(e&&e.name==="NotAllowedError")?"⚠️ Camera permission was denied. Allow camera access in your browser settings, or type the barcode manually above.":"⚠️ Camera could not start — type the barcode or product name above and tap Add to POS cart."}
   };
   document.querySelector("#gpsBtn").onclick=()=>{
     const c=cust(document.querySelector("#gpsCust").value),st=document.querySelector("#gpsStatus");
     const dest=encodeURIComponent((c.area||"Salem")+", Salem, Tamil Nadu");
     document.querySelector("#gpsMap").href="https://www.google.com/maps/dir/?api=1&destination="+dest;
     if(!navigator.geolocation){st.textContent="GPS is not supported — use the Maps route link.";return}
-    st.textContent="📍 Location edukuren…";
+    st.textContent="📍 Getting your location…";
     navigator.geolocation.getCurrentPosition(pos=>{
       const {latitude:la,longitude:lo}=pos.coords;
       const link=`https://www.google.com/maps/dir/?api=1&origin=${la},${lo}&destination=${dest}`;
@@ -2463,7 +2534,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
   var msg=document.getElementById("ownProductMsg");
   if(!name||!(price>=0)){msg.textContent="⚠️ Enter name + price correctly.";return}
   function add(photo){try{
-    S.products.push({id:"p"+(++S.seq),name:name,ta:name,emoji:"🛍️",photo:photo||"",price:price,cost:price,stock:parseFloat(f.get("stock"))||0,unit:f.get("unit")||"pc",low:5,aliases:[name.toLowerCase()],own:true});
+    S.products.push({id:"p"+(++S.seq),name:name,ta:name,emoji:"🛍️",photo:photo||"",price:price,cost:price,stock:parseFloat(f.get("stock"))||0,unit:f.get("unit")||"pc",low:5,aliases:[name.toLowerCase()],own:true,baseDemand:Math.max(0.4,(parseFloat(f.get("stock"))||0)/14),expiryDate:Date.now()+30*86400e3});
     save();renderAll();form.reset();msg.textContent="✅ "+name+" saved — it appears in Stock + Bill. Add another!";
     form.querySelector('[name="name"]').focus();
    }catch(err){msg.textContent="⚠️ Could not save (photo too large?) — try without a photo."}}
@@ -2553,7 +2624,7 @@ document.addEventListener("DOMContentLoaded",function(){
  if(t)t.textContent="✅ "+p.business+(p.area?" · "+p.area:"");
  if(x)x.textContent="Your shop is ready. Add your own products — data syncs to your account.";
  document.querySelectorAll(".pill.live").forEach(function(e){e.textContent="● "+p.business.toUpperCase()});
- if(typeof S!=="undefined"&&S.shop&&!S.ownShop){S.shop.name=p.business;if(p.area)S.shop.area=p.area;if(p.phone)S.shop.phone=p.phone;if(typeof save==="function")save();}
+ if(typeof S!=="undefined"&&S.shop){var _changed=false;if(p.business&&(!S.shop.name||S.shop.name==="My Shop")){S.shop.name=p.business;_changed=true}if(p.area&&!S.shop.area){S.shop.area=p.area;_changed=true}if(p.phone&&!S.shop.phone){S.shop.phone=p.phone;_changed=true}if(_changed){if(typeof save==="function")save();if(typeof renderAll==="function")renderAll();}}
  return true}catch(e){return false}}
  var n=0,iv=setInterval(function(){if(apply()||++n>40)clearInterval(iv)},500);document.addEventListener("DOMContentLoaded",apply);})();
 </script>
@@ -2702,6 +2773,25 @@ function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
  document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
+ var _existing=localProfile()||{};
+ var pendingDp="";try{pendingDp=localStorage.getItem(dpKey())||_existing.dp||(prefill&&prefill.dp)||"";}catch(e){pendingDp=_existing.dp||"";}
+ var dpLabel=document.createElement("label");dpLabel.textContent="Profile photo (DP)";f.appendChild(dpLabel);
+ var dpPreview=document.createElement("div");dpPreview.id="tcs-profile-dp-preview";
+ dpPreview.style.cssText="width:84px;height:84px;border-radius:50%;background:#f97316;color:#fff;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:6px 0 10px";
+ function paintDpPreview(){if(pendingDp){dpPreview.innerHTML='<img alt="Profile photo preview" style="width:100%;height:100%;object-fit:cover;display:block">';dpPreview.querySelector("img").src=pendingDp;}
+  else{var _nm=(prefill&&prefill.name)||_existing.name||"";dpPreview.textContent=((_nm||"?").trim().charAt(0)||"?").toUpperCase();}}
+ paintDpPreview();f.appendChild(dpPreview);
+ var dpInput=document.createElement("input");dpInput.type="file";dpInput.name="dpPhoto";dpInput.id="tcs-profile-dp-file";dpInput.accept="image/*";
+ dpInput.setAttribute("aria-label","Upload profile photo");
+ dpInput.onchange=function(){var file=this.files&&this.files[0];if(!file)return;
+  var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
+   var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
+   var x=c.getContext("2d");var m=Math.min(img.width,img.height);
+   x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+   pendingDp=c.toDataURL("image/jpeg",0.82);paintDpPreview();say("Photo ready — tap Save profile.",1);};
+   img.onerror=function(){say("Could not read that photo. Try another image.");};img.src=rd.result;};
+  rd.onerror=function(){say("Could not read that photo. Try another image.");};rd.readAsDataURL(file);};
+ f.appendChild(dpInput);
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
   if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
@@ -2710,11 +2800,15 @@ function showProfile(prefill,editing){setLoading(false);
  var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
  if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
   cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
- f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+ f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:(_existing.email||""),dp:pendingDp||_existing.dp||""};
   FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
   for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
   if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
-  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  if(p.dp){try{localStorage.setItem(dpKey(),p.dp);}catch(e){}}
+  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));
+  try{if(typeof S!=="undefined"&&S.shop){if(p.business)S.shop.name=p.business;if(p.area)S.shop.area=p.area;if(p.phone)S.shop.phone=p.phone;
+   if(typeof save==="function")save();if(typeof renderAll==="function")renderAll();}}catch(e){}
+  say("Saving…",1);
   pushRow(profileKey(),p).then(function(){openApp();});};
  gate.hidden=false;}
 function dpKey(){return "tcs_dp_"+SLUG;}
@@ -2896,17 +2990,52 @@ document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&thi
   edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
  document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
 })();
-/* easy quick add: tap the app's own primary add action */
-document.getElementById("tcs-quick-add").onclick=function(){
- var els=document.querySelectorAll("button,a");var best=null;
- for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
-  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
-  var t=(el.textContent||"").trim().toLowerCase();
-  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
- if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
-  setTimeout(function(){best.click();},350);return;}
- var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
- if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+/* easy quick add: context-aware primary action for the current module */
+(function(){
+ var QA_TARGETS={
+  orders:["orders","#waInput","＋ New order"],
+  udhaar:["udhaar","#udhaarForm input[name='amount']","＋ Add credit"],
+  stock:["stock","#productForm input[name='name']","＋ Add product"],
+  customers:["customers","#customerForm input[name='name']","＋ Add customer"],
+  pos:["pos","#posSearch","＋ Add to bill"],
+  delivery:["delivery","#driverForm input[name='name']","＋ Add driver"],
+  suppliers:["suppliers","#supplierForm input[name='name']","＋ Add supplier"],
+  team:["team","#staffForm input[name='name']","＋ Add staff"],
+  loyalty:["customers","#customerForm input[name='name']","＋ Add customer"],
+  campaigns:["campaigns","#campaignForm input[name='name']","＋ Campaign"],
+  setup:["setup","#shopForm input[name='name']","⚙ Settings"],
+  pro:["pro","#barcodeInput","📷 Barcode"],
+  ai:["ai","#aiInput","🤖 Ask AI"]
+ };
+ function qaView(){
+  var landing=document.getElementById("landingWrap");
+  if(landing&&landing.classList.contains("on"))return "landing";
+  var on=document.querySelector(".view.on");
+  return on?on.id.replace("view-",""):"dashboard";
+ }
+ function qaSyncLabel(){
+  var btn=document.getElementById("tcs-quick-add");if(!btn||btn.hidden)return;
+  var t=QA_TARGETS[qaView()];
+  btn.textContent=t?t[2]:"＋ Add product";
+ }
+ setInterval(qaSyncLabel,1000);
+ document.getElementById("tcs-quick-add").onclick=function(){
+  var view=qaView();
+  var t=QA_TARGETS[view]||["stock","#productForm input[name='name']","＋ Add product"];
+  if(t[0]!==view){
+   var nav=document.querySelector('#mainNav button[data-view="'+t[0]+'"]');
+   if(nav)nav.click();
+  }
+  setTimeout(function(){
+   var el=document.querySelector(t[1]);
+   if(!el){var nav2=document.querySelector('#mainNav button[data-view="stock"]');if(nav2)nav2.click();
+    setTimeout(function(){var el2=document.querySelector("#productForm input[name='name']");
+     if(el2){el2.scrollIntoView({behavior:"smooth",block:"center"});el2.focus();}},150);return;}
+   el.scrollIntoView({behavior:"smooth",block:"center"});
+   setTimeout(function(){el.focus();},250);
+  },180);
+ };
+})();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
@@ -2925,8 +3054,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* keep app header clear of the profile button */
 header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-right:66px!important}
 /* quick-add clear of bottom nav + content reserve */
-#tcs-quick-add{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;min-height:48px;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
-body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+#tcs-quick-add{right:14px!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;min-height:44px!important;padding:10px 14px!important;font-size:.92rem!important;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 /* login card fits small screens, scrolls inside */
 .tcs-auth-card{max-height:calc(100dvh - 36px);overflow-y:auto}
 .tcs-auth-card input{font-size:16px}
@@ -2945,7 +3074,7 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-are
 <style id="tcs-drawer-nav-css">
 /* no bottom menu — side drawer only */
 .bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
-body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 #tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
 #tcs-hamburger[hidden]{display:none}
 header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-left:66px!important}
