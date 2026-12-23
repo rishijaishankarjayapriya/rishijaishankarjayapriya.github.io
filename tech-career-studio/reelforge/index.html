@@ -1022,5 +1022,23 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <!--/tcs-drawer-nav-->
+
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">Payment verify aana access code email-la varum. Registered email + code paste pannunga.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="reelforge",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
 </body>
 </html>
