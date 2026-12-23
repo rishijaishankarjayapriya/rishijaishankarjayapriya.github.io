@@ -29,6 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook — Money Tracker | Virelion Technologies</title>
+<meta name="app-version" content="azfix1"><script>window.__CASHBOOK_VERSION='azfix1';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});});}</script>
 <meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -242,15 +243,15 @@ try{
 <div class="grid">
 <div class="card">
 <h3>New entry</h3><p class="hint">Select a category, enter the amount — that is it.</p>
-<div class="seg" id="typeSeg"><button type="button" data-t="expense" class="on">Expense ↓</button><button type="button" data-t="income">Income ↑</button></div>
+<div class="seg" id="typeSeg"><button type="button" data-t="expense" class="on" aria-pressed="true">Expense ↓</button><button type="button" data-t="income" aria-pressed="false">Income ↑</button></div>
 <form id="txForm">
 <div class="row">
-<div><label>Amount (₹)</label><input id="txAmt" type="number" min="1" step="any" required placeholder="500"></div>
-<div><label>Category</label><select id="txCat"></select></div>
+<div><label for="txAmt">Amount (₹)</label><input id="txAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="500"></div>
+<div><label for="txCat">Category</label><select id="txCat"></select></div>
 </div>
 <div class="row">
-<div><label>Note</label><input id="txNote" placeholder="Hotel food / Salary"></div>
-<div><label>Date</label><input id="txDate" type="date" required></div>
+<div><label for="txNote">Note</label><input id="txNote" maxlength="120" autocomplete="off" placeholder="Hotel food / Salary"></div>
+<div><label for="txDate">Date</label><input id="txDate" type="date" required></div>
 </div>
 <button class="btn btn-mint full mt">Add ✓</button>
 </form>
@@ -266,7 +267,7 @@ try{
 </div>
 </div>
 <div class="grid mt">
-<div class="card"><h3>Recent entries</h3><input class="tcs-search" type="search" placeholder="🔍 Search entries…" aria-label="Search entries" oninput="var n=tcsFilter(this,'#txList .tx');document.getElementById('tx-nomatch').style.display=(this.value&&!n)?'block':'none'"><p id="tx-nomatch" style="display:none;color:var(--mut)">No entries match your search.</p><div id="txList"></div><div class="row" style="margin-top:12px"><button class="btn btn-ghost" onclick="shareReport()">📤 Share monthly report</button><button class="btn btn-ghost" onclick="window.print()">🖨 Print report</button></div></div>
+<div class="card"><h3>Recent entries</h3><input class="tcs-search" id="tx-search" type="search" autocomplete="off" placeholder="🔍 Search entries…" aria-label="Search entries" oninput="var n=tcsFilter(this,'#txList .tx');document.getElementById('tx-nomatch').style.display=(this.value.trim()&&!n)?'block':'none'"><p id="tx-nomatch" style="display:none;color:var(--mut)">No entries match your search.</p><div id="txList"></div><div class="row" style="margin-top:12px"><button class="btn btn-ghost" onclick="shareReport()">📤 Share monthly report</button><button class="btn btn-ghost" onclick="window.print()">🖨 Print report</button></div></div>
 <div class="card"><h3>🤖 CashBook tips</h3><p class="hint">Simple tips based on your data. This is not investment advice.</p><div id="tips"></div></div>
 </div>
 </section>
@@ -277,10 +278,10 @@ try{
 <div class="card" style="max-width:640px">
 <form id="emiForm">
 <div class="row">
-<div><label>Loan amount (₹)</label><input id="emiP" type="number" min="1000" value="200000" required></div>
-<div><label>Interest rate (% / year)</label><input id="emiR" type="number" min="0" step="0.1" value="11" required></div>
+<div><label for="emiP">Loan amount (₹)</label><input id="emiP" type="number" min="1" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Loan amount" required></div>
+<div><label for="emiR">Interest rate (% / year)</label><input id="emiR" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" placeholder="e.g. 11" required></div>
 </div>
-<label>Tenure (months)</label><input id="emiN" type="number" min="1" max="360" value="36" required>
+<label for="emiN">Tenure (months)</label><input id="emiN" type="number" min="1" max="360" step="1" inputmode="numeric" autocomplete="off" placeholder="e.g. 36" required>
 <button class="btn btn-gold full mt">Calculate EMI</button>
 </form>
 <div class="result" id="emiOut">Enter the details and calculate 👆</div>
@@ -293,9 +294,9 @@ try{
 <div class="grid">
 <div class="card"><h3>New goal</h3>
 <form id="goalForm">
-<label>Goal name</label><input id="goalName" required placeholder="New phone">
-<div class="row"><div><label>Target (₹)</label><input id="goalTarget" type="number" min="100" required placeholder="20000"></div>
-<div><label>Already saved (₹)</label><input id="goalSaved" type="number" min="0" value="0"></div></div>
+<label for="goalName">Goal name</label><input id="goalName" required maxlength="60" autocomplete="off" placeholder="New phone">
+<div class="row"><div><label for="goalTarget">Target (₹)</label><input id="goalTarget" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="20000"></div>
+<div><label for="goalSaved">Already saved (₹)</label><input id="goalSaved" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
 <button class="btn btn-mint full mt">Create goal</button>
 </form></div>
 <div class="card"><h3>My goals</h3><div id="goalList"></div></div>
@@ -308,12 +309,12 @@ try{
 <div class="grid">
 <div class="card"><h3>Add lending</h3>
 <form id="udForm">
-<label>Person name</label><input id="udName" required placeholder="Ravi">
-<div class="row"><div><label>Amount (₹)</label><input id="udAmt" type="number" min="1" required></div>
-<div><label>Type</label><select id="udDir"><option value="lent">I lent (to receive)</option><option value="borrowed">I borrowed (to repay)</option></select></div></div>
+<label for="udName">Person name</label><input id="udName" required maxlength="60" autocomplete="off" placeholder="Person name">
+<div class="row"><div><label for="udAmt">Amount (₹)</label><input id="udAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="500"></div>
+<div><label for="udDir">Type</label><select id="udDir"><option value="lent">I lent (to receive)</option><option value="borrowed">I borrowed (to repay)</option></select></div></div>
 <button class="btn btn-gold full mt">Save</button>
 </form></div>
-<div class="card"><h3>Ledger</h3><input class="tcs-search" type="search" placeholder="🔍 Search lending by person…" aria-label="Search lending" oninput="var n=tcsFilter(this,'#udList .ud');document.getElementById('ud-nomatch').style.display=(this.value&&!n)?'block':'none'"><p id="ud-nomatch" style="display:none;color:var(--mut)">No lending records match your search.</p><div id="udList"></div></div>
+<div class="card"><h3>Ledger</h3><input class="tcs-search" id="ud-search" type="search" autocomplete="off" placeholder="🔍 Search lending by person…" aria-label="Search lending" oninput="var n=tcsFilter(this,'#udList .ud');document.getElementById('ud-nomatch').style.display=(this.value.trim()&&!n)?'block':'none'"><p id="ud-nomatch" style="display:none;color:var(--mut)">No lending records match your search.</p><div id="udList"></div></div>
 </div>
 </section>
 
@@ -338,40 +339,39 @@ try{
 </div>
 <div class="grid mt">
 <div class="card"><h3>🎯 Category budgets</h3><p class="hint">Set a monthly limit per category. We warn before you cross it.</p>
-<form id="cbBudgetForm"><div class="row"><div><label>Category</label><select id="cbBudgetCat"></select></div><div><label>Monthly limit (₹)</label><input id="cbBudgetAmt" type="number" min="1" required placeholder="5000"></div></div><button class="btn btn-mint full mt">Set budget</button></form>
+<form id="cbBudgetForm"><div class="row"><div><label for="cbBudgetCat">Category</label><select id="cbBudgetCat"></select></div><div><label for="cbBudgetAmt">Monthly limit (₹)</label><input id="cbBudgetAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="5000"></div></div><button class="btn btn-mint full mt">Set budget</button></form>
 <div id="cbBudgets" class="mt"></div></div>
 <div class="card"><h3>🔁 Bills &amp; subscriptions</h3><p class="hint">Rent, recharge, EMI, OTT — never miss a due date.</p>
-<form id="cbBillForm"><label>Bill name</label><input id="cbBillName" required placeholder="House rent / Jio recharge">
-<div class="row"><div><label>Amount (₹)</label><input id="cbBillAmt" type="number" min="1" required></div><div><label>Due day (1-31)</label><input id="cbBillDay" type="number" min="1" max="31" required placeholder="5"></div></div>
+<form id="cbBillForm"><label for="cbBillName">Bill name</label><input id="cbBillName" required maxlength="60" autocomplete="off" placeholder="House rent / recharge">
+<div class="row"><div><label for="cbBillAmt">Amount (₹)</label><input id="cbBillAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="500"></div><div><label for="cbBillDay">Due day (1-31)</label><input id="cbBillDay" type="number" min="1" max="31" step="1" inputmode="numeric" autocomplete="off" required placeholder="5"></div></div>
 <button class="btn btn-gold full mt">Add bill reminder</button></form>
 <div id="cbBills" class="mt"></div></div>
 </div>
 <div class="grid mt">
 <div class="card"><h3>🎤 Quick add (voice / type)</h3><p class="hint">Say or type: “500 food” · “salary 30000” · “200 petrol travel”.</p>
-<div class="row"><div><input id="cbQuick" placeholder="500 food"></div><div><button class="btn btn-mint full" type="button" onclick="cbQuickAdd()">Add ✓</button></div></div>
+<div class="row"><div><label for="cbQuick">Quick entry</label><input id="cbQuick" maxlength="120" autocomplete="off" placeholder="500 food"></div><div><button class="btn btn-mint full" type="button" onclick="cbQuickAdd()">Add ✓</button></div></div>
 <button class="btn btn-ghost full mt" type="button" onclick="cbVoice()">🎤 Speak entry</button><p class="hint" id="cbVoiceMsg"></p></div>
 <div class="card"><h3>👥 Split expense</h3><p class="hint">Hotel / trip bill split equally, with WhatsApp-ready text.</p>
-<div class="row"><div><label>Total (₹)</label><input id="cbSplitAmt" type="number" min="1" placeholder="1200"></div><div><label>People</label><input id="cbSplitN" type="number" min="2" value="4"></div></div>
-<label>For what?</label><input id="cbSplitNote" placeholder="Hotel dinner">
+<div class="row"><div><label for="cbSplitAmt">Total (₹)</label><input id="cbSplitAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="1200"></div><div><label for="cbSplitN">People</label><input id="cbSplitN" type="number" min="2" max="1000" step="1" inputmode="numeric" autocomplete="off" placeholder="4"></div></div>
+<label for="cbSplitNote">For what?</label><input id="cbSplitNote" maxlength="80" autocomplete="off" placeholder="Hotel dinner">
 <button class="btn btn-gold full mt" type="button" onclick="cbSplit()">Calculate split</button><div id="cbSplitOut" class="mt"></div></div>
 </div>
 <div class="grid mt">
 <div class="card"><h3>⬆ Import entries (CSV)</h3><p class="hint">Columns: date,type,category,amount,note — same format as CashBook export.</p>
 <input type="file" id="cbCsv" accept=".csv,text/csv"><p class="hint" id="cbCsvMsg"></p></div>
 <div class="card"><h3>🏦 Net worth</h3><p class="hint">Assets minus what you owe (from lending ledger + your values).</p>
-<div class="row"><div><label>Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" placeholder="0"></div><div><label>Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" placeholder="0"></div></div>
+<div class="row"><div><label for="cbAssets">Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0"></div><div><label for="cbDebts">Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
 <button class="btn btn-mint full mt" type="button" onclick="cbNetWorth()">Calculate net worth</button><div id="cbNetOut" class="mt"></div></div>
 </div>
 </section>
 <script>
 (function(){
 var budgets={},bills=[];
-function mk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
-function monthTx(){var k=mk(new Date());return tx.filter(function(t){return (t.date||"").startsWith(k)})}
+function monthTx(){var k=(window.__cbMoney?__cbMoney.istToday():new Date().toISOString()).slice(0,7);return (typeof tx!=="undefined"?tx:[]).filter(function(t){return (t.date||"").startsWith(k)})}
 function sums(list){var i=0,e=0;list.forEach(function(t){if(t.type==="income")i+=+t.amt||0;else e+=+t.amt||0});return{inc:i,exp:e}}
 window.cbRender=function(){
- var m=monthTx(),s=sums(m),now=new Date(),day=now.getDate(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
- var saveRate=s.inc?Math.round((s.inc-s.exp)/s.inc*100):0;
+ var m=monthTx(),s=sums(m),ip=window.__cbMoney?null:null,now=new Date();var day=now.getDate(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();try{var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now),o={};parts.forEach(function(x){o[x.type]=x.value});day=+o.day;dim=new Date(Date.UTC(+o.year,+o.month,0)).getUTCDate();}catch(e){}
+ var saveRate=s.inc?Math.max(-999,Math.round((s.inc-s.exp)/s.inc*100)):0;
  var score=!tx.length?0:Math.max(0,Math.min(100,50+saveRate+(goals.length?10:0)+(s.exp>s.inc?-25:10)));
  var grade=score>=80?"Excellent 💚":score>=60?"Good 👍":score>=40?"Careful ⚠️":"Danger 🚨";
  $("cbHealth").innerHTML=tx.length?('<div class="result">Health score<br><b class="big">'+score+' / 100</b> '+grade+'<br>Savings rate: <b>'+saveRate+'%</b> · Daily spend: <b>'+inr(day?s.exp/day:0)+'</b><br><small style="color:var(--mut)">Based only on your entries. Not financial advice.</small></div>'):'<div class="empty">Add income + expenses — your health score appears here.</div>';
@@ -380,34 +380,70 @@ window.cbRender=function(){
  var byCat={};m.filter(function(t){return t.type==="expense"}).forEach(function(t){byCat[t.cat]=(byCat[t.cat]||0)+(+t.amt||0)});
  var keys=Object.keys(budgets);
  $("cbBudgets").innerHTML=keys.length?keys.map(function(c){var used=byCat[c]||0,lim=budgets[c],p=Math.min(100,Math.round(used/lim*100));
-  return '<div class="goal"><div class="goal-head"><b>'+esc(c)+'</b><span class="pill '+(used>lim?"warn":"")+'">'+p+'%</span></div><div class="prog"><i style="width:'+p+'%"></i></div><small style="color:var(--mut)">'+inr(used)+' / '+inr(lim)+(used>lim?' · ⚠️ Over budget by '+inr(used-lim):' · '+inr(lim-used)+' left')+'</small> <button class="btn btn-ghost" style="padding:4px 10px" onclick="cbDelBudget(\''+esc(c)+'\')">🗑</button></div>'}).join(""):'<div class="empty">No budgets yet. Set your first limit above.</div>';
- var today=now.getDate();
+  return '<div class="goal"><div class="goal-head"><b>'+esc(c)+'</b><span class="pill '+(used>lim?"warn":"")+'">'+Math.round(used/lim*100)+'%</span></div><div class="prog"><i style="width:'+p+'%"></i></div><small style="color:var(--mut)">'+inr(used)+' / '+inr(lim)+(used>lim?' · ⚠️ Over budget by '+inr(used-lim):' · '+inr(lim-used)+' left')+'</small> <button class="btn btn-ghost" style="padding:4px 10px" aria-label="Delete budget" onclick="cbDelBudgetIdx('+keys.indexOf(c)+')">🗑</button></div>'}).join(""):'<div class="empty">No budgets yet. Set your first limit above.</div>';
+ var today=day;
  $("cbBills").innerHTML=bills.length?bills.slice().sort(function(a,b){return a.day-b.day}).map(function(b,i){
-  var due=b.day-today,when=due===0?"🔴 Due TODAY":due>0?"Due in "+due+" day"+(due>1?"s":""):"Paid / next month";
+  var effDay=Math.min(b.day,dim),due=effDay-today,when=due===0?"🔴 Due TODAY":due>0?"Due in "+due+" day"+(due>1?"s":""):"Next month on day "+b.day;
   return '<div class="ud"><div style="flex:1"><b>'+esc(b.name)+'</b><br><small style="color:var(--mut)">Every month day '+b.day+' · '+when+'</small></div><b>'+inr(b.amt)+'</b><button class="btn btn-ghost" style="padding:6px 10px" onclick="cbDelBill('+bills.indexOf(b)+')">🗑</button></div>'}).join(""):'<div class="empty">No bills yet. Add rent / recharge / EMI.</div>';
 };
-window.cbDelBudget=function(c){delete budgets[c];store.set("mm_budgets",budgets);cbRender();toast("Budget removed")};
-window.cbDelBill=function(i){var g=bills[i];bills.splice(i,1);store.set("mm_bills",bills);cbRender();tcsUndo("Bill removed",function(){bills.splice(i,0,g);store.set("mm_bills",bills);cbRender()})};
+window.cbDelBudgetIdx=function(i){var c=Object.keys(budgets)[i];if(c===undefined)return;var old=budgets[c];
+ if(window.tcsConfirmDelete&&!tcsConfirmDelete("budget for "+c,function(){}))return;
+ delete budgets[c];store.set("mm_budgets",budgets);cbRender();
+ if(window.tcsUndo)tcsUndo("Budget removed",function(){budgets[c]=old;store.set("mm_budgets",budgets);cbRender()});};
+window.cbDelBudget=function(c){var i=Object.keys(budgets).indexOf(c);if(i>-1)cbDelBudgetIdx(i)};
+window.cbDelBill=function(i){var g=bills[i];if(!g)return;if(window.tcsConfirmDelete&&!tcsConfirmDelete("bill "+g.name,function(){}))return;bills.splice(i,1);store.set("mm_bills",bills);cbRender();tcsUndo("Bill removed",function(){bills.splice(i,0,g);store.set("mm_bills",bills);cbRender()})};
 document.addEventListener("DOMContentLoaded",function(){
- budgets=store.get("mm_budgets",{});bills=store.get("mm_bills",[]);
+ window.cbReload=function(){budgets=store.get("mm_budgets",{});bills=store.get("mm_bills",[]);
+ if(!budgets||typeof budgets!=="object"||Array.isArray(budgets))budgets={};
+ Object.keys(budgets).forEach(function(k){var v=+budgets[k];if(!(v>0&&v<=999999999))delete budgets[k];else budgets[k]=Math.round(v*100)/100;});
+ if(!Array.isArray(bills))bills=[];
+ bills=bills.filter(function(b){return b&&String(b.name||"").trim()&&+b.amt>0&&+b.amt<=999999999&&Number.isInteger(+b.day)&&+b.day>=1&&+b.day<=31})
+  .map(function(b){return{name:String(b.name).trim().slice(0,60),amt:Math.round(+b.amt*100)/100,day:+b.day}});cbRender();};
+cbReload();
  $("cbBudgetCat").innerHTML=CATS.expense.map(function(c){return "<option>"+c[0]+"</option>"}).join("");
- $("cbBudgetForm").addEventListener("submit",function(e){e.preventDefault();budgets[$("cbBudgetCat").value]=+$("cbBudgetAmt").value;store.set("mm_budgets",budgets);cbRender();toast("Budget set 🎯")});
- $("cbBillForm").addEventListener("submit",function(e){e.preventDefault();bills.push({name:$("cbBillName").value.trim(),amt:+$("cbBillAmt").value,day:+$("cbBillDay").value});store.set("mm_bills",bills);e.target.reset();cbRender();toast("Bill reminder added 🔁")});
- $("cbCsv").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(t){
-   var lines=t.trim().split(/\r?\n/),added=0;
-   lines.slice(1).forEach(function(l){var c=l.split(",");if(c.length<4)return;var amt=parseFloat(c[3]);if(!amt)return;
-     tx.unshift({date:c[0].trim()||new Date().toISOString().slice(0,10),type:/income/i.test(c[1])?"income":"expense",cat:c[2].trim()||"Other expense",amt:amt,note:(c[4]||"").replace(/^"|"$/g,"")});added++});
-   store.set("mm_tx",tx);render();cbRender();$("cbCsvMsg").textContent=added?("Imported "+added+" entries ✅"):"No valid rows found — check the format.";})});
- cbRender();setInterval(cbRender,3000);
+ $("cbBudgetForm").addEventListener("submit",function(e){e.preventDefault();var amt=+$("cbBudgetAmt").value;if(!(amt>0&&amt<=999999999))return toast("Enter a budget above ₹0");budgets[$("cbBudgetCat").value]=Math.round(amt*100)/100;store.set("mm_budgets",budgets);e.target.reset();cbRender();toast("Budget set 🎯")});
+ $("cbBillForm").addEventListener("submit",function(e){e.preventDefault();var name=$("cbBillName").value.trim().slice(0,60),amt=+$("cbBillAmt").value,day=+$("cbBillDay").value;if(!name)return toast("Enter the bill name");if(!(amt>0&&amt<=999999999))return toast("Enter an amount above ₹0");if(!Number.isInteger(day)||day<1||day>31)return toast("Due day must be 1–31");bills.push({name:name,amt:Math.round(amt*100)/100,day:day});store.set("mm_bills",bills);e.target.reset();cbRender();toast("Bill reminder added 🔁")});
+ $("cbCsv").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;
+  if(f.size>5*1024*1024){$("cbCsvMsg").textContent="File too large (max 5 MB).";return}
+  f.text().then(function(t){
+   function parseCSV(txt){var rows=[],row=[],cur="",q=false;for(var i=0;i<txt.length;i++){var ch=txt[i];
+     if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+     else if(ch==='"')q=true;else if(ch===","){row.push(cur);cur="";}
+     else if(ch==="\n"){row.push(cur);rows.push(row);row=[];cur="";}
+     else if(ch!=="\r")cur+=ch;}
+    if(cur!==""||row.length){row.push(cur);rows.push(row);}return rows;}
+   var rows=parseCSV(t.trim()),added=0,skipped=0,before=tx.slice();
+   var seen={};tx.forEach(function(x){seen[[x.date,x.type,x.cat,x.amt,x.note].join("|")]=1});
+   rows.slice(1).forEach(function(c){if(c.length<4||!c.join("").trim())return;
+     var date=(c[0]||"").trim(),type=(c[1]||"").trim().toLowerCase(),amt=parseFloat(String(c[3]).replace(/,/g,""));
+     var cat=(c[2]||"").trim().replace(/^'/,"").slice(0,60),note=(c[4]||"").trim().replace(/^'/,"").slice(0,120);
+     if(!window.__cbMoney.validDate(date)||(type!=="income"&&type!=="expense")||!window.__cbMoney.validAmt(amt)){skipped++;return}
+     var rec={date:date,type:type,cat:cat||(type==="income"?"Other income":"Other expense"),amt:Math.round(amt*100)/100,note:note};
+     var key=[rec.date,rec.type,rec.cat,rec.amt,rec.note].join("|");if(seen[key]){skipped++;return}seen[key]=1;
+     tx.push(rec);added++;});
+   tx.sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:0});
+   store.set("mm_tx",tx);render();cbRender();
+   $("cbCsvMsg").textContent=added?("Imported "+added+" entries ✅"+(skipped?" ("+skipped+" skipped: invalid or duplicate)":"")):"No valid new rows found — check date,type,category,amount,note format.";
+   if(added&&window.tcsUndo)tcsUndo("CSV import done",function(){tx.length=0;before.forEach(function(x){tx.push(x)});store.set("mm_tx",tx);render();cbRender();});
+  }).catch(function(){$("cbCsvMsg").textContent="Could not read that file — try again.";});});
+ cbRender();setInterval(function(){if(!document.hidden)cbRender()},30000);
 });
 window.cbQuickAdd=function(txt){
- var v=(txt||$("cbQuick").value||"").toLowerCase().trim();var m=v.match(/(\d[\d,]*)/);
- if(!m){toast("Type amount first — example: 500 food");return false}
- var amt=parseFloat(m[1].replace(/,/g,"")),income=/salary|income|received|business|freelance/.test(v);
- var cat=income?"Salary":"Other expense";
- var map=[["food|hotel|eat|grocery|groceries","Food"],["travel|petrol|bus|auto|train","Travel"],["rent|home","Home/Rent"],["shop|shopping|cloth","Shopping"],["mobile|recharge|phone","Mobile/Recharge"],["health|medicine|doctor|hospital","Health"],["education|course|book|fees","Education"],["business","Business"],["freelance","Freelance"]];
- for(var i=0;i<map.length;i++){if(new RegExp(map[i][0]).test(v)){cat=map[i][1];if(["Business","Freelance","Salary"].indexOf(cat)>-1)income=true;break}}
- tx.unshift({type:income?"income":"expense",cat:cat,amt:amt,note:v,date:new Date().toISOString().slice(0,10)});
+ var raw=(txt||$("cbQuick").value||"").trim();var v=raw.toLowerCase();
+ var m=v.match(/-?\s*(\d[\d,]*(?:\.\d{1,2})?)/);
+ if(!m||/^-/.test(v.trim())){toast("Type amount first — example: 500 food");return false}
+ var amt=parseFloat(m[1].replace(/,/g,""));
+ if(!window.__cbMoney.validAmt(amt)){toast("Enter an amount above ₹0");return false}
+ amt=Math.round(amt*100)/100;
+ var incomeWord=/\b(salary|income|received|business|freelance)\b/.test(v);
+ var cat=null,income=false;
+ var incMap=[["salary","Salary"],["freelance","Freelance"],["business","Business"],["income|received","Other income"]];
+ var expMap=[["food|hotel|eat|grocery|groceries","Food"],["travel|petrol|bus|auto|train","Travel"],["rent|home","Home/Rent"],["shop|shopping|cloth","Shopping"],["mobile|recharge|phone","Mobile/Recharge"],["health|medicine|doctor|hospital","Health"],["education|course|book|fees","Education"]];
+ var i;for(i=0;i<incMap.length;i++){if(new RegExp("\\b("+incMap[i][0]+")\\b").test(v)){cat=incMap[i][1];income=true;break}}
+ if(!cat)for(i=0;i<expMap.length;i++){if(new RegExp("\\b("+expMap[i][0]+")\\b").test(v)){cat=expMap[i][1];break}}
+ if(!cat)cat=incomeWord?"Other income":"Other expense";
+ income=income||incomeWord&&["Salary","Business","Freelance","Other income"].indexOf(cat)>-1;
+ tx.unshift({type:income?"income":"expense",cat:cat,amt:amt,note:raw.slice(0,120),date:window.__cbMoney.istToday()});
  store.set("mm_tx",tx);render();cbRender();$("cbQuick").value="";toast("Added "+inr(amt)+" · "+cat+" ✓");return true;
 };
 window.cbVoice=function(){
@@ -418,15 +454,18 @@ window.cbVoice=function(){
  r.onerror=function(){$("cbVoiceMsg").textContent="Could not hear — try again or type it."};r.start();
 };
 window.cbSplit=function(){
- var amt=+$("cbSplitAmt").value,n=+$("cbSplitN").value,note=$("cbSplitNote").value.trim()||"Shared expense";
- if(!amt||n<2){$("cbSplitOut").innerHTML='<p class="err">Enter total and at least 2 people.</p>';return}
- var each=Math.ceil(amt/n);
- $("cbSplitOut").innerHTML='<div class="result">'+esc(note)+': <b>'+inr(amt)+'</b> ÷ '+n+' = <b class="big">'+inr(each)+'</b> per person</div><button class="btn btn-ghost full mt" type="button" onclick="tcsShare(\'Split expense\',\''+esc(note)+': total '+inr(amt)+', each person '+inr(each)+' ('+n+' people) — CashBook\')">📤 Share split</button>';
+ var amt=+$("cbSplitAmt").value,n=+$("cbSplitN").value,note=$("cbSplitNote").value.trim().slice(0,80)||"Shared expense";
+ if(!window.__cbMoney.validAmt(amt)||!Number.isInteger(n)||n<2||n>1000){$("cbSplitOut").innerHTML='<p class="err">Enter a total above ₹0 and 2–1000 whole people.</p>';return}
+ amt=Math.round(amt*100)/100;var paise=Math.round(amt*100),base=Math.floor(paise/n),rem=paise-base*n;
+ var eachTxt=rem===0?inr(base/100)+" per person":rem+" person"+(rem>1?"s":"")+" pay "+inr((base+1)/100)+", "+(n-rem)+" pay "+inr(base/100);
+ $("cbSplitOut").innerHTML='<div class="result">'+esc(note)+': <b>'+inr(amt)+'</b> ÷ '+n+' = <b class="big">'+eachTxt+'</b></div><button class="btn btn-ghost full mt" type="button" id="cbSplitShare">📤 Share split</button>';
+ var b=$("cbSplitShare");if(b)b.onclick=function(){tcsShare("Split expense",note+": total "+inr(amt)+", "+eachTxt+" ("+n+" people) — CashBook")};
 };
 window.cbNetWorth=function(){
- var assets=+$("cbAssets").value||0,debts=+$("cbDebts").value||0;
- var recv=lending.filter(function(u){return u.dir==="lent"&&!u.done}).reduce(function(s,u){return s+u.amt},0);
- var owe=lending.filter(function(u){return u.dir==="borrowed"&&!u.done}).reduce(function(s,u){return s+u.amt},0);
+ var assets=$("cbAssets").value===""?0:+$("cbAssets").value,debts=$("cbDebts").value===""?0:+$("cbDebts").value;
+ if(!Number.isFinite(assets)||assets<0||assets>999999999||!Number.isFinite(debts)||debts<0||debts>999999999){$("cbNetOut").innerHTML='<p class="err">Amounts cannot be negative.</p>';return}
+ var recv=lending.filter(function(u){return u.dir==="lent"&&!u.done}).reduce(function(s,u){return s+(+u.amt||0)},0);
+ var owe=lending.filter(function(u){return u.dir==="borrowed"&&!u.done}).reduce(function(s,u){return s+(+u.amt||0)},0);
  var goalSaved=goals.reduce(function(s,g){return s+(+g.saved||0)},0);
  var net=assets+recv+goalSaved-debts-owe;
  $("cbNetOut").innerHTML='<div class="result">Net worth<br><b class="big">'+inr(net)+'</b><br><small style="color:var(--mut)">Bank/cash '+inr(assets)+' + to receive '+inr(recv)+' + goals saved '+inr(goalSaved)+' − loans '+inr(debts)+' − to repay '+inr(owe)+'</small></div>';
@@ -479,8 +518,8 @@ window.cbNetWorth=function(){
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
-var SLUG="cashbook",NAME="CashBook",PREFIXES="mm_".split(",").filter(Boolean);
-function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+var SLUG="cashbook",NAME="CashBook",ALLOW=["mm_tx","mm_goals","mm_lending","mm_budgets","mm_bills"];
+function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!==null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
 function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
 function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
@@ -489,8 +528,15 @@ function status(){var el=document.getElementById("tcs-backup-status");if(!el)ret
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
-window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
- Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsImportBackup=function(text){if(!text||text.length>5*1024*1024)throw new Error("Invalid backup file");
+ var p=JSON.parse(text);if(!p||typeof p.data!=="object"||Array.isArray(p.data))throw new Error("Invalid backup file");
+ if(p.app&&p.app!==SLUG)throw new Error("Wrong app backup");
+ var n=0;ALLOW.forEach(function(k){if(!(k in p.data))return;var v=p.data[k];
+  if(typeof v!=="string")v=JSON.stringify(v);var parsed=JSON.parse(v);
+  if(k==="mm_budgets"){if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw new Error("Invalid backup file");}
+  else if(!Array.isArray(parsed))throw new Error("Invalid backup file");
+  localStorage.setItem(k,v);n++;});
+ if(!n)throw new Error("Invalid backup file");return n;};
 window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
  Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
   if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
@@ -504,10 +550,13 @@ window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast")
  clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
 window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
-window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
- document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
-window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
- if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").trim().toLowerCase().replace(/\s+/g," ");var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=!q||el.textContent.toLowerCase().replace(/\s+/g," ").indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){
+ if(navigator.share)return navigator.share({title:title,text:text}).catch(function(){});
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text)
+  .then(function(){window.tcsToast("Copied — paste anywhere to share ✅");})
+  .catch(function(){window.tcsToast(text);});
  window.tcsToast(text);return Promise.resolve();};
 document.addEventListener("DOMContentLoaded",function(){
  var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
@@ -525,7 +574,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice.<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix1<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -537,8 +586,8 @@ Privacy: your entries sync to your account for backup across devices. This is a 
 <img class="qr" id="payQr" alt="UPI QR code">
 <a class="btn btn-mint full" id="payLink" style="display:block;text-align:center" href="#">📱 Pay in UPI app</a>
 <form id="utrForm">
-<label>Your email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
-<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="12" required placeholder="123456789012">
+<label for="payEmail">Your email</label><input id="payEmail" type="email" autocomplete="email" required placeholder="you@gmail.com">
+<label for="payUtr">12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="123456789012">
 <div class="err" id="payErr"></div>
 <button class="btn btn-gold full">Paid, verify</button>
 </form>
@@ -554,7 +603,19 @@ Privacy: your entries sync to your account for backup across devices. This is a 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const MAXAMT=999999999;
+const round2=n=>Math.round((+n||0)*100)/100;
+const validAmt=n=>Number.isFinite(+n)&&+n>0&&+n<=MAXAMT;
+const inr=n=>{n=round2(n);if(!Number.isFinite(n))n=0;const neg=n<0,a=Math.abs(n);
+ const txt=a.toLocaleString("en-IN",{minimumFractionDigits:Number.isInteger(a)?0:2,maximumFractionDigits:2});
+ return (neg?"-₹":"₹")+txt};
+function istParts(d){try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d||new Date());
+ const o={};p.forEach(x=>o[x.type]=x.value);return{y:+o.year,m:+o.month,d:+o.day}}catch(e){const t=d||new Date();return{y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}}}
+function istToday(){const p=istParts();return p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0")}
+function istMonthKey(){return istToday().slice(0,7)}
+function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return false;const[a,b,c]=v.split("-").map(Number);
+ const d=new Date(Date.UTC(a,b-1,c));return d.getUTCFullYear()===a&&d.getUTCMonth()===b-1&&d.getUTCDate()===c}
+window.__cbMoney={inr,round2,validAmt,istToday,validDate};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(16)}
@@ -562,23 +623,34 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const CATS={expense:[["Food","🍛"],["Travel","🚌"],["Home/Rent","🏠"],["Shopping","🛍️"],["Mobile/Recharge","📱"],["Health","💊"],["Education","📚"],["Other expense","🧾"]],income:[["Salary","💼"],["Business","🏪"],["Freelance","💻"],["Other income","💰"]]};
 let txType="expense";
 let tx=store.get("mm_tx",null),goals=store.get("mm_goals",[]),lending=store.get("mm_lending",[]);
-if(tx===null){tx=[];store.set("mm_tx",tx)}
+if(!Array.isArray(tx))tx=[];
+tx=tx.filter(t=>t&&typeof t==="object"&&validAmt(t.amt)&&validDate(t.date))
+ .map(t=>({type:t.type==="income"?"income":"expense",cat:String(t.cat||"Other expense").trim().slice(0,60)||"Other expense",
+  amt:round2(t.amt),note:String(t.note||"").trim().slice(0,120),date:t.date}));
+if(!Array.isArray(goals))goals=[];
+goals=goals.filter(g=>g&&typeof g==="object"&&String(g.name||"").trim()&&validAmt(g.target)&&Number.isFinite(+g.saved)&&+g.saved>=0)
+ .map(g=>({name:String(g.name).trim().slice(0,60),target:round2(g.target),saved:round2(Math.min(+g.saved,MAXAMT))}));
+if(!Array.isArray(lending))lending=[];
+lending=lending.filter(u=>u&&typeof u==="object"&&String(u.name||"").trim()&&validAmt(u.amt))
+ .map(u=>({name:String(u.name).trim().slice(0,60),amt:round2(u.amt),dir:u.dir==="borrowed"?"borrowed":"lent",
+  date:validDate(u.date)?u.date:istToday(),done:!!u.done}));
+store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);
 function fillCats(){$("txCat").innerHTML=CATS[txType].map(c=>`<option>${c[0]}</option>`).join("")}
-$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.classList.toggle("on",x===b));fillCats()});
-$("txDate").value=new Date().toISOString().slice(0,10);fillCats();
-$("txForm").addEventListener("submit",e=>{e.preventDefault();if(!(+$("txAmt").value>0))return toast("Enter an amount above ₹0");tx.unshift({type:txType,cat:$("txCat").value,amt:+$("txAmt").value,note:$("txNote").value.trim(),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=new Date().toISOString().slice(0,10);render();toast("Entry saved ✓")});
-function editTx(i){const e=tx[i];if(!e)return;const a=prompt("Amount ₹",e.amt);if(a===null)return;if(!( +a>0))return toast("Enter an amount above ₹0");const n=prompt("Note",e.note||"");if(n===null)return;e.amt=+a;e.note=n.trim();store.set("mm_tx",tx);render();toast("Entry updated ✓")} function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
+$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});fillCats()});
+$("txDate").value=istToday();fillCats();
+$("txForm").addEventListener("submit",e=>{e.preventDefault();const amt=+$("txAmt").value;if(!validAmt(amt))return toast("Enter an amount above ₹0");if(!validDate($("txDate").value))return toast("Choose a valid date");tx.unshift({type:txType,cat:$("txCat").value,amt:round2(amt),note:$("txNote").value.trim().slice(0,120),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=istToday();render();if(window.cbRender)cbRender();toast("Entry saved ✓")});
+function editTx(i){const e=tx[i];if(!e)return;const a=prompt("Amount ₹",e.amt);if(a===null)return;if(!validAmt(+String(a).replace(/,/g,"")))return toast("Enter an amount above ₹0");const n=prompt("Note",e.note||"");if(n===null)return;const d=prompt("Date (YYYY-MM-DD)",e.date);if(d===null)return;if(!validDate(d.trim()))return toast("Choose a valid date (YYYY-MM-DD)");e.amt=round2(+String(a).replace(/,/g,""));e.note=n.trim().slice(0,120);e.date=d.trim();store.set("mm_tx",tx);render();if(window.cbRender)cbRender();toast("Entry updated ✓")} function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();if(window.cbRender)cbRender();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
 function iconFor(cat){for(const k in CATS){const f=CATS[k].find(c=>c[0]===cat);if(f)return f[1]}return "🧾"}
 function render(){
-const now=new Date(),mk=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
-let inc=0,exp=0;tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else exp+=t.amt}});
+const ip=istParts(),mk=istMonthKey();
+let inc=0,exp=0;tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else exp+=t.amt}});inc=round2(inc);exp=round2(exp);
 $("wBal").textContent=inr(inc-exp);$("wInc").textContent=inr(inc);$("wExp").textContent=inr(exp);
-$("wSub").textContent=inc?`${Math.round(exp/inc*100)}% of income spent this month`:"Add income to see your balance";
-const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),lbl:d.toLocaleString("en-IN",{month:"short"}),inc:0,exp:0})}
+$("wSub").textContent=inc?`${Math.round(exp/inc*100)}% of income spent this month`:(exp?"No income added this month yet":"Add income to see your balance");
+const months=[];for(let i=5;i>=0;i--){const d=new Date(Date.UTC(ip.y,ip.m-1-i,1));months.push({k:d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0"),lbl:d.toLocaleString("en-IN",{month:"short",timeZone:"UTC"}),inc:0,exp:0})}
 tx.forEach(t=>{const m=months.find(x=>t.date.startsWith(x.k));if(m){if(t.type==="income")m.inc+=t.amt;else m.exp+=t.amt}});
 const max=Math.max(1,...months.map(m=>Math.max(m.inc,m.exp)));
 $("chart").innerHTML=months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar inc" style="height:${Math.max(3,m.inc/max*130)}px" title="Income ${inr(m.inc)}"></div><div class="bar exp" style="height:${Math.max(3,m.exp/max*130)}px" title="Expense ${inr(m.exp)}"></div></div><small>${m.lbl}</small></div>`).join("");
-$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="editTx(${i})" aria-label="Edit">✏️</button><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above — your own data only.</div>';
+$("txList").innerHTML=tx.length?tx.slice(0,200).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="editTx(${i})" aria-label="Edit">✏️</button><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join("")+(tx.length>200?'<p class="hint">Showing latest 200 of '+tx.length+' entries. Export CSV for the full list.</p>':""):'<div class="empty">No entries yet.<br>Add your first expense above — your own data only.</div>';
 const tips=[];
 if(!tx.length)tips.push(["👋","First add your salary/income, then start tracking expenses."]);
 else{
@@ -593,23 +665,26 @@ if(!goals.length)tips.push(["🎯","Set a small savings goal — having a goal m
 tips.push(["💡","Try 50-30-20: 50% needs, 30% wants, 20% savings. Adjust it to your style."]);
 }
 $("tips").innerHTML=tips.map(t=>`<div class="tip"><span>${t[0]}</span><div>${t[1]}</div></div>`).join("");
-$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${inr(Math.max(0,g.target-g.saved))} more to go</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="1" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
-$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"To receive":"To repay"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button><button class="btn btn-ghost" style="padding:6px 10px" onclick="delUd(${i})" aria-label="Delete lending record">🗑</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
+$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.round(g.saved/g.target*100);return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${Math.min(100,p)}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${g.saved>=g.target?"Goal reached 🎉":inr(g.target-g.saved)+" more to go"}</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" aria-label="Add amount to goal" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
+window.__cbRenderTail=1;$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"To receive":"To repay"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button><button class="btn btn-ghost" style="padding:6px 10px" onclick="delUd(${i})" aria-label="Delete lending record">🗑</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
+const ts=$("tx-search"),us=$("ud-search");
+if(ts&&window.tcsFilter){const n=tcsFilter(ts,"#txList .tx");const nm=$("tx-nomatch");if(nm)nm.style.display=(ts.value.trim()&&!n)?"block":"none"}
+if(us&&window.tcsFilter){const n=tcsFilter(us,"#udList .ud");const nm=$("ud-nomatch");if(nm)nm.style.display=(us.value.trim()&&!n)?"block":"none"}
 }
-$("goalForm").addEventListener("submit",e=>{e.preventDefault();goals.unshift({name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:+$("goalSaved").value||0});store.set("mm_goals",goals);e.target.reset();render();toast("Goal created 🎯")});
-function addGoal(i){const v=+$("ga"+i).value;if(!v)return;goals[i].saved+=v;store.set("mm_goals",goals);render();toast("Added to your goal 💚")}
+$("goalForm").addEventListener("submit",e=>{e.preventDefault();const name=$("goalName").value.trim().slice(0,60),target=+$("goalTarget").value,saved=$("goalSaved").value===""?0:+$("goalSaved").value;if(!name)return toast("Enter a goal name");if(!validAmt(target))return toast("Enter a target above ₹0");if(!Number.isFinite(saved)||saved<0||saved>MAXAMT)return toast("Saved amount cannot be negative");goals.unshift({name,target:round2(target),saved:round2(saved)});store.set("mm_goals",goals);e.target.reset();render();toast("Goal created 🎯")});
+function addGoal(i){if(!goals[i])return;const v=+$("ga"+i).value;if(!validAmt(v))return toast("Enter an amount above ₹0");goals[i].saved=round2(Math.min(MAXAMT,goals[i].saved+v));store.set("mm_goals",goals);render();toast("Added to your goal 💚")}
 function delGoal(i){const gone=goals[i];if(!gone)return;tcsConfirmDelete("goal \u201c"+gone.name+"\u201d",()=>{goals.splice(i,1);store.set("mm_goals",goals);render();tcsUndo("Goal deleted",()=>{goals.splice(Math.min(i,goals.length),0,gone);store.set("mm_goals",goals);render()})})}
 function delUd(i){const gone=lending[i];if(!gone)return;tcsConfirmDelete("lending record for "+gone.name,()=>{lending.splice(i,1);store.set("mm_lending",lending);render();tcsUndo("Lending record deleted",()=>{lending.splice(Math.min(i,lending.length),0,gone);store.set("mm_lending",lending);render()})})}
-function shareReport(){const now=new Date(),mk=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");let inc=0,exp=0;const byCat={};tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else{exp+=t.amt;byCat[t.cat]=(byCat[t.cat]||0)+t.amt}}});if(!tx.length){toast("No entries yet — add one first, then share");return}const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(c=>c[0]+": "+inr(c[1])).join("\n");tcsShare("CashBook monthly report","CashBook report — "+now.toLocaleString("en-IN",{month:"long",year:"numeric"})+"\nIncome: "+inr(inc)+"\nExpenses: "+inr(exp)+"\nBalance: "+inr(inc-exp)+(cats?"\n\nTop expenses:\n"+cats:""))}
-$("udForm").addEventListener("submit",e=>{e.preventDefault();lending.unshift({name:$("udName").value.trim(),amt:+$("udAmt").value,dir:$("udDir").value,date:new Date().toISOString().slice(0,10),done:false});store.set("mm_lending",lending);e.target.reset();render();toast("Lending noted 🤝")});
-function toggleUd(i){lending[i].done=!lending[i].done;store.set("mm_lending",lending);render()}
-$("emiForm").addEventListener("submit",e=>{e.preventDefault();const P=+$("emiP").value,r=+$("emiR").value/1200,n=+$("emiN").value;
+function shareReport(){const mk=istMonthKey();let inc=0,exp=0;const byCat={};tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else{exp+=t.amt;byCat[t.cat]=(byCat[t.cat]||0)+t.amt}}});if(!tx.length){toast("No entries yet — add one first, then share");return}const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(c=>c[0]+": "+inr(round2(c[1]))).join("\n");const label=new Date(Date.UTC(istParts().y,istParts().m-1,1)).toLocaleString("en-IN",{month:"long",year:"numeric",timeZone:"UTC"});tcsShare("CashBook monthly report","CashBook report — "+label+"\nIncome: "+inr(inc)+"\nExpenses: "+inr(exp)+"\nBalance: "+inr(inc-exp)+(cats?"\n\nTop expenses:\n"+cats:"\n\nNo expenses this month."))}
+$("udForm").addEventListener("submit",e=>{e.preventDefault();const name=$("udName").value.trim().slice(0,60),amt=+$("udAmt").value;if(!name)return toast("Enter the person name");if(!validAmt(amt))return toast("Enter an amount above ₹0");lending.unshift({name,amt:round2(amt),dir:$("udDir").value==="borrowed"?"borrowed":"lent",date:istToday(),done:false});store.set("mm_lending",lending);e.target.reset();render();toast("Lending noted 🤝")});
+function toggleUd(i){if(!lending[i])return;lending[i].done=!lending[i].done;store.set("mm_lending",lending);render();toast(lending[i].done?"Marked settled ✓":"Marked pending again")}
+$("emiForm").addEventListener("submit",e=>{e.preventDefault();const P=+$("emiP").value,rate=+$("emiR").value,n=+$("emiN").value;if(!validAmt(P)||!Number.isFinite(rate)||rate<0||rate>100||!Number.isInteger(n)||n<1||n>360){$("emiOut").innerHTML='<span class="err">Enter loan amount above ₹0, rate 0–100% and tenure 1–360 whole months.</span>';return}const r=rate/1200;
 const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const tot=emi*n;
 $("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pay: <b>${inr(tot)}</b> · Interest only: <b>${inr(tot-P)}</b><br><small style="color:var(--mut)">This is an estimate; bank charges may be extra.</small>`});
 function exportCSV(){if(!tx.length)return toast("No entries to export yet");
-const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,t.cat,t.amt,'"'+(t.note||"").replace(/"/g,'""')+'"'].join(",")).join("\n");
+const q=v=>'"'+String(v??"").replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g,'""')+'"';const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,q(t.cat),t.amt,q(t.note||"")].join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV downloaded ⬇")}
-function clearAll(){if(!tx.length&&!goals.length&&!lending.length){toast("Nothing to clear yet");return}if(!confirm("Delete all entries, goals and lending records? You can undo for a few seconds."))return;const pTx=tx,pG=goals,pL=lending;tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render();tcsUndo("All data cleared",()=>{tx=pTx;goals=pG;lending=pL;store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render()})}
+function clearAll(){const hasBB=(localStorage.getItem("mm_budgets")||"{}")!=="{}"||(localStorage.getItem("mm_bills")||"[]")!=="[]";if(!tx.length&&!goals.length&&!lending.length&&!hasBB){toast("Nothing to clear yet");return}if(!confirm("Delete all entries, goals, lending, budgets and bills? You can undo for a few seconds."))return;const pTx=tx,pG=goals,pL=lending,pB=localStorage.getItem("mm_budgets"),pBi=localStorage.getItem("mm_bills");tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);localStorage.setItem("mm_budgets","{}");localStorage.setItem("mm_bills","[]");render();if(window.cbReload)cbReload();tcsUndo("All data cleared",()=>{tx=pTx;goals=pG;lending=pL;store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);if(pB!==null)localStorage.setItem("mm_budgets",pB);if(pBi!==null)localStorage.setItem("mm_bills",pBi);render();if(window.cbReload)cbReload()})}
 /* auth */
 let authMode="login";
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
@@ -618,7 +693,7 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
 document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x===b));
 (($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=authMode==="signup"?"block":"none";
 (($("authSubmit")||document.createElement("div"))||document.createElement("div")).textContent=authMode==="signup"?"Create account":"Login";(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent=""});
-function setAuthBtn(){const u=store.get("mm_session",null);(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Profile"}
+function setAuthBtn(){const u=store.get("mm_session",null);(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=(u&&u.name)?("👋 "+String(u.name).split(" ")[0]+" · Logout"):"Profile"}
 (($("authBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",()=>{if(store.get("mm_session",null)){localStorage.removeItem("mm_session");setAuthBtn();toast("Logged out. See you soon 👋")}else openModal("authModal")});
 (($("authForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",e=>{e.preventDefault();const email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;let users=store.get("mm_users",{});
 if(authMode==="signup"){const name=(($("auName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("auPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
@@ -641,8 +716,8 @@ $("payWait").style.display="none";$("utrForm").style.display="block";$("payErr")
 const s=store.get("mm_session",null);let em=s&&s.email;try{if(!em){const pr=JSON.parse(localStorage.getItem("tcs_profile_cashbook")||"null");em=pr&&(pr.email||pr.mail)}if(!em){const rs=JSON.parse(localStorage.getItem("tcs_rest_session_cashbook")||"null");em=rs&&(rs.email||(rs.user&&rs.user.email))}if(!em){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k)||"null");em=v&&v.user&&v.user.email;if(em)break}}}}catch(e){}if(em)$("payEmail").value=em;
 openModal("payModal")}
 $("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim(),utr=$("payUtr").value.trim();
-if(!/^\d{12}$/.test(utr))return $("payErr").textContent="Please enter the correct 12-digit UTR.";
-const body=`PAYVERIFY\nAPP: cashbook\nORDER_ID: ${order.id}\nITEM: ${order.item}\nAMOUNT_PAISE: ${order.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
+if(!order)return $("payErr").textContent="Please choose a plan first.";const utrClean=utr.replace(/[\s-]/g,"");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return $("payErr").textContent="Please enter a valid email.";if(!/^\d{12}$/.test(utrClean))return $("payErr").textContent="Please enter the correct 12-digit UTR.";
+const body=`PAYVERIFY\nAPP: cashbook\nORDER_ID: ${order.id}\nITEM: ${order.item}\nAMOUNT_PAISE: ${order.paise}\nEMAIL: ${email.toLowerCase()}\nUTR: ${utrClean}`;
 $("payMail").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body);
 $("utrForm").style.display="none";$("payWait").style.display="block"});
 render();setAuthBtn();
@@ -1046,11 +1121,11 @@ document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&thi
 /* drag drawer closed + edge swipe open */
 (function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
  dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
- dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&sx-e.clientX>70){closeDrawer();sx=null;}});
  dr.addEventListener("pointerup",function(){sx=null;});
  document.addEventListener("touchstart",function(e){var t=e.touches[0];
-  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
- document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+  edge=t.clientX<24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&e.touches[0].clientX-sx>60){openDrawer();edge=false;sx=null;}},{passive:true});
 })();
 /* easy quick add: tap the app's own primary add action */
 document.getElementById("tcs-quick-add").onclick=function(){
@@ -1131,8 +1206,7 @@ function build(){
   var b=document.createElement("button");b.type="button";b.textContent=it.t;
   b.onclick=function(){menu.classList.remove("open");
    var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
-   try{it.el.click();}catch(e){}
-   window.scrollTo({top:0,behavior:"smooth"});};
+   try{it.el.click();}catch(e){}};
   nav.appendChild(b);});
  var edit=document.getElementById("tcs-pm-edit");
  if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
@@ -1207,9 +1281,9 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
- if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. CashBook Trial is ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month and Pro ₹199/month. Checkout shows a unique exact amount to pay.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks after the exact amount + UTR match is verified. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. An email code option is also shown on the login screen. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|english/.test(q))return CFG.name+' is in English for users everywhere. Please ask me in English.';
@@ -1231,57 +1305,17 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 </script>
 <!-- /tcs-chatbot-ai -->
 <!--tcs-login-visible-->
-<script id="tcs-login-visible-js">
-(function(){
-var KEY="tcs_login_seen_"+location.pathname;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
-function email(){
- var em=document.getElementById("tcs-pm-email");
- if(em&&em.textContent.trim())return em.textContent.trim();
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
-  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
-   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
- return "";}
-function show(){
- var gate=document.getElementById("tcs-auth-gate");
- var name="this app";
- if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
- var ov=document.createElement("div");ov.id="tcs-login-visible";
- ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
- ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
- var em=email();
- ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
- +'<div style="font-size:40px;line-height:1">🔐</div>'
- +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
- +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
- +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
- +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
- +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
- +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
- ov.querySelector("h1").textContent=name;
- if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
- ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
- document.body.appendChild(ov);
- document.getElementById("tcs-lv-continue").onclick=function(){
-  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
- document.getElementById("tcs-lv-switch").onclick=function(){
-  try{sessionStorage.removeItem(KEY);}catch(e){}
-  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
-  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
-   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
-  location.reload();};}
-var tries=0;
-function check(){
- tries++;
- var gate=document.getElementById("tcs-auth-gate");
- var btn=document.getElementById("tcs-profile-btn");
- if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
- if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,150);}
-setTimeout(check,350);
-})();
-</script>
+<!-- azfix1: login-visible re-login overlay removed; mandatory auth gate remains -->
+
 <!--/tcs-login-visible-->
+<style id="cashbook-azfix1-css">
+.tx,.ud,.goal-head{flex-wrap:wrap}.tx>div{min-width:0;flex:1}.tx b,.tx small,.ud b,.goal-head b{overflow-wrap:anywhere}
+.wallet .bal,.wmini b{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}
+#tcsChatFab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:430px){.wallet .bal{font-size:1.9rem}.tx .amt{margin-left:52px}}
+@media print{header,.hero-cta,#tcsChatFab,#tcsChatPanel,#tcs-quick-add,#tcs-hamburger,#tcs-profile-btn,#tcsRedeemOpen,#tcsRedeemCard,.modal,.toast,#tcs-toast,#tcs-offline,#pricing,#tcs-backup,#tcs-perm-center,button{display:none!important}
+body{background:#fff!important;color:#111!important;padding:0}.card,.wallet{background:#fff!important;color:#111!important;box-shadow:none}
+.sec-p,.hint,.card .hint,footer{color:#333!important}}
+</style>
 </body>
 </html>
