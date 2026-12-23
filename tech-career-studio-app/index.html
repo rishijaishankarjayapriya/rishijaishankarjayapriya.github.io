@@ -274,9 +274,9 @@ try{
 <div id="updatePost" class="hidden"><label>Post update (Staff / CEO)</label><input class="field" id="updateText" placeholder="New batch / holiday / workshop update…"><button class="btn" onclick="postUpdate()">Post update</button></div>
 </div>
 <div class="card"><h2>🎓 My Student ID Card <small class="muted">(auto-created)</small></h2>
-<label>Course</label><select class="field" id="myIdCourse" onchange="saveMyId()"></select>
+<label>Course * (ellam 24 courses-um select pannalam)</label><select class="field" id="myIdCourse" onchange="saveMyId()"></select>
 <label>Batch</label><select class="field" id="myIdBatch" onchange="saveMyId()"><option>Morning Batch · 9–11 AM</option><option>Afternoon Batch · 2–4 PM</option><option selected>Evening Batch · 6–8 PM</option><option>Weekend Batch · Sat–Sun</option><option>Online Batch</option></select>
-<label>Photo (optional)</label><input class="field" id="myIdPhoto" type="file" accept="image/*" onchange="myIdPhotoUp(this)">
+<label>Photo * (mandatory — photo illama ID card download aagadhu)</label><p class="muted small" id="idPhotoMsg">📸 First unga photo upload pannunga, apro dhaan Student ID ready aagum.</p><input class="field" id="myIdPhoto" type="file" accept="image/*" onchange="myIdPhotoUp(this)">
 <div id="studentIdWrap"></div>
 <button class="btn" onclick="downloadStudentId()">⬇ Download Student ID</button>
 </div>
@@ -321,7 +321,7 @@ drawQr(x,id+name,820,400,130);
 function finish(){let a=document.createElement('a');a.download='TCS-'+kind+'-ID-'+name.replace(/\W+/g,'-')+'.png';a.href=cv.toDataURL('image/png');a.click();toast('⬇ ID card download aachu')}
 if(photoSrc){let im=new Image();im.onload=()=>{x.save();x.beginPath();x.rect(48,160,220,270);x.clip();x.drawImage(im,48,160,220,270);x.restore();x.strokeStyle='#c9a24b';x.lineWidth=6;x.strokeRect(48,160,220,270);finish()};im.onerror=finish;im.src=photoSrc}
 else{x.font='120px Georgia';x.fillText('🎓',80,340);finish()}}
-window.downloadStudentId=function(){let u=stuUser();cardCanvas('student',u.name,S.myId.course||'Generative AI',stuIdNo(u),S.myId.photo||'',S.myId.batch||'Evening Batch')};
+window.downloadStudentId=function(){if(!S.myId.photo){toast('📸 Photo mandatory da — first photo upload pannunga');let f=$('myIdPhoto');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});f.focus()}return}let u=stuUser();cardCanvas('student',u.name,S.myId.course||'Generative AI',stuIdNo(u),S.myId.photo||'',S.myId.batch||'Evening Batch')};
 window.downloadPersonId=function(i){let t=TEAM[i];cardCanvas(i===0?'ceo':'staff',t[0],t[1],i===0?'TCS-CEO-001':'TCS-STAFF-2026-'+String(100+i),t[2],'Tech Career Studio, Salem')};
 /* portal */
 let portal={mode:'student',who:'',email:''};try{portal=JSON.parse(localStorage.getItem('tcs-portal')||'{"mode":"student","who":"","email":""}')}catch(e){}
@@ -340,7 +340,7 @@ $('updatePost').classList.toggle('hidden',portal.mode==='student')}
 function renderPortal(){guardPortal();['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
 let f=$('portalForm'),d=$('portalDash');
 if(portal.mode==='student'){let u=stuUser();f.innerHTML='<p class="muted">🎓 Student entry — home-la login/signup pannunga, ID card automatic-aa create aagum. Ippo: <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p>';d.innerHTML='';setRoleUI();renderStudentId();return}
-if(portal.mode==='staff'&&!portal.who){f.innerHTML='<p class="muted">🧑‍🏫 Staff entry CEO approval code-oda mattum dhaan. Student account-la staff login panna mudiyadhu.</p><label>Staff select pannunga</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>CEO approval code</label><textarea class="field" id="staffCode" rows="3" placeholder="CEO kudutha approval code paste pannunga"></textarea><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">Code unga login email + staff name-ku dhaan valid. Code illana CEO kitta kelunga.</p>';d.innerHTML='';setRoleUI();return}
+if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 Staff aaga epdi?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First normal-aa login/signup pannunga (unga staff email-oda).</li><li>CEO Rishi kitta approval code kelunga — avar CEO entry-la unga name + email-ku code generate pannuvar.</li><li>Inga Staff select panni, unga name choose panni, code paste panni <b>Staff Entry</b> click pannunga.</li><li>Code 30 days valid. Student account-la staff login panna mudiyadhu.</li></ol></div><p class="muted">🧑‍🏫 Staff entry CEO approval code-oda mattum dhaan.</p><label>Staff select pannunga</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>CEO approval code</label><textarea class="field" id="staffCode" rows="3" placeholder="CEO kudutha approval code paste pannunga"></textarea><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">Code unga login email + staff name-ku dhaan valid. Code illana CEO kitta kelunga.</p>';d.innerHTML='';setRoleUI();return}
 if(portal.mode==='ceo'&&!portal.who){if(!isCeoAccount()){f.innerHTML='<p>🔒 <b>CEO entry locked.</b> Rishi oda CEO email-la login panna dhaan open aagum. Student/Staff account-la CEO login panna mudiyadhu.</p>';d.innerHTML='';setRoleUI();return}portal.who='Rishi';portal.email=curEmail();savePortal()}
 /* logged in staff/ceo dashboard */
 let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
@@ -366,7 +366,7 @@ let t=$('updateText').value.trim();if(t.length<3)return toast('⚠️ Update typ
 S.updates.unshift({t:t,by:portal.mode==='ceo'?'👑 CEO Rishi':'🧑‍🏫 '+portal.who,at:Date.now()});
 S.notices.unshift(t);save();$('updateText').value='';renderUpdates();if(typeof renderNotices==='function')renderNotices();toast('📣 Update post aachu')};
 /* init */
-$('myIdCourse').innerHTML=COURSES.map(c=>'<option>'+esc(c[0])+'</option>').join('');
+$('myIdCourse').innerHTML='<option value="">— Course select pannunga ('+COURSES.length+' courses) —</option>'+COURSES.map(c=>'<option>'+esc(c[0])+'</option>').join('');
 if(S.myId.course)$('myIdCourse').value=S.myId.course;if(S.myId.batch)$('myIdBatch').value=S.myId.batch;
 let mg=$('moreGrid');if(mg){let b=document.createElement('button');b.className='tile';b.innerHTML='<span style="font-size:1.5rem">🪪</span><br><b>ID Cards & Entry</b>';b.onclick=()=>go('idcards');mg.appendChild(b)}
 let dr=document.querySelector('.drawer');if(dr){let b=document.createElement('button');b.className='mitem';b.textContent='🪪 ID Cards · Staff/CEO Entry';b.onclick=()=>menuGo('idcards');dr.insertBefore(b,dr.querySelector('a.btn'))}
