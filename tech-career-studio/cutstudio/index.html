@@ -43,6 +43,10 @@ h1 em{font-style:normal;color:var(--acc);text-shadow:0 0 34px rgba(163,230,53,.4
 .stage video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:repeating-linear-gradient(45deg,#0d140d 0 16px,#0a0f0a 16px 32px);cursor:pointer}
 .drop .big{font-size:52px}.drop h3{font-size:22px;margin:10px 0 6px}.drop p{color:var(--mut);font-size:14px;line-height:1.6}
+#stickerOv{position:absolute;top:6%;right:6%;font-size:52px;pointer-events:none;text-shadow:0 4px 18px rgba(0,0,0,.6);line-height:1}
+#capOv{position:absolute;left:50%;transform:translateX(-50%);bottom:3%;width:92%;text-align:center;font-weight:800;font-size:19px;color:#fff;background:rgba(0,0,0,.55);border-radius:10px;padding:6px 10px;pointer-events:none;display:none;line-height:1.3}
+.stk{display:flex;flex-wrap:wrap;gap:6px}.stk button{font-size:22px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 9px;cursor:pointer}.stk button.on{border-color:var(--acc);background:rgba(163,230,53,.15)}
+.proj{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:8px;font-size:13px}
 #overlay{position:absolute;left:50%;transform:translateX(-50%);font-weight:700;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.8);pointer-events:none;width:92%;line-height:1.25;word-break:break-word}
 .transport{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .play{width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#0a0f0a;font-size:20px;font-weight:800;box-shadow:0 0 26px rgba(163,230,53,.4)}
@@ -205,6 +209,8 @@ try{
 <button class="tool" onclick="toolGo(this,'inspector')"><i>🔤</i>Text Overlay</button>
 <button class="tool" onclick="toolGo(this,'captions')"><i>💬</i>Captions</button>
 <button class="tool" onclick="toolGo(this,'hooks-sec')"><i>🪝</i>Hook Ideas</button>
+<button class="tool" onclick="toolGo(this,'inspector')"><i>🎚️</i>Adjust + Music</button>
+<button class="tool" onclick="toolGo(this,'inspector')"><i>💾</i>Projects</button>
 <button class="tool" onclick="exportVideo()"><i>⬇️</i>Export</button>
 <p class="note">This is a real in-browser editor. Exports are WebM; large files take a little longer.</p>
 </aside>
@@ -212,7 +218,7 @@ try{
 <main class="stage-wrap">
 <div class="stage r916" id="stage">
 <video id="vid" playsinline loop></video>
-<div id="overlay" style="bottom:9%;font-size:26px;color:#ffffff"></div>
+<div id="overlay" style="bottom:9%;font-size:26px;color:#ffffff"></div><div id="stickerOv"></div><div id="capOv"></div>
 <div class="drop" id="drop" onclick="document.getElementById('file').click()">
 <div><div class="big">🎬</div><h3>Select your video to start</h3><p>Tap to choose a video from your phone or computer.<br>MP4, WebM or MOV — the file stays on your device and is never uploaded.</p>
 <button class="btn" style="margin-top:16px">📂 Select video</button></div>
@@ -253,6 +259,40 @@ try{
 <input type="color" id="ovColor" value="#ffffff" oninput="drawOverlay()">
 <select id="ovPos" onchange="drawOverlay()" style="flex:1"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom" selected>Bottom</option></select>
 </div>
+<label>Text font & background</label>
+<div style="display:flex;gap:10px;align-items:center">
+<select id="ovFont" onchange="drawOverlay()" style="flex:1"><option value="'Space Grotesk',sans-serif">Bold Modern</option><option value="Georgia,serif">Serif</option><option value="'Courier New',monospace">Mono</option><option value="Impact,sans-serif">Impact</option></select>
+<label style="margin:0;display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--txt)"><input type="checkbox" id="ovBg" onchange="drawOverlay()" style="width:17px;height:17px;accent-color:var(--acc)"> Pill bg</label>
+</div>
+<label>Sticker</label>
+<div class="stk" id="stkRow"></div>
+<label>Adjust — brightness <span class="mono" id="adjBLbl">100%</span></label>
+<input type="range" id="adjB" min="50" max="150" value="100" oninput="applyLook()">
+<label>Contrast <span class="mono" id="adjCLbl">100%</span></label>
+<input type="range" id="adjC" min="50" max="150" value="100" oninput="applyLook()">
+<label>Saturation <span class="mono" id="adjSLbl">100%</span></label>
+<input type="range" id="adjS" min="0" max="200" value="100" oninput="applyLook()">
+<div class="row"><button class="btn ghost small" onclick="resetAdjust()">↺ Reset adjust</button></div>
+<label>Transform</label>
+<div class="row" style="margin-top:0">
+<button class="btn ghost small" onclick="rotateVid()">⟳ Rotate 90°</button>
+<button class="btn ghost small" id="flipBtn" onclick="flipVid()">⇋ Flip</button>
+<button class="btn ghost small" id="fitBtn" onclick="fitVid()">▣ Fill frame</button>
+</div>
+<label>Background music</label>
+<input type="file" id="musicFile" accept="audio/*" hidden>
+<div class="row" style="margin-top:0"><button class="btn ghost small" onclick="document.getElementById('musicFile').click()">🎵 Add music</button><span class="note" id="musicName" style="margin:0">No music added</span></div>
+<label>Music volume</label>
+<input type="range" id="musicVol" min="0" max="100" value="60" oninput="setMusicVol()">
+<label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--txt)"><input type="checkbox" id="muteOrig" style="width:18px;height:18px;accent-color:var(--acc)"> Mute original sound in export</label>
+<label>Export quality</label>
+<select id="expQ"><option value="720">HD 720p — fast</option><option value="1080" selected>Full HD 1080p</option></select>
+<label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--txt)"><input type="checkbox" id="burnCap" onchange="drawCapOv()" style="width:18px;height:18px;accent-color:var(--acc)"> Burn captions into export</label>
+<div class="row"><button class="btn small" onclick="downloadCover()">🖼️ Cover image PNG</button></div>
+<label>Project (settings only — video stays on device)</label>
+<input type="text" id="projName" placeholder="Project name, e.g. Shop offer reel">
+<div class="row"><button class="btn small" onclick="saveProject()">💾 Save project</button></div>
+<div id="projList"></div>
 </aside>
 </div>
 
@@ -282,10 +322,11 @@ try{
 </div></div></section>
 
 <section id="hooks-sec" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><h2>🪝 Auto Hook Title Ideas</h2><p>Type a topic and get Tanglish hook titles that grab your audience in the first 3 seconds. Smart templates, instant.</p></div>
+<div class="sec-head"><h2>🪝 Auto Hook Title Ideas</h2><p>Type a topic and get hook titles that grab your audience in the first 3 seconds. English or Tanglish — smart templates, instant.</p></div>
 <div style="max-width:760px;margin:auto">
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <input type="text" id="hookTopic" placeholder="Topic: e.g. new job, juice offer, exam tips" style="flex:1;min-width:220px">
+<select id="hookLang" style="width:auto"><option value="en" selected>English</option><option value="tanglish">Tanglish</option></select>
 <button class="btn" onclick="genHooks()">✨ Generate hooks</button>
 </div>
 <input class="tcs-search" type="search" placeholder="🔍 Search hook ideas…" aria-label="Search hook ideas" oninput="var n=tcsFilter(this,'#hookOut .hook-line');document.getElementById('hook-nomatch').style.display=(this.value&&!n)?'block':'none'">
@@ -301,7 +342,10 @@ try{
 <div class="feat"><div class="ic">🎨</div><h3>Filters</h3><p>Vivid, Warm, Mono, Cinema, Fresh, Neon — change your video look in one click.</p></div>
 <div class="feat"><div class="ic">🔤</div><h3>Text Overlay</h3><p>Hook text, price, offer — size, colour and position are all under your control.</p></div>
 <div class="feat"><div class="ic">📐</div><h3>Aspect Ratios</h3><p>9:16 Reel, 1:1 Post, 16:9 YouTube — switch frames and preview instantly.</p></div>
-<div class="feat"><div class="ic">💬</div><h3>Captions SRT</h3><p>Write Tanglish caption lines and download an SRT. Subtitles keep your audience watching.</p></div>
+<div class="feat"><div class="ic">💬</div><h3>Captions SRT</h3><p>Write caption lines in any language and download an SRT. Subtitles keep your audience watching.</p></div>
+<div class="feat"><div class="ic">🎚️</div><h3>Adjust + Transform</h3><p>Brightness, contrast, saturation, rotate, flip and fill/fit — preview and export match.</p></div>
+<div class="feat"><div class="ic">🎵</div><h3>Music + Stickers</h3><p>Add background music, mute the original sound, drop a sticker and burn captions into the export.</p></div>
+<div class="feat"><div class="ic">💾</div><h3>Projects + Cover</h3><p>Save your edit settings as projects and download a cover image from any frame.</p></div>
 <div class="feat"><div class="ic">🔒</div><h3>Private by design</h3><p>Your video file never leaves your device. No server upload, no waiting.</p></div>
 </div></div></section>
 
@@ -398,15 +442,12 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Export-ready and project alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Record clips directly in the editor.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Record voiceovers while editing.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Import your videos and photos.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep projects safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div><div class="tcs-perm-card"><b>☀️ Keep screen on</b><p>Screen stays on during long exports.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="wake">Enable</button><span class="tcs-perm-status" data-tcs-status="wake"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
-<b>CutStudio</b> — browser video editor for Tanglish creators.<br>
+<b>CutStudio</b> — browser video editor for creators worldwide.<br>
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu • techcareerstudio.salem@gmail.com<br>
 Privacy: video files are processed on your device and never uploaded anywhere. Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </footer>
 
-<nav class="bottom-nav">
-<a href="#editor"><i>✂️</i>Edit</a><a href="#inspector"><i>🎨</i>Filter</a><a href="#captions"><i>💬</i>Caption</a><a href="#hooks-sec"><i>🪝</i>Hooks</a><a href="#pricing"><i>💎</i>Price</a>
-</nav>
 
 
 
@@ -469,7 +510,10 @@ function openCheckout(item,rupees){
  const upi="upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am="+amt+"&cu=INR&tn="+encodeURIComponent(order.id);
  $("payLink").href=upi;
  $("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data="+encodeURIComponent(upi);
- refreshAuth();$("payModal").classList.add("open");
+ refreshAuth();
+ try{var pf=JSON.parse(localStorage.getItem("tcs_profile_"+APP)||"null");var rs=JSON.parse(localStorage.getItem("tcs_rest_session_"+APP)||"null");
+ var em=(pf&&pf.email)||(rs&&rs.user&&rs.user.email)||"";if(em&&!$("payEmail").value)$("payEmail").value=em;}catch(e){}
+ $("payModal").classList.add("open");
 }
 function copyUpi(){navigator.clipboard&&navigator.clipboard.writeText("9047070597@fam");toast("UPI ID copied 📋")}
 function submitPay(){
@@ -483,7 +527,7 @@ function submitPay(){
 }
 
 /* ---------- Video editor ---------- */
-let dur=0,filterCss="none";
+let dur=0,filterCss="none",rotDeg=0,flipX=1,fitMode="cover",sticker="",musicEl=null,musicUrl="";
 function fmt(s){if(!isFinite(s))s=0;const m=Math.floor(s/60),ss=Math.floor(s%60);return m+":"+(ss<10?"0":"")+ss}
 $("file").addEventListener("change",e=>{
  const f=e.target.files[0];if(!f)return;
@@ -498,7 +542,7 @@ vid.addEventListener("loadedmetadata",()=>{
  trimChange();
 });
 vid.addEventListener("timeupdate",()=>{
- $("tCur").textContent=fmt(vid.currentTime);
+ $("tCur").textContent=fmt(vid.currentTime);drawCapOv();
  if(dur)$("playhead").style.left=(vid.currentTime/dur*100)+"%";
  const end=parseFloat($("trimEnd").value);
  if(dur&&vid.currentTime>=end&&!exporting){
@@ -525,16 +569,120 @@ function toggleMute(){vid.muted=!vid.muted;$("muteBtn").textContent=vid.muted?"�
 const FILTERS=[["None","none"],["Vivid","saturate(1.6) contrast(1.12)"],["Warm","sepia(.35) saturate(1.3) hue-rotate(-8deg)"],["Mono","grayscale(1) contrast(1.1)"],["Cinema","contrast(1.22) saturate(.82) brightness(.96)"],["Fresh","brightness(1.12) saturate(1.25)"],["Neon","saturate(2) hue-rotate(18deg) contrast(1.15)"],["Soft","brightness(1.08) contrast(.92) saturate(1.1)"],["Dark","brightness(.82) contrast(1.25)"]];
 FILTERS.forEach(([name,css],i)=>{
  const b=document.createElement("button");b.className="fbtn"+(i===0?" on":"");b.textContent=name;
- b.onclick=()=>{filterCss=css;vid.style.filter=css;document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on")};
+ b.onclick=()=>{filterCss=css;applyLook();document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on")};
  $("filters").appendChild(b);
 });
 function drawOverlay(){
  const o=$("overlay");o.textContent=$("ovText").value;
  o.style.fontSize=$("ovSize").value+"px";o.style.color=$("ovColor").value;
+ o.style.fontFamily=$("ovFont")?$("ovFont").value:"inherit";
+ const bg=$("ovBg")&&$("ovBg").checked&&o.textContent;
+ o.style.background=bg?"rgba(0,0,0,.55)":"transparent";o.style.borderRadius=bg?"14px":"0";o.style.padding=bg?"8px 14px":"0";
  const pos=$("ovPos").value;
  o.style.top=pos==="top"?"7%":pos==="middle"?"44%":"auto";
  o.style.bottom=pos==="bottom"?"9%":"auto";
 }
+
+
+/* ---------- Adjust / transform / sticker / music / projects ---------- */
+function lookCss(){const b=$("adjB")?$("adjB").value:100,c=$("adjC")?$("adjC").value:100,sat=$("adjS")?$("adjS").value:100;
+ return (filterCss==="none"?"":filterCss+" ")+"brightness("+(b/100)+") contrast("+(c/100)+") saturate("+(sat/100)+")";}
+function applyLook(){vid.style.filter=lookCss();
+ vid.style.transform="rotate("+rotDeg+"deg) scaleX("+flipX+")";
+ vid.style.objectFit=fitMode;
+ if($("adjBLbl")){$("adjBLbl").textContent=$("adjB").value+"%";$("adjCLbl").textContent=$("adjC").value+"%";$("adjSLbl").textContent=$("adjS").value+"%";}}
+function resetAdjust(){$("adjB").value=100;$("adjC").value=100;$("adjS").value=100;applyLook();toast("Adjust reset ↺")}
+function rotateVid(){rotDeg=(rotDeg+90)%360;applyLook();toast("Rotated "+rotDeg+"° ⟳")}
+function flipVid(){flipX=flipX*-1;applyLook();toast(flipX<0?"Flipped ⇋":"Flip off")}
+function fitVid(){fitMode=fitMode==="cover"?"contain":"cover";$("fitBtn").textContent=fitMode==="cover"?"▣ Fill frame":"▣ Fit whole video";applyLook()}
+const STICKERS=["","🔥","⭐","❤️","😂","👍","🎉","💯","🚀","👑","⚡","🛒","📣"];
+STICKERS.forEach(function(st,i){const b=document.createElement("button");b.textContent=st||"✕";b.title=st?"Sticker "+st:"No sticker";
+ if(i===0)b.className="on";
+ b.onclick=function(){sticker=st;$("stickerOv").textContent=st;document.querySelectorAll("#stkRow button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};
+ $("stkRow").appendChild(b);});
+$("musicFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ if(musicUrl)URL.revokeObjectURL(musicUrl);musicUrl=URL.createObjectURL(f);
+ if(!musicEl){musicEl=new Audio();musicEl.loop=true}
+ musicEl.src=musicUrl;musicEl.volume=$("musicVol").value/100;
+ $("musicName").textContent="🎵 "+f.name;toast("Music added 🎵 It mixes into export")});
+function setMusicVol(){if(musicEl)musicEl.volume=$("musicVol").value/100}
+function capAt(t){const lines=capLines();if(!lines.length)return "";
+ const per=Math.max(1,parseFloat($("capSec").value)||3);
+ const start=parseFloat($("trimStart").value)||0;
+ const i=Math.floor(Math.max(0,t-start)/per);return i<lines.length?lines[i]:"";}
+function drawCapOv(){const el=$("capOv");if(!el)return;
+ const on=$("burnCap")&&$("burnCap").checked;const txt=on?capAt(vid.currentTime):"";
+ el.textContent=txt;el.style.display=txt?"block":"none";}
+function drawFrame(ctx,W,H){
+ ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ const vw=vid.videoWidth||W,vh=vid.videoHeight||H;
+ const swapped=(rotDeg%180!==0),ew=swapped?vh:vw,eh=swapped?vw:vh;
+ const scale=fitMode==="cover"?Math.max(W/ew,H/eh):Math.min(W/ew,H/eh);
+ ctx.save();ctx.translate(W/2,H/2);ctx.rotate(rotDeg*Math.PI/180);ctx.scale(flipX,1);
+ ctx.filter=lookCss();
+ ctx.drawImage(vid,-vw*scale/2,-vh*scale/2,vw*scale,vh*scale);
+ ctx.restore();ctx.filter="none";
+ const txt=$("ovText").value.trim();
+ if(txt){ctx.font="700 "+Math.round($("ovSize").value*(W/360))+"px "+($("ovFont")?$("ovFont").value:"sans-serif");
+  ctx.textAlign="center";const pos=$("ovPos").value,y=pos==="top"?H*.12:pos==="middle"?H*.5:H*.92;
+  if($("ovBg")&&$("ovBg").checked){const w=Math.min(W*.94,ctx.measureText(txt).width+48);
+   ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect((W-w)/2,y-Math.round($("ovSize").value*(W/360))*.95,w,Math.round($("ovSize").value*(W/360))*1.45,18);else ctx.rect((W-w)/2,y-40,w,64);
+   ctx.fill();}
+  ctx.fillStyle=$("ovColor").value;ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=16;
+  ctx.fillText(txt,W/2,y,W*.92);ctx.shadowBlur=0;}
+ if(sticker){ctx.font=Math.round(W*.14)+"px sans-serif";ctx.textAlign="right";ctx.fillText(sticker,W*.96,H*.13);}
+ if($("burnCap")&&$("burnCap").checked){const cap=capAt(vid.currentTime);
+  if(cap){ctx.font="800 "+Math.round(W*.045)+"px sans-serif";ctx.textAlign="center";
+   const w=Math.min(W*.94,ctx.measureText(cap).width+44);
+   ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect((W-w)/2,H*.945,w,Math.round(W*.07),14);else ctx.rect((W-w)/2,H*.945,w,50);
+   ctx.fill();ctx.fillStyle="#fff";ctx.fillText(cap,W/2,H*.945+Math.round(W*.048),W*.9);}}
+}
+function downloadCover(){if(needVideo())return;
+ const stage=$("stage"),q=parseInt($("expQ").value)||1080;
+ const W=stage.classList.contains("r169")?q:stage.classList.contains("r11")?q:Math.round(q*9/16);
+ const H=stage.classList.contains("r169")?Math.round(q*9/16):stage.classList.contains("r11")?q:q;
+ const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+ drawFrame(canvas.getContext("2d"),W,H);
+ canvas.toBlob(function(blob){if(!blob){toast("Cover failed — try again");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cutstudio-cover.png";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast("Cover image downloaded 🖼️")},"image/png");}
+function projSettings(){return{ovText:$("ovText").value,ovSize:$("ovSize").value,ovColor:$("ovColor").value,ovPos:$("ovPos").value,
+ ovFont:$("ovFont").value,ovBg:$("ovBg").checked,sticker:sticker,filterCss:filterCss,
+ adjB:$("adjB").value,adjC:$("adjC").value,adjS:$("adjS").value,rotDeg:rotDeg,flipX:flipX,fitMode:fitMode,
+ speed:vid.playbackRate,capText:$("capText").value,capSec:$("capSec").value,burnCap:$("burnCap").checked,
+ hookTopic:$("hookTopic").value,expQ:$("expQ").value,ratio:$("stage").className};}
+function projects(){try{return JSON.parse(localStorage.getItem(APP+"_projects")||"[]")}catch(e){return[]}}
+function saveProject(){const name=($("projName").value||"").trim()||("Project "+new Date().toLocaleDateString());
+ const list=projects().filter(p=>p.name!==name);
+ list.unshift({name:name,at:Date.now(),settings:projSettings()});
+ localStorage.setItem(APP+"_projects",JSON.stringify(list.slice(0,30)));
+ renderProjects();toast("Project saved 💾 "+name);}
+function loadProject(i){const p=projects()[i];if(!p)return;const s=p.settings||{};
+ $("ovText").value=s.ovText||"";$("ovSize").value=s.ovSize||26;$("ovColor").value=s.ovColor||"#ffffff";
+ $("ovPos").value=s.ovPos||"bottom";if(s.ovFont)$("ovFont").value=s.ovFont;$("ovBg").checked=!!s.ovBg;
+ sticker=s.sticker||"";$("stickerOv").textContent=sticker;
+ filterCss=s.filterCss||"none";
+ document.querySelectorAll(".fbtn").forEach(function(b,j){b.classList.toggle("on",FILTERS[j]&&FILTERS[j][1]===filterCss)});
+ $("adjB").value=s.adjB||100;$("adjC").value=s.adjC||100;$("adjS").value=s.adjS||100;
+ rotDeg=s.rotDeg||0;flipX=s.flipX||1;fitMode=s.fitMode||"cover";
+ $("fitBtn").textContent=fitMode==="cover"?"▣ Fill frame":"▣ Fit whole video";
+ if(s.speed)vid.playbackRate=s.speed;
+ $("capText").value=s.capText||"";$("capSec").value=s.capSec||3;$("burnCap").checked=!!s.burnCap;
+ $("hookTopic").value=s.hookTopic||"";if(s.expQ)$("expQ").value=s.expQ;
+ if(s.ratio)$("stage").className=s.ratio;
+ $("projName").value=p.name;drawOverlay();applyLook();previewCaps();drawCapOv();
+ toast("Project loaded 💾 "+p.name+" — select your video to edit");}
+function deleteProject(i){const list=projects();const p=list[i];if(!p)return;
+ const prev=JSON.stringify(list);list.splice(i,1);
+ localStorage.setItem(APP+"_projects",JSON.stringify(list));renderProjects();
+ if(window.tcsUndo)tcsUndo("Project deleted",function(){localStorage.setItem(APP+"_projects",prev);renderProjects()});
+ else toast("Project deleted");}
+function renderProjects(){const el=$("projList");if(!el)return;const list=projects();
+ el.innerHTML=list.length?list.map(function(p,i){
+  return '<div class="proj"><span>💾 '+p.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span><span><button class="btn ghost small" onclick="loadProject('+i+')">Open</button> <button class="btn ghost small" onclick="deleteProject('+i+')">🗑</button></span></div>'}).join("")
+  :'<p class="note">No saved projects yet. Set your edit, name it and save.</p>';}
 
 /* ---------- Export via canvas + MediaRecorder ---------- */
 let exporting=false;
@@ -546,14 +694,19 @@ async function exportVideo(){
   toast("Export is not supported in this browser");return;
  }
  const start=parseFloat($("trimStart").value),end=parseFloat($("trimEnd").value),len=Math.max(.2,end-start);
- const stage=$("stage"),W=stage.classList.contains("r169")?1280:stage.classList.contains("r11")?960:720;
- const H=stage.classList.contains("r169")?720:stage.classList.contains("r11")?960:1280;
+ const stage=$("stage"),q=parseInt($("expQ")?$("expQ").value:1080)||1080;
+ const W=stage.classList.contains("r169")?Math.round(q*16/9):stage.classList.contains("r11")?q:Math.round(q*9/16);
+ const H=stage.classList.contains("r169")?q:stage.classList.contains("r11")?q:q;
  const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext("2d");
  const stream=canvas.captureStream(30);
  try{
-  const vs=vid.captureStream?vid.captureStream():null;
-  if(vs)vs.getAudioTracks().forEach(t=>stream.addTrack(t));
+  if(!($("muteOrig")&&$("muteOrig").checked)){
+   const vs=vid.captureStream?vid.captureStream():null;
+   if(vs)vs.getAudioTracks().forEach(t=>stream.addTrack(t));}
+  if(musicEl&&musicEl.captureStream){
+   const ms=musicEl.captureStream();
+   ms.getAudioTracks().forEach(t=>stream.addTrack(t));}
  }catch(e){}
  let mime="video/webm;codecs=vp9,opus";
  if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
@@ -564,30 +717,17 @@ async function exportVideo(){
  const wasMuted=vid.muted;
  vid.currentTime=start;
  await new Promise(r=>{const h=()=>{vid.removeEventListener("seeked",h);r()};vid.addEventListener("seeked",h);setTimeout(r,900)});
- rec.start(200);vid.play();
+ rec.start(200);vid.play();if(musicEl){try{musicEl.currentTime=0;musicEl.volume=$("musicVol").value/100;musicEl.play()}catch(e){}}
  const t0=performance.now();
  await new Promise(resolve=>{
   (function frame(){
    const p=Math.min(1,(performance.now()-t0)/(len*1000/vid.playbackRate));
    $("expBar").style.width=(p*100)+"%";
-   ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-   const vw=vid.videoWidth||W,vh=vid.videoHeight||H,scale=Math.max(W/vw,H/vh);
-   const dw=vw*scale,dh=vh*scale;
-   ctx.filter=filterCss;
-   ctx.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);
-   ctx.filter="none";
-   const txt=$("ovText").value.trim();
-   if(txt){
-    ctx.font="700 "+Math.round($("ovSize").value*(W/360))+"px 'Space Grotesk',sans-serif";
-    ctx.textAlign="center";ctx.fillStyle=$("ovColor").value;
-    ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=16;
-    const pos=$("ovPos").value,y=pos==="top"?H*.12:pos==="middle"?H*.5:H*.92;
-    ctx.fillText(txt,W/2,y,W*.92);ctx.shadowBlur=0;
-   }
+   drawFrame(ctx,W,H);
    if(vid.currentTime>=end||p>=1){resolve()}else requestAnimationFrame(frame);
   })();
  });
- vid.pause();rec.stop();
+ vid.pause();if(musicEl)musicEl.pause();rec.stop();
  await new Promise(r=>rec.onstop=r);
  exporting=false;vid.muted=wasMuted;$("expBar").style.width="100%";
  const blob=new Blob(chunks,{type:"video/webm"});
@@ -615,8 +755,20 @@ function downloadSrt(){
 
 /* ---------- Hook generator (smart templates) ---------- */
 function genHooks(){
- const t=$("hookTopic").value.trim()||"indha vishayam";
- const hooks=[
+ const lang=$("hookLang")?$("hookLang").value:"en";
+ const t=$("hookTopic").value.trim()||(lang==="tanglish"?"indha vishayam":"this topic");
+ const hooks=lang==="en"?[
+  "Stop scrolling — nobody tells you this about "+t+"! 🔥",
+  "The "+t+" mistake almost everyone makes",
+  t+" explained in 30 seconds, step by step",
+  "I tried "+t+" so you don't have to — here's the result",
+  "This "+t+" trick will shock you 😱",
+  "Who said "+t+" is hard? Watch this!",
+  t+" from beginner to pro — full guide",
+  "Comment below: did "+t+" work for you?",
+  "The "+t+" secret is finally out!",
+  "Save this reel — you will need "+t+" again!"
+ ]:[
   "Vaa da vaa da! "+t+" pathi yaarum solladha unmai! 🔥",
   "Stop da! "+t+"-la indha mistake pannidaadha!",
   t+" — 30 seconds-la fulla puriyum da!",
@@ -634,7 +786,7 @@ function shareHooks(){var t=[...document.querySelectorAll('#hookOut .hook-line')
 function clearCaptions(){const el=$('capText'),prev=el.value;if(!prev.trim()){toast('Captions are already empty');return}tcsConfirmDelete('your caption lines',()=>{el.value='';previewCaps();tcsUndo('Captions cleared',()=>{el.value=prev;previewCaps()})})}
 function copyHooks(){var t=[...document.querySelectorAll("#hookOut .hook-line")].map(e=>e.textContent).join("\n")||$("hookOut").textContent.trim();if(/will appear here/.test(t)){toast("Generate hooks first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Hooks copied 📋")}
 
-refreshAuth();drawOverlay();genHooks();
+refreshAuth();drawOverlay();applyLook();renderProjects();genHooks();
 </script>
 
 <script id="tcs-perm-js">
