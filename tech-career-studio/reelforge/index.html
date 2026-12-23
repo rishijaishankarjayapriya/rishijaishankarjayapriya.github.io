@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ReelForge — Poster, Reel Script & Caption Studio | Tech Career Studio</title>
-<meta name="description" content="ReelForge by Tech Career Studio: poster maker, reel script, caption, hashtags and 7-day content calendar for small shops and creators. Smart templates, zero setup.">
+<title>ReelForge — Script to Reel, Business Poster & Caption Studio | Tech Career Studio</title>
+<meta name="description" content="ReelForge by Tech Career Studio: paste your script and create a real reel video in 48 languages, plus business poster maker, captions, hashtags and 7-day content calendar for shops and creators.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,77,109,.35);b
 .theme.on{border-color:var(--ink);transform:scale(1.06)}
 .poster-box{position:sticky;top:86px;text-align:center}
 #poster{width:min(360px,100%);height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(29,16,41,.25);background:#eee}
+#reelCanvas{width:min(320px,100%);height:auto;border-radius:24px;box-shadow:0 24px 50px rgba(29,16,41,.35);background:#160a24}
+#rResult{width:min(320px,100%);border-radius:20px;margin-top:14px;background:#000}
+.reel-box{position:sticky;top:86px;text-align:center}
+.checkline{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px;font-weight:700;font-size:14px}
+.checkline label{display:flex;gap:7px;align-items:center;margin:0}
+.checkline input{width:auto}
+@media(max-width:900px){.reel-box{position:static}}
 .out{background:#1d1029;color:#ffeef4;border-radius:16px;padding:18px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-height:120px}
 .out b{color:#ffb703}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -167,74 +174,114 @@ try{
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="ReelForge logo"><h1>ReelForge</h1><p>Posters · Scripts · Captions</p><div class="bar"><i></i></div><small>PRODUCT OF TECH CAREER STUDIO</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="ReelForge logo"><h1>ReelForge</h1><p>Script → Reel · Posters · 48 Languages</p><div class="bar"><i></i></div><small>PRODUCT OF TECH CAREER STUDIO</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header><div class="wrap nav">
 <a href="../" style="display:flex;align-items:center;gap:11px"><span class="logo-badge">🎬</span><span class="logo">Reel<span>Forge</span></span></a>
-<nav><a href="#poster-sec">Poster</a><a href="#script-sec">Reel Script</a><a href="#caption-sec">Caption</a><a href="#calendar-sec">Calendar</a><a href="#pricing">Pricing</a></nav>
+<nav><a href="#poster-sec">Poster</a><a href="#script-sec">Script</a><a href="#reel-sec">Create Reel</a><a href="#caption-sec">Caption</a><a href="#calendar-sec">Calendar</a><a href="#pricing">Pricing</a></nav>
 
-<button class="btn small" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">Try free</button>
+<button class="btn small" onclick="document.getElementById('reel-sec').scrollIntoView({behavior:'smooth'})">Create reel</button>
 </div></header>
 
 <div class="hero"><div class="wrap">
 <div>
-<span class="pill">✨ Smart templates • Tanglish + English • No designer needed</span>
-<h1>Shop poster, reel script, caption — <em>ready in 2 minutes!</em></h1>
-<p class="lead">For small shops and creators: design an offer poster, write a reel script, generate captions and hashtags, and plan a 7-day content calendar — all on your phone. Login to start.</p>
-<div class="hero-cta"><button class="btn" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Create poster</button><button class="btn ghost" onclick="document.getElementById('script-sec').scrollIntoView({behavior:'smooth'})">✍️ Write a reel script</button></div>
-<div class="ticks"><span>✓ Login to continue</span><span>✓ PNG download</span><span>✓ Tanglish scripts</span><span>✓ ₹10 trial available</span></div>
-<p class="note">How it works: smart templates fill in your details instantly — no designer and no waiting.</p>
+<span class="pill">🎬 Script → Reel video • 48 languages • Business posters</span>
+<h1>Give your script — <em>get a ready reel!</em></h1>
+<p class="lead">Paste your script in any of 48 languages and ReelForge creates the reel video for you — animated scenes, subtitles, voice, music and your business end-card. Plus business posters, captions and a 7-day calendar. Login to start.</p>
+<div class="hero-cta"><button class="btn" onclick="document.getElementById('reel-sec').scrollIntoView({behavior:'smooth'})">🎬 Create my reel</button><button class="btn ghost" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Business poster</button></div>
+<div class="ticks"><span>✓ Login to continue</span><span>✓ Real reel video download</span><span>✓ 48 languages</span><span>✓ Business poster PNG</span><span>✓ ₹10 trial available</span></div>
+<p class="note">How it works: script → scenes → voice + music → download reel. No designer, no editor, no waiting.</p>
 </div>
-<div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Fresh Juice<br>Daily!</h3><p id="phoneSub">Fresh Juice Corner • Salem</p><div class="price" id="phonePrice">₹49 only</div><p>📞 Call / WhatsApp us</p></div></div>
+<div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Your<br>Headline</h3><p id="phoneSub">Your Business • Your place</p><div class="price" id="phonePrice">₹ —</div><p>📞 Call / WhatsApp us</p></div></div>
 </div></div>
 
 <section id="poster-sec"><div class="wrap">
-<div class="sec-head"><h2>🎨 Poster Studio</h2><p>Type your details and the poster updates live. Download the PNG for WhatsApp status or Instagram.</p></div>
+<div class="sec-head"><h2>🎨 Business Poster Studio</h2><p>Make a poster for your business — shop, hotel, salon, course, service or any business. Add your photo and logo, pick a size, download PNG for WhatsApp status, Instagram or print.</p></div>
 <div class="studio">
-<div class="card"><h3>Your shop details</h3><p class="sub">The poster below starts with sample text — replace it with your shop name, offer and number. Everything stays on your phone.</p>
+<div class="card"><h3>Your business details</h3><p class="sub">Type your own business name, offer and number — poster updates live. Everything stays on your phone.</p>
 <div class="grid2">
-<div class="field"><label>Shop / Business name</label><input id="pShop" value="Fresh Juice Corner" oninput="drawPoster()"></div>
-<div class="field"><label>Category</label><select id="pCat" onchange="drawPoster()"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option></select></div>
+<div class="field"><label>Shop / Business name</label><input id="pShop" value="" placeholder="Your business name" oninput="drawPoster()"></div>
+<div class="field"><label>Category</label><select id="pCat" onchange="drawPoster()"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option><option>Restaurant</option><option>Bakery &amp; Sweets</option><option>Real Estate</option><option>Clinic</option><option>Travel</option><option>Events</option><option>Services</option></select></div>
 </div>
-<div class="field"><label>Headline (big text)</label><input id="pHead" value="Fresh Juice Daily!" oninput="drawPoster()"></div>
+<div class="field"><label>Headline (big text)</label><input id="pHead" value="" placeholder="Your big headline" oninput="drawPoster()"></div>
 <div class="grid2">
-<div class="field"><label>Offer</label><input id="pOffer" value="Buy 2 Get 1 FREE" oninput="drawPoster()"></div>
-<div class="field"><label>Price</label><input id="pPrice" value="₹49 only" oninput="drawPoster()"></div>
+<div class="field"><label>Offer</label><input id="pOffer" value="" placeholder="Your offer" oninput="drawPoster()"></div>
+<div class="field"><label>Price</label><input id="pPrice" value="" placeholder="₹ price" oninput="drawPoster()"></div>
 </div>
 <div class="grid2">
 <div class="field"><label>Phone / WhatsApp</label><input id="pPhone" value="" placeholder="Your WhatsApp number" oninput="drawPoster()"></div>
-<div class="field"><label>Place</label><input id="pPlace" value="Salem" oninput="drawPoster()"></div>
+<div class="field"><label>Place</label><input id="pPlace" value="" placeholder="Your place" oninput="drawPoster()"></div>
 </div>
+<div class="grid2">
+<div class="field"><label>Poster size</label><select id="pSize" onchange="drawPoster()"><option value="1350">Instagram Post 1080×1350</option><option value="1920">Story / Reel Cover 1080×1920</option><option value="1080">Square 1080×1080</option></select></div>
+<div class="field"><label>Business photo (optional)</label><input type="file" accept="image/*" onchange="posterPhotoLoad(this)"></div>
+</div>
+<div class="field"><label>Business logo (optional)</label><input type="file" accept="image/*" onchange="posterLogoLoad(this)"></div>
 <label>Colour theme</label><div class="themes" id="themes"></div>
 <div class="row"><button class="btn" onclick="downloadPoster()">⬇ Download PNG</button>
     <button class="btn ghost" onclick="sharePoster()">📤 Share poster</button><button class="btn ghost" onclick="surprisePoster()">🎲 Surprise headline</button></div>
 </div>
-<div class="poster-box"><canvas id="poster" width="1080" height="1350"></canvas><p class="note">Sample poster — edit the details to make it yours • 1080 × 1350, Instagram / WhatsApp ready</p></div>
+<div class="poster-box"><canvas id="poster" width="1080" height="1350"></canvas><p class="note" id="posterNote">Your business poster • 1080 × 1350, Instagram / WhatsApp ready</p></div>
 </div></div></section>
 
 <section id="script-sec" style="background:#fff"><div class="wrap">
-<div class="sec-head"><h2>🎤 Reel Script Generator</h2><p>Not sure what to say on camera? Get a ready Tanglish script — hook, body and CTA. Just read it out and your reel is ready.</p></div>
+<div class="sec-head"><h2>🎤 Reel Script Generator</h2><p>No script? Generate one — hook, body and CTA — then send it straight into the Reel Creator below. Or paste your own script there in any language.</p></div>
 <div class="studio">
-<div class="card"><h3>Reel details</h3><p class="sub">Smart Tanglish templates — filled in to match your topic.</p>
-<div class="field"><label>Topic / Product</label><input id="sTopic" value="fresh mosambi juice"></div>
+<div class="card"><h3>Reel details</h3><p class="sub">Pick your language in the Reel Creator (48 languages). Auto-script templates cover major languages; your own script works in all 48.</p>
+<div class="field"><label>Topic / Product</label><input id="sTopic" value="" placeholder="Your product / topic"></div>
 <div class="grid2">
 <div class="field"><label>Who is it for? (Audience)</label><select id="sAud"><option>shop customers</option><option>students</option><option>families</option><option>youngsters</option><option>small business owners</option></select></div>
 <div class="field"><label>Style</label><select id="sTone"><option value="mass">Mass / Energetic 🔥</option><option value="funny">Funny 😄</option><option value="trust">Trust / Friendly 🤝</option><option value="offer">Offer Special 🏷️</option></select></div>
 </div>
-<div class="field"><label>Price / Offer (optional)</label><input id="sPrice" value="₹49, Buy 2 Get 1 Free"></div>
+<div class="field"><label>Price / Offer (optional)</label><input id="sPrice" value="" placeholder="Your price / offer"></div>
 <button class="btn" onclick="genScript()">✨ Generate script</button>
 </div>
 <div><div class="out" id="scriptOut">Your script will appear here. Tap “Generate script” above.</div>
-<div class="row"><button class="btn ghost small" onclick="copyText('scriptOut')">📋 Copy script</button><button class="btn ghost small" onclick="shareOut('scriptOut','Reel script')">📤 Share</button><button class="btn ghost small" onclick="clearOut('scriptOut','script')">🗑 Clear</button><button class="btn ghost small" onclick="genScript()">🔄 Another version</button></div></div>
+<div class="row"><button class="btn small" onclick="rfUseScript()">🎬 Use this script → Create Reel</button><button class="btn ghost small" onclick="copyText('scriptOut')">📋 Copy script</button><button class="btn ghost small" onclick="shareOut('scriptOut','Reel script')">📤 Share</button><button class="btn ghost small" onclick="clearOut('scriptOut','script')">🗑 Clear</button><button class="btn ghost small" onclick="genScript()">🔄 Another version</button></div></div>
+</div></div></section>
+
+
+<section id="reel-sec"><div class="wrap">
+<div class="sec-head"><h2>🎬 Script → Reel Creator</h2><p>Give your script — ReelForge creates the reel for you. Animated scenes, big subtitles, voice, music and your business end-card. Download and post.</p></div>
+<div class="studio">
+<div class="card"><h3>Your script</h3><p class="sub">Paste your own script in any language, or generate one above. One line = one scene. English is the default language.</p>
+<div class="field"><label>Script (your words)</label><textarea id="rScript" rows="6" placeholder="Type or paste your reel script here, one line per scene…" oninput="rfDraw(0)"></textarea></div>
+<div class="grid2">
+<div class="field"><label>Language (48 languages)</label><select id="rLang" onchange="rfLangNote();rfDraw(0)"></select></div>
+<div class="field"><label>Visual</label><select id="rVisual" onchange="rfDraw(0)"><option value="auto">Auto (business type)</option><option value="🔥">🔥 Offer</option><option value="🛍️">🛍️ Shopping</option><option value="🍔">🍔 Food</option><option value="💄">💄 Beauty</option><option value="🎓">🎓 Course</option><option value="🏋️">🏋️ Gym</option><option value="📱">📱 Mobile</option><option value="✨">✨ Sparkle</option></select></div>
+</div>
+<p class="note" id="rLangNote" style="margin:0 0 12px"></p>
+<div class="grid2">
+<div class="field"><label>Business name (end card)</label><input id="rBiz" placeholder="Your business name" oninput="rfDraw(0)"></div>
+<div class="field"><label>Offer / Price (end card)</label><input id="rOffer" placeholder="Your offer • price" oninput="rfDraw(0)"></div>
+</div>
+<div class="grid2">
+<div class="field"><label>Phone / WhatsApp • Place</label><input id="rPhone" placeholder="Number • place" oninput="rfDraw(0)"></div>
+<div class="field"><label>Reel photo background (optional)</label><input type="file" accept="image/*" onchange="rfPhotoLoad(this)"></div>
+</div>
+<div class="checkline">
+<label><input type="checkbox" id="rVoice" checked> 🔊 Voice</label>
+<label><input type="checkbox" id="rMusic" checked> 🎵 Music</label>
+<label>Speed <select id="rSpeed" style="width:auto;padding:6px 8px"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></label>
+</div>
+<div class="row">
+<button class="btn ghost" id="rPlayBtn" onclick="rfPlay()">▶ Preview reel</button>
+<button class="btn ghost" id="rMicBtn" onclick="rfRecordVoice()">🎤 Record my voice</button>
+<button class="btn" id="rExportBtn" onclick="rfExport()">🎬 Create &amp; Download Reel</button>
+</div>
+<p class="note" id="rStatus">720×1280 vertical reel • Preview plays AI voice in your language. Downloaded reel has music + subtitles; record your own voice above to embed your voice inside the video (browsers cannot record AI voice).</p>
+<div class="row"><a class="btn" id="rDownload" style="display:none;text-decoration:none" href="#">⬇ Download reel</a><button class="btn ghost" id="rShare" style="display:none">📤 Share reel</button></div>
+</div>
+<div class="reel-box"><canvas id="reelCanvas" width="720" height="1280"></canvas><p class="note">Your reel preview • 9:16 vertical, Instagram / YouTube Shorts ready</p><video id="rResult" controls playsinline style="display:none"></video></div>
 </div></div></section>
 
 <section id="caption-sec"><div class="wrap">
-<div class="sec-head"><h2>✍️ Caption + Hashtags</h2><p>Struggling to write a caption after posting? One click gives you a Tanglish caption, emojis and hashtags, all ready.</p></div>
+<div class="sec-head"><h2>✍️ Caption + Hashtags</h2><p>Struggling to write a caption after posting? One click gives you a caption, emojis and hashtags, all ready.</p></div>
 <div class="studio">
 <div class="card"><h3>Post details</h3><p class="sub">Works for Instagram, Facebook and WhatsApp status.</p>
-<div class="field"><label>What is the post about?</label><input id="cWhat" value="Today special fresh juice offer"></div>
+<div class="field"><label>What is the post about?</label><input id="cWhat" value="" placeholder="What is the post about?"></div>
 <div class="grid2">
-<div class="field"><label>Shop name</label><input id="cShop" value="Fresh Juice Corner"></div>
-<div class="field"><label>Place</label><input id="cPlace" value="Salem"></div>
+<div class="field"><label>Shop name</label><input id="cShop" value="" placeholder="Your shop name"></div>
+<div class="field"><label>Place</label><input id="cPlace" value="" placeholder="Your place"></div>
 </div>
 <button class="btn" onclick="genCaption()">✨ Generate caption</button>
 </div>
@@ -246,7 +293,7 @@ try{
 <div class="sec-head"><h2>📅 7-Day Content Calendar</h2><p>Confused about what to post daily? Get a 7-day plan for your business — reels, posters, stories and offers.</p></div>
 <div class="card" style="margin-bottom:18px"><div class="grid2">
 <div class="field" style="margin:0"><label>Business type</label><select id="calType"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option></select></div>
-<div class="field" style="margin:0"><label>Shop name</label><input id="calShop" value="Fresh Juice Corner"></div>
+<div class="field" style="margin:0"><label>Shop name</label><input id="calShop" value="" placeholder="Your shop name"></div>
 </div><div class="row"><button class="btn" onclick="genCalendar()">📅 Generate calendar</button><button class="btn ghost" onclick="copyCalendar()">📋 Copy plan</button><button class="btn ghost" onclick="shareCalendar()">📤 Share plan</button><button class="btn ghost" onclick="clearCalendar()">🗑 Clear</button></div></div>
 <input class="tcs-search" type="search" placeholder="🔍 Search your 7-day plan…" aria-label="Search calendar plan" oninput="var n=tcsFilter(this,'#calOut .day');document.getElementById('cal-nomatch').style.display=(this.value&&!n)?'block':'none'">
 <p id="cal-nomatch" style="display:none;color:var(--mut)">No days match your search. Generate a calendar first if the plan is empty.</p>
@@ -255,7 +302,7 @@ try{
 
 <section id="pricing"><div class="wrap">
 <div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. Login to use the tools; checkout uses your account email.</p></div>
-<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generator</li><li>✓ PNG downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Tanglish scripts</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Everything in Popular</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
+<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Script → reel creator, 48 languages</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generator</li><li>✓ Poster PNG + reel video downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Reel creator + 48-language voice</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Everything in Popular</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
 
 
 <!-- tcs-perm-center --><style id="tcs-perm-css">
@@ -346,14 +393,14 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Posting-time reminders for your reels.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Shoot posters and reel covers in the app.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Record voiceovers for your reels.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Use your photos in posters.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep drafts and calendars safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
-<b>ReelForge</b> — poster, reel script, caption & content calendar studio for small shops and creators.<br>
+<b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu • techcareerstudio.salem@gmail.com<br>
 Privacy: your details stay on your device (local storage). Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
 
 <nav class="bottom-nav">
-<a href="#poster-sec"><i>🎨</i>Poster</a><a href="#script-sec"><i>🎤</i>Script</a><a href="#caption-sec"><i>✍️</i>Caption</a><a href="#calendar-sec"><i>📅</i>Calendar</a><a href="#pricing"><i>💎</i>Price</a>
+<a href="#poster-sec"><i>🎨</i>Poster</a><a href="#script-sec"><i>🎤</i>Script</a><a href="#reel-sec"><i>🎬</i>Reel</a><a href="#caption-sec"><i>✍️</i>Caption</a><a href="#pricing"><i>💎</i>Price</a>
 </nav>
 
 
@@ -437,31 +484,39 @@ let theme=0;
 THEMES.forEach((t,i)=>{const d=document.createElement("div");d.className="theme"+(i===0?" on":"");d.style.background="linear-gradient(135deg,"+t[0]+","+t[1]+")";d.title="Theme "+(i+1);d.onclick=()=>{theme=i;document.querySelectorAll(".theme").forEach((e,j)=>e.classList.toggle("on",j===i));drawPoster()};$("themes").appendChild(d)});
 function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line)ctx.fillText(line,x,yy);return yy}
 function drawPoster(){
- const c=$("poster"),x=c.getContext("2d"),t=THEMES[theme];
- const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);
- x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ const c=$("poster"),H=parseInt(($("pSize")||{}).value||"1350",10);
+ if(c.height!==H)c.height=H;
+ const x=c.getContext("2d"),t=THEMES[theme];
+ const g=x.createLinearGradient(0,0,1080,H);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);
+ x.fillStyle=g;x.fillRect(0,0,1080,H);
+ if(window.posterPhoto){const im=window.posterPhoto,sc=Math.max(1080/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(1080-dw)/2,(H-dh)/2,dw,dh);const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,"rgba(16,6,32,.42)");og.addColorStop(.55,"rgba(16,6,32,.25)");og.addColorStop(1,"rgba(16,6,32,.82)");x.fillStyle=og;x.fillRect(0,0,1080,H)}
  x.globalAlpha=.28;x.fillStyle=t[2];x.beginPath();x.arc(950,90,330,0,7);x.fill();
- x.globalAlpha=.18;x.fillStyle="#ffffff";x.beginPath();x.arc(60,1240,300,0,7);x.fill();x.globalAlpha=1;
- x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.strokeRect(42,42,996,1266);
- x.textAlign="center";x.fillStyle="#fff";
+ x.globalAlpha=.18;x.fillStyle="#ffffff";x.beginPath();x.arc(60,H-110,300,0,7);x.fill();x.globalAlpha=1;
+ x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.strokeRect(42,42,996,H-84);
+ if(window.posterLogo){x.save();x.beginPath();x.arc(150,150,78,0,7);x.clip();const im=window.posterLogo,sc=Math.max(156/im.width,156/im.height);x.drawImage(im,150-im.width*sc/2,150-im.height*sc/2,im.width*sc,im.height*sc);x.restore();x.strokeStyle="#fff";x.lineWidth=6;x.beginPath();x.arc(150,150,78,0,7);x.stroke()}
+ x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=10;
  x.font="800 44px Inter,sans-serif";
  const offer=$("pOffer").value.trim()||"Special Offer";
  const ow=Math.min(920,x.measureText("🔥 "+offer).width+90);
  x.fillStyle="#ffffff";x.beginPath();x.roundRect(540-ow/2,96,ow,92,46);x.fill();
  x.fillStyle=t[1];x.fillText("🔥 "+offer,540,158);
  x.fillStyle="#fff";x.font="800 118px 'Bricolage Grotesque',Inter,sans-serif";
- const headY=wrap(x,$("pHead").value.trim()||"Super Offer!",540,420,900,128);
+ const headY=wrap(x,$("pHead").value.trim()||"Your Headline",540,Math.round(H*0.32),900,128);
  x.font="700 52px Inter,sans-serif";x.globalAlpha=.95;
  x.fillText($("pCat").value,540,headY+120);x.globalAlpha=1;
+ if(H>=1700){x.font="800 210px Inter,sans-serif";x.fillText((window.RF_EMOJI||{})[$("pCat").value]||"🎉",540,headY+400)}
  x.font="800 150px 'Bricolage Grotesque',Inter,sans-serif";x.fillStyle=t[2];
- x.fillText($("pPrice").value.trim()||"₹99",540,headY+310);
+ x.fillText($("pPrice").value.trim()||"₹ —",540,H-430);
  x.fillStyle="#fff";x.font="800 64px 'Bricolage Grotesque',Inter,sans-serif";
- wrap(x,$("pShop").value.trim()||"Your Shop",540,1130,920,72);
+ wrap(x,$("pShop").value.trim()||"Your Business",540,H-270,920,72);
  x.font="700 46px Inter,sans-serif";
- x.fillText("📍 "+($("pPlace").value.trim()||"Salem")+"   📞 "+($("pPhone").value.trim()||""),540,1248);
- $("phoneHead").innerHTML=($("pHead").value.trim()||"Super Offer!").replace(/\s+/g,"<br>");
- $("phoneSub").textContent=($("pShop").value.trim()||"Your Shop")+" • "+($("pPlace").value.trim()||"Salem");
- $("phonePrice").textContent=$("pPrice").value.trim()||"₹99";
+ const contact=[$("pPlace").value.trim()?("📍 "+$("pPlace").value.trim()):"", $("pPhone").value.trim()?("📞 "+$("pPhone").value.trim()):""].filter(Boolean).join("   ");
+ if(contact)x.fillText(contact,540,H-140);
+ x.shadowBlur=0;
+ const pn=$("posterNote");if(pn)pn.textContent="Your business poster • 1080 × "+H+", Instagram / WhatsApp ready";
+ $("phoneHead").innerHTML=($("pHead").value.trim()||"Your Headline").replace(/\s+/g,"<br>");
+ $("phoneSub").textContent=($("pShop").value.trim()||"Your Business")+" • "+($("pPlace").value.trim()||"Your place");
+ $("phonePrice").textContent=$("pPrice").value.trim()||"₹ —";
 }
 async function sharePoster(){try{const blob=await new Promise(r=>$('poster').toBlob(r,'image/png'));const file=new File([blob],'reelforge-poster.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'ReelForge poster'});return}}catch(e){if(e&&e.name==='AbortError')return}downloadPoster();toast('Poster downloaded — share it from your gallery 📤')}
 function clearOut(id,label){const el=$(id),prev=el.textContent;if(/will appear here/.test(prev)){toast('Nothing to clear yet');return}tcsConfirmDelete(label,()=>{el.textContent='Your '+label+' will appear here. Generate it above.';tcsUndo(label[0].toUpperCase()+label.slice(1)+' cleared',()=>{el.textContent=prev})})}
@@ -524,8 +579,235 @@ function clearCalendar(){if(!calText){toast('Nothing to clear yet');return}const
 function copyCalendar(){if(!calText)genCalendar();navigator.clipboard&&navigator.clipboard.writeText(calText);toast("Calendar copied 📋")}
 function copyText(id){var t=$(id).textContent.trim();if(/will appear here/.test(t)){toast("Generate it first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Copied 📋")}
 
-refreshAuth();drawPoster();genScript();genCaption();genCalendar();
+refreshAuth();drawPoster();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
+</script>
+<script id="reelforge-reel-js">
+/* ---------- ReelForge: Script -> Reel Creator + 48 languages + business poster photo/logo ---------- */
+const RF_LANGS=[['en-IN','English'],['hi-IN','Hindi'],['ta-IN','Tamil'],['te-IN','Telugu'],['kn-IN','Kannada'],['ml-IN','Malayalam'],['mr-IN','Marathi'],['bn-IN','Bengali'],['gu-IN','Gujarati'],['pa-IN','Punjabi'],['or-IN','Odia'],['as-IN','Assamese'],['ur-IN','Urdu'],['es-ES','Spanish'],['fr-FR','French'],['de-DE','German'],['pt-PT','Portuguese'],['ru-RU','Russian'],['ja-JP','Japanese'],['ko-KR','Korean'],['zh-CN','Chinese'],['ar-SA','Arabic'],['id-ID','Indonesian'],['ms-MY','Malay'],['th-TH','Thai'],['vi-VN','Vietnamese'],['tr-TR','Turkish'],['it-IT','Italian'],['nl-NL','Dutch'],['pl-PL','Polish'],['uk-UA','Ukrainian'],['fa-IR','Persian'],['sw-KE','Swahili'],['fil-PH','Filipino'],['si-LK','Sinhala'],['ne-NP','Nepali'],['my-MM','Burmese'],['km-KH','Khmer'],['lo-LA','Lao'],['he-IL','Hebrew'],['el-GR','Greek'],['cs-CZ','Czech'],['ro-RO','Romanian'],['hu-HU','Hungarian'],['sv-SE','Swedish'],['nb-NO','Norwegian'],['da-DK','Danish'],['fi-FI','Finnish']];
+const RF_EMOJI={'Juice & Snacks':'🥤','Hotel / Food':'🍽️','Restaurant':'🍔','Bakery & Sweets':'🧁','Salon & Beauty':'💄','Fashion & Textiles':'👗','Mobile & Electronics':'📱','Gym & Fitness':'🏋️','Tuition & Courses':'🎓','General Store':'🛍️','Real Estate':'🏠','Clinic':'🩺','Travel':'✈️','Events':'🎉','Services':'🛠️'};
+/* Auto-script templates: major languages. Any of the 48 can be used by pasting your own script — voice + subtitles follow the selected language. */
+const RF_TPL={
+en:{h:t=>'Stop scrolling! Look at this '+t+'!',b:(t,p)=>'Fresh quality, honest price and made for you.'+(p?' Now only '+p+'.':''),c:'Comment OFFER, visit us today and follow for daily updates!'},
+ta:{h:t=>'Vaa da vaa da! Indha '+t+' paathiya? Vera level da!',b:(t,p)=>'Fresh quality, nalla price, unga kaga dhaan ready pannirukom.'+(p?' Ippo '+p+' mattum dhaan.':''),c:'Comment la OFFER podunga, innaike vaanga, follow pannunga!'},
+hi:{h:t=>'Ruko! Yeh '+t+' dekho, kamaal hai!',b:(t,p)=>'Fresh quality aur sahi daam, sirf aapke liye.'+(p?' Ab sirf '+p+'.':''),c:'Comment mein OFFER likho, aaj hi aao aur follow karo!'},
+te:{h:t=>'Aagandi! Ee '+t+' choodandi, super undi!',b:(t,p)=>'Fresh quality, manchi price, mee kosame.'+(p?' Ippudu kevalam '+p+'.':''),c:'Comment lo OFFER pettandi, ivvale randi, follow cheyandi!'},
+kn:{h:t=>'Nilli! Ee '+t+' nodi, super ide!',b:(t,p)=>'Fresh quality, olle bele, nimagagi.'+(p?' Eega kevala '+p+'.':''),c:'Comment nalli OFFER haaki, ivatte banni, follow maadi!'},
+ml:{h:t=>'Nillu! Ee '+t+' kando, super aanu!',b:(t,p)=>'Fresh quality, nalla vila, ningalkku vendi.'+(p?' Ippo '+p+' mathram.':''),c:'Comment il OFFER idu, innu thanne vaa, follow cheyyu!'},
+mr:{h:t=>'Thamba! He '+t+' bagha, ekdam bhari!',b:(t,p)=>'Fresh quality ani yogya kimmat, tumchyasathi.'+(p?' Aata fakt '+p+'.':''),c:'Comment madhe OFFER liha, aajach ya ani follow kara!'},
+bn:{h:t=>'Darao! Ei '+t+' dekho, darun!',b:(t,p)=>'Fresh quality ar sothik daam, shudhu tomar jonno.'+(p?' Ekhon matro '+p+'.':''),c:'Comment e OFFER lekho, aajkei eso ar follow koro!'},
+gu:{h:t=>'Ubha raho! Aa '+t+' juo, jordar chhe!',b:(t,p)=>'Fresh quality ane sachi keemat, tamara mate j.'+(p?' Have fakt '+p+'.':''),c:'Comment ma OFFER lakho, aaje j aavo ane follow karo!'},
+pa:{h:t=>'Ruko! Eh '+t+' vekho, kamaal hai!',b:(t,p)=>'Fresh quality te sahi keemat, sirf tuhade layi.'+(p?' Hun sirf '+p+'.':''),c:'Comment vich OFFER likho, ajj hi aao te follow karo!'},
+ur:{h:t=>'Ruko! Yeh '+t+' dekho, zabardast hai!',b:(t,p)=>'Fresh quality aur sahi qeemat, sirf aap ke liye.'+(p?' Ab sirf '+p+'.':''),c:'Comment mein OFFER likho, aaj hi aao aur follow karo!'},
+es:{h:t=>'¡Espera! ¡Mira esto: '+t+'!',b:(t,p)=>'Calidad fresca y precio honesto, hecho para ti.'+(p?' Ahora solo '+p+'.':''),c:'Comenta OFERTA, visítanos hoy y síguenos.'},
+fr:{h:t=>'Attends ! Regarde ça : '+t+' !',b:(t,p)=>'Qualité fraîche et prix honnête, fait pour vous.'+(p?' Maintenant '+p+' seulement.':''),c:'Commente OFFRE, viens aujourd’hui et suis-nous !'},
+de:{h:t=>'Stopp! Schau dir das an: '+t+'!',b:(t,p)=>'Frische Qualität und ehrlicher Preis, für dich gemacht.'+(p?' Jetzt nur '+p+'.':''),c:'Kommentiere ANGEBOT, komm heute vorbei und folge uns!'},
+pt:{h:t=>'Espera! Olha isto: '+t+'!',b:(t,p)=>'Qualidade fresca e preço justo, feito para você.'+(p?' Agora só '+p+'.':''),c:'Comenta OFERTA, visita-nos hoje e segue-nos.'},
+it:{h:t=>'Aspetta! Guarda questo: '+t+'!',b:(t,p)=>'Qualità fresca e prezzo onesto, fatto per te.'+(p?' Ora solo '+p+'.':''),c:'Commenta OFFERTA, vieni oggi e seguici!'},
+ru:{h:t=>'Stop! Posmotri na eto: '+t+'!',b:(t,p)=>'Svezhee kachestvo i chestnaya tsena, sdelano dlya vas.'+(p?' Seychas tolko '+p+'.':''),c:'Napishi v kommentariyakh PREDLOZHENIE, prikhodi segodnya i podpishis!'},
+ar:{h:t=>'Intazir! Unzur ila hatha: '+t+'!',b:(t,p)=>'Jawda tazija wa siar adil, masnoo lak.'+(p?' Alaan faqat '+p+'.':''),c:'Iktub ARD fi altaliqat, zuruna alyawm wa tabiuna!'},
+id:{h:t=>'Tunggu! Lihat ini: '+t+'!',b:(t,p)=>'Kualitas segar dan harga jujur, dibuat untukmu.'+(p?' Sekarang hanya '+p+'.':''),c:'Komentar PROMO, datang hari ini dan ikuti kami!'},
+ms:{h:t=>'Tunggu! Tengok ini: '+t+'!',b:(t,p)=>'Kualiti segar dan harga jujur, dibuat untuk anda.'+(p?' Sekarang hanya '+p+'.':''),c:'Komen PROMO, datang hari ini dan ikuti kami!'},
+th:{h:t=>'Yut kon! Du ni: '+t+'!',b:(t,p)=>'Khunaphap sot lae rakha thi pen tham, tham phuea khun.'+(p?' Ton ni phiang '+p+'.':''),c:'Khian kham wa PROMO, ma wan ni lae tit tam rao!'},
+vi:{h:t=>'Khoan! Xem nay: '+t+'!',b:(t,p)=>'Chat luong tuoi va gia trung thuc, lam cho ban.'+(p?' Bay gio chi '+p+'.':''),c:'Binh luan UU DAI, den ngay hom nay va theo doi chung toi!'},
+tr:{h:t=>'Dur! Buna bak: '+t+'!',b:(t,p)=>'Taze kalite ve durust fiyat, senin icin yapildi.'+(p?' Simdi sadece '+p+'.':''),c:'Yoruma TEKLIF yaz, bugun gel ve bizi takip et!'},
+ja:{h:t=>'Matte! Kore wo mite: '+t+'!',b:(t,p)=>'Shinsen na hinshitsu to tekisei na kakaku, anata no tame ni.'+(p?' Ima dake '+p+'.':''),c:'Komento ni OFFER to kaite, kyo kite, foro shite ne!'},
+ko:{h:t=>'Jamkkan! Igeol bwayo: '+t+'!',b:(t,p)=>'Sinseonhan pumjil gwa jeongjikhan gagyeok, dangshineul wihae.'+(p?' Jigeum '+p+' ppun.':''),c:'Daetgeure OFFER rago sseugo, oneul waseo palroweo haseyo!'},
+zh:{h:t=>'Deng yi xia! Kan zhe ge: '+t+'!',b:(t,p)=>'Xin xian pin zhi, gong dao jia ge, wei ni er zuo.'+(p?' Xian zai zhi yao '+p+'.':''),c:'Ping lun YOUHUI, jin tian jiu lai, guan zhu wo men!'}
+};
+function rfLang(){const s=$('rLang');return s?s.value:'en-IN'}
+function rfLangName(){const f=RF_LANGS.find(l=>l[0]===rfLang());return f?f[1]:'English'}
+function rfFillLangs(){const s=$('rLang');if(!s||s.options.length)return;RF_LANGS.forEach(l=>{const o=document.createElement('option');o.value=l[0];o.textContent=l[1]+' ('+l[0]+')';s.appendChild(o)});s.value=localStorage.getItem('reelforge_lang')||'en-IN';rfLangNote()}
+function rfLangNote(){const n=$('rLangNote');if(!n)return;const code=rfLang().split('-')[0];const hasTpl=!!RF_TPL[code];n.textContent=rfLangName()+' selected • 48 languages • '+(hasTpl?'auto-script + voice in this language.':'paste/type your script in this language — voice + subtitles will use it (device voice).');localStorage.setItem('reelforge_lang',rfLang())}
+/* Language-aware script generator (overrides template-only version) */
+function genScript(){
+ const topic=($('sTopic').value.trim()||'our special product'),price=$('sPrice').value.trim();
+ const code=rfLang().split('-')[0],tpl=RF_TPL[code]||RF_TPL.en;
+ const hook=tpl.h(topic),body=tpl.b(topic,price),cta=tpl.c;
+ $('scriptOut').textContent='🎬 HOOK:\n'+hook+'\n\n🎤 BODY:\n'+body+'\n\n📣 CTA:\n'+cta+'\n\n🌐 Language: '+rfLangName()+' • Then tap “Use this script → Create Reel” below.';
+ const rs=$('rScript');if(rs&&!rs.value.trim())rs.value=hook+'\n'+body+'\n'+cta;
+ rfDraw(0);
+}
+function rfUseScript(){
+ let t=$('scriptOut').textContent||'';
+ t=t.replace(/🎬 HOOK:?/g,'').replace(/🎤 BODY:?/g,'').replace(/📣 CTA:?/g,'').replace(/🌐 Language:.*$/m,'').trim();
+ if(!t||/will appear here/.test(t)){genScript();t=$('rScript').value}
+ $('rScript').value=t;rfSyncBiz();rfDraw(0);
+ var _rs=document.getElementById('reel-sec');if(_rs&&_rs.scrollIntoView)_rs.scrollIntoView({behavior:'smooth'});
+ toast('Script loaded — now create your reel 🎬');
+}
+function rfSyncBiz(){
+ if($('rBiz')&&!$('rBiz').value.trim())$('rBiz').value=$('pShop').value.trim();
+ if($('rOffer')&&!$('rOffer').value.trim())$('rOffer').value=[$('pOffer').value.trim(),$('pPrice').value.trim()].filter(Boolean).join(' • ');
+ if($('rPhone')&&!$('rPhone').value.trim())$('rPhone').value=[$('pPhone').value.trim(),$('pPlace').value.trim()].filter(Boolean).join(' • ');
+}
+function rfScenes(){
+ let raw=($('rScript').value||'').replace(/🎬|🎤|📣/g,'').replace(/^\s*(HOOK|BODY|CTA)\s*:?\s*/gim,'').trim();
+ if(!raw)return[];
+ let parts=[];
+ raw.split(/\n+/).forEach(line=>{line.split(/(?<=[.!?।])\s+/).forEach(s=>{s=s.trim();if(s)parts.push(s)})});
+ let scenes=[];
+ parts.forEach(p=>{const w=p.split(/\s+/);if(w.length<=13)scenes.push(p);else for(let i=0;i<w.length;i+=11)scenes.push(w.slice(i,i+11).join(' '))});
+ return scenes.slice(0,14);
+}
+function rfDur(scene){const w=scene.split(/\s+/).length;return Math.min(5.5,Math.max(2.2,0.8+w*0.42))}
+function rfTotal(scenes){return scenes.reduce((a,s)=>a+rfDur(s),0)+2.6}
+let rfPhoto=null,rfAnim=null,rfStart=0,rfPlaying=false,rfExporting=false,rfRecorder=null,rfChunks=[],rfAudioCtx=null,rfMusicTimer=null,rfVoiceBlob=null,rfVoiceUrl='',rfVoiceEl=null,rfMicRec=null,rfMicChunks=[],rfStreamDest=null,rfVoiceSrc=null;
+function rfPhotoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{rfPhoto=img;rfDraw(0);toast('Photo added to reel 📸')};img.src=URL.createObjectURL(f)}
+function rfWrapWords(x,text,maxW){const words=text.split(/\s+/),lines=[];let line=[];words.forEach(w=>{const t=line.concat(w).join(' ');if(x.measureText(t).width>maxW&&line.length){lines.push(line);line=[w]}else line.push(w)});if(line.length)lines.push(line);return lines}
+function rfDraw(t){
+ const c=$('reelCanvas');if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,th=THEMES[theme];
+ const scenes=rfScenes();const total=scenes.length?rfTotal(scenes):8;
+ let elapsed=Math.min(t,total);
+ /* background */
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(rfPhoto){const zoom=1.08+0.10*Math.min(1,elapsed/total);const scale=Math.max(W/rfPhoto.width,H/rfPhoto.height)*zoom;const dw=rfPhoto.width*scale,dh=rfPhoto.height*scale;const dx=(W-dw)/2+Math.sin(elapsed*0.35)*14,dy=(H-dh)/2;x.drawImage(rfPhoto,dx,dy,dw,dh);const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,'rgba(10,4,24,.45)');og.addColorStop(.55,'rgba(10,4,24,.28)');og.addColorStop(1,'rgba(10,4,24,.78)');x.fillStyle=og;x.fillRect(0,0,W,H)}
+ /* moving glow shapes */
+ x.globalAlpha=.30;x.fillStyle=th[2];x.beginPath();x.arc(W-70+Math.sin(elapsed*1.4)*26,150+Math.cos(elapsed*1.1)*22,190,0,7);x.fill();
+ x.globalAlpha=.18;x.fillStyle='#fff';x.beginPath();x.arc(30, H-260+Math.sin(elapsed)*30,170,0,7);x.fill();x.globalAlpha=1;
+ /* progress */
+ x.fillStyle='rgba(255,255,255,.35)';x.fillRect(28,26,W-56,7);x.fillStyle='#fff';x.fillRect(28,26,(W-56)*Math.min(1,elapsed/total),7);
+ /* business top */
+ const biz=($('rBiz').value.trim()||$('pShop').value.trim()||'Your Business');
+ x.textAlign='center';x.fillStyle='#fff';x.font='800 34px Inter,sans-serif';
+ x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;x.fillText(biz,W/2,92);x.shadowBlur=0;
+ x.font='700 22px Inter,sans-serif';x.globalAlpha=.92;x.fillText(rfLangName()+' • ReelForge',W/2,126);x.globalAlpha=1;
+ if(!scenes.length){
+  x.font='800 120px Inter,sans-serif';x.fillText('🎬',W/2,H/2-90);
+  x.fillStyle='#fff';x.font='800 46px "Bricolage Grotesque",Inter,sans-serif';
+  rfWrapWords(x,'Paste your script, then create your reel',W-140).forEach((ln,i)=>x.fillText(ln.join(' '),W/2,H/2+10+i*58));
+  x.font='600 27px Inter,sans-serif';x.globalAlpha=.9;x.fillText('48 languages • voice • music • download',W/2,H/2+170);x.globalAlpha=1;return;
+ }
+ /* find scene */
+ let acc=0,idx=scenes.length,local=0,dur=2.6;
+ for(let i=0;i<scenes.length;i++){const d=rfDur(scenes[i]);if(elapsed<acc+d){idx=i;local=elapsed-acc;dur=d;break}acc+=d}
+ if(idx>=scenes.length){ /* end card = business poster */
+  const pop=1+0.05*Math.sin(Math.min(1,(elapsed-acc)/0.5)*Math.PI);
+  x.save();x.translate(W/2,H/2-70);x.scale(pop,pop);x.translate(-W/2,-(H/2-70));
+  x.font='800 130px Inter,sans-serif';x.fillText(RF_EMOJI[$('pCat').value]||'🎉',W/2,H/2-210);
+  x.fillStyle='#fff';x.font='800 62px "Bricolage Grotesque",Inter,sans-serif';
+  let y=H/2-110;rfWrapWords(x,biz,W-120).slice(0,2).forEach(ln=>{x.fillText(ln.join(' '),W/2,y);y+=72});
+  const offer=$('rOffer').value.trim();if(offer){x.fillStyle=th[2];x.font='800 52px "Bricolage Grotesque",Inter,sans-serif';rfWrapWords(x,offer,W-120).slice(0,2).forEach(ln=>{x.fillText(ln.join(' '),W/2,y+26);y+=62})}
+  const phone=$('rPhone').value.trim();if(phone){x.fillStyle='#fff';x.font='700 36px Inter,sans-serif';x.fillText('📞 '+phone,W/2,y+70)}
+  x.restore();
+  x.fillStyle='rgba(255,255,255,.92)';x.font='700 25px Inter,sans-serif';x.fillText('Follow for daily offers 👇',W/2,H-92);
+  return;
+ }
+ const scene=scenes[idx],prog=Math.min(1,local/dur);
+ const emojiSel=$('rVisual')?$('rVisual').value:'auto';
+ const emoji=emojiSel==='auto'?(RF_EMOJI[$('pCat').value]||'🔥'):emojiSel;
+ const bounce=Math.abs(Math.sin(elapsed*3.2))*22,scaleIn=0.85+0.15*Math.min(1,local/0.35);
+ x.save();x.translate(W/2,330-bounce);x.scale(scaleIn,scaleIn);x.font='800 170px Inter,sans-serif';x.fillText(emoji,0,60);x.restore();
+ /* karaoke big text */
+ x.font='800 57px "Bricolage Grotesque",Inter,sans-serif';
+ const lines=rfWrapWords(x,scene,W-110).slice(0,5);
+ const totalWords=scene.split(/\s+/).length,active=Math.floor(prog*totalWords);
+ let wi=0;let y=H/2+40-(lines.length-1)*36;
+ x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=14;
+ lines.forEach(ln=>{const widths=ln.map(w=>x.measureText(w).width);const lineW=widths.reduce((a,b)=>a+b,0)+(ln.length-1)*16;let cx=W/2-lineW/2;x.textAlign='left';
+  ln.forEach((w,j)=>{x.fillStyle=(wi<=active)?'#ffe45e':'#ffffff';x.fillText(w,cx,y);cx+=widths[j]+16;wi++});y+=74});
+ x.shadowBlur=0;x.textAlign='center';
+ /* small subtitle bottom (does not cover face/centre) */
+ x.font='600 27px Inter,sans-serif';const sub=rfWrapWords(x,scene,W-130).slice(0,2);
+ x.fillStyle='rgba(0,0,0,.55)';const sh=sub.length*38+26;x.beginPath();x.roundRect(42,H-150-sh+38,W-84,sh,18);x.fill();
+ x.fillStyle='#fff';sub.forEach((ln,i)=>x.fillText(ln.join(' '),W/2,H-118+i*38));
+ x.font='700 22px Inter,sans-serif';x.globalAlpha=.9;x.fillText((idx+1)+' / '+scenes.length,W/2,H-52);x.globalAlpha=1;
+}
+function rfSpeak(scenes){
+ if(!$('rVoice').checked||!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ const voices=speechSynthesis.getVoices()||[];const lang=rfLang();
+ const v=voices.find(v=>v.lang&&v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase()));
+ scenes.forEach(s=>{const u=new SpeechSynthesisUtterance(s);u.lang=lang;if(v)u.voice=v;u.rate=parseFloat($('rSpeed').value||'1');u.pitch=1.02;speechSynthesis.speak(u)});
+}
+function rfMusicStart(dest){
+ if(!$('rMusic').checked)return null;
+ try{
+  rfAudioCtx=rfAudioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const ctx=rfAudioCtx;if(ctx.state==='suspended')ctx.resume();
+  const master=ctx.createGain();master.gain.value=0.16;master.connect(ctx.destination);if(dest)master.connect(dest);
+  let step=0;const notes=[220,220,261.63,329.63,220,220,392,329.63];
+  const tick=()=>{const t0=ctx.currentTime+0.02;
+   /* kick */
+   const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(48,t0+0.14);og.gain.setValueAtTime(step%2?0.35:0.8,t0);og.gain.exponentialRampToValueAtTime(0.001,t0+0.16);o.connect(og);og.connect(master);o.start(t0);o.stop(t0+0.18);
+   /* bass note */
+   if(step%2===0){const b=ctx.createOscillator(),bg=ctx.createGain();b.type='triangle';b.frequency.value=notes[(step/2)%notes.length]/2;bg.gain.setValueAtTime(0.5,t0);bg.gain.exponentialRampToValueAtTime(0.001,t0+0.24);b.connect(bg);bg.connect(master);b.start(t0);b.stop(t0+0.26)}
+   /* hat */
+   const len=ctx.sampleRate*0.04,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+   const src=ctx.createBufferSource();src.buffer=buf;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=6500;const hg=ctx.createGain();hg.gain.value=step%2?0.22:0.08;src.connect(hp);hp.connect(hg);hg.connect(master);src.start(t0);
+   step++};
+  tick();rfMusicTimer=setInterval(tick,268); /* ~112 BPM eighth notes */
+  return master;
+ }catch(e){return null}
+}
+function rfMusicStop(){if(rfMusicTimer){clearInterval(rfMusicTimer);rfMusicTimer=null}}
+function rfStopAll(){rfPlaying=false;if(rfAnim)cancelAnimationFrame(rfAnim);rfAnim=null;rfMusicStop();if('speechSynthesis' in window)speechSynthesis.cancel();if(rfVoiceEl){rfVoiceEl.pause()}const b=$('rPlayBtn');if(b)b.textContent='▶ Preview reel'}
+function rfPlay(){
+ if(rfPlaying){rfStopAll();rfDraw(0);return}
+ const scenes=rfScenes();if(!scenes.length){toast('Paste or generate a script first ✍️');$('rScript').focus();return}
+ rfSyncBiz();rfPlaying=true;$('rPlayBtn').textContent='⏹ Stop preview';
+ if(rfVoiceUrl){rfVoiceEl=rfVoiceEl||new Audio();rfVoiceEl.src=rfVoiceUrl;rfVoiceEl.currentTime=0;rfVoiceEl.play().catch(()=>{})}
+ else rfSpeak(scenes);
+ rfMusicStart(null);
+ const total=rfTotal(scenes);rfStart=performance.now();
+ const loop=now=>{if(!rfPlaying)return;const t=(now-rfStart)/1000;rfDraw(t);$('rStatus').textContent='▶ Preview '+Math.min(total,t).toFixed(1)+'s / '+total.toFixed(1)+'s • '+scenes.length+' scenes • '+rfLangName();if(t<total)rfAnim=requestAnimationFrame(loop);else{rfStopAll();rfDraw(total);$('rStatus').textContent='✅ Preview done — tap Create & Download Reel'}};
+ rfAnim=requestAnimationFrame(loop);
+}
+async function rfRecordVoice(){
+ const btn=$('rMicBtn');
+ if(rfMicRec&&rfMicRec.state==='recording'){rfMicRec.stop();return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  rfMicChunks=[];rfMicRec=new MediaRecorder(stream);
+  rfMicRec.ondataavailable=e=>{if(e.data.size)rfMicChunks.push(e.data)};
+  rfMicRec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());rfVoiceBlob=new Blob(rfMicChunks,{type:rfMicRec.mimeType||'audio/webm'});if(rfVoiceUrl)URL.revokeObjectURL(rfVoiceUrl);rfVoiceUrl=URL.createObjectURL(rfVoiceBlob);btn.textContent='🎤 Record my voice again';$('rStatus').textContent='🎤 Your voice recorded — it will be inside the downloaded reel ✅';toast('Voice recorded 🎤')};
+  rfMicRec.start();btn.textContent='⏹ Stop recording';$('rStatus').textContent='🔴 Recording… read your script now, then tap Stop';
+ }catch(e){toast('Microphone permission needed for your voice 🎤')}
+}
+function rfMime(){const list=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];for(const m of list){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ''}
+async function rfExport(){
+ if(rfExporting)return;
+ const scenes=rfScenes();if(!scenes.length){toast('Paste or generate a script first ✍️');$('rScript').focus();return}
+ const c=$('reelCanvas');if(!c.captureStream||!window.MediaRecorder){toast('Video export not supported in this browser — try Chrome');return}
+ rfStopAll();rfSyncBiz();rfExporting=true;
+ const btn=$('rExportBtn');btn.disabled=true;btn.textContent='⏳ Creating reel…';
+ const total=rfTotal(scenes);
+ try{
+  rfAudioCtx=rfAudioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(rfAudioCtx.state==='suspended')await rfAudioCtx.resume();
+  rfStreamDest=rfAudioCtx.createMediaStreamDestination();
+  const tracks=[...c.captureStream(30).getVideoTracks(),...rfStreamDest.stream.getAudioTracks()];
+  const stream=new MediaStream(tracks);const mime=rfMime();
+  rfChunks=[];rfRecorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:128000}:{videoBitsPerSecond:6000000});
+  rfRecorder.ondataavailable=e=>{if(e.data.size)rfChunks.push(e.data)};
+  const done=new Promise(res=>rfRecorder.onstop=res);
+  rfRecorder.start(250);
+  rfMusicStart(rfStreamDest);
+  if(rfVoiceUrl){rfVoiceEl=rfVoiceEl||new Audio();rfVoiceEl.src=rfVoiceUrl;rfVoiceEl.crossOrigin='anonymous';
+    try{if(!rfVoiceSrc){rfVoiceSrc=rfAudioCtx.createMediaElementSource(rfVoiceEl);rfVoiceSrc.connect(rfAudioCtx.destination)}rfVoiceSrc.connect(rfStreamDest)}catch(e){}
+    rfVoiceEl.currentTime=0;await rfVoiceEl.play().catch(()=>{})}
+  const t0=performance.now();
+  await new Promise(res=>{const loop=now=>{const t=(now-t0)/1000;rfDraw(t);const pct=Math.min(100,Math.round(t/total*100));btn.textContent='⏳ Creating reel… '+pct+'%';$('rStatus').textContent='🎬 Rendering '+pct+'% • '+total.toFixed(1)+'s • 720×1280 • '+rfLangName()+(rfVoiceUrl?' • your voice inside':' • music + subtitles inside');if(t<total)requestAnimationFrame(loop);else res()};requestAnimationFrame(loop)});
+  rfMusicStop();if(rfVoiceEl)rfVoiceEl.pause();
+  rfRecorder.stop();await done;
+  const type=(rfRecorder.mimeType||mime||'video/webm').split(';')[0];
+  const blob=new Blob(rfChunks,{type});const ext=type.includes('mp4')?'mp4':'webm';
+  const url=URL.createObjectURL(blob);
+  const v=$('rResult');v.src=url;v.style.display='block';
+  const dl=$('rDownload');dl.href=url;dl.download='reelforge-reel.'+ext;dl.style.display='inline-block';dl.textContent='⬇ Download reel ('+ext.toUpperCase()+', '+(blob.size/1048576).toFixed(1)+' MB)';
+  const sh=$('rShare');sh.style.display='inline-block';sh.onclick=async()=>{try{const file=new File([blob],'reelforge-reel.'+ext,{type});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'My ReelForge reel'});else{dl.click();toast('Reel downloaded — share from gallery 📤')}}catch(e){if(!e||e.name!=='AbortError')dl.click()}};
+  $('rStatus').textContent='✅ Reel ready! '+total.toFixed(1)+'s • '+scenes.length+' scenes • '+rfLangName()+(rfVoiceUrl?' • your voice + music inside':' • music + subtitles inside (browser cannot record AI voice — record your voice to embed it)');
+  toast('Reel ready 🎬 Download it now');
+ }catch(e){$('rStatus').textContent='⚠️ Reel creation failed in this browser. Try Chrome, or shorten the script.';rfMusicStop()}
+ rfExporting=false;btn.disabled=false;btn.textContent='🎬 Create & Download Reel';
+}
+/* poster photo/logo */
+window.posterPhoto=null;window.posterLogo=null;
+function posterPhotoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{window.posterPhoto=img;drawPoster();toast('Business photo added to poster 📸')};img.src=URL.createObjectURL(f)}
+function posterLogoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{window.posterLogo=img;drawPoster();toast('Logo added to poster 🏷️')};img.src=URL.createObjectURL(f)}
+document.addEventListener('DOMContentLoaded',()=>{rfFillLangs();rfSyncBiz();rfDraw(0);if('speechSynthesis' in window)speechSynthesis.getVoices()});
+setTimeout(()=>{rfFillLangs();rfDraw(0)},600);
+
 </script>
 
 <script id="tcs-perm-js">
