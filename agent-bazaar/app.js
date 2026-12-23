@@ -100,7 +100,7 @@ function analyticsHTML(){
 
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
- en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Agent Bazaar builds and owns every agent in this store — resume, tutor, shop, reels and more. You just use them: pay per use or subscribe. Every language, fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
+ en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Get 200 free coins on signup. Use them for basic access to agents — resume, tutor, shop, reels and more. Advanced / full access needs a paid plan. Fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
  hi:{store:'स्टोर',favorites:'पसंदीदा',create:'आइडिया',earn:'बारे में',pricing:'कीमत',heroK:'हमारे agents · हर भाषा',heroH:'शक्तिशाली AI agents।<br><span class="grad">एक आसान subscription।</span>',heroP:'इस स्टोर के सभी agents Agent Bazaar बनाता और own करता है। आप बस उपयोग करें — per-use या subscription। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'आइडिया दें',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कैसे काम करता है'},
  es:{store:'Tienda',favorites:'Favoritos',create:'Idea',earn:'Info',pricing:'Precios',heroK:'Agentes propios · Todos los idiomas',heroH:'Agentes de IA potentes.<br><span class="grad">Una suscripción simple.</span>',heroP:'Agent Bazaar crea y es dueño de cada agente de esta tienda. Tú solo los usas: paga por uso o suscríbete. Todos los idiomas, precio justo en cada país.',ctaCreate:'Sugerir una idea',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo funciona'},
  ar:{store:'المتجر',favorites:'المفضلة',create:'فكرة',earn:'حول',pricing:'الأسعار',heroK:'وكلاؤنا · كل اللغات',heroH:'وكلاء ذكاء اصطناعي أقوياء.<br><span class="grad">اشتراك واحد بسيط.</span>',heroP:'Agent Bazaar يبني ويمتلك كل وكيل في هذا المتجر. أنت تستخدم فقط: ادفع لكل استخدام أو اشترك. كل اللغات، وسعر عادل في كل دولة.',ctaCreate:'اقترح فكرة',ctaBrowse:'تصفح الوكلاء',searchPh:'ابحث عن وكيل…',trending:'الوكلاء الرائجون',trendingSub:'الأكثر استخدامًا هذا الأسبوع',perUse:'/ استخدام',free:'مجاني',useAgent:'استخدم الوكيل',how:'كيف يعمل'},
@@ -115,11 +115,11 @@ let state = load();
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('agent-bazaar-v1') || 'null');
-    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.lang='en'; if(s.query&&/@/.test(s.query))s.query=''; s.query=s.query||''; s.category=s.category||'All'; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.trialGranted) { s.credits = Math.max(s.credits||0, 49); s.trialGranted = true; } return s; }
+    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.lang='en'; if(s.query&&/@/.test(s.query))s.query=''; s.query=s.query||''; s.category=s.category||'All'; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.coins200Granted) { s.credits = Math.max(s.credits||0, 200); s.coins200Granted = true; s.trialGranted = true; } if(s.plan==='starter'||!s.plan)s.plan='free'; return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
   return { v:2, sessions:{}, view:'home', lang: 'en', country:'IN',
-    credits:49, trialGranted:true, plan:'starter', paymentRequests:[], favorites:[], ideas:[], purchases:[],
+    credits:200, coins200Granted:true, trialGranted:true, plan:'free', paymentRequests:[], favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
@@ -233,11 +233,11 @@ function viewHome(){
       <div class="hero-grid"><div>
       <span class="kicker"><i></i>${t('heroK')}</span>
       <h1>${t('heroH')}</h1>
-      <p>${t('heroP')}</p><p class="hero-note">Welcome — the full store is open. Pick any agent to start.</p>
+      <p>${t('heroP')}</p><p class="hero-note">🎁 200 free coins added for every new user — basic access is free to start. Advanced / full access needs a paid plan.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0.19,state.country)} ↓</a>
         <button class="btn btn-ghost" data-demo="story-maker">▶ Try FREE agent</button>
-        <button class="btn btn-ghost" data-nav="pricing">Pricing · ${state.credits} ◉ credits</button>
+        <button class="btn btn-ghost" data-nav="pricing">Pricing · ${state.credits} ◉ coins</button>
       </div></div>
       <div class="spotlight" aria-label="Featured agents">
         ${[...allAgents()].sort((x,y)=>y.uses-x.uses).slice(0,3).map(x=>`
@@ -279,7 +279,7 @@ function viewHome(){
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
         <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
-        <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0.19,state.country)}</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
+        <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0.19,state.country)}</h3><p>Start with 200 free coins for basic access. One session includes up to 10 messages and deducts coins. Advanced / full access needs a paid plan.</p></div>
         <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>English by default worldwide — type naturally and the agent replies in English.</p></div>
       </div>
       <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
@@ -292,7 +292,7 @@ function footerHTML(){
   return `<footer class="site">
     <b>Agent Bazaar</b> — AI agents by people, for the world.<br>
     All agents are built &amp; owned by Agent Bazaar · Use-only licence, no export/clone/resale · Prices auto-adjust by country · All languages welcome.<br>
-    Paid access unlocks only after FamApp email verification (exact amount + UTR) and access code entry. Your favorites, credits and idea submissions are saved on this device.<br>
+    Paid access unlocks only after FamApp email verification (exact amount + UTR) and access code entry. Your favorites, coins and idea submissions are saved on this device.<br>
     <a href="privacy.html">Privacy Policy</a> · <a href="privacy.html#terms">Terms of Use</a> · <a href="https://wa.me/919047070597" target="_blank" rel="noopener">WhatsApp Support</a>
   </footer>`;
 }
@@ -331,10 +331,11 @@ function openAgent(id){
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px">${(a.tags||[]).map(x=>`<span class="badge">#${esc(x)}</span>`).join('')}</div>
     <div class="mt">
       <div class="kv"><span>One session in ${C.country(state.country).name}</span><b>${C.fmtAgent(a.priceUSD,state.country)}</b></div>
-      <div class="kv"><span>Credits (up to 10 messages)</span><b>${cost} ◉</b></div>
+      <div class="kv"><span>Coins (up to 10 messages)</span><b>${cost} ◉</b></div>
       <div class="kv"><span>Owner</span><b>Agent Bazaar (platform IP)</b></div>
       <div class="kv"><span>Licence</span><b>Use only · no export / clone / resale</b></div>
-      <div class="kv"><span>Your balance</span><b>${state.credits} ◉</b></div>
+      <div class="kv"><span>Your balance</span><b>${state.credits} ◉ coins</b></div>
+      <p class="sub" style="margin-top:8px">200 free coins cover basic access. Advanced / full access needs a paid plan or top-up.</p>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px">
       <button class="btn btn-primary" style="flex:1" data-chat="${a.id}">${a.priceUSD ? `💬 Use now · ${C.fmtAgent(a.priceUSD,state.country)}` : '▶ Try free'}</button>
@@ -544,7 +545,7 @@ function openChat(id){
     const ta = $('#chatText');
     const text = (preset ?? ta.value).trim(); if(!text) return;
     if (!(state.sessions[id]>0) && state.credits < cost){
-      toast('Credits finished — please top up ◉'); closeModal(); nav('pricing'); return;
+      toast('Coins finished — advanced / full access needs a paid plan or top-up ◉'); closeModal(); nav('pricing'); return;
     }
     ta.value='';
     const lang = C.detectLanguage(text);
@@ -655,7 +656,7 @@ function viewDashboard(){
       <div class="dash-card"><span>Countries priced</span><b>20</b><small>local currency</small></div>
     </div>
     <div class="panel"><h3>🏛️ Ownership &amp; licence</h3>
-      <p>All agents, prompts, branding and IP belong to <b style="color:var(--text)">Agent Bazaar</b>. Your subscription or credits give you a <b style="color:var(--text)">use-only licence</b>: you may use the agents inside Agent Bazaar, but you may not export, clone, copy, resell, reverse-engineer or take any agent to another platform.</p>
+      <p>All agents, prompts, branding and IP belong to <b style="color:var(--text)">Agent Bazaar</b>. Your subscription or coins give you a <b style="color:var(--text)">use-only licence</b>: you may use the agents inside Agent Bazaar, but you may not export, clone, copy, resell, reverse-engineer or take any agent to another platform.</p>
       <p class="mt">Idea suggestions are welcome in the Idea box. Submitting an idea does not create ownership, partnership or revenue rights — anything we build from it is owned by Agent Bazaar, unless a separate written agreement says otherwise.</p>
     </div>
     <div class="panel"><h3>💰 Where your money goes</h3>
@@ -667,7 +668,7 @@ function viewDashboard(){
       </div>
     </div>
     <div class="panel"><h3>How agent replies work</h3>
-      <p>Agent replies in this version are guided on-device responses built from your words and choices — they are not a live large language model. Paid sessions, credits and payment verification work as described on the Pricing page.</p>
+      <p>Agent replies in this version are guided on-device responses built from your words and choices — they are not a live large language model. Paid sessions, coins and payment verification work as described on the Pricing page.</p>
     </div>
     ${analyticsHTML()}
     <div class="panel"><h3>Our agents</h3>
@@ -686,22 +687,22 @@ function viewPricing(){
   return `<div class="view">
     <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
       <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
-      <p>Preview every agent free. One session (up to 10 messages) starts at <b>${C.fmtAgent(0.19,state.country)}</b> in ${c.name}. Credits are universal — 1 credit = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
-      <p class="mt"><span class="badge">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. FamApp email auto-verification checks exact unique amount + UTR about every 2 minutes; access code is emailed on match. Balance: <b style="color:var(--text)">${state.credits} ◉</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
+      <p><b>200 free coins</b> for every new user — basic access to start. Advanced / full access needs a paid plan. One session (up to 10 messages) starts at <b>${C.fmtAgent(0.19,state.country)}</b> in ${c.name}. Coins are universal — 1 coin = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
+      <p class="mt"><span class="badge">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. FamApp email auto-verification checks exact unique amount + UTR about every 2 minutes; access code is emailed on match. Balance: <b style="color:var(--text)">${state.credits} ◉ coins</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
     </section>
     <div class="plans">
       ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
         ${state.plan===p.id?'<span class="badge live current-tag">CURRENT</span>':''}
         <div class="plan-name">${p.name}</div>
         <div class="plan-price">${C.fmtPlan(p.id,state.country)}<small> / month</small></div>
-        <div style="color:var(--muted);font-size:13.5px">${p.credits.toLocaleString()} credits monthly</div>
+        <div style="color:var(--muted);font-size:13.5px">${p.credits.toLocaleString()} coins${p.id==='free'?' free on signup':' monthly'}</div>
         <ul>${p.perks.map(x=>`<li>${x}</li>`).join('')}</ul>
         <button class="btn ${p.id==='plus'?'btn-primary':'btn-ghost'} btn-block" data-plan="${p.id}" ${state.plan===p.id?'disabled':''}>
           ${state.plan===p.id?'Current plan':(p.priceUSD?'Subscribe — UPI':'Switch to Free')}</button>
       </div>`).join('')}
     </div>
-    <div class="panel"><h3>Top up credits (manual UPI)</h3>
-      <p>Free agents cost 0 credits. Paid agent sessions cost <b>49–129 credits</b> (₹49–₹129 in India; ${C.fmtAgent(0.19,'US')}–${C.fmtAgent(0.99,'US')} in the USA). One session includes up to 10 messages. New users get trial credits to start.</p>
+    <div class="panel"><h3>Top up coins (manual UPI)</h3>
+      <p>Free agents cost 0 coins. Paid agent sessions cost <b>49–129 coins</b> (₹49–₹129 in India; ${C.fmtAgent(0.19,'US')}–${C.fmtAgent(0.99,'US')} in the USA) and deduct from your balance. One session includes up to 10 messages. Every new user gets <b>200 free coins</b> for basic access; advanced / full access needs a paid plan or top-up.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         ${[100,350,800].map(n=>`<button class="btn btn-ghost" data-topup="${n}">+${n} ◉ · ${C.fmtCredits(n,state.country)}</button>`).join('')}
       </div>
@@ -709,7 +710,7 @@ function viewPricing(){
     <div class="panel"><h3>Payment requests</h3>
       ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ${C.fmtPaise(r.amountPaise||r.amountINR*100)} · Order ${esc(r.orderId||r.id)} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='pending'?'⏳ Pending Verification — no access yet':r.status==='approved'?'✅ Approved — access unlocked':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a><button class="btn btn-ghost btn-small" data-receipt="${state.paymentRequests.indexOf(r)}">📤 Share receipt</button><button class="btn btn-ghost btn-small" data-print-receipt="${state.paymentRequests.indexOf(r)}">🖨️ Print receipt</button></div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
-      <p style="color:var(--faint);font-size:12.5px">Pending Verification: no credits/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
+      <p style="color:var(--faint);font-size:12.5px">Pending Verification: no coins/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
     </div>
     <div class="panel"><h3>Access code</h3><p>After FamApp email verification, your access code will arrive by email. Paste it here.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
       <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
@@ -837,7 +838,7 @@ function bindDynamic(root){
   root.querySelectorAll('[data-print-receipt]').forEach(b=>b.onclick=()=>{const r=state.paymentRequests[+b.dataset.printReceipt];if(!r)return;const w=open('','_blank');if(!w){toast('Allow popups to print the receipt');return}w.document.write('<title>Agent Bazaar receipt</title><pre style="font-family:monospace;font-size:15px;white-space:pre-wrap">'+esc('Agent Bazaar receipt\n'+pendingOrderText(r))+'</pre><script>print()<\/script>');w.document.close()});
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
-    if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
+    if(!p.priceUSD){ state.plan='free'; save(); toast('Free plan active · 200 free coins for basic access'); render(); return; }
     openCheckout(p.name+' plan — monthly', C.planUSD(p.id, state.country), ()=>{
       state.plan=p.id; state.credits+=p.credits; save(); syncWallet();
       toast(`🎉 ${p.name} active · +${p.credits} ◉`); render();
@@ -893,11 +894,11 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   };
   document.querySelectorAll('.topbar [data-nav], .bottomnav [data-nav], .railnav [data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
   $('#walletChip').onclick=()=>nav('pricing');
-  const tick = '42 platform-owned agents ✦ Sessions ₹49 India · $4.99 USA ✦ Your balance '+state.credits+' credits ✦ English worldwide ✦ ';
+  const tick = '🎁 200 free coins on signup ✦ Basic access free to start ✦ Advanced / full access: paid plans ✦ Your balance '+state.credits+' coins ✦ English worldwide ✦ ';
   const tt = document.getElementById('tickerTrack');
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=azfix1').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=azfix2').catch(()=>{});
   }
 })();

@@ -68,10 +68,11 @@
     return { creator: creator, platform: platform };
   }
 
+  var FREE_COINS = 200;
   var PLANS = [
-    { id:'free',  name:'Free Trial', priceUSD:0, credits:49, perks:['Trial credits for new users','One starter agent session','Browse every agent free','Community support'] },
-    { id:'plus',  name:'Plus',  priceUSD:19.99, credits:350, perks:['350 credits / month','About 3–7 agent sessions','All 42 agents','Priority speed'] },
-    { id:'pro',   name:'Pro',   priceUSD:39.99,credits:800, perks:['800 credits / month','About 7–16 agent sessions','All agents + early access','Priority support'] }
+    { id:'free',  name:'Free', priceUSD:0, credits:200, perks:['200 free coins on signup','Basic access to agents','Browse every agent free','Advanced / full access needs a paid plan'] },
+    { id:'plus',  name:'Plus',  priceUSD:19.99, credits:350, perks:['350 coins / month','Advanced / full access','All 42 agents','Priority speed'] },
+    { id:'pro',   name:'Pro',   priceUSD:39.99,credits:800, perks:['800 coins / month','Advanced / full access','All agents + early access','Priority support'] }
   ];
   function plan(id){ return PLANS.find(function(p){return p.id===id;}) || PLANS[0]; }
 
@@ -203,7 +204,7 @@
     PAYMENT:PAYMENT, upiIntent:upiIntent, validEmail:validEmail, validUTR:validUTR, uniquePayablePaise:uniquePayablePaise, fmtPaise:fmtPaise,
     CREATOR_SHARE:CREATOR_SHARE, PLATFORM_SHARE:PLATFORM_SHARE,
     COUNTRIES:COUNTRIES, country:country, localPrice:localPrice, fmt:fmt,
-    split:split, PLANS:PLANS, plan:plan, creditsFor:creditsFor, MIN_INDIA_PRICE:MIN_INDIA_PRICE,
+    split:split, FREE_COINS:FREE_COINS, PLANS:PLANS, plan:plan, creditsFor:creditsFor, MIN_INDIA_PRICE:MIN_INDIA_PRICE,
     priceFromUSD:priceFromUSD, fmtUSDValue:fmtUSDValue, developedCreditsUSD:developedCreditsUSD,
     creditsUSD:creditsUSD, priceForCredits:priceForCredits, planUSD:planUSD,
     priceForPlan:priceForPlan, fmtPlan:fmtPlan,
