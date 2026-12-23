@@ -115,14 +115,14 @@ let state = load();
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('agent-bazaar-v1') || 'null');
-    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.lang='en'; if(s.query&&/@/.test(s.query))s.query=''; s.query=s.query||''; s.category=s.category||'All'; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.coins200Granted) { s.credits = Math.max(s.credits||0, 200); s.coins200Granted = true; s.trialGranted = true; } if(s.plan==='starter'||!s.plan)s.plan='free'; return s; }
+    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.lang='en'; if(s.query&&/@/.test(s.query))s.query=''; s.query=s.query||''; s.category=s.category||'All'; try{var _f=JSON.parse(localStorage.getItem('ab-filter')||'null'); if(_f){if(typeof _f.query==='string'&&!/@/.test(_f.query))s.query=_f.query; if(_f.category)s.category=_f.category;}}catch(e){} if(!C.CATEGORIES.includes(s.category))s.category='All'; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.coins200Granted) { s.credits = Math.max(s.credits||0, 200); s.coins200Granted = true; s.trialGranted = true; } if(s.plan==='starter'||!s.plan)s.plan='free'; return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
   return { v:2, sessions:{}, view:'home', lang: 'en', country:'IN',
     credits:200, coins200Granted:true, trialGranted:true, plan:'free', paymentRequests:[], favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); localStorage.setItem('ab-filter', JSON.stringify({query:state.query||'',category:state.category||'All'})); }catch(e){} }
 function allAgents(){ return SEED; } /* platform-owned catalog only */
 function agentById(id){ return allAgents().find(a=>a.id===id); }
 function withReviews(a){ const extra = state.reviews[a.id]||[]; return {...a, reviews:[...extra, ...(a.reviews||[])]}; }
@@ -899,6 +899,6 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=azfix2').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=azfix3').catch(()=>{});
   }
 })();

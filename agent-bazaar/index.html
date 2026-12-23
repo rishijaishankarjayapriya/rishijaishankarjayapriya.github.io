@@ -52,7 +52,7 @@ body{margin:0}
 .top-actions{display:flex;gap:8px;min-width:0}
 @media(max-width:700px){.top-actions{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pill-select{min-width:0}.pill-select select{width:100%;min-width:0}}
 </style>
-<link rel="stylesheet" href="styles.css?v=azfix2">
+<link rel="stylesheet" href="styles.css?v=azfix3">
 <style>html,body{overflow-x:hidden!important;max-width:100vw}img,video,iframe,table{max-width:100%}*{box-sizing:border-box}@media(max-width:640px){[class*=grid]{max-width:100%}}</style><script>/*VIR-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
@@ -162,7 +162,7 @@ try{
 
 <div style="max-width:1100px;margin:0 auto;padding:0 14px">
 </div>
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1"><div class="empty" style="padding:48px 16px;text-align:center"><h3>Loading agents…</h3><p>200 free coins for every new user.</p></div></main>
 
 <nav class="bottomnav" aria-label="Main">
   <button data-nav="home" class="bn-item"><span class="bn-ico">⌂</span><span data-i18n="store">Store</span></button>
@@ -176,8 +176,8 @@ try{
 <div id="toastRoot" aria-live="polite"></div>
 
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="core.js?v=azfix2"></script>
-<script src="app.js?v=azfix2"></script>
+<script src="core.js?v=azfix3"></script>
+<script src="app.js?v=azfix3"></script>
 <footer style="text-align:center;padding:18px 16px 96px;font-size:.78rem;letter-spacing:.04em;color:#8a6d3b"><img src="https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.<div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div><div style="margin-top:10px"><a href="privacy.html" style="color:#8a6d3b;font-weight:700">Privacy Policy</a> · <a href="privacy.html#terms" style="color:#8a6d3b;font-weight:700">Terms of Use</a></div></footer>
 
 <!--tcs-wave2-->
@@ -333,7 +333,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
  <div class="tcs-pm-email" id="tcs-pm-email"></div>
  <div style="display:flex;align-items:center;gap:8px;margin:10px 0;font-size:.8rem;opacity:.85"><img src="https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg" alt="Virelion Technologies logo" style="width:28px;height:28px;border-radius:8px"><span>Product of Virelion Technologies</span></div>
  <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
- <input type="file" id="tcs-dp-file" accept="image/*" hidden>
+ <label for="tcs-dp-file" style="display:block;font-size:.85rem;font-weight:700;margin:6px 0 4px">Choose DP photo</label><input type="file" id="tcs-dp-file" accept="image/*" aria-label="Choose DP photo" style="display:block;width:100%;min-height:44px;margin:0 0 10px">
  <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
  <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
 </aside>
@@ -410,11 +410,11 @@ function showProfile(prefill,editing){setLoading(false);
   if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
   f.appendChild(l);f.appendChild(i);});
  var dl=document.createElement("label");dl.textContent="Profile photo (DP)";f.appendChild(dl);
- var dpPrev=document.createElement("img");dpPrev.alt="Profile photo preview";dpPrev.style.cssText="width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:6px 0;background:#e5e7eb";
+ var dpPrev=document.createElement("img");dpPrev.alt="";dpPrev.style.cssText="width:76px;height:76px;border-radius:50%;object-fit:cover;display:none;margin:6px 0;background:#e5e7eb;overflow:hidden";dpPrev.onerror=function(){dpPrev.style.display="none"};
  var curDp="";try{curDp=localStorage.getItem(dpKey())||(prefill&&prefill.dp)||"";}catch(e){}
- if(curDp)dpPrev.src=curDp;f.appendChild(dpPrev);
+ if(curDp){dpPrev.src=curDp;dpPrev.style.display="block";}f.appendChild(dpPrev);
  var dpIn=document.createElement("input");dpIn.type="file";dpIn.accept="image/*";dpIn.id="tcs-profile-dp-file";dpIn.setAttribute("aria-label","Upload profile photo");f.appendChild(dpIn);
- dpIn.onchange=function(){var file=dpIn.files&&dpIn.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=256;c.height=256;var x=c.getContext("2d");var m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);curDp=c.toDataURL("image/jpeg",0.82);dpPrev.src=curDp;try{localStorage.setItem(dpKey(),curDp);}catch(e){}};img.src=rd.result;};rd.readAsDataURL(file);};
+ dpIn.onchange=function(){var file=dpIn.files&&dpIn.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=256;c.height=256;var x=c.getContext("2d");var m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);curDp=c.toDataURL("image/jpeg",0.82);dpPrev.src=curDp;dpPrev.style.display="block";try{localStorage.setItem(dpKey(),curDp);}catch(e){}};img.src=rd.result;};rd.readAsDataURL(file);};
  var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
  if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
   cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
@@ -430,8 +430,8 @@ function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.us
  var em=(user&&user.email)||p.email||"";var btn=document.getElementById("tcs-profile-btn");
  var dp=localStorage.getItem(dpKey())||p.dp||"";
  var initial=((nm||em||"?").trim().charAt(0)||"?").toUpperCase();
- if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
-  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
+ if(dp){btn.innerHTML='<img alt="">';var _bi=btn.querySelector("img");_bi.onerror=function(){btn.textContent=initial;};_bi.src=dp;
+  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="">';var _di=d.querySelector("img");_di.onerror=function(){d.textContent=initial;};_di.src=dp;}
  else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
  document.getElementById("tcs-pm-name").textContent=nm||"My profile";
  document.getElementById("tcs-pm-email").textContent=em;
@@ -819,6 +819,11 @@ setTimeout(check,1800);
 <!--/tcs-login-visible-->
 <style id="ab-azfix-css">
 body:has(.modal-back) #tcs-quick-add,body:has(.modal-back) #tcsChatFab{display:none!important}
+html{scroll-padding-top:160px}
+.section,#store,.hero{scroll-margin-top:160px}
+#tcs-profile-btn img,#tcs-pm-dp img{color:transparent;font-size:0}
+@media(min-width:1024px){#tcs-hamburger{display:none!important}#tcsChatFab{left:112px!important}header,.topbar{padding-left:112px!important}}
+@media(max-width:1023px){header,.topbar{padding-left:70px!important}.brand{margin-left:2px}}
 .modal-back{z-index:2147482100!important}
 #toastRoot{z-index:2147482200!important}
 body{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
@@ -841,7 +846,7 @@ body{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
  function guard(){
   var floats=[document.getElementById('tcs-quick-add'),document.getElementById('tcsChatFab')].filter(Boolean);
   var modal=document.querySelector('.modal-back');
-  var targets=Array.prototype.slice.call(document.querySelectorAll('.hero-cta .btn,.spot-card,.plan .btn,.card-cta,input,select,textarea,.searchbar'));
+  var targets=Array.prototype.slice.call(document.querySelectorAll('.hero-cta .btn,.spot-card,.plan .btn,.card,.card-cta,.railnav,.rail-scroll,.bundle-card,.how-card,.section-head,input,select,textarea,.searchbar'));
   floats.forEach(function(f){
    if(modal||f.hidden){f.classList.add('ab-hide');return}
    var fr=rects(f),hit=false;
