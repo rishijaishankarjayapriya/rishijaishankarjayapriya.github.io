@@ -1422,10 +1422,10 @@ setTimeout(check,1800);
 })();
 </script>
 <!--/tcs-login-visible-->
-<script>if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("hs-azfix2-reloaded")){sessionStorage.setItem("hs-azfix2-reloaded","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=azfix2").then(function(r){r.update();}).catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("hs-azfix3-reloaded")){sessionStorage.setItem("hs-azfix3-reloaded","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=azfix3").then(function(r){r.update();}).catch(function(){});});}</script>
 
 <!--hirespark-azfix2-->
-<meta name="hirespark-version" content="azfix2">
+<meta name="hirespark-version" content="azfix3">
 <style id="hirespark-azfix2-css">
 /* azfix2: Access-code button stacked clear above Add job / dock / chat,
    labelled Delete buttons tappable, delete confirm dialog, clear-email ✕. */
@@ -1445,7 +1445,7 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(320px + env(safe-are
 </style>
 <script id="hirespark-azfix2-js">
 (function(){
-window.__HIRESPARK_VERSION='azfix2';
+window.__HIRESPARK_VERSION='azfix3';
 function $(id){return document.getElementById(id)}
 function todayIST(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 window.hsTodayIST=todayIST;
@@ -1527,8 +1527,52 @@ document.addEventListener('click',function(e){
 /* version badge in footer */
 var foot=document.querySelector('footer');
 if(foot&&!$('hsVersionBadge')){var v=document.createElement('div');
- v.id='hsVersionBadge';v.textContent='HireSpark · Version azfix2 · Product of Virelion Technologies';
+ v.id='hsVersionBadge';v.textContent='HireSpark · Version azfix3 · Product of Virelion Technologies';
  foot.appendChild(v);}
+})();
+</script>
+
+<!--hirespark-azfix3-->
+<style id="hirespark-azfix3-css">
+/* azfix3: Access-code Verify clipped fix. Root cause: card sat above the
+   floating stack (bottom:232px) with max-height:calc(100dvh - 320px), so on
+   a phone the card was ~170px tall and Verify & unlock was clipped/scroll-
+   hidden. Now the open card is a centered modal using nearly full viewport
+   height, Verify sticks to the card bottom, floating buttons hide behind
+   the backdrop, and a visible close X is always reachable. */
+#hsRedeemBackdrop{display:none}
+#hsRedeemBackdrop.open{display:block!important;position:fixed!important;inset:0!important;z-index:2147482000!important;background:rgba(4,20,38,.66)!important}
+#tcsRedeemCard:not([hidden]){position:fixed!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(380px,calc(100vw - 28px))!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;box-sizing:border-box!important;z-index:2147482100!important;padding:18px!important}
+#tcsRedeemBtn{position:sticky!important;bottom:0!important;min-height:52px!important;font-size:16px!important;box-shadow:0 -8px 18px rgba(255,255,255,.9)!important}
+#tcsRedeemMsg{min-height:20px}
+#hsRedeemClose{position:sticky!important;top:0!important;float:right!important;width:44px!important;height:44px!important;border:0!important;border-radius:50%!important;background:#eef2f7!important;color:#14201a!important;font-size:18px!important;font-weight:800!important;cursor:pointer!important;z-index:2!important}
+body.hs-redeem-open #tcs-quick-add,body.hs-redeem-open #tcsChatFab,body.hs-redeem-open #tcsRedeemOpen{display:none!important}
+</style>
+<script id="hirespark-azfix3-js">
+(function(){
+function $(id){return document.getElementById(id)}
+var card=$('tcsRedeemCard');if(!card)return;
+/* backdrop (click closes) */
+var bd=$('hsRedeemBackdrop');
+if(!bd){bd=document.createElement('div');bd.id='hsRedeemBackdrop';
+ bd.setAttribute('aria-hidden','true');document.body.appendChild(bd);}
+bd.addEventListener('click',function(){card.hidden=true;sync();});
+/* visible close X inside the card */
+if(!$('hsRedeemClose')){var x=document.createElement('button');
+ x.id='hsRedeemClose';x.type='button';x.textContent='✕';
+ x.setAttribute('aria-label','Close access code');
+ x.addEventListener('click',function(){card.hidden=true;sync();});
+ card.insertBefore(x,card.firstChild);}
+/* keep backdrop + body class in sync however the card is opened/closed */
+function sync(){var open=!card.hidden;
+ bd.classList.toggle('open',open);
+ document.body.classList.toggle('hs-redeem-open',open);
+ if(open){var btn=$('tcsRedeemBtn');
+  if(btn)try{btn.scrollIntoView({block:'nearest'})}catch(e){}}}
+try{new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['hidden']});}catch(e){}
+setInterval(sync,700);sync();
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&!card.hidden){card.hidden=true;sync();}});
 })();
 </script>
 </body>
