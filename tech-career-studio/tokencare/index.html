@@ -668,7 +668,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <div class="wrap">
     <p><a href="../">← Back to Tech Career Studio</a></p>
     <p style="margin-top:14px;font-weight:800;color:#fff">TokenCare — Product of Tech Career Studio</p>
-    <p style="margin-top:8px">Privacy note: Your clinic data (tokens, appointments, patients, bills, local account) stays in this browser’s localStorage on this device. It is synced to your account. Clear it anytime with “Clear all my local data”.</p>
+    <p style="margin-top:8px">Privacy note: Your clinic data (tokens, appointments, patients, bills, local account) stays on this device. It is synced to your account. Clear it anytime with “Clear all my local data”.</p>
     <p style="margin-top:14px">© 2026 Tech Career Studio. Product of Tech Career Studio.</p>
   </div>
 </footer>
@@ -1153,7 +1153,7 @@ function val(id){var e=$(id);return e?e.value.trim():""}
 function err(m){$("tcs-wiz-err").textContent=m||""}
 window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
 window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};//TCS-CODELEAK-FIX
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt><\/body><\/html>");w.document.close()};//TCS-CODELEAK-FIX
 
 function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
  $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
