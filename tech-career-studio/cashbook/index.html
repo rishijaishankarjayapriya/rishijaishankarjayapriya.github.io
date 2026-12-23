@@ -183,7 +183,7 @@ try{
 </style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CashBook logo"><h1>CashBook</h1><p>Income · Expense · Goals</p><div class="bar"><i></i></div><small>PRODUCT OF TECH CAREER STUDIO</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="coin">₹</span><span>CashBook<small>PRODUCT OF TECH CAREER STUDIO</small></span></a>
-<nav><a href="#tracker">Tracker</a><a href="#emi">EMI</a><a href="#goals">Goals</a><a href="#lending">Lending</a><a href="#pricing">Pricing</a></nav>
+<nav><a href="#tracker">Tracker</a><a href="#emi">EMI</a><a href="#goals">Goals</a><a href="#lending">Lending</a><a href="#command">Command</a><a href="#pricing">Pricing</a></nav>
 
 </div></header>
 
@@ -195,9 +195,9 @@ try{
 <p>Salary gone in 10 days? CashBook shows your expenses, savings, EMI and lending all in one place — simple, and safe on your phone. No bank login, no investment advice, just clear tracking.</p>
 <div class="hero-cta">
 <a class="btn btn-gold" href="#tracker">Add an expense →</a>
-<button class="btn btn-ghost" onclick="guestDemo()">See sample data</button>
+<a class="btn btn-ghost" href="#command">💰 Money Command</a>
 </div>
-<p style="margin-top:16px;font-size:.88rem">Login to start. Your entries are saved only in this browser, and sample entries are always labelled “Sample”.</p>
+<p style="margin-top:16px;font-size:.88rem">Login to start. Your own entries sync to your account — no sample data, ever.</p>
 </div>
 <div class="wallet">
 <div class="lbl">THIS MONTH'S BALANCE</div>
@@ -230,7 +230,6 @@ try{
 </form>
 <div style="display:flex;gap:10px;flex-wrap:wrap" class="mt">
 <button class="btn btn-ghost" onclick="exportCSV()">⬇ CSV export</button>
-<button class="btn btn-ghost" onclick="loadSample()">Load sample data</button>
 <button class="btn btn-ghost" onclick="clearAll()">Clear all</button>
 </div>
 </div>
@@ -301,8 +300,113 @@ try{
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync (at launch)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Family sharing (at launch)</li><li>Multi-device sync (at launch)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
 </div>
-<p class="hint mt">You can use CashBook with your account. An account is only needed to buy a plan; paid access starts after payment verification.</p>
+<p class="hint mt">Paid access starts only after exact amount + UTR verification.</p>
 </section>
+
+<section id="command">
+<h2 class="sec-h">💰 Money Command Center</h2>
+<p class="sec-p">Super advanced money control — health score, forecast, budgets, bills, split and voice entry. All from your own entries.</p>
+<div class="grid">
+<div class="card"><h3>❤️ Money health</h3><div id="cbHealth"></div></div>
+<div class="card"><h3>🔮 Month forecast</h3><div id="cbForecast"></div></div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>🎯 Category budgets</h3><p class="hint">Set a monthly limit per category. We warn before you cross it.</p>
+<form id="cbBudgetForm"><div class="row"><div><label>Category</label><select id="cbBudgetCat"></select></div><div><label>Monthly limit (₹)</label><input id="cbBudgetAmt" type="number" min="1" required placeholder="5000"></div></div><button class="btn btn-mint full mt">Set budget</button></form>
+<div id="cbBudgets" class="mt"></div></div>
+<div class="card"><h3>🔁 Bills &amp; subscriptions</h3><p class="hint">Rent, recharge, EMI, OTT — never miss a due date.</p>
+<form id="cbBillForm"><label>Bill name</label><input id="cbBillName" required placeholder="House rent / Jio recharge">
+<div class="row"><div><label>Amount (₹)</label><input id="cbBillAmt" type="number" min="1" required></div><div><label>Due day (1-31)</label><input id="cbBillDay" type="number" min="1" max="31" required placeholder="5"></div></div>
+<button class="btn btn-gold full mt">Add bill reminder</button></form>
+<div id="cbBills" class="mt"></div></div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>🎤 Quick add (voice / type)</h3><p class="hint">Say or type: “500 food” · “salary 30000” · “200 petrol travel”.</p>
+<div class="row"><div><input id="cbQuick" placeholder="500 food"></div><div><button class="btn btn-mint full" type="button" onclick="cbQuickAdd()">Add ✓</button></div></div>
+<button class="btn btn-ghost full mt" type="button" onclick="cbVoice()">🎤 Speak entry</button><p class="hint" id="cbVoiceMsg"></p></div>
+<div class="card"><h3>👥 Split expense</h3><p class="hint">Hotel / trip bill split equally, with WhatsApp-ready text.</p>
+<div class="row"><div><label>Total (₹)</label><input id="cbSplitAmt" type="number" min="1" placeholder="1200"></div><div><label>People</label><input id="cbSplitN" type="number" min="2" value="4"></div></div>
+<label>For what?</label><input id="cbSplitNote" placeholder="Hotel dinner">
+<button class="btn btn-gold full mt" type="button" onclick="cbSplit()">Calculate split</button><div id="cbSplitOut" class="mt"></div></div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>⬆ Import entries (CSV)</h3><p class="hint">Columns: date,type,category,amount,note — same format as CashBook export.</p>
+<input type="file" id="cbCsv" accept=".csv,text/csv"><p class="hint" id="cbCsvMsg"></p></div>
+<div class="card"><h3>🏦 Net worth</h3><p class="hint">Assets minus what you owe (from lending ledger + your values).</p>
+<div class="row"><div><label>Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" placeholder="0"></div><div><label>Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" placeholder="0"></div></div>
+<button class="btn btn-mint full mt" type="button" onclick="cbNetWorth()">Calculate net worth</button><div id="cbNetOut" class="mt"></div></div>
+</div>
+</section>
+<script>
+(function(){
+var budgets={},bills=[];
+function mk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function monthTx(){var k=mk(new Date());return tx.filter(function(t){return (t.date||"").startsWith(k)})}
+function sums(list){var i=0,e=0;list.forEach(function(t){if(t.type==="income")i+=+t.amt||0;else e+=+t.amt||0});return{inc:i,exp:e}}
+window.cbRender=function(){
+ var m=monthTx(),s=sums(m),now=new Date(),day=now.getDate(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ var saveRate=s.inc?Math.round((s.inc-s.exp)/s.inc*100):0;
+ var score=!tx.length?0:Math.max(0,Math.min(100,50+saveRate+(goals.length?10:0)+(s.exp>s.inc?-25:10)));
+ var grade=score>=80?"Excellent 💚":score>=60?"Good 👍":score>=40?"Careful ⚠️":"Danger 🚨";
+ $("cbHealth").innerHTML=tx.length?('<div class="result">Health score<br><b class="big">'+score+' / 100</b> '+grade+'<br>Savings rate: <b>'+saveRate+'%</b> · Daily spend: <b>'+inr(day?s.exp/day:0)+'</b><br><small style="color:var(--mut)">Based only on your entries. Not financial advice.</small></div>'):'<div class="empty">Add income + expenses — your health score appears here.</div>';
+ var daily=day?s.exp/day:0,projExp=Math.round(daily*dim),projBal=s.inc-projExp;
+ $("cbForecast").innerHTML=tx.length?('<div class="result">At this speed, month-end expense ≈ <b>'+inr(projExp)+'</b><br>Expected balance: <b class="'+(projBal>=0?"up":"down")+'">'+inr(projBal)+'</b><br><small style="color:var(--mut)">'+(projBal>=0?"On track — move surplus to a goal 🎯":"Overspend risk — cut biggest category now ⚠️")+'</small></div>'):'<div class="empty">Forecast starts after your first entries.</div>';
+ var byCat={};m.filter(function(t){return t.type==="expense"}).forEach(function(t){byCat[t.cat]=(byCat[t.cat]||0)+(+t.amt||0)});
+ var keys=Object.keys(budgets);
+ $("cbBudgets").innerHTML=keys.length?keys.map(function(c){var used=byCat[c]||0,lim=budgets[c],p=Math.min(100,Math.round(used/lim*100));
+  return '<div class="goal"><div class="goal-head"><b>'+esc(c)+'</b><span class="pill '+(used>lim?"warn":"")+'">'+p+'%</span></div><div class="prog"><i style="width:'+p+'%"></i></div><small style="color:var(--mut)">'+inr(used)+' / '+inr(lim)+(used>lim?' · ⚠️ Over budget by '+inr(used-lim):' · '+inr(lim-used)+' left')+'</small> <button class="btn btn-ghost" style="padding:4px 10px" onclick="cbDelBudget(\''+esc(c)+'\')">🗑</button></div>'}).join(""):'<div class="empty">No budgets yet. Set your first limit above.</div>';
+ var today=now.getDate();
+ $("cbBills").innerHTML=bills.length?bills.slice().sort(function(a,b){return a.day-b.day}).map(function(b,i){
+  var due=b.day-today,when=due===0?"🔴 Due TODAY":due>0?"Due in "+due+" day"+(due>1?"s":""):"Paid / next month";
+  return '<div class="ud"><div style="flex:1"><b>'+esc(b.name)+'</b><br><small style="color:var(--mut)">Every month day '+b.day+' · '+when+'</small></div><b>'+inr(b.amt)+'</b><button class="btn btn-ghost" style="padding:6px 10px" onclick="cbDelBill('+bills.indexOf(b)+')">🗑</button></div>'}).join(""):'<div class="empty">No bills yet. Add rent / recharge / EMI.</div>';
+};
+window.cbDelBudget=function(c){delete budgets[c];store.set("mm_budgets",budgets);cbRender();toast("Budget removed")};
+window.cbDelBill=function(i){var g=bills[i];bills.splice(i,1);store.set("mm_bills",bills);cbRender();tcsUndo("Bill removed",function(){bills.splice(i,0,g);store.set("mm_bills",bills);cbRender()})};
+document.addEventListener("DOMContentLoaded",function(){
+ budgets=store.get("mm_budgets",{});bills=store.get("mm_bills",[]);
+ $("cbBudgetCat").innerHTML=CATS.expense.map(function(c){return "<option>"+c[0]+"</option>"}).join("");
+ $("cbBudgetForm").addEventListener("submit",function(e){e.preventDefault();budgets[$("cbBudgetCat").value]=+$("cbBudgetAmt").value;store.set("mm_budgets",budgets);cbRender();toast("Budget set 🎯")});
+ $("cbBillForm").addEventListener("submit",function(e){e.preventDefault();bills.push({name:$("cbBillName").value.trim(),amt:+$("cbBillAmt").value,day:+$("cbBillDay").value});store.set("mm_bills",bills);e.target.reset();cbRender();toast("Bill reminder added 🔁")});
+ $("cbCsv").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(t){
+   var lines=t.trim().split(/\r?\n/),added=0;
+   lines.slice(1).forEach(function(l){var c=l.split(",");if(c.length<4)return;var amt=parseFloat(c[3]);if(!amt)return;
+     tx.unshift({date:c[0].trim()||new Date().toISOString().slice(0,10),type:/income/i.test(c[1])?"income":"expense",cat:c[2].trim()||"Other expense",amt:amt,note:(c[4]||"").replace(/^"|"$/g,"")});added++});
+   store.set("mm_tx",tx);render();cbRender();$("cbCsvMsg").textContent=added?("Imported "+added+" entries ✅"):"No valid rows found — check the format.";})});
+ cbRender();setInterval(cbRender,3000);
+});
+window.cbQuickAdd=function(txt){
+ var v=(txt||$("cbQuick").value||"").toLowerCase().trim();var m=v.match(/(\d[\d,]*)/);
+ if(!m){toast("Type amount first — example: 500 food");return false}
+ var amt=parseFloat(m[1].replace(/,/g,"")),income=/salary|income|received|business|freelance/.test(v);
+ var cat=income?"Salary":"Other expense";
+ var map=[["food|hotel|eat|grocery|groceries","Food"],["travel|petrol|bus|auto|train","Travel"],["rent|home","Home/Rent"],["shop|shopping|cloth","Shopping"],["mobile|recharge|phone","Mobile/Recharge"],["health|medicine|doctor|hospital","Health"],["education|course|book|fees","Education"],["business","Business"],["freelance","Freelance"]];
+ for(var i=0;i<map.length;i++){if(new RegExp(map[i][0]).test(v)){cat=map[i][1];if(["Business","Freelance","Salary"].indexOf(cat)>-1)income=true;break}}
+ tx.unshift({type:income?"income":"expense",cat:cat,amt:amt,note:v,date:new Date().toISOString().slice(0,10)});
+ store.set("mm_tx",tx);render();cbRender();$("cbQuick").value="";toast("Added "+inr(amt)+" · "+cat+" ✓");return true;
+};
+window.cbVoice=function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("cbVoiceMsg").textContent="Voice not supported in this browser — type it above instead.";return}
+ var r=new SR();r.lang="en-IN";$("cbVoiceMsg").textContent="Listening… say “500 food”";
+ r.onresult=function(e){var t=e.results[0][0].transcript;$("cbQuick").value=t;$("cbVoiceMsg").textContent="Heard: "+t;cbQuickAdd(t)};
+ r.onerror=function(){$("cbVoiceMsg").textContent="Could not hear — try again or type it."};r.start();
+};
+window.cbSplit=function(){
+ var amt=+$("cbSplitAmt").value,n=+$("cbSplitN").value,note=$("cbSplitNote").value.trim()||"Shared expense";
+ if(!amt||n<2){$("cbSplitOut").innerHTML='<p class="err">Enter total and at least 2 people.</p>';return}
+ var each=Math.ceil(amt/n);
+ $("cbSplitOut").innerHTML='<div class="result">'+esc(note)+': <b>'+inr(amt)+'</b> ÷ '+n+' = <b class="big">'+inr(each)+'</b> per person</div><button class="btn btn-ghost full mt" type="button" onclick="tcsShare(\'Split expense\',\''+esc(note)+': total '+inr(amt)+', each person '+inr(each)+' ('+n+' people) — CashBook\')">📤 Share split</button>';
+};
+window.cbNetWorth=function(){
+ var assets=+$("cbAssets").value||0,debts=+$("cbDebts").value||0;
+ var recv=lending.filter(function(u){return u.dir==="lent"&&!u.done}).reduce(function(s,u){return s+u.amt},0);
+ var owe=lending.filter(function(u){return u.dir==="borrowed"&&!u.done}).reduce(function(s,u){return s+u.amt},0);
+ var goalSaved=goals.reduce(function(s,g){return s+(+g.saved||0)},0);
+ var net=assets+recv+goalSaved-debts-owe;
+ $("cbNetOut").innerHTML='<div class="result">Net worth<br><b class="big">'+inr(net)+'</b><br><small style="color:var(--mut)">Bank/cash '+inr(assets)+' + to receive '+inr(recv)+' + goals saved '+inr(goalSaved)+' − loans '+inr(debts)+' − to repay '+inr(owe)+'</small></div>';
+};
+})();
+</script>
 </main>
 
 
@@ -395,15 +499,9 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Tech Career Studio</a><br>
-Privacy: your entries sync to your account and are not sent to a server. This is a tracking tool only — not investment or financial advice.<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
-
-<nav class="bottomnav">
-<a href="#tracker">📒 Tracker</a><a href="#emi">🧮 EMI</a><a href="#goals">🎯 Goals</a><a href="#lending">🤝 Lending</a><a href="#pricing">💎 Pro</a>
-</nav>
-
-
 
 <div class="modal" id="payModal"><div class="sheet">
 <button class="x" onclick="closeModal('payModal')">✕</button>
@@ -439,8 +537,6 @@ const CATS={expense:[["Food","🍛"],["Travel","🚌"],["Home/Rent","🏠"],["Sh
 let txType="expense";
 let tx=store.get("mm_tx",null),goals=store.get("mm_goals",[]),lending=store.get("mm_lending",[]);
 if(tx===null){tx=[];store.set("mm_tx",tx)}
-function sampleData(){const now=new Date(),d=o=>{const x=new Date(now);x.setDate(x.getDate()-o);return x.toISOString().slice(0,10)};
-return[{type:"income",cat:"Salary",amt:28000,note:"Sample: Salary",date:d(4)},{type:"expense",cat:"Home/Rent",amt:7000,note:"Sample: Rent",date:d(3)},{type:"expense",cat:"Food",amt:2400,note:"Sample: Hotel + groceries",date:d(2)},{type:"expense",cat:"Travel",amt:900,note:"Sample: Petrol",date:d(1)},{type:"expense",cat:"Mobile/Recharge",amt:349,note:"Sample: Recharge",date:d(0)}]}
 function fillCats(){$("txCat").innerHTML=CATS[txType].map(c=>`<option>${c[0]}</option>`).join("")}
 $("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.classList.toggle("on",x===b));fillCats()});
 $("txDate").value=new Date().toISOString().slice(0,10);fillCats();
@@ -456,7 +552,7 @@ const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.get
 tx.forEach(t=>{const m=months.find(x=>t.date.startsWith(x.k));if(m){if(t.type==="income")m.inc+=t.amt;else m.exp+=t.amt}});
 const max=Math.max(1,...months.map(m=>Math.max(m.inc,m.exp)));
 $("chart").innerHTML=months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar inc" style="height:${Math.max(3,m.inc/max*130)}px" title="Income ${inr(m.inc)}"></div><div class="bar exp" style="height:${Math.max(3,m.exp/max*130)}px" title="Expense ${inr(m.exp)}"></div></div><small>${m.lbl}</small></div>`).join("");
-$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above, or load the labelled sample data.</div>';
+$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above — your own data only.</div>';
 const tips=[];
 if(!tx.length)tips.push(["👋","First add your salary/income, then start tracking expenses."]);
 else{
@@ -487,7 +583,6 @@ $("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pa
 function exportCSV(){if(!tx.length)return toast("No entries to export yet");
 const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,t.cat,t.amt,'"'+(t.note||"").replace(/"/g,'""')+'"'].join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV downloaded ⬇")}
-function loadSample(){if(tx.length&&!tx.every(t=>/^Sample:/.test(t.note||""))&&!confirm("Load sample data? This replaces your current entries. Sample entries are labelled \u201cSample\u201d."))return;tx=sampleData();store.set("mm_tx",tx);render();toast("Sample data loaded — every entry is labelled Sample")}
 function clearAll(){if(!tx.length&&!goals.length&&!lending.length){toast("Nothing to clear yet");return}if(!confirm("Delete all entries, goals and lending records? You can undo for a few seconds."))return;const pTx=tx,pG=goals,pL=lending;tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render();tcsUndo("All data cleared",()=>{tx=pTx;goals=pG;lending=pL;store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render()})}
 /* auth */
 let authMode="login";
@@ -508,7 +603,6 @@ users[email]={name,phone,pass:hash(pass)};store.set("mm_users",users);store.set(
 else{const u=users[email];if(!u||u.pass!==hash(pass))return (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Email/password do not match. Have you signed up yet?";
 store.set("mm_session",{name:u.name,email});}
 closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook ready!")});
-function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document.querySelector("#tracker").scrollIntoView({behavior:"smooth"});toast("Sample data shown — add your own expense to replace it")}
 /* checkout */
 let order=null;
 function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);
@@ -518,7 +612,7 @@ $("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;
 const upi=`upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am=${amt}&cu=INR&tn=${order.id}`;
 $("payLink").href=upi;$("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(upi);
 $("payWait").style.display="none";$("utrForm").style.display="block";$("payErr").textContent="";
-const s=store.get("mm_session",null);if(s)$("payEmail").value=s.email;
+const s=store.get("mm_session",null);let em=s&&s.email;try{if(!em){const pr=JSON.parse(localStorage.getItem("tcs_profile_cashbook")||"null");em=pr&&(pr.email||pr.mail)}if(!em){const rs=JSON.parse(localStorage.getItem("tcs_rest_session_cashbook")||"null");em=rs&&(rs.email||(rs.user&&rs.user.email))}if(!em){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k)||"null");em=v&&v.user&&v.user.email;if(em)break}}}}catch(e){}if(em)$("payEmail").value=em;
 openModal("payModal")}
 $("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim(),utr=$("payUtr").value.trim();
 if(!/^\d{12}$/.test(utr))return $("payErr").textContent="Please enter the correct 12-digit UTR.";
@@ -1053,5 +1147,60 @@ function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="="
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
 document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>CashBook AI</b><small>Money tracker, EMI & goals · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "cashbook", "name": "CashBook", "tag": "Money tracker, EMI & goals", "topics": [["add expense", "Tap + Add, choose expense, enter amount and category — your balance updates instantly."], ["emi", "EMI calculator shows monthly payment and total interest before you borrow."], ["goal", "Goals tab tracks savings targets with progress."], ["udhaar", "Udhaar section records who owes you and who you owe, with reminders."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Tech Career Studio on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Tech Career Studio: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|tech career/.test(q))return CFG.name+' is a Product of Tech Career Studio, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
 </body>
 </html>
