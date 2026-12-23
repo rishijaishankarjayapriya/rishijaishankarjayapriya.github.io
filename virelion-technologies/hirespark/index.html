@@ -769,7 +769,7 @@ function openCheckout(item,base){
  const upi=`upi://pay?pa=9047070597@fam&pn=Virelion%20Technologies&am=${amt}&cu=INR&tn=${order}`;
  $('pay-upi').href=upi;
  $('pay-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=380x380&data='+encodeURIComponent(upi);
- $('pay-email').value='';/* azfix1: no prefilled email */
+ $('pay-email').value='';/* azfix2: no prefilled email */
  $('pay-step1').style.display='block';$('pay-step2').style.display='none';$('pay-err').style.display='none';
  $('pay-overlay').classList.add('on');
 }
@@ -1422,12 +1422,12 @@ setTimeout(check,1800);
 })();
 </script>
 <!--/tcs-login-visible-->
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=azfix1").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("hs-azfix2-reloaded")){sessionStorage.setItem("hs-azfix2-reloaded","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=azfix2").then(function(r){r.update();}).catch(function(){});});}</script>
 
-<!--hirespark-azfix1-->
-<meta name="hirespark-version" content="azfix1">
-<style id="hirespark-azfix1-css">
-/* azfix1: Access-code button stacked clear above Add job / dock / chat,
+<!--hirespark-azfix2-->
+<meta name="hirespark-version" content="azfix2">
+<style id="hirespark-azfix2-css">
+/* azfix2: Access-code button stacked clear above Add job / dock / chat,
    labelled Delete buttons tappable, delete confirm dialog, clear-email ✕. */
 #tcs-pay-redeem{bottom:calc(232px + env(safe-area-inset-bottom,0px))!important;right:14px!important;z-index:2147481700!important}
 #tcsRedeemCard{max-height:calc(100dvh - 320px);overflow-y:auto}
@@ -1443,9 +1443,9 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(320px + env(safe-are
 .hs-clear-wrap input{padding-right:48px!important}
 #hsVersionBadge{margin-top:10px;font-size:.82rem;font-weight:800;opacity:.8;text-align:center}
 </style>
-<script id="hirespark-azfix1-js">
+<script id="hirespark-azfix2-js">
 (function(){
-window.__HIRESPARK_VERSION='azfix1';
+window.__HIRESPARK_VERSION='azfix2';
 function $(id){return document.getElementById(id)}
 function todayIST(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 window.hsTodayIST=todayIST;
@@ -1527,7 +1527,7 @@ document.addEventListener('click',function(e){
 /* version badge in footer */
 var foot=document.querySelector('footer');
 if(foot&&!$('hsVersionBadge')){var v=document.createElement('div');
- v.id='hsVersionBadge';v.textContent='HireSpark · Version azfix1 · Product of Virelion Technologies';
+ v.id='hsVersionBadge';v.textContent='HireSpark · Version azfix2 · Product of Virelion Technologies';
  foot.appendChild(v);}
 })();
 </script>
