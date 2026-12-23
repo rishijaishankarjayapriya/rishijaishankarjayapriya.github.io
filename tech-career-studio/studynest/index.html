@@ -106,6 +106,23 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}main{padding:20px 15px 70px}}
 @media(max-width:540px){.g3,.g4{grid-template-columns:1fr}.logo small{display:none}}
+/* learn: class setup, subjects, step lesson, video */
+.learn-setup{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
+.subj-card{cursor:pointer;transition:.15s}.subj-card:hover{transform:translateY(-3px)}
+.subj-card .topics{margin-top:12px;display:grid;gap:8px}
+.topic-row{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:13px;padding:10px 12px;font-size:14px;font-weight:700}
+.topic-row.done{opacity:.6}.topic-row.done span{text-decoration:line-through}
+.topic-row .check{width:26px;height:26px;flex-basis:26px;font-size:14px}
+.topic-row button.learn-btn{margin-left:auto;background:var(--terra);color:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:12.5px;flex:0 0 auto}
+.step{display:flex;gap:14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.step .n{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.step h4{font-size:16px;margin-bottom:4px}.step p{color:#6d5a46;font-size:14.5px;line-height:1.65}
+.timeline{border-left:3px dashed var(--terra2);margin:8px 0 4px 10px;padding-left:20px;display:grid;gap:14px}
+.timeline div{position:relative}.timeline div::before{content:"●";position:absolute;left:-29px;color:var(--terra)}
+#lesson-video{width:100%;border-radius:18px;background:#241a10;aspect-ratio:16/9;display:block}
+@media(max-width:900px){.learn-setup{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.learn-setup{grid-template-columns:1fr}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#3b2f1e"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
@@ -198,7 +215,8 @@ try{
    <h1 style="margin-top:16px">Studying made easy. <em>Notes in, quiz ready.</em></h1>
    <p>Paste your class notes and StudyNest makes a summary, flashcards, an MCQ quiz and important questions. Then focus with the Pomodoro timer and track your syllabus.</p>
    <div style="display:flex;gap:12px;flex-wrap:wrap">
-    <button class="btn" onclick="go('notes')">📝 Paste notes</button>
+    <button class="btn" onclick="go('learn')">🎓 My class &amp; subjects</button>
+    <button class="btn soft" onclick="go('notes')">📝 Paste notes</button>
     <button class="btn soft" onclick="go('focus')">🍅 Focus timer</button>
    </div>
    <p style="font-size:13px;margin:18px 0 0">Login to start. Everything works in your browser; your notes are never sent to a server.</p>
@@ -210,6 +228,7 @@ try{
  </div>
 
  <div class="grid g4 sec">
+  <div class="card" style="text-align:center"><div class="big-ic">🎓</div><h3>My Class</h3><p>Pick your medium &amp; standard, upload your syllabus, learn every subject step by step with a video lesson.</p><br><button class="btn soft sm" onclick="go('learn')">Start learning →</button></div>
   <div class="card" style="text-align:center"><div class="big-ic">📝</div><h3>Smart Summary</h3><p>Long notes → only the key lines.</p><br><button class="btn soft sm" onclick="go('notes')">Try now →</button></div>
   <div class="card" style="text-align:center"><div class="big-ic">🃏</div><h3>Flashcards</h3><p>Tap a card to flip it and test your memory.</p><br><button class="btn soft sm" onclick="go('cards')">Try now →</button></div>
   <div class="card" style="text-align:center"><div class="big-ic">❓</div><h3>MCQ Quiz</h3><p>Questions and a score, made from your own notes.</p><br><button class="btn soft sm" onclick="go('quiz')">Try now →</button></div>
@@ -220,6 +239,58 @@ try{
   <div class="sticky s-pink"><h3>🎓 For students</h3><p>Turn college / school notes into last-minute revision material that is easy to understand.</p></div>
   <div class="sticky s-mint"><h3>🔒 Private</h3><p>Your notes and topics sync to your account.</p></div>
   <div class="sticky s-sky"><h3>💸 ₹10 trial</h3><p>Try full access for 1 day. Upgrade to Pilot, Popular or Pro if you like it.</p></div>
+ </div>
+</section>
+
+
+<!-- LEARN: MY CLASS -->
+<section class="view" id="view-learn">
+ <div class="sec" style="margin-top:0"><h2>🎓 My Class — Learn Step by Step</h2>
+ <p class="sub">First tell us your <b>medium</b> and <b>standard</b>. Then upload your syllabus, see every subject and what to learn in it, and learn each topic in clear steps — with an easy video lesson, like a story for History.</p>
+
+ <div class="card" style="margin-bottom:18px">
+  <h3>1️⃣ Your class details</h3>
+  <div class="learn-setup" style="margin-top:14px">
+   <div class="field" style="margin:0"><label>Medium (language)</label>
+    <select id="lc-medium">
+     <option>English</option><option>Tamil</option><option>Hindi</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Urdu</option><option>Bengali</option><option>Marathi</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option><option>Assamese</option>
+    </select></div>
+   <div class="field" style="margin:0"><label>Standard / class</label>
+    <select id="lc-standard">
+     <option value="1">1st Standard</option><option value="2">2nd Standard</option><option value="3">3rd Standard</option><option value="4">4th Standard</option><option value="5">5th Standard</option><option value="6">6th Standard</option><option value="7">7th Standard</option><option value="8">8th Standard</option><option value="9">9th Standard</option><option value="10">10th Standard</option><option value="11">11th Standard</option><option value="12">12th Standard</option><option value="college">College / Degree</option>
+    </select></div>
+   <div class="field" style="margin:0"><label>Board</label>
+    <select id="lc-board"><option>State Board</option><option>CBSE</option><option>ICSE</option><option>Matriculation</option><option>Other</option></select></div>
+   <button class="btn" onclick="saveClass()">✅ Save my class</button>
+  </div>
+  <p id="lc-saved" style="margin-top:14px;font-weight:800;color:var(--leaf)"></p>
+ </div>
+
+ <div class="card" style="margin-bottom:18px">
+  <h3>2️⃣ Upload your syllabus</h3>
+  <p style="margin:6px 0 14px">Upload the syllabus file your school gave you (text file, PDF or photo), or paste the syllabus topics below. StudyNest will add them to your subjects and your Syllabus Tracker.</p>
+  <div class="grid g2" style="align-items:start">
+   <div>
+    <div class="field"><label>Syllabus file (PDF / photo / text)</label>
+     <input type="file" id="lc-file" accept=".txt,.md,.pdf,image/*" onchange="uploadSyllabus(this)"></div>
+    <p id="lc-file-msg" style="font-size:13.5px;color:#6d5a46;line-height:1.6"></p>
+   </div>
+   <div>
+    <div class="field"><label>Subject for these topics</label><select id="lc-syllabus-subject"></select></div>
+    <div class="field"><label>Paste syllabus topics (one per line)</label>
+     <textarea id="lc-syllabus-text" rows="5" placeholder="e.g.&#10;Chapter 1 — Numbers&#10;Chapter 2 — Addition and Subtraction&#10;Chapter 3 — Shapes"></textarea></div>
+    <button class="btn leaf" onclick="addSyllabusTopics()">＋ Add these topics</button>
+   </div>
+  </div>
+ </div>
+
+ <h3 style="font-size:22px;margin:26px 0 6px">3️⃣ Your subjects — what to learn</h3>
+ <p class="sub" id="lc-subjects-sub">Tap <b>Learn</b> on any topic. Every step will be clear and easy.</p>
+ <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px"><span>Class progress</span><span id="lc-pct">0%</span></div>
+ <div class="progress" style="margin-bottom:20px"><i id="lc-bar" style="width:0%"></i></div>
+ <div class="grid g2" id="lc-subjects" style="align-items:start"></div>
+
+ <div id="lc-lesson" style="margin-top:28px"></div>
  </div>
 </section>
 
@@ -481,7 +552,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
-const VIEWS=[['home','⌂ Home'],['notes','📝 Notes'],['cards','🃏 Flashcards'],['quiz','❓ Quiz'],['important','⭐ Important'],['focus','🍅 Focus'],['syllabus','✅ Syllabus'],['pricing','💸 Pricing']];
+const VIEWS=[['home','⌂ Home'],['learn','🎓 My Class'],['notes','📝 Notes'],['cards','🃏 Flashcards'],['quiz','❓ Quiz'],['important','⭐ Important'],['focus','🍅 Focus'],['syllabus','✅ Syllabus'],['pricing','💸 Pricing']];
 $('tabsbar').innerHTML=VIEWS.map(v=>`<button class="tab ${v[0]==='home'?'on':''}" data-view="${v[0]}">${v[1]}</button>`).join('');
 function go(v){
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+v));
@@ -633,7 +704,7 @@ function answerQ(btn,choice){
   else if(b===btn)b.classList.add('wrong');
  });
  $('q-feed').innerHTML=`
-  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct! Excellent!':'❌ Wrong da. Correct answer: '+esc(q.ans)}</p>
+  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct! Excellent!':'❌ Wrong. Correct answer: '+esc(q.ans)}</p>
   <p style="color:#6d5a46;line-height:1.65;margin-bottom:16px">${esc(q.full)}</p>
   <button class="btn" onclick="nextQ()">${QZ.i+1>=DATA.quiz.length?'🏆 View result':'Next question →'}</button>`;
 }
@@ -714,11 +785,287 @@ function delTopic(id){const i=topics.findIndex(x=>x.id===id);if(i<0)return;const
 renderTopics();renderUser();
 /* No login wall: opens straight into the tools. Login is only for buying a plan. */
 try{const saved=JSON.parse(localStorage.getItem('sm_notes')||'null');if(saved&&saved.text){$('n-title').value=saved.title||'';$('n-text').value=saved.text;analyse()}}catch(e){}
+
+/* ===== My Class: medium + standard + syllabus upload + step learning + video lesson ===== */
+const SN_LANG={English:'en-IN',Tamil:'ta-IN',Hindi:'hi-IN',Telugu:'te-IN',Malayalam:'ml-IN',Kannada:'kn-IN',Urdu:'ur-IN',Bengali:'bn-IN',Marathi:'mr-IN',Gujarati:'gu-IN',Punjabi:'pa-IN',Odia:'or-IN',Assamese:'as-IN'};
+function snSubjects(std){
+ const n=parseInt(std)||0;
+ if(std==='college')return[
+  {name:'Core Subject',icon:'🎓',topics:['Unit 1 — Foundations','Unit 2 — Core Concepts','Unit 3 — Applications','Unit 4 — Case Studies','Unit 5 — Revision & Exam']},
+  {name:'English / Communication',icon:'🗣️',topics:['Reading & Comprehension','Writing Skills','Speaking & Presentation','Vocabulary Building']},
+  {name:'Mathematics / Statistics',icon:'🔢',topics:['Basics & Formulae','Problem Solving','Data & Graphs','Exam Practice']},
+  {name:'Computer / IT',icon:'💻',topics:['Computer Basics','Internet & Safety','Tools & Software','Mini Project']}];
+ if(n<=2)return[
+  {name:'Tamil / Mother Tongue',icon:'🅰️',topics:['Letters & Sounds','Simple Words','Reading Small Sentences','Rhymes & Stories']},
+  {name:'English',icon:'🔤',topics:['ABC Letters','Phonics Sounds','Simple Words','Colours, Animals & Things']},
+  {name:'Mathematics',icon:'🔢',topics:['Numbers 1–100','Addition','Subtraction','Shapes & Patterns']},
+  {name:'Environmental Studies',icon:'🌿',topics:['My Family & School','Animals & Birds','Plants Around Us','Good Habits']}];
+ if(n<=5)return[
+  {name:'Tamil / Mother Tongue',icon:'📖',topics:['Reading & Writing','Grammar Basics','Poems','Stories & Comprehension']},
+  {name:'English',icon:'🔤',topics:['Reading & Vocabulary','Grammar — Nouns & Verbs','Sentence Making','Comprehension']},
+  {name:'Mathematics',icon:'🔢',topics:['Numbers & Place Value','Addition & Subtraction','Multiplication & Division','Fractions','Measurement & Shapes']},
+  {name:'Science / EVS',icon:'🔬',topics:['Plants & Animals','Our Body','Water & Air','Earth & Sky']},
+  {name:'Social Studies',icon:'🌍',topics:['Our Village / City','Maps & Directions','Our Country','Festivals & Culture']},
+  {name:'Computer',icon:'💻',topics:['Parts of a Computer','Typing Practice','Paint & Drawing','Internet Safety']}];
+ if(n<=8)return[
+  {name:'Tamil / Mother Tongue',icon:'📖',topics:['Prose & Poetry','Grammar','Essay Writing','Comprehension']},
+  {name:'English',icon:'🔤',topics:['Prose & Poetry','Grammar — Tenses','Vocabulary','Writing Skills']},
+  {name:'Mathematics',icon:'🔢',topics:['Number System','Algebra Basics','Geometry','Fractions & Decimals','Data Handling']},
+  {name:'Science',icon:'🔬',topics:['Living World','Matter & Materials','Force & Motion','Light & Sound','Earth & Environment']},
+  {name:'Social Science',icon:'🏛️',topics:['History — Early Civilisations','History — Kingdoms & Empires','Geography — Earth & Maps','Civics — Our Government']},
+  {name:'Computer Science',icon:'💻',topics:['Computer Fundamentals','Internet & Email','Word & Presentation','Coding Basics']}];
+ if(n<=10)return[
+  {name:'Tamil / Mother Tongue',icon:'📖',topics:['Prose','Poetry','Grammar','Writing & Comprehension']},
+  {name:'English',icon:'🔤',topics:['Prose & Poetry','Grammar','Vocabulary','Writing Skills']},
+  {name:'Mathematics',icon:'🔢',topics:['Algebra','Geometry','Trigonometry','Statistics & Probability','Mensuration']},
+  {name:'Science',icon:'🔬',topics:['Physics — Motion, Light, Electricity','Chemistry — Matter & Reactions','Biology — Life Processes','Environment']},
+  {name:'Social Science',icon:'🏛️',topics:['History — Freedom Struggle','History — World Events','Geography','Civics & Economics']},
+  {name:'Computer Science',icon:'💻',topics:['Computer Systems','Internet & Web','Programming Basics','Cyber Safety']}];
+ return[
+  {name:'Language',icon:'📖',topics:['Prose & Poetry','Grammar','Writing Skills','Comprehension']},
+  {name:'English',icon:'🔤',topics:['Prose & Poetry','Grammar','Vocabulary','Writing Skills']},
+  {name:'Mathematics',icon:'🔢',topics:['Algebra','Calculus Basics','Trigonometry','Statistics','Probability']},
+  {name:'Physics',icon:'⚛️',topics:['Mechanics','Optics','Electricity & Magnetism','Modern Physics']},
+  {name:'Chemistry',icon:'🧪',topics:['Physical Chemistry','Organic Chemistry','Inorganic Chemistry','Practical Work']},
+  {name:'Biology / Computer Science',icon:'🧬',topics:['Core Concepts','Diagrams & Definitions','Applications','Exam Revision']},
+  {name:'History / Commerce / Arts',icon:'🏛️',topics:['Key Events & Timeline','Causes & Effects','Important Personalities','Map & Source Work']}];
+}
+let snClass={medium:'English',standard:'1',board:'State Board'};
+try{const c=JSON.parse(localStorage.getItem('sm_class')||'null');if(c&&c.medium)snClass=c}catch(e){}
+let snDone={};try{snDone=JSON.parse(localStorage.getItem('sm_learn_done')||'{}')}catch(e){}
+let snExtra=[];try{snExtra=JSON.parse(localStorage.getItem('sm_syllabus_topics')||'[]')}catch(e){}
+function snStdLabel(v){return v==='college'?'College / Degree':v+({1:'st',2:'nd',3:'rd'}[v]||'th')+' Standard'}
+function snAllSubjects(){
+ const base=snSubjects(snClass.standard).map(s=>({name:s.name,icon:s.icon,topics:s.topics.slice()}));
+ snExtra.forEach(x=>{
+  let sub=base.find(b=>b.name===x.subject);
+  if(!sub){sub={name:x.subject,icon:'📌',topics:[]};base.push(sub)}
+  if(!sub.topics.includes(x.topic))sub.topics.push(x.topic);
+ });
+ return base;
+}
+function snKey(subject,topic){return snClass.standard+'|'+subject+'|'+topic}
+function renderClass(){
+ $('lc-medium').value=snClass.medium;$('lc-standard').value=snClass.standard;$('lc-board').value=snClass.board;
+ $('lc-saved').textContent='✅ '+snStdLabel(snClass.standard)+' · '+snClass.medium+' medium · '+snClass.board+' — lessons and video voice will use '+snClass.medium+'.';
+ const subs=snAllSubjects();
+ $('lc-syllabus-subject').innerHTML=subs.map(s=>`<option>${esc(s.name)}</option>`).join('');
+ let total=0,done=0;
+ $('lc-subjects').innerHTML=subs.map(s=>`
+  <div class="card subj-card"><div class="big-ic">${s.icon}</div><h3>${esc(s.name)}</h3>
+   <p>${s.topics.length} topics to learn in ${esc(snStdLabel(snClass.standard))}</p>
+   <div class="topics">${s.topics.map(t=>{total++;const d=!!snDone[snKey(s.name,t)];if(d)done++;return `
+    <div class="topic-row ${d?'done':''}">
+     <button class="check" title="Mark done" onclick="toggleLearnDone('${esc(s.name).replace(/'/g,"\\'")}','${esc(t).replace(/'/g,"\\'")}')">${d?'✓':''}</button>
+     <span>${esc(t)}</span>
+     <button class="learn-btn" onclick="openLesson('${esc(s.name).replace(/'/g,"\\'")}','${esc(t).replace(/'/g,"\\'")}')">▶ Learn</button>
+    </div>`}).join('')}</div>
+  </div>`).join('');
+ const pct=total?Math.round(done/total*100):0;
+ $('lc-pct').textContent=pct+'% ('+done+'/'+total+' topics)';
+ $('lc-bar').style.width=pct+'%';
+}
+function saveClass(){
+ snClass={medium:$('lc-medium').value,standard:$('lc-standard').value,board:$('lc-board').value};
+ localStorage.setItem('sm_class',JSON.stringify(snClass));
+ renderClass();toast('🎓 Class saved — '+snStdLabel(snClass.standard)+', '+snClass.medium+' medium');
+}
+function toggleLearnDone(subject,topic){
+ const k=snKey(subject,topic);snDone[k]=!snDone[k];
+ localStorage.setItem('sm_learn_done',JSON.stringify(snDone));renderClass();
+}
+function snParseTopics(text){
+ return text.split(/[\n;]+/).map(l=>l.replace(/^\s*(chapter|unit|lesson)?\s*\d+\s*[\.\-:)]\s*/i,'').trim())
+  .filter(l=>l.length>2&&l.length<120).slice(0,60);
+}
+function snAddTopics(subject,list){
+ let added=0;
+ list.forEach(topic=>{
+  if(!snExtra.some(x=>x.subject===subject&&x.topic===topic)){snExtra.push({subject,topic});added++}
+  if(!topics.some(t=>t.name===subject+' — '+topic))topics.push({id:Date.now()+added,name:subject+' — '+topic,done:false});
+ });
+ localStorage.setItem('sm_syllabus_topics',JSON.stringify(snExtra));
+ saveTopics();renderClass();
+ return added;
+}
+function addSyllabusTopics(){
+ const list=snParseTopics($('lc-syllabus-text').value);
+ if(!list.length)return toast('Paste at least one syllabus topic first');
+ const n=snAddTopics($('lc-syllabus-subject').value,list);
+ $('lc-syllabus-text').value='';
+ toast('✅ '+n+' syllabus topics added to your subjects');
+}
+function uploadSyllabus(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const msg=$('lc-file-msg');
+ if(/\.txt$|\.md$/i.test(f.name)||f.type.indexOf('text')===0){
+  const r=new FileReader();
+  r.onload=()=>{const list=snParseTopics(String(r.result||''));
+   if(list.length){const n=snAddTopics($('lc-syllabus-subject').value,list);
+    msg.innerHTML='✅ <b>'+esc(f.name)+'</b> uploaded — '+n+' topics added below and to your Syllabus Tracker.';toast('✅ Syllabus uploaded — '+n+' topics added')}
+   else msg.textContent='File received, but no topics found inside. Paste the topics in the box and tap “Add these topics”.'};
+  r.readAsText(f);
+ }else{
+  localStorage.setItem('sm_syllabus_file',f.name);
+  msg.innerHTML='✅ <b>'+esc(f.name)+'</b> received and saved as your syllabus file. For PDF / photo, also paste the topic names in the box beside it — then every topic becomes a step-by-step lesson below.';
+  toast('✅ Syllabus file received');
+ }
+ input.value='';
+}
+/* step-by-step lesson, easy words, story mode for History */
+let snLesson=null;
+function snIsHistory(subject,topic){return /history|social|civics|freedom|kingdom|empire|civilisation|civilization/i.test(subject+' '+topic)}
+function snSteps(subject,topic){
+ const med=snClass.medium,std=snStdLabel(snClass.standard),hist=snIsHistory(subject,topic);
+ const intro={
+  English:'Today we learn “'+topic+'” in '+subject+'. Do not worry — we will go slowly, one small step at a time.',
+  Tamil:'இன்று '+subject+' பாடத்தில் “'+topic+'” கற்றுக்கொள்வோம். கவலை வேண்டாம் — மெதுவாக, ஒவ்வொரு படியாகப் படிப்போம்.',
+  Hindi:'आज हम '+subject+' में “'+topic+'” सीखेंगे। चिंता मत करो — हम धीरे-धीरे, एक-एक कदम करके सीखेंगे।'}[med]
+  ||'Today we learn “'+topic+'” in '+subject+'. Do not worry — we will go slowly, one small step at a time.';
+ const steps=[
+  {t:'Understand the idea',icon:'💡',p:intro+' First ask: what is this topic about, and why do we learn it in '+std+'? Read the chapter name and the first paragraph of your textbook slowly.'},
+  {t:hist?'Learn it like a story':'See a simple example',icon:hist?'📜':'🧩',p:hist
+    ?'History is a story. Find: (1) When did it happen? (2) Who were the people? (3) What happened first, next, and last? (4) Why did it happen, and what changed after it? Say the story aloud in your own words — that is how you will remember it in the exam.'
+    :'Find one easy example from daily life for “'+topic+'”. Say the example aloud. If you can explain it to a friend in simple words, you have understood it.'},
+  {t:'Learn the key words',icon:'🔑',p:'Write 5 important words from this topic in your notebook. For each word write one short meaning line. These key words are what examiners look for.'},
+  {t:'Practise questions',icon:'✍️',p:'Answer these aloud, then write them: (1) What is '+topic+'? (2) Write 3 important points about it. (3) Give one example. (4) Why is it important?'},
+  {t:'Revise and finish',icon:'🏆',p:'Close the book and say the whole topic in 5 lines from memory. Then make flashcards and a quiz from your notes below, and tick this topic as done. Well done!'}];
+ return {intro,steps,hist};
+}
+function openLesson(subject,topic){
+ const L=snSteps(subject,topic);
+ snLesson={subject,topic,steps:L.steps,hist:L.hist};
+ const timeline=L.hist?`<div class="card" style="margin-bottom:16px"><h3>📜 Story timeline — fill it as you read</h3>
+  <div class="timeline">
+   <div><b>Beginning</b><p>When and where did it start? Who were the people?</p></div>
+   <div><b>Middle</b><p>What happened? What problems came?</p></div>
+   <div><b>Turning point</b><p>What big event changed everything?</p></div>
+   <div><b>End &amp; result</b><p>How did it end? What changed for the people after it?</p></div>
+  </div></div>`:'';
+ $('lc-lesson').innerHTML=`
+  <div class="sticky s-yellow" style="transform:rotate(-.5deg);margin-bottom:20px">
+   <h3>📚 ${esc(subject)} — ${esc(topic)}</h3>
+   <p>${esc(snStdLabel(snClass.standard))} · ${esc(snClass.medium)} medium · ${esc(snClass.board)}<br>${esc(L.intro)}</p>
+  </div>
+  ${L.steps.map((st,i)=>`<div class="step"><div class="n">${i+1}</div><div><h4>${st.icon} Step ${i+1} — ${esc(st.t)}</h4><p>${esc(st.p)}</p></div></div>`).join('')}
+  ${timeline}
+  <div class="card">
+   <h3>🎬 Video lesson — watch &amp; listen</h3>
+   <p style="margin-bottom:14px">StudyNest creates an easy animated video for this topic with voice in <b>${esc(snClass.medium)}</b>. Press play and learn like watching a story. You can also download the video file.</p>
+   <canvas id="lesson-video" width="960" height="540"></canvas>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn" id="lv-play" onclick="playLessonVideo()">▶ Play video lesson</button>
+    <button class="btn soft" onclick="stopLessonVideo()">⏹ Stop</button>
+    <button class="btn leaf" onclick="downloadLessonVideo()">⬇ Download video</button>
+   </div>
+   <p id="lv-status" style="margin-top:12px;font-size:13.5px;color:#6d5a46"></p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+    <button class="btn soft" onclick="lessonToNotes()">🃏 Make flashcards &amp; quiz</button>
+    <button class="btn soft" onclick="go('focus')">🍅 Focus timer</button>
+    <button class="btn leaf" onclick="toggleLearnDone('${esc(subject).replace(/'/g,"\\'")}','${esc(topic).replace(/'/g,"\\'")}');toast('✅ Topic marked done — great work!')">✅ I finished this topic</button>
+   </div>
+  </div>`;
+ drawLessonScene(0);
+ $('lc-lesson').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function lessonToNotes(){
+ if(!snLesson)return;
+ $('n-title').value=snLesson.subject+' — '+snLesson.topic;
+ $('n-text').value=snLesson.steps.map(st=>st.t+' is an important part of '+snLesson.topic+'. '+st.p).join(' ');
+ go('notes');analyse();
+}
+/* animated video lesson: canvas scenes + voice in the student's medium */
+let lvTimer=null,lvScene=0,lvPlaying=false;
+function lvScenes(){
+ if(!snLesson)return[];
+ const scenes=[{icon:'📚',title:snLesson.topic,body:snLesson.subject+' · '+snStdLabel(snClass.standard)+' · '+snClass.medium+' medium'}];
+ snLesson.steps.forEach((st,i)=>scenes.push({icon:st.icon,title:'Step '+(i+1)+' — '+st.t,body:st.p}));
+ scenes.push({icon:'🏆',title:'Well done!',body:'Now say the topic in 5 lines from memory, practise the questions, and tick it as done.'});
+ return scenes;
+}
+function lvWrap(ctx,text,x,y,maxW,lh,maxLines){
+ const words=text.split(/\s+/);let line='',lines=0;
+ for(const w of words){
+  const test=line?line+' '+w:w;
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;if(++lines>=maxLines)return y}
+  else line=test;
+ }
+ if(line&&lines<maxLines)ctx.fillText(line,x,y);
+ return y+lh;
+}
+function drawLessonScene(i){
+ const cv=$('lesson-video');if(!cv||!snLesson)return;
+ const scenes=lvScenes(),sc=scenes[Math.min(i,scenes.length-1)],ctx=cv.getContext('2d');
+ const g=ctx.createLinearGradient(0,0,960,540);g.addColorStop(0,'#3b2f23');g.addColorStop(1,'#c65d21');
+ ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+ ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.arc(850,80,150,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(90,480,120,0,7);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#fff';
+ ctx.font='92px serif';ctx.fillText(sc.icon,480,150);
+ ctx.font='800 44px Georgia,serif';
+ lvWrap(ctx,sc.title,480,225,820,52,2);
+ ctx.font='400 27px system-ui,sans-serif';ctx.fillStyle='#ffe9d2';
+ lvWrap(ctx,sc.body,480,345,800,38,4);
+ ctx.font='700 20px system-ui,sans-serif';ctx.fillStyle='#fff';
+ ctx.fillText('StudyNest · Product of Tech Career Studio    '+(i+1)+' / '+scenes.length,480,505);
+ ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(80,520,800,7);
+ ctx.fillStyle='#e9b44c';ctx.fillRect(80,520,800*(i+1)/scenes.length,7);
+}
+function lvSpeak(text){
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=SN_LANG[snClass.medium]||'en-IN';u.rate=.92;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function playLessonVideo(){
+ if(!snLesson)return toast('Pick a topic first');
+ stopLessonVideo();lvPlaying=true;lvScene=0;
+ const scenes=lvScenes();
+ $('lv-status').textContent='▶ Playing video lesson in '+snClass.medium+'… listen and watch each step.';
+ const next=()=>{
+  if(!lvPlaying)return;
+  if(lvScene>=scenes.length){stopLessonVideo();$('lv-status').textContent='🏆 Video finished. Now practise the questions in Step 4.';return}
+  drawLessonScene(lvScene);
+  const sc=scenes[lvScene];
+  lvSpeak(sc.title+'. '+sc.body);
+  lvScene++;
+  lvTimer=setTimeout(next,6500);
+ };
+ next();
+}
+function stopLessonVideo(){
+ lvPlaying=false;clearTimeout(lvTimer);
+ try{speechSynthesis.cancel()}catch(e){}
+}
+function downloadLessonVideo(){
+ if(!snLesson)return toast('Pick a topic first');
+ const cv=$('lesson-video');
+ if(!cv.captureStream||typeof MediaRecorder==='undefined')
+  return toast('Video download is not supported in this browser — press Play and watch here');
+ const scenes=lvScenes(),chunks=[];
+ let rec;
+ try{rec=new MediaRecorder(cv.captureStream(30),{mimeType:'video/webm'})}
+ catch(e){try{rec=new MediaRecorder(cv.captureStream(30))}catch(e2){return toast('Video download is not supported in this browser')}}
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+  a.download='StudyNest-'+snLesson.topic.replace(/[^\w]+/g,'-')+'.webm';a.click();
+  $('lv-status').textContent='✅ Video downloaded. Voice plays inside StudyNest; the downloaded file is the animated lesson.';
+ };
+ $('lv-status').textContent='🎬 Creating your video… please wait, do not close this page.';
+ rec.start();let i=0;drawLessonScene(0);
+ const iv=setInterval(()=>{i++;if(i>=scenes.length){clearInterval(iv);setTimeout(()=>rec.stop(),600)}else drawLessonScene(i)},2200);
+}
+renderClass();
+
 /* checkout FamPay — exact amount + UTR only, never fake-unlock */
 let pay={};
 function openCheckout(item,base){
  const cu=currentUser();
- if(!cu||cu.guest){openAuth();toast('Login panni plan vaangunga');return}
+ if(!cu||cu.guest){openAuth();toast('Please log in first, then choose your plan');return}
  const paise=base*100+Math.floor(Math.random()*90)+10;
  const amt=(paise/100).toFixed(2);
  const order='SM'+Date.now().toString(36).toUpperCase();
