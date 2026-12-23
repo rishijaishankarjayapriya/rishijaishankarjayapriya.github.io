@@ -556,7 +556,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am Virelion AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix5').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix6').catch(()=>{});
 
 /* Virelion AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -1704,4 +1704,227 @@ setInterval(tick,900);setTimeout(tick,250);tick();
 })();
 </script>
 <!-- /virelion-azfix5 -->
+
+<!-- virelion-azfix6 -->
+<style id="virelion-azfix6-css">
+/* Drawer: inside the 520px phone frame, X always visible/tappable when open.
+   Root cause of clipped X: #tcs-profile-menu>button{width:100%} beat #tcs-pm-close{width:34px}. */
+#tcs-profile-menu{top:0!important;bottom:0!important;height:100dvh!important;max-height:100dvh!important;
+ left:max(0px,calc(50% - 260px))!important;right:auto!important;width:min(320px,86vw)!important;
+ box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+ padding:calc(64px + env(safe-area-inset-top,0px)) 18px 24px!important;
+ transform:translateX(-115%)!important;visibility:hidden!important;pointer-events:none!important;z-index:2147482001!important}
+#tcs-profile-menu.open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+#tcs-drawer-backdrop{z-index:2147482000!important}
+#tcs-profile-menu>#tcs-pm-close{position:sticky!important;top:calc(12px + env(safe-area-inset-top,0px))!important;
+ float:right!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+ height:44px!important;min-height:44px!important;padding:0!important;margin:-52px 0 8px auto!important;
+ display:grid!important;place-items:center!important;border:2px solid #c9963c!important;border-top:2px solid #c9963c!important;
+ border-radius:50%!important;background:#fff7df!important;color:#3d1226!important;
+ font-size:20px!important;font-weight:900!important;line-height:1!important;text-align:center!important;
+ cursor:pointer!important;z-index:20!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{padding-right:56px!important;box-sizing:border-box}
+body.az6-student #pbStaff,body.az6-student #pbCeo,body.az6-student #tcs-pm-staff{display:none!important}
+</style>
+<script id="virelion-azfix6-js">
+(function(){
+function $(id){return document.getElementById(id)}
+var CEO={'rishijaishankarjayapriya@gmail.com':1,'vireliontechnologies@gmail.com':1,'rishuapp.official@gmail.com':1,'rishijayapriya@gmail.com':1};
+var STAFF={'gobikakt24@gmail.com':'Gobika K'};
+var EXPLICIT_KEY='tcs-portal-explicit-v1';
+function profile(){try{if(window.tcsUser&&window.tcsUser.email)return window.tcsUser}catch(e){}
+ try{var pr=JSON.parse(localStorage.getItem('tcs_profile_tcsapp')||'null');if(pr&&pr.email)return pr}catch(e){}
+ try{var ss=JSON.parse(localStorage.getItem('tcs-session')||'null');if(ss&&ss.email)return ss}catch(e){}
+ return{}}
+function email(){return String(profile().email||'').toLowerCase()}
+function portal(){try{return JSON.parse(localStorage.getItem('tcs-portal')||'{}')}catch(e){return{}}}
+function loggedIn(){var g=$('tcs-auth-gate');return (!g||g.hidden)&&!!email()}
+/* Explicit = entered through Staff Entry on the LOGIN page only.
+   Google login is the student route — even a CEO/staff email stays Student,
+   so no Staff/CEO page, tab, text or ID download appears inside the app. */
+function explicitPortal(){
+ if(window.__tcsStaffDirect)return true;
+ try{if(localStorage.getItem(EXPLICIT_KEY)!=='1')return false}catch(e){return false}
+ var po=portal(),em=email();
+ return !!((po.mode==='staff'||po.mode==='ceo')&&po.who&&em&&(po.account===em||po.email===em));}
+function isStudent(){return loggedIn()&&!explicitPortal()}
+function setStudentPortal(){
+ try{localStorage.setItem('tcs-portal',JSON.stringify({mode:'student',who:'',email:''}));
+     localStorage.removeItem(EXPLICIT_KEY)}catch(e){}}
+function toast6(t){if(window.toast)toast(t)}
+/* --- entry gates: nothing inside the app can elevate a student --- */
+if(window.portalMode&&!window.portalMode.__az6){var opm=window.portalMode;
+ window.portalMode=function(m){
+  if(m!=='student'&&!explicitPortal()){setStudentPortal();var r=opm.call(this,'student');enforce();return r}
+  var r2=opm.apply(this,arguments);enforce();return r2};
+ window.portalMode.__az6=1}
+if(window.__tcsStaffPortalSet&&!window.__tcsStaffPortalSet.__az6){var osps=window.__tcsStaffPortalSet;
+ window.__tcsStaffPortalSet=function(nm,em){
+  em=String(em||'').toLowerCase();
+  if(!window.__tcsStaffDirect){setStudentPortal();enforce();return}
+  try{localStorage.setItem(EXPLICIT_KEY,'1')}catch(e){}
+  if(CEO[em]){ /* Rishi entering via login-page Staff Entry = CEO */
+   try{localStorage.setItem('tcs-portal',JSON.stringify({mode:'ceo',who:'Rishi',email:em,account:em}))}catch(e){}
+   if(window.renderPortal)window.renderPortal();enforce();return}
+  var r=osps.apply(this,arguments);enforce();return r};
+ window.__tcsStaffPortalSet.__az6=1}
+if(window.staffEnter&&!window.staffEnter.__az6){var ose=window.staffEnter;
+ window.staffEnter=function(){if(isStudent()){enforce();return false}return ose.apply(this,arguments)};
+ window.staffEnter.__az6=1}
+if(window.portalExit&&!window.portalExit.__az6){var ope=window.portalExit;
+ window.portalExit=function(){window.__tcsStaffDirect=false;setStudentPortal();
+  var r=ope.apply(this,arguments);enforce();return r};
+ window.portalExit.__az6=1}
+if(window.downloadPersonId&&!window.downloadPersonId.__az6){var od=window.downloadPersonId;
+ window.downloadPersonId=function(i){
+  if(isStudent())return toast6('🔒 This ID card is private');
+  var po=portal();
+  if(i===0&&po.mode!=='ceo')return toast6('🔒 CEO ID card is private');
+  if(i>0&&po.mode!=='staff')return toast6('🔒 Staff ID cards are private');
+  return od.apply(this,arguments)};
+ window.downloadPersonId.__az6=1}
+var logoutBtn=$('tcs-pm-logout');
+if(logoutBtn&&!logoutBtn.__az6){logoutBtn.__az6=1;
+ logoutBtn.addEventListener('click',function(){window.__tcsStaffDirect=false;setStudentPortal()},true)}
+/* --- drawer X visible + never auto-open/stuck --- */
+var userOpenedAt=0;
+['tcs-hamburger','tcs-profile-btn'].forEach(function(id){var b=$(id);
+ if(b&&!b.__az6){b.__az6=1;b.addEventListener('click',function(){userOpenedAt=Date.now()},true)}});
+function closeDrawer6(){var m=$('tcs-profile-menu');if(m)m.classList.remove('open');
+ var b=$('tcs-drawer-backdrop');if(b)b.classList.remove('open');
+ var d=$('drawerWrap');if(d)d.classList.remove('open');
+ var pb=$('tcs-profile-btn');if(pb)pb.setAttribute('aria-expanded','false')}
+function wireDrawer6(){
+ var c=$('tcs-pm-close');
+ if(c){c.textContent='✕';c.setAttribute('aria-label','Close menu');
+  if(!c.__az6){c.__az6=1;c.onclick=function(e){e.stopPropagation();closeDrawer6()}}}
+ var bd=$('tcs-drawer-backdrop');
+ if(bd&&!bd.__az6){bd.__az6=1;bd.onclick=closeDrawer6}
+ var m=$('tcs-profile-menu');
+ if(bd&&(!m||!m.classList.contains('open')))bd.classList.remove('open');
+ if(!loggedIn())closeDrawer6();}
+document.addEventListener('tcs-login',function(){
+ /* Google/student login: demote any auto CEO/staff identity, close drawer */
+ if(!window.__tcsStaffDirect){setStudentPortal();closeDrawer6();
+  setTimeout(function(){if(Date.now()-userOpenedAt>900)closeDrawer6()},650)}
+ setTimeout(enforce,80);setTimeout(enforce,500);setTimeout(enforce,1600)});
+/* --- student view: remove entry page/tab/text/IDs (Team CEO title kept) --- */
+function removeNode(el){if(el&&el.parentNode)el.parentNode.removeChild(el)}
+function enforceStudent(){
+ document.body.classList.add('az6-student');
+ setStudentPortal();
+ var pm=$('tcs-pm-staff');removeNode(pm);
+ ['pbStaff','pbCeo'].forEach(function(id){removeNode($(id))});
+ var pb=$('pbStudent');
+ var card=pb?(pb.closest('.card')||pb.parentNode):null;
+ if(card)removeNode(card); /* whole Entry Portal card gone */
+ removeNode($('updatePost'));
+ var ceo=$('ceoIdWrap');if(ceo)removeNode(ceo.closest('.card')||ceo);
+ var st=$('staffIdWrap');if(st)removeNode(st.closest('.card')||st);
+ removeNode($('myStaffId'));
+ removeNode($('adminCard'));
+ document.querySelectorAll('button').forEach(function(b){
+  var oc=b.getAttribute('onclick')||'';
+  if(/downloadPersonId/.test(oc))removeNode(b)});
+ var rb=$('roleBtn');if(rb)rb.textContent='Student';
+ var sec=$('idcards');
+ if(sec){var h=sec.querySelector('h1');if(h)h.textContent='My ID Card';
+  var intro=sec.querySelector('p.muted');
+  if(intro)intro.textContent='Your student ID card is created automatically from your login. Add your photo to download it.'}
+ document.querySelectorAll('[data-idcards-item],[data-idcards-tile],#tcs-drawer-nav button,.drawer .mitem').forEach(function(b){
+  if(/Staff|CEO|Entry/.test(b.textContent)){
+   if(b.hasAttribute('data-idcards-tile'))b.innerHTML='<span style="font-size:1.5rem">🪪</span><br><b>My ID Card</b>';
+   else b.textContent='🪪 My ID Card'}});
+ /* any leftover staff-entry text in the ID section only (Team/Certificate wording untouched) */
+ if(sec)sec.querySelectorAll('h1,h2,h3,p,label,button,small').forEach(function(n){
+  if(n.children.length===0&&/Entry Portal|Staff Entry|CEO ID|Staff ID|Staff sign|CEO needs/i.test(n.textContent))
+   removeNode(n.closest('.card')||n)});}
+function enforceExplicit(){
+ document.body.classList.remove('az6-student');
+ var po=portal(),em=email();
+ var ceo=$('ceoIdWrap');
+ if(ceo){var cc=ceo.closest('.card')||ceo;var showCeo=po.mode==='ceo';
+  cc.style.display=showCeo?'':'none';ceo.style.display=showCeo?'':'none'}
+ var st=$('staffIdWrap');
+ if(st){var sc=st.closest('.card')||st;var showStaff=po.mode==='staff'&&!!po.who;
+  sc.style.display=showStaff?'':'none';st.style.display=showStaff?'':'none';
+  if(showStaff)st.querySelectorAll('.idCard').forEach(function(c){
+   var mine=c.textContent.indexOf(po.who)>-1;c.style.display=mine?'':'none';
+   var btn=c.nextElementSibling;if(btn&&btn.tagName==='BUTTON')btn.style.display=mine?'':'none'})}
+ var rb=$('roleBtn');
+ if(rb)rb.textContent=po.mode==='ceo'?'👑 CEO':po.mode==='staff'?'🧑‍🏫 Staff':'Student';}
+/* --- certificate undefined/purge purge (data + visible) --- */
+function badText(v){return v==null||/^(undefined|null|nan|—|-)?$/i.test(String(v).trim())||
+ /undefined|sample|demo|purge/i.test(String(v))}
+function purgeCerts6(){
+ var changed=false;
+ try{
+  if(typeof S!=='undefined'&&S.certs&&typeof S.certs==='object'){
+   Object.keys(S.certs).forEach(function(k){var c=S.certs[k];
+    if(!c||typeof c!=='object'||badText(k)||badText(c.name)||badText(c.course)){
+     delete S.certs[k];changed=true;return}
+    ['purgeV2','samplePurgeV2','sample','demo'].forEach(function(f){
+     if(f in c){delete c[f];changed=true}});
+    var d=c.date?new Date(String(c.date).length<=10?c.date+'T00:00:00':c.date):null;
+    if(!d||isNaN(d)){delete S.certs[k];changed=true;return}
+    if(!c.id){c.id=k;changed=true}
+    if(['locked','requested','granted'].indexOf(c.status)<0){c.status='locked';changed=true}
+    if(c.requestedAt&&isNaN(new Date(c.requestedAt))){delete c.requestedAt;changed=true}
+    if(c.grantedAt&&isNaN(new Date(c.grantedAt))){delete c.grantedAt;changed=true}});
+   if('purgeV2' in S){delete S.purgeV2;changed=true}
+   if(changed&&window.save)save();
+  }
+ }catch(e){}
+ if(changed){
+  var wrap=$('certWrap'),box=$('certBox'),status=$('certStatus');
+  var badVisible=(box&&/undefined|NaN|purge|Invalid Date/i.test(box.textContent))||
+                 (status&&/undefined|NaN|purge|Invalid Date/i.test(status.textContent));
+  if(badVisible){if(wrap)wrap.classList.add('hidden');
+   if(box)box.innerHTML='';if(status)status.innerHTML=''}
+  try{if(window.renderCertAccess)renderCertAccess()}catch(e){}
+  try{if(window.renderAnalytics)renderAnalytics()}catch(e){}}
+ /* visible scrub: remove bad rows, clean bad leaf text */
+ document.querySelectorAll('#certify,#myCerts,#certStatus,#certBox,#certAdmin').forEach(function(root){
+  root.querySelectorAll('*').forEach(function(n){
+   if(n.children.length===0&&/undefined|NaN|samplePurge|purgeV2|Invalid Date/i.test(n.textContent)){
+    var row=n.closest('.row');
+    if(row&&(root.id==='myCerts'||root.id==='certAdmin')){removeNode(row);return}
+    n.textContent=n.textContent.replace(/undefined/gi,'—').replace(/NaN/g,'0')
+     .replace(/samplePurge\w*/gi,'').replace(/purgeV2/gi,'').replace(/Invalid Date/gi,'—')
+     .replace(/\s{2,}/g,' ').trim();}})});}
+function fixCertDate(){
+ var el=$('certDate');if(!el)return;
+ var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ el.max=today;
+ if(!el.value)el.value=today;
+ else if(!el.dataset.az6){el.dataset.az6='1';
+  var utc=new Date().toISOString().slice(0,10);
+  if(el.value===utc&&utc!==today)el.value=today;}}
+/* --- ID preview shows logged-in student, not "Please log in" --- */
+function hashN(str){var h=5381;for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h}
+function fixIdPreview(){
+ if(!loggedIn())return;
+ var u=profile(),name=u.name||'',em=email();
+ if(!name||/please log in/i.test(name))name=em?em.split('@')[0]:'Student';
+ var idName=$('idName');if(idName)idName.textContent=name;
+ var course='';
+ try{if(typeof S!=='undefined'&&S.myId&&S.myId.course)course=S.myId.course}catch(e){}
+ if(!course){var sel=$('myIdCourse');if(sel&&sel.value)course=sel.value}
+ if(!course){var dc=$('dashCourse');if(dc&&dc.textContent.trim())course=dc.textContent.trim()}
+ var idCourse=$('idCourse');if(idCourse&&course)idCourse.textContent=course;
+ var cn=$('certName');if(cn&&!cn.value)cn.value=name;
+ /* consistent student ID number in preview */
+ var idNo='VIR-STU-2026-'+String(1000+(hashN((em||name).toLowerCase())%9000));
+ document.querySelectorAll('#certify .idcard p.small').forEach(function(n){
+  if(/VIR-STU-/.test(n.textContent))
+   n.innerHTML=n.innerHTML.replace(/VIR-STU-[A-Z0-9-]+/,idNo)});}
+function enforce(){
+ wireDrawer6();
+ if(isStudent())enforceStudent();
+ else if(loggedIn()&&explicitPortal())enforceExplicit();
+ purgeCerts6();fixCertDate();fixIdPreview();}
+setInterval(enforce,700);setTimeout(enforce,200);setTimeout(enforce,1200);enforce();
+})();
+</script>
+<!-- /virelion-azfix6 -->
 </body></html>
