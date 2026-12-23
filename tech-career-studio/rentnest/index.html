@@ -106,7 +106,20 @@ try{
 }catch(e){}
 })();
 </script>
-</head><body>
+</head><body><!-- TCS-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#38bdf833,transparent 65%),linear-gradient(165deg,#1e293b,#1e293b 55%,#38bdf855 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="RentNest logo"><h1>RentNest</h1><p>Homes · Visits · Leads</p><div class="bar"><i></i></div><small>PRODUCT OF TECH CAREER STUDIO</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header><div class="wrap nav"><a class="logo" href="../" style="text-decoration:none"><span class="mark">P</span><span>RentNest<small>Tech Career Studio</small></span></a>
 <nav><a href="#listings">Listings</a><a href="#add">Add Property</a><a href="#tools">EMI & Receipt</a><a href="#leads">Leads</a><a href="#pricing">Pricing</a></nav>
 </div></header>

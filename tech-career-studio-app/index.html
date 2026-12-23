@@ -168,7 +168,20 @@ try{
 }catch(e){}
 })();
 </script>
-</head><body><main class="app">
+</head><body><!-- TCS-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#e7c46a33,transparent 65%),linear-gradient(165deg,#2b0a14,#2b0a14 55%,#e7c46a55 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e7c46a,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="Tech Career Studio logo"><h1>Tech Career Studio</h1><p>Learn. Build. Launch.</p><div class="bar"><i></i></div><small>PRODUCT OF TECH CAREER STUDIO</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END --><main class="app">
 <header><div class="brand"><div class="logo">TCS</div><div><b>Tech Career Studio</b><br><small>Salem · Online + Offline</small></div></div><button class="pill" id="roleBtn" onclick="go('idcards')">Student</button></header>
 
 <section id="home" class="view on">
@@ -520,7 +533,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am TCS AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal19').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal20').catch(()=>{});
 
 /* TCS AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';

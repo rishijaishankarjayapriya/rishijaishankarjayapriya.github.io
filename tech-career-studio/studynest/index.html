@@ -167,7 +167,20 @@ try{
 })();
 </script>
 </head>
-<body>
+<body><!-- TCS-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#f59e0b33,transparent 65%),linear-gradient(165deg,#3b2f1e,#3b2f1e 55%,#f59e0b55 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="StudyNest logo"><h1>StudyNest</h1><p>Notes · Flashcards · Focus</p><div class="bar"><i></i></div><small>PRODUCT OF TECH CAREER STUDIO</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header>
  <div class="hwrap">
   <a class="logo" href="#" onclick="go('home');return false"><span class="logo-mark">📚</span><span><b>StudyNest</b><small>Tech Career Studio · Salem</small></span></a>

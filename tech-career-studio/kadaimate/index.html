@@ -267,12 +267,12 @@ input,select,textarea{background:#fff;color:var(--ink)}
 body{background:#eef4ee}
 .wrap{max-width:1180px;padding:16px 16px 120px}
 .top-in{max-width:1180px}
-#splash{position:fixed;inset:0;z-index:300;animation:splashOut .35s ease .6s forwards;background:linear-gradient(160deg,#063d28,#0b7a4b 60%,#d99a2b 150%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
+#splash{position:fixed;inset:0;z-index:300;animation:splashOut .4s ease 1.5s forwards;background:linear-gradient(160deg,#063d28,#0b7a4b 60%,#d99a2b 150%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 #splash .slogo{width:96px;height:96px;margin:auto;border-radius:28px;background:#ffffff22;border:2px solid #ffd98a;display:grid;place-items:center;font-size:52px;animation:floaty 1.6s ease-in-out infinite}
 #splash h1{margin:18px 0 6px;font-size:2.4rem;letter-spacing:-.03em}#splash p{color:#dff3e4;margin:0}
-#splash .bar{width:150px;height:6px;background:#ffffff33;border-radius:99px;margin:24px auto 0;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:#ffd98a;border-radius:99px;animation:sload .5s ease forwards}
+#splash .bar{width:150px;height:6px;background:#ffffff33;border-radius:99px;margin:24px auto 0;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:#ffd98a;border-radius:99px;animation:sload 1.35s ease forwards}
 @keyframes sload{to{width:100%}}
 .app-home{margin-bottom:16px}
 .greet{background:linear-gradient(135deg,#063d28,#0b7a4b 65%,#18b85c);color:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
@@ -451,7 +451,7 @@ try{
 
 <main class="wrap">
 
-<div id="splash" aria-hidden="true"><div><div class="slogo">🛒</div><h1>KadaiMate AI</h1><p>Unga kadai, ippo smart kadai.</p><div class="bar"><i></i></div></div></div><script>setTimeout(function(){var x=document.getElementById("splash");if(x)x.classList.add("hide")},450);</script>
+<div id="splash" aria-hidden="true"><div><img class="slogo" src="icon.svg" alt="KadaiMate AI logo" style="object-fit:cover"><h1>KadaiMate AI</h1><p>Unga kadai, ippo smart kadai.</p><div class="bar"><i></i></div></div></div><script>setTimeout(function(){var x=document.getElementById("splash");if(x)x.classList.add("hide")},1500);</script>
 <section class="app-home" id="appHome">
  <div class="greet"><small>Vanakkam 👋 · KadaiMate App</small><h1>Innaiki unga kadaikku enna venum?</h1><p>Order, bill, udhaar, stock, profit — customer thevai first, ellame clear-aa inga irukku.</p></div>
  <div id="ownShopCard" style="background:#fff8ea;border:2px solid #e8a33d;border-radius:18px;padding:16px;margin:14px 0;color:#3a2a05">
@@ -2042,7 +2042,7 @@ function installPWA(){
   else toast("Play Store-la KadaiMate install pannunga");
 }
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=auth15").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=auth16").catch(()=>{});
 }
 
 
@@ -2420,7 +2420,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
  const _hash=(location.hash||"").replace("#","");
  if(["access","pricing","download","faq","features","tour"].includes(_hash)){go("landing");setTimeout(()=>document.getElementById(_hash)?.scrollIntoView({behavior:"smooth"}),80)}
  else if(labels[_hash]&&_hash!=="landing")go(_hash);
- setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),500);
+ setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),1500);
 })();
 </script>
 <script>
