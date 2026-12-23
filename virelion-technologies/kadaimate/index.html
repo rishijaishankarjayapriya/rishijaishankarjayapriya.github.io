@@ -886,6 +886,76 @@ function reportWhatsAppHref(){
   const n=reportWhatsAppNumber();if(!n)return null;
   return "https://wa.me/"+n+"?text="+encodeURIComponent(dailyReportText());
 }
+
+/* ---- PDF report (zero-cost, generated on device, no library) ---- */
+function pdfEsc(t){return String(t==null?"":t).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/[^\x20-\x7E]/g,"")}
+function reportPdfBlob(){
+  const low=lowStock();
+  const rs=v=>"Rs. "+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+  const lines=[];
+  const rect=(x,y,w,h,r,g,b)=>lines.push(`${r} ${g} ${b} rg ${x} ${y} ${w} ${h} re f`);
+  const text=(x,y,size,str,r,g,b,bold)=>lines.push(`BT /${bold?"F2":"F1"} ${size} Tf ${r} ${g} ${b} rg ${x} ${y} Td (${pdfEsc(str)}) Tj ET`);
+  rect(0,742,595,100,0.07,0.09,0.16);
+  rect(0,736,595,6,0.85,0.65,0.13);
+  text(42,800,11,"VIRELION TECHNOLOGIES",0.85,0.65,0.13,true);
+  text(42,772,26,"KadaiMate Daily Report",1,1,1,true);
+  text(42,752,12,(S.shop.name||"My Shop")+(S.shop.area?"  |  "+S.shop.area:""),0.85,0.88,0.95,false);
+  text(400,800,11,dateStr(Date.now()),1,1,1,true);
+  const kpis=[["Today's Sales",rs(todaySales())],["Orders",String(todayOrders().length)],["Profit (est.)",rs(todayProfit())],["Credit Outstanding",rs(totalUdhaar())]];
+  kpis.forEach((k,i)=>{const x=42+(i%2)*262,y=640-Math.floor(i/2)*92;
+    rect(x,y,250,78,0.96,0.95,0.90);rect(x,y+72,250,6,0.85,0.65,0.13);
+    text(x+18,y+48,11,k[0].toUpperCase(),0.35,0.35,0.40,true);
+    text(x+18,y+18,24,k[1],0.07,0.09,0.16,true);});
+  let y=430;
+  text(42,y,16,"Low Stock ("+low.length+" items)",0.07,0.09,0.16,true);y-=10;
+  rect(42,y,511,2,0.85,0.65,0.13);y-=28;
+  if(!low.length){text(42,y,12,"All stock levels are healthy. No reorder needed today.",0.25,0.45,0.25,false);y-=24}
+  low.slice(0,14).forEach(pr=>{text(42,y,12,"-  "+pr.name,0.15,0.15,0.18,false);
+    text(420,y,12,fmtQty(pr.stock,pr.unit)+" left",0.75,0.25,0.15,true);y-=22});
+  if(low.length>14){text(42,y,11,"...and "+(low.length-14)+" more low-stock items in the app.",0.4,0.4,0.45,false);y-=22}
+  y-=16;text(42,y,13,"Summary",0.07,0.09,0.16,true);y-=24;
+  text(42,y,12,"Sales "+rs(todaySales())+" from "+todayOrders().length+" orders. Estimated profit "+rs(todayProfit())+".",0.2,0.2,0.25,false);y-=20;
+  text(42,y,12,"Credit to collect: "+rs(totalUdhaar())+". Low-stock items: "+low.length+".",0.2,0.2,0.25,false);
+  rect(0,0,595,64,0.07,0.09,0.16);
+  text(42,38,11,"Product of Virelion Technologies",0.85,0.65,0.13,true);
+  text(42,20,10,"WhatsApp Support: +91 90470 70597  |  vireliontechnologies@gmail.com",1,1,1,false);
+  const content=lines.join("\n");
+  const objs=[
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>",
+    "<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
+  let pdf="%PDF-1.4\n";const off=[];
+  objs.forEach((o,i)=>{off.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
+  const xref=pdf.length;
+  pdf+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+  off.forEach(o=>{pdf+=String(o).padStart(10,"0")+" 00000 n \n"});
+  pdf+="trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  return new Blob([pdf],{type:"application/pdf"});
+}
+function reportPdfName(){return "KadaiMate-Report-"+new Date().toISOString().slice(0,10)+".pdf"}
+function downloadReportPdf(){
+  const a=document.createElement("a");a.href=URL.createObjectURL(reportPdfBlob());a.download=reportPdfName();
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("PDF report downloaded — attach it in WhatsApp");
+}
+async function shareReportPdf(){
+  try{
+    const file=new File([reportPdfBlob()],reportPdfName(),{type:"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"KadaiMate Daily Report",text:dailyReportText()});return;
+    }
+  }catch(e){if(e&&e.name==="AbortError")return}
+  downloadReportPdf();
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("[data-report-pdf]"))return downloadReportPdf();
+  if(e.target.closest&&e.target.closest("[data-report-pdf-share]"))return shareReportPdf();
+});
+
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-report-wa]");if(!b)return;
   const href=reportWhatsAppHref();
@@ -927,7 +997,7 @@ function renderDashboard(){
   <h2 class="sec">Shop pulse <small>— everything at a glance</small></h2>
   <div class="grid cols2">
     <div class="card"><h3>🧾 Recent orders</h3>${[...S.orders].sort((a,b)=>b.time-a.time).slice(0,5).map(orderRow).join("")||'<p class="note">No orders yet. Try an order in the WhatsApp tab!</p>'}
-      <div class="actions"><button class="btn wa small" data-goto="orders">💬 New WhatsApp order</button><button class="btn small" data-goto="reports">📈 Full report</button><button class="btn wa small" data-report-wa>📲 Send report to WhatsApp</button></div><p class="note">Report opens in WhatsApp to your own number (set in Settings) — press Send there.</p></div>
+      <div class="actions"><button class="btn wa small" data-goto="orders">💬 New WhatsApp order</button><button class="btn small" data-goto="reports">📈 Full report</button><button class="btn wa small" data-report-wa>📲 Send report to WhatsApp</button><button class="btn small gold" data-report-pdf>📄 Download PDF report</button><button class="btn small" data-report-pdf-share>📤 Share PDF report</button></div><p class="note">Report opens in WhatsApp to your own number (set in Settings) — press Send there. PDF downloads to your phone; attach it in WhatsApp.</p></div>
     <div>
       ${low.length?`<div class="alert">⚠️ <b>Stock alert:</b> ${low.map(p=>`${esc(p.name)} (${fmtQty(p.stock,p.unit)} left)`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="stock">View reorder list →</button></div></div>`:""}
       ${overdue.length?`<div class="alert red">📒 <b>Credit overdue:</b> ${overdue.map(u=>`${esc(cust(u.customerId).name)} ${inr(u.amount-u.paid)}`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="udhaar">Send polite reminder →</button></div></div>`:""}
@@ -1146,7 +1216,9 @@ function renderReports(){
       <div class="card" style="margin-top:16px"><h3>📲 Daily summary message</h3>
       <div class="msg out" style="max-width:100%">${esc(summary)}</div><p class="note">Opens WhatsApp to your own report number (Settings) — press Send there. Not automatic.</p>
       <div class="actions"><button class="btn wa small" data-report-wa>📲 Send report to WhatsApp</button>
-      <button class="btn small" id="copySummary">📋 Copy summary</button></div></div>
+      <button class="btn small gold" data-report-pdf>📄 Download PDF report</button>
+      <button class="btn small" data-report-pdf-share>📤 Share PDF report</button>
+      <button class="btn small" id="copySummary">📋 Copy summary</button></div><p class="note">PDF is generated on your phone. Share it to WhatsApp, or download and attach it there.</p></div>
     </div>
   </div>`;
   $("#copySummary").onclick=()=>{navigator.clipboard?.writeText(summary);toast("📋 Daily summary copied")};
@@ -2145,7 +2217,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=azfix3").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=azfix4").catch(()=>{});
 }
 
 
