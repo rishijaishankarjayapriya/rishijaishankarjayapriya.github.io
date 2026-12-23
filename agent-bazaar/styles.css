@@ -218,7 +218,7 @@ table.tier td:last-child,table.tier th:last-child{text-align:right}
 .bn-plus{width:40px;height:40px;margin-top:-22px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 10px 22px rgba(228,87,46,.5);border:3px solid var(--paper)}
 
 /* ---------- modal / chat ---------- */
-.modal-back{position:fixed;inset:0;background:rgba(18,51,50,.55);backdrop-filter:blur(5px);z-index:80;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
+.modal-back{position:fixed;inset:0;background:rgba(18,51,50,.55);backdrop-filter:blur(5px);z-index:2147482100;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
 @media(min-width:640px){.modal-back{align-items:center;padding:20px}}
 @keyframes fade{from{opacity:0}}
 .modal{background:var(--paper2);border:2px solid var(--ink);border-radius:28px 28px 0 0;width:100%;max-width:580px;max-height:92dvh;overflow-y:auto;padding:24px;animation:rise .24s cubic-bezier(.2,.9,.3,1.2);box-shadow:var(--shadow-lg)}
@@ -412,4 +412,12 @@ img,svg,video{max-width:100%}
   .brand-text small{display:none}
   .top-actions{grid-template-columns:minmax(0,1fr) auto auto}
   .card .tag{min-height:48px}
+}
+
+/* azfix1 phone polish */
+body{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){
+ .pill-select select{font-size:13px}
+ .hero{padding-bottom:26px}
+ .section{padding-bottom:28px}
 }

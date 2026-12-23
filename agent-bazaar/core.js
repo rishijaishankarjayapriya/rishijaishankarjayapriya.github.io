@@ -69,7 +69,7 @@
   }
 
   var PLANS = [
-    { id:'free',  name:'Free Trial', priceUSD:0, credits:49, perks:['49 trial credits','One starter agent session','Preview every agent free','Community support'] },
+    { id:'free',  name:'Free Trial', priceUSD:0, credits:49, perks:['Trial credits for new users','One starter agent session','Browse every agent free','Community support'] },
     { id:'plus',  name:'Plus',  priceUSD:19.99, credits:350, perks:['350 credits / month','About 3–7 agent sessions','All 42 agents','Priority speed'] },
     { id:'pro',   name:'Pro',   priceUSD:39.99,credits:800, perks:['800 credits / month','About 7–16 agent sessions','All agents + early access','Priority support'] }
   ];
@@ -167,7 +167,7 @@
     return agents.filter(function(a){
       if (category && category !== 'All' && a.category !== category) return false;
       if (!q) return true;
-      var hay = (a.name+' '+a.tagline+' '+a.category+' '+a.creator+' '+(a.tags||[]).join(' ')).toLowerCase();
+      var hay = (a.id+' '+a.name+' '+a.tagline+' '+(a.desc||'')+' '+a.category+' '+a.creator+' '+(a.tags||[]).join(' ')+' '+(a.prompts||[]).join(' ')).toLowerCase();
       return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
     });
   }

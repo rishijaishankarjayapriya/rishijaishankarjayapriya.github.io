@@ -1,5 +1,5 @@
-const CACHE = 'agent-bazaar-v22-virelion';
-const ASSETS = ['./?v=22','index.html?v=22','styles.css?v=22','core.js?v=22','app.js?v=22','manifest.webmanifest?v=22','icon.svg?v=22','https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg'];
+const CACHE = 'agent-bazaar-v23-azfix1';
+const ASSETS = ['./?v=azfix1','index.html?v=azfix1','styles.css?v=azfix1','core.js?v=azfix1','app.js?v=azfix1','manifest.webmanifest?v=azfix1','icon.svg?v=azfix1','https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=22'))));
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=azfix1'))));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
