@@ -123,20 +123,21 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2b1220"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
-var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+var NAMES={"Meena":1,"Rajendran":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
-"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Gentle Reminder":1,
 "(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
 "Karthik (Sample)":1,"Demo Student":1};
 var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
 "sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
 var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
 "onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
-var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+var TEXTRE=/\b(Meena|Rajendran|Selvi)\b|Priya Madam|Kumar \(Tea Stall\)|Gentle Reminder|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
 function isSample(o){
  if(!o||typeof o!=="object")return false;
  if(o.sample===true||o.demo===true||o.isSample===true)return true;
  if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/^(Meena|Rajendran|Selvi)\b/.test(o.name))return true;
  if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
  if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
  if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
@@ -684,7 +685,7 @@ function openCheckout(planId){
   order={app:"glowbook",id:"SM"+Date.now().toString().slice(-8),item:"GlowBook "+p.name+" ("+p.per+")",paise,amount};
   const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Virelion Technologies")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
   $("coTitle").textContent="GlowBook "+p.name+" plan";
-  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the paise make it unique, do not change it.";
+  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the decimal amount makes it unique, do not change it.";
   $("coAmount").textContent="₹"+amount;
   $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
   $("coUpi").href=upi;
@@ -1350,21 +1351,21 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="tc-head"><div>🤖</div><div><b>GlowBook AI</b><small>Salon booking, billing & memberships · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
 (function(){var CFG={"slug": "glowbook", "name": "GlowBook", "tag": "Salon booking, billing & memberships", "topics": [["appointment", "Add appointments by service and staff — today list stays clear."], ["membership", "Memberships track packages and remaining sessions per customer."], ["bill", "Billing creates the bill with services and offers applied."], ["staff", "Staff section manages beauticians and their daily work."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
- if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
- if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
- if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|english/.test(q))return CFG.name+' is in English for users everywhere. Please ask me in English.';
+ if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}

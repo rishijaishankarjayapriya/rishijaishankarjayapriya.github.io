@@ -2,9 +2,9 @@
 <html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- virelion3 --><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClassBook — School & Tuition Manager | Virelion Technologies</title>
 <meta name="description" content="ClassBook: student register, attendance, fees, homework and parent WhatsApp updates for schools and tuition centres. Product of Virelion Technologies.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Lexend,'Noto Sans Tamil',sans-serif;background:#eef0ff;color:#171a3d;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Lexend,sans-serif;background:#eef0ff;color:#171a3d;overflow-x:hidden}
 :root{--ind:#3730a3;--ind2:#4f46e5;--yel:#facc15;--ink:#171a3d;--mut:#5b5f8a;--card:#fff;--line:#dfe2ff;--ok:#059669;--bad:#dc2626;--rad:20px}
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;font-size:15px;padding:11px 13px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ind2)}
 .wrap{max-width:1180px;margin:auto;padding:0 18px}
@@ -45,20 +45,21 @@ footer{margin-top:56px;background:var(--ink);color:#c7d2fe;padding:36px 0;border
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.plan.pop{transform:none}.hero:after{display:none}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1e1b4b"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
-var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+var NAMES={"Meena":1,"Rajendran":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
-"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Gentle Reminder":1,
 "(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
 "Karthik (Sample)":1,"Demo Student":1};
 var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
 "sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
 var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
 "onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
-var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+var TEXTRE=/\b(Meena|Rajendran|Selvi)\b|Priya Madam|Kumar \(Tea Stall\)|Gentle Reminder|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
 function isSample(o){
  if(!o||typeof o!=="object")return false;
  if(o.sample===true||o.demo===true||o.isSample===true)return true;
  if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/^(Meena|Rajendran|Selvi)\b/.test(o.name))return true;
  if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
  if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
  if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
@@ -277,7 +278,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Homework, fee and exam alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice announcements for parents.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep school records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b>ClassBook</b> — a smart manager for schools &amp; tuition centres.<br>
-<a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu<br><br>
+<a href="../">← Virelion Technologies</a> • Salem, India<br><br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></footer>
 
 
@@ -427,7 +428,7 @@ const amt=(paise/100).toFixed(2);
 const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Virelion Technologies')+'&am='+amt+'&cu=INR&tn='+order.id;
 const s=load('session',null);
 $('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
-<p class="note">Pay the exact amount <b>₹${amt}</b> (unique paise) with FamPay UPI. Order: <b>${order.id}</b></p>
+<p class="note">Pay the exact amount <b>₹${amt}</b> (unique decimal amount) with FamPay UPI. Order: <b>${order.id}</b></p>
 <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(upi)}">
 <p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
 <a class="btn yel" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 Pay in UPI App ₹${amt}</a>
@@ -1070,21 +1071,21 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="tc-head"><div>🤖</div><div><b>ClassBook AI</b><small>School & tuition manager · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
 (function(){var CFG={"slug": "classbook", "name": "ClassBook", "tag": "School & tuition manager", "topics": [["attendance", "Mark attendance per class in seconds; absent list is ready for parents."], ["fees", "Fees section tracks paid and pending amounts with receipts."], ["homework", "Homework can be sent to parents on WhatsApp."], ["students", "Students list holds class, contact and fee details in one place."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
- if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
- if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
- if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|english/.test(q))return CFG.name+' is in English for users everywhere. Please ask me in English.';
+ if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}

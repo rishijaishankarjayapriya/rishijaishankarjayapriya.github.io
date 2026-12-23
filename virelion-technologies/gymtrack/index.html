@@ -49,20 +49,21 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.plan.pop{transform:none}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#111111"><script>/*VIRELION-SAMPLE-PURGE-V2*/
 (function(){
-var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+var NAMES={"Meena":1,"Rajendran":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
-"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Gentle Reminder":1,
 "(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
 "Karthik (Sample)":1,"Demo Student":1};
 var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
 "sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
 var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
 "onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
-var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+var TEXTRE=/\b(Meena|Rajendran|Selvi)\b|Priya Madam|Kumar \(Tea Stall\)|Gentle Reminder|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
 function isSample(o){
  if(!o||typeof o!=="object")return false;
  if(o.sample===true||o.demo===true||o.isSample===true)return true;
  if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/^(Meena|Rajendran|Selvi)\b/.test(o.name))return true;
  if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
  if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
  if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
@@ -308,7 +309,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </g>
 <text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
 </svg></span></div><b>GymTrack</b> — a smart manager for gyms &amp; fitness studios.<br>
-<a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu<br><br>
+<a href="../">← Virelion Technologies</a> • Salem, India<br><br>
 📧 vireliontechnologies@gmail.com &nbsp;·&nbsp; 📱 9047070597<br><br>© 2026 Virelion Technologies. Product of Virelion Technologies.</div></footer>
 
 
@@ -442,7 +443,7 @@ $('bmiOut').innerHTML=`<div class="grid">
 <div class="card"><h3>${target} kcal/day</h3><p>Maintenance ${tdee} kcal • BMR ${bmr} kcal</p></div>
 <div class="card"><h3>Protein ${protein}g/day</h3><p>Egg, chicken, fish, paneer, soya, dal, milk — spread it across the day</p></div>
 <div class="card"><h3>Water ${water} L/day</h3><p>Drink a little extra on workout days. Avoid sugary drinks.</p></div></div>
-<p class="note mt">Sample day: Breakfast idli/dosa + egg • Lunch rice + dal + veg + curd • Snack banana + nuts • Dinner chapati + paneer/chicken + veg. Aim for ~${target} kcal in total.</p>`;
+<p class="note mt">Sample day: Breakfast steamed rice cakes / rice crepe + egg • Lunch rice + lentils + vegetables + yogurt • Snack banana + nuts • Dinner flatbread + cottage cheese/chicken + vegetables. Aim for ~${target} kcal in total.</p>`;
 toast('🥗 Calculation ready!')};
 
 /* ---------- fees due ---------- */
@@ -505,7 +506,7 @@ const amt=(paise/100).toFixed(2);
 const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Virelion Technologies')+'&am='+amt+'&cu=INR&tn='+order.id;
 const s=load('session',null);
 $('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
-<p class="note">Pay the exact amount <b>₹${amt}</b> (unique paise) with FamPay UPI. Order: <b>${order.id}</b></p>
+<p class="note">Pay the exact amount <b>₹${amt}</b> (unique decimal amount) with FamPay UPI. Order: <b>${order.id}</b></p>
 <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(upi)}">
 <p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
 <a class="btn" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 Pay ₹${amt} in your UPI app</a>
@@ -1108,14 +1109,14 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error|not working|broken/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. Please ask me in English — I will help you.';
+ if(/language|english/.test(q))return CFG.name+' is English by default for the whole world. Please ask me in English — I will help you.';
  if(/hi|hello|hey|greetings/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
- if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
