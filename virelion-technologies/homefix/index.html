@@ -1,32 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>/*virelion-english4*/(function(){try{
-var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
-var GREET="Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤";
-var PAIRS=[['PHONE THIRUPPU DA!','ROTATE YOUR PHONE!'],['Phone thiruppu da!','Rotate your phone!'],['THIRUPPU','ROTATE'],['Vanakkam anna','Welcome'],['Welcome anna','Welcome'],['Vanakkam','Welcome'],['vanakkam','welcome'],['Naan KadaiMate AI','I am KadaiMate AI'],['Innaiki sales evlo?','How much did we sell today?'],['Stock low edhu?','What stock is low?'],['Udhaar yaar evlo?','Who owes credit?'],['Naalaikku forecast','Tomorrow forecast'],['Naalaiku forecast','Tomorrow forecast'],['Tanglish / Tamil / English-la kelunga','Ask in English'],['English-la kelunga','Ask in English'],['Voice-um pesalam','Voice works too'],['voice reply-um varum','voice replies are available'],['En location','My location'],['en location','my location'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance'],['kelunga','please ask'],['pesalam','we can talk']];
-function scrub(v,blankOld){if(typeof v!=='string'||!v)return v;var o=v;
- o=o.replace(/(?:Vanakkam|Welcome) anna[\s\S]{0,260}?Voice-um pesalam\s*🎤/g,GREET);
- o=o.replace(/(?:Vanakkam|Welcome) anna[^"\\]{0,260}?kelunga[^"\\]{0,80}/g,GREET);
- PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});
- o=o.split(OLD).join(blankOld?'':NEW);
- return o}
-window.__virelionScrubString=function(v){return scrub(v,/kadaimate/.test(location.pathname))};
-window.__virelionOldEmail=OLD;
-[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v,/kadaimate-v1/.test(k));if(n!==v)st.setItem(k,n)}}catch(e){}});
-var busy=false;
-function fixDom(){if(busy||!document.body)return;busy=true;try{
- document.querySelectorAll('input,textarea').forEach(function(el){
-  if(el.value&&el.value.indexOf(OLD)>-1)el.value='';
-  if(el.placeholder){var p=scrub(el.placeholder,false);if(p!==el.placeholder)el.placeholder=p}});
- var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
- while(n=w.nextNode()){if(!n.nodeValue)continue;var t=scrub(n.nodeValue,false);if(t!==n.nodeValue)n.nodeValue=t}
-}catch(e){}busy=false}
-function start(){fixDom();
- try{var t=null;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(fixDom,120)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value','placeholder']})}catch(e){}
- var c=0,iv=setInterval(function(){fixDom();if(++c>30)clearInterval(iv)},1000)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
+<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
+<meta name="app-version" content="azfix1">
+<script>window.__HOMEFIX_VERSION='azfix1';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HomeFix — Salem Home Services | Virelion Technologies</title>
 <meta name="description" content="HomeFix: plumber, electrician, AC service, cleaning, painter, carpenter booking in Salem with instant price estimate. Product of Virelion Technologies.">
@@ -213,13 +190,13 @@ try{
 
 <div class="hero" id="top"><div class="wrap">
 <span class="badge">📍 Salem home services · Login to book</span>
-<h1>Home problem? <em>HomeFix</em> sends help.</h1>
+<h1>Home problem? Request help with <em>HomeFix</em>.</h1>
 <p>Plumber, electrician, AC, cleaning, painter, carpenter — see the price first, book in 1 minute. No hidden-charge surprise.</p>
 <div class="searchbar">
 <select id="heroSvc" aria-label="Select a service"></select>
 <button class="btn btn-org" onclick="pickService(document.getElementById('heroSvc').value,true)">View price →</button>
 </div>
-<div class="trust"><span>✓ Price estimate first</span><span>✓ Booking is free</span><span>✓ WhatsApp confirmation</span><span>✓ Across Salem*</span></div>
+<div class="trust"><span>✓ Price estimate first</span><span>✓ Booking is free</span><span>✓ WhatsApp booking message</span><span>✓ Salem areas listed</span></div>
 <p style="font-size:.82rem;margin-top:12px;color:#a9c8ea">Are you a service partner? Add your service — new partners show “New”, no fake ratings.</p>
 </div></div>
 
@@ -252,9 +229,9 @@ try{
 <div id="provList"></div><div class="tcs-noresult" id="provNoResult">No partner matches your search.</div>
 
 <form id="partnerForm" class="mt">
-<label>Your name / shop name</label><input id="pName" required placeholder="e.g. Kumar Plumbing Works">
+<label>Your name / shop name</label><input id="pName" required maxlength="80" autocomplete="organization" placeholder="e.g. Kumar Plumbing Works">
 <label>Service</label><select id="pSvc"></select>
-<label>Starting price ₹</label><input id="pPrice" type="number" min="1" required placeholder="299">
+<label>Starting price ₹</label><input id="pPrice" type="number" min="1" max="100000" step="1" inputmode="numeric" required placeholder="299">
 <label>Photo (optional)</label><input id="pPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
 <button class="btn btn-org full mt">+ Add my service</button></form>
 </div>
@@ -274,11 +251,11 @@ try{
 <div><label>Time</label><select id="bkTime"><option>9–11 AM</option><option>11 AM–1 PM</option><option>2–4 PM</option><option>4–6 PM</option><option>6–8 PM</option></select></div>
 </div>
 <div class="row">
-<div><label>Your name</label><input id="bkName" required placeholder="Your name"></div>
-<div><label>Phone</label><input id="bkPhone" inputmode="numeric" maxlength="10" required placeholder="9876543210"></div>
+<div><label>Your name</label><input id="bkName" required maxlength="80" autocomplete="name" placeholder="Your name"></div>
+<div><label>Phone</label><input id="bkPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" required placeholder="9876543210"></div>
 </div>
 <label>Salem area</label><select id="bkArea"></select>
-<label>What is the problem? (short)</label><textarea id="bkNote" rows="2" placeholder="e.g. Kitchen tap is leaking"></textarea>
+<label>What is the problem? (short)</label><textarea id="bkNote" rows="2" maxlength="500" placeholder="e.g. Kitchen tap is leaking"></textarea>
 <div class="err" id="bkErr"></div>
 <button class="btn btn-org full">Confirm booking ✓</button>
 </form>
@@ -298,17 +275,17 @@ try{
 <h2 class="sec-h">🤝 Pricing</h2>
 <p class="sec-p">Booking is always free for customers. Plans are for service partners — start with the ₹10 Trial. All plans use FamPay UPI checkout; access opens after verification.</p>
 <div class="price-grid">
-<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile 1 day</li><li>See booking leads</li><li>WhatsApp booking button</li><li>Partner profile badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
-<div class="plan"><h3>Pilot</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Partner profile live</li><li>Salem booking leads</li><li>WhatsApp booking button</li><li>1 service category</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pilot — 1 month',199)">Choose Pilot</button></div>
-<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Pilot</li><li>3 service categories</li><li>Profile shown higher</li><li>Monthly earnings report</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Choose Popular →</button></div>
-<div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Unlimited categories</li><li>Add team members</li><li>Priority leads + support</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Choose Pro</button></div>
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile in app — 1 day</li><li>Booking request tools</li><li>WhatsApp booking button</li><li>Partner profile badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Partner profile in app</li><li>Booking request tools</li><li>WhatsApp booking button</li><li>1 service category</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pilot — 1 month',199)">Choose Pilot</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Pilot</li><li>3 service categories</li><li>Partner dashboard in app</li><li>Monthly summary in app</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Choose Popular →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Unlimited categories</li><li>Partner dashboard in app</li><li>Priority support on WhatsApp</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Choose Pro</button></div>
 </div>
-<p class="hint mt">Booking is free for customers — plans are for service partners only. Login to book and save your profile and purchases.</p>
+<p class="hint mt">Booking is free for customers — plans are for service partners only. A plan does not guarantee leads or customers. Login to book and save your profile and purchases.</p>
 </section>
 
 <section id="command">
 <h2 class="sec-h">🛠️ Service Command Center</h2>
-<p class="sec-p">Super advanced home care — emergency help, live booking status, ratings, repeat booking, maintenance reminders and partner dashboard.</p>
+<p class="sec-p">Home care tools — emergency help, booking status you update, ratings, repeat booking, maintenance reminders and partner dashboard.</p>
 <div class="split">
 <div class="card"><h3>🚨 Emergency help</h3><p class="hint">Water leak, power cut, AC dead? One tap sets today + urgent and opens booking.</p>
 <button class="btn btn-org full" type="button" onclick="hfEmergency()">🚨 Book urgent help today</button>
@@ -319,7 +296,7 @@ try{
 <div class="split mt">
 <div class="card"><h3>🔄 Booking control</h3><p class="hint">Update status, rate completed work, repeat or reschedule in one tap.</p><div id="hfControl"></div></div>
 <div class="card"><h3>⏰ Maintenance reminders</h3><p class="hint">AC service, water tank cleaning, pest control — set once, never forget.</p>
-<form id="hfRemForm"><label>Reminder</label><input id="hfRemName" required placeholder="AC service">
+<form id="hfRemForm"><label>Reminder</label><input id="hfRemName" required maxlength="80" autocomplete="off" placeholder="AC service">
 <div class="row"><div><label>Next date</label><input id="hfRemDate" type="date" required></div>
 <div><label>Repeat</label><select id="hfRemEvery"><option value="0">One time</option><option value="30">Monthly</option><option value="90">3 months</option><option value="180">6 months</option><option value="365">Yearly</option></select></div></div>
 <button class="btn btn-blue full mt">Add reminder</button></form><div id="hfReminders" class="mt"></div></div>
@@ -327,16 +304,19 @@ try{
 <div class="split mt">
 <div class="card"><h3>👷 Partner dashboard</h3><div id="hfPartner"></div></div>
 <div class="card"><h3>🛡️ Warranty tracker</h3><p class="hint">Note warranty end dates for AC, fridge, motor and appliances.</p>
-<form id="hfWarForm"><label>Item</label><input id="hfWarName" required placeholder="AC — Daikin">
+<form id="hfWarForm"><label>Item</label><input id="hfWarName" required maxlength="80" autocomplete="off" placeholder="AC — Daikin">
 <div class="row"><div><label>Warranty ends</label><input id="hfWarDate" type="date" required></div>
-<div><label>Service phone</label><input id="hfWarPhone" inputmode="numeric" maxlength="10" placeholder="9876543210"></div></div>
+<div><label>Service phone</label><input id="hfWarPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="9876543210"></div></div>
 <button class="btn btn-org full mt">Save warranty</button></form><div id="hfWarranties" class="mt"></div></div>
 </div>
 </section>
 <script>
 (function(){
 var reminders=[],warranties=[];
-function daysTo(d){return Math.ceil((new Date(d+"T00:00:00")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00"))/86400000)}
+function hfIstToday(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
+function hfValidDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return false;var x=new Date(d+"T00:00:00Z");return !isNaN(x)&&x.toISOString().slice(0,10)===d}
+function hfPhone(v){var d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.indexOf("91")===0)d=d.slice(2);if(d.length===11&&d.charAt(0)==="0")d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:""}
+function daysTo(d){if(!hfValidDate(d))return 0;return Math.round((new Date(d+"T00:00:00Z")-new Date(hfIstToday()+"T00:00:00Z"))/86400000)}
 window.hfRender=function(){
  var done=bookings.filter(function(b){return b.status==="Completed"}),active=bookings.filter(function(b){return b.status==="Booked"||b.status==="On the way"});
  var rated=bookings.filter(function(b){return b.rating}),avg=rated.length?(rated.reduce(function(s,b){return s+b.rating},0)/rated.length).toFixed(1):"—";
@@ -345,7 +325,7 @@ window.hfRender=function(){
  $("hfStats").innerHTML=bookings.length?('<div class="estimate"><small style="font-weight:800;letter-spacing:.1em">TOTAL BOOKINGS</small><div class="amt">'+bookings.length+'</div><small>Active: '+active.length+' · Completed: '+done.length+' · Your avg rating: ⭐ '+avg+(top?'<br>Most booked: '+esc(top[0])+' ('+top[1]+')':'')+'</small></div>'):'<div class="empty">No bookings yet — your history and ratings appear here.</div>';
  $("hfControl").innerHTML=bookings.length?bookings.slice(0,8).map(function(b){
   var i=bookings.indexOf(b),stars=[1,2,3,4,5].map(function(n){return '<button type="button" style="border:0;background:none;font-size:20px;cursor:pointer;padding:2px" onclick="hfRate('+i+','+n+')" aria-label="Rate '+n+' stars">'+(b.rating>=n?"⭐":"☆")+'</button>'}).join("");
-  return '<div class="booking"><div class="booking-head"><b>'+b.ic+' '+esc(b.svc)+'</b><span class="pill '+(b.status==="Completed"?"green":"blue")+'">'+esc(b.status)+'</span></div><small>📅 '+b.date+' · '+esc(b.time||"")+' · 📍 '+esc(b.area||"")+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+  return '<div class="booking"><div class="booking-head"><b>'+b.ic+' '+esc(b.svc)+'</b><span class="pill '+(b.status==="Completed"?"green":"blue")+'">'+esc(b.status)+'</span></div><small>📅 '+esc(b.date||"")+' · '+esc(b.time||"")+' · 📍 '+esc(b.area||"")+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
   +(b.status==="Booked"?'<button class="btn btn-line" style="padding:8px 14px" onclick="hfStatus('+i+',\'On the way\')">🚗 On the way</button>':"")
   +(b.status!=="Completed"&&b.status!=="Cancelled"?'<button class="btn btn-org" style="padding:8px 14px" onclick="hfStatus('+i+',\'Completed\')">✅ Completed</button>':"")
   +'<button class="btn btn-line" style="padding:8px 14px" onclick="hfRepeat('+i+')">🔁 Book again</button>'
@@ -353,35 +333,42 @@ window.hfRender=function(){
   +(b.status==="Completed"?'<div style="margin-top:8px">Rate this service: '+stars+'</div>':"")+'</div>'}).join(""):'<div class="empty">Book a service first — control buttons appear here.</div>';
  $("hfReminders").innerHTML=reminders.length?reminders.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(r){
   var d=daysTo(r.date),when=d<0?"🔴 Overdue by "+(-d)+" day(s)":d===0?"🔴 Due TODAY":"Due in "+d+" day(s)";
-  return '<div class="prov"><div style="flex:1"><b>'+esc(r.name)+'</b><small>'+r.date+' · '+when+(r.every?' · repeats every '+r.every+' days':'')+'</small></div><button class="btn btn-line" style="padding:7px 12px" onclick="hfDelReminder('+reminders.indexOf(r)+')">🗑</button></div>'}).join(""):'<div class="empty">No reminders yet.</div>';
+  return '<div class="prov"><div style="flex:1"><b>'+esc(r.name)+'</b><small>'+esc(r.date||"")+' · '+when+(r.every?' · repeats every '+r.every+' days':'')+'</small></div><button class="btn btn-line" style="padding:7px 12px" onclick="hfDelReminder('+reminders.indexOf(r)+')">🗑</button></div>'}).join(""):'<div class="empty">No reminders yet.</div>';
  var est=providers.reduce(function(s,p){return s+(+p.price||0)},0);
- $("hfPartner").innerHTML=providers.length?('<div class="estimate"><small style="font-weight:800;letter-spacing:.1em">YOUR SERVICES LIVE</small><div class="amt">'+providers.length+'</div><small>Starting-price value: '+inr(est)+' · Booking leads in this account: '+bookings.length+'<br>Tip: add photo + starting price to get more calls.</small></div>'+providers.map(function(p){return '<div class="prov"><div style="flex:1"><b>'+esc(p.name)+'</b><small>'+esc(p.svc)+(p.price?' · from '+inr(p.price):'')+'</small></div><span class="pill blue">Live</span></div>'}).join("")):'<div class="empty">No partner service yet. Add yours above in under 2 minutes.</div>';
+ $("hfPartner").innerHTML=providers.length?('<div class="estimate"><small style="font-weight:800;letter-spacing:.1em">YOUR SERVICES SAVED</small><div class="amt">'+providers.length+'</div><small>Starting-price value: '+inr(est)+' · Bookings saved in this account: '+bookings.length+'<br>Tip: add photo + starting price to get more calls.</small></div>'+providers.map(function(p){return '<div class="prov"><div style="flex:1"><b>'+esc(p.name)+'</b><small>'+esc(p.svc)+(p.price?' · from '+inr(p.price):'')+'</small></div><span class="pill blue">Saved</span></div>'}).join("")):'<div class="empty">No partner service yet. Add yours above in under 2 minutes.</div>';
  $("hfWarranties").innerHTML=warranties.length?warranties.map(function(w,i){var d=daysTo(w.date);
-  return '<div class="prov"><div style="flex:1"><b>'+esc(w.name)+'</b><small>Ends '+w.date+' · '+(d<0?"❌ Expired":d<=30?"⚠️ "+d+" days left":"✅ "+d+" days left")+(w.phone?' · 📱 '+esc(w.phone):'')+'</small></div>'+(w.phone?'<a class="btn btn-line" style="padding:7px 12px" href="tel:+91'+esc(w.phone)+'">📞 Call</a>':"")+'<button class="btn btn-line" style="padding:7px 12px" onclick="hfDelWarranty('+i+')">🗑</button></div>'}).join(""):'<div class="empty">No warranties saved yet.</div>';
+  return '<div class="prov"><div style="flex:1"><b>'+esc(w.name)+'</b><small>Ends '+esc(w.date||"")+' · '+(d<0?"❌ Expired":d<=30?"⚠️ "+d+" days left":"✅ "+d+" days left")+(w.phone?' · 📱 '+esc(w.phone):'')+'</small></div>'+(w.phone?'<a class="btn btn-line" style="padding:7px 12px" href="tel:+91'+esc(w.phone)+'">📞 Call</a>':"")+'<button class="btn btn-line" style="padding:7px 12px" onclick="hfDelWarranty('+i+')">🗑</button></div>'}).join(""):'<div class="empty">No warranties saved yet.</div>';
 };
-window.hfStatus=function(i,st){bookings[i].status=st;store.set("sm_bookings",bookings);renderBookings();hfRender();toast(st==="Completed"?"Work completed ✅ Rate it below":"Status: "+st)};
-window.hfRate=function(i,n){bookings[i].rating=n;store.set("sm_bookings",bookings);hfRender();toast("Thanks for rating ⭐ "+n)};
-window.hfRepeat=function(i){var b=bookings[i];var svc=SERVICES.find(function(x){return x.name===b.svc});if(svc)pickService(svc.id,false);
- $("bkArea").value=b.area||$("bkArea").value;$("bkNote").value=b.note||"";$("bkDate").value=new Date().toISOString().slice(0,10);updateWa();
+window.hfStatus=function(i,st){var b=bookings[i];if(!b||b.status==="Completed"||b.status==="Cancelled")return;if(st!=="On the way"&&st!=="Completed")return;b.status=st;store.set("sm_bookings",bookings);renderBookings();hfRender();toast(st==="Completed"?"Work completed ✅ Rate it below":"Status: "+st)};
+window.hfRate=function(i,n){var b=bookings[i];if(!b||b.status!=="Completed"||!(n>=1&&n<=5))return;b.rating=n;store.set("sm_bookings",bookings);hfRender();toast("Thanks for rating ⭐ "+n)};
+window.hfRepeat=function(i){var b=bookings[i];if(!b)return;var svc=SERVICES.find(function(x){return x.name===b.svc});if(svc)pickService(svc.id,false);
+ $("bkArea").value=b.area||$("bkArea").value;$("bkNote").value=b.note||"";$("bkDate").value=hfIstToday();updateWa();
  document.querySelector("#book").scrollIntoView({behavior:"smooth"});toast("Booking form ready — confirm date & time 🔁")};
-window.hfReschedule=function(i){var d=prompt("New date (YYYY-MM-DD):",bookings[i].date);if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+window.hfReschedule=function(i){var b=bookings[i];if(!b||b.status==="Completed"||b.status==="Cancelled")return;var d=prompt("New date (YYYY-MM-DD):",b.date);if(!d)return;d=d.trim();if(!hfValidDate(d)||d<hfIstToday()){toast("Enter a valid date, today or later (IST) 📅");return}
  bookings[i].date=d;bookings[i].status="Booked";store.set("sm_bookings",bookings);renderBookings();hfRender();toast("Rescheduled to "+d+" 📅")};
-window.hfEmergency=function(){$("bkDate").value=new Date().toISOString().slice(0,10);
+window.hfEmergency=function(){$("bkDate").value=hfIstToday();
  var u=$("estUrgent");if(u){u.value="1.3";estimate()}
  if(!$("bkNote").value)$("bkNote").value="URGENT: need help today";
  updateWa();document.querySelector("#book").scrollIntoView({behavior:"smooth"});toast("🚨 Urgent booking ready — fill name, phone, confirm")};
-window.hfPhoto=function(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();
+window.hfPhoto=function(inp){var f=inp.files[0];if(!f)return;if(f.type&&f.type.indexOf("image/")!==0){toast("Please choose an image file 📷");inp.value="";return}if(f.size>6000000){toast("Photo is too large (max 6 MB) 📷");inp.value="";return}var r=new FileReader();
  r.onload=function(){$("hfPhotoOut").innerHTML='<img src="'+r.result+'" alt="Problem photo" style="width:100%;border-radius:14px"><p class="hint">Photo ready ✓ Describe the problem in booking note; send photo on WhatsApp after booking.</p>'};
  r.readAsDataURL(f)};
-window.hfDelReminder=function(i){var g=reminders[i];reminders.splice(i,1);store.set("sm_reminders",reminders);hfRender();tcsUndo("Reminder deleted",function(){reminders.splice(i,0,g);store.set("sm_reminders",reminders);hfRender()})};
-window.hfDelWarranty=function(i){var g=warranties[i];warranties.splice(i,1);store.set("sm_warranties",warranties);hfRender();tcsUndo("Warranty deleted",function(){warranties.splice(i,0,g);store.set("sm_warranties",warranties);hfRender()})};
+window.hfDelReminder=function(i){var g=reminders[i];if(!g)return;if(!confirm("Delete reminder \""+g.name+"\"? You can undo for a few seconds."))return;reminders.splice(i,1);store.set("sm_reminders",reminders);hfRender();tcsUndo("Reminder deleted",function(){reminders.splice(i,0,g);store.set("sm_reminders",reminders);hfRender()})};
+window.hfDelWarranty=function(i){var g=warranties[i];if(!g)return;if(!confirm("Delete warranty \""+g.name+"\"? You can undo for a few seconds."))return;warranties.splice(i,1);store.set("sm_warranties",warranties);hfRender();tcsUndo("Warranty deleted",function(){warranties.splice(i,0,g);store.set("sm_warranties",warranties);hfRender()})};
 document.addEventListener("DOMContentLoaded",function(){
- reminders=store.get("sm_reminders",[]);warranties=store.get("sm_warranties",[]);
+ reminders=store.get("sm_reminders",[]);if(!Array.isArray(reminders))reminders=[];reminders=reminders.filter(function(r){return r&&r.name&&hfValidDate(r.date)});warranties=store.get("sm_warranties",[]);if(!Array.isArray(warranties))warranties=[];warranties=warranties.filter(function(w){return w&&w.name&&hfValidDate(w.date)});
  $("hfRemForm").addEventListener("submit",function(e){e.preventDefault();
-  reminders.push({name:$("hfRemName").value.trim(),date:$("hfRemDate").value,every:+$("hfRemEvery").value});
+  var rn=$("hfRemName").value.trim().replace(/\s+/g," "),rd=$("hfRemDate").value;
+  if(rn.length<2){toast("Enter a reminder name ⏰");return}
+  if(!hfValidDate(rd)){toast("Enter a valid reminder date 📅");return}
+  reminders.push({name:rn,date:rd,every:+$("hfRemEvery").value});
   store.set("sm_reminders",reminders);e.target.reset();hfRender();toast("Reminder saved ⏰")});
  $("hfWarForm").addEventListener("submit",function(e){e.preventDefault();
-  warranties.push({name:$("hfWarName").value.trim(),date:$("hfWarDate").value,phone:$("hfWarPhone").value.trim()});
+  var wn=$("hfWarName").value.trim().replace(/\s+/g," "),wd=$("hfWarDate").value,wp=$("hfWarPhone").value.trim();
+  if(wn.length<2){toast("Enter the item name 🛡️");return}
+  if(!hfValidDate(wd)){toast("Enter a valid warranty end date 📅");return}
+  if(wp&&!hfPhone(wp)){toast("Enter a correct 10-digit service phone, or leave it blank 📱");return}
+  warranties.push({name:wn,date:wd,phone:wp?hfPhone(wp):""});
   store.set("sm_warranties",warranties);e.target.reset();hfRender();toast("Warranty saved 🛡️")});
  hfRender();setInterval(hfRender,3000);
 });
@@ -433,25 +420,24 @@ document.addEventListener("DOMContentLoaded",function(){
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
-var SLUG="homefix",NAME="HomeFix",PREFIXES="sm_".split(",").filter(Boolean);
-function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+var SLUG="homefix",NAME="HomeFix",ALLOW=["sm_bookings","sm_providers","sm_reminders","sm_warranties"];
+function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!=null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
 function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
 function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
  if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
- else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"})+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
- download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date(Date.now()+19800000).toISOString().slice(0,10)+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
-window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
- Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsImportBackup=function(text){if(String(text).length>3000000)throw new Error("Backup too large");var p=JSON.parse(text);if(!p||p.app!==SLUG||typeof p.data!=="object"||!p.data)throw new Error("Invalid backup file");var n=0;ALLOW.forEach(function(k){if(!(k in p.data))return;var v=p.data[k];if(typeof v!=="string")throw new Error("Invalid backup file");var parsed=JSON.parse(v);if(!Array.isArray(parsed))throw new Error("Invalid backup file");localStorage.setItem(k,v);n++;});if(!n)throw new Error("Invalid backup file");return n;};
 window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
  Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
   if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
-   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return c==="photo"&&r&&r[c]?"[photo in JSON backup]":(r&&r[c]!=null?String(r[c]):"");}).join(" | ")]);});}
   else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
- download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date(Date.now()+19800000).toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
 var undoFn=null,undoTimer=null;
 window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
@@ -476,11 +462,11 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Booking and technician arrival alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find services near your home, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Describe your problem by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Booking reminders you set in the app.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find services near your home, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Describe your problem by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--ink)">HomeFix</b> · <a href="../" style="color:var(--blue);font-weight:800">← Virelion Technologies</a> · Salem<br>
 Privacy: booking details sync to your account; details go to WhatsApp only when you tap the WhatsApp button. Accounts sync securely to the cloud. Price estimates are indicative; the final quote is after seeing the work.<br>
-<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. · <a href="privacy.html" style="color:var(--blue);font-weight:800">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--blue);font-weight:800">vireliontechnologies@gmail.com</a> · <span id="hf-version">Version azfix1</span>
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 <div class="modal" id="payModal"><div class="sheet">
@@ -491,14 +477,14 @@ Privacy: booking details sync to your account; details go to WhatsApp only when 
 <img class="qr" id="payQr" alt="UPI QR code">
 <a class="btn btn-blue full" id="payLink" href="#">📱 Pay in UPI app</a>
 <form id="utrForm">
-<label>Your email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
-<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="12" required placeholder="123456789012">
+<label>Your email</label><input id="payEmail" type="email" required maxlength="120" autocomplete="email" placeholder="you@gmail.com">
+<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="17" autocomplete="off" required placeholder="123456789012">
 <div class="err" id="payErr"></div>
 <button class="btn btn-org full">Paid, verify</button>
 </form>
 <div id="payWait" style="display:none" class="mt">
 <p class="ok">⏳ Wait few minutes, we are verifying your payment.</p>
-<p class="hint mt">Partner Pro unlocks only when the amount + UTR both match the FamApp record exactly. A screenshot cannot unlock it.</p>
+<p class="hint mt">Access unlocks only when the amount + UTR both match the FamApp record exactly. A screenshot cannot unlock it.</p>
 <a class="btn btn-line full" id="payMail" href="#">✉️ Send verification request</a>
 </div>
 </div></div>
@@ -508,7 +494,10 @@ Privacy: booking details sync to your account; details go to WhatsApp only when 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const inr=n=>"₹"+Math.round(isFinite(+n)?+n:0).toLocaleString("en-IN");
+const istToday=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
+const validDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return false;const x=new Date(d+"T00:00:00Z");return !isNaN(x)&&x.toISOString().slice(0,10)===d};
+const normPhone=v=>{let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("91"))d=d.slice(2);if(d.length===11&&d.startsWith("0"))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:""};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3400)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(16)}
@@ -523,49 +512,58 @@ const SERVICES=[
 ];
 const AREAS=["Salem Town","Fairlands","Hasthampatti","Alagapuram","Suramangalam","Kondalampatty","Omalur","Attur side","Other area (Salem district)"];
 let providers=(store.get("sm_providers",[])||[]).filter(p=>p&&p.name&&!/sample/i.test(p.name));
-let photoData="";
-function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — your service will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
-function renderProviders(){$("provList").innerHTML=providers.length?providers.map(p=>`<div class="prov">${p.photo?`<img class="avatar" style="object-fit:cover" src="${p.photo}" alt="">`:`<span class="avatar" style="background:${p.color||"#0f4c9c"}">${esc(p.name)[0]||"P"}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><small>${esc(p.svc)}${p.price?" · from "+inr(p.price):""}</small></div><span class="pill blue">Your service</span><span class="pill blue">New</span><button class="btn btn-line" style="padding:7px 12px" onclick="tcsEditProvider('${esc(p.name).replace(/'/g,"\\'")}')">Edit</button><button class="btn btn-line" style="padding:7px 12px" onclick="tcsDelProvider('${esc(p.name).replace(/'/g,"\\'")}')">Delete</button></div>`).join(""):'<div class="empty">No partners yet.<br><b>＋ Add your service</b> below — it takes under 2 minutes.</div>'}
-let bookings=store.get("sm_bookings",[]);
+let photoData="",photoPending=false;
+function readPhoto(i){photoData="";photoPending=false;const f=i.files[0];if(!f)return;if(f.type&&!f.type.startsWith("image/")){toast("Please choose an image file 📷");i.value="";return}if(f.size>600000){toast("Photo is large — your service will be added without it");return}photoPending=true;const r=new FileReader();r.onload=()=>{photoData=r.result;photoPending=false};r.onerror=()=>{photoPending=false};r.readAsDataURL(f)}
+function renderProviders(){$("provList").innerHTML=providers.length?providers.map((p,pi)=>`<div class="prov">${p.photo&&/^data:image\//.test(p.photo)?`<img class="avatar" style="object-fit:cover" src="${p.photo}" alt="">`:`<span class="avatar" style="background:#0f4c9c">${esc(String(p.name||"P").trim().charAt(0).toUpperCase()||"P")}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><small>${esc(p.svc)}${p.price?" · from "+inr(p.price):""}</small></div><span class="pill blue">Your service</span><span class="pill blue">New</span><button class="btn btn-line" style="padding:7px 12px" onclick="tcsEditProvider(${pi})">Edit</button><button class="btn btn-line" style="padding:7px 12px" onclick="tcsDelProvider(${pi})">Delete</button></div>`).join(""):'<div class="empty">No partners yet.<br><b>＋ Add your service</b> below — it takes under 2 minutes.</div>'}
+let bookings=store.get("sm_bookings",[]);if(!Array.isArray(bookings))bookings=[];bookings=bookings.filter(b=>b&&typeof b==="object"&&b.id&&b.svc);
 function svcOptions(sel){sel.innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.ic} ${s.name}</option>`).join("")}
 ["heroSvc","estSvc","bkSvc","pSvc"].forEach(id=>svcOptions($(id)));
 $("bkArea").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
 $("svcGrid").innerHTML=SERVICES.map(s=>`<div class="svc" id="card-${s.id}" onclick="pickService('${s.id}',true)"><span class="newtag">NEW</span><div class="ic" style="background:${s.bg}">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="from">${inr(s.from)} <small>starting price</small></div></div>`).join("");
 renderProviders();
 $("partnerForm").addEventListener("submit",e=>{e.preventDefault();const svc=SERVICES.find(x=>x.id===$("pSvc").value);
-providers.unshift({name:$("pName").value.trim(),svc:svc.name+" · Salem",price:+$("pPrice").value||0,photo:photoData,color:"#0f4c9c"});
-store.set("sm_providers",providers);renderProviders();e.target.reset();photoData="";toast("Your service is synced to your account ✓")});
-function fillJobs(){const s=SERVICES.find(x=>x.id===$("estSvc").value);$("estJob").innerHTML=s.jobs.map((j,i)=>`<option value="${i}">${j[0]}</option>`).join("");estimate()}
-function estimate(){const s=SERVICES.find(x=>x.id===$("estSvc").value);const j=s.jobs[+$("estJob").value]||s.jobs[0];
+const pname=$("pName").value.trim().replace(/\s+/g," "),pprice=Math.round(+$("pPrice").value);
+if(pname.length<2)return toast("Enter your name / shop name 👷");
+if(!svc)return toast("Choose a service 👷");
+if(!(pprice>=1&&pprice<=100000))return toast("Enter a starting price between ₹1 and ₹1,00,000");
+if(photoPending)return toast("Photo is still loading — wait a second, then tap again 📷");
+if(providers.some(p=>String(p.name||"").toLowerCase()===pname.toLowerCase()&&p.svc===svc.name+" · Salem"))return toast("This service is already added — use Edit to change its price");
+providers.unshift({name:pname,svc:svc.name+" · Salem",price:pprice,photo:photoData,color:"#0f4c9c"});
+store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender();e.target.reset();photoData="";toast("Your service is saved to your account ✓")});
+function fillJobs(){const s=SERVICES.find(x=>x.id===$("estSvc").value)||SERVICES[0];$("estJob").innerHTML=s.jobs.map((j,i)=>`<option value="${i}">${j[0]}</option>`).join("");estimate()}
+function estimate(){const s=SERVICES.find(x=>x.id===$("estSvc").value)||SERVICES[0];const j=s.jobs[+$("estJob").value]||s.jobs[0];
 const mid=j[1]*+$("estSize").value*+$("estUrgent").value;const lo=Math.round(mid*0.85/10)*10,hi=Math.round(mid*1.2/10)*10;
 $("estAmt").textContent=inr(lo)+" – "+inr(hi);
 $("estNote").textContent=`${s.name} · ${j[0]}. Material charges may be extra; the final price is confirmed before work starts.`}
-function pickService(id,scroll){$("estSvc").value=id;$("bkSvc").value=id;$("heroSvc").value=id;
+function pickService(id,scroll){if(!SERVICES.some(x=>x.id===id))id=SERVICES[0].id;$("estSvc").value=id;$("bkSvc").value=id;$("heroSvc").value=id;
 document.querySelectorAll(".svc").forEach(c=>c.classList.toggle("sel",c.id==="card-"+id));fillJobs();updateWa();
 if(scroll)document.querySelector("#estimate").scrollIntoView({behavior:"smooth"})}
 $("estSvc").addEventListener("change",()=>pickService($("estSvc").value,false));
 $("bkSvc").addEventListener("change",()=>pickService($("bkSvc").value,false));
 ["estJob","estSize","estUrgent"].forEach(id=>$(id).addEventListener("change",estimate));
-$("bkDate").min=new Date().toISOString().slice(0,10);$("bkDate").value=new Date().toISOString().slice(0,10);
-function updateWa(){const s=SERVICES.find(x=>x.id===$("bkSvc").value);
+$("bkDate").min=istToday();$("bkDate").value=istToday();
+function updateWa(){const s=SERVICES.find(x=>x.id===$("bkSvc").value)||SERVICES[0];
 const msg=`Hello HomeFix! I need ${s.name} service. Date: ${$("bkDate").value} ${$("bkTime").value}, Area: ${$("bkArea").value}. Name: ${$("bkName").value||"-"}, Phone: ${$("bkPhone").value||"-"}. Problem: ${$("bkNote").value||"-"}`;
 $("waBtn").href="https://wa.me/919047070597?text="+encodeURIComponent(msg)}
 ["bkDate","bkTime","bkArea","bkName","bkPhone","bkNote"].forEach(id=>$(id).addEventListener("input",updateWa));
 $("bookForm").addEventListener("submit",e=>{e.preventDefault();
-const phone=$("bkPhone").value.trim();
-if(!/^[6-9]\d{9}$/.test(phone))return $("bkErr").textContent="Enter a correct 10-digit Indian mobile number.";
+const phone=normPhone($("bkPhone").value),bname=$("bkName").value.trim().replace(/\s+/g," ");
+if(bname.length<2)return $("bkErr").textContent="Enter your name.";
+if(!phone)return $("bkErr").textContent="Enter a correct 10-digit Indian mobile number.";
+if(!validDate($("bkDate").value)||$("bkDate").value<istToday())return $("bkErr").textContent="Choose a valid date — today or later (IST).";
 $("bkErr").textContent="";
-const s=SERVICES.find(x=>x.id===$("bkSvc").value);
-const bk={id:"SM-"+Date.now().toString(36).toUpperCase(),svc:s.name,ic:s.ic,date:$("bkDate").value,time:$("bkTime").value,name:$("bkName").value.trim(),phone,area:$("bkArea").value,note:$("bkNote").value.trim(),status:"Booked"};
-bookings.unshift(bk);store.set("sm_bookings",bookings);renderBookings();updateWa();
+const s=SERVICES.find(x=>x.id===$("bkSvc").value)||SERVICES[0];
+if(bookings.some(b=>b.status==="Booked"&&b.svc===s.name&&b.date===$("bkDate").value&&b.time===$("bkTime").value&&b.phone===phone))return $("bkErr").textContent="This booking is already saved — see My bookings below. Send it on WhatsApp to confirm.";
+const bk={id:"SM-"+Date.now().toString(36).toUpperCase(),svc:s.name,ic:s.ic,date:$("bkDate").value,time:$("bkTime").value,name:bname,phone,area:$("bkArea").value,note:$("bkNote").value.trim().replace(/\s+/g," "),status:"Booked"};
+bookings.unshift(bk);store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();updateWa();
 toast(`Booking ready ✓ ID: ${bk.id} — also send it on WhatsApp to confirm`);
 document.querySelector("#mybookings").scrollIntoView({behavior:"smooth"})});
 function renderBookings(){
-$("bkList").innerHTML=bookings.length?bookings.map((b,i)=>`<div class="booking"><div class="booking-head"><b>${b.ic} ${b.svc}</b><span class="pill ${b.status==="Booked"?"green":""}">${b.status}</span><span class="pill blue">${b.id}</span></div>
-<small>📅 ${b.date} · ${b.time} · 📍 ${b.area}<br>👤 ${esc(b.name)} · 📱 ${b.phone}${b.note?("<br>📝 "+esc(b.note)):""}</small>
+$("bkList").innerHTML=bookings.length?bookings.map((b,i)=>`<div class="booking"><div class="booking-head"><b>${esc(b.ic||"🔧")} ${esc(b.svc)}</b><span class="pill ${b.status==="Booked"?"green":""}">${esc(b.status||"Booked")}</span><span class="pill blue">${esc(b.id)}</span></div>
+<small>📅 ${esc(b.date||"")} · ${esc(b.time||"")} · 📍 ${esc(b.area||"")}<br>👤 ${esc(b.name||"")} · 📱 ${esc(b.phone||"")}${b.note?("<br>📝 "+esc(b.note)):""}</small>
 <div><button class="btn btn-line mt" style="padding:10px 18px" onclick="tcsShareBooking(${i})">📤 Share</button> ${b.status==="Booked"?`<button class="btn btn-line mt" style="padding:10px 18px" onclick="cancelBk(${i})">Cancel booking</button>`:`<button class="btn btn-line mt" style="padding:10px 18px" onclick="tcsDelBooking(${i})">Delete</button>`}</div></div>`).join("")
 :'<div class="empty">No bookings yet.<br>Make your first booking with the form 📅</div>'}
-function cancelBk(i){const b=bookings[i];if(!b)return;const prev=b.status;const doCancel=()=>{b.status="Cancelled";store.set("sm_bookings",bookings);renderBookings();if(window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("sm_bookings",bookings);renderBookings()})};if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+b.id,doCancel);else if(confirm("Cancel this booking?"))doCancel()}
+function cancelBk(i){const b=bookings[i];if(!b)return;const prev=b.status;const doCancel=()=>{b.status="Cancelled";store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();if(window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender()})};if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+b.id,doCancel);else if(confirm("Cancel this booking?"))doCancel()}
 /* auth */
 let authMode="login";
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
@@ -574,8 +572,8 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
 document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x===b));
 (($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=authMode==="signup"?"block":"none";
 (($("authSubmit")||document.createElement("div"))||document.createElement("div")).textContent=authMode==="signup"?"Create account":"Login";(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent=""});
-function setAuthBtn(){const u=store.get("sm_session",null);(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Account";
-if(u){$("bkName").value=u.name;if(u.phone)$("bkPhone").value=u.phone;updateWa()}}
+function setAuthBtn(){const u=store.get("sm_session",null);(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=u&&u.name?("👋 "+String(u.name).split(" ")[0]+" · Logout"):"Account";
+if(u&&u.name){$("bkName").value=u.name;if(u.phone)$("bkPhone").value=u.phone;updateWa()}}
 (($("authBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",()=>{if(store.get("sm_session",null)){localStorage.removeItem("sm_session");setAuthBtn();toast("Logged out. See you soon 👋")}else openModal("authModal")});
 (($("authForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",e=>{e.preventDefault();const email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;let users=store.get("sm_users",{});
 if(authMode==="signup"){const name=(($("auName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("auPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
@@ -590,14 +588,16 @@ closeModal("authModal");setAuthBtn();toast("Welcome 👋 You can book a service 
 let order=null;
 function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);
 order={id:"SM"+Date.now().toString(36).toUpperCase(),item,paise,amt};
-$("payItem").textContent=item+" · Pay via FamPay UPI. Partner Pro unlocks after verification.";
+$("payItem").textContent=item+" · Pay via FamPay UPI. Access unlocks after exact amount + UTR verification.";
 $("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;
 const upi=`upi://pay?pa=9047070597@fam&pn=Virelion%20Technologies&am=${amt}&cu=INR&tn=${order.id}`;
 $("payLink").href=upi;$("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(upi);
 $("payWait").style.display="none";$("utrForm").style.display="block";$("payErr").textContent="";
 const s=store.get("sm_session",null);let em=s&&s.email;try{if(!em){const pr=JSON.parse(localStorage.getItem("tcs_profile_homefix")||"null");em=pr&&(pr.email||pr.mail)}if(!em){const rs=JSON.parse(localStorage.getItem("tcs_rest_session_homefix")||"null");em=rs&&(rs.email||(rs.user&&rs.user.email))}if(!em){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k)||"null");em=v&&v.user&&v.user.email;if(em)break}}}}catch(e){}if(em)$("payEmail").value=em;
 openModal("payModal")}
-$("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim(),utr=$("payUtr").value.trim();
+$("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.replace(/\s+/g,"");
+if(!order)return $("payErr").textContent="Choose a plan first, then pay.";
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return $("payErr").textContent="Enter a valid email address.";
 if(!/^\d{12}$/.test(utr))return $("payErr").textContent="Enter the correct 12-digit UTR.";
 const body=`PAYVERIFY\nAPP: homefix\nORDER_ID: ${order.id}\nITEM: ${order.item}\nAMOUNT_PAISE: ${order.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
 $("payMail").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body);
@@ -670,7 +670,7 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
 <b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
-<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<input id="tcsRedeemEmail" autocomplete="email" maxlength="120" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
 <div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
@@ -684,13 +684,13 @@ async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder
 document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
 <script>
-window.tcsEditProvider=function(name){try{var p=providers.find(function(x){return x.name===name});if(!p)return;var pr=prompt("Starting price ₹ for "+p.name,p.price||"");if(pr===null)return;if(!( +pr>0)){alert("Enter a price above ₹0");return}p.price=+pr;store.set("sm_providers",providers);renderProviders()}catch(e){}}; window.tcsDelProvider=function(name){try{var idx=providers.findIndex(function(p){return p.name===name});if(idx<0)return;var gone=providers[idx];
- var del=function(){providers.splice(idx,1);store.set("sm_providers",providers);renderProviders();
-  if(window.tcsUndo)tcsUndo("Service deleted",function(){providers.splice(Math.min(idx,providers.length),0,gone);store.set("sm_providers",providers);renderProviders()})};
+window.tcsEditProvider=function(idx){try{var p=typeof idx==="number"?providers[idx]:providers.find(function(x){return x.name===idx});if(!p)return;var pr=prompt("Starting price ₹ for "+p.name,p.price||"");if(pr===null)return;pr=Math.round(+String(pr).replace(/[,\s₹]/g,""));if(!(pr>=1&&pr<=100000)){alert("Enter a price between ₹1 and ₹1,00,000");return}p.price=pr;store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender();toast("Price updated ✓")}catch(e){}}; window.tcsDelProvider=function(idx){try{if(typeof idx!=="number")idx=providers.findIndex(function(p){return p.name===idx});if(idx<0||!providers[idx])return;var gone=providers[idx];var name=gone.name;
+ var del=function(){providers.splice(idx,1);store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender();
+  if(window.tcsUndo)tcsUndo("Service deleted",function(){providers.splice(Math.min(idx,providers.length),0,gone);store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender()})};
  if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
 window.tcsDelBooking=function(i){try{var gone=bookings[i];if(!gone)return;
- var del=function(){bookings.splice(i,1);store.set("sm_bookings",bookings);renderBookings();
-  if(window.tcsUndo)tcsUndo("Booking deleted",function(){bookings.splice(Math.min(i,bookings.length),0,gone);store.set("sm_bookings",bookings);renderBookings()})};
+ var del=function(){bookings.splice(i,1);store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();
+  if(window.tcsUndo)tcsUndo("Booking deleted",function(){bookings.splice(Math.min(i,bookings.length),0,gone);store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender()})};
  if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+gone.id,del);else if(confirm("Delete this booking?"))del()}catch(e){}};
 window.tcsShareBooking=function(i){try{var b=bookings[i];if(!b)return;
  var txt="HomeFix booking "+b.id+": "+b.svc+" on "+b.date+" "+b.time+" at "+b.area+" ("+b.status+")";
@@ -1165,10 +1165,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="tc-head"><div>🤖</div><div><b>HomeFix AI</b><small>Salem home services & booking · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off" maxlength="500"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "homefix", "name": "HomeFix", "tag": "Salem home services & booking", "topics": [["book service", "Choose a service, pick date and time, and confirm — booking details are saved for you."], ["estimate", "Estimator gives an approximate price before you book, so no surprise charges."], ["partner", "Partners can join to receive service requests in Salem."], ["plumber electrician", "Plumbing, electrical, cleaning, AC and more services are listed with prices."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "homefix", "name": "HomeFix", "tag": "Salem home services & booking", "topics": [["book service", "Choose a service, pick date and time, and confirm — booking details are saved for you."], ["estimate", "Estimator gives an approximate price before you book, so no surprise charges."], ["partner", "Partners can save a service profile in the app. HomeFix does not guarantee leads or customers; booking confirmation happens on WhatsApp."], ["plumber electrician", "Plumbing, electrical, cleaning, AC and more services are listed with prices."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
@@ -1248,5 +1248,36 @@ setTimeout(check,350);
 })();
 </script>
 <!--/tcs-login-visible-->
+
+<!-- homefix-azfix1 -->
+<style id="homefix-azfix1-css">
+html,body{overflow-x:clip!important;max-width:100%}
+input,select,textarea{font-size:16px;max-width:100%}
+.prov,.booking,.svc,.plan{overflow-wrap:anywhere;min-width:0}
+.prov{flex-wrap:wrap}
+img{max-width:100%}
+.btn,button{min-height:44px}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap}}
+</style>
+<script id="homefix-azfix1-js">
+/* azfix1: working search (tcsSearch was undefined), re-apply after re-render, SW */
+(function(){
+window.tcsSearch=function(input,selector,noResultId){
+ var q=String(input&&input.value||"").trim().replace(/\s+/g," ").toLowerCase(),shown=0;
+ document.querySelectorAll(selector).forEach(function(el){
+  var hit=!q||el.textContent.toLowerCase().replace(/\s+/g," ").indexOf(q)>-1;
+  el.style.display=hit?"":"none";if(hit)shown++;});
+ var nr=noResultId&&document.getElementById(noResultId);
+ if(nr)nr.style.display=(q&&!shown)?"block":"none";
+ return shown;};
+function reapply(){
+ document.querySelectorAll(".tcs-search").forEach(function(inp){
+  if(inp.value&&inp.getAttribute("oninput")){try{new Function("tcsSearch",inp.getAttribute("oninput")).call(inp,window.tcsSearch);}catch(e){}}});}
+["bkList","provList","svcGrid"].forEach(function(id){
+ var el=document.getElementById(id);
+ if(el&&window.MutationObserver)new MutationObserver(function(){reapply();}).observe(el,{childList:true});});
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js?v=azfix1").catch(function(){});}catch(e){}}
+})();
+</script>
 </body>
 </html>
