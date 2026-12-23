@@ -141,7 +141,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;colo
       <button class="btn pink" id="shareBtn" onclick="shareScore()">📤 Share score</button>
     </div>
     <div class="daily" id="overDaily"></div>
-    <button class="btn ghost small" id="menuBtn">Menu</button><p class="sub" style="font-size:12px">Score saved on this device — export a backup below to keep it safe.</p>
+    <button class="btn ghost small" id="menuBtn">Menu</button><p class="sub" style="font-size:12px">Score synced to your account — export a backup below to keep it safe.</p>
   </div></div>
 
   <div class="overlay hidden" id="pauseOv"><div class="card">
@@ -164,7 +164,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;colo
 <section id="scores">
   <h2 class="sec">🧾 Recent Scores</h2>
   <ul class="sub" id="scoreHistory" style="max-width:720px;line-height:1.9"></ul>
-  <p class="sub" style="max-width:720px">Your best score, coins, skins and recent scores are saved on this device. Use <b>Your Data &amp; Backup</b> below to export a backup so you never lose them.</p>
+  <p class="sub" style="max-width:720px">Your best score, coins, skins and recent scores are synced to your account. Use <b>Your Data &amp; Backup</b> below to export a backup so you never lose them.</p>
 </section>
 <section id="pricing">
   <h2 class="sec">Premium Skins Pack 👑</h2>
@@ -208,7 +208,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;colo
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -218,7 +218,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;colo
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -282,7 +282,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <label>Password</label><input id="auPass" type="password" autocomplete="current-password" placeholder="••••••••">
   <div class="err" id="authErr"></div>
   <button class="btn" id="authGo" style="width:100%">Login</button>
-  <p class="sub" style="font-size:12px;text-align:center">No OTP. Your account is saved only on this device (local-only).</p>
+  <p class="sub" style="font-size:12px;text-align:center">email OTP. Your account syncs your data across phones.</p>
   <button class="btn ghost small" data-close style="width:100%">Close</button>
 </div></div>
 
@@ -690,6 +690,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

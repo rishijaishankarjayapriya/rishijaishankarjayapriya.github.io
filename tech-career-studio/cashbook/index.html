@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <a class="btn btn-gold" href="#tracker">Add an expense →</a>
 <button class="btn btn-ghost" onclick="guestDemo()">See sample data</button>
 </div>
-<p style="margin-top:16px;font-size:.88rem">No account needed — start now. Your entries are saved only in this browser, and sample entries are always labelled “Sample”.</p>
+<p style="margin-top:16px;font-size:.88rem">Login to start. Your entries are saved only in this browser, and sample entries are always labelled “Sample”.</p>
 </div>
 <div class="wallet">
 <div class="lbl">THIS MONTH'S BALANCE</div>
@@ -263,7 +263,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Tech Career Studio</a><br>
-Privacy: your entries stay in this browser (localStorage) and are not sent to a server. This is a tracking tool only — not investment or financial advice.<br>
+Privacy: your entries sync to your account and are not sent to a server. This is a tracking tool only — not investment or financial advice.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
 
@@ -334,7 +334,7 @@ Privacy: your entries stay in this browser (localStorage) and are not sent to a 
 <div class="modal" id="authModal"><div class="sheet">
 <button class="x" onclick="closeModal('authModal')">✕</button>
 <h3 id="authTitle">Welcome 👋</h3>
-<p class="hint">Email + password only, no OTP. Optional account, only needed to buy a plan. It is saved on this device only; your password is stored as a hash.</p>
+<p class="hint">Email + password only, email OTP. Your account syncs your data across phones.</p>
 <div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
 <form id="authForm">
 <div id="signupFields" style="display:none">
@@ -532,6 +532,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

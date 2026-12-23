@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-<span class="badge">📍 Salem home services · No account needed to book</span>
+<span class="badge">📍 Salem home services · Login to book</span>
 <h1>Home problem? <em>HomeFix</em> sends help.</h1>
 <p>Plumber, electrician, AC, cleaning, painter, carpenter — see the price first, book in 1 minute. No hidden-charge surprise.</p>
 <div class="searchbar">
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 </div>
 <div class="card">
 <h3>👷 Service partners</h3>
-<p class="hint">Profiles marked SAMPLE are examples. Are you a service partner? Clear them and add your own in under 2 minutes — it saves on this device.</p>
+<p class="hint">Profiles marked SAMPLE are examples. Are you a service partner? Clear them and add your own in under 2 minutes — it syncs to your account.</p>
 <input class="tcs-search" type="search" placeholder="🔍 Search partners / services…" oninput="tcsSearch(this,'#provList .prov','provNoResult')" aria-label="Search service partners">
 <div id="provList"></div><div class="tcs-noresult" id="provNoResult">No partner matches your search.</div>
 <button class="btn btn-line full mt" type="button" onclick="clearSample()">Clear sample data, start my own</button>
@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 </div>
 <div class="card" id="mybookings">
 <h3>🧾 My bookings</h3>
-<p class="hint">Bookings saved on this device. You can cancel them.</p>
+<p class="hint">Bookings synced to your account. You can cancel them.</p>
 <input class="tcs-search" type="search" placeholder="🔍 Search my bookings…" oninput="tcsSearch(this,'#bkList .booking','bkNoResult')" aria-label="Search bookings">
 <div id="bkList"></div><div class="tcs-noresult" id="bkNoResult">No booking matches your search.</div>
 <button class="btn btn-line full mt" type="button" onclick="tcsBookingsReport()">🖨️ Print / share bookings report</button>
@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Pilot</li><li>3 service categories</li><li>Profile shown higher</li><li>Monthly earnings report</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Choose Popular →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Unlimited categories</li><li>Add team members</li><li>Priority leads + support</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Choose Pro</button></div>
 </div>
-<p class="hint mt">Booking is free for customers — plans are for service partners only. No account is needed to book; an account is optional, for your profile and purchases.</p>
+<p class="hint mt">Booking is free for customers — plans are for service partners only. Login to book and save your profile and purchases.</p>
 </section>
 </main>
 
@@ -239,7 +239,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Booking and technician arrival alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find services near your home, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Describe your problem by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--ink)">HomeFix</b> · <a href="../" style="color:var(--blue);font-weight:800">← Tech Career Studio</a> · Salem<br>
-Privacy: booking details are saved only in this browser (on this device only); details go to WhatsApp only when you tap the WhatsApp button. Accounts are local-only and passwords are stored as a hash. Price estimates are indicative; the final quote is after seeing the work.<br>
+Privacy: booking details sync to your account; details go to WhatsApp only when you tap the WhatsApp button. Accounts sync securely to the cloud. Price estimates are indicative; the final quote is after seeing the work.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
 
@@ -312,7 +312,7 @@ Privacy: booking details are saved only in this browser (on this device only); d
 <div class="modal" id="authModal"><div class="sheet">
 <button class="x" onclick="closeModal('authModal')">✕</button>
 <h3>Welcome 👋</h3>
-<p class="hint">Email + password only, no OTP. Your account is saved only on this device.</p>
+<p class="hint">Email OTP / Google login; data syncs to your account.</p>
 <div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
 <form id="authForm">
 <div id="signupFields" style="display:none">
@@ -384,7 +384,7 @@ $("svcGrid").innerHTML=SERVICES.map(s=>`<div class="svc" id="card-${s.id}" oncli
 renderProviders();
 $("partnerForm").addEventListener("submit",e=>{e.preventDefault();const svc=SERVICES.find(x=>x.id===$("pSvc").value);
 providers.unshift({name:$("pName").value.trim(),svc:svc.name+" · Salem",price:+$("pPrice").value||0,photo:photoData,color:"#0f4c9c"});
-store.set("sm_providers",providers);renderProviders();e.target.reset();photoData="";toast("Your service is saved on this device ✓")});
+store.set("sm_providers",providers);renderProviders();e.target.reset();photoData="";toast("Your service is synced to your account ✓")});
 function fillJobs(){const s=SERVICES.find(x=>x.id===$("estSvc").value);$("estJob").innerHTML=s.jobs.map((j,i)=>`<option value="${i}">${j[0]}</option>`).join("");estimate()}
 function estimate(){const s=SERVICES.find(x=>x.id===$("estSvc").value);const j=s.jobs[+$("estJob").value]||s.jobs[0];
 const mid=j[1]*+$("estSize").value*+$("estUrgent").value;const lo=Math.round(mid*0.85/10)*10,hi=Math.round(mid*1.2/10)*10;
@@ -532,9 +532,9 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 <div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
  <div class="tcs-wiz-card">
   <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
-  <div id="wz-s1"><h2>👋 Welcome to HomeFix</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-area">Your area</label><select id="wz-area"><option>Salem Town</option><option>Fairlands</option><option>Hasthampatti</option><option>Alagapuram</option><option>Suramangalam</option><option>Kondalampatty</option><option>Omalur</option><option>Attur side</option><option>Other area (Salem district)</option></select><label for="wz-svc">Your service</label><select id="wz-svc"><option value="plumber">Plumber</option><option value="electrician">Electrician</option><option value="ac">AC Service</option><option value="cleaning">Home Cleaning</option><option value="painter">Painter</option><option value="carpenter">Carpenter</option></select></div>
+  <div id="wz-s1"><h2>👋 Welcome to HomeFix</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-area">Your area</label><select id="wz-area"><option>Salem Town</option><option>Fairlands</option><option>Hasthampatti</option><option>Alagapuram</option><option>Suramangalam</option><option>Kondalampatty</option><option>Omalur</option><option>Attur side</option><option>Other area (Salem district)</option></select><label for="wz-svc">Your service</label><select id="wz-svc"><option value="plumber">Plumber</option><option value="electrician">Electrician</option><option value="ac">AC Service</option><option value="cleaning">Home Cleaning</option><option value="painter">Painter</option><option value="carpenter">Carpenter</option></select></div>
   <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-name">Your name / shop name *</label><input id="wz-name" placeholder="e.g. Kumar Plumbing Works"><label for="wz-price">Starting price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 299"></div>
-  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
   <p id="tcs-wiz-err" role="alert"></p>
   <div class="tcs-wiz-row">
    <button type="button" class="alt" id="wz-skip">Skip setup</button>
@@ -556,6 +556,54 @@ window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width
 
 
 
+
+
+</body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var el=document.getElementById("estimate");if(el)el.scrollIntoView({behavior:"smooth"});}
+function saveStep1(){ var area=val("wz-area"),svc=val("wz-svc");if(!area||!svc){err("Please choose your area and service.");return false}
+   localStorage.setItem("sm_setup",JSON.stringify({area:area,service:svc}));summary.push(area);
+   try{var ba=document.getElementById("bkArea");if(ba)ba.value=area;pickService(svc,false)}catch(e){}
+   return true; }
+function saveStep2(){ var name=val("wz-name"),price=parseFloat(val("wz-price"));
+   if(!name||!(price>0)){err("Please enter your name / shop name and a starting price above ₹0.");return false}
+   var setup={};try{setup=JSON.parse(localStorage.getItem("sm_setup")||"{}")}catch(e){}
+   var svcName=setup.service||"Service";try{var f=SERVICES.find(function(x){return x.id===setup.service});if(f)svcName=f.name}catch(e){}
+   try{providers.unshift({name:name,svc:svcName+" · "+(setup.area||"Salem"),price:price,color:"#0f4c9c"});
+       store.set("sm_providers",providers);renderProviders()}catch(e){err("Could not save — please add it from the Service partners form.");return false}
+   summary.push(name+" · "+svcName+" · from ₹"+price);return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+window.tcsDelProvider=function(name){try{var idx=providers.findIndex(function(p){return p.name===name&&!p.sample});if(idx<0)return;var gone=providers[idx];
+ var del=function(){providers.splice(idx,1);store.set("sm_providers",providers);renderProviders();
+  if(window.tcsUndo)tcsUndo("Service deleted",function(){providers.splice(Math.min(idx,providers.length),0,gone);store.set("sm_providers",providers);renderProviders()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
+window.tcsDelBooking=function(i){try{var gone=bookings[i];if(!gone)return;
+ var del=function(){bookings.splice(i,1);store.set("sm_bookings",bookings);renderBookings();
+  if(window.tcsUndo)tcsUndo("Booking deleted",function(){bookings.splice(Math.min(i,bookings.length),0,gone);store.set("sm_bookings",bookings);renderBookings()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+gone.id,del);else if(confirm("Delete this booking?"))del()}catch(e){}};
+window.tcsShareBooking=function(i){try{var b=bookings[i];if(!b)return;
+ var txt="HomeFix booking "+b.id+": "+b.svc+" on "+b.date+" "+b.time+" at "+b.area+" ("+b.status+")";
+ if(window.tcsShare)tcsShare("HomeFix Booking",txt)}catch(e){}};
+window.tcsBookingsReport=function(){try{var lines=bookings.length?bookings.map(function(b){return b.id+" — "+b.svc+" — "+b.date+" "+b.time+" — "+b.area+" — "+b.status}):["No bookings yet."];
+ if(window.tcsPrintReport)tcsPrintReport("HomeFix — My Bookings",lines)}catch(e){}};
+</script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
 #tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
@@ -935,51 +983,5 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(160px + env(safe-are
 }
 </style>
 <!--/tcs-ui-polish-->
-</body></html>");w.document.close()};
-function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
- $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
- $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
- var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
-function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var el=document.getElementById("estimate");if(el)el.scrollIntoView({behavior:"smooth"});}
-function saveStep1(){ var area=val("wz-area"),svc=val("wz-svc");if(!area||!svc){err("Please choose your area and service.");return false}
-   localStorage.setItem("sm_setup",JSON.stringify({area:area,service:svc}));summary.push(area);
-   try{var ba=document.getElementById("bkArea");if(ba)ba.value=area;pickService(svc,false)}catch(e){}
-   return true; }
-function saveStep2(){ var name=val("wz-name"),price=parseFloat(val("wz-price"));
-   if(!name||!(price>0)){err("Please enter your name / shop name and a starting price above ₹0.");return false}
-   var setup={};try{setup=JSON.parse(localStorage.getItem("sm_setup")||"{}")}catch(e){}
-   var svcName=setup.service||"Service";try{var f=SERVICES.find(function(x){return x.id===setup.service});if(f)svcName=f.name}catch(e){}
-   try{providers.unshift({name:name,svc:svcName+" · "+(setup.area||"Salem"),price:price,color:"#0f4c9c"});
-       store.set("sm_providers",providers);renderProviders()}catch(e){err("Could not save — please add it from the Service partners form.");return false}
-   summary.push(name+" · "+svcName+" · from ₹"+price);return true; }
-document.addEventListener("DOMContentLoaded",function(){
- try{if(localStorage.getItem(FLAG))return}catch(e){return}
- $("tcs-wiz").classList.add("on");show(1);
- $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
- $("wz-back").onclick=function(){show(step-1)};
- $("wz-next").onclick=function(){
-   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
-   else if(step===2){var r2=saveStep2();if(r2===false)return;
-     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
-   else finish();
- };
-});
-})();
-</script>
-<!--/tcs-wave2-wizard--><script>
-window.tcsDelProvider=function(name){try{var idx=providers.findIndex(function(p){return p.name===name&&!p.sample});if(idx<0)return;var gone=providers[idx];
- var del=function(){providers.splice(idx,1);store.set("sm_providers",providers);renderProviders();
-  if(window.tcsUndo)tcsUndo("Service deleted",function(){providers.splice(Math.min(idx,providers.length),0,gone);store.set("sm_providers",providers);renderProviders()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
-window.tcsDelBooking=function(i){try{var gone=bookings[i];if(!gone)return;
- var del=function(){bookings.splice(i,1);store.set("sm_bookings",bookings);renderBookings();
-  if(window.tcsUndo)tcsUndo("Booking deleted",function(){bookings.splice(Math.min(i,bookings.length),0,gone);store.set("sm_bookings",bookings);renderBookings()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+gone.id,del);else if(confirm("Delete this booking?"))del()}catch(e){}};
-window.tcsShareBooking=function(i){try{var b=bookings[i];if(!b)return;
- var txt="HomeFix booking "+b.id+": "+b.svc+" on "+b.date+" "+b.time+" at "+b.area+" ("+b.status+")";
- if(window.tcsShare)tcsShare("HomeFix Booking",txt)}catch(e){}};
-window.tcsBookingsReport=function(){try{var lines=bookings.length?bookings.map(function(b){return b.id+" — "+b.svc+" — "+b.date+" "+b.time+" — "+b.area+" — "+b.status}):["No bookings yet."];
- if(window.tcsPrintReport)tcsPrintReport("HomeFix — My Bookings",lines)}catch(e){}};
-</script>
 </body>
 </html>

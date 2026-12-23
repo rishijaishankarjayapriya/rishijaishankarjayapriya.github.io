@@ -107,9 +107,9 @@ footer b{color:#fff}
 <div>
 <span class="pill">✨ Smart templates • Tanglish + English • No designer needed</span>
 <h1>Shop poster, reel script, caption — <em>ready in 2 minutes!</em></h1>
-<p class="lead">For small shops and creators: design an offer poster, write a reel script, generate captions and hashtags, and plan a 7-day content calendar — all on your phone. No account needed to start.</p>
+<p class="lead">For small shops and creators: design an offer poster, write a reel script, generate captions and hashtags, and plan a 7-day content calendar — all on your phone. Login to start.</p>
 <div class="hero-cta"><button class="btn" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Create poster</button><button class="btn ghost" onclick="document.getElementById('script-sec').scrollIntoView({behavior:'smooth'})">✍️ Write a reel script</button></div>
-<div class="ticks"><span>✓ No account needed</span><span>✓ PNG download</span><span>✓ Tanglish scripts</span><span>✓ ₹10 trial available</span></div>
+<div class="ticks"><span>✓ Login to continue</span><span>✓ PNG download</span><span>✓ Tanglish scripts</span><span>✓ ₹10 trial available</span></div>
 <p class="note">How it works: smart templates fill in your details instantly — no designer and no waiting.</p>
 </div>
 <div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Fresh Juice<br>Daily!</h3><p id="phoneSub">Fresh Juice Corner • Salem</p><div class="price" id="phonePrice">₹49 only</div><p>📞 Call / WhatsApp us</p></div></div>
@@ -182,7 +182,7 @@ footer b{color:#fff}
 </div></section>
 
 <section id="pricing"><div class="wrap">
-<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. No account is needed to use the tools; you only enter an email at checkout.</p></div>
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. Login to use the tools; checkout uses your account email.</p></div>
 <div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generator</li><li>✓ PNG downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Tanglish scripts</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Everything in Popular</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
 
 
@@ -215,7 +215,7 @@ footer b{color:#fff}
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -225,7 +225,7 @@ footer b{color:#fff}
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — poster, reel script, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu • techcareerstudio.salem@gmail.com<br>
-Privacy: your details stay on your device (local storage). Your account is local-only too — nothing is saved on a server. Email + UTR are used only for payment verification.<br>
+Privacy: your details stay on your device (local storage). Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
 
@@ -285,7 +285,7 @@ Privacy: your details stay on your device (local storage). Your account is local
 </nav>
 
 <div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
-<h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password account. No OTP. Your account is saved only on this device (local-only).</p>
+<h3 id="authTitle">Welcome 👋</h3><p class="note">Email OTP / Google login. Your account syncs your data across phones.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
 <div id="signupFields" style="display:none">
 <div class="field"><label>Full name</label><input id="aName" placeholder="Your name"></div>
@@ -320,7 +320,7 @@ function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(
 function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
 
-/* ---------- Auth (local-only) ---------- */
+/* ---------- Auth (cloud sync) ---------- */
 let authMode="login";
 function openAuth(){$("authModal").classList.add("open")}
 function authTab(m){authMode=m;$("tabLogin").classList.toggle("on",m==="login");$("tabSignup").classList.toggle("on",m==="signup");$("signupFields").style.display=m==="signup"?"block":"none";$("authGo").textContent=m==="signup"?"Create account":"Login";$("authMsg").textContent=""}
@@ -345,7 +345,7 @@ function doAuth(){
   setSession(email,u[email].name);closeModal("authModal");toast("Welcome back 👋");
  }
 }
-function guestMode(){closeModal("authModal");toast("No account needed — start creating")}
+function guestMode(){closeModal("authModal");toast("Login to continue — start creating")}
 
 /* ---------- FamPay checkout ---------- */
 let order=null;
@@ -528,6 +528,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

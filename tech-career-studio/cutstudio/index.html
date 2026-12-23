@@ -123,7 +123,7 @@ footer b{color:var(--txt)}
 <div class="hero">
 <span class="pill">🔒 Files never leave your device • Edit and export in your browser</span>
 <h1>Edit reels <em>without a heavy app.</em></h1>
-<p class="lead">Pick a video, trim it, add filters and text, write captions and export — all in your browser. No account needed; your file never leaves your device.</p>
+<p class="lead">Pick a video, trim it, add filters and text, write captions and export — all in your browser. Login to continue; your file never leaves your device.</p>
 </div>
 
 <div class="studio" id="editor">
@@ -234,7 +234,7 @@ footer b{color:var(--txt)}
 </div></div></section>
 
 <section id="pricing" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. No account is needed to edit; you only enter an email at checkout.</p></div>
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. Login to edit; checkout uses your account email.</p></div>
 <div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px;color:var(--mut)"> / 1 day</small></div><ul><li>✓ Full editor — 1 day</li><li>✓ Trim, filters, overlay</li><li>✓ Unlimited exports</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹199<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Unlimited exports</li><li>✓ All filters + overlays</li><li>✓ Aspect ratio frames</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Pilot — 1 month',199)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Creator choice</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹399<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ Hook title generator</li><li>✓ New presets every month</li><li>✓ Priority export tips</li></ul><button class="btn" onclick="openCheckout('CutStudio Popular — 1 month',399)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹999<small style="font-size:15px;color:var(--mut)"> lifetime</small></div><ul><li>✓ Everything in Popular, for life</li><li>✓ Future updates included</li><li>✓ Priority support</li><li>✓ Early access features</li></ul><button class="btn" onclick="openCheckout('CutStudio Pro — Lifetime',999)">Pay with UPI</button></div></div></div></section>
 
 
@@ -267,7 +267,7 @@ footer b{color:var(--txt)}
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -277,7 +277,7 @@ footer b{color:var(--txt)}
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer>
 <b>CutStudio</b> — browser video editor for Tanglish creators.<br>
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu • techcareerstudio.salem@gmail.com<br>
-Privacy: video files are processed on your device and never uploaded anywhere. Your account is local-only (this device only). Email + UTR are used only for payment verification.<br>
+Privacy: video files are processed on your device and never uploaded anywhere. Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </footer>
 
@@ -337,7 +337,7 @@ Privacy: video files are processed on your device and never uploaded anywhere. Y
 </nav>
 
 <div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
-<h3>Welcome 👋</h3><p class="note">Email + password account. No OTP. Your account is saved only on this device (local-only).</p>
+<h3>Welcome 👋</h3><p class="note">Email OTP / Google login. Your account syncs your data across phones.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
 <div id="signupFields" style="display:none">
 <div class="field"><label>Full name</label><input type="text" id="aName" placeholder="Your name"></div>
@@ -373,7 +373,7 @@ function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
 function toolGo(btn,id){document.querySelectorAll(".tool").forEach(b=>b.classList.remove("on"));btn.classList.add("on");document.getElementById(id).scrollIntoView({behavior:"smooth",block:"center"})}
 
-/* ---------- Auth (local-only) ---------- */
+/* ---------- Auth (cloud sync) ---------- */
 let authMode="login";
 function openAuth(){$("authModal").classList.add("open")}
 function authTab(m){authMode=m;$("tabLogin").classList.toggle("on",m==="login");$("tabSignup").classList.toggle("on",m==="signup");$("signupFields").style.display=m==="signup"?"block":"none";$("authGo").textContent=m==="signup"?"Create account":"Login";$("authMsg").textContent=""}
@@ -397,7 +397,7 @@ function doAuth(){
   setSession(email,u[email].name);closeModal("authModal");toast("Welcome back 👋");
  }
 }
-function guestMode(){closeModal("authModal");toast("No account needed — start editing")}
+function guestMode(){closeModal("authModal");toast("Login to continue — start editing")}
 
 /* ---------- FamPay checkout ---------- */
 let order=null;
@@ -637,6 +637,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

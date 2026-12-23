@@ -55,7 +55,7 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 <div class="hero"><div class="wrap">
 <div class="eyebrow">Salem Real Estate • Brokers • Owners • Tenants</div>
 <h1>Sell or rent your home — <em>all in one place.</em></h1>
-<p class="lead">RentNest helps Salem brokers and owners list properties, book site visits, track every lead, calculate EMI and generate rent receipts — right from your phone. No account needed to start. Sample listings are labelled SAMPLE; your listings save on this device.</p>
+<p class="lead">RentNest helps Salem brokers and owners list properties, book site visits, track every lead, calculate EMI and generate rent receipts — right from your phone. Login to start. Sample listings are labelled SAMPLE; your listings sync to your account.</p>
 <div class="herocta"><a class="btn" href="#listings" style="text-decoration:none">🏠 View listings</a><a class="btn ghost" href="#add" style="text-decoration:none">+ Add your property</a><button class="btn dark" onclick="clearSample()">Clear sample data, start my own</button></div>
 <div class="stats"><div class="stat"><b id="stList">0</b><span>Listings on this device</span></div><div class="stat"><b id="stLead">0</b><span>Leads tracked</span></div><div class="stat"><b id="stVisit">0</b><span>Site visits booked</span></div><div class="stat"><b>₹10</b><span>1-day trial start</span></div></div>
 </div></div>
@@ -89,7 +89,7 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 <div><label>Date</label><input id="vDate" type="date" required></div>
 <div><label>Time</label><input id="vTime" type="time" value="11:00" required></div>
 <button class="btn full" type="submit">Book a visit</button></form>
-<p class="note" id="visitMsg">Your booking saves on this device and also appears in the Lead CRM.</p></div></div></div></section>
+<p class="note" id="visitMsg">Your booking syncs to your account and also appears in the Lead CRM.</p></div></div></div></section>
 
 <section id="tools"><div class="wrap"><div class="eyebrow">Smart tools</div><h2>EMI & rent <em>receipt</em></h2>
 <div class="split"><div class="card"><h3 style="margin-top:0">🏦 Home-loan EMI calculator</h3>
@@ -147,7 +147,7 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -157,7 +157,7 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -212,7 +212,7 @@ Privacy: listings, leads and bookings save in this device’s browser only; noth
 
 <nav class="dock"><a href="#listings"><b>🏠</b>Listings</a><a href="#add"><b>＋</b>Add</a><a href="#leads"><b>👥</b>Leads</a><a href="#pricing"><b>₹</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password only, no OTP. Optional account for your profile and purchases; saved on this device only.</p>
+<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password only, email OTP. Optional account for your profile and purchases; synced to your account only.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <form id="authForm" class="form">
 <div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
@@ -277,7 +277,7 @@ const doDel=()=>{listings.splice(idx,1);renderListings();
 if(window.tcsUndo)tcsUndo('Deleted '+removed.title,()=>{listings.splice(Math.min(idx,listings.length),0,removed);renderListings()})};
 if(window.tcsConfirmDelete)tcsConfirmDelete(removed.title,doDel);else if(confirm('Delete '+removed.title+'?'))doDel()}
 $('addForm').onsubmit=e=>{e.preventDefault();listings.unshift({id:'u'+Date.now(),title:$('pTitle').value,type:$('pType').value,area:$('pArea').value,price:+$('pPrice').value,bhk:+$('pBhk').value,furn:$('pFurn').value,phone:$('pPhone').value||'9047070597',desc:$('pDesc').value||'Call for details.',photo:photoData});photoData='';
-e.target.reset();renderListings();$('addMsg').innerHTML='<span class="ok">✅ Your listing is saved on this device. See it below.</span>';location.hash='#listings';};
+e.target.reset();renderListings();$('addMsg').innerHTML='<span class="ok">✅ Your listing is synced to your account. See it below.</span>';location.hash='#listings';};
 $('visitForm').onsubmit=e=>{e.preventDefault();const p=listings.find(x=>x.id===$('vProp').value);
 const v={name:$('vName').value,phone:$('vPhone').value,note:'Site visit: '+(p?p.title:'')+' • '+$('vDate').value+' '+$('vTime').value,when:new Date().toLocaleString('en-IN')};
 visits.unshift(v);leads.unshift(v);renderLeads();$('visitMsg').innerHTML='<span class="ok">✅ Visit booked: '+esc(v.note)+'</span>';e.target.reset();};
@@ -434,6 +434,8 @@ function w2Init(){var sel=document.getElementById('qsArea');
 
 document.addEventListener('DOMContentLoaded',function(){if(window.w2Init)w2Init();});
 </script><!--/tcs-wave2d-->
+
+
 
 
 

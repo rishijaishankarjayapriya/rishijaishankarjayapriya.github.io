@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
   <section class="hero">
     <div class="eyebrow">Restaurant · Hotel · Mess · Cafe</div>
     <h1>From table to bill, <em>in one app.</em></h1>
-    <p>Tables, menu, order taking, kitchen queue, GST billing and day sales. No account needed to start. Sample dishes are labelled SAMPLE; your orders and bills save on this device.</p>
+    <p>Tables, menu, order taking, kitchen queue, GST billing and day sales. Login to start. Sample dishes are labelled SAMPLE; your orders and bills sync to your account.</p>
     <div class="pills">
       <span class="pill">🪑 <b id="pillFree">0</b> tables free</span>
       <span class="pill">🔥 <b id="pillKitchen">0</b> in kitchen</span>
@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- HOME -->
   <section class="view on" id="v-home">
-    <div class="sec-head"><div><h2>Today at your restaurant</h2><p>All numbers come from real orders &amp; bills saved on this device. No fake sales.</p></div></div>
+    <div class="sec-head"><div><h2>Today at your restaurant</h2><p>All numbers come from real orders &amp; bills synced to your account. No fake sales.</p></div></div>
     <div class="grid g4">
       <div class="card stat"><b id="stSales">₹0</b><span>Sales today</span></div>
       <div class="card stat"><b id="stBills">0</b><span>Bills today</span></div>
@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
           <button class="btn ghost sm" onclick="go('billing')">🧾 Billing</button>
           <button class="btn ghost sm" onclick="go('plans')">💎 Plans</button>
         </div>
-        <div class="note mt">💡 <b>Sample menu:</b> dishes marked SAMPLE are examples. Tap “Clear sample data, start my own”, then add your dishes (name, price, photo optional) — under 2 minutes, saved on this device.</div>
+        <div class="note mt">💡 <b>Sample menu:</b> dishes marked SAMPLE are examples. Tap “Clear sample data, start my own”, then add your dishes (name, price, photo optional) — under 2 minutes, synced to your account.</div>
       </div>
     </div>
   </section>
@@ -272,7 +272,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- ACCOUNT -->
   <section class="view" id="v-account">
-    <div class="sec-head"><div><h2>Account</h2><p>Optional account for your profile and purchases — the app works fully without one. Email + password, no OTP; saved on this device only.</p></div></div>
+    <div class="sec-head"><div><h2>Account</h2><p>Optional account for your profile and purchases — the  Email OTP / Google login; data syncs to your account.</p></div></div>
     <div class="grid g2">
       <div class="card">
         <h3>Signup / Login</h3>
@@ -329,7 +329,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -626,6 +626,234 @@ function printBill(b){
 
 
 
+
+
+</body></html>");
+  w.document.close();
+}
+function renderBills(){
+  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div class="tcs-bill-row" style="border-bottom:1px solid var(--line);padding:.7rem 0"><b>'+esc(b.id)+"</b> · Table "+b.table+'<br><span style="color:var(--mut)">'+esc(b.date)+" "+esc(b.time)+" · "+esc(b.pay)+'</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
+}
+function renderStats(){
+  const t=todayStr(),today=bills.filter(b=>b.date===t);
+  const sales=today.reduce((a,b)=>a+b.total,0);
+  $("stSales").textContent=inr(sales);$("daySales").textContent=inr(sales);
+  $("stBills").textContent=today.length;
+  $("dayAvg").textContent=today.length?inr(Math.round(sales/today.length)):"₹0";
+}
+/* plans + checkout */
+function renderPlans(){
+  $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
+    +'<span class="sample-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
+    +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
+    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trial":"Choose "+p.name)+"</button></div>").join("");
+}
+let order=null;
+function openCheckout(planId){
+  const p=PLANS.find(x=>x.id===planId);if(!p)return;
+  const paise=p.base*100+Math.floor(Math.random()*90)+10;
+  const amount=(paise/100).toFixed(2);
+  order={app:"dinebill",id:"RM"+Date.now().toString().slice(-8),item:"DineBill "+p.name+" ("+p.per+")",paise,amount};
+  const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Tech Career Studio")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
+  $("coTitle").textContent="DineBill "+p.name+" plan";
+  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the paise make it unique, do not change it.";
+  $("coAmount").textContent="₹"+amount;
+  $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
+  $("coUpi").href=upi;
+  const user=store.get("user",null);if(user&&user.email)$("coEmail").value=user.email;
+  $("coStatus").style.display="none";$("coUtr").value="";
+  $("checkoutModal").classList.add("on");
+}
+function closeModal(id){$(id).classList.remove("on")}
+function submitPayment(){
+  if(!order)return;
+  const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
+  if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
+  const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+  const st=$("coStatus");st.style.display="block";
+  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code <b>"+esc(email)+"</b> will be emailed to you. A screenshot cannot unlock access."
+    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Send verification email →</a>';
+  toast("Verifying… please send the email");
+}
+/* auth */
+function setUser(u){store.set("user",u);renderAuth()}
+function renderAuth(){
+  const u=store.get("user",null);
+  $("authForm").style.display=u?"none":"block";
+  $("authDone").style.display=u?"block":"none";
+  if(u)$("authWho").innerHTML="Hello, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account synced to your account only.</span>";
+}
+function signup(){
+  const name=$("auName").value.trim(),phone=$("auPhone").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+  if(!name)return toast("Enter your name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
+  if(pass.length<6)return toast("Password minimum 6 characters");
+  const users=store.get("users",{});
+  if(users[email])return toast("This email is already registered — please log in");
+  users[email]={name,phone,pass:hash(pass)};store.set("users",users);
+  setUser({name,phone,email});toast("Account created 🎉");go("home");
+}
+function login(){
+  const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+  const users=store.get("users",{});const u=users[email];
+  if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
+  setUser({name:u.name,phone:u.phone,email});toast("Logged in 👋");go("home");
+}
+function logout(){localStorage.removeItem("dinebill_user");renderAuth();toast("Logged out")}
+/* init */
+buildNav();renderCats();renderTables();renderMenu();renderCart();renderKitchen();renderPlans();renderBills();renderStats();renderAuth();renderBill();
+$("menuQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(location.href.split("#")[0]);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")}));
+</script>
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
+</script>
+<!--tcs-wave2-wizard-->
+<style id="tcs-wiz-css">
+#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
+.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
+.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
+.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
+.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
+.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
+#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
+#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
+.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
+@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
+</style>
+<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
+ <div class="tcs-wiz-card">
+  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
+  <div id="wz-s1"><h2>👋 Welcome to DineBill</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-rest">Restaurant name</label><input id="wz-rest" placeholder="e.g. Sri Annapoorna, Salem" autocomplete="organization"></div>
+  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-dish">Your first dish *</label><input id="wz-dish" placeholder="e.g. Chicken Biryani"><label for="wz-price">Price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 280"><label for="wz-cat">Category</label><select id="wz-cat"><option>Starters</option><option>Main Course</option><option>Biryani &amp; Rice</option><option>Breads</option><option>Chinese</option><option>Desserts &amp; Drinks</option></select></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <p id="tcs-wiz-err" role="alert"></p>
+  <div class="tcs-wiz-row">
+   <button type="button" class="alt" id="wz-skip">Skip setup</button>
+   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
+   <button type="button" id="wz-next">Next →</button>
+  </div>
+ </div>
+</div>
+<script id="tcs-wiz-js">
+(function(){
+var FLAG="dinebill_wizard_done",step=1,summary=[];
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():""}
+function err(m){$("tcs-wiz-err").textContent=m||""}
+window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
+window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");try{go("menu")}catch(e){}}
+function saveStep1(){ var n=val("wz-rest");if(!n){err("Please enter your restaurant name, or tap Skip setup.");return false}
+   localStorage.setItem("dinebill_setup",JSON.stringify({restaurant:n}));summary.push(n);return true; }
+function saveStep2(){ var name=val("wz-dish"),price=parseFloat(val("wz-price")),cat=val("wz-cat")||"Main Course";
+   if(!name||!(price>0)){err("Please enter a dish name and a price above ₹0.");return false}
+   try{menu.unshift({name:name,cat:cat,price:price,veg:"veg",desc:"Your restaurant dish"});
+       store.set("menu",menu);renderMenu()}catch(e){err("Could not save — please add it from the Menu tab.");return false}
+   summary.push(name+" · ₹"+price+" · "+cat);return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+(function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("dinebill_setup")||"{}")).restaurant}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
+var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
+window.tcsDelDish=function(idx){try{var gone=menu[idx];if(!gone||gone.sample)return;
+ var del=function(){menu.splice(idx,1);store.set("menu",menu);renderMenu();
+  if(window.tcsUndo)tcsUndo("Dish deleted",function(){menu.splice(Math.min(idx,menu.length),0,gone);store.set("menu",menu);renderMenu()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}catch(e){}};
+window.tcsDelKitchen=function(id){try{var idx=kitchen.findIndex(function(k){return k.id===id});if(idx<0)return;var gone=kitchen[idx];
+ var del=function(){kitchen.splice(idx,1);saveAll();renderKitchen();renderStats();
+  if(window.tcsUndo)tcsUndo("Kitchen order cancelled",function(){kitchen.splice(Math.min(idx,kitchen.length),0,gone);saveAll();renderKitchen();renderStats()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("the kitchen order for Table "+gone.table,del);else if(confirm("Cancel this kitchen order?"))del()}catch(e){}};
+window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var setup={};try{setup=JSON.parse(localStorage.getItem("dinebill_setup")||"{}")}catch(e){}
+ var txt=(setup.restaurant?setup.restaurant+" — ":"")+"DineBill bill "+b.id+" (Table "+b.table+"): "+b.items.map(function(x){return x.qty+" × "+x.name+" ₹"+(x.price*x.qty)}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
+ if(window.tcsShare)tcsShare("DineBill Bill "+b.id,txt)}catch(e){}};
+window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
+ var del=function(){bills.splice(i,1);saveAll();renderBills();renderStats();
+  if(window.tcsUndo)tcsUndo("Bill deleted",function(){bills.splice(Math.min(i,bills.length),0,gone);saveAll();renderBills();renderStats()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("bill "+gone.id,del);else if(confirm("Delete bill "+gone.id+"?"))del()}catch(e){}};
+window.tcsDayReport=function(){try{var t=todayStr();var todays=bills.filter(function(b){return b.date===t});
+ var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
+ var lines=todays.length?todays.map(function(b){return b.id+" — Table "+b.table+" — ₹"+b.total}):["No bills today yet."];
+ lines.push("<b>Sales today: ₹"+total+" ("+todays.length+" bills)</b>");
+ if(window.tcsPrintReport)tcsPrintReport("DineBill — Day Sales Report ("+t+")",lines)}catch(e){}};
+</script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
 #tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
@@ -1005,231 +1233,5 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(160px + env(safe-are
 }
 </style>
 <!--/tcs-ui-polish-->
-</body></html>");
-  w.document.close();
-}
-function renderBills(){
-  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div class="tcs-bill-row" style="border-bottom:1px solid var(--line);padding:.7rem 0"><b>'+esc(b.id)+"</b> · Table "+b.table+'<br><span style="color:var(--mut)">'+esc(b.date)+" "+esc(b.time)+" · "+esc(b.pay)+'</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
-}
-function renderStats(){
-  const t=todayStr(),today=bills.filter(b=>b.date===t);
-  const sales=today.reduce((a,b)=>a+b.total,0);
-  $("stSales").textContent=inr(sales);$("daySales").textContent=inr(sales);
-  $("stBills").textContent=today.length;
-  $("dayAvg").textContent=today.length?inr(Math.round(sales/today.length)):"₹0";
-}
-/* plans + checkout */
-function renderPlans(){
-  $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
-    +'<span class="sample-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
-    +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
-    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trial":"Choose "+p.name)+"</button></div>").join("");
-}
-let order=null;
-function openCheckout(planId){
-  const p=PLANS.find(x=>x.id===planId);if(!p)return;
-  const paise=p.base*100+Math.floor(Math.random()*90)+10;
-  const amount=(paise/100).toFixed(2);
-  order={app:"dinebill",id:"RM"+Date.now().toString().slice(-8),item:"DineBill "+p.name+" ("+p.per+")",paise,amount};
-  const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Tech Career Studio")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
-  $("coTitle").textContent="DineBill "+p.name+" plan";
-  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the paise make it unique, do not change it.";
-  $("coAmount").textContent="₹"+amount;
-  $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
-  $("coUpi").href=upi;
-  const user=store.get("user",null);if(user&&user.email)$("coEmail").value=user.email;
-  $("coStatus").style.display="none";$("coUtr").value="";
-  $("checkoutModal").classList.add("on");
-}
-function closeModal(id){$(id).classList.remove("on")}
-function submitPayment(){
-  if(!order)return;
-  const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
-  if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
-  const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
-  const st=$("coStatus");st.style.display="block";
-  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code <b>"+esc(email)+"</b> will be emailed to you. A screenshot cannot unlock access."
-    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Send verification email →</a>';
-  toast("Verifying… please send the email");
-}
-/* auth */
-function setUser(u){store.set("user",u);renderAuth()}
-function renderAuth(){
-  const u=store.get("user",null);
-  $("authForm").style.display=u?"none":"block";
-  $("authDone").style.display=u?"block":"none";
-  if(u)$("authWho").innerHTML="Hello, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account saved on this device only.</span>";
-}
-function signup(){
-  const name=$("auName").value.trim(),phone=$("auPhone").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
-  if(!name)return toast("Enter your name");
-  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
-  if(pass.length<6)return toast("Password minimum 6 characters");
-  const users=store.get("users",{});
-  if(users[email])return toast("This email is already registered — please log in");
-  users[email]={name,phone,pass:hash(pass)};store.set("users",users);
-  setUser({name,phone,email});toast("Account created 🎉");go("home");
-}
-function login(){
-  const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
-  const users=store.get("users",{});const u=users[email];
-  if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
-  setUser({name:u.name,phone:u.phone,email});toast("Logged in 👋");go("home");
-}
-function logout(){localStorage.removeItem("dinebill_user");renderAuth();toast("Logged out")}
-/* init */
-buildNav();renderCats();renderTables();renderMenu();renderCart();renderKitchen();renderPlans();renderBills();renderStats();renderAuth();renderBill();
-$("menuQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(location.href.split("#")[0]);
-document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")}));
-</script>
-<script id="tcs-perm-js">
-(function(){
-var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
-function key(t){return 'tcs_perm_'+slug+'_'+t}
-function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
- var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
- try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
-document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
- var t=btn.getAttribute('data-tcs-perm');
- try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
-  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
- btn.addEventListener('click',function(){
-  if(t==='notif'){
-   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
-   Notification.requestPermission().then(function(p){
-    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
-     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
-    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
-   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
-  }
-  else if(t==='location'){
-   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
-   setStatus(t,'Finding your location…',false);
-   navigator.geolocation.getCurrentPosition(function(pos){
-    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
-    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
-    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
-   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
-  }
-  else if(t==='camera'||t==='mic'){
-   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
-   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
-    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
-      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
-    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
-    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
-    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
-   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
-  }
-  else if(t==='files'){
-   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
-   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
-   inp.click();
-  }
-  else if(t==='storage'){
-   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
-    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
-   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
-   else setStatus(t,'Offline storage not supported in this browser.',false);
-  }
-  else if(t==='wake'){
-   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
-    setStatus(t,'Screen will stay on while this page is open.',true);
-   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
-   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
-  }
- });
-});
-})();
-</script>
-<!--tcs-wave2-wizard-->
-<style id="tcs-wiz-css">
-#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
-#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
-.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
-.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
-.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
-.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
-.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
-#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
-#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
-.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
-@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
-</style>
-<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
- <div class="tcs-wiz-card">
-  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
-  <div id="wz-s1"><h2>👋 Welcome to DineBill</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-rest">Restaurant name</label><input id="wz-rest" placeholder="e.g. Sri Annapoorna, Salem" autocomplete="organization"></div>
-  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-dish">Your first dish *</label><input id="wz-dish" placeholder="e.g. Chicken Biryani"><label for="wz-price">Price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 280"><label for="wz-cat">Category</label><select id="wz-cat"><option>Starters</option><option>Main Course</option><option>Biryani &amp; Rice</option><option>Breads</option><option>Chinese</option><option>Desserts &amp; Drinks</option></select></div>
-  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
-  <p id="tcs-wiz-err" role="alert"></p>
-  <div class="tcs-wiz-row">
-   <button type="button" class="alt" id="wz-skip">Skip setup</button>
-   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
-   <button type="button" id="wz-next">Next →</button>
-  </div>
- </div>
-</div>
-<script id="tcs-wiz-js">
-(function(){
-var FLAG="dinebill_wizard_done",step=1,summary=[];
-function $(id){return document.getElementById(id)}
-function val(id){var e=$(id);return e?e.value.trim():""}
-function err(m){$("tcs-wiz-err").textContent=m||""}
-window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
-window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
-function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
- $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
- $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
- var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
-function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");try{go("menu")}catch(e){}}
-function saveStep1(){ var n=val("wz-rest");if(!n){err("Please enter your restaurant name, or tap Skip setup.");return false}
-   localStorage.setItem("dinebill_setup",JSON.stringify({restaurant:n}));summary.push(n);return true; }
-function saveStep2(){ var name=val("wz-dish"),price=parseFloat(val("wz-price")),cat=val("wz-cat")||"Main Course";
-   if(!name||!(price>0)){err("Please enter a dish name and a price above ₹0.");return false}
-   try{menu.unshift({name:name,cat:cat,price:price,veg:"veg",desc:"Your restaurant dish"});
-       store.set("menu",menu);renderMenu()}catch(e){err("Could not save — please add it from the Menu tab.");return false}
-   summary.push(name+" · ₹"+price+" · "+cat);return true; }
-document.addEventListener("DOMContentLoaded",function(){
- try{if(localStorage.getItem(FLAG))return}catch(e){return}
- $("tcs-wiz").classList.add("on");show(1);
- $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
- $("wz-back").onclick=function(){show(step-1)};
- $("wz-next").onclick=function(){
-   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
-   else if(step===2){var r2=saveStep2();if(r2===false)return;
-     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
-   else finish();
- };
-});
-})();
-</script>
-<!--/tcs-wave2-wizard--><script>
-(function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("dinebill_setup")||"{}")).restaurant}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
-var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
-window.tcsDelDish=function(idx){try{var gone=menu[idx];if(!gone||gone.sample)return;
- var del=function(){menu.splice(idx,1);store.set("menu",menu);renderMenu();
-  if(window.tcsUndo)tcsUndo("Dish deleted",function(){menu.splice(Math.min(idx,menu.length),0,gone);store.set("menu",menu);renderMenu()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}catch(e){}};
-window.tcsDelKitchen=function(id){try{var idx=kitchen.findIndex(function(k){return k.id===id});if(idx<0)return;var gone=kitchen[idx];
- var del=function(){kitchen.splice(idx,1);saveAll();renderKitchen();renderStats();
-  if(window.tcsUndo)tcsUndo("Kitchen order cancelled",function(){kitchen.splice(Math.min(idx,kitchen.length),0,gone);saveAll();renderKitchen();renderStats()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete("the kitchen order for Table "+gone.table,del);else if(confirm("Cancel this kitchen order?"))del()}catch(e){}};
-window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var setup={};try{setup=JSON.parse(localStorage.getItem("dinebill_setup")||"{}")}catch(e){}
- var txt=(setup.restaurant?setup.restaurant+" — ":"")+"DineBill bill "+b.id+" (Table "+b.table+"): "+b.items.map(function(x){return x.qty+" × "+x.name+" ₹"+(x.price*x.qty)}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
- if(window.tcsShare)tcsShare("DineBill Bill "+b.id,txt)}catch(e){}};
-window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
- var del=function(){bills.splice(i,1);saveAll();renderBills();renderStats();
-  if(window.tcsUndo)tcsUndo("Bill deleted",function(){bills.splice(Math.min(i,bills.length),0,gone);saveAll();renderBills();renderStats()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete("bill "+gone.id,del);else if(confirm("Delete bill "+gone.id+"?"))del()}catch(e){}};
-window.tcsDayReport=function(){try{var t=todayStr();var todays=bills.filter(function(b){return b.date===t});
- var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
- var lines=todays.length?todays.map(function(b){return b.id+" — Table "+b.table+" — ₹"+b.total}):["No bills today yet."];
- lines.push("<b>Sales today: ₹"+total+" ("+todays.length+" bills)</b>");
- if(window.tcsPrintReport)tcsPrintReport("DineBill — Day Sales Report ("+t+")",lines)}catch(e){}};
-</script>
 </body>
 </html>

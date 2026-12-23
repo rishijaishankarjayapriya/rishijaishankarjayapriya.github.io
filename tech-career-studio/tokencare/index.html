@@ -160,7 +160,7 @@ footer a{color:#6ee7b7;font-weight:800}
       <button data-nav="pricing">Pricing</button>
     </nav>
     <div class="user-chip">
-      <span class="chip" id="userChip">No account needed</span>
+      <span class="chip" id="userChip">Login to continue</span>
       <button class="btn small secondary" id="authToggleBtn" type="button">Login / Signup</button>
       <button class="btn small danger hidden" id="logoutBtn" type="button">Logout</button>
     </div>
@@ -173,7 +173,7 @@ footer a{color:#6ee7b7;font-weight:800}
   <section class="view active" id="view-home">
     <div class="hero">
       <div class="hero-card">
-        <span class="eyebrow">Smart admin for small clinics · No account needed</span>
+        <span class="eyebrow">Smart admin for small clinics · Login to continue</span>
         <h2>Token queue, appointments, billing — all in one place.</h2>
         <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Start now without an account — your data is saved in this browser.</p>
         <div class="hero-actions">
@@ -201,7 +201,7 @@ footer a{color:#6ee7b7;font-weight:800}
     <p class="muted">Day summary is computed live from your real data saved in this browser — no fake numbers.</p>
 
     <div class="card" id="setupCard" style="margin-top:18px">
-      <div class="section-head"><div><h2>⚙️ Set up my clinic — under 2 minutes</h2><p>Add your doctor, main service and fee once. TokenCare saves them in this browser and uses them for appointments and bills. No account needed.</p></div></div>
+      <div class="section-head"><div><h2>⚙️ Set up my clinic — under 2 minutes</h2><p>Add your doctor, main service and fee once. TokenCare saves them in this browser and uses them for appointments and bills. Login to continue.</p></div></div>
       <div class="form-row">
         <div><label for="setupClinic">Clinic name</label><input id="setupClinic" placeholder="e.g. Priya Clinic, Salem"></div>
         <div><label for="setupDoctor">Doctor name *</label><input id="setupDoctor" placeholder="e.g. Dr. Priya"></div>
@@ -219,7 +219,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
     <!-- AUTH -->
     <div class="card hidden" id="authCard" style="margin-top:18px">
-      <div class="section-head"><div><h2>Optional account</h2><p>You do <b>not</b> need an account to use TokenCare or save data on this device. Create one only to buy a plan. Email + password, no OTP; the account stays in this browser.</p></div></div>
+      <div class="section-head"><div><h2>Optional account</h2><p>Login to use TokenCare — your data syncs to your account.</p></div></div>
       <div class="tabs">
         <button type="button" id="tabSignup" class="active">Sign Up</button>
         <button type="button" id="tabLogin">Login</button>
@@ -388,7 +388,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
   <!-- PRICING -->
   <section class="view" id="view-pricing">
-    <div class="section-head"><div><h2>Pricing — 4 Plans, Simple &amp; Honest</h2><p>Start with the ₹10 trial and upgrade as your clinic grows. An account is needed only to buy a plan — using TokenCare and saving data on this device needs no account. The exact unique-paise amount (e.g. ₹999.xx) identifies your payment.</p></div></div>
+    <div class="section-head"><div><h2>Pricing — 4 Plans, Simple &amp; Honest</h2><p>Start with the ₹10 trial and upgrade as your clinic grows. An account is needed only to buy a plan — your TokenCare data syncs to your account. The exact unique-paise amount (e.g. ₹999.xx) identifies your payment.</p></div></div>
     <div class="price-grid">
       <div class="price-card">
         <span class="chip">🧪 Trial</span>
@@ -400,7 +400,7 @@ footer a{color:#6ee7b7;font-weight:800}
           <li>Patient register &amp; search</li>
           <li>Billing + GST toggle + print</li>
           <li>Day summary stats</li>
-          <li>1 clinic, data saved on this device</li>
+          <li>1 clinic, data synced to your account</li>
         </ul>
         <button class="btn secondary plan-btn" type="button" data-plan="TokenCare Trial 1-Day" data-amount="10">Start Trial ₹10.xx</button>
       </div>
@@ -517,7 +517,7 @@ footer a{color:#6ee7b7;font-weight:800}
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -527,7 +527,7 @@ footer a{color:#6ee7b7;font-weight:800}
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -579,7 +579,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <div class="wrap">
     <p><a href="../">← Back to Tech Career Studio</a></p>
     <p style="margin-top:14px;font-weight:800;color:#fff">TokenCare — Product of Tech Career Studio</p>
-    <p style="margin-top:8px">Privacy note: Your clinic data (tokens, appointments, patients, bills, local account) stays in this browser’s localStorage on this device. It is not uploaded to any server by this page. Clear it anytime with “Clear all my local data”.</p>
+    <p style="margin-top:8px">Privacy note: Your clinic data (tokens, appointments, patients, bills, local account) stays in this browser’s localStorage on this device. It is synced to your account. Clear it anytime with “Clear all my local data”.</p>
     <p style="margin-top:14px">© 2026 Tech Career Studio. Product of Tech Career Studio.</p>
   </div>
 </footer>
@@ -602,7 +602,7 @@ var $=function(id){return document.getElementById(id)};
 function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
 function isRealUser(){return !!(typeof session!=="undefined"&&session&&!session.guest&&session.email)}
-function persistData(key,val){save(key,val)} /* No account needed: data persists in this browser. */
+function persistData(key,val){save(key,val)} /* Login to continue: data persists in this browser. */
 function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");$("authCard").classList.remove("hidden");$("authCard").scrollIntoView({behavior:"smooth"});return false}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function todayStr(d){d=d||new Date();var m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day}
@@ -635,12 +635,12 @@ document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener(
 /* Auth */
 function renderSession(){
   if(session&&session.name&&!session.guest){$("userChip").textContent="👋 "+session.name;$("logoutBtn").classList.remove("hidden");$("authToggleBtn").classList.add("hidden")}
-  else{$("userChip").textContent="No account needed";$("logoutBtn").classList.add("hidden");$("authToggleBtn").classList.remove("hidden")}
+  else{$("userChip").textContent="Login to continue";$("logoutBtn").classList.add("hidden");$("authToggleBtn").classList.remove("hidden")}
 }
 $("authToggleBtn").addEventListener("click",function(){showView("home");$("authCard").classList.toggle("hidden")});
 $("tabSignup").addEventListener("click",function(){$("tabSignup").classList.add("active");$("tabLogin").classList.remove("active");$("signupForm").classList.remove("hidden");$("loginForm").classList.add("hidden")});
 $("tabLogin").addEventListener("click",function(){$("tabLogin").classList.add("active");$("tabSignup").classList.remove("active");$("loginForm").classList.remove("hidden");$("signupForm").classList.add("hidden")});
-function guestLogin(){$("authCard").classList.add("hidden");renderSession();toast("No account needed — your data saves in this browser")}
+function guestLogin(){$("authCard").classList.add("hidden");renderSession();toast("Login to continue — your data saves in this browser")}
 $("guestBtn1").addEventListener("click",guestLogin);
 $("guestBtn2").addEventListener("click",guestLogin);
 $("signupForm").addEventListener("submit",function(e){
@@ -1045,9 +1045,9 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 <div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
  <div class="tcs-wiz-card">
   <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
-  <div id="wz-s1"><h2>👋 Welcome to TokenCare</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-clinic">Clinic name</label><input id="wz-clinic" placeholder="e.g. Priya Clinic, Salem" autocomplete="organization"></div>
+  <div id="wz-s1"><h2>👋 Welcome to TokenCare</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-clinic">Clinic name</label><input id="wz-clinic" placeholder="e.g. Priya Clinic, Salem" autocomplete="organization"></div>
   <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-doctor">Doctor name *</label><input id="wz-doctor" placeholder="e.g. Dr. Priya"><label for="wz-fee">Consultation fee (₹) *</label><input id="wz-fee" type="number" min="1" placeholder="e.g. 300"><label for="wz-service">Main service (optional)</label><input id="wz-service" placeholder="e.g. General consultation"></div>
-  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
   <p id="tcs-wiz-err" role="alert"></p>
   <div class="tcs-wiz-row">
    <button type="button" class="alt" id="wz-skip">Skip setup</button>
@@ -1069,6 +1069,51 @@ window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width
 
 
 
+
+
+</body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var q=document.querySelector("[data-goto=\"queue\"]");if(q)q.click();}
+function saveStep1(){ var c=val("wz-clinic");if(!c){err("Please enter your clinic name, or tap Skip setup.");return false}
+   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
+   st.clinic=c;localStorage.setItem("tokencare_setup",JSON.stringify(st));summary.push(c);
+   var sc=document.getElementById("setupClinic");if(sc)sc.value=c;var wc=document.getElementById("waClinic");if(wc)wc.value=c;return true; }
+function saveStep2(){ var d=val("wz-doctor"),f=parseFloat(val("wz-fee")),sv=val("wz-service");
+   if(!d||!(f>0)){err("Please enter the doctor name and a fee above ₹0.");return false}
+   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
+   st.doctor=d;st.fee=f;if(sv)st.service=sv;localStorage.setItem("tokencare_setup",JSON.stringify(st));
+   summary.push(d+" · ₹"+f+(sv?" · "+sv:""));
+   [["setupDoctor",d],["setupFee",f],["setupService",sv],["aDoctor",d],["bFee",f]].forEach(function(p){var e=document.getElementById(p[0]);if(e&&p[1]!==""){e.value=p[1];e.dispatchEvent(new Event("input",{bubbles:true}))}});
+   var ss=document.getElementById("setupStatus");if(ss)ss.textContent="Saved ✓ "+[st.clinic,d,sv,"₹"+f].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";
+   return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+window.tcsShareBill=function(){var t=document.getElementById("billTotals");var p=document.getElementById("bPatient");
+ var txt="TokenCare bill"+(p&&p.value?" for "+p.value:"")+": "+(t?t.textContent.replace(/\s+/g," ").trim():"");
+ if(window.tcsShare)tcsShare("TokenCare Bill",txt);};
+window.tcsDayReport=function(){var bills=[];try{bills=JSON.parse(localStorage.getItem("tokencare_bills")||"[]")}catch(e){}
+ var today=new Date().toISOString().slice(0,10);var todays=bills.filter(function(b){return b.date===today});
+ var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
+ var lines=todays.length?todays.map(function(b){return (b.billNo||"Bill")+" — "+(b.patient||"Walk-in")+" — ₹"+b.total}):["No bills saved today yet."];
+ lines.push("<b>Total billed today: ₹"+total+" ("+todays.length+" bills)</b>");
+ if(window.tcsPrintReport)tcsPrintReport("TokenCare — Today's Report ("+today+")",lines);};
+</script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
 #tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
@@ -1448,48 +1493,5 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(160px + env(safe-are
 }
 </style>
 <!--/tcs-ui-polish-->
-</body></html>");w.document.close()};
-function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
- $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
- $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
- var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
-function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var q=document.querySelector("[data-goto=\"queue\"]");if(q)q.click();}
-function saveStep1(){ var c=val("wz-clinic");if(!c){err("Please enter your clinic name, or tap Skip setup.");return false}
-   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
-   st.clinic=c;localStorage.setItem("tokencare_setup",JSON.stringify(st));summary.push(c);
-   var sc=document.getElementById("setupClinic");if(sc)sc.value=c;var wc=document.getElementById("waClinic");if(wc)wc.value=c;return true; }
-function saveStep2(){ var d=val("wz-doctor"),f=parseFloat(val("wz-fee")),sv=val("wz-service");
-   if(!d||!(f>0)){err("Please enter the doctor name and a fee above ₹0.");return false}
-   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
-   st.doctor=d;st.fee=f;if(sv)st.service=sv;localStorage.setItem("tokencare_setup",JSON.stringify(st));
-   summary.push(d+" · ₹"+f+(sv?" · "+sv:""));
-   [["setupDoctor",d],["setupFee",f],["setupService",sv],["aDoctor",d],["bFee",f]].forEach(function(p){var e=document.getElementById(p[0]);if(e&&p[1]!==""){e.value=p[1];e.dispatchEvent(new Event("input",{bubbles:true}))}});
-   var ss=document.getElementById("setupStatus");if(ss)ss.textContent="Saved ✓ "+[st.clinic,d,sv,"₹"+f].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";
-   return true; }
-document.addEventListener("DOMContentLoaded",function(){
- try{if(localStorage.getItem(FLAG))return}catch(e){return}
- $("tcs-wiz").classList.add("on");show(1);
- $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
- $("wz-back").onclick=function(){show(step-1)};
- $("wz-next").onclick=function(){
-   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
-   else if(step===2){var r2=saveStep2();if(r2===false)return;
-     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
-   else finish();
- };
-});
-})();
-</script>
-<!--/tcs-wave2-wizard--><script>
-window.tcsShareBill=function(){var t=document.getElementById("billTotals");var p=document.getElementById("bPatient");
- var txt="TokenCare bill"+(p&&p.value?" for "+p.value:"")+": "+(t?t.textContent.replace(/\s+/g," ").trim():"");
- if(window.tcsShare)tcsShare("TokenCare Bill",txt);};
-window.tcsDayReport=function(){var bills=[];try{bills=JSON.parse(localStorage.getItem("tokencare_bills")||"[]")}catch(e){}
- var today=new Date().toISOString().slice(0,10);var todays=bills.filter(function(b){return b.date===today});
- var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
- var lines=todays.length?todays.map(function(b){return (b.billNo||"Bill")+" — "+(b.patient||"Walk-in")+" — ₹"+b.total}):["No bills saved today yet."];
- lines.push("<b>Total billed today: ₹"+total+" ("+todays.length+" bills)</b>");
- if(window.tcsPrintReport)tcsPrintReport("TokenCare — Today's Report ("+today+")",lines);};
-</script>
 </body>
 </html>

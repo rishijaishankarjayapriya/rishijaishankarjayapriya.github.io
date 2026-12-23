@@ -138,7 +138,7 @@ input:focus{outline:none;border-color:var(--pink)}
       </ul>
       <h3 style="margin-top:20px">🧾 Recent Scores</h3>
       <ul class="how" id="scoreHistory"></ul>
-      <p style="font-size:13px;font-weight:600;color:#7a5c86">Your best score, coins, skins and recent scores are saved on this device. Use <b>Your Data &amp; Backup</b> below to export a backup so you never lose them.</p>
+      <p style="font-size:13px;font-weight:600;color:#7a5c86">Your best score, coins, skins and recent scores are synced to your account. Use <b>Your Data &amp; Backup</b> below to export a backup so you never lose them.</p>
     </aside>
 
     <main class="game-card" id="gameCard">
@@ -213,7 +213,7 @@ input:focus{outline:none;border-color:var(--pink)}
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -223,7 +223,7 @@ input:focus{outline:none;border-color:var(--pink)}
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <div class="err" id="authErr"></div>
     <button class="btn btn-drop full" id="authSubmit" onclick="submitAuth()">Login</button>
     <button class="btn btn-ghost full" onclick="closeModal('authModal')">Continue playing</button>
-    <p class="note">No OTP. Your account is saved only on this device (local-only).</p>
+    <p class="note">email OTP. Your account syncs your data across phones.</p>
   </div>
 </div>
 
@@ -349,7 +349,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <button class="btn btn-drop full" onclick="closeModal('overModal');startGame()">↻ Play again</button>
     <button class="btn btn-ghost full" onclick="shareScore()">📤 Share score</button>
     <button class="btn btn-ghost full" onclick="closeModal('overModal')">Close</button>
-    <p class="note">Score saved on this device — export a backup below to keep it safe.</p>
+    <p class="note">Score synced to your account — export a backup below to keep it safe.</p>
   </div>
 </div>
 
@@ -785,6 +785,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

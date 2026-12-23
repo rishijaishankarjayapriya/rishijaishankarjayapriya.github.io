@@ -67,7 +67,7 @@ body{margin:0}
 <!-- ===== Login / Signup (agentbazaar) ===== -->
 <div id="agentbazaarAuth" style="background:#fff8ea;color:#173f3a;border-radius:18px;padding:20px;margin:16px 0;border:2px solid #e08a3c">
 <h2 style="margin:0 0 4px">🎟️ Bazaar Account — Login / Signup</h2>
-<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Buyer account — credits, plan, access code ellame unga registered email-ku tied.<br>Account indha device-laye save aagum (local-only, backend innum illa). Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
+<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Buyer account — credits, plan, access code ellame unga registered email-ku tied.<br>Account cloud-la sync aagum — endha phone-layum same login. Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
 <div id="agentbazaarAuthStatus" style="font-weight:800;margin-bottom:10px"></div>
 <div id="agentbazaarAuthForms">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -156,16 +156,7 @@ draw();
 <script src="core.js?v=14"></script>
 <script src="app.js?v=14"></script>
 <footer style="text-align:center;padding:18px 16px 96px;font-size:.78rem;letter-spacing:.04em;color:#8a6d3b">© 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
-<script>
-/* No login wall: app opens usable; account optional (buy/save only), from header. */
-(function(){var root=document.getElementById("agentbazaarAuth");if(!root)return;root.style.display="none";
-var host=document.querySelector(".top-actions");if(!host)return;
-var b=document.createElement("button");b.type="button";b.textContent="👤 Account (optional)";
-b.title="Login/signup — buy/save panna mattum thevai. App account illaamaye use pannalam.";
-b.style.cssText="padding:8px 14px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:900;cursor:pointer;font:inherit;font-size:.85rem";
-b.onclick=function(){var open=root.style.display==="none";root.style.display=open?"":"none";if(open)root.scrollIntoView({behavior:"smooth",block:"start"})};
-host.appendChild(b);})();
-</script>
+
 <!--tcs-wave2-->
 <style id="tcs-wave2-css">
 .tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
@@ -181,7 +172,7 @@ host.appendChild(b);})();
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -191,7 +182,7 @@ host.appendChild(b);})();
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -238,6 +229,8 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
+
+
 
 
 

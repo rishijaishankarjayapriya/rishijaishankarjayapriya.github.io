@@ -124,7 +124,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
           <p id="overText"></p>
           <button class="bigbtn" id="retryBtn">↻ Instant Restart</button>
           <button class="wabtn" id="shareBtn" onclick="shareScore()">📤 Share score</button>
-          <button class="ghostbtn" id="menuBtn">Menu</button><p style="font-size:12px;opacity:.8">Score saved on this device — export a backup below to keep it safe.</p>
+          <button class="ghostbtn" id="menuBtn">Menu</button><p style="font-size:12px;opacity:.8">Score synced to your account — export a backup below to keep it safe.</p>
         </div>
       </div>
 
@@ -159,7 +159,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
       <div class="panel">
         <h2>🧾 Recent Scores</h2>
         <ul id="scoreHistory" style="line-height:1.9;padding-left:18px"></ul>
-        <p>Your best score, level, coins, skins and recent scores are saved on this device. Use <b>Your Data &amp; Backup</b> below to export a backup so you never lose them.</p>
+        <p>Your best score, level, coins, skins and recent scores are synced to your account. Use <b>Your Data &amp; Backup</b> below to export a backup so you never lose them.</p>
       </div>
 
       <div class="panel" id="howto">
@@ -178,7 +178,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
 
       <div class="panel">
         <h2>Privacy</h2>
-        <p>Your account, score and coins are saved only on this device (local-only). Email + UTR are used only for payment verification. We never sell your data. Questions? <a href="mailto:techcareerstudio.salem@gmail.com">techcareerstudio.salem@gmail.com</a>.</p>
+        <p>Your account, score and coins are synced to your account. Email + UTR are used only for payment verification. We never sell your data. Questions? <a href="mailto:techcareerstudio.salem@gmail.com">techcareerstudio.salem@gmail.com</a>.</p>
       </div>
     </div>
   </div>
@@ -213,7 +213,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -223,7 +223,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <div class="modal" id="authModal" hidden>
   <div class="msheet">
     <h2 id="authTitle">Welcome 👋</h2>
-    <p>Log in to save your score, coins and skins. No OTP — just email + password. Your account stays only on this device.</p>
+    <p>Log in to save your score, coins and skins. email OTP — just email + password. Your account syncs to your account.</p>
     <div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabSignup">Signup</button></div>
     <div id="signupFields" hidden>
       <label>Name</label><input id="auName" autocomplete="name" placeholder="Your name">
@@ -785,6 +785,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

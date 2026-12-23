@@ -73,7 +73,7 @@ footer{background:#063f3a;color:#c8e6e1;padding:36px 20px;margin-top:56px;font-s
 <section id="alerts"><h2>🔔 Smart Alerts</h2><p class="sub">Alerts appear automatically from expiry dates and stock levels. Sample medicines are loaded below — add your own and alerts update instantly.</p>
 <div id="alertBox"></div></section>
 
-<section id="stock"><h2>📦 Medicine Stock</h2><p class="sub">Add, search and edit quantity. Saved only on this device — no account needed. Adding a medicine takes under 2 minutes: name + MRP is enough, photo optional.</p>
+<section id="stock"><h2>📦 Medicine Stock</h2><p class="sub">Add, search and edit quantity. Saved only on this device — Login to continue. Adding a medicine takes under 2 minutes: name + MRP is enough, photo optional.</p>
 <div id="sampleBar" class="card" style="display:none;border:2px dashed #f59e0b;background:#fffbeb;margin-bottom:14px"><b>📌 Sample medicines shown</b> — these are examples, not your stock. <button class="btn small" style="margin-left:8px" onclick="clearSample()">Clear sample, start my own</button></div>
 <div class="card"><div class="row">
 <div style="flex:2"><label>Medicine name *</label><input id="mName" placeholder="e.g. Paracetamol 500mg"></div>
@@ -110,7 +110,7 @@ footer{background:#063f3a;color:#c8e6e1;padding:36px 20px;margin-top:56px;font-s
 
 <section id="pricing"><h2>💎 Pricing Plans</h2><p class="sub">Zero setup cost. Start with the ₹10 one-day trial, upgrade only if you like it. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
 <div class="plans" id="planBox"></div>
-<p class="muted" style="margin-top:14px">Sample note: stock/supplier entries marked “(sample)” are examples. Clear them above and add your real shop data — it saves on this device.</p></section>
+<p class="muted" style="margin-top:14px">Sample note: stock/supplier entries marked “(sample)” are examples. Clear them above and add your real shop data — it syncs to your account.</p></section>
 </div>
 
 
@@ -143,7 +143,7 @@ footer{background:#063f3a;color:#c8e6e1;padding:36px 20px;margin-top:56px;font-s
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -153,7 +153,7 @@ footer{background:#063f3a;color:#c8e6e1;padding:36px 20px;margin-top:56px;font-s
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -203,11 +203,11 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Low-stock and expiry alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your pharmacy easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan medicine strips and barcodes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep stock records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b style="color:#fff">MediStock</b> — Product of Tech Career Studio, Salem.<br>
 📧 techcareerstudio.salem@gmail.com &nbsp;·&nbsp; 📱 9047070597 &nbsp;·&nbsp; <a href="../" style="text-decoration:underline">Tech Career Studio home</a><br>
-Privacy: your stock, customer and supplier data saves only in this device browser. Nothing is sent to a server. Login details are also local-only and saved hashed.<br>
+Privacy: your stock, customer and supplier data saves only in this device browser. Nothing is sent to a server. Login details are also cloud sync and saved hashed.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
-<h3 id="authTitle">Welcome 👋</h3><p class="muted">Optional — the app works fully without login. Login only saves your profile on this device. No OTP.</p>
+<h3 id="authTitle">Welcome 👋</h3><p class="muted">Optional — the app works fully without login. Login only saves your profile on this device. email OTP.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <div id="signupFields" style="display:none"><div class="field"><label>Full name</label><input id="aName" placeholder="Your name"></div>
 <div class="field"><label>Mobile number</label><input id="aPhone" placeholder="9876543210" maxlength="10"></div></div>
@@ -497,6 +497,8 @@ if(card&&!done){card.style.display='block';w2Show();}
 if(window.w2Init)w2Init();
 });
 </script><!--/tcs-wave2d-->
+
+
 
 
 

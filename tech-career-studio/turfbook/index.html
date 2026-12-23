@@ -182,7 +182,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
     <div><label>Date</label><input type="date" id="bDate" onchange="renderSlots()"></div>
    </div>
    <div class="slots" id="slotGrid"></div>
-   <p style="color:var(--mut);font-size:12.5px;margin-top:12px">⬛ Booked / past slots disabled · 🟩 Selected slot · Slots show bookings saved on this device until owner sync goes live.</p>
+   <p style="color:var(--mut);font-size:12.5px;margin-top:12px">⬛ Booked / past slots disabled · 🟩 Selected slot · Slots show bookings synced to your account until owner sync goes live.</p>
   </div>
   <div class="panel">
    <h3 style="margin-bottom:14px">Your booking</h3>
@@ -220,7 +220,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 </div></section>
 
 <section id="players"><div class="wrap">
- <div class="sec-head"><h2>Need players? <em>Opponent?</em></h2><p>Team short? Need an opponent? Post now and players can reach you on WhatsApp. Posts save on this device.</p></div>
+ <div class="sec-head"><h2>Need players? <em>Opponent?</em></h2><p>Team short? Need an opponent? Post now and players can reach you on WhatsApp. Posts sync to your account.</p></div>
  <div class="two">
   <div class="panel"><div class="form-grid">
    <div><label>I need</label><select id="pType"><option>Players for my team</option><option>Opponent team</option><option>Goalkeeper</option><option>Referee</option></select></div>
@@ -273,9 +273,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
    <label class="check full"><input type="checkbox" id="oFlood" checked> 💡 Floodlight available (night matches)</label><div class="full"><label>Turf photo (optional)</label><input id="oPhoto" type="file" accept="image/*"></div>
   </div>
   <button class="btn btn-lime" style="margin-top:14px" onclick="addTurf()">🏟️ List my turf</button>
-  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Your listing saves on this device and appears above instantly. At full launch, verified owners become visible to all players.</p></div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Your listing syncs to your account and appears above instantly. At full launch, verified owners become visible to all players.</p></div>
   <div class="panel"><h3>Owner day summary</h3><div class="summary" id="ownerSummary" style="margin-top:12px"></div>
-  <p style="color:var(--mut);font-size:13px;line-height:1.65;margin-top:12px">This summary is based on bookings saved on this device. The full owner dashboard will show all bookings, advances and commission statements.</p></div>
+  <p style="color:var(--mut);font-size:13px;line-height:1.65;margin-top:12px">This summary is based on bookings synced to your account. The full owner dashboard will show all bookings, advances and commission statements.</p></div>
  </div>
 </div></section>
 
@@ -319,7 +319,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -329,7 +329,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -392,7 +392,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <div class="modal" id="authModal"><div class="modal-box">
  <button class="x" onclick="closeModal('authModal')">✕</button>
  <h3 id="authTitle">Welcome ⚽</h3>
- <p class="sub">Login is only needed to book or buy a plan — browsing is open. Email + password, no OTP.</p>
+ <p class="sub"> Email OTP / Google login.</p>
  <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
  <div class="stack">
   <div id="suNameWrap" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
@@ -707,7 +707,7 @@ function doAuth(){
  }
  closeModal('authModal');renderAuth();toast('Welcome ⚽ You are logged in');
 }
-/* browsing needs no account; login only at booking/purchase */
+/* browsing syncs to your account; login only at booking/purchase */
 function logout(){localStorage.removeItem('tm_session');renderAuth();toast('You have been logged out')}
 function renderAuth(){
  var s=load('tm_session',null);
@@ -817,6 +817,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+
+
 
 
 

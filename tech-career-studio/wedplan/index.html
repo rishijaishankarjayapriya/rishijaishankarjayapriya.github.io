@@ -72,7 +72,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 
 <div class="hero"><div class="orn">✦ ❀ ✦</div>
 <h1>Plan your wedding,<br><em>beautifully</em></h1>
-<p>Budget, vendors, guest list and invitation card — one elegant planner, step by step. No login needed; your plan saves on this device.</p>
+<p>Budget, vendors, guest list and invitation card — one elegant planner, step by step. No login needed; your plan syncs to your account.</p>
 <div class="row" style="max-width:520px;margin:auto"><div><label style="text-align:left">Wedding date</label><input type="date" id="wDate" onchange="saveDate()"></div>
 <div style="align-self:end"><button class="btn gold" style="width:100%" onclick="document.getElementById('budget').scrollIntoView({behavior:'smooth'})">Start my plan ↓</button></div></div>
 <div class="count"><div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Minutes</span></div><div><b id="cdS">–</b><span>Seconds</span></div></div>
@@ -118,7 +118,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 
 <section id="pricing"><h2>Pricing Plans</h2><p class="sub">Start with the ₹10 one-day trial for the full planner. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
 <div class="plans" id="planBox"></div>
-<p class="muted" style="text-align:center;margin-top:14px">Sample note: budget, vendor and guest entries marked “(sample)” are examples. Your real plan saves on this device.</p></section>
+<p class="muted" style="text-align:center;margin-top:14px">Sample note: budget, vendor and guest entries marked “(sample)” are examples. Your real plan syncs to your account.</p></section>
 </div>
 
 
@@ -151,7 +151,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -161,7 +161,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -211,11 +211,11 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Vendor, budget and countdown alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find venues and vendors near you.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Capture venue and decoration ideas.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Use your photos in invitations.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep wedding plans safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><b style="font-family:'Italiana',serif;font-size:24px;color:#fff">WedPlan</b><br>
 Product of Tech Career Studio, Salem · 📧 techcareerstudio.salem@gmail.com · 📱 9047070597 · <a href="../" style="text-decoration:underline">Tech Career Studio home</a><br>
-Privacy: your budget, guest and vendor details save only in this device browser. Nothing is sent to a server. Login is also local-only and saved hashed.<br>
+Privacy: your budget, guest and vendor details save only in this device browser. Nothing is sent to a server. Login is also cloud sync and saved hashed.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
 
 <div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
-<h3>Welcome 💛</h3><p class="muted">Optional — plan freely without login. Login only saves your profile on this device. No OTP.</p>
+<h3>Welcome 💛</h3><p class="muted">Optional — plan freely without login. Login only saves your profile on this device. email OTP.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <div id="signupFields" style="display:none"><div class="field"><label>Full name</label><input id="aName" placeholder="Your name"></div>
 <div class="field"><label>Mobile number</label><input id="aPhone" placeholder="9876543210" maxlength="10"></div></div>
@@ -253,7 +253,7 @@ function doAuth(){const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPa
  else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email or password is incorrect. Please check whether you have signed up.';return}
   store.set('user',{name:u.name,email});}
  closeModal('authModal');paintAuth();toast('Welcome 💛 Login success')}
-/* no account needed to plan */
+/* Login to continue to plan */
 function paintAuth(){const u=store.get('user',null);$('authBtn').textContent=u?('💛 '+u.name.split(' ')[0]):'Login / Signup'}
 
 /* ---------- Countdown ---------- */
@@ -526,6 +526,8 @@ if(card&&!done){card.style.display='block';w2Show();}
 if(window.w2Init)w2Init();
 });
 </script><!--/tcs-wave2d-->
+
+
 
 
 

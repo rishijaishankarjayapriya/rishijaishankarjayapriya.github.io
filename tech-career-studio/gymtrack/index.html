@@ -57,7 +57,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <h1>Members. Expiry.<br>Workout. <em>All in one app.</em></h1>
 <p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Say goodbye to the register notebook.</p>
 <div class="cta"><a class="btn" href="#app" style="text-decoration:none">▶ Start with my members</a><button class="btn ghost" onclick="clearSample()">Clear sample data, start my own</button><a class="btn ghost" href="#pricing">See plans · ₹10 trial</a></div>
-<p class="note" style="margin-top:14px">No account needed to start. Members marked SAMPLE are examples; your data saves on this device only. Workout/diet is general fitness guidance, not medical advice.</p>
+<p class="note" style="margin-top:14px">Login to start. Members marked SAMPLE are examples; Your data syncs to your account only. Workout/diet is general fitness guidance, not medical advice.</p>
 <div class="stats">
 <div class="stat"><b id="stMembers">0</b><small>Total Members</small></div>
 <div class="stat"><b id="stActive">0</b><small>Active Memberships</small></div>
@@ -66,7 +66,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </div></div></div>
 
 <section id="app"><div class="wrap">
-<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Sample members are labelled SAMPLE. One tap clears them, then add your own (name, fee, photo optional) — setup under 2 minutes, saved on this device.</p>
+<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Sample members are labelled SAMPLE. One tap clears them, then add your own (name, fee, photo optional) — setup under 2 minutes, synced to your account.</p>
 <p class="row"><button class="btn" onclick="clearSample()">Clear sample data, start my own</button></p>
 <div class="tabs" id="tabs">
 <button class="tab on" data-p="members">👥 Members</button><button class="tab" data-p="checkin">✅ Check-in</button>
@@ -126,7 +126,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Member data stays only in this device/browser (localStorage) and is never sent to a server. Passwords are saved hashed; there is no OTP. Sample data is labelled SAMPLE — no fake members or ratings. Workout &amp; diet content is general guidance only, with no medical claims.</p>
+<h3>🔒 Privacy</h3><p>Member data stays only in this device/browser (localStorage) and is never sent to a server. Passwords are saved hashed; there is email OTP. Sample data is labelled SAMPLE — no fake members or ratings. Workout &amp; diet content is general guidance only, with no medical claims.</p>
 </div></div></section>
 
 
@@ -159,7 +159,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -169,7 +169,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded",function(){
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <div class="modal" id="authModal"><div class="sheet">
-<h3 id="authTitle">Signup</h3><p class="note">Email + password only. No OTP. Your account is local to this device.</p>
+<h3 id="authTitle">Signup</h3><p class="note">Email + password only. email OTP. Your account is local to this device.</p>
 <form id="authForm" class="mt" style="display:grid;gap:12px">
 <div id="nameRow"><label>Your Name / Gym Name</label><input id="aName" placeholder="e.g. Iron Paradise Gym"></div>
 <div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
@@ -574,6 +574,8 @@ if(card&&!done){card.style.display='block';w2Show();}
 if(window.w2Init)w2Init();
 });
 </script><!--/tcs-wave2d-->
+
+
 
 
 

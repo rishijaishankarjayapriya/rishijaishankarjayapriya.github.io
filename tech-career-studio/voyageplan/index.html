@@ -57,7 +57,7 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 
 <div class="hero"><div class="wrap"><div class="eyebrow">Trip Planner • Family • Friends • Honeymoon</div>
 <h1>Plan your trip <em>without stress.</em></h1>
-<p class="lead">Tell VoyagePlan your destination, days and budget — it prepares a day-wise itinerary, budget estimate, packing checklist and expense tracker. No account needed to start. Itineraries are template-based plans, not live bookings; send a cab/hotel enquiry on WhatsApp.</p>
+<p class="lead">Tell VoyagePlan your destination, days and budget — it prepares a day-wise itinerary, budget estimate, packing checklist and expense tracker. Login to start. Itineraries are template-based plans, not live bookings; send a cab/hotel enquiry on WhatsApp.</p>
 <div class="herocta"><a class="btn" href="#planner" style="text-decoration:none">🗺️ Plan your trip</a><a class="btn ghost" href="#budget" style="text-decoration:none">Estimate my budget</a></div>
 <div class="chips" id="destChips"></div></div></div>
 
@@ -137,7 +137,7 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -147,7 +147,7 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -196,12 +196,12 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Trip, cab and hotel reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Plans and places near your current location.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep itineraries safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b style="color:#147a9e">VoyagePlan</b> — English-first trip planner.<br>
-Privacy: trips, checklist and expenses save on this device only. Itineraries are template-based; use the WhatsApp enquiry to confirm live prices/booking.<br>
+Privacy: trips, checklist and expenses sync to your account only. Itineraries are template-based; use the WhatsApp enquiry to confirm live prices/booking.<br>
 <a href="../">← Tech Career Studio</a> • <a href="../#products">All products</a><br><br>© 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <nav class="dock"><a href="#planner"><b>🗺️</b>Plan</a><a href="#budget"><b>₹</b>Budget</a><a href="#packing"><b>🧳</b>Packing</a><a href="#pricing"><b>⭐</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3>Welcome, traveller 👋</h3><p class="note">Email + password only, no OTP. Optional account for your profile and purchases; saved on this device only.</p>
+<div class="modal" id="authModal"><div class="sheet"><h3>Welcome, traveller 👋</h3><p class="note">Email + password only, email OTP. Optional account for your profile and purchases; synced to your account only.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <form id="authForm" class="form"><div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
 <div id="phoneRow" style="display:none"><label>Indian mobile</label><input id="aPhone" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
@@ -420,6 +420,8 @@ function w2Init(){var sel=document.getElementById('qsDest');
 
 document.addEventListener('DOMContentLoaded',function(){if(window.w2Init)w2Init();});
 </script><!--/tcs-wave2d-->
+
+
 
 
 

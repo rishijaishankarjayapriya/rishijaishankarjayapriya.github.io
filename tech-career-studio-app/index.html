@@ -113,12 +113,12 @@ html,body{overflow-x:hidden}img,svg{max-width:100%}
 <header><div class="brand"><div class="logo">TCS</div><div><b>Tech Career Studio</b><br><small>Salem · Online + Offline</small></div></div><button class="pill" id="roleBtn" onclick="cycleRole()">Student</button></header>
 
 <section id="home" class="view on">
-<div class="hero"><div class="eyebrow">Learn · Build · Launch</div><h1>Your career,<br><em>royally built.</em></h1><p class="muted">Courses, batches, attendance, projects, internships, jobs and certificates — ellame ore edathula.</p><div class="row"><button class="btn" onclick="go('learn')">▶ Explore courses — first lesson FREE</button><button class="btn btn2" onclick="go('admission')">Admission enquiry</button></div><p class="muted small" style="margin-top:10px"><strong>Login thevai illa</strong> — courses ippove paakalam. Login/signup optional, course buy / certificate-kku mattum. Fees course paathu personally discuss pannuvom — no fixed price list.</p></div>
+<div class="hero"><div class="eyebrow">Learn · Build · Launch</div><h1>Your career,<br><em>royally built.</em></h1><p class="muted">Courses, batches, attendance, projects, internships, jobs and certificates — ellame ore edathula.</p><div class="row"><button class="btn" onclick="go('learn')">▶ Explore courses — first lesson FREE</button><button class="btn btn2" onclick="go('admission')">Admission enquiry</button></div><p class="muted small" style="margin-top:10px"><strong>Login panni</strong> courses paakalam. course buy / certificate-kku mattum. Fees course paathu personally discuss pannuvom — no fixed price list.</p></div>
 
 <!-- ===== Login / Signup (tcs) ===== -->
 <div id="tcsAuth" style="background:linear-gradient(150deg,#2b0f1c,#5b1a33);color:#fff7e6;border-radius:120px 120px 24px 24px;padding:20px;margin:16px 0;border:2px solid #f2c66d">
 <h2 style="margin:0 0 4px">♛ Royal Student Login</h2>
-<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Student account — course payment, access code, certificate ellame unga registered email-ku tied.<br>Account indha device-laye save aagum (local-only, backend innum illa). Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
+<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Student account — course payment, access code, certificate ellame unga registered email-ku tied.<br>Account cloud-la sync aagum — endha phone-layum same login. Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
 <div id="tcsAuthStatus" style="font-weight:800;margin-bottom:10px"></div>
 <div id="tcsAuthForms">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -244,7 +244,7 @@ draw();
 <div class="card"><h2>📍 Visit us</h2><p>207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem, Tamil Nadu 636304, India<br>Open 9:00 AM – 8:00 PM, all seven days<br>Call / WhatsApp: <a href="tel:+919047070597" style="color:#f2c66d">9047070597</a></p><a class="btn btnTeal" target="_blank" href="https://www.google.com/maps/search/?api=1&query=207+JJDR+Nivas+Om+Sakthi+Nagar+Boominaickenpatti+Salem+636304">Open Google Map</a></div>
 <p class="muted small" style="text-align:center">© 2026 Tech Career Studio. Product of Tech Career Studio.</p></section>
 
-<section id="admission" class="view"><h1>Admission / Enquiry</h1><div class="card"><label>Your name</label><input class="field" id="enqName"><label>Phone / WhatsApp</label><input class="field" id="enqPhone"><label>Interested in</label><select class="field" id="enqCourse"></select><label>Mode</label><select class="field" id="enqMode"><option>Online</option><option>Offline Salem</option><option>Both / Not sure</option></select><label>Message</label><textarea class="field" id="enqMsg" rows="3"></textarea><button class="btn" onclick="submitEnquiry()">Save + WhatsApp enquiry</button><p class="muted small">Saved on this device and opened in WhatsApp for you to send. Fees discussed personally.</p></div></section>
+<section id="admission" class="view"><h1>Admission / Enquiry</h1><div class="card"><label>Your name</label><input class="field" id="enqName"><label>Phone / WhatsApp</label><input class="field" id="enqPhone"><label>Interested in</label><select class="field" id="enqCourse"></select><label>Mode</label><select class="field" id="enqMode"><option>Online</option><option>Offline Salem</option><option>Both / Not sure</option></select><label>Message</label><textarea class="field" id="enqMsg" rows="3"></textarea><button class="btn" onclick="submitEnquiry()">Save + WhatsApp enquiry</button><p class="muted small">synced to your account and opened in WhatsApp for you to send. Fees discussed personally.</p></div></section>
 
 <section id="support" class="view"><h1>Support chat</h1><div class="card"><div class="chatBox" id="chatBox"></div><div class="row"><input class="field" id="chatIn" placeholder="Tanglish-la kelunga da..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div><div class="row"><button class="chip" onclick="quickChat('Course fees evlo?')">Fees</button><button class="chip" onclick="quickChat('Certificate kidaikuma?')">Certificate</button><button class="chip" onclick="quickChat('Online class iruka?')">Online</button><button class="chip" onclick="quickChat('Placement support iruka?')">Placement</button></div></div><a class="btn btnTeal" target="_blank" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20enakku%20help%20venum">Chat on WhatsApp</a></section>
 <!-- TCS ID CARDS + PORTAL v1 -->
@@ -301,7 +301,7 @@ draw();
 <p class="muted small" style="text-align:center">© 2026 Tech Career Studio. Product of Tech Career Studio.</p>
 </section>
 <script>
-/* ===== TCS ID cards + Staff/CEO portal (local-only) ===== */
+/* ===== TCS ID cards + Staff/CEO portal (cloud sync) ===== */
 (function(){
 if(!Array.isArray(S.updates))S.updates=[{t:'Admissions open — online + offline Salem. Fees discussed personally.',by:'Tech Career Studio',at:Date.now()}];
 if(!S.myId||typeof S.myId!=='object')S.myId={};
@@ -451,7 +451,7 @@ function deleteEnquiry(i){let item=S.enquiries[i];if(!item)return;let doDel=()=>
 function addNotice(){if(S.role==='Student')return toast('Admin/Demo mode-la publish pannu');let n=$('newNotice').value.trim();if(!n)return;S.notices.unshift(n);save();renderNotices();$('newNotice').value='';toast('Notice published locally')}
 function submitEnquiry(){let e={name:$('enqName').value.trim(),phone:$('enqPhone').value.trim(),course:$('enqCourse').value,mode:$('enqMode').value,msg:$('enqMsg').value.trim(),at:new Date().toISOString()};e.phone=e.phone.replace(/\D/g,'');if(e.phone.length===12&&e.phone.startsWith('91'))e.phone=e.phone.slice(2);if(e.name.length<2||!/^[6-9][0-9]{9}$/.test(e.phone))return toast('Name + correct 10-digit mobile number enter pannu da');S.enquiries.unshift(e);save();renderAnalytics();let text=`Hi Tech Career Studio, naan ${e.name}. Enakku ${e.course} (${e.mode}) details venum. ${e.msg}`;open('https://wa.me/919047070597?text='+encodeURIComponent(text),'_blank');toast('Enquiry saved')}
 function addMsg(t,me){let d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=t;$('chatBox').appendChild(d);$('chatBox').scrollTop=99999}
-function botReply(q){q=q.toLowerCase();if(q.includes('utr')||q.includes('access code')||q.includes('payment')||q.includes('qr'))return 'Recorded course Buy click panna exact unique amount QR varum da. 9047070597@fam-ku pay panni, UTR submit panni, Email order record anuppu. Verify aana access code registered email-ku varum; Learn page Access code box-la paste pannu.';if(q.includes('login')||q.includes('signup')||q.includes('guest'))return 'Login thevai illa da — courses ippove paakalam. Header-la Account (optional) irukku; payment + certificate-ku mattum login/signup, registered email dhaan use aagum.';if(q.includes('recorded')||q.includes('free preview'))return 'Learn page-la 10 recorded courses irukku da. First lesson free preview, meedhi lessons unlock panna payment verify aaganum. Watch in app only — download illa.';if(q.includes('fee')||q.includes('evlo'))return 'Fees course + unga need base panni personally discuss pannuvom da. Fixed price list illa. WhatsApp 9047070597.';if(q.includes('certificate'))return 'Course/internship complete panna certificate kidaikum da. Certify tab-la request panna, CEO/Admin Rishi access kudutha dhaan download + verify panna mudiyum.';if(q.includes('online')||q.includes('offline'))return 'Rendum irukku da — online anywhere, offline Salem centre. Centre 9 AM–8 PM open.';if(q.includes('placement')||q.includes('job'))return 'Resume, mock interview, referral guidance, roadmap ellame support pannuvom. Fake job guarantee solla maatom da.';if(q.includes('course'))return '24 courses irukku da — Python, Java, GenAI, Data Science, Full Stack innum neraya. Learn tab-la paaru.';if(q.includes('address')||q.includes('salem'))return '207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem 636304.';return 'Puriyudhu da. Course, fees, certificate, online class, placement — edhu venum-nu kelu. Direct help-ku WhatsApp 9047070597.'}
+function botReply(q){q=q.toLowerCase();if(q.includes('utr')||q.includes('access code')||q.includes('payment')||q.includes('qr'))return 'Recorded course Buy click panna exact unique amount QR varum da. 9047070597@fam-ku pay panni, UTR submit panni, Email order record anuppu. Verify aana access code registered email-ku varum; Learn page Access code box-la paste pannu.';if(q.includes('login')||q.includes('signup')||q.includes('guest'))return 'Login panni courses paakalam da. Payment + certificate-ku registered email dhaan use aagum.';if(q.includes('recorded')||q.includes('free preview'))return 'Learn page-la 10 recorded courses irukku da. First lesson free preview, meedhi lessons unlock panna payment verify aaganum. Watch in app only — download illa.';if(q.includes('fee')||q.includes('evlo'))return 'Fees course + unga need base panni personally discuss pannuvom da. Fixed price list illa. WhatsApp 9047070597.';if(q.includes('certificate'))return 'Course/internship complete panna certificate kidaikum da. Certify tab-la request panna, CEO/Admin Rishi access kudutha dhaan download + verify panna mudiyum.';if(q.includes('online')||q.includes('offline'))return 'Rendum irukku da — online anywhere, offline Salem centre. Centre 9 AM–8 PM open.';if(q.includes('placement')||q.includes('job'))return 'Resume, mock interview, referral guidance, roadmap ellame support pannuvom. Fake job guarantee solla maatom da.';if(q.includes('course'))return '24 courses irukku da — Python, Java, GenAI, Data Science, Full Stack innum neraya. Learn tab-la paaru.';if(q.includes('address')||q.includes('salem'))return '207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem 636304.';return 'Puriyudhu da. Course, fees, certificate, online class, placement — edhu venum-nu kelu. Direct help-ku WhatsApp 9047070597.'}
 function sendChat(){let v=$('chatIn').value.trim();if(!v)return;addMsg(v,1);$('chatIn').value='';setTimeout(()=>addMsg(botReply(v)),350)}function quickChat(v){$('chatIn').value=v;sendChat()}
 
 /* ===== Recorded courses by Muse (curriculum + AI presenter demo player) ===== */
@@ -561,16 +561,7 @@ function aiSend(){const i=document.getElementById('aiIn');const q=i.value.trim()
 function aiVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){aiAdd('Indha browser-la voice support illa da, type pannu.','ai');return}const r=new SR();r.lang='en-IN';r.interimResults=false;aiAdd('Kelkuren da… pesu 🎙️','ai');r.onresult=e=>{const q=e.results[0][0].transcript;aiAsk(q)};r.onerror=()=>aiAdd('Voice puriyala da, marupadiyum try pannu illa type pannu.','ai');r.start()}
 /* TCS ROYAL v4 gallery — CEO prominent + full team */(function(){const h=document.querySelector('.hero');if(!h||typeof TEAM==='undefined')return;const ceo=TEAM[0],rest=TEAM.slice(1);const d=document.createElement('div');d.className='royalGallery';d.innerHTML=`<figure class="ceoFig"><img src="${ceo[2]}" alt="${ceo[0]}"><figcaption>👑 ${ceo[0]}<br><small>Founder & CEO</small></figcaption></figure><div class="teamRow">`+rest.map(t=>`<figure><img src="${t[2]}" alt="${t[0]}"><figcaption>${t[0]}</figcaption></figure>`).join('')+'</div>';h.appendChild(d)})();
 </script><script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script><footer style="text-align:center;padding:18px 16px 110px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b08d3e">© 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
-<script>
-/* No login wall: app opens usable; account optional (buy/save only), from header. */
-(function(){var root=document.getElementById("tcsAuth");if(!root)return;root.style.display="none";
-var host=document.querySelector("header");if(!host)return;
-var b=document.createElement("button");b.type="button";b.textContent="👤 Account (optional)";
-b.title="Login/signup — buy/save panna mattum thevai. App account illaamaye use pannalam.";
-b.style.cssText="padding:8px 14px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:900;cursor:pointer;font:inherit;font-size:.85rem";
-b.onclick=function(){var open=root.style.display==="none";root.style.display=open?"":"none";if(open)root.scrollIntoView({behavior:"smooth",block:"start"})};
-host.appendChild(b);})();
-</script>
+
 <!--tcs-wave2-->
 <style id="tcs-wave2-css">
 .tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
@@ -586,7 +577,7 @@ host.appendChild(b);})();
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -596,7 +587,7 @@ host.appendChild(b);})();
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -643,6 +634,8 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
+
+
 
 
 

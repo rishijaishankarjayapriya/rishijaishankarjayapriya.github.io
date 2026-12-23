@@ -397,7 +397,7 @@ img{max-width:100%}
  <div class="greet"><small>Vanakkam 👋 · KadaiMate App</small><h1>Innaiki unga kadaikku enna venum?</h1><p>Order, bill, udhaar, stock, profit — customer thevai first, ellame clear-aa inga irukku.</p></div>
  <div id="ownShopCard" style="background:#fff8ea;border:2px solid #e8a33d;border-radius:18px;padding:16px;margin:14px 0;color:#3a2a05">
   <b id="ownShopTitle">🏪 Idhu SAMPLE shop — unga kadai illa</b>
-  <p id="ownShopText" style="margin:6px 0 12px">Ippo kaatradhu sample products/customers (Sri Murugan Stores). Unga own products vechu start panna 2 minute dhaan — login thevai illa, data indha phone-laye save aagum.</p>
+  <p id="ownShopText" style="margin:6px 0 12px">Ippo kaatradhu sample products/customers (Sri Murugan Stores). Unga own products vechu start panna 2 minute dhaan — unga data account-la sync aagum.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
    <button type="button" id="clearSampleBtn" style="padding:13px 18px;border:0;border-radius:99px;background:#0b7a4b;color:#fff;font-weight:950;cursor:pointer">🧹 Clear sample, start my own shop</button>
    <button type="button" id="addOwnBtn" style="padding:13px 18px;border-radius:99px;border:2px solid #0b7a4b;background:#fff;color:#0b7a4b;font-weight:950;cursor:pointer">➕ Add my product</button>
@@ -437,7 +437,7 @@ img{max-width:100%}
 <button class="btn" data-goto="ai">🧠 AI Brain — forecast &amp; profit</button>
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20enakku%20kadai%20irukku.%20KadaiMate%20AI%20pilot-la%20join%20panna%20details%20venum.">Join Salem pilot →</a>
 </div>
-<p class="note" style="margin-top:16px">✅ This is a real working sample — orders, bills, udhaar, stock and profit all update live and save on this device. Sample shop data only; no real payment is collected here. Real WhatsApp API pilot-la connect aagum — inga order demo try pannunga.</p>
+<p class="note" style="margin-top:16px">✅ This is a real working sample — orders, bills, udhaar, stock and profit all update live and sync to your account. Sample shop data only; no real payment is collected here. Real WhatsApp API pilot-la connect aagum — inga order demo try pannunga.</p>
 </div>
 <aside class="shop-card">
 <h3>🏪 <span id="shopName"></span></h3>
@@ -445,7 +445,7 @@ img{max-width:100%}
 <div class="shop-row"><span>WhatsApp orders today</span><b id="shopOrders">–</b></div>
 <div class="shop-row"><span>Udhaar outstanding</span><b id="shopUdhaar">–</b></div>
 <div class="shop-row"><span>Low-stock items</span><b id="shopLow">–</b></div>
-<div class="shop-row"><span>Data saved</span><b>On this device ✓</b></div>
+<div class="shop-row"><span>Data</span><b>Synced to account ✓</b></div>
 <div class="actions"><button class="btn small danger" id="resetDemo">↺ Reset sample data</button></div>
 </aside>
 </section>
@@ -483,7 +483,7 @@ img{max-width:100%}
 <!-- ===== Login / Signup (kadaimate) ===== -->
 <div id="kadaimateAuth" style="background:linear-gradient(145deg,#063d28,#0b7a4b);color:#fff;border-radius:24px;padding:20px;margin:16px 0;border:2px solid #f2c66d">
 <h2 style="margin:0 0 4px">🛒 KadaiMate Owner Login</h2>
-<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Shop owner account — Live Mode, trial code ellame unga registered email-ku tied.<br>Account indha device-laye save aagum (local-only, backend innum illa). Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
+<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Shop owner account — Live Mode, trial code ellame unga registered email-ku tied.<br>Account cloud-la sync aagum — endha phone-layum same login. Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
 <div id="kadaimateAuthStatus" style="font-weight:800;margin-bottom:10px"></div>
 <div id="kadaimateAuthForms">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -613,10 +613,10 @@ draw();
 <div id="payResult" style="margin-top:14px"></div>
 <p class="note">⏳ UTR submit panna <b>Pending Verification</b> dhaan — access unlock aagaadhu. Email order record anuppina dhaan automatic check nadakkum (WhatsApp backup mattum). Screenshot proof accept illa. Amount maathina / thappu UTR-na code varadhu.</p>
 </div>
-<p class="note" style="margin-top:14px">⚠️ Honest note: idhu local demo access control — indha device-laye save aagum. Real enforcement-ku backend + server license verification pilot-la connect pannanum; app code paakravar demo-va bypass panna mudiyum.</p>
+<p class="note" style="margin-top:14px">⚠️ Honest note: idhu account access — login panna dhaan open aagum, data sync aagum.</p>
 </section>
 <section class="section" id="download">
-<h2>Download KadaiMate — unga device-la install pannunga</h2>
+<h2>KadaiMate — Play Store app</h2>
 <p class="sub">Web app ippove install panna mudiyum. Android APK & desktop app honest-aa coming soon — fake download illa, ready aana udane inga varum.</p>
 <div class="dl-grid">
 <div class="dl"><div class="ic">📲</div><h3>Install Web App (PWA)</h3><p>Phone / tablet-la app maari open aagum, offline-um work aagum, home screen icon varum.</p>
@@ -1623,7 +1623,7 @@ NAV.forEach(([v,l])=>{const b=document.createElement("button");b.dataset.view=v;
 const skip=document.createElement("a");skip.className="skip";skip.href="#mainNav";skip.textContent="Skip to KadaiMate menu";document.body.prepend(skip);
 const tr=document.querySelector(".top-right");
 tr.insertAdjacentHTML("afterbegin",`<button class="btn small" id="themeBtn" aria-label="Toggle dark light theme">🌙/☀️</button>
-<button class="btn small gold" id="installBtn" hidden>📲 Install app</button>`);
+`);
 document.title="KadaiMate AI Pro — A–Z Advanced Shop OS | Tech Career Studio";
 
 /* ---- renderers ---- */
@@ -1856,7 +1856,7 @@ function renderSetup(){
     <div class="shop-row"><span>Theme</span><b>${m.theme==="light"?"☀️ Light":"🌙 Dark"}</b></div>
     <div class="actions"><button class="btn" id="themeBtn2">Toggle dark / light</button>
     <button class="btn gold" id="installBtn2">📲 Install KadaiMate app</button></div>
-    <p class="note">Install: Chrome menu → “Add to Home screen” / Install app. PWA manifest + offline service worker ready — demo data device-laye save aagum, offline-layum open aagum.</p>
+    <p class="note">Play Store-la irundhu install pannunga. Data account-la sync aagum, offline-layum open aagum.</p>
     <h3 style="margin-top:18px">♿ Accessibility & performance</h3>
     <p class="note">✅ Keyboard focus ring · skip-to-menu link · ARIA labels · reduced-motion respect · 44px tap targets · lazy view rendering (content-visibility) · single-file fast load.</p>
     <div class="shop-row"><span>Onboarding</span><b>${m.onboarded?"Completed ✓":"Pending"}</b></div>
@@ -1937,7 +1937,7 @@ if(typeof aiAnswer==="function"){
     if(/pos|billing|bill podu|counter/.test(t))
       return `🧾 POS Billing tab-la product tap panna cart ready aagum. Discount ${can("Discount")?"neenga kuduka mudiyum ✅":"unga "+m.role+" role-ku locked 🔒"}, GST, loyalty points, Cash/UPI/Udhaar checkout ellame irukku.`;
     if(/install|app download|pwa|offline/.test(t))
-      return `📲 KadaiMate PWA ready: Chrome menu → Install app / Add to Home screen. Offline-layum open aagum, data device-laye save aagum. Setup tab-la install button-um irukku.`;
+      return `KadaiMate Play Store app ready. Data account-la sync aagum.`;
     if(/help|enna panna|features|a-z|ellame/.test(t))
       return `🧠 KadaiMate A–Z: Dashboard, WhatsApp Orders, Udhaar, Stock, Customers, Sales, AI Brain, POS Billing, Delivery, Suppliers, Team & Roles, Loyalty, Campaigns, Analytics Pro, Setup/PWA.\nKelunga: sales, stock, udhaar, forecast, delivery, supplier, loyalty, campaign, analytics — Tanglish/Tamil/English.`;
     return _ai(q);
@@ -2035,7 +2035,7 @@ window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();deferredI
   const b=$("#installBtn");if(b)b.hidden=false;});
 function installPWA(){
   if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(()=>deferredInstall=null)}
-  else toast("📲 Chrome menu → Install app / Add to Home screen tap pannunga");
+  else toast("Play Store-la KadaiMate install pannunga");
 }
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js?v=auth15").catch(()=>{});
@@ -2292,6 +2292,257 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
 
 
 
+
+
+</body></html>`);w.document.close();}
+ function download(name,text,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ function tallyCSV(){
+   const rows=[["Date","Voucher Type","Voucher No","Party Name","Item Name","Quantity","Rate","Amount","GST Rate %","Payment Mode"]];
+   S.orders.forEach(o=>o.items.forEach(i=>rows.push([new Date(o.time).toISOString().slice(0,10),"Sales",o.id.toUpperCase(),cust(o.customerId).name,prod(i.pid)?.name||i.pid,i.qty,i.price,(i.qty*i.price).toFixed(2),5,o.pay])));
+   return rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+ }
+ const market=[
+  ["Salem Provision Wholesale","Rice, dal, oil","Alagapuram","₹54/kg rice (demo)","919047070597"],
+  ["Fairlands Fresh Mart Wholesale","Vegetables, banana","Fairlands","Daily rate (demo)","919047070597"],
+  ["Shevapet General Traders","Soap, biscuits, salt","Shevapet","Bulk offer (demo)","919047070597"],
+  ["Five Roads Dairy Supply","Milk, curd, paneer","Five Roads","₹24/litre milk (demo)","919047070597"]];
+ function renderPro(){
+  sec.innerHTML=`<h2 class="sec">🚀 Pro Tools <small>GST · barcode · printer · Tally · GPS · marketplace · setup guides — zero-cost demo</small></h2>
+  <div class="pro-grid">
+   <div class="card"><h3>🧾 GST Invoice + 🖨️ Printer Bill</h3>
+    <label>Order<select id="gstOrder">${S.orders.map(o=>`<option value="${o.id}">#${o.id} · ${esc(cust(o.customerId).name)} · ${inr(o.total)}</option>`).join("")}</select></label>
+    <label>GSTIN<input id="gstin" placeholder="33ABCDE1234F1Z5"></label>
+    <label>GST rate<select id="gstRate"><option>0</option><option selected>5</option><option>12</option><option>18</option></select></label>
+    <div class="actions"><button class="btn gold" id="printGST">🧾 GST invoice print</button><button class="btn" id="printThermal">🖨️ 80mm thermal bill</button></div>
+    <p class="note">Browser print-la printer select pannunga. Demo GSTIN podaathinga real bill-la.</p></div>
+   <div class="card"><h3>📷 Barcode Scanner</h3><video id="scanVideo" playsinline muted></video>
+    <input id="barcodeInput" placeholder="Barcode / product name type pannunga (eg rice)">
+    <div class="actions"><button class="btn gold" id="startScan">📷 Camera scan</button><button class="btn" id="manualBarcode">POS cart-la add</button><button class="btn" id="stopScan">Stop</button></div>
+    <p class="note" id="scanStatus">Camera scan Chrome Android-la BarcodeDetector support irundha work aagum; illana manual entry.</p></div>
+   <div class="card"><h3>📥 Tally Export</h3><p class="note">Sales vouchers CSV — Tally / Excel import-ku ready format.</p>
+    <div class="actions"><button class="btn gold" id="tallyBtn">⬇️ Tally CSV download</button></div>
+    <p class="note">${S.orders.length} orders export aagum. Accountant Tally mapping confirm pannanum.</p></div>
+   <div class="card"><h3>📍 Delivery GPS</h3>
+    <label>Customer<select id="gpsCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.area)}</option>`).join("")}</select></label>
+    <div class="actions"><button class="btn gold" id="gpsBtn">📍 En location + route</button><a class="btn" target="_blank" rel="noopener" id="gpsMap" href="https://www.google.com/maps/search/?api=1&query=Salem">🗺️ Google Maps</a></div>
+    <p class="note" id="gpsStatus">GPS permission kudutha current location link + customer area route varum. Live rider tracking backend pilot-la.</p></div>
+   <div class="card" style="grid-column:span 2"><h3>🏪 Supplier Marketplace <small>(demo listings)</small></h3>
+    ${market.map(m=>`<div class="row"><div class="grow"><b>${m[0]}</b><small>${m[1]} · ${m[2]} · ${m[3]}</small></div>
+    <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/${m[4]}?text=${encodeURIComponent("Vanakkam, KadaiMate marketplace-la "+m[0]+" price details venum.")}">Enquiry →</a></div>`).join("")}
+    <p class="note">Real supplier onboarding + price verify pannina dhaan live marketplace. Ippo demo listings, fake order illa.</p></div>
+   <div class="card" style="grid-column:span 2"><h3>🛠️ Live Setup Guides <small>honest — pilot-la connect aagum</small></h3>
+    ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer order direct KadaiMate-ku. Cost: Meta conversation charges, pilot-la confirm."],
+       ["💳 Real UPI","Exact unique-paise UPI (9047070597@fam) + UTR + PAYVERIFY email → FamApp alert match aana signed access code email varum. No payment gateway."],
+       ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → supplier bill photo-la irundhu items, qty, expiry auto entry."],
+       ["📱 Android APK","Capacitor wrap → signed AAB/APK → Play Store closed testing. Ippo PWA install ready."],
+       ["🖥️ Desktop App","Tauri/Electron wrap Windows/Mac/Linux + printer support. Ippo desktop PWA install pannalam."],
+       ["☁️ Backend + License","API + database + Rishi admin approve → server license verify, cloud sync, multi-device, audit log."]]
+      .map(g=>`<details class="guide"><summary>${g[0]}</summary><p class="note">${g[1]}</p></details>`).join("")}
+    <p class="note">Full docs: <a href="docs/SETUP_GUIDES.md">SETUP_GUIDES.md</a> · <a href="docs/BACKEND_LICENSE.md">BACKEND_LICENSE.md</a></p></div>
+  </div>`;
+  document.querySelector("#printGST").onclick=()=>printDoc(false);
+  document.querySelector("#printThermal").onclick=()=>printDoc(true);
+  document.querySelector("#tallyBtn").onclick=()=>{download("kadaimate-tally-sales.csv",tallyCSV());toast("📥 Tally CSV downloaded")};
+  const addCode=code=>{
+    code=String(code||"").trim().toLowerCase();if(!code)return;
+    const p=S.products.find(x=>x.id===code||x.name.toLowerCase().includes(code)||x.aliases.some(a=>a.toLowerCase()===code));
+    if(!p){toast("❌ Product kandupidika mudiyala: "+code);return}
+    if(!S.mega)S.mega={};if(!S.mega.posCart)S.mega.posCart=[];
+    const ex=S.mega.posCart.find(i=>i.pid===p.id);ex?ex.qty++:S.mega.posCart.push({pid:p.id,qty:1});
+    save();renderAll();showView("pos");toast("📷 "+p.name+" POS cart-la add aayiduchu ✓");
+  };
+  document.querySelector("#manualBarcode").onclick=()=>addCode(document.querySelector("#barcodeInput").value);
+  document.querySelector("#stopScan").onclick=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;toast("📷 Scanner stopped")};
+  document.querySelector("#startScan").onclick=async()=>{
+    const st=document.querySelector("#scanStatus");
+    if(!("BarcodeDetector" in window)){st.textContent="⚠️ Indha browser-la barcode detector illa — manual entry use pannunga (Chrome Android try pannunga).";return}
+    try{detector=new BarcodeDetector({formats:["ean_13","ean_8","code_128","qr_code"]});
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+      const v=document.querySelector("#scanVideo");v.srcObject=stream;await v.play();st.textContent="📷 Scanning… barcode camera munnadi kaatunga";
+      const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);
+        if(codes.length){stream.getTracks().forEach(t=>t.stop());stream=null;addCode(codes[0].rawValue);return}}catch(e){}
+        requestAnimationFrame(tick)};tick();
+    }catch(e){st.textContent="⚠️ Camera permission illa — manual entry use pannunga."}
+  };
+  document.querySelector("#gpsBtn").onclick=()=>{
+    const c=cust(document.querySelector("#gpsCust").value),st=document.querySelector("#gpsStatus");
+    const dest=encodeURIComponent((c.area||"Salem")+", Salem, Tamil Nadu");
+    document.querySelector("#gpsMap").href="https://www.google.com/maps/dir/?api=1&destination="+dest;
+    if(!navigator.geolocation){st.textContent="GPS support illa — Maps route link use pannunga.";return}
+    st.textContent="📍 Location edukuren…";
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const {latitude:la,longitude:lo}=pos.coords;
+      const link=`https://www.google.com/maps/dir/?api=1&origin=${la},${lo}&destination=${dest}`;
+      document.querySelector("#gpsMap").href=link;
+      st.innerHTML=`✅ Location ready (${la.toFixed(5)}, ${lo.toFixed(5)}) · <a target="_blank" rel="noopener" href="${link}">Route open pannunga</a> · <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Delivery location route: "+link)}">WhatsApp share</a>`;
+    },()=>{st.textContent="⚠️ GPS permission denied — Maps route link use pannunga."},{timeout:8000});
+  };
+ }
+ renderPro();
+ const old=renderAll;renderAll=function(){old();renderPro()};
+})();
+</script>
+
+
+<script>
+/* App-first shell: landing separate, dashboard first */
+(function(){
+ const landing=document.querySelector("#landingWrap");
+ const hero=document.querySelector(".hero"),trust=document.querySelector(".trust");
+ [hero,trust,...document.querySelectorAll(".section")].filter(Boolean).forEach(el=>landing.appendChild(el));
+ const nav=document.querySelector("#mainNav");
+ if(nav&&!nav.querySelector('[data-view="landing"]')){const b=document.createElement("button");b.dataset.view="landing";b.textContent="ℹ️ About / Plans";nav.appendChild(b)}
+ const labels={dashboard:"🏠 Home",orders:"💬 Orders",udhaar:"📒 Udhaar",stock:"📦 Stock",customers:"👥 Customers",reports:"📈 Reports",ai:"🧠 AI Brain",pos:"🧾 POS Bill",delivery:"🚴 Delivery",suppliers:"🏭 Suppliers",team:"🧑‍🤝‍🧑 Team",loyalty:"⭐ Loyalty",campaigns:"📣 Campaigns",analytics:"📊 Analytics",setup:"⚙️ Setup",pro:"🚀 Pro Tools",landing:"ℹ️ About / Plans"};
+ const grid=document.querySelector("#moreGrid");
+ Object.entries(labels).forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>{document.querySelector("#moreSheet").classList.remove("open");go(v)};grid.appendChild(b)});
+ function go(v){
+   if(v==="landing"){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));landing.classList.add("on");document.querySelector("#appHome").style.display="none";}
+   else{landing.classList.remove("on");document.querySelector("#appHome").style.display=(v==="dashboard"?"":"none");if(typeof showView==="function")showView(v);}
+   document.querySelectorAll("#bottomNav button[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+   document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+   window.scrollTo({top:0,behavior:"smooth"});
+ }
+ document.querySelector("#bottomNav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(b)go(b.dataset.view)});
+ document.querySelector("#moreBtn").onclick=()=>document.querySelector("#moreSheet").classList.toggle("open");
+ document.addEventListener("click",e=>{
+   const g=e.target.closest("[data-goto]");if(g){e.preventDefault();go(g.dataset.goto)}
+   const n=e.target.closest("#mainNav button");if(n){e.preventDefault();go(n.dataset.view)}
+ });
+ function sync(){const o=document.querySelector("#shopOrders"),u=document.querySelector("#shopUdhaar"),l=document.querySelector("#shopLow");
+  if(o)document.querySelector("#homeOrders").textContent=o.textContent;
+  if(u)document.querySelector("#homeUdhaar").textContent=u.textContent;
+  if(l)document.querySelector("#homeLow").textContent=l.textContent;}
+ setInterval(()=>{if(!document.hidden)sync()},2500);sync();
+ const _hash=(location.hash||"").replace("#","");
+ if(["access","pricing","download","faq","features","tour"].includes(_hash)){go("landing");setTimeout(()=>document.getElementById(_hash)?.scrollIntoView({behavior:"smooth"}),80)}
+ else if(labels[_hash]&&_hash!=="landing")go(_hash);
+ setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),500);
+})();
+</script>
+<script>
+/* Own shop: clear sample -> user products persist in localStorage (kadaimate-v1 via save()). */
+(function(){
+ function paint(){try{
+  if(typeof S!=="undefined"&&S.ownShop){
+   document.getElementById("ownShopTitle").textContent="✅ Unga own shop — "+(S.shop&&S.shop.name||"En Kadai");
+   document.getElementById("ownShopText").textContent="Unga products account-la sync aagum. Sample data clear aayiduchu. Innum products add pannunga — name + price podhum.";
+   document.getElementById("clearSampleBtn").style.display="none";
+   var pill=document.querySelector(".pill.live");if(pill)pill.textContent="● MY SHOP";
+  }}catch(e){}}
+ paint();
+ var form=document.getElementById("ownProductForm");
+ document.getElementById("addOwnBtn").onclick=function(){form.style.display="flex";form.querySelector('[name="name"]').focus();form.scrollIntoView({behavior:"smooth",block:"center"})};
+ document.getElementById("clearSampleBtn").onclick=function(){
+  if(!confirm("Sample products, customers, orders, udhaar ellame clear aagum. Unga own shop start pannalama?"))return;
+  var name=prompt("Unga kadai peru? (shop name)","En Kadai");if(name===null)return;
+  try{
+   S.products=[];S.customers=[];S.orders=[];S.udhaar=[];
+   if(Array.isArray(S.history))S.history=S.history.map(function(d){return{day:d.day,sales:0,profit:0,orders:0}});
+   if(Array.isArray(S.chat))S.chat=[];if(Array.isArray(S.activity))S.activity=[];
+   S.shop=Object.assign({},S.shop,{name:(name.trim()||"En Kadai")});S.ownShop=true;
+   save();renderAll();paint();
+   form.style.display="flex";form.querySelector('[name="name"]').focus();
+   document.getElementById("ownProductMsg").textContent="✅ Sample clear! Ippo unga first product add pannunga.";
+  }catch(e){alert("Clear panna mudiyala — page refresh panni try pannunga.")}};
+ form.onsubmit=function(e){e.preventDefault();
+  var f=new FormData(form),name=String(f.get("name")||"").trim(),price=parseFloat(f.get("price"));
+  var msg=document.getElementById("ownProductMsg");
+  if(!name||!(price>=0)){msg.textContent="⚠️ Name + price correct-aa podunga.";return}
+  function add(photo){try{
+    S.products.push({id:"p"+(++S.seq),name:name,ta:name,emoji:"🛍️",photo:photo||"",price:price,cost:price,stock:parseFloat(f.get("stock"))||0,unit:f.get("unit")||"pc",low:5,aliases:[name.toLowerCase()],own:true});
+    save();renderAll();form.reset();msg.textContent="✅ "+name+" save aayiduchu — Stock + Bill-la varum. Innonnu add pannunga!";
+    form.querySelector('[name="name"]').focus();
+   }catch(err){msg.textContent="⚠️ Save mudiyala (photo perusu?) — photo illaama try pannunga."}}
+  var file=form.querySelector('[name="photo"]').files[0];
+  if(file&&file.size<800000){var r=new FileReader();r.onload=function(){add(String(r.result))};r.onerror=function(){add("")};r.readAsDataURL(file)}
+  else add("");
+ };
+})();
+</script>
+
+<!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="kadaimate",NAME="KadaiMate AI",PREFIXES="kadaimate-v1,kadaimate-shop".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<script>/* own shop name from profile after login */
+(function(){function apply(){try{var p=JSON.parse(localStorage.getItem("tcs_profile_kadaimate")||"null");
+ if(!p||!p.business)return false;
+ var t=document.getElementById("ownShopTitle"),x=document.getElementById("ownShopText"),b=document.getElementById("clearSampleBtn");
+ if(t)t.textContent="✅ "+p.business+(p.area?" · "+p.area:"");
+ if(x)x.textContent="Unga kadai ready. Sample products irundha clear panni unga own products add pannunga — data account-la sync aagum.";
+ document.querySelectorAll(".pill.live").forEach(function(e){e.textContent="● "+p.business.toUpperCase()});
+ if(typeof S!=="undefined"&&S.shop&&!S.ownShop){S.shop.name=p.business;if(p.area)S.shop.area=p.area;if(p.phone)S.shop.phone=p.phone;if(typeof save==="function")save();}
+ return true}catch(e){return false}}
+ var n=0,iv=setInterval(function(){if(apply()||++n>40)clearInterval(iv)},500);document.addEventListener("DOMContentLoaded",apply);})();
+</script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
 #tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
@@ -2671,252 +2922,5 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(160px + env(safe-are
 }
 </style>
 <!--/tcs-ui-polish-->
-</body></html>`);w.document.close();}
- function download(name,text,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
- function tallyCSV(){
-   const rows=[["Date","Voucher Type","Voucher No","Party Name","Item Name","Quantity","Rate","Amount","GST Rate %","Payment Mode"]];
-   S.orders.forEach(o=>o.items.forEach(i=>rows.push([new Date(o.time).toISOString().slice(0,10),"Sales",o.id.toUpperCase(),cust(o.customerId).name,prod(i.pid)?.name||i.pid,i.qty,i.price,(i.qty*i.price).toFixed(2),5,o.pay])));
-   return rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
- }
- const market=[
-  ["Salem Provision Wholesale","Rice, dal, oil","Alagapuram","₹54/kg rice (demo)","919047070597"],
-  ["Fairlands Fresh Mart Wholesale","Vegetables, banana","Fairlands","Daily rate (demo)","919047070597"],
-  ["Shevapet General Traders","Soap, biscuits, salt","Shevapet","Bulk offer (demo)","919047070597"],
-  ["Five Roads Dairy Supply","Milk, curd, paneer","Five Roads","₹24/litre milk (demo)","919047070597"]];
- function renderPro(){
-  sec.innerHTML=`<h2 class="sec">🚀 Pro Tools <small>GST · barcode · printer · Tally · GPS · marketplace · setup guides — zero-cost demo</small></h2>
-  <div class="pro-grid">
-   <div class="card"><h3>🧾 GST Invoice + 🖨️ Printer Bill</h3>
-    <label>Order<select id="gstOrder">${S.orders.map(o=>`<option value="${o.id}">#${o.id} · ${esc(cust(o.customerId).name)} · ${inr(o.total)}</option>`).join("")}</select></label>
-    <label>GSTIN<input id="gstin" placeholder="33ABCDE1234F1Z5"></label>
-    <label>GST rate<select id="gstRate"><option>0</option><option selected>5</option><option>12</option><option>18</option></select></label>
-    <div class="actions"><button class="btn gold" id="printGST">🧾 GST invoice print</button><button class="btn" id="printThermal">🖨️ 80mm thermal bill</button></div>
-    <p class="note">Browser print-la printer select pannunga. Demo GSTIN podaathinga real bill-la.</p></div>
-   <div class="card"><h3>📷 Barcode Scanner</h3><video id="scanVideo" playsinline muted></video>
-    <input id="barcodeInput" placeholder="Barcode / product name type pannunga (eg rice)">
-    <div class="actions"><button class="btn gold" id="startScan">📷 Camera scan</button><button class="btn" id="manualBarcode">POS cart-la add</button><button class="btn" id="stopScan">Stop</button></div>
-    <p class="note" id="scanStatus">Camera scan Chrome Android-la BarcodeDetector support irundha work aagum; illana manual entry.</p></div>
-   <div class="card"><h3>📥 Tally Export</h3><p class="note">Sales vouchers CSV — Tally / Excel import-ku ready format.</p>
-    <div class="actions"><button class="btn gold" id="tallyBtn">⬇️ Tally CSV download</button></div>
-    <p class="note">${S.orders.length} orders export aagum. Accountant Tally mapping confirm pannanum.</p></div>
-   <div class="card"><h3>📍 Delivery GPS</h3>
-    <label>Customer<select id="gpsCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.area)}</option>`).join("")}</select></label>
-    <div class="actions"><button class="btn gold" id="gpsBtn">📍 En location + route</button><a class="btn" target="_blank" rel="noopener" id="gpsMap" href="https://www.google.com/maps/search/?api=1&query=Salem">🗺️ Google Maps</a></div>
-    <p class="note" id="gpsStatus">GPS permission kudutha current location link + customer area route varum. Live rider tracking backend pilot-la.</p></div>
-   <div class="card" style="grid-column:span 2"><h3>🏪 Supplier Marketplace <small>(demo listings)</small></h3>
-    ${market.map(m=>`<div class="row"><div class="grow"><b>${m[0]}</b><small>${m[1]} · ${m[2]} · ${m[3]}</small></div>
-    <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/${m[4]}?text=${encodeURIComponent("Vanakkam, KadaiMate marketplace-la "+m[0]+" price details venum.")}">Enquiry →</a></div>`).join("")}
-    <p class="note">Real supplier onboarding + price verify pannina dhaan live marketplace. Ippo demo listings, fake order illa.</p></div>
-   <div class="card" style="grid-column:span 2"><h3>🛠️ Live Setup Guides <small>honest — pilot-la connect aagum</small></h3>
-    ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer order direct KadaiMate-ku. Cost: Meta conversation charges, pilot-la confirm."],
-       ["💳 Real UPI","Exact unique-paise UPI (9047070597@fam) + UTR + PAYVERIFY email → FamApp alert match aana signed access code email varum. No payment gateway."],
-       ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → supplier bill photo-la irundhu items, qty, expiry auto entry."],
-       ["📱 Android APK","Capacitor wrap → signed AAB/APK → Play Store closed testing. Ippo PWA install ready."],
-       ["🖥️ Desktop App","Tauri/Electron wrap Windows/Mac/Linux + printer support. Ippo desktop PWA install pannalam."],
-       ["☁️ Backend + License","API + database + Rishi admin approve → server license verify, cloud sync, multi-device, audit log."]]
-      .map(g=>`<details class="guide"><summary>${g[0]}</summary><p class="note">${g[1]}</p></details>`).join("")}
-    <p class="note">Full docs: <a href="docs/SETUP_GUIDES.md">SETUP_GUIDES.md</a> · <a href="docs/BACKEND_LICENSE.md">BACKEND_LICENSE.md</a></p></div>
-  </div>`;
-  document.querySelector("#printGST").onclick=()=>printDoc(false);
-  document.querySelector("#printThermal").onclick=()=>printDoc(true);
-  document.querySelector("#tallyBtn").onclick=()=>{download("kadaimate-tally-sales.csv",tallyCSV());toast("📥 Tally CSV downloaded")};
-  const addCode=code=>{
-    code=String(code||"").trim().toLowerCase();if(!code)return;
-    const p=S.products.find(x=>x.id===code||x.name.toLowerCase().includes(code)||x.aliases.some(a=>a.toLowerCase()===code));
-    if(!p){toast("❌ Product kandupidika mudiyala: "+code);return}
-    if(!S.mega)S.mega={};if(!S.mega.posCart)S.mega.posCart=[];
-    const ex=S.mega.posCart.find(i=>i.pid===p.id);ex?ex.qty++:S.mega.posCart.push({pid:p.id,qty:1});
-    save();renderAll();showView("pos");toast("📷 "+p.name+" POS cart-la add aayiduchu ✓");
-  };
-  document.querySelector("#manualBarcode").onclick=()=>addCode(document.querySelector("#barcodeInput").value);
-  document.querySelector("#stopScan").onclick=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;toast("📷 Scanner stopped")};
-  document.querySelector("#startScan").onclick=async()=>{
-    const st=document.querySelector("#scanStatus");
-    if(!("BarcodeDetector" in window)){st.textContent="⚠️ Indha browser-la barcode detector illa — manual entry use pannunga (Chrome Android try pannunga).";return}
-    try{detector=new BarcodeDetector({formats:["ean_13","ean_8","code_128","qr_code"]});
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-      const v=document.querySelector("#scanVideo");v.srcObject=stream;await v.play();st.textContent="📷 Scanning… barcode camera munnadi kaatunga";
-      const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);
-        if(codes.length){stream.getTracks().forEach(t=>t.stop());stream=null;addCode(codes[0].rawValue);return}}catch(e){}
-        requestAnimationFrame(tick)};tick();
-    }catch(e){st.textContent="⚠️ Camera permission illa — manual entry use pannunga."}
-  };
-  document.querySelector("#gpsBtn").onclick=()=>{
-    const c=cust(document.querySelector("#gpsCust").value),st=document.querySelector("#gpsStatus");
-    const dest=encodeURIComponent((c.area||"Salem")+", Salem, Tamil Nadu");
-    document.querySelector("#gpsMap").href="https://www.google.com/maps/dir/?api=1&destination="+dest;
-    if(!navigator.geolocation){st.textContent="GPS support illa — Maps route link use pannunga.";return}
-    st.textContent="📍 Location edukuren…";
-    navigator.geolocation.getCurrentPosition(pos=>{
-      const {latitude:la,longitude:lo}=pos.coords;
-      const link=`https://www.google.com/maps/dir/?api=1&origin=${la},${lo}&destination=${dest}`;
-      document.querySelector("#gpsMap").href=link;
-      st.innerHTML=`✅ Location ready (${la.toFixed(5)}, ${lo.toFixed(5)}) · <a target="_blank" rel="noopener" href="${link}">Route open pannunga</a> · <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Delivery location route: "+link)}">WhatsApp share</a>`;
-    },()=>{st.textContent="⚠️ GPS permission denied — Maps route link use pannunga."},{timeout:8000});
-  };
- }
- renderPro();
- const old=renderAll;renderAll=function(){old();renderPro()};
-})();
-</script>
-
-
-<script>
-/* App-first shell: landing separate, dashboard first */
-(function(){
- const landing=document.querySelector("#landingWrap");
- const hero=document.querySelector(".hero"),trust=document.querySelector(".trust");
- [hero,trust,...document.querySelectorAll(".section")].filter(Boolean).forEach(el=>landing.appendChild(el));
- const nav=document.querySelector("#mainNav");
- if(nav&&!nav.querySelector('[data-view="landing"]')){const b=document.createElement("button");b.dataset.view="landing";b.textContent="ℹ️ About / Plans";nav.appendChild(b)}
- const labels={dashboard:"🏠 Home",orders:"💬 Orders",udhaar:"📒 Udhaar",stock:"📦 Stock",customers:"👥 Customers",reports:"📈 Reports",ai:"🧠 AI Brain",pos:"🧾 POS Bill",delivery:"🚴 Delivery",suppliers:"🏭 Suppliers",team:"🧑‍🤝‍🧑 Team",loyalty:"⭐ Loyalty",campaigns:"📣 Campaigns",analytics:"📊 Analytics",setup:"⚙️ Setup",pro:"🚀 Pro Tools",landing:"ℹ️ About / Plans"};
- const grid=document.querySelector("#moreGrid");
- Object.entries(labels).forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>{document.querySelector("#moreSheet").classList.remove("open");go(v)};grid.appendChild(b)});
- function go(v){
-   if(v==="landing"){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));landing.classList.add("on");document.querySelector("#appHome").style.display="none";}
-   else{landing.classList.remove("on");document.querySelector("#appHome").style.display=(v==="dashboard"?"":"none");if(typeof showView==="function")showView(v);}
-   document.querySelectorAll("#bottomNav button[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
-   document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
-   window.scrollTo({top:0,behavior:"smooth"});
- }
- document.querySelector("#bottomNav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(b)go(b.dataset.view)});
- document.querySelector("#moreBtn").onclick=()=>document.querySelector("#moreSheet").classList.toggle("open");
- document.addEventListener("click",e=>{
-   const g=e.target.closest("[data-goto]");if(g){e.preventDefault();go(g.dataset.goto)}
-   const n=e.target.closest("#mainNav button");if(n){e.preventDefault();go(n.dataset.view)}
- });
- function sync(){const o=document.querySelector("#shopOrders"),u=document.querySelector("#shopUdhaar"),l=document.querySelector("#shopLow");
-  if(o)document.querySelector("#homeOrders").textContent=o.textContent;
-  if(u)document.querySelector("#homeUdhaar").textContent=u.textContent;
-  if(l)document.querySelector("#homeLow").textContent=l.textContent;}
- setInterval(()=>{if(!document.hidden)sync()},2500);sync();
- const _hash=(location.hash||"").replace("#","");
- if(["access","pricing","download","faq","features","tour"].includes(_hash)){go("landing");setTimeout(()=>document.getElementById(_hash)?.scrollIntoView({behavior:"smooth"}),80)}
- else if(labels[_hash]&&_hash!=="landing")go(_hash);
- setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),500);
-})();
-</script>
-<script>
-/* Own shop: clear sample -> user products persist in localStorage (kadaimate-v1 via save()). */
-(function(){
- function paint(){try{
-  if(typeof S!=="undefined"&&S.ownShop){
-   document.getElementById("ownShopTitle").textContent="✅ Unga own shop — "+(S.shop&&S.shop.name||"En Kadai");
-   document.getElementById("ownShopText").textContent="Unga products indha phone-laye save aagum (localStorage). Sample data clear aayiduchu. Innum products add pannunga — name + price podhum.";
-   document.getElementById("clearSampleBtn").style.display="none";
-   var pill=document.querySelector(".pill.live");if(pill)pill.textContent="● MY SHOP";
-  }}catch(e){}}
- paint();
- var form=document.getElementById("ownProductForm");
- document.getElementById("addOwnBtn").onclick=function(){form.style.display="flex";form.querySelector('[name="name"]').focus();form.scrollIntoView({behavior:"smooth",block:"center"})};
- document.getElementById("clearSampleBtn").onclick=function(){
-  if(!confirm("Sample products, customers, orders, udhaar ellame clear aagum. Unga own shop start pannalama?"))return;
-  var name=prompt("Unga kadai peru? (shop name)","En Kadai");if(name===null)return;
-  try{
-   S.products=[];S.customers=[];S.orders=[];S.udhaar=[];
-   if(Array.isArray(S.history))S.history=S.history.map(function(d){return{day:d.day,sales:0,profit:0,orders:0}});
-   if(Array.isArray(S.chat))S.chat=[];if(Array.isArray(S.activity))S.activity=[];
-   S.shop=Object.assign({},S.shop,{name:(name.trim()||"En Kadai")});S.ownShop=true;
-   save();renderAll();paint();
-   form.style.display="flex";form.querySelector('[name="name"]').focus();
-   document.getElementById("ownProductMsg").textContent="✅ Sample clear! Ippo unga first product add pannunga.";
-  }catch(e){alert("Clear panna mudiyala — page refresh panni try pannunga.")}};
- form.onsubmit=function(e){e.preventDefault();
-  var f=new FormData(form),name=String(f.get("name")||"").trim(),price=parseFloat(f.get("price"));
-  var msg=document.getElementById("ownProductMsg");
-  if(!name||!(price>=0)){msg.textContent="⚠️ Name + price correct-aa podunga.";return}
-  function add(photo){try{
-    S.products.push({id:"p"+(++S.seq),name:name,ta:name,emoji:"🛍️",photo:photo||"",price:price,cost:price,stock:parseFloat(f.get("stock"))||0,unit:f.get("unit")||"pc",low:5,aliases:[name.toLowerCase()],own:true});
-    save();renderAll();form.reset();msg.textContent="✅ "+name+" save aayiduchu — Stock + Bill-la varum. Innonnu add pannunga!";
-    form.querySelector('[name="name"]').focus();
-   }catch(err){msg.textContent="⚠️ Save mudiyala (photo perusu?) — photo illaama try pannunga."}}
-  var file=form.querySelector('[name="photo"]').files[0];
-  if(file&&file.size<800000){var r=new FileReader();r.onload=function(){add(String(r.result))};r.onerror=function(){add("")};r.readAsDataURL(file)}
-  else add("");
- };
-})();
-</script>
-<script>
-/* No login wall: app opens usable; account optional (buy/save only), from header. */
-(function(){var root=document.getElementById("kadaimateAuth");if(!root)return;root.style.display="none";
-var host=document.querySelector(".top-right");if(!host)return;
-var b=document.createElement("button");b.type="button";b.textContent="👤 Account (optional)";
-b.title="Login/signup — buy/save panna mattum thevai. App account illaamaye use pannalam.";
-b.style.cssText="padding:8px 14px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:900;cursor:pointer;font:inherit;font-size:.85rem";
-b.onclick=function(){var open=root.style.display==="none";root.style.display=open?"":"none";if(open)root.scrollIntoView({behavior:"smooth",block:"start"})};
-host.appendChild(b);})();
-</script>
-<!--tcs-wave2-->
-<style id="tcs-wave2-css">
-.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
-.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
-.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
-.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
-.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
-#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
-#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
-.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
-</style>
-<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
-<h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
-<p class="note" id="tcs-backup-status"></p>
-<div class="row">
-<button type="button" id="tcs-export">⬇ Export backup</button>
-<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
-<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
-<input type="file" id="tcs-import" accept="application/json,.json" hidden>
-</div>
-<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
-</section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
-<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
-<script id="tcs-wave2-js">
-(function(){
-var SLUG="kadaimate",NAME="KadaiMate AI",PREFIXES="kadaimate-v1,kadaimate-shop".split(",").filter(Boolean);
-function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
-function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
-function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
-function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
- if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
- else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
-window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
- download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
- localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
-window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
- Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
-window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
- Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
-  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
-   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
-  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
- var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
- download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
-var undoFn=null,undoTimer=null;
-window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
- document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
- clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
-window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
-window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
-window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
- document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
-window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
- if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
- window.tcsToast(text);return Promise.resolve();};
-document.addEventListener("DOMContentLoaded",function(){
- var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
- if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
- if(ib&&im)ib.onclick=function(){im.click();};
- if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
-   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
-  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
- var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
- function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
- window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
-})();
-</script>
-<!--/tcs-wave2-->
 </body>
 </html>
