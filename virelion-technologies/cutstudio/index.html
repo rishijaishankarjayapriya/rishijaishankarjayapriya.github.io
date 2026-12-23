@@ -28,6 +28,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-version" content="azfix1">
+<script>window.__CUTSTUDIO_VERSION='azfix1';</script>
 <title>CutStudio — Browser Video Editor | Virelion Technologies</title>
 <meta name="description" content="CutStudio by Virelion Technologies: trim, filter, text overlay, captions and export video right in your browser. Files never leave your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,7 +137,7 @@ footer b{color:var(--txt)}
  .studio{grid-template-columns:1fr}
  .tools-panel{display:none}
  .trim-grid{grid-template-columns:1fr}
- .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(18,26,18,.95);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:22px;padding:8px;justify-content:space-around;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+ .bottom-nav{display:none!important;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(18,26,18,.95);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:22px;padding:8px;justify-content:space-around;box-shadow:0 18px 40px rgba(0,0,0,.5)}
  .bottom-nav a{color:#cfe3c2;font-size:11px;font-weight:700;text-align:center;padding:7px 6px;border-radius:14px}
  .bottom-nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
 }
@@ -224,7 +226,7 @@ try{
 <div class="hero">
 <span class="pill">🔒 Files never leave your device • Edit and export in your browser</span>
 <h1>Edit reels <em>without a heavy app.</em></h1>
-<p class="lead">Pick a video, trim it, add filters and text, write captions and export — all in your browser. your file never leaves your device.</p>
+<p class="lead">Pick a video, trim it, add filters and text, write captions and export — all in your browser. Your file never leaves your device.</p>
 </div>
 
 <div class="studio" id="editor">
@@ -276,7 +278,7 @@ try{
 <label>Filter presets</label>
 <div class="filters" id="filters"></div>
 <label>Text overlay</label>
-<input type="text" id="ovText" placeholder="Your text here 🔥" oninput="drawOverlay()">
+<input type="text" id="ovText" maxlength="120" autocomplete="off" placeholder="Your text here 🔥" oninput="drawOverlay()">
 <label>Text size</label>
 <input type="range" id="ovSize" min="14" max="54" value="26" oninput="drawOverlay()">
 <label>Text colour & position</label>
@@ -315,7 +317,7 @@ try{
 <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--txt)"><input type="checkbox" id="burnCap" onchange="drawCapOv()" style="width:18px;height:18px;accent-color:var(--acc)"> Burn captions into export</label>
 <div class="row"><button class="btn small" onclick="downloadCover()">🖼️ Cover image PNG</button></div>
 <label>Project (settings only — video stays on device)</label>
-<input type="text" id="projName" placeholder="Project name, e.g. Shop offer reel">
+<input type="text" id="projName" maxlength="80" autocomplete="off" placeholder="Project name, e.g. Shop offer reel">
 <div class="row"><button class="btn small" onclick="saveProject()">💾 Save project</button></div>
 <div id="projList"></div>
 </aside>
@@ -338,9 +340,9 @@ try{
 <div class="sec-head"><h2>💬 Caption Lines + SRT</h2><p>Each line becomes one caption. Download the SRT file and upload it to YouTube / Instagram. Small subtitles at the bottom — your face stays clear.</p></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;align-items:start">
 <div class="panel"><h3>Caption lines</h3>
-<textarea id="capText" rows="7" placeholder="Hello everyone!&#10;Today I will show you a super trick&#10;Post your answer in the comments"></textarea>
+<textarea id="capText" rows="7" maxlength="5000" placeholder="Hello everyone!&#10;Today I will show you a super trick&#10;Post your answer in the comments"></textarea>
 <label>Seconds per line</label>
-<input type="number" id="capSec" value="3" min="1" max="10">
+<input type="number" id="capSec" value="3" min="1" max="10" step="0.5" inputmode="decimal">
 <div class="row"><button class="btn small" onclick="downloadSrt()">⬇ SRT download</button><button class="btn ghost small" onclick="previewCaps()">👀 Preview</button><button class="btn ghost small" onclick="clearCaptions()">🗑 Clear captions</button></div>
 </div>
 <div class="panel"><h3>Preview</h3><div class="hooks" id="capPreview">Your caption preview will appear here.</div></div>
@@ -350,11 +352,11 @@ try{
 <div class="sec-head"><h2>🪝 Auto Hook Title Ideas</h2><p>Type a topic and get hook titles that grab your audience in the first 3 seconds. English smart templates, instant.</p></div>
 <div style="max-width:760px;margin:auto">
 <div style="display:flex;gap:10px;flex-wrap:wrap">
-<input type="text" id="hookTopic" placeholder="Topic: e.g. new job, juice offer, exam tips" style="flex:1;min-width:220px">
+<input type="text" id="hookTopic" maxlength="100" autocomplete="off" placeholder="Topic: e.g. new job, juice offer, exam tips" style="flex:1;min-width:min(220px,100%)">
 <select id="hookLang" style="width:auto"><option value="en" selected>English</option></select>
 <button class="btn" onclick="genHooks()">✨ Generate hooks</button>
 </div>
-<input class="tcs-search" type="search" placeholder="🔍 Search hook ideas…" aria-label="Search hook ideas" oninput="var n=tcsFilter(this,'#hookOut .hook-line');document.getElementById('hook-nomatch').style.display=(this.value&&!n)?'block':'none'">
+<div style="display:flex;gap:8px;align-items:center"><input class="tcs-search" id="hook-search" type="search" placeholder="🔍 Search hook ideas…" aria-label="Search hook ideas" autocomplete="off" style="flex:1;min-width:0"><button type="button" class="btn ghost small" id="hook-search-clear" aria-label="Clear hook search">Clear</button></div>
   <p id="hook-nomatch" style="display:none;color:var(--mut)">No hook ideas match your search.</p>
   <div class="hooks" id="hookOut" style="margin-top:14px">Your hook ideas will appear here. Enter a topic and tap “Generate hooks”.</div>
 <div class="row"><button class="btn ghost small" onclick="copyHooks()">📋 Copy hooks</button><button class="btn ghost small" onclick="shareHooks()">📤 Share hooks</button></div>
@@ -375,25 +377,11 @@ try{
 </div></div></section>
 
 <section id="pricing" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. Checkout uses your account email.</p></div>
-<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px;color:var(--mut)"> / 1 day</small></div><ul><li>✓ Full editor — 1 day</li><li>✓ Trim, filters, overlay</li><li>✓ Unlimited exports</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹199<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Unlimited exports</li><li>✓ All filters + overlays</li><li>✓ Aspect ratio frames</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Pilot — 1 month',199)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Creator choice</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹399<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ Hook title generator</li><li>✓ New presets every month</li><li>✓ Priority export tips</li></ul><button class="btn" onclick="openCheckout('CutStudio Popular — 1 month',399)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹999<small style="font-size:15px;color:var(--mut)"> lifetime</small></div><ul><li>✓ Everything in Popular, for life</li><li>✓ Future updates included</li><li>✓ Priority support</li><li>✓ Early access features</li></ul><button class="btn" onclick="openCheckout('CutStudio Pro — Lifetime',999)">Pay with UPI</button></div></div></div></section>
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10.xx trial (unique paise identify your order). Checkout uses your account email.</p></div>
+<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10.xx<small style="font-size:15px;color:var(--mut)"> / 1 day</small></div><ul><li>✓ Full editor — 1 day</li><li>✓ Trim, filters, overlay</li><li>✓ Unlimited exports</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹199<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Unlimited exports</li><li>✓ All filters + overlays</li><li>✓ Aspect ratio frames</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Pilot — 1 month',199)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Creator choice</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹399<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ Hook title generator</li><li>✓ New presets every month</li><li>✓ Priority export tips</li></ul><button class="btn" onclick="openCheckout('CutStudio Popular — 1 month',399)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹999<small style="font-size:15px;color:var(--mut)"> lifetime</small></div><ul><li>✓ Everything in Popular, for life</li><li>✓ Future updates included</li><li>✓ Priority support</li><li>✓ Early access features</li></ul><button class="btn" onclick="openCheckout('CutStudio Pro — Lifetime',999)">Pay with UPI</button></div></div></div></section>
 
 
-<!-- tcs-perm-center --><style id="tcs-perm-css">
-.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
-.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
-.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
-.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
-.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
-.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
-.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
-.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
-.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
-.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
-.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
-.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
-@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><!--tcs-wave2-->
+<!--tcs-wave2-->
 <style id="tcs-wave2-css">
 .tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
 .tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
@@ -422,18 +410,27 @@ try{
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
-var SLUG="cutstudio",NAME="CutStudio",PREFIXES="cutstudio_".split(",").filter(Boolean);
-function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+var SLUG="cutstudio",NAME="CutStudio";
+/* azfix1: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
+var ALLOW=["cutstudio_projects"];
+function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!==null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
 function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
 function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
  if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
- else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"})+" (IST)"+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
-window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
- Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsImportBackup=function(text){if(typeof text!=="string"||text.length>2000000)throw new Error("Invalid backup file");
+ var p=JSON.parse(text);if(!p||p.app!==SLUG||!p.data||typeof p.data!=="object"||Array.isArray(p.data))throw new Error("Invalid backup file");
+ var n=0;ALLOW.forEach(function(k){if(!(k in p.data))return;var v=p.data[k];
+  if(typeof v!=="string"||v.length>1000000)throw new Error("Invalid backup file");
+  var arr=JSON.parse(v);if(!Array.isArray(arr))throw new Error("Invalid backup file");
+  arr=arr.filter(function(x){return x&&typeof x.name==="string"&&x.settings&&typeof x.settings==="object";})
+   .slice(0,30).map(function(x){return {name:x.name.slice(0,80),at:+x.at||0,settings:x.settings};});
+  localStorage.setItem(k,JSON.stringify(arr));n++;});
+ if(!n)throw new Error("Invalid backup file");return n;};
 window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
  Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
   if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
@@ -447,7 +444,7 @@ window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast")
  clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
 window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
-window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").trim().toLowerCase();var shown=0;
  document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
 window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
  if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
@@ -467,9 +464,9 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
 <b>CutStudio</b> — browser video editor for creators worldwide.<br>
-<a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
+<a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> • <a href="privacy.html">Privacy Policy</a><br>
 Privacy: video files are processed on your device and never uploaded anywhere. Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
-<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix1</span>
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
@@ -481,8 +478,8 @@ Privacy: video files are processed on your device and never uploaded anywhere. Y
 <img class="qr" id="payQr" alt="UPI QR code">
 <div class="row" style="justify-content:center"><a class="btn small" id="payLink" href="#">📱 Pay in UPI app</a><button class="btn ghost small" onclick="copyUpi()">Copy UPI ID</button></div>
 <p class="note" style="text-align:center">UPI ID: <b>9047070597@fam</b> • Order: <b id="payOrder"></b></p>
-<div class="field"><label>Your email (access code will be sent here)</label><input type="email" id="payEmail" placeholder="you@gmail.com"></div>
-<div class="field"><label>UTR / Transaction ID (12 digits)</label><input type="text" id="payUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR"></div>
+<div class="field"><label>Your email (access code will be sent here)</label><input type="email" id="payEmail" autocomplete="email" placeholder="you@gmail.com"></div>
+<div class="field"><label>UTR / Transaction ID (12 digits)</label><input type="text" id="payUtr" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="12-digit UTR" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)"></div>
 <button class="btn" style="width:100%;margin-top:14px" onclick="submitPay()">✅ Paid — verify</button>
 <p class="msg" id="payMsg"></p>
 </div></div>
@@ -493,36 +490,14 @@ Privacy: video files are processed on your device and never uploaded anywhere. Y
 const $=id=>document.getElementById(id);
 const APP="cutstudio",vid=$("vid");
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
-function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
 function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
 function toolGo(btn,id){document.querySelectorAll(".tool").forEach(b=>b.classList.remove("on"));btn.classList.add("on");document.getElementById(id).scrollIntoView({behavior:"smooth",block:"center"})}
-
-/* ---------- Auth (cloud sync) ---------- */
-let authMode="login";
-function openAuth(){(($("authModal")||document.createElement("div"))||document.createElement("div")).classList.add("open")}
-function authTab(m){authMode=m;(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="login");(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="signup");(($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=m==="signup"?"block":"none";(($("authGo")||document.createElement("div"))||document.createElement("div")).textContent=m==="signup"?"Create account":"Login";(($("authMsg")||document.createElement("div"))||document.createElement("div")).textContent=""}
-function users(){try{return JSON.parse(localStorage.getItem(APP+"_users")||"{}")}catch(e){return{}}}
-function setSession(email,name){localStorage.setItem(APP+"_session",JSON.stringify({email,name}));refreshAuth()}
-function refreshAuth(){try{const s=JSON.parse(localStorage.getItem(APP+"_session")||"null");(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=s?("👋 "+(s.name||s.email).split(" ")[0]):"Login";if(s&&s.email)$("payEmail").value=s.email}catch(e){}}
-function doAuth(){
- const email=(($("aEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("aPass")||document.createElement("div"))||document.createElement("div")).value,msg=(($("authMsg")||document.createElement("div"))||document.createElement("div"));msg.className="msg err";
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter a correct email address.";return}
- if(pass.length<6){msg.textContent="Password must be at least 6 characters.";return}
- const u=users();
- if(authMode==="signup"){
-  const name=(($("aName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("aPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
-  if(name.length<2){msg.textContent="Please enter your name.";return}
-  if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent="Please enter a correct 10-digit mobile number.";return}
-  if(u[email]){msg.textContent="This email is already registered — please log in.";return}
-  u[email]={name,phone,pass:hash(pass)};localStorage.setItem(APP+"_users",JSON.stringify(u));
-  setSession(email,name);closeModal("authModal");toast("Account ready 🎉 Welcome "+name.split(" ")[0]+"!");
- }else{
-  if(!u[email]||u[email].pass!==hash(pass)){msg.textContent="Email / password is incorrect. If you do not have an account, please sign up.";return}
-  setSession(email,u[email].name);closeModal("authModal");toast("Welcome back 👋");
- }
-}
-function guestMode(){closeModal("authModal");toast("Login to continue — start editing")}
+try{localStorage.removeItem(APP+"_users");localStorage.removeItem(APP+"_session");}catch(e){}
+function refreshAuth(){try{var pf=JSON.parse(localStorage.getItem("tcs_profile_"+APP)||"null");
+ var rs=JSON.parse(localStorage.getItem("tcs_rest_session_"+APP)||"null");
+ var em=(pf&&pf.email)||(rs&&rs.user&&rs.user.email)||"";
+ if(em)$("payEmail").value=em;}catch(e){}}
 
 /* ---------- FamPay checkout ---------- */
 let order=null;
@@ -536,10 +511,10 @@ function openCheckout(item,rupees){
  $("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data="+encodeURIComponent(upi);
  refreshAuth();
  try{var pf=JSON.parse(localStorage.getItem("tcs_profile_"+APP)||"null");var rs=JSON.parse(localStorage.getItem("tcs_rest_session_"+APP)||"null");
- var em=(pf&&pf.email)||(rs&&rs.user&&rs.user.email)||"";if(em&&!$("payEmail").value)$("payEmail").value=em;}catch(e){}
+ var em=(pf&&pf.email)||(rs&&rs.user&&rs.user.email)||"";if(em)$("payEmail").value=em;}catch(e){}
  $("payModal").classList.add("open");
 }
-function copyUpi(){navigator.clipboard&&navigator.clipboard.writeText("9047070597@fam");toast("UPI ID copied 📋")}
+function copyUpi(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("9047070597@fam").then(function(){toast("UPI ID copied 📋")}).catch(function(){toast("UPI ID: 9047070597@fam")})}else toast("UPI ID: 9047070597@fam")}
 function submitPay(){
  const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.trim(),msg=$("payMsg");msg.className="msg err";
  if(!order){msg.textContent="No order yet — please start from Pricing.";return}
@@ -552,12 +527,13 @@ function submitPay(){
 
 /* ---------- Video editor ---------- */
 let dur=0,filterCss="none",rotDeg=0,flipX=1,fitMode="cover",sticker="",musicEl=null,musicUrl="";
-function fmt(s){if(!isFinite(s))s=0;const m=Math.floor(s/60),ss=Math.floor(s%60);return m+":"+(ss<10?"0":"")+ss}
+function fmt(s){if(!isFinite(s)||s<0)s=0;const m=Math.floor(s/60),ss=Math.floor(s%60);return m+":"+(ss<10?"0":"")+ss}
 $("file").addEventListener("change",e=>{
- const f=e.target.files[0];if(!f)return;
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(!/^video\//.test(f.type||"")&&!/\.(mp4|webm|mov|m4v|mkv|avi)$/i.test(f.name||"")){toast("Please choose a video file (MP4, WebM or MOV)");return}
  if(vid.src)URL.revokeObjectURL(vid.src);
  vid.src=URL.createObjectURL(f);$("drop").style.display="none";
- toast("Video loaded 🎬 "+f.name);
+ toast("Video loaded 🎬 "+String(f.name).slice(0,60));
 });
 vid.addEventListener("loadedmetadata",()=>{
  dur=vid.duration||0;
@@ -581,7 +557,10 @@ function togglePlay(){if(needVideo())return;vid.paused?vid.play():vid.pause()}
 function playTrim(){if(needVideo())return;vid.currentTime=parseFloat($("trimStart").value);vid.play()}
 function trimChange(){
  let s=parseFloat($("trimStart").value),e=parseFloat($("trimEnd").value);
- if(e<s+0.2){e=Math.min(dur||e,s+0.2);$("trimEnd").value=e}
+ if(!isFinite(s))s=0;if(!isFinite(e))e=dur||0;
+ if(dur){s=Math.max(0,Math.min(s,dur));e=Math.max(0,Math.min(e,dur));}
+ if(e<s+0.2){e=Math.min(dur||s+0.2,s+0.2);if(e<s+0.2)s=Math.max(0,e-0.2);
+  $("trimEnd").value=e;$("trimStart").value=s}
  $("startLbl").textContent=s.toFixed(1)+"s";$("endLbl").textContent=e.toFixed(1)+"s";
  $("trimInfo").textContent=dur?("Clip: "+s.toFixed(1)+"s → "+e.toFixed(1)+"s  ("+(e-s).toFixed(1)+"s)"):"Select a video first";
  if(dur){$("sel").style.left=(s/dur*100)+"%";$("sel").style.width=((e-s)/dur*100)+"%"}
@@ -589,7 +568,9 @@ function trimChange(){
 function setRatio(cls,btn){$("stage").className="stage "+cls;document.querySelectorAll("#ratioSeg button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
 function setSpeed(v,btn){vid.playbackRate=v;document.querySelectorAll("#speedSeg button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
 function setVol(){vid.volume=$("vol").value/100;vid.muted=vid.volume===0;$("muteBtn").textContent=vid.muted?"🔇 Muted":"🔊 Sound on"}
-function toggleMute(){vid.muted=!vid.muted;$("muteBtn").textContent=vid.muted?"🔇 Muted":"🔊 Sound on"}
+function toggleMute(){vid.muted=!vid.muted;
+ if(!vid.muted&&vid.volume===0){$("vol").value=50;vid.volume=.5}
+ $("muteBtn").textContent=vid.muted?"🔇 Muted":"🔊 Sound on"}
 const FILTERS=[["None","none"],["Vivid","saturate(1.6) contrast(1.12)"],["Warm","sepia(.35) saturate(1.3) hue-rotate(-8deg)"],["Mono","grayscale(1) contrast(1.1)"],["Cinema","contrast(1.22) saturate(.82) brightness(.96)"],["Fresh","brightness(1.12) saturate(1.25)"],["Neon","saturate(2) hue-rotate(18deg) contrast(1.15)"],["Soft","brightness(1.08) contrast(.92) saturate(1.1)"],["Dark","brightness(.82) contrast(1.25)"]];
 FILTERS.forEach(([name,css],i)=>{
  const b=document.createElement("button");b.className="fbtn"+(i===0?" on":"");b.textContent=name;
@@ -624,14 +605,16 @@ STICKERS.forEach(function(st,i){const b=document.createElement("button");b.textC
  if(i===0)b.className="on";
  b.onclick=function(){sticker=st;$("stickerOv").textContent=st;document.querySelectorAll("#stkRow button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};
  $("stkRow").appendChild(b);});
-$("musicFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+$("musicFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(!/^audio\//.test(f.type||"")&&!/\.(mp3|wav|m4a|ogg|aac)$/i.test(f.name||"")){toast("Please choose an audio file for music");return}
  if(musicUrl)URL.revokeObjectURL(musicUrl);musicUrl=URL.createObjectURL(f);
  if(!musicEl){musicEl=new Audio();musicEl.loop=true}
  musicEl.src=musicUrl;musicEl.volume=$("musicVol").value/100;
- $("musicName").textContent="🎵 "+f.name;toast("Music added 🎵 It mixes into export")});
+ $("musicName").textContent="🎵 "+String(f.name).slice(0,60);toast("Music added 🎵 It mixes into export")});
 function setMusicVol(){if(musicEl)musicEl.volume=$("musicVol").value/100}
+function capPer(){const v=parseFloat($("capSec").value);return isFinite(v)?Math.min(10,Math.max(1,v)):3}
 function capAt(t){const lines=capLines();if(!lines.length)return "";
- const per=Math.max(1,parseFloat($("capSec").value)||3);
+ const per=capPer();
  const start=parseFloat($("trimStart").value)||0;
  const i=Math.floor(Math.max(0,t-start)/per);return i<lines.length?lines[i]:"";}
 function drawCapOv(){const el=$("capOv");if(!el)return;
@@ -677,8 +660,12 @@ function projSettings(){return{ovText:$("ovText").value,ovSize:$("ovSize").value
  adjB:$("adjB").value,adjC:$("adjC").value,adjS:$("adjS").value,rotDeg:rotDeg,flipX:flipX,fitMode:fitMode,
  speed:vid.playbackRate,capText:$("capText").value,capSec:$("capSec").value,burnCap:$("burnCap").checked,
  hookTopic:$("hookTopic").value,expQ:$("expQ").value,ratio:$("stage").className};}
-function projects(){try{return JSON.parse(localStorage.getItem(APP+"_projects")||"[]")}catch(e){return[]}}
-function saveProject(){const name=($("projName").value||"").trim()||("Project "+new Date().toLocaleDateString());
+function projects(){try{const a=JSON.parse(localStorage.getItem(APP+"_projects")||"[]");
+ return Array.isArray(a)?a.filter(p=>p&&typeof p.name==="string"&&p.settings&&typeof p.settings==="object")
+  .map(p=>({name:p.name.slice(0,80),at:+p.at||0,settings:p.settings})).slice(0,30):[]}catch(e){return[]}}
+function escHtml(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function saveProject(){const name=(($("projName").value||"").trim().slice(0,80))||("Project "+new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"}));
+ if(projects().some(p=>p.name===name)&&!confirm('A project named "'+name+'" already exists. Replace it?'))return;
  const list=projects().filter(p=>p.name!==name);
  list.unshift({name:name,at:Date.now(),settings:projSettings()});
  localStorage.setItem(APP+"_projects",JSON.stringify(list.slice(0,30)));
@@ -686,31 +673,40 @@ function saveProject(){const name=($("projName").value||"").trim()||("Project "+
 function loadProject(i){const p=projects()[i];if(!p)return;const s=p.settings||{};
  $("ovText").value=s.ovText||"";$("ovSize").value=s.ovSize||26;$("ovColor").value=s.ovColor||"#ffffff";
  $("ovPos").value=s.ovPos||"bottom";if(s.ovFont)$("ovFont").value=s.ovFont;$("ovBg").checked=!!s.ovBg;
- sticker=s.sticker||"";$("stickerOv").textContent=sticker;
- filterCss=s.filterCss||"none";
+ sticker=STICKERS.indexOf(s.sticker)>-1?s.sticker:"";$("stickerOv").textContent=sticker;
+ document.querySelectorAll("#stkRow button").forEach(function(b,j){b.classList.toggle("on",STICKERS[j]===sticker)});
+ filterCss=FILTERS.some(function(f){return f[1]===s.filterCss})?s.filterCss:"none";
+ if(!/^#[0-9a-fA-F]{6}$/.test($("ovColor").value))$("ovColor").value="#ffffff";
+ if(["top","middle","bottom"].indexOf($("ovPos").value)<0)$("ovPos").value="bottom";
  document.querySelectorAll(".fbtn").forEach(function(b,j){b.classList.toggle("on",FILTERS[j]&&FILTERS[j][1]===filterCss)});
  $("adjB").value=s.adjB||100;$("adjC").value=s.adjC||100;$("adjS").value=s.adjS||100;
- rotDeg=s.rotDeg||0;flipX=s.flipX||1;fitMode=s.fitMode||"cover";
+ rotDeg=[0,90,180,270].indexOf(+s.rotDeg)>-1?+s.rotDeg:0;flipX=s.flipX===-1?-1:1;
+ fitMode=s.fitMode==="contain"?"contain":"cover";
  $("fitBtn").textContent=fitMode==="cover"?"▣ Fill frame":"▣ Fit whole video";
- if(s.speed)vid.playbackRate=s.speed;
+ if([.5,1,1.5,2].indexOf(+s.speed)>-1){vid.playbackRate=+s.speed;
+  document.querySelectorAll("#speedSeg button").forEach(function(b){b.classList.toggle("on",parseFloat(b.textContent)===+s.speed)});}
  $("capText").value=s.capText||"";$("capSec").value=s.capSec||3;$("burnCap").checked=!!s.burnCap;
  $("hookTopic").value=s.hookTopic||"";if(s.expQ)$("expQ").value=s.expQ;
- if(s.ratio)$("stage").className=s.ratio;
+ if(["stage r916","stage r11","stage r169"].indexOf(s.ratio)>-1){$("stage").className=s.ratio;
+  document.querySelectorAll("#ratioSeg button").forEach(function(b,j){b.classList.toggle("on",["r916","r11","r169"][j]===s.ratio.split(" ")[1])});}
  $("projName").value=p.name;drawOverlay();applyLook();previewCaps();drawCapOv();
  toast("Project loaded 💾 "+p.name+" — select your video to edit");}
 function deleteProject(i){const list=projects();const p=list[i];if(!p)return;
- const prev=JSON.stringify(list);list.splice(i,1);
- localStorage.setItem(APP+"_projects",JSON.stringify(list));renderProjects();
- if(window.tcsUndo)tcsUndo("Project deleted",function(){localStorage.setItem(APP+"_projects",prev);renderProjects()});
- else toast("Project deleted");}
+ const prev=JSON.stringify(list);
+ const doDel=function(){list.splice(i,1);
+  localStorage.setItem(APP+"_projects",JSON.stringify(list));renderProjects();
+  if(window.tcsUndo)tcsUndo("Project deleted",function(){localStorage.setItem(APP+"_projects",prev);renderProjects()});
+  else toast("Project deleted");};
+ if(window.tcsConfirmDelete)tcsConfirmDelete('project "'+p.name+'"',doDel);else if(confirm('Delete project "'+p.name+'"?'))doDel();}
 function renderProjects(){const el=$("projList");if(!el)return;const list=projects();
  el.innerHTML=list.length?list.map(function(p,i){
-  return '<div class="proj"><span>💾 '+p.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span><span><button class="btn ghost small" onclick="loadProject('+i+')">Open</button> <button class="btn ghost small" onclick="deleteProject('+i+')">🗑</button></span></div>'}).join("")
+  return '<div class="proj"><span style="overflow-wrap:anywhere">💾 '+escHtml(p.name)+'</span><span><button class="btn ghost small" onclick="loadProject('+i+')">Open</button> <button class="btn ghost small" onclick="deleteProject('+i+')">🗑</button></span></div>'}).join("")
   :'<p class="note">No saved projects yet. Set your edit, name it and save.</p>';}
 
 /* ---------- Export via canvas + MediaRecorder ---------- */
 let exporting=false;
 async function exportVideo(){
+ if(exporting){toast("Export is already running — please wait");return}
  if(needVideo())return;
  const msg=$("expMsg");
  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
@@ -763,15 +759,16 @@ async function exportVideo(){
 
 /* ---------- Captions / SRT ---------- */
 function capLines(){return $("capText").value.split("\n").map(s=>s.trim()).filter(Boolean)}
-function srtTime(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=Math.floor(s%60),ms=Math.round((s%1)*1000);
+function srtTime(s){const total=Math.round(Math.max(0,isFinite(s)?s:0)*1000);
+ const h=Math.floor(total/3600000),m=Math.floor(total%3600000/60000),ss=Math.floor(total%60000/1000),ms=total%1000;
  const p=(n,l)=>String(n).padStart(l,"0");return p(h,2)+":"+p(m,2)+":"+p(ss,2)+","+p(ms,3)}
 function previewCaps(){
- const lines=capLines(),per=Math.max(1,parseFloat($("capSec").value)||3);
+ const lines=capLines(),per=capPer();$("capSec").value=per;
  $("capPreview").textContent=lines.length?lines.map((l,i)=>fmt(i*per)+"  "+l).join("\n"):"Write your caption lines — each line becomes one subtitle.";
 }
 function downloadSrt(){
  const lines=capLines();if(!lines.length){toast("First write your caption lines");return}
- const per=Math.max(1,parseFloat($("capSec").value)||3);
+ const per=capPer();$("capSec").value=per;
  const srt=lines.map((l,i)=>(i+1)+"\n"+srtTime(i*per)+" --> "+srtTime((i+1)*per)+"\n"+l+"\n").join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([srt],{type:"text/plain"}));a.download="cutstudio-captions.srt";a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast("SRT downloaded 💬");
@@ -780,7 +777,9 @@ function downloadSrt(){
 /* ---------- Hook generator (smart templates) ---------- */
 function genHooks(){
  const lang=$("hookLang")?$("hookLang").value:"en";
- const t=$("hookTopic").value.trim()||"this topic";
+ const t=$("hookTopic").value.trim().slice(0,100);
+ if(!t){$("hookOut").textContent="Enter a topic first, then tap \u201cGenerate hooks\u201d.";
+  toast("Enter a topic first");$("hookTopic").focus();return}
  const hooks=[
   "Stop scrolling — nobody tells you this about "+t+"! 🔥",
   "The "+t+" mistake almost everyone makes",
@@ -793,75 +792,19 @@ function genHooks(){
   "The "+t+" secret is finally out!",
   "Save this reel — you will need "+t+" again!"
  ];
- $("hookOut").innerHTML=hooks.map((h,i)=>'<div class="hook-line">'+(i+1)+". "+h.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</div>").join("");
+ $("hookOut").innerHTML=hooks.map((h,i)=>'<div class="hook-line">'+(i+1)+". "+escHtml(h)+"</div>").join("");
+ if(window.__csHookSearch)window.__csHookSearch();
 }
-function shareHooks(){var t=[...document.querySelectorAll('#hookOut .hook-line')].map(e=>e.textContent).join('\n');if(!t){toast('Generate hooks first, then share');return}tcsShare('Hook title ideas',t)}
+function shareHooks(){var t=[...document.querySelectorAll('#hookOut .hook-line')].map(e=>e.textContent).join('\n');if(!t){toast('Generate hooks first, then share');return}Promise.resolve(tcsShare('Hook title ideas',t)).catch(function(){toast('Sharing was cancelled')})}
 function clearCaptions(){const el=$('capText'),prev=el.value;if(!prev.trim()){toast('Captions are already empty');return}tcsConfirmDelete('your caption lines',()=>{el.value='';previewCaps();tcsUndo('Captions cleared',()=>{el.value=prev;previewCaps()})})}
-function copyHooks(){var t=[...document.querySelectorAll("#hookOut .hook-line")].map(e=>e.textContent).join("\n")||$("hookOut").textContent.trim();if(/will appear here/.test(t)){toast("Generate hooks first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Hooks copied 📋")}
+function copyHooks(){var t=[...document.querySelectorAll("#hookOut .hook-line")].map(e=>e.textContent).join("\n");if(!t){toast("Generate hooks first, then copy");return}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Hooks copied 📋")}).catch(function(){toast("Copy failed — long-press the hooks to copy")});
+ else toast("Copy is not available in this browser — long-press the hooks to copy")}
 
-refreshAuth();drawOverlay();applyLook();renderProjects();genHooks();
+refreshAuth();drawOverlay();applyLook();renderProjects();previewCaps();
 </script>
 
-<script id="tcs-perm-js">
-(function(){
-var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
-function key(t){return 'tcs_perm_'+slug+'_'+t}
-function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
- var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
- try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
-document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
- var t=btn.getAttribute('data-tcs-perm');
- try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
-  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
- btn.addEventListener('click',function(){
-  if(t==='notif'){
-   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
-   Notification.requestPermission().then(function(p){
-    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
-     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
-    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
-   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
-  }
-  else if(t==='location'){
-   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
-   setStatus(t,'Finding your location…',false);
-   navigator.geolocation.getCurrentPosition(function(pos){
-    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
-    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
-    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
-   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
-  }
-  else if(t==='camera'||t==='mic'){
-   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
-   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
-    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
-      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
-    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
-    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
-    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
-   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
-  }
-  else if(t==='files'){
-   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
-   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
-   inp.click();
-  }
-  else if(t==='storage'){
-   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
-    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
-   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
-   else setStatus(t,'Offline storage not supported in this browser.',false);
-  }
-  else if(t==='wake'){
-   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
-    setStatus(t,'Screen will stay on while this page is open.',true);
-   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
-   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
-  }
- });
-});
-})();
-</script>
+
 
 
 
@@ -931,7 +874,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
   </div>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
-  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix1</div>
  </div>
 </div>
 <button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
@@ -1015,6 +958,7 @@ function showProfile(prefill,editing){if(!editing){var _lp=localProfile();if(_lp
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  i.maxLength=fd[0]==="phone"?18:60;if(fd[0]==="phone")i.autocomplete="tel";
   if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
   if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
   f.appendChild(l);f.appendChild(i);});
@@ -1024,7 +968,7 @@ function showProfile(prefill,editing){if(!editing){var _lp=localProfile();if(_lp
  f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
   FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
   for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
-  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+  if(p.phone&&(!/^\+?[\d\s-]{10,18}$/.test(p.phone)||p.phone.replace(/\D/g,"").length<10||p.phone.replace(/\D/g,"").length>15)){say("Please enter a valid phone number.");return;}
   localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
   pushRow(profileKey(),p).then(function(){openApp();});};
  gate.hidden=false;}
@@ -1048,9 +992,10 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
 function openApp(){setLoading(false);say("");gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
-function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
- var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
+var SYNC_ALLOW=["cutstudio_projects","tcs-chat-cutstudio"];
+function collect(){var d={};SYNC_ALLOW.forEach(function(k){var _v=localStorage.getItem(k);
+ if(_v===null)return;if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);
+ d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;});return d;}
 function pushRow(app,data){if(!user||syncOff)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
@@ -1074,7 +1019,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(SYNC_ALLOW.indexOf(k)>-1&&typeof cloud.keys[k]==="string"){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -1174,7 +1119,10 @@ function pwAuth(signup){
 document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
 document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
 function doLogout(){var c=client();pushSync();
- function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ function done(){user=null;saveRestSession(null);
+  localStorage.removeItem("tcs_profile_"+SLUG);
+  localStorage.removeItem("cutstudio_users");localStorage.removeItem("cutstudio_session");
+  location.reload();}
  if(c)c.auth.signOut().then(done).catch(done);
  else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
  else{saveRestSession(null);done();}}
@@ -1289,7 +1237,7 @@ function build(){
   b.onclick=function(){menu.classList.remove("open");
    var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
    try{it.el.click();}catch(e){}
-   window.scrollTo({top:0,behavior:"smooth"});};
+   if(it.el===document.body)window.scrollTo({top:0,behavior:"smooth"});};
   nav.appendChild(b);});
  var edit=document.getElementById("tcs-pm-edit");
  if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
@@ -1363,17 +1311,17 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 (function(){var CFG={"slug": "cutstudio", "name": "CutStudio", "tag": "Browser video editor", "topics": [["edit video", "Add your video, trim, add text, stickers, filters and music — everything happens in your browser."], ["export", "Export gives HD or Full HD video. Format is WebM, which plays everywhere and uploads to social apps."], ["music", "Add a music file in the Music section and adjust volume before export."], ["cover", "Cover image button saves any frame as a PNG thumbnail with text and stickers."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
- for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&new RegExp('\\b'+ks[j]+'\\b').test(q))return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'CutStudio plans: Trial ₹10.xx for 1 day, Pilot ₹199/month, Popular ₹399/month, Pro ₹999 lifetime. Open the Pricing section to pay with UPI.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. Ask me in simple English — I understand.';
- if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/\b(hi|hello|hey)\b/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
- if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short',timeZone:'Asia/Kolkata'})+' (IST).';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
  return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
 function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
@@ -1396,5 +1344,27 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
+<style id="cutstudio-azfix1-css">
+.proj{min-width:0}.proj span{min-width:0;overflow-wrap:anywhere}
+.transport .seg{flex-wrap:wrap}.hooks{overflow-wrap:anywhere}
+#hook-search{margin:10px 0}
+@media(max-width:480px){.topbar{gap:8px}.logo{font-size:20px}.plan .amt{font-size:34px}
+ .stage.r916{width:min(300px,100%)}#tcsRedeemOpen{max-width:44vw}}
+</style>
+<script id="cutstudio-azfix1-js">
+/* azfix1: hook search (trim + clear), service worker registration */
+(function(){
+ var inp=document.getElementById('hook-search'),clr=document.getElementById('hook-search-clear');
+ function hookSearch(){if(!inp)return;var q=(inp.value||'').trim().toLowerCase(),shown=0;
+  document.querySelectorAll('#hookOut .hook-line').forEach(function(el){
+   var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
+   el.style.display=hit?'':'none';if(hit)shown++;});
+  var nm=document.getElementById('hook-nomatch');
+  if(nm)nm.style.display=(q&&!shown)?'block':'none';}
+ if(inp){inp.oninput=hookSearch;window.__csHookSearch=hookSearch;}
+ if(clr)clr.onclick=function(){if(inp){inp.value='';hookSearch();inp.focus();}};
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});}catch(e){}}
+})();
+</script>
 </body>
 </html>
