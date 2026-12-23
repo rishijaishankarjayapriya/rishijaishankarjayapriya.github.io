@@ -28,8 +28,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TokenCare — Clinic Queue, Appointments & Billing | Virelion Technologies</title>
-<meta name="description" content="TokenCare by Virelion Technologies: token queue, appointments, patient register, billing and WhatsApp reminders for small clinics. Admin tool only — not medical advice.">
+<title>TokenCare — Token Queue, Appointments & Billing | Virelion Technologies</title>
+<meta name="description" content="TokenCare by Virelion Technologies: token queue, appointment tokens, visitor register, billing and WhatsApp reminders for service desks and small businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ button,input,select,textarea{font:inherit;max-width:100%}
 /* Hero */
 .hero{padding:34px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
 .hero-card{background:linear-gradient(135deg,#064e3b,#0f766e 55%,#14b8a6);color:#fff;border-radius:28px;padding:30px;box-shadow:0 24px 50px rgba(6,78,59,.25);overflow:hidden;position:relative}
-.hero-card:after{content:"+";position:absolute;right:18px;top:-28px;font-size:170px;font-weight:900;opacity:.12;line-height:1}
+.hero-card:after{content:"🎟️";position:absolute;right:18px;top:-28px;font-size:170px;font-weight:900;opacity:.12;line-height:1}
 .eyebrow{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .hero-card h2{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 12px;max-width:620px}
 .hero-card p{color:#d1fae5;max-width:600px;font-weight:600}
@@ -164,7 +164,7 @@ footer a{color:#6ee7b7;font-weight:800}
   .bottom-nav,.toast{display:none!important}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#06302b"><script>/*TCS-SAMPLE-PURGE-V2*/
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#06302b"><meta name="app-version" content="azfix1"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -237,22 +237,22 @@ try{
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="TokenCare logo"><h1>TokenCare</h1><p>Clinic Queue · Appointments · Billing</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,850);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="TokenCare logo"><h1>TokenCare</h1><p>Token Queue · Appointments · Billing</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,850);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 
 <header class="topbar">
   <div class="wrap topbar-in">
     <div class="brand">
-      <div class="logo" aria-hidden="true">+</div>
+      <div class="logo" aria-hidden="true">🎟️</div>
       <div>
         <h1>TokenCare</h1>
-        <p>Clinic admin • Virelion Technologies</p>
+        <p>Service-desk admin • Virelion Technologies</p>
       </div>
     </div>
     <nav class="desk-nav" aria-label="Main">
       <button data-nav="home" class="active">Home</button>
       <button data-nav="queue">Queue</button>
       <button data-nav="appts">Appts</button>
-      <button data-nav="patients">Patients</button>
+      <button data-nav="visitors">Visitors</button>
       <button data-nav="bill">Bill</button>
       <button data-nav="pricing">Pricing</button>
     </nav>
@@ -270,19 +270,19 @@ try{
   <section class="view active" id="view-home">
     <div class="hero">
       <div class="hero-card">
-        <span class="eyebrow">Smart admin for small clinics · Virelion Technologies</span>
+        <span class="eyebrow">Smart admin for service desks · Virelion Technologies</span>
         <h2>Token queue, appointments, billing — all in one place.</h2>
-        <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Your data syncs to your account.</p>
+        <p>Make reception easy: visitor tokens, staff appointments, printed bills and WhatsApp reminders. Your data syncs to your account.</p>
         <div class="hero-actions">
           <button class="btn" type="button" data-goto="queue">+ New Token</button>
           <button class="btn secondary" type="button" data-goto="appts">Book Appointment</button>
-          <button class="btn secondary" type="button" id="setupHeroBtn">⚙️ Set up my clinic (2 min)</button>
+          <button class="btn secondary" type="button" id="setupHeroBtn">⚙️ Set up my service desk (2 min)</button>
         </div>
       </div>
       <div class="now-card" aria-live="polite">
         <small>Now Serving</small>
         <div class="now-token" id="nowToken">—</div>
-        <p id="nowName">No patient called yet. Add a token, then tap “Call Next”.</p>
+        <p id="nowName">No visitor called yet. Add a token, then tap “Call Next”.</p>
         <div class="actions" style="justify-content:center">
           <button class="btn" type="button" id="callNextHero">📣 Call Next</button>
         </div>
@@ -300,31 +300,31 @@ try{
     
 <!-- TCS-ADVANCED-START -->
 <div class="card" id="clinicCommand" style="margin-top:18px;border:2px solid #0f766e">
- <div class="section-head"><div><h2>🏥 Clinic Command Center</h2><p>Live queue control, wait estimate, priority patients, follow-ups and insights — English, no medical advice.</p></div></div>
+ <div class="section-head"><div><h2>🎟️ Queue Command Center</h2><p>Live queue control, wait estimate, priority visitors, follow-ups and insights — in simple English.</p></div></div>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0">
-  <div class="stat"><b id="ccWait">—</b><span>Est. wait for new patient</span><em id="ccWaitNote">Set avg. minutes below</em></div>
+  <div class="stat"><b id="ccWait">—</b><span>Est. wait for a new visitor</span><em id="ccWaitNote">Set avg. minutes below</em></div>
   <div class="stat"><b id="ccWeek">₹0</b><span>Billed last 7 days</span><em id="ccAvgBill">Avg bill ₹0</em></div>
   <div class="stat"><b id="ccDonePct">0%</b><span>Queue completed today</span><em id="ccBusy">Busiest hour —</em></div>
   <div class="stat"><b id="ccFollowDue">0</b><span>Follow-ups due</span><em>Today or overdue</em></div>
  </div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
-  <div><label for="ccAvgMin">Avg. minutes / patient</label><input id="ccAvgMin" type="number" min="1" max="120" value="10" style="width:130px"></div>
-  <div><label for="ccDoctorStatus">Doctor status</label><select id="ccDoctorStatus"><option>🟢 Available</option><option>🟡 Busy</option><option>☕ On break</option><option>🔴 Closed</option></select></div>
-  <button class="btn" type="button" id="ccBoardBtn">📺 Waiting-room display</button>
+  <div><label for="ccAvgMin">Avg. minutes / visitor</label><input id="ccAvgMin" type="number" min="1" max="120" placeholder="10" style="width:130px"></div>
+  <div><label for="ccDoctorStatus">Staff status</label><select id="ccDoctorStatus"><option>🟢 Available</option><option>🟡 Busy</option><option>☕ On break</option><option>🔴 Closed</option></select></div>
+  <button class="btn" type="button" id="ccBoardBtn">📺 Waiting-area display</button>
   <button class="btn secondary" type="button" id="ccVoiceBtn">🔊 Announce now token</button>
   <button class="btn secondary" type="button" id="ccCsvBtn">⬇ Export CSV</button>
  </div>
- <h3 style="margin:18px 0 8px">🚨 Priority patient (emergency / senior / child)</h3>
+ <h3 style="margin:18px 0 8px">⭐ Priority visitor (urgent / senior / child)</h3>
  <form id="ccPriorityForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
-  <div style="flex:2;min-width:160px"><label for="ccPriName">Patient name *</label><input id="ccPriName" required placeholder="e.g. Meena"></div>
-  <div><label for="ccPriType">Type</label><select id="ccPriType"><option>Emergency</option><option>Senior citizen</option><option>Child</option><option>Disabled</option></select></div>
+  <div style="flex:2;min-width:160px"><label for="ccPriName">Visitor name *</label><input id="ccPriName" required placeholder="e.g. Meena"></div>
+  <div><label for="ccPriType">Type</label><select id="ccPriType"><option>Urgent</option><option>Senior citizen</option><option>Child</option><option>Needs assistance</option></select></div>
   <button class="btn" type="submit">➕ Add priority</button>
   <button class="btn secondary" type="button" id="ccCallPriBtn">📣 Call priority next</button>
  </form>
  <div id="ccPriorityList" style="margin-top:10px"></div>
  <h3 style="margin:18px 0 8px">🔁 Follow-up reminders</h3>
  <form id="ccFollowForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
-  <div style="flex:2;min-width:150px"><label for="ccFolName">Patient name *</label><input id="ccFolName" required placeholder="e.g. Kumar"></div>
+  <div style="flex:2;min-width:150px"><label for="ccFolName">Visitor name *</label><input id="ccFolName" required placeholder="e.g. Kumar"></div>
   <div><label for="ccFolPhone">Mobile (WhatsApp)</label><input id="ccFolPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210"></div>
   <div><label for="ccFolDate">Follow-up date *</label><input id="ccFolDate" type="date" required></div>
   <button class="btn" type="submit">➕ Add follow-up</button>
@@ -342,17 +342,17 @@ try{
 </div>
 <!-- TCS-ADVANCED-END -->
 <div class="card" id="setupCard" style="margin-top:18px">
-      <div class="section-head"><div><h2>⚙️ Set up my clinic — under 2 minutes</h2><p>Add your doctor, main service and fee once. TokenCare saves them in this browser and uses them for appointments and bills. Login to continue.</p></div></div>
+      <div class="section-head"><div><h2>⚙️ Set up my service desk — under 2 minutes</h2><p>Add your staff member, main service and fee once. TokenCare saves them to your account and uses them for appointments and bills.</p></div></div>
       <div class="form-row">
-        <div><label for="setupClinic">Clinic name</label><input id="setupClinic" placeholder="e.g. Priya Clinic, Salem"></div>
-        <div><label for="setupDoctor">Doctor name *</label><input id="setupDoctor" placeholder="e.g. Dr. Priya"></div>
+        <div><label for="setupClinic">Business name</label><input id="setupClinic" placeholder="e.g. Priya Services, Salem"></div>
+        <div><label for="setupDoctor">Staff name *</label><input id="setupDoctor" placeholder="e.g. Priya"></div>
       </div>
       <div class="form-row">
-        <div><label for="setupService">Main service</label><input id="setupService" placeholder="e.g. General consultation"></div>
-        <div><label for="setupFee">Consultation fee (₹) *</label><input id="setupFee" type="number" min="0" step="1" placeholder="e.g. 300"></div>
+        <div><label for="setupService">Main service</label><input id="setupService" placeholder="e.g. General service"></div>
+        <div><label for="setupFee">Service fee (₹) *</label><input id="setupFee" type="number" min="0" step="1" placeholder="e.g. 300"></div>
       </div>
-      <div class="actions"><button class="btn" type="button" id="saveSetupBtn">Save my clinic setup ✓</button>
-      <button class="btn secondary" type="button" data-goto="queue">+ Add first patient token</button></div>
+      <div class="actions"><button class="btn" type="button" id="saveSetupBtn">Save my setup ✓</button>
+      <button class="btn secondary" type="button" data-goto="queue">+ Add first visitor token</button></div>
       <p class="muted" id="setupStatus" style="margin-top:8px"></p>
     </div>
 
@@ -360,14 +360,14 @@ try{
     
 
     <div class="grid3" style="margin-top:18px">
-      <div class="card"><h3>🎟️ Token Queue</h3><p class="muted" style="margin-top:8px">Give a token as soon as a patient arrives. Call Next, waiting list and Done — no reception confusion.</p><div class="actions"><button class="btn small soft" data-goto="queue" type="button">Open Queue →</button></div></div>
-      <div class="card"><h3>📅 Appointments + WhatsApp</h3><p class="muted" style="margin-top:8px">Fix the date, time and doctor, then send a WhatsApp reminder in one tap.</p><div class="actions"><button class="btn small soft" data-goto="appts" type="button">Open Appointments →</button></div></div>
-      <div class="card"><h3>🧾 Billing & Print</h3><p class="muted" style="margin-top:8px">Consultation fee plus items, optional GST, and a neat printed bill.</p><div class="actions"><button class="btn small soft" data-goto="bill" type="button">Open Billing →</button></div></div>
+      <div class="card"><h3>🎟️ Token Queue</h3><p class="muted" style="margin-top:8px">Give a token as soon as a visitor arrives. Call Next, waiting list and Done — no reception confusion.</p><div class="actions"><button class="btn small soft" data-goto="queue" type="button">Open Queue →</button></div></div>
+      <div class="card"><h3>📅 Appointments + WhatsApp</h3><p class="muted" style="margin-top:8px">Fix the date, time and staff member, then send a WhatsApp reminder in one tap.</p><div class="actions"><button class="btn small soft" data-goto="appts" type="button">Open Appointments →</button></div></div>
+      <div class="card"><h3>🧾 Billing & Print</h3><p class="muted" style="margin-top:8px">Service fee plus items, optional GST, and a neat printed bill.</p><div class="actions"><button class="btn small soft" data-goto="bill" type="button">Open Billing →</button></div></div>
     </div>
 
     <div class="card" style="margin-top:18px">
-      <h3>Your clinic data</h3>
-      <p class="muted" style="margin-top:6px">TokenCare starts empty — add your own doctor, patients and tokens. Your data stays in your account on this device.</p>
+      <h3>Your business data</h3>
+      <p class="muted" style="margin-top:6px">TokenCare starts empty — add your own staff, visitors and tokens. Your data syncs to your account and is also kept on this device.</p>
       <div class="actions">
         <button class="btn danger" type="button" id="clearAllBtn">Clear all my local data</button>
       </div>
@@ -376,21 +376,21 @@ try{
 
   <!-- QUEUE -->
   <section class="view" id="view-queue">
-    <div class="section-head"><div><h2>Token Queue</h2><p>Give a token when a patient arrives, and call them in order.</p></div>
-    <button class="btn" type="button" id="callNextBtn">📣 Call Next Patient</button></div>
+    <div class="section-head"><div><h2>Token Queue</h2><p>Give a token when a visitor arrives, and call them in order.</p></div>
+    <button class="btn" type="button" id="callNextBtn">📣 Call Next Visitor</button></div>
     <div class="grid2">
       <form class="card" id="tokenForm">
-        <h3>Add Patient to Queue</h3>
-        <label for="tName">Patient Name *</label><input id="tName" required placeholder="e.g. Kumar">
+        <h3>Add Visitor to Queue</h3>
+        <label for="tName">Visitor Name *</label><input id="tName" required placeholder="e.g. Kumar">
         <label for="tPhone">Mobile Number</label><input id="tPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210">
-        <label for="tReason">Reason for Visit</label><input id="tReason" placeholder="e.g. Fever check / Review visit">
+        <label for="tReason">Service / Note</label><input id="tReason" placeholder="e.g. Service visit / Review visit">
         <div class="actions"><button class="btn" type="submit">🎟️ Give Token</button></div>
         <div class="note">Token numbers are automatic. Data is saved in this browser.</div>
       </form>
       <div class="card">
         <h3>Waiting List — Today</h3>
         <input class="tcs-search" type="search" placeholder="🔍 Search queue by name / phone…" oninput="tcsSearch(this,'#queueList .list-item','queueNoResult')" aria-label="Search queue">
-        <div id="queueList"></div><div class="tcs-noresult" id="queueNoResult">No patient in today's queue matches your search.</div>
+        <div id="queueList"></div><div class="tcs-noresult" id="queueNoResult">No visitor in today's queue matches your search.</div>
       </div>
     </div>
   </section>
@@ -401,9 +401,9 @@ try{
     <div class="grid2">
       <form class="card" id="apptForm">
         <h3>Book Appointment</h3>
-        <label for="aPatient">Patient Name *</label><input id="aPatient" required placeholder="e.g. Anitha">
-        <label for="aPhone">Patient Mobile (for WhatsApp)</label><input id="aPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210">
-        <label for="aDoctor">Doctor Name *</label><input id="aDoctor" required placeholder="e.g. Dr. Priya">
+        <label for="aPatient">Visitor Name *</label><input id="aPatient" required placeholder="e.g. Anitha">
+        <label for="aPhone">Visitor Mobile (for WhatsApp)</label><input id="aPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210">
+        <label for="aDoctor">Staff Name *</label><input id="aDoctor" required placeholder="e.g. Priya">
         <div class="form-row">
           <div><label for="aDate">Date *</label><input id="aDate" type="date" required></div>
           <div><label for="aTime">Time *</label><input id="aTime" type="time" required></div>
@@ -420,10 +420,10 @@ try{
         <div class="card" style="margin-top:18px">
           <h3>💬 WhatsApp Reminder Generator</h3>
           <p class="muted" style="margin-top:6px">Select an appointment — a ready reminder is prepared. Tapping opens WhatsApp; you press send.</p>
-          <label for="waSelect">Pick Appointment / Patient</label>
+          <label for="waSelect">Pick Appointment / Visitor</label>
           <select id="waSelect"><option value="">— Select appointment —</option></select>
-          <label for="waClinic">Clinic Name (for message)</label>
-          <input id="waClinic" placeholder="e.g. Priya Clinic, Salem">
+          <label for="waClinic">Business Name (for message)</label>
+          <input id="waClinic" placeholder="e.g. Priya Services, Salem">
           <div class="actions">
             <a class="btn hidden" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp Reminder ↗</a>
           </div>
@@ -434,27 +434,22 @@ try{
   </section>
 
   <!-- PATIENTS -->
-  <section class="view" id="view-patients">
-    <div class="section-head"><div><h2>Patient Register</h2><p>Maintain your patient list and search to find anyone quickly.</p></div></div>
+  <section class="view" id="view-visitors">
+    <div class="section-head"><div><h2>Visitor Register</h2><p>Maintain your visitor list and search to find anyone quickly.</p></div></div>
     <div class="grid2">
       <form class="card" id="patientForm">
-        <h3>Add Patient</h3>
-        <label for="pName">Patient Name *</label><input id="pName" required placeholder="e.g. Selvam">
-        <div class="form-row">
-          <div><label for="pPhone">Mobile Number</label><input id="pPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210"></div>
-          <div><label for="pAge">Age</label><input id="pAge" type="number" min="0" max="130" placeholder="35"></div>
-        </div>
-        <label for="pGender">Gender</label>
-        <select id="pGender"><option value="">— Select —</option><option>Female</option><option>Male</option><option>Other</option></select>
-        <label for="pNotes">Admin Notes (visit info only)</label>
+        <h3>Add Visitor</h3>
+        <label for="pName">Visitor Name *</label><input id="pName" required placeholder="e.g. Selvam">
+        <label for="pPhone">Mobile Number</label><input id="pPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210">
+        <label for="pNotes">Service Notes</label>
         <textarea id="pNotes" rows="3" placeholder="e.g. Prefers evening appointments"></textarea>
         <div class="actions"><button class="btn" type="submit">➕ Add to Register</button></div>
-        <div class="note warn">⚠️ Admin notes only. Do not enter diagnosis / medical advice in this app; the app does not give medical advice.</div>
+        <div class="note warn">Service notes only. Keep notes short and business-related.</div>
       </form>
       <div class="card">
-        <h3>Patients</h3>
+        <h3>Visitors</h3>
         <label for="pSearch">Search by name or mobile</label>
-        <input id="pSearch" placeholder="🔍 Search patients...">
+        <input id="pSearch" placeholder="🔍 Search visitors...">
         <div id="patientList" style="margin-top:10px"></div>
       </div>
     </div>
@@ -466,14 +461,14 @@ try{
     <div class="grid2">
       <div class="card">
         <h3>Create Bill</h3>
-        <label for="bPatient">Patient Name</label><input id="bPatient" placeholder="e.g. Kumar">
+        <label for="bPatient">Visitor Name</label><input id="bPatient" placeholder="e.g. Kumar">
         <div class="form-row">
-          <div><label for="bFee">Consultation Fee (₹)</label><input id="bFee" type="number" min="0" step="1" value="300"></div>
-          <div><label for="bGstRate">GST % (if enabled)</label><input id="bGstRate" type="number" min="0" max="28" step="0.5" value="5"></div>
+          <div><label for="bFee">Service Fee (₹)</label><input id="bFee" type="number" min="0" step="1" placeholder="e.g. 300"></div>
+          <div><label for="bGstRate">GST % (if enabled)</label><input id="bGstRate" type="number" min="0" max="28" step="0.5" placeholder="e.g. 5"></div>
         </div>
         <label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="bGstToggle" style="width:auto"> Add GST to bill</label>
         <h4 style="margin-top:18px">Add Item</h4>
-        <label for="iName">Item Name</label><input id="iName" placeholder="e.g. Dressing / Lab test / Medicine">
+        <label for="iName">Item Name</label><input id="iName" placeholder="e.g. Service / Printing / Delivery">
         <div class="form-row">
           <div><label for="iQty">Qty</label><input id="iQty" type="number" min="1" step="1" value="1"></div>
           <div><label for="iPrice">Price per item (₹)</label><input id="iPrice" type="number" min="0" step="1" placeholder="150"></div>
@@ -499,7 +494,7 @@ try{
 
   <!-- PRICING -->
   <section class="view" id="view-pricing">
-    <div class="section-head"><div><h2>Pricing — 4 Plans, Simple &amp; Honest</h2><p>Start with the ₹10 trial and upgrade as your clinic grows. An account is needed only to buy a plan — your TokenCare data syncs to your account. The exact unique-paise amount (e.g. ₹999.xx) identifies your payment.</p></div></div>
+    <div class="section-head"><div><h2>Pricing — 4 Plans, Simple &amp; Honest</h2><p>Start with the ₹10 trial and upgrade as your business grows. You are logged in, so your TokenCare data syncs to your account. The exact unique-paise amount (e.g. ₹999.xx) identifies your payment.</p></div></div>
     <div class="price-grid">
       <div class="price-card">
         <span class="chip">🧪 Trial</span>
@@ -508,22 +503,22 @@ try{
         <ul>
           <li>Token queue + Call Next</li>
           <li>Appointments + WhatsApp reminder links</li>
-          <li>Patient register &amp; search</li>
+          <li>Visitor register &amp; search</li>
           <li>Billing + GST toggle + print</li>
           <li>Day summary stats</li>
-          <li>1 clinic, data synced to your account</li>
+          <li>1 service desk, data synced to your account</li>
         </ul>
         <button class="btn secondary plan-btn" type="button" data-plan="TokenCare Trial 1-Day" data-amount="10">Start Trial ₹10.xx</button>
       </div>
       <div class="price-card">
         <span class="chip">🌱 Pilot</span>
         <div class="price">₹499<span style="font-size:16px">.xx / month</span></div>
-        <p class="muted">For a small clinic / single doctor.</p>
+        <p class="muted">For a small service desk / single staff member.</p>
         <ul>
           <li>Everything in Trial</li>
           <li>Daily token queue &amp; waiting list</li>
           <li>Appointments + WhatsApp reminders</li>
-          <li>Patient register &amp; search</li>
+          <li>Visitor register &amp; search</li>
           <li>Billing, print &amp; today’s bill history</li>
           <li>Setup guidance from Virelion Technologies</li>
         </ul>
@@ -532,10 +527,10 @@ try{
       <div class="price-card featured">
         <span class="popular-badge">★ Most Popular</span>
         <div class="price">₹999<span style="font-size:16px">.xx / month</span></div>
-        <p style="color:#d1fae5;font-weight:600">Best value for busy clinics — Popular plan.</p>
+        <p style="color:#d1fae5;font-weight:600">Best value for busy service desks — Popular plan.</p>
         <ul>
           <li>Everything in Pilot</li>
-          <li>Multi-doctor appointment handling guidance</li>
+          <li>Multi-staff appointment handling guidance</li>
           <li>WhatsApp reminder workflow for reception</li>
           <li>GST billing + day summary review</li>
           <li>Priority setup &amp; staff training help</li>
@@ -546,10 +541,10 @@ try{
       <div class="price-card">
         <span class="chip">👑 Pro</span>
         <div class="price">₹1,999<span style="font-size:16px">.xx / month</span></div>
-        <p class="muted">For large / multi-doctor clinics.</p>
+        <p class="muted">For large / multi-staff service desks.</p>
         <ul>
           <li>Everything in Popular</li>
-          <li>Multi-doctor &amp; busy-queue workflow guidance</li>
+          <li>Multi-staff &amp; busy-queue workflow guidance</li>
           <li>Reception staff training sessions</li>
           <li>Monthly day-summary &amp; billing process review</li>
           <li>Fastest priority support</li>
@@ -558,7 +553,7 @@ try{
         <button class="btn secondary plan-btn" type="button" data-plan="TokenCare Pro" data-amount="1999">Choose Pro ₹1,999.xx</button>
       </div>
     </div>
-    <div class="note" style="margin-top:16px">Honest limits: your data is saved in this browser only; cloud sync and multi-device login are not available yet. No plan includes medical advice or diagnosis — this is an admin tool only.</div>
+    <div class="note" style="margin-top:16px">Honest limits: your data syncs to your account when you are online and is also kept on this device; WhatsApp reminders open WhatsApp and you press send; voice announcement and the waiting-area display depend on your browser; paid access is activated only after payment verification — there is no instant unlock.</div>
 
     <div class="card hidden" id="checkoutCard" style="margin-top:20px">
       <h3>💳 FamPay UPI Checkout</h3>
@@ -594,7 +589,7 @@ try{
   </section>
 
   <div class="note warn" style="margin:26px 0 6px">
-    <b>Disclaimer:</b> TokenCare is an admin tool only (queue, appointments, register, billing, reminders). It does <b>not</b> provide medical advice, diagnosis, or treatment recommendations. Medical decisions must always be made by qualified healthcare professionals.
+    <b>Note:</b> TokenCare is a business admin tool only — token queue, appointment tokens, visitor register, billing and reminders for service desks and small businesses.
   </div>
 </main>
 
@@ -642,18 +637,26 @@ try{
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
-var SLUG="tokencare",NAME="TokenCare",PREFIXES="tokencare_".split(",").filter(Boolean);
-function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
-function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+var SLUG="tokencare",NAME="TokenCare";
+var ALLOW=["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_setup","tokencare_followups","tokencare_priority","tokencare_avgmin","tokencare_doctor_status"];
+function scrubVal(v){if(Array.isArray(v))return v.map(scrubVal);if(v&&typeof v==="object"){var o={};Object.keys(v).forEach(function(k){if(/pass|password|token|session|auth|secret|credential/i.test(k))return;o[k]=scrubVal(v[k]);});return o;}return v;}
+function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!=null;});}
+function collect(){var d={};keys().forEach(function(k){var raw=localStorage.getItem(k);try{d[k]=JSON.stringify(scrubVal(JSON.parse(raw)));}catch(e){d[k]=raw;}});return d;}
+window.__tcBackupAllow=ALLOW;window.__tcScrubVal=scrubVal;
 function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
 function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
  if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
- else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"})+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
-window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
- Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object"||Array.isArray(p.data))throw new Error("Invalid backup file");
+ if(p.app&&p.app!==SLUG)throw new Error("Backup is for a different app");
+ var n=0;ALLOW.forEach(function(k){if(!(k in p.data))return;var v=p.data[k];
+  if(typeof v!=="string")v=JSON.stringify(v);
+  var parsed;try{parsed=JSON.parse(v);}catch(e){return;}
+  localStorage.setItem(k,JSON.stringify(scrubVal(parsed)));n++;});
+ if(!n)throw new Error("No TokenCare data in this backup");return n;};
 window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
  Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
   if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
@@ -687,24 +690,37 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
   <div class="wrap">
-    <p><a href="../">← Back to Virelion Technologies</a></p>
+    <p><a href="../">← Back to Virelion Technologies</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a></p>
+    <p style="margin-top:8px"><span style="border:1px solid #6ee7b7;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800">Version azfix1</span></p>
     <p style="margin-top:14px;font-weight:800;color:#fff">TokenCare — Product of Virelion Technologies</p>
-    <p style="margin-top:8px">Privacy note: Your clinic data (tokens, appointments, patients, bills, local account) stays on this device. It is synced to your account. Clear it anytime with “Clear all my local data”.</p>
+    <p style="margin-top:8px">Privacy note: Your business data (tokens, appointments, visitors, bills) syncs to your account and is kept on this device. Clear the device copy anytime with “Clear all my local data”.</p>
     <p style="margin-top:14px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</p>
   </div>
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
-<nav class="bottom-nav" aria-label="Mobile">
-  <button data-nav="home" class="active"><span>🏠</span>Home</button>
-  <button data-nav="queue"><span>🎟️</span>Queue</button>
-  <button data-nav="appts"><span>📅</span>Appts</button>
-  <button data-nav="patients"><span>🧑</span>Patients</button>
-  <button data-nav="bill"><span>🧾</span>Bill</button>
-</nav>
 
 <div class="toast" id="toast" role="status"></div>
 <div id="printBill" aria-hidden="true"></div>
 
+<script id="tokencare-azfix1-guard">
+/* azfix1: migrate clinic/doctor/patient field names to business/staff/visitor,
+   and reset corrupt (non-array/non-object) business data so the app never crashes. */
+(function(){try{
+ var ARR=["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_followups","tokencare_priority"];
+ ARR.forEach(function(k){var v=null;try{v=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+  if(v!=null&&!Array.isArray(v))localStorage.setItem(k,"[]");});
+ function mig(k,fn){try{var v=JSON.parse(localStorage.getItem(k)||"null");if(!v)return;
+  fn(v);localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ mig("tokencare_setup",function(o){if(o.clinic&&!o.business)o.business=o.clinic;
+  if(o.doctor&&!o.staff)o.staff=o.doctor;delete o.clinic;delete o.doctor;});
+ mig("tokencare_appts",function(a){if(Array.isArray(a))a.forEach(function(x){
+  if(x.patient&&!x.visitor)x.visitor=x.patient;if(x.doctor&&!x.staff)x.staff=x.doctor;
+  delete x.patient;delete x.doctor;});});
+ mig("tokencare_bills",function(a){if(Array.isArray(a))a.forEach(function(x){
+  if(x.patient&&!x.visitor)x.visitor=x.patient;delete x.patient;
+  x.total=Number(x.total)||0;});});
+}catch(e){}})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -715,9 +731,9 @@ function isRealUser(){if(typeof session!=="undefined"&&session&&!session.guest&&
 function persistData(key,val){save(key,val)} /* data persists in this browser. */
 function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("authCard")||document.createElement("div"))||document.createElement("div")).scrollIntoView({behavior:"smooth"});return false}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function todayStr(d){d=d||new Date();var m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day}
+function todayStr(d){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d||new Date())}catch(e){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2})}
 function cleanPhone(p){var d=String(p||"").replace(/\D/g,"");if(d.length===12&&d.indexOf("91")===0)d=d.slice(2);if(d.length===11&&d.charAt(0)==="0")d=d.slice(1);return d}
 function validIndianPhone(p){return /^[6-9]\d{9}$/.test(cleanPhone(p))}
 function simpleHash(str){var h1=5381,h2=52711;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0}return "h"+h1.toString(16)+h2.toString(16)}
@@ -727,7 +743,7 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");c
 /* State */
 var tokens=load("tokencare_tokens",[]);
 var appts=load("tokencare_appts",[]);
-var patients=load("tokencare_patients",[]);
+var visitors=load("tokencare_patients",[]);
 var bills=load("tokencare_bills",[]);
 var billItems=[];
 var session=load("tokencare_session",null);
@@ -781,7 +797,7 @@ function todaysTokens(){var t=todayStr();return tokens.filter(function(x){return
 function renderQueue(){
   var list=todaysTokens().slice().sort(function(a,b){return a.token-b.token});
   var box=$("queueList");
-  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🎟️</span><b>No tokens yet today</b><br>Add your first patient above to give a token.</div>'}
+  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🎟️</span><b>No tokens yet today</b><br>Add your first visitor above to give a token.</div>'}
   else{
     box.innerHTML=list.map(function(t){
       var pill=t.status==="waiting"?'<span class="pill wait">Waiting</span>':t.status==="called"?'<span class="pill called">Called</span>':'<span class="pill done">Done</span>';
@@ -792,10 +808,10 @@ function renderQueue(){
   }
   var called=list.filter(function(t){return t.status==="called"}).sort(function(a,b){return b.calledAt-a.calledAt})[0];
   $("nowToken").textContent=called?called.token:"—";
-  $("nowName").textContent=called?called.name+" — please come in 🙏":"No patient called yet. Add a token, then tap “Call Next”.";
+  $("nowName").textContent=called?called.name+" — please come in 🙏":"No visitor called yet. Add a token, then tap “Call Next”.";
   box.querySelectorAll("[data-done]").forEach(function(b){b.addEventListener("click",function(){
     tokens=tokens.map(function(t){if(t.id===b.getAttribute("data-done"))t.status="done";return t});
-    persistData("tokencare_tokens",tokens);renderAll();toast("Patient done ✅ Next patient ready");
+    persistData("tokencare_tokens",tokens);renderAll();toast("Visitor done ✅ Next visitor ready");
   })});
   box.querySelectorAll("[data-del-token]").forEach(function(b){b.addEventListener("click",function(){
     var id=b.getAttribute("data-del-token"),idx=tokens.findIndex(function(t){return t.id===id});if(idx<0)return;var gone=tokens[idx];
@@ -807,6 +823,7 @@ function renderQueue(){
 $("tokenForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("tName").value.trim(),phone=$("tPhone").value.trim(),reason=$("tReason").value.trim();
+  if(!name){toast("Enter the visitor name");return}
   if(phone&&!validIndianPhone(phone)){toast("Check the mobile number (10 digits)");return}
   var max=todaysTokens().reduce(function(m,t){return Math.max(m,t.token)},0);
   var t={id:uid(),token:max+1,name:name,phone:cleanPhone(phone),reason:reason,status:"waiting",date:todayStr(),created:Date.now()};
@@ -815,7 +832,7 @@ $("tokenForm").addEventListener("submit",function(e){
 });
 function callNext(){
   var waiting=todaysTokens().filter(function(t){return t.status==="waiting"}).sort(function(a,b){return a.token-b.token});
-  if(!waiting.length){toast("Queue is empty — no patient is waiting");showView("queue");return}
+  if(!waiting.length){toast("Queue is empty — no visitor is waiting");showView("queue");return}
   var next=waiting[0];
   tokens=tokens.map(function(t){
     if(t.date===todayStr()&&t.status==="called")t.status="done";
@@ -829,26 +846,26 @@ $("callNextBtn").addEventListener("click",callNext);
 $("callNextHero").addEventListener("click",callNext);
 
 /* Appointments + WhatsApp */
-function fmtDate(d){try{return new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return d}}
+function fmtDate(d){try{return new Date(d+"T00:00:00+05:30").toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return d}}
 function fmtTime(t){if(!t)return"";var p=t.split(":"),h=parseInt(p[0],10),m=p[1]||"00";var ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m+" "+ap}
 function renderAppts(){
   var sorted=appts.slice().sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1});
   var box=$("apptList");
   if(!sorted.length){box.innerHTML='<div class="empty"><span class="big">📅</span><b>No appointments yet</b><br>Book your first appointment.</div>'}
   else{
-    box.innerHTML='<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>When</th><th>Action</th></tr></thead><tbody>'+
-      sorted.map(function(a){return "<tr><td><b>"+esc(a.patient)+"</b><br><span class='muted'>"+esc(a.phone||"")+(a.reason?" • "+esc(a.reason):"")+"</span></td><td>"+esc(a.doctor)+"</td><td>"+esc(fmtDate(a.date))+"<br>"+esc(fmtTime(a.time))+'</td><td><button class="btn small danger" data-cancel="'+a.id+'" type="button">Cancel</button></td></tr>'}).join("")+
+    box.innerHTML='<div class="table-wrap"><table><thead><tr><th>Visitor</th><th>Staff</th><th>When</th><th>Action</th></tr></thead><tbody>'+
+      sorted.map(function(a){return "<tr><td><b>"+esc(a.visitor)+"</b><br><span class='muted'>"+esc(a.phone||"")+(a.reason?" • "+esc(a.reason):"")+"</span></td><td>"+esc(a.staff)+"</td><td>"+esc(fmtDate(a.date))+"<br>"+esc(fmtTime(a.time))+'</td><td><button class="btn small danger" data-cancel="'+a.id+'" type="button">Cancel</button></td></tr>'}).join("")+
       "</tbody></table></div>";
   }
   box.querySelectorAll("[data-cancel]").forEach(function(b){b.addEventListener("click",function(){
     var id=b.getAttribute("data-cancel"),idx=appts.findIndex(function(a){return a.id===id});if(idx<0)return;var gone=appts[idx];
     var del=function(){appts=appts.filter(function(a){return a.id!==id});persistData("tokencare_appts",appts);renderAll();
       if(window.tcsUndo)tcsUndo("Appointment cancelled",function(){appts.splice(Math.min(idx,appts.length),0,gone);persistData("tokencare_appts",appts);renderAll()})};
-    if(window.tcsConfirmDelete)tcsConfirmDelete("the appointment for "+gone.patient,del);else if(confirm("Cancel this appointment?"))del();
+    if(window.tcsConfirmDelete)tcsConfirmDelete("the appointment for "+gone.visitor,del);else if(confirm("Cancel this appointment?"))del();
   })});
   var sel=$("waSelect"),prev=sel.value;
   sel.innerHTML='<option value="">— Select appointment —</option>'+sorted.map(function(a){
-    return '<option value="'+a.id+'">'+esc(a.patient)+" • "+esc(fmtDate(a.date))+" "+esc(fmtTime(a.time))+" • "+esc(a.doctor)+"</option>";
+    return '<option value="'+a.id+'">'+esc(a.visitor)+" • "+esc(fmtDate(a.date))+" "+esc(fmtTime(a.time))+" • "+esc(a.staff)+"</option>";
   }).join("");
   if(prev)sel.value=prev;
   updateWa();
@@ -858,8 +875,8 @@ function updateWa(){
   var a=appts.filter(function(x){return x.id===id})[0];
   var link=$("waLink"),prev=$("waPreview");
   if(!a){link.classList.add("hidden");prev.classList.add("hidden");return}
-  var clinic=$("waClinic").value.trim()||(session&&!session.guest?session.name:"our clinic");
-  var msg="Hello "+a.patient+" 🙏 This is a reminder from "+clinic+". Your appointment with "+a.doctor+" is fixed for "+fmtDate(a.date)+" at "+fmtTime(a.time)+". Please arrive 10 minutes early. If you cannot come, please reply and we will fix another time. Thank you!";
+  var business=$("waClinic").value.trim()||"our service desk";
+  var msg="Hello "+a.visitor+" 🙏 This is a reminder from "+business+". Your appointment with "+a.staff+" is fixed for "+fmtDate(a.date)+" at "+fmtTime(a.time)+". Please arrive 10 minutes early. If you cannot come, please reply and we will fix another time. Thank you!";
   var phone=cleanPhone(a.phone);
   if(!validIndianPhone(phone)){
     link.classList.add("hidden");prev.classList.remove("hidden");
@@ -875,26 +892,28 @@ $("waClinic").addEventListener("input",updateWa);
 $("apptForm").addEventListener("submit",function(e){
   e.preventDefault();
   var phone=($("aPhone")||document.createElement("div")).value.trim();
-  if(phone&&!validIndianPhone(phone)){toast("Check the patient mobile number (10 digits)");return}
-  appts.push({id:uid(),patient:$("aPatient").value.trim(),phone:cleanPhone(phone),doctor:$("aDoctor").value.trim(),date:$("aDate").value,time:$("aTime").value,reason:$("aReason").value.trim(),created:Date.now()});
+  if(phone&&!validIndianPhone(phone)){toast("Check the visitor mobile number (10 digits)");return}
+  if(!$("aPatient").value.trim()||!$("aDoctor").value.trim()){toast("Enter the visitor and staff names");return}
+  if($("aDate").value<todayStr()){toast("Choose today or a future date for the appointment");return}
+  appts.push({id:uid(),visitor:$("aPatient").value.trim(),phone:cleanPhone(phone),staff:$("aDoctor").value.trim(),date:$("aDate").value,time:$("aTime").value,reason:$("aReason").value.trim(),created:Date.now()});
   persistData("tokencare_appts",appts);e.target.reset();$("aDate").value=todayStr();renderAll();toast("Appointment booked ✅");
 });
 
-/* Patients */
+/* Visitors */
 function renderPatients(){
   var q=($("pSearch").value||"").trim().toLowerCase();
-  var list=patients.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>-1||(p.phone||"").indexOf(q)>-1});
+  var list=visitors.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>-1||(p.phone||"").indexOf(q)>-1});
   var box=$("patientList");
-  if(!patients.length){box.innerHTML='<div class="empty"><span class="big">🧑</span><b>Register empty</b><br>No fake patients — add your first patient.</div>';return}
-  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🔍</span><b>No match</b><br>Check your search term — no patient matches it.</div>';return}
+  if(!visitors.length){box.innerHTML='<div class="empty"><span class="big">🧑</span><b>Register empty</b><br>No fake visitors — add your first visitor.</div>';return}
+  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🔍</span><b>No match</b><br>Check your search term — no visitor matches it.</div>';return}
   box.innerHTML=list.map(function(p){
-    return '<div class="list-item"><div><b>'+esc(p.name)+'</b><div class="muted">'+esc([p.phone,p.age?p.age+" yrs":"",p.gender].filter(Boolean).join(" • "))+(p.notes?"<br>"+esc(p.notes):"")+'</div></div><div><button class="btn small danger" data-del-patient="'+p.id+'" type="button">Delete</button></div></div>';
+    return '<div class="list-item"><div><b>'+esc(p.name)+'</b><div class="muted">'+esc(p.phone||"")+(p.notes?"<br>"+esc(p.notes):"")+'</div></div><div><button class="btn small danger" data-del-visitor="'+p.id+'" type="button">Delete</button></div></div>';
   }).join("");
-  box.querySelectorAll("[data-del-patient]").forEach(function(b){b.addEventListener("click",function(){
-    var id=b.getAttribute("data-del-patient"),idx=patients.findIndex(function(p){return p.id===id});if(idx<0)return;var gone=patients[idx];
-    var del=function(){patients=patients.filter(function(p){return p.id!==id});persistData("tokencare_patients",patients);renderAll();
-      if(window.tcsUndo)tcsUndo("Patient deleted",function(){patients.splice(Math.min(idx,patients.length),0,gone);persistData("tokencare_patients",patients);renderAll()})};
-    if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete this patient?"))del();
+  box.querySelectorAll("[data-del-visitor]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.getAttribute("data-del-visitor"),idx=visitors.findIndex(function(p){return p.id===id});if(idx<0)return;var gone=visitors[idx];
+    var del=function(){visitors=visitors.filter(function(p){return p.id!==id});persistData("tokencare_patients",visitors);renderAll();
+      if(window.tcsUndo)tcsUndo("Visitor deleted",function(){visitors.splice(Math.min(idx,visitors.length),0,gone);persistData("tokencare_patients",visitors);renderAll()})};
+    if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete this visitor?"))del();
   })});
 }
 $("pSearch").addEventListener("input",renderPatients);
@@ -902,23 +921,23 @@ $("patientForm").addEventListener("submit",function(e){
   e.preventDefault();
   var phone=$("pPhone").value.trim();
   if(phone&&!validIndianPhone(phone)){toast("Check the mobile number (10 digits)");return}
-  patients.push({id:uid(),name:$("pName").value.trim(),phone:cleanPhone(phone),age:$("pAge").value,gender:$("pGender").value,notes:$("pNotes").value.trim(),created:Date.now()});
-  persistData("tokencare_patients",patients);e.target.reset();renderAll();toast("Patient added to the register ✅");
+  if(!$("pName").value.trim()){toast("Enter the visitor name");return}visitors.push({id:uid(),name:$("pName").value.trim(),phone:cleanPhone(phone),notes:$("pNotes").value.trim(),created:Date.now()});
+  persistData("tokencare_patients",visitors);e.target.reset();renderAll();toast("Visitor added to the register ✅");
 });
 
 /* Billing */
 function billCalc(){
-  var fee=parseFloat($("bFee").value)||0;
+  var fee=Math.max(0,parseFloat($("bFee").value)||0);
   var itemsTotal=billItems.reduce(function(s,i){return s+i.qty*i.price},0);
   var sub=fee+itemsTotal;
   var gstOn=$("bGstToggle").checked;
-  var rate=parseFloat($("bGstRate").value)||0;
+  var rate=Math.min(28,Math.max(0,parseFloat($("bGstRate").value)||0));
   var gst=gstOn?Math.round(sub*rate)/100:0;
   return{fee:fee,itemsTotal:itemsTotal,sub:sub,gst:gst,rate:rate,gstOn:gstOn,total:sub+gst};
 }
 function renderBill(){
   var box=$("billItems");
-  if(!billItems.length){box.innerHTML='<p class="muted">No extra items yet. Only the consultation fee will be on the bill.</p>'}
+  if(!billItems.length){box.innerHTML='<p class="muted">No extra items yet. Add a service fee or an item.</p>'}
   else{
     box.innerHTML='<div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th><th></th></tr></thead><tbody>'+
       billItems.map(function(i,idx){return "<tr><td>"+esc(i.name)+"</td><td>"+i.qty+"</td><td>"+money(i.price)+"</td><td>"+money(i.qty*i.price)+'</td><td><button class="btn small danger" data-del-item="'+idx+'" type="button">✕</button></td></tr>'}).join("")+
@@ -932,19 +951,19 @@ function renderBill(){
   })});
   var c=billCalc();
   $("billTotals").innerHTML=
-    '<div class="list-item"><span>Consultation Fee</span><b>'+money(c.fee)+'</b></div>'+
+    '<div class="list-item"><span>Service Fee</span><b>'+money(c.fee)+'</b></div>'+
     '<div class="list-item"><span>Items Total</span><b>'+money(c.itemsTotal)+'</b></div>'+
     '<div class="list-item"><span>Subtotal</span><b>'+money(c.sub)+'</b></div>'+
     (c.gstOn?'<div class="list-item"><span>GST ('+c.rate+'%)</span><b>'+money(c.gst)+'</b></div>':"")+
     '<div class="list-item" style="font-size:19px"><span><b>Total Payable</b></span><b style="color:#065f46">'+money(c.total)+'</b></div>';
   var todays=bills.filter(function(b){return b.date===todayStr()});
   $("billHistory").innerHTML=todays.length?todays.slice().reverse().map(function(b){
-    return '<div class="list-item"><span><b>'+esc(b.patient||"Walk-in")+'</b><br><span class="muted">'+esc(b.billNo)+'</span></span><b>'+money(b.total)+'</b></div>';
+    return '<div class="list-item"><span><b>'+esc(b.visitor||"Walk-in")+'</b><br><span class="muted">'+esc(b.billNo)+'</span></span><b>'+money(b.total)+'</b></div>';
   }).join(""):'<p class="muted">No bills saved today yet.</p>';
 }
 ["bFee","bGstRate","bGstToggle"].forEach(function(id){$(id).addEventListener("input",renderBill);$(id).addEventListener("change",renderBill)});
 $("addItemBtn").addEventListener("click",function(){
-  var name=$("iName").value.trim(),qty=parseInt($("iQty").value,10)||1,price=parseFloat($("iPrice").value);
+  var name=$("iName").value.trim(),qty=Math.min(999,Math.max(1,parseInt($("iQty").value,10)||1)),price=parseFloat($("iPrice").value);
   if(!name||isNaN(price)||price<0){toast("Enter the item name and a correct price");return}
   billItems.push({name:name,qty:qty,price:price});
   $("iName").value="";$("iQty").value="1";$("iPrice").value="";
@@ -954,21 +973,21 @@ $("clearBillBtn").addEventListener("click",function(){billItems=[];$("bPatient")
 $("savePrintBtn").addEventListener("click",function(){
   var c=billCalc();
   if(c.total<=0){toast("Bill total is ₹0 — add a fee or an item");return}
-  var patient=$("bPatient").value.trim()||"Walk-in";
+  var visitor=$("bPatient").value.trim()||"Walk-in";
   var billNo="CM-"+todayStr().replace(/-/g,"")+"-"+String(bills.filter(function(b){return b.date===todayStr()}).length+1).padStart(3,"0");
-  var bill={id:uid(),billNo:billNo,date:todayStr(),patient:patient,fee:c.fee,items:billItems.slice(),sub:c.sub,gst:c.gst,rate:c.gstOn?c.rate:0,total:c.total,created:Date.now()};
+  var bill={id:uid(),billNo:billNo,date:todayStr(),visitor:visitor,fee:c.fee,items:billItems.slice(),sub:c.sub,gst:c.gst,rate:c.gstOn?c.rate:0,total:c.total,created:Date.now()};
   bills.push(bill);persistData("tokencare_bills",bills);
   var rows=bill.items.map(function(i){return "<tr><td>"+esc(i.name)+"</td><td>"+i.qty+"</td><td>"+money(i.price)+"</td><td>"+money(i.qty*i.price)+"</td></tr>"}).join("");
   $("printBill").innerHTML=
     "<h2>TokenCare — Bill</h2><p>Product of Virelion Technologies</p><hr>"+
-    "<p><b>Bill No:</b> "+esc(billNo)+"<br><b>Date:</b> "+esc(fmtDate(bill.date))+"<br><b>Patient:</b> "+esc(patient)+"</p>"+
+    "<p><b>Bill No:</b> "+esc(billNo)+"<br><b>Date:</b> "+esc(fmtDate(bill.date))+"<br><b>Visitor:</b> "+esc(visitor)+"</p>"+
     '<div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>'+
-    "<tr><td>Consultation Fee</td><td>1</td><td>"+money(c.fee)+"</td><td>"+money(c.fee)+"</td></tr>"+rows+
+    "<tr><td>Service Fee</td><td>1</td><td>"+money(c.fee)+"</td><td>"+money(c.fee)+"</td></tr>"+rows+
     "</tbody></table></div>"+
     "<p style='margin-top:14px'>Subtotal: <b>"+money(c.sub)+"</b>"+
     (c.gstOn?"<br>GST ("+c.rate+"%): <b>"+money(c.gst)+"</b>":"")+
     "<br><span style='font-size:20px'>Total Payable: <b>"+money(c.total)+"</b></span></p>"+
-    "<p style='margin-top:20px'>Thank you! 🙏 Get well soon.<br><small>Admin billing tool only — not medical advice. © 2026 Virelion Technologies. Product of Virelion Technologies.</small></p>";
+    "<p style='margin-top:20px'>Thank you for visiting! 🙏<br><small>Business billing tool. © 2026 Virelion Technologies. Product of Virelion Technologies.</small></p>";
   renderAll();
   toast("Bill "+billNo+" saved ✅ Opening print");
   setTimeout(function(){window.print()},350);
@@ -980,15 +999,17 @@ function renderStats(){
   $("statTokens").textContent=tokens.filter(function(x){return x.date===t}).length;
   $("statWaiting").textContent=tokens.filter(function(x){return x.date===t&&x.status==="waiting"}).length;
   $("statAppts").textContent=appts.filter(function(x){return x.date===t}).length;
-  $("statBilled").textContent=money(bills.filter(function(x){return x.date===t}).reduce(function(s,b){return s+b.total},0));
+  $("statBilled").textContent=money(bills.filter(function(x){return x.date===t}).reduce(function(s,b){return s+(Number(b.total)||0)},0));
 }
 
 /* Clear local data */
 $("clearAllBtn").addEventListener("click",function(){
-  if(!confirm("Delete all local TokenCare data? This cannot be undone."))return;
-  ["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_users","tokencare_session","tokencare_setup"].forEach(function(k){localStorage.removeItem(k)});
-  tokens=[];appts=[];patients=[];bills=[];billItems=[];session=null;
-  renderSession();renderAll();toast("All local data cleared 🧹");
+  if(!confirm("Delete all local TokenCare business data on this device? Your login is kept. This cannot be undone."))return;
+  ["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_setup","tokencare_followups","tokencare_priority","tokencare_avgmin","tokencare_doctor_status","tokencare_last_backup","tcs-chat-tokencare"].forEach(function(k){localStorage.removeItem(k)});
+  tokens=[];appts=[];visitors=[];bills=[];billItems=[];
+  ["setupClinic","setupDoctor","setupService","setupFee","waClinic","bPatient","bFee","bGstRate"].forEach(function(id){var el=$(id);if(el)el.value=""});
+  var gst=$("bGstToggle");if(gst)gst.checked=false;
+  renderAll();toast("Local business data cleared. Your login is kept. 🧹");
 });
 
 /* Pricing / FamPay checkout */
@@ -1041,13 +1062,13 @@ $("verifyForm").addEventListener("submit",function(e){
 
 /* Init */
 function renderAll(){renderQueue();renderAppts();renderPatients();renderBill();renderStats()}
-/* Clinic setup: doctor/service/fee, saved in this browser, used for appointments and bills */
-function applySetup(){var st=load("tokencare_setup",null);if(!st)return;$("setupClinic").value=st.clinic||"";$("setupDoctor").value=st.doctor||"";$("setupService").value=st.service||"";$("setupFee").value=st.fee||"";
- if(st.doctor)$("aDoctor").value=st.doctor;if(st.clinic)$("waClinic").value=st.clinic;if(st.fee)$("bFee").value=st.fee;
- $("setupStatus").textContent="Saved ✓ "+[st.clinic,st.doctor,st.service,st.fee?("₹"+st.fee):""].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";renderBill()}
-$("saveSetupBtn").addEventListener("click",function(){var st={clinic:$("setupClinic").value.trim(),doctor:$("setupDoctor").value.trim(),service:$("setupService").value.trim(),fee:parseFloat($("setupFee").value)||0};
- if(!st.doctor||!st.fee){toast("Add your doctor name and consultation fee");return}
- save("tokencare_setup",st);applySetup();toast("Clinic setup saved ✓ Ready in under 2 minutes")});
+/* Business setup: staff/service/fee, saved to the account, used for appointments and bills */
+function applySetup(){var st=load("tokencare_setup",null);if(!st)return;$("setupClinic").value=st.business||"";$("setupDoctor").value=st.staff||"";$("setupService").value=st.service||"";$("setupFee").value=st.fee||"";
+ if(st.staff)$("aDoctor").value=st.staff;if(st.business)$("waClinic").value=st.business;if(st.fee)$("bFee").value=st.fee;
+ $("setupStatus").textContent="Saved ✓ "+[st.business,st.staff,st.service,st.fee?("₹"+st.fee):""].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";renderBill()}
+$("saveSetupBtn").addEventListener("click",function(){var st={business:$("setupClinic").value.trim(),staff:$("setupDoctor").value.trim(),service:$("setupService").value.trim(),fee:Math.max(0,parseFloat($("setupFee").value)||0)};
+ if(!st.staff||!st.fee){toast("Add your staff name and service fee");return}
+ save("tokencare_setup",st);applySetup();toast("Setup saved ✓ Ready in under 2 minutes")});
 $("setupHeroBtn").addEventListener("click",function(){$("setupCard").scrollIntoView({behavior:"smooth"});$("setupDoctor").focus()});
 applySetup();
 $("aDate").value=todayStr();
@@ -1140,10 +1161,10 @@ window.tcsShareBill=function(){var t=document.getElementById("billTotals");var p
  var txt="TokenCare bill"+(p&&p.value?" for "+p.value:"")+": "+(t?t.textContent.replace(/\s+/g," ").trim():"");
  if(window.tcsShare)tcsShare("TokenCare Bill",txt);};
 window.tcsDayReport=function(){var bills=[];try{bills=JSON.parse(localStorage.getItem("tokencare_bills")||"[]")}catch(e){}
- var today=new Date().toISOString().slice(0,10);var todays=bills.filter(function(b){return b.date===today});
+ var today;try{today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){today=new Date().toISOString().slice(0,10)}var todays=bills.filter(function(b){return b.date===today});
  var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
- var lines=todays.length?todays.map(function(b){return (b.billNo||"Bill")+" — "+(b.patient||"Walk-in")+" — ₹"+b.total}):["No bills saved today yet."];
- lines.push("<b>Total billed today: ₹"+total+" ("+todays.length+" bills)</b>");
+ var lines=todays.length?todays.map(function(b){return (b.billNo||"Bill")+" — "+(b.visitor||"Walk-in")+" — ₹"+b.total}):["No bills saved today yet."];
+ lines.push("Total billed today: ₹"+total+" ("+todays.length+" bills)");
  if(window.tcsPrintReport)tcsPrintReport("TokenCare — Today's Report ("+today+")",lines);};
 </script>
 
@@ -1153,8 +1174,8 @@ function $(id){return document.getElementById(id)}
 function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:0})}
+function today(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:0})}
 function speak(t){try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-IN";speechSynthesis.speak(u)}}catch(e){}}
 function refresh(){
  var tokens=load("tokencare_tokens",[]),bills=load("tokencare_bills",[]),fol=load("tokencare_followups",[]),pri=load("tokencare_priority",[]);
@@ -1176,23 +1197,29 @@ function refresh(){
  $("ccBusy").textContent=bh==null?"Busiest hour —":"Busiest hour "+bh+":00 ("+hours[bh]+" tokens)";
  var due=fol.filter(function(f){return !f.done&&f.date<=t});
  $("ccFollowDue").textContent=due.length;
- var st=load("tokencare_doctor_status","🟢 Available");if($("ccDoctorStatus"))$("ccDoctorStatus").value=st;
+ var st=load("tokencare_doctor_status","🟢 Available");if($("ccDoctorStatus")&&document.activeElement!==$("ccDoctorStatus"))$("ccDoctorStatus").value=st;
  $("ccPriorityList").innerHTML=pri.length?pri.map(function(p,i){
    return '<div class="list-item"><div><b>'+esc(p.name)+'</b> <span class="pill wait">'+esc(p.type)+'</span> <span class="muted">'+esc(p.status)+'</span></div><button class="btn small danger" type="button" data-cc-pri-del="'+i+'">Delete</button></div>'}).join("")
-  :'<p class="muted">No priority patients waiting.</p>';
+  :'<p class="muted">No priority visitors waiting.</p>';
  $("ccFollowList").innerHTML=fol.length?fol.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(f){
-   var idx=fol.indexOf(f),ph=String(f.phone||"").replace(/\D/g,"");if(ph.length===10)ph="91"+ph;
-   var wa=ph.length>=12?' <a class="btn small soft" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent("Hello "+f.name+", this is a follow-up reminder from your clinic. Please visit on "+f.date+".")+'">WhatsApp</a>':"";
+   var idx=fol.indexOf(f),ph=String(f.phone||"").replace(/\D/g,"");if(ph.length===12&&ph.indexOf("91")===0)ph=ph.slice(2);if(ph.length===11&&ph.charAt(0)==="0")ph=ph.slice(1);
+   var wa=/^[6-9]\d{9}$/.test(ph)?' <a class="btn small soft" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'?text='+encodeURIComponent("Hello "+f.name+", this is a follow-up reminder from our service desk. Please visit on "+f.date+".")+'">WhatsApp</a>':"";
    return '<div class="list-item"><div><b>'+esc(f.name)+'</b> <span class="muted">'+esc(f.date)+(f.done?" · done":f.date<=t?" · DUE":"")+'</span></div><div>'+(f.done?"":'<button class="btn small soft" type="button" data-cc-fol-done="'+idx+'">✓ Done</button>'+wa)+' <button class="btn small danger" type="button" data-cc-fol-del="'+idx+'">Delete</button></div></div>'}).join("")
   :'<p class="muted">No follow-ups yet. Add one above.</p>';
- document.querySelectorAll("[data-cc-pri-del]").forEach(function(b){b.onclick=function(){var a=load("tokencare_priority",[]);a.splice(+b.getAttribute("data-cc-pri-del"),1);save("tokencare_priority",a);refresh()}});
+ document.querySelectorAll("[data-cc-pri-del]").forEach(function(b){b.onclick=function(){var idx=+b.getAttribute("data-cc-pri-del");var a=load("tokencare_priority",[]);var gone=a[idx];if(!gone)return;
+   var del=function(){var x=load("tokencare_priority",[]);x.splice(idx,1);save("tokencare_priority",x);refresh();
+    if(window.tcsUndo)tcsUndo("Priority visitor removed",function(){var y=load("tokencare_priority",[]);y.splice(Math.min(idx,y.length),0,gone);save("tokencare_priority",y);refresh()})};
+   if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Remove this priority visitor?"))del();}});
  document.querySelectorAll("[data-cc-fol-done]").forEach(function(b){b.onclick=function(){var a=load("tokencare_followups",[]);if(a[+b.getAttribute("data-cc-fol-done")])a[+b.getAttribute("data-cc-fol-done")].done=true;save("tokencare_followups",a);refresh()}});
- document.querySelectorAll("[data-cc-fol-del]").forEach(function(b){b.onclick=function(){var a=load("tokencare_followups",[]);a.splice(+b.getAttribute("data-cc-fol-del"),1);save("tokencare_followups",a);refresh()}});
+ document.querySelectorAll("[data-cc-fol-del]").forEach(function(b){b.onclick=function(){var idx=+b.getAttribute("data-cc-fol-del");var a=load("tokencare_followups",[]);var gone=a[idx];if(!gone)return;
+   var del=function(){var x=load("tokencare_followups",[]);x.splice(idx,1);save("tokencare_followups",x);refresh();
+    if(window.tcsUndo)tcsUndo("Follow-up removed",function(){var y=load("tokencare_followups",[]);y.splice(Math.min(idx,y.length),0,gone);save("tokencare_followups",y);refresh()})};
+   if(window.tcsConfirmDelete)tcsConfirmDelete("the follow-up for "+gone.name,del);else if(confirm("Remove this follow-up?"))del();}});
  // display board
  var called=tod.filter(function(x){return x.status==="called"}).sort(function(a,b){return (b.calledAt||0)-(a.calledAt||0)})[0];
  var setup=load("tokencare_setup",{});
- $("ccBoardClinic").textContent=setup.clinic||"TokenCare";
- $("ccBoardStatus").textContent=st+(setup.doctor?" · "+setup.doctor:"");
+ $("ccBoardClinic").textContent=setup.business||"TokenCare";
+ $("ccBoardStatus").textContent=st+(setup.staff?" · "+setup.staff:"");
  $("ccBoardToken").textContent=called?called.token:"—";
  $("ccBoardName").textContent=called?called.name:"Please wait";
  var next=tod.filter(function(x){return x.status==="waiting"}).sort(function(a,b){return a.token-b.token}).slice(0,3);
@@ -1204,22 +1231,25 @@ document.addEventListener("DOMContentLoaded",function(){
  $("ccAvgMin").addEventListener("change",function(){save("tokencare_avgmin",Math.max(1,parseFloat(this.value)||10));refresh()});
  $("ccDoctorStatus").addEventListener("change",function(){save("tokencare_doctor_status",this.value);refresh()});
  $("ccPriorityForm").addEventListener("submit",function(e){e.preventDefault();var a=load("tokencare_priority",[]);
-   a.push({name:$("ccPriName").value.trim(),type:$("ccPriType").value,status:"waiting",created:Date.now()});
-   save("tokencare_priority",a);e.target.reset();refresh();speak("Priority patient added")});
+   if(!$("ccPriName").value.trim()){alert("Enter the visitor name");return}
+  a.push({name:$("ccPriName").value.trim(),type:$("ccPriType").value,status:"waiting",created:Date.now()});
+   save("tokencare_priority",a);e.target.reset();refresh();speak("Priority visitor added")});
  $("ccCallPriBtn").onclick=function(){var a=load("tokencare_priority",[]);var p=a.filter(function(x){return x.status==="waiting"})[0];
-   if(!p){alert("No priority patient waiting.");return}p.status="called";save("tokencare_priority",a);refresh();
-   speak("Priority patient "+p.name+", please come in")};
+   if(!p){alert("No priority visitor waiting.");return}p.status="called";save("tokencare_priority",a);refresh();
+   speak("Priority visitor "+p.name+", please come in")};
  $("ccFollowForm").addEventListener("submit",function(e){e.preventDefault();var a=load("tokencare_followups",[]);
-   a.push({name:$("ccFolName").value.trim(),phone:$("ccFolPhone").value.trim(),date:$("ccFolDate").value,done:false});
+   if(!$("ccFolName").value.trim()||!$("ccFolDate").value){alert("Enter the visitor name and follow-up date");return}
+  var _ph=$("ccFolPhone").value.trim();if(_ph&&!/^[6-9]\d{9}$/.test(_ph.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"").replace(/^0(?=\d{10}$)/,""))){alert("Check the mobile number (10 digits)");return}
+  a.push({name:$("ccFolName").value.trim(),phone:_ph,date:$("ccFolDate").value,done:false});
    save("tokencare_followups",a);e.target.reset();refresh()});
- $("ccBoardBtn").onclick=function(){refresh();$("ccBoard").hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}};
- $("ccBoardClose").onclick=function(){$("ccBoard").hidden=true;try{document.exitFullscreen&&document.exitFullscreen()}catch(e){}};
+ $("ccBoardBtn").onclick=function(){refresh();$("ccBoard").hidden=false;try{var fp=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(fp&&fp.catch)fp.catch(function(){})}catch(e){}};
+ $("ccBoardClose").onclick=function(){$("ccBoard").hidden=true;try{var xp=document.exitFullscreen&&document.exitFullscreen();if(xp&&xp.catch)xp.catch(function(){})}catch(e){}};
  $("ccVoiceBtn").onclick=function(){var r=refresh();speak(r.called?("Token "+r.called.token+", "+r.called.name+", please come in"):"No token called yet")};
  $("ccCsvBtn").onclick=function(){
-   var bills=load("tokencare_bills",[]),patients=load("tokencare_patients",[]);
+   var bills=load("tokencare_bills",[]),visitors=load("tokencare_patients",[]);
    function csv(rows){return rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")}
-   var out="BILLS\n"+csv([["Bill","Date","Patient","Total"]].concat(bills.map(function(b){return[b.billNo||"",b.date||"",b.patient||"",b.total||0]})))
-     +"\n\nPATIENTS\n"+csv([["Name","Phone","Age","Gender","Notes"]].concat(patients.map(function(p){return[p.name||"",p.phone||"",p.age||"",p.gender||"",p.notes||""]})));
+   var out="BILLS\n"+csv([["Bill","Date","Visitor","Total"]].concat(bills.map(function(b){return[b.billNo||"",b.date||"",b.visitor||"",b.total||0]})))
+     +"\n\nVISITORS\n"+csv([["Name","Phone","Notes"]].concat(visitors.map(function(p){return[p.name||"",p.phone||"",p.notes||""]})));
    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv"}));a.download="tokencare-export.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
  refresh();setInterval(refresh,5000);
  document.addEventListener("click",function(){setTimeout(refresh,300)});
@@ -1306,7 +1336,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 <button type="button" id="tcs-quick-add" hidden>＋ New token</button>
 <script id="tcs-auth-js">
 (function(){
-var SLUG="tokencare",NAME="TokenCare",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone / WhatsApp number", "tel", 1], ["business", "Clinic name", "text", 1], ["area", "Clinic area / city", "text", 0]],ADDPAT=["new token"];
+var SLUG="tokencare",NAME="TokenCare",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone / WhatsApp number", "tel", 1], ["business", "Business name", "text", 1], ["area", "Business area / city", "text", 0]],ADDPAT=["new token"];
 var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
 var sb=null,user=null,syncTimer=null,lastHash="",syncOff=false;
 function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
@@ -1405,9 +1435,9 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
 function openApp(){setLoading(false);say("");gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
-function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
- var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
+var SYNC_ALLOW=["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_setup","tokencare_followups","tokencare_priority","tokencare_avgmin","tokencare_doctor_status","tcs-chat-tokencare"];
+function collect(){var d={};SYNC_ALLOW.forEach(function(k){var _v=localStorage.getItem(k);if(_v==null)return;
+ if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;});return d;}
 function pushRow(app,data){if(!user||syncOff)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
@@ -1430,8 +1460,8 @@ function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
 function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
-  if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+  if(cloud.keys&&(cloud.ts||0)>localTs){SYNC_ALLOW.forEach(function(k){
+   if(k in cloud.keys&&typeof cloud.keys[k]==="string"){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -1531,7 +1561,7 @@ function pwAuth(signup){
 document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
 document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
 function doLogout(){var c=client();pushSync();
- function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ function done(){user=null;saveRestSession(null);localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
  if(c)c.auth.signOut().then(done).catch(done);
  else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
  else{saveRestSession(null);done();}}
@@ -1694,18 +1724,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </style>
 <button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
 <div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
-<div class="tc-head"><div>🤖</div><div><b>TokenCare AI</b><small>Clinic queue, appointments & billing · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div class="tc-head"><div>🤖</div><div><b>TokenCare AI</b><small>Token queue, appointments & billing · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
 <div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "tokencare", "name": "TokenCare", "tag": "Clinic queue, appointments & billing", "topics": [["token", "Add a patient to get the next token. Call next announces the token with voice."], ["priority", "Priority patients (emergency, senior, child) can be called first from the Command Center."], ["display board", "Waiting-room display shows the current token in big size for patients."], ["bill", "Billing tab creates the bill and keeps the day summary. This app manages queue and billing only — no medical advice."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "tokencare", "name": "TokenCare", "tag": "Token queue, appointments & billing", "topics": [["token", "Add a visitor to get the next token. Call Next announces the token with voice."], ["priority", "Priority visitors (urgent, senior, child) can be called first from the Command Center."], ["display board", "The waiting-area display shows the current token in big size for visitors."], ["bill", "The Billing section creates the bill and keeps the day summary. TokenCare manages tokens, appointments, visitors and billing."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
  if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access is activated after exact amount + UTR verification, and your access code arrives by email. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
@@ -1713,7 +1743,7 @@ function reply(q){q=(' '+q.toLowerCase()+' ');
  if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
- if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'full',timeStyle:'short'})+' IST'+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
  return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
 function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
@@ -1736,5 +1766,70 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
+<script>window.__TOKENCARE_VERSION='azfix1';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});});}</script>
+
+<!-- tokencare-azfix1 -->
+<style id="tokencare-azfix1-css">
+.list-item,.list-item b,.muted,#ccBoardName,#nowName{overflow-wrap:anywhere}
+#tcsRedeemCard:not([hidden]){position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(360px,calc(100vw - 28px))!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;z-index:2147482100!important}
+#tcRedeemBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147482050;display:none}
+#tcRedeemBackdrop.open{display:block}
+#tcRedeemClose{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#f3f4f6;font-size:16px;cursor:pointer}
+#tcsRedeemBtn{position:sticky!important;bottom:0!important;min-height:52px!important}
+body.tc-redeem-open #tcsChatFab,body.tc-redeem-open #tcsRedeemOpen{visibility:hidden!important}
+#ccBoardName{word-break:break-word}
+</style>
+<script id="tokencare-azfix1-js">
+(function(){
+/* queue/appointment search (was calling undefined tcsSearch) */
+window.tcsSearch=function(input,selector,noResultId){
+ var q=(input.value||"").trim().toLowerCase(),shown=0;
+ document.querySelectorAll(selector).forEach(function(el){
+  var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
+  el.style.display=hit?"":"none";if(hit)shown++;});
+ var nr=noResultId&&document.getElementById(noResultId);
+ if(nr)nr.style.display=(q&&!shown)?"block":"none";
+ return shown;};
+/* day report print (was calling undefined tcsPrintReport) */
+window.tcsPrintReport=function(title,lines){
+ var esc=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var box=document.getElementById("printBill");if(!box)return;
+ box.innerHTML="<h2>"+esc(title)+"</h2><p>Product of Virelion Technologies</p><hr>"+
+  lines.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+
+  "<p style='margin-top:18px'><small>© 2026 Virelion Technologies. Product of Virelion Technologies.</small></p>";
+ setTimeout(function(){window.print()},150);};
+/* input guards: length caps + no browser autofill of visitor fields */
+var caps={tName:80,tReason:120,aPatient:80,aDoctor:80,aReason:120,pName:80,pNotes:300,bPatient:80,iName:80,setupClinic:80,setupDoctor:80,setupService:80,waClinic:80,ccPriName:80,ccFolName:80};
+Object.keys(caps).forEach(function(id){var el=document.getElementById(id);
+ if(el){el.maxLength=caps[id];el.setAttribute("autocomplete","off");}});
+/* checkout email prefill from the logged-in profile (not only local session) */
+document.querySelectorAll(".plan-btn").forEach(function(b){
+ b.addEventListener("click",function(){setTimeout(function(){
+  var v=document.getElementById("vEmail");if(!v||v.value)return;
+  try{var pr=JSON.parse(localStorage.getItem("tcs_profile_tokencare")||"null");
+   if(pr&&pr.email)v.value=pr.email;}catch(e){}},0);});});
+/* access-code card: centered modal, backdrop, close X, Escape */
+var card=document.getElementById("tcsRedeemCard");
+if(card){
+ var bd=document.createElement("div");bd.id="tcRedeemBackdrop";document.body.appendChild(bd);
+ var x=document.createElement("button");x.id="tcRedeemClose";x.type="button";
+ x.textContent="✕";x.setAttribute("aria-label","Close access code");card.appendChild(x);
+ function sync(){var open=!card.hidden;bd.classList.toggle("open",open);
+  document.body.classList.toggle("tc-redeem-open",open);}
+ function close(){card.hidden=true;sync();}
+ x.onclick=close;bd.onclick=close;
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!card.hidden)close();
+  if(e.key==="Escape"){var board=document.getElementById("ccBoard");
+   if(board&&!board.hidden)board.hidden=true;}});
+ if(window.MutationObserver)new MutationObserver(sync)
+  .observe(card,{attributes:true,attributeFilter:["hidden"]});
+ sync();
+}
+/* search inputs get stable ids + clear-search keeps no-result state honest */
+document.querySelectorAll(".tcs-search").forEach(function(inp,i){
+ if(!inp.id)inp.id="tc-search-"+i;inp.setAttribute("autocomplete","off");});
+})();
+</script>
 </body>
 </html>
