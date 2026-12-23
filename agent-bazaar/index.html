@@ -73,7 +73,6 @@ body{margin:0}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
 <button type="button" data-atab="login" style="padding:9px 16px;border-radius:99px;border:2px solid #e08a3c;background:#173f3a;color:#ffd98a;font-weight:900;cursor:pointer">Login</button>
 <button type="button" data-atab="signup" style="padding:9px 16px;border-radius:99px;border:2px solid #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Signup</button>
-<button type="button" id="agentbazaarGuest" style="padding:9px 16px;border-radius:99px;border:2px dashed #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Guest / Demo →</button>
 </div>
 <form data-aform="login">
 <label style="display:block;font-weight:800;margin:8px 0 4px">Email<input name="id" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:12px;border:1px solid #e08a3c;margin-top:4px"></label>
@@ -107,11 +106,11 @@ function draw(){
  var s=session(),st=$(APP+"AuthStatus");
  if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+s.name+"</b> · "+s.email+" · "+s.phone+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Logout</button>';
   $(APP+"AuthForms").style.display="none";
-  $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Guest/demo continue pannalam.")};
- }else if(s&&s.guest){st.innerHTML='🧪 Guest / Demo mode — FREE demo agents + 49 trial credits. <button type="button" id="'+APP+'ShowAuth" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Login / Signup</button>';
+  $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Account illaamaye app use pannalam.")};
+ }else if(s&&s.guest){st.innerHTML='Account optional — free agents + 49 trial credits try pannalam. <button type="button" id="'+APP+'ShowAuth" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #e08a3c;background:transparent;color:#173f3a;font-weight:900;cursor:pointer">Login / Signup</button>';
   $(APP+"AuthForms").style.display="none";
   $(APP+"ShowAuth").onclick=function(){$(APP+"AuthForms").style.display=""};
- }else{st.textContent="Login / Signup pannunga — illa Guest/Demo click panni free-aa try pannunga.";
+ }else{st.textContent="Account optional — buy/save panna mattum login/signup. App ippove use pannalam.";
   $(APP+"AuthForms").style.display="";}
 }
 window[APP+"User"]=session();
@@ -119,7 +118,7 @@ root.querySelectorAll("[data-atab]").forEach(function(b){b.onclick=function(){
  root.querySelectorAll("[data-aform]").forEach(function(f){f.style.display=f.getAttribute("data-aform")===b.getAttribute("data-atab")?"":"none"});
  root.querySelectorAll("[data-atab]").forEach(function(x){x.style.background="transparent";x.style.color="#173f3a"});
  b.style.background="#173f3a";b.style.color="#ffd98a";}});
-$(APP+"Guest").onclick=function(){setSession({guest:true,name:"Guest"});msg("🧪 Guest/demo entry — ellame try pannalam.");$(APP+"AuthForms").style.display="none";var a=document.getElementById("app");if(a)a.scrollIntoView({behavior:"smooth"})};
+var _gb=$(APP+"Guest");if(_gb)_gb.onclick=function(){setSession({guest:true,name:"Guest"});msg("Account illaamaye ellame try pannalam.");$(APP+"AuthForms").style.display="none";var a=document.getElementById("app");if(a)a.scrollIntoView({behavior:"smooth"})};
 root.querySelector('[data-aform="login"]').onsubmit=async function(e){e.preventDefault();
  var f=new FormData(e.target),id=String(f.get("id")).trim().toLowerCase(),pw=String(f.get("pw"));
  var u=users().find(function(x){return x.email===id});
@@ -157,5 +156,15 @@ draw();
 <script src="core.js?v=14"></script>
 <script src="app.js?v=14"></script>
 <footer style="text-align:center;padding:18px 16px 96px;font-size:.78rem;letter-spacing:.04em;color:#8a6d3b">© 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
+<script>
+/* No login wall: app opens usable; account optional (buy/save only), from header. */
+(function(){var root=document.getElementById("agentbazaarAuth");if(!root)return;root.style.display="none";
+var host=document.querySelector(".top-actions");if(!host)return;
+var b=document.createElement("button");b.type="button";b.textContent="👤 Account (optional)";
+b.title="Login/signup — buy/save panna mattum thevai. App account illaamaye use pannalam.";
+b.style.cssText="padding:8px 14px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:900;cursor:pointer;font:inherit;font-size:.85rem";
+b.onclick=function(){var open=root.style.display==="none";root.style.display=open?"":"none";if(open)root.scrollIntoView({behavior:"smooth",block:"start"})};
+host.appendChild(b);})();
+</script>
 </body>
 </html>

@@ -92,7 +92,7 @@ section.view.on{display:block}
 .empty{text-align:center;color:var(--mut);padding:2rem 1rem;line-height:1.6}
 .empty .big{font-size:2.4rem;display:block;margin-bottom:.4rem}
 .note{background:#fff0d6;border-radius:14px;padding:.85rem 1rem;font-size:.92rem;line-height:1.55;color:#7a4d12}
-.demo-tag{display:inline-block;background:#fff0d6;color:var(--saffron-d);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem}
+.sample-tag{display:inline-block;background:#fff0d6;color:var(--saffron-d);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem}
 /* plans */
 .plan{position:relative;display:flex;flex-direction:column}
 .plan .amt{font-family:'Fraunces',serif;font-size:2.5rem;color:var(--maroon)}
@@ -135,16 +135,17 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 <main>
   <section class="hero">
     <div class="eyebrow">Restaurant · Hotel · Mess · Cafe</div>
-    <h1>Table-la irundhu bill varaikkum, <em>ore app.</em></h1>
-    <p>Table management, menu, order taking, kitchen queue, GST billing, day sales — ellame Tanglish-la easy. Sample menu demo-ku labelled; unga orders &amp; bills indha device-la save aagum.</p>
+    <h1>From table to bill, <em>in one app.</em></h1>
+    <p>Tables, menu, order taking, kitchen queue, GST billing and day sales. No account needed to start. Sample dishes are labelled SAMPLE; your orders and bills save on this device.</p>
     <div class="pills">
       <span class="pill">🪑 <b id="pillFree">0</b> tables free</span>
-      <span class="pill">🔥 <b id="pillKitchen">0</b> kitchen-la</span>
+      <span class="pill">🔥 <b id="pillKitchen">0</b> in kitchen</span>
       <span class="pill">🧾 GST bill ready</span>
       <span class="pill">₹10 trial start</span>
     </div>
     <div class="row mt">
       <button class="btn" onclick="go('tables')">View tables →</button>
+      <button class="btn ghost" onclick="clearSample()">Clear sample data, start my own</button>
       <button class="btn ghost" onclick="go('plans')">View plans</button>
     </div>
   </section>
@@ -173,7 +174,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
           <button class="btn ghost sm" onclick="go('billing')">🧾 Billing</button>
           <button class="btn ghost sm" onclick="go('plans')">💎 Plans</button>
         </div>
-        <div class="note mt">💡 <b>Demo note:</b> Menu sample demo-ku. Unga dishes add pannikalam; data local-only (indha browser mattum).</div>
+        <div class="note mt">💡 <b>Sample menu:</b> dishes marked SAMPLE are examples. Tap “Clear sample data, start my own”, then add your dishes (name, price, photo optional) — under 2 minutes, saved on this device.</div>
       </div>
     </div>
   </section>
@@ -217,6 +218,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
         <div><label>Category</label><select id="ndCat"><option>Starters</option><option>Main Course</option><option>Biryani &amp; Rice</option><option>Breads</option><option>Chinese</option><option>Desserts &amp; Drinks</option></select></div>
       </div>
       <label>Type</label><select id="ndVeg"><option value="veg">Veg</option><option value="non">Non-veg</option></select>
+      <label>Photo (optional)</label><input id="ndPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
       <button class="btn maroon mt" onclick="addDish()">Add dish</button>
     </div>
   </section>
@@ -269,7 +271,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- ACCOUNT -->
   <section class="view" id="v-account">
-    <div class="sec-head"><div><h2>Account</h2><p>Email + password login. OTP illa. Indha demo-la account indha device-la mattum save aagum (local-only).</p></div></div>
+    <div class="sec-head"><div><h2>Account</h2><p>Optional account for your profile and purchases — the app works fully without one. Email + password, no OTP; saved on this device only.</p></div></div>
     <div class="grid g2">
       <div class="card">
         <h3>Signup / Login</h3>
@@ -281,8 +283,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
           <div class="row mt">
             <button class="btn" onclick="signup()">Create account</button>
             <button class="btn maroon" onclick="login()">Login</button>
-            <button class="btn ghost" onclick="guest()">Guest demo</button>
-          </div>
+                      </div>
         </div>
         <div id="authDone" style="display:none">
           <p id="authWho" style="line-height:1.7"></p>
@@ -291,7 +292,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
       </div>
       <div class="card">
         <h3>Privacy note</h3>
-        <p>Tables, orders, bills, account — ellame indha browser-oda local storage-la mattum irukum. Server-ku edhuvum pogadhu, indha demo-la. Password plain text-a save aagadhu (hash mattum). Payment panna, order details verification-ku email aagum.</p>
+        <p>Tables, orders, bills, account — ellame indha browser-oda local storage-la mattum irukum. Nothing is sent to a server. Password plain text-a save aagadhu (hash mattum). Payment panna, order details verification-ku email aagum.</p>
         <p class="mt"><a href="../" style="color:var(--maroon2);font-weight:800">← Tech Career Studio home</a></p>
       </div>
     </div>
@@ -316,7 +317,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 <footer>
     <b>DineBill</b> — tables, orders, kitchen &amp; GST billing, Tanglish-la easy.<br>
     © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
-    Demo labels: sample menu demo-ku; unga data local-only. Payment unlock exact amount + exact UTR match-la mattum.
+    Sample labels: dishes marked SAMPLE are examples; your data stays on this device. Payment unlock exact amount + exact UTR match-la mattum.
   </footer>
 </main>
 
@@ -380,7 +381,11 @@ const PLANS=[
  {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Ellame Pilot-la","Unlimited tables","Kitchen queue","QR menu","Staff roles ready"]},
  {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Ellame Popular-la","Multi-outlet ready","Inventory add-on ready","Priority support","Custom menu design"]}
 ];
+DEFAULT_MENU.forEach(x=>x.sample=1);
 let menu=store.get("menu",null)||DEFAULT_MENU.slice();
+let photoData="";
+function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — dish will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
+function clearSample(){menu=menu.filter(x=>!x.sample&&!DEFAULT_MENU.some(d=>d.name===x.name));store.set("menu",menu);renderMenu();go("menu");toast("Sample data cleared — add your first dish");setTimeout(()=>$("ndName").focus(),350)}
 let tableCount=store.get("tableCount",12);
 let tables=store.get("tables",{});       /* {1:{status,items:[{name,price,qty}]}} */
 let kitchen=store.get("kitchen",[]);     /* {id,table,items,note,status,time} */
@@ -430,12 +435,12 @@ function renderCats(){
 }
 function setCat(c){selCat=c;renderCats();renderMenu()}
 function renderMenu(){
-  $("orderFor").innerHTML="Order for <b>Table "+selTable+"</b> · dish add panna cart-la serum. Sample menu <span class='demo-tag'>Demo</span>";
+  $("orderFor").innerHTML="Order for <b>Table "+selTable+"</b> · tap a dish to add it to the order."+(menu.some(d=>d.sample)?" Sample dishes are marked <span class='sample-tag'>Sample</span>":"");
   const list=menu.filter(d=>selCat==="All"||d.cat===selCat);
   $("dishGrid").innerHTML=list.length?list.map(d=>{
     const idx=menu.indexOf(d);
-    return '<div class="card"><div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button></div>";
-  }).join(""):'<div class="empty">Indha category-la dish illa.</div>';
+    return '<div class="card">'+(d.photo?'<img src="'+d.photo+'" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px;margin-bottom:.6rem">':'')+'<div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+(d.sample?' <span class="sample-tag">Sample</span>':'')+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button></div>";
+  }).join(""):'<div class="empty">No dishes here yet.<br>Add your first dish below — name, price, photo optional.</div>';
 }
 function addToCart(idx){
   const d=menu[idx],t=tbl(selTable);
@@ -470,9 +475,9 @@ function sendToKitchen(){
 function addDish(){
   const name=$("ndName").value.trim(),price=Number($("ndPrice").value);
   if(!name||!(price>0))return toast("Dish name + price podunga");
-  menu.push({name,cat:$("ndCat").value,price,veg:$("ndVeg").value,desc:"Unga restaurant dish"});
+  menu.push({name,cat:$("ndCat").value,price,veg:$("ndVeg").value,desc:"Your restaurant dish",photo:photoData});photoData="";
   store.set("menu",menu);renderMenu();
-  $("ndName").value=$("ndPrice").value="";
+  $("ndName").value=$("ndPrice").value="";$("ndPhoto").value="";
   toast("Dish add aagiduchu 🍛");
 }
 
@@ -543,8 +548,7 @@ function printBill(b){
     +(b.disc?"<tr><td>Discount</td><td class='r'>−"+inr(b.disc)+"</td></tr>":"")
     +"<tr><td><b>Total</b></td><td class='r'><b>"+inr(b.total)+"</b></td></tr></table>"
     +"<p>Nandri! Marubadiyum vaanga 🍛<br>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>"
-    +"<script>window.print()<\/script>
-</body></html>");
+    +"<script>window.print()<\/script></body></html>");
   w.document.close();
 }
 function renderBills(){
@@ -560,7 +564,7 @@ function renderStats(){
 /* plans + checkout */
 function renderPlans(){
   $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
-    +'<span class="demo-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
+    +'<span class="sample-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
     +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
     +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trialnga":"Choose "+p.name)+"</button></div>").join("");
 }
@@ -598,7 +602,7 @@ function renderAuth(){
   const u=store.get("user",null);
   $("authForm").style.display=u?"none":"block";
   $("authDone").style.display=u?"block":"none";
-  if(u)$("authWho").innerHTML="Vanakkam, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account indha device-la mattum (local-only demo).</span>";
+  if(u)$("authWho").innerHTML="Vanakkam, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account indha device-la mattum (saved on this device only).</span>";
 }
 function signup(){
   const name=$("auName").value.trim(),phone=$("auPhone").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
@@ -617,7 +621,6 @@ function login(){
   if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
   setUser({name:u.name,phone:u.phone,email});toast("Login aagiduchu 👋");go("home");
 }
-function guest(){setUser({name:"Guest",email:"guest@demo",phone:""});toast("Guest demo mode");go("home")}
 function logout(){localStorage.removeItem("dinebill_user");renderAuth();toast("Logout aagiduchu")}
 /* init */
 buildNav();renderCats();renderTables();renderMenu();renderCart();renderKitchen();renderPlans();renderBills();renderStats();renderAuth();renderBill();

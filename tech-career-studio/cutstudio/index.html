@@ -117,13 +117,13 @@ footer b{color:var(--txt)}
 <a href="../" style="display:flex;align-items:center;gap:11px"><span class="logo-badge">🎞️</span><span class="logo">Cut<span>Studio</span></span></a>
 <nav><a href="#editor">Editor</a><a href="#captions">Captions</a><a href="#hooks-sec">Hook Ideas</a><a href="#pricing">Pricing</a></nav>
 <button class="btn ghost small" id="authBtn" onclick="openAuth()">Login</button>
-<button class="btn small" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Edit free</button>
+<button class="btn small" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Start editing</button>
 </header>
 
 <div class="hero">
-<span class="pill">🔒 Files never leave your device • Browser-laye edit + export</span>
+<span class="pill">🔒 Files never leave your device • Edit and export in your browser</span>
 <h1>Edit reels <em>without a heavy app.</em></h1>
-<p class="lead">CutStudio: video upload pannu, trim pannu, filter + text overlay podu, captions ezhudhu, export pannu — ellame unga browser-laye. Tanglish creators-kaga, zero cost-la start.</p>
+<p class="lead">Pick a video, trim it, add filters and text, write captions and export — all in your browser. No account needed; your file never leaves your device.</p>
 </div>
 
 <div class="studio" id="editor">
@@ -134,7 +134,7 @@ footer b{color:var(--txt)}
 <button class="tool" onclick="toolGo(this,'captions')"><i>💬</i>Captions</button>
 <button class="tool" onclick="toolGo(this,'hooks-sec')"><i>🪝</i>Hook Ideas</button>
 <button class="tool" onclick="exportVideo()"><i>⬇️</i>Export</button>
-<p class="note">Honest label: idhu real in-browser editor. Export WebM format-la varum; periya files-ku konjam time aagum.</p>
+<p class="note">This is a real in-browser editor. Exports are WebM; large files take a little longer.</p>
 </aside>
 
 <main class="stage-wrap">
@@ -142,7 +142,7 @@ footer b{color:var(--txt)}
 <video id="vid" playsinline loop></video>
 <div id="overlay" style="bottom:9%;font-size:26px;color:#ffffff"></div>
 <div class="drop" id="drop" onclick="document.getElementById('file').click()">
-<div><div class="big">🎬</div><h3>Video inga podunga da</h3><p>Click panni phone / computer-la irundhu video select pannunga.<br>MP4, WebM, MOV — file unga device-laye irukum, upload aagadhu.</p>
+<div><div class="big">🎬</div><h3>Select your video to start</h3><p>Tap to choose a video from your phone or computer.<br>MP4, WebM or MOV — the file stays on your device and is never uploaded.</p>
 <button class="btn" style="margin-top:16px">📂 Select video</button></div>
 </div>
 </div>
@@ -155,7 +155,7 @@ footer b{color:var(--txt)}
 <button onclick="setRatio('r11',this)">1:1 Post</button>
 <button onclick="setRatio('r169',this)">16:9 YouTube</button>
 </div>
-<button class="btn ghost small" onclick="document.getElementById('file').click()">🔄 Vera video</button>
+<button class="btn ghost small" onclick="document.getElementById('file').click()">🔄 Change video</button>
 <button class="btn small" onclick="exportVideo()">⬇ Export clip</button>
 </div>
 <div class="progress" id="expProg"><i id="expBar"></i></div>
@@ -206,7 +206,7 @@ footer b{color:var(--txt)}
 <input type="number" id="capSec" value="3" min="1" max="10">
 <div class="row"><button class="btn small" onclick="downloadSrt()">⬇ SRT download</button><button class="btn ghost small" onclick="previewCaps()">👀 Preview</button></div>
 </div>
-<div class="panel"><h3>Preview</h3><div class="hooks" id="capPreview">Caption preview inga varum…</div></div>
+<div class="panel"><h3>Preview</h3><div class="hooks" id="capPreview">Your caption preview will appear here.</div></div>
 </div></div></section>
 
 <section id="hooks-sec" style="padding-top:0"><div class="wrap">
@@ -216,7 +216,7 @@ footer b{color:var(--txt)}
 <input type="text" id="hookTopic" placeholder="Topic: e.g. new job, juice offer, exam tips" style="flex:1;min-width:220px">
 <button class="btn" onclick="genHooks()">✨ Generate hooks</button>
 </div>
-<div class="hooks" id="hookOut" style="margin-top:14px">Hook ideas inga varum da…</div>
+<div class="hooks" id="hookOut" style="margin-top:14px">Your hook ideas will appear here. Enter a topic and tap “Generate hooks”.</div>
 <div class="row"><button class="btn ghost small" onclick="copyHooks()">📋 Copy hooks</button></div>
 </div></div></section>
 
@@ -232,7 +232,7 @@ footer b{color:var(--txt)}
 </div></div></section>
 
 <section id="pricing" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><h2>💎 Pricing</h2><p>₹10 trial-la start pannunga — oru month editor salary vida romba kammi. Guest demo free, account create panni ellame try pannalam.</p></div>
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. No account is needed to edit; you only enter an email at checkout.</p></div>
 <div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px;color:var(--mut)"> / 1 day</small></div><ul><li>✓ Full editor — 1 day</li><li>✓ Trim, filters, overlay</li><li>✓ Unlimited exports</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹199<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Unlimited exports</li><li>✓ Ellame filters + overlays</li><li>✓ Aspect ratio frames</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Pilot — 1 month',199)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Creator choice</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹399<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Pilot ellame</li><li>✓ Hook title generator</li><li>✓ New presets every month</li><li>✓ Priority export tips</li></ul><button class="btn" onclick="openCheckout('CutStudio Popular — 1 month',399)">Pay with UPI</button><p class="note">Payment verify aanadhum access code email varum. Exact amount + UTR rendu-me match aana dhaan unlock aagum.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹999<small style="font-size:15px;color:var(--mut)"> lifetime</small></div><ul><li>✓ Popular ellame, life fulla</li><li>✓ Future updates included</li><li>✓ Priority support</li><li>✓ Early access features</li></ul><button class="btn" onclick="openCheckout('CutStudio Pro — Lifetime',999)">Pay with UPI</button></div></div></div></section>
 
 
@@ -272,7 +272,7 @@ Privacy: video files unga device-laye process aagum, engayum upload aagadhu. Acc
 <div class="field"><label>Email</label><input type="email" id="aEmail" placeholder="you@gmail.com"></div>
 <div class="field"><label>Password</label><input type="password" id="aPass" placeholder="Password"></div>
 <button class="btn" style="width:100%;margin-top:14px" id="authGo" onclick="doAuth()">Login</button>
-<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestMode()">Continue as guest</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestMode()">Continue without account</button>
 <p class="msg" id="authMsg"></p>
 </div></div>
 
@@ -323,7 +323,7 @@ function doAuth(){
   setSession(email,u[email].name);closeModal("authModal");toast("Welcome back da 👋");
  }
 }
-function guestMode(){closeModal("authModal");toast("Guest demo mode — editor fulla try pannalam da")}
+function guestMode(){closeModal("authModal");toast("No account needed — start editing")}
 
 /* ---------- FamPay checkout ---------- */
 let order=null;
@@ -374,14 +374,14 @@ vid.addEventListener("timeupdate",()=>{
 });
 vid.addEventListener("play",()=>$("playBtn").textContent="⏸");
 vid.addEventListener("pause",()=>$("playBtn").textContent="▶");
-function needVideo(){if(!vid.src){toast("First video select pannunga da 🎬");$("file").click();return true}return false}
+function needVideo(){if(!vid.src){toast("Select a video first 🎬");$("file").click();return true}return false}
 function togglePlay(){if(needVideo())return;vid.paused?vid.play():vid.pause()}
 function playTrim(){if(needVideo())return;vid.currentTime=parseFloat($("trimStart").value);vid.play()}
 function trimChange(){
  let s=parseFloat($("trimStart").value),e=parseFloat($("trimEnd").value);
  if(e<s+0.2){e=Math.min(dur||e,s+0.2);$("trimEnd").value=e}
  $("startLbl").textContent=s.toFixed(1)+"s";$("endLbl").textContent=e.toFixed(1)+"s";
- $("trimInfo").textContent=dur?("Clip: "+s.toFixed(1)+"s → "+e.toFixed(1)+"s  ("+(e-s).toFixed(1)+"s)"):"Select videonga";
+ $("trimInfo").textContent=dur?("Clip: "+s.toFixed(1)+"s → "+e.toFixed(1)+"s  ("+(e-s).toFixed(1)+"s)"):"Select a video first";
  if(dur){$("sel").style.left=(s/dur*100)+"%";$("sel").style.width=((e-s)/dur*100)+"%"}
 }
 function setRatio(cls,btn){$("stage").className="stage "+cls;document.querySelectorAll("#ratioSeg button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
@@ -496,7 +496,7 @@ function genHooks(){
  ];
  $("hookOut").textContent=hooks.map((h,i)=>(i+1)+". "+h).join("\n");
 }
-function copyHooks(){navigator.clipboard&&navigator.clipboard.writeText($("hookOut").textContent);toast("Hooks copy aachu 📋")}
+function copyHooks(){var t=$("hookOut").textContent.trim();if(/will appear here/.test(t)){toast("Generate hooks first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Hooks copied 📋")}
 
 refreshAuth();drawOverlay();genHooks();
 </script>

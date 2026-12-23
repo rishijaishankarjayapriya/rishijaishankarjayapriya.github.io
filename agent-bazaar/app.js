@@ -104,8 +104,8 @@ function analyticsHTML(){
 
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
- en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Agent Bazaar builds and owns every agent in this store — resume, tutor, shop, reels and more. You just use them: pay per use or subscribe. Every language, fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Most used this week, worldwide',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
- tanglish:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Namma agents · Ellaa language-um',heroH:'Powerful AI agents.<br><span class="grad">Oru simple subscription.</span>',heroP:'Indha store-la irukura ellaa agents-um Agent Bazaar create panni own pandrom — resume, tutor, kadai, reels ellame. Nee use mattum pannu: per-use pay pannu illa subscribe pannu. Ellaa language-um, ovvoru country-kum fair price.',ctaCreate:'Idea suggest pannu',ctaBrowse:'Agents paaru',searchPh:'Agent, skill search pannu…',trending:'Trending agents',trendingSub:'Indha week world full use panna agents',perUse:'/ use',free:'FREE',useAgent:'Use pannu',how:'Epdi work aagum'},
+ en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Agent Bazaar builds and owns every agent in this store — resume, tutor, shop, reels and more. You just use them: pay per use or subscribe. Every language, fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
+ tanglish:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Namma agents · Ellaa language-um',heroH:'Powerful AI agents.<br><span class="grad">Oru simple subscription.</span>',heroP:'Indha store-la irukura ellaa agents-um Agent Bazaar create panni own pandrom — resume, tutor, kadai, reels ellame. Nee use mattum pannu: per-use pay pannu illa subscribe pannu. Ellaa language-um, ovvoru country-kum fair price.',ctaCreate:'Idea suggest pannu',ctaBrowse:'Agents paaru',searchPh:'Agent, skill search pannu…',trending:'Trending agents',trendingSub:'Inga start pannunga — free try irukku',perUse:'/ use',free:'FREE',useAgent:'Use pannu',how:'Epdi work aagum'},
  ta:{store:'கடை',favorites:'பிடித்தவை',create:'யோசனை',earn:'பற்றி',pricing:'விலை',heroK:'எங்கள் agents · எல்லா மொழிகளும்',heroH:'சக்திவாய்ந்த AI agents.<br><span class="grad">ஒரே எளிய subscription.</span>',heroP:'இந்தக் கடையில் உள்ள எல்லா agents-உம் Agent Bazaar உருவாக்கி சொந்தமாக வைத்திருக்கிறது. நீங்கள் பயன்படுத்தினால் போதும் — per-use அல்லது subscription. எல்லா மொழிகளும், நியாயமான விலை.',ctaCreate:'யோசனை சொல்லுங்கள்',ctaBrowse:'Agents பார்',searchPh:'Agent தேடுங்கள்…',trending:'பிரபல agents',trendingSub:'இந்த வாரம் உலகம் முழுவதும்',perUse:'/ பயன்பாடு',free:'இலவசம்',useAgent:'பயன்படுத்து',how:'எப்படி வேலை செய்கிறது'},
  hi:{store:'स्टोर',favorites:'पसंदीदा',create:'आइडिया',earn:'बारे में',pricing:'कीमत',heroK:'हमारे agents · हर भाषा',heroH:'शक्तिशाली AI agents।<br><span class="grad">एक आसान subscription।</span>',heroP:'इस स्टोर के सभी agents Agent Bazaar बनाता और own करता है। आप बस उपयोग करें — per-use या subscription। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'आइडिया दें',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कैसे काम करता है'},
  es:{store:'Tienda',favorites:'Favoritos',create:'Idea',earn:'Info',pricing:'Precios',heroK:'Agentes propios · Todos los idiomas',heroH:'Agentes de IA potentes.<br><span class="grad">Una suscripción simple.</span>',heroP:'Agent Bazaar crea y es dueño de cada agente de esta tienda. Tú solo los usas: paga por uso o suscríbete. Todos los idiomas, precio justo en cada país.',ctaCreate:'Sugerir una idea',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo funciona'},
@@ -156,7 +156,7 @@ function cardHTML(a){
     <div class="card-body">
       <h3>${esc(a.name)}</h3>
       <p class="tag">${esc(a.tagline)}</p>
-      <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>${fmtNum(a.uses)} uses</span></div>
+      <div class="meta">${starsHTML(C.avgRating(withReviews(a)))}<span>${C.avgRating(withReviews(a))}</span><span>·</span><span>Sample listing</span></div>
       <ul class="card-outcomes">${outcomesFor(a).slice(0,2).map(x=>`<li>✓ ${esc(x)}</li>`).join('')}</ul>
       <div class="price-row">${priceHTML(a)}<span class="badge">${esc(a.category)}</span></div>
       <span class="card-cta">${a.priceUSD ? `Use now · ${C.creditsFor(a.priceUSD)} ◉ →` : '▶ Try demo FREE →'}</span>
@@ -175,11 +175,11 @@ function viewHome(){
       <div class="hero-grid"><div>
       <span class="kicker"><i></i>${t('heroK')}</span>
       <h1>${t('heroH')}</h1>
-      <p>${t('heroP')}</p>
+      <p>${t('heroP')}</p><p class="hero-note"><strong>No login needed</strong> to browse &amp; try free agents — login only when you buy credits. · Login thevai illa, buy panna mattum.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0.19,state.country)} ↓</a>
-        <button class="btn btn-ghost" data-demo="story-maker">▶ Try demo FREE</button>
-        <button class="btn btn-ghost" data-nav="pricing">49 ◉ free trial</button>
+        <button class="btn btn-ghost" data-demo="story-maker">▶ Try FREE — no login</button>
+        <button class="btn btn-ghost" data-nav="pricing">Pricing · 49 ◉ free credits</button>
       </div></div>
       <div class="spotlight" aria-label="Featured agents">
         ${[...allAgents()].sort((x,y)=>y.uses-x.uses).slice(0,3).map(x=>`
@@ -190,7 +190,7 @@ function viewHome(){
       </div></div>
       <div class="stats">
         <div class="stat"><b>${allAgents().length}</b><span>Agents live</span></div>
-        <div class="stat"><b>${fmtNum(totalUses)}</b><span>Total uses</span></div>
+        <div class="stat"><b>${allAgents().filter(a=>!a.priceUSD).length}</b><span>Free agents</span></div>
         <div class="stat"><b>20</b><span>Countries priced</span></div>
         <div class="stat"><b>32</b><span>Languages</span></div>
       </div>
@@ -260,7 +260,7 @@ function openAgent(id){
         <p class="sub">${esc(a.tagline)}</p>
         <div class="meta" style="display:flex;gap:6px;color:var(--faint);font-size:12.5px;margin-top:7px;flex-wrap:wrap">
           ${starsHTML(C.avgRating(a))}<span>${C.avgRating(a)} (${a.reviews.length})</span><span>·</span>
-          <span>${fmtNum(a.uses)} uses</span><span>·</span><span>${esc(a.category)}</span>
+          <span>Sample listing</span><span>·</span><span>${esc(a.category)}</span>
         </div>
         <p class="sub" style="font-size:13px"><b style="color:var(--text)">Agent Bazaar Original</b> · made for ${esc(a.country)} &amp; the world</p>
       </div>

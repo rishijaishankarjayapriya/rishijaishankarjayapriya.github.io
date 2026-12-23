@@ -144,19 +144,19 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
  <div class="pitch"></div>
  <span class="eyebrow">🏟️ Salem · Night Floodlight Booking</span>
  <h1>All turfs.<br><em>One app.</em><br>Slots ready!</h1>
- <p class="lead">Football 5s, 7s, box cricket — Salem-la iruka ella turf-um ore app-la. Price compare pannu, slot book pannu, team cost split pannu, opponent / players thedu. Turf owners-ku bookings + revenue, namakku commission. <b style="color:var(--lime)">Earn model clear.</b></p>
+ <p class="lead">Football 5s, 7s and box cricket — every turf in Salem in one app. Compare prices, book a slot, split the team cost, find players or an opponent. No login needed to browse.</p>
  <div class="hero-cta">
   <a class="btn btn-lime" href="#book">⚡ Book a Slot</a>
   <a class="btn btn-ghost" href="#owner">🏟️ I Own a Turf</a>
   <a class="btn btn-ghost" href="https://wa.me/919047070597?text=Hi%20TurfBook%20AI%2C%20enakku%20turf%20slot%20venum" target="_blank" rel="noopener">💬 WhatsApp Booking</a>
  </div>
  <div class="stats">
-  <div class="stat"><b id="statTurfs">6</b><span>Turfs listed (demo partners)</span></div>
+  <div class="stat"><b id="statTurfs">6</b><span>Turfs listed (sample + local)</span></div>
   <div class="stat"><b>6AM–11PM</b><span>Hourly slots daily</span></div>
   <div class="stat"><b>30%</b><span>Advance only, balance at turf</span></div>
   <div class="stat"><b>₹0</b><span>Booking fee for players*</span></div>
  </div>
- <p style="color:var(--mut);font-size:12px;margin-top:10px">*Pilot-la players-ku free. TurfBook earns from owner partner plans + booking commission from owners. Seed turfs are clearly labelled <b>Demo partner</b> until real owners onboard.</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:10px">*Free for players during the pilot. Listings marked <b>Sample listing</b> are examples until real owners onboard — clear them below and add your own turf in under 2 minutes.</p>
 </div>
 
 <section id="turfs"><div class="wrap">
@@ -168,12 +168,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
   <select id="fPrice" onchange="renderTurfs()"><option value="99999">Any price</option><option value="700">Under ₹700/hr</option><option value="900">Under ₹900/hr</option><option value="1200">Under ₹1,200/hr</option></select>
   <label class="check"><input type="checkbox" id="fFlood" onchange="renderTurfs()"> 💡 Floodlight</label>
  </div>
+ <div id="sampleBar" class="panel" style="display:none;border:2px dashed var(--lime);margin-bottom:16px"><b>📌 Sample turfs shown</b> — examples, not real bookings. <button class="btn btn-lime btn-sm" style="margin-left:8px" onclick="clearSampleTurfs()">Clear sample, start my own</button></div>
  <div class="grid" id="turfGrid"></div>
- <div class="empty" id="turfEmpty" style="display:none">Indha filter-ku turf illa da. Filter change panni paaru, illa owner section-la un turf add pannu.</div>
+ <div class="empty" id="turfEmpty" style="display:none">No turf matches this filter yet. Change the filter — or add your own turf below (name, area, price; photo optional).</div>
 </div></section>
 
 <section id="book"><div class="wrap">
- <div class="sec-head"><h2>Book your <em>slot</em></h2><p>Date choose pannu, green slot tap pannu, 30% advance pay panna slot hold aagum. Payment verify aanadhum dhaan confirmation — fake confirm kedayadhu.</p></div>
+ <div class="sec-head"><h2>Book your <em>slot</em></h2><p>Pick a date, tap a green slot, pay 30% advance to hold it. Confirmation only after payment verification — never a fake confirm.</p></div>
  <div class="two">
   <div class="panel">
    <div class="form-grid">
@@ -181,7 +182,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
     <div><label>Date</label><input type="date" id="bDate" onchange="renderSlots()"></div>
    </div>
    <div class="slots" id="slotGrid"></div>
-   <p style="color:var(--mut);font-size:12.5px;margin-top:12px">⬛ Booked / past slots disabled · 🟩 Selected slot · Slots show local bookings on this device (demo) until owner backend syncs.</p>
+   <p style="color:var(--mut);font-size:12.5px;margin-top:12px">⬛ Booked / past slots disabled · 🟩 Selected slot · Slots show bookings saved on this device until owner sync goes live.</p>
   </div>
   <div class="panel">
    <h3 style="margin-bottom:14px">Your booking</h3>
@@ -189,7 +190,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
     <div><label>Your name</label><input id="bName" placeholder="e.g. Rishi"></div>
     <div><label>Mobile (10 digit)</label><input id="bPhone" inputmode="numeric" maxlength="10" placeholder="9047070597"></div>
     <div><label>Team name</label><input id="bTeam" placeholder="e.g. Salem Strikers"></div>
-    <div class="summary" id="bookSummary">Slot select pannu da, price + advance inga varum.</div>
+    <div class="summary" id="bookSummary">Select a slot — price + 30% advance will show here.</div>
     <button class="btn btn-lime" onclick="bookSlot()">⚡ Book + Pay Advance</button>
     <a class="btn btn-ghost" id="waBook" href="https://wa.me/919047070597?text=Hi%20TurfBook%20AI%2C%20turf%20slot%20book%20pannanum" target="_blank" rel="noopener">💬 WhatsApp-la book pannu</a>
    </div>
@@ -218,7 +219,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 </div></section>
 
 <section id="players"><div class="wrap">
- <div class="sec-head"><h2>Need players? <em>Opponent?</em></h2><p>Team short-a? Opponent team venuma? Post now, players paathu WhatsApp pannuvanga. Posts indha device-la save aagum (demo).</p></div>
+ <div class="sec-head"><h2>Need players? <em>Opponent?</em></h2><p>Team short? Need an opponent? Post now and players can reach you on WhatsApp. Posts save on this device.</p></div>
  <div class="two">
   <div class="panel"><div class="form-grid">
    <div><label>I need</label><select id="pType"><option>Players for my team</option><option>Opponent team</option><option>Goalkeeper</option><option>Referee</option></select></div>
@@ -246,7 +247,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 </div></section>
 
 <section id="owner"><div class="wrap">
- <div class="sec-head"><h2>Turf owners, <em>join here</em></h2><p>Un turf-a list pannu, empty slots fill pannu, advance collect pannu. Players app-la paathu book pannuvanga — neenga phone attend pannite iruka thevai illa.</p></div>
+ <div class="sec-head"><h2>Turf owners, <em>join here</em></h2><p>List your turf, fill empty slots and collect advance online. Setup takes under 2 minutes — name, area and price is enough, photo optional.</p></div>
  <div class="two">
   <div class="panel"><h3 style="margin-bottom:14px">Add your turf</h3><div class="form-grid">
    <div><label>Turf name</label><input id="oName" placeholder="e.g. Green Arena Turf"></div>
@@ -256,10 +257,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
    <div><label>Size</label><input id="oSize" placeholder="e.g. 90 x 50 ft"></div>
    <div><label>Owner mobile</label><input id="oPhone" inputmode="numeric" maxlength="10" placeholder="10 digit"></div>
    <div class="full"><label>Amenities (comma)</label><input id="oAmen" placeholder="Floodlight, Parking, Drinking water, Changing room"></div>
-   <label class="check full"><input type="checkbox" id="oFlood" checked> 💡 Floodlight iruku (night matches)</label>
+   <label class="check full"><input type="checkbox" id="oFlood" checked> 💡 Floodlight available (night matches)</label><div class="full"><label>Turf photo (optional)</label><input id="oPhoto" type="file" accept="image/*"></div>
   </div>
   <button class="btn btn-lime" style="margin-top:14px" onclick="addTurf()">🏟️ List my turf</button>
-  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Demo: listing indha device-la save aagi mela listings-la varum. Real launch-la owner verification apram ella players-kum theriyum.</p></div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Your listing saves on this device and appears above instantly. At full launch, verified owners become visible to all players.</p></div>
   <div class="panel"><h3>Owner day summary</h3><div class="summary" id="ownerSummary" style="margin-top:12px"></div>
   <p style="color:var(--mut);font-size:13px;line-height:1.65;margin-top:12px">Summary indha device-la vandha bookings base panni. Real owner dashboard-la ella bookings, advance, commission statement varum.</p></div>
  </div>
@@ -293,7 +294,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 </style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Slot, match and opponent alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find turfs near you, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
  <p><a href="../">← Tech Career Studio</a> · TurfBook — All turfs, one app.</p>
- <p>Privacy: account, bookings &amp; posts indha device/browser-la mattum save aagum (local-only demo). Payment access/confirmation exact amount + exact UTR verify aanadhum dhaan. Demo partner turfs are sample listings until real owners onboard; no fake ratings or income claims.</p>
+ <p>Privacy: account, bookings &amp; posts save only on this device/browser. Payment access/confirmation only after exact amount + exact UTR verification. Sample listings are examples until real owners onboard; no fake ratings or income claims.</p>
  <p><b>© 2026 Tech Career Studio. Product of Tech Career Studio.</b></p>
 </div></footer>
 
@@ -304,7 +305,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 <div class="modal" id="authModal"><div class="modal-box">
  <button class="x" onclick="closeModal('authModal')">✕</button>
  <h3 id="authTitle">Welcome ⚽</h3>
- <p class="sub">Login / signup email + password dhaan, OTP illa. Account indha device-la mattum save aagum (local-only demo).</p>
+ <p class="sub">Login is only needed to book or buy a plan — browsing is open. Email + password, no OTP.</p>
  <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
  <div class="stack">
   <div id="suNameWrap" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
@@ -313,7 +314,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
   <div><label>Password</label><input id="aPass" type="password" placeholder="Minimum 6 characters"></div>
   <div class="err" id="authErr"></div>
   <button class="btn btn-lime" id="authGo" onclick="doAuth()">Login</button>
-  <button class="btn btn-ghost" onclick="guestDemo()">Guest demo-la paakuren</button>
+  <button class="btn btn-ghost" onclick="closeModal('authModal')">Continue without login</button>
  </div>
 </div></div>
 
@@ -342,7 +343,8 @@ var SEED=[
  {id:'demo5',name:'Night Strikers Arena',area:'Kondalampatti',sport:'Football 7s',price:1000,flood:true,size:'125 x 68 ft',amen:['Floodlight','Changing room','Cafeteria','Parking'],demo:true},
  {id:'demo6',name:'Sixer Box Turf',area:'Ammapet',sport:'Box Cricket',price:650,flood:true,size:'95 x 42 ft',amen:['Floodlight','Net covered','Parking'],demo:true}
 ];
-function allTurfs(){return SEED.concat(load('tm_turfs',[]))}
+function allTurfs(){return (load('tm_hide_sample',false)?[]:SEED).concat(load('tm_turfs',[]))}
+function clearSampleTurfs(){save('tm_hide_sample',true);renderTurfs();renderSlots();toast('Sample turfs cleared — add your own turf');document.getElementById('owner').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('oName').focus()},450)}
 var selSlot=null;
 
 function renderAreas(){
@@ -352,13 +354,13 @@ function renderAreas(){
  $('statTurfs').textContent=allTurfs().length;
 }
 function renderTurfs(){
- renderAreas();
+ renderAreas();$('sampleBar').style.display=load('tm_hide_sample',false)?'none':'block';
  var q=$('fSearch').value.toLowerCase(),sp=$('fSport').value,ar=$('fArea').value,pr=Number($('fPrice').value),fl=$('fFlood').checked;
  var list=allTurfs().filter(function(t){
   return (!q||(t.name+' '+t.area).toLowerCase().indexOf(q)>-1)&&(!sp||t.sport===sp)&&(!ar||t.area===ar)&&(t.price<=pr)&&(!fl||t.flood);
  });
  $('turfGrid').innerHTML=list.map(function(t){
-  return '<article class="turf"><div class="turf-top"><span class="badge">'+(t.demo?'Demo partner':'New partner · local')+'</span><span class="spot">'+(t.flood?'💡':'☀️')+'</span></div>'
+  return '<article class="turf">'+(t.photo?'<img src="'+t.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;display:block">':'')+'<div class="turf-top"><span class="badge">'+(t.demo?'Sample listing':'New partner · local')+'</span><span class="spot">'+(t.flood?'💡':'☀️')+'</span></div>'
   +'<div class="turf-body"><h3>'+esc(t.name)+'</h3>'
   +'<p class="meta">📍 '+esc(t.area)+', Salem · '+esc(t.sport)+' · '+esc(t.size)+(t.flood?' · 💡 Floodlight':' · Day only')+'</p>'
   +'<div class="chips">'+t.amen.map(function(a){return '<span class="chip">'+esc(a)+'</span>'}).join('')+'</div>'
@@ -391,9 +393,9 @@ function curTurf(){var id=$('bTurf').value;return allTurfs().filter(function(t){
 function updateSummary(){
  var t=curTurf();if(!t)return;
  var date=$('bDate').value||todayStr();
- if(selSlot===null){$('bookSummary').innerHTML='<b>'+esc(t.name)+'</b> · '+esc(date)+'<br>Slot select pannu da, price + advance inga varum.';return}
+ if(selSlot===null){$('bookSummary').innerHTML='<b>'+esc(t.name)+'</b> · '+esc(date)+'<br>Select a slot — price + advance will show here.';return}
  var adv=Math.round(t.price*0.3);
- $('bookSummary').innerHTML='<b>'+esc(t.name)+'</b> · '+esc(t.area)+'<br>📅 '+esc(date)+' · ⏰ '+hourLabel(selSlot)+' – '+hourLabel(selSlot+1)+'<br>Total: <b>'+money(t.price)+'</b> · Advance (30%): <span class="big">'+money(adv)+'</span><br>Balance '+money(t.price-adv)+' turf-la pay pannu.';
+ $('bookSummary').innerHTML='<b>'+esc(t.name)+'</b> · '+esc(t.area)+'<br>📅 '+esc(date)+' · ⏰ '+hourLabel(selSlot)+' – '+hourLabel(selSlot+1)+'<br>Total: <b>'+money(t.price)+'</b> · Advance (30%): <span class="big">'+money(adv)+'</span><br>Balance '+money(t.price-adv)+' to pay at the turf.';
  $('waBook').href='https://wa.me/919047070597?text='+encodeURIComponent('Hi TurfBook, enakku '+t.name+' ('+t.area+') '+date+' '+hourLabel(selSlot)+' slot book pannanum. Total '+money(t.price));
 }
 function bookSlot(){
@@ -402,7 +404,7 @@ function bookSlot(){
  if(selSlot===null){toast('Mudhal-la slot select pannu da ⚽');return}
  if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Name + correct 10-digit mobile podu da');return}
  var sess=load('tm_session',null);
- if(!sess||sess.guest){toast('Booking-ku login/signup pannu da');openAuth();return}
+ if(!sess||sess.guest){toast('Login to confirm your booking — browsing stays open');openAuth();return}
  var adv=Math.round(t.price*0.3);
  var bid='TM'+Date.now().toString(36).toUpperCase();
  var bookings=load('tm_bookings',[]);
@@ -461,13 +463,14 @@ function tournamentEnquiry(){
 }
 function addTurf(){
  var name=$('oName').value.trim(),area=$('oArea').value.trim(),phone=$('oPhone').value.trim();
- if(!name||!area||!/^[6-9]\d{9}$/.test(phone)){toast('Turf name, area, correct owner mobile podu da');return}
+ if(!name||!area||!/^[6-9]\d{9}$/.test(phone)){toast('Enter turf name, area and a valid 10-digit owner mobile');return}
  var amen=$('oAmen').value.split(',').map(function(s){return s.trim()}).filter(Boolean);
- var turfs=load('tm_turfs',[]);
- turfs.unshift({id:'own'+Date.now().toString(36),name:name,area:area,sport:$('oSport').value,price:Math.max(100,Number($('oPrice').value)||800),flood:$('oFlood').checked,size:$('oSize').value.trim()||'Standard',amen:amen.length?amen:['Parking'],demo:false});
+ var finish=function(photo){var turfs=load('tm_turfs',[]);
+ turfs.unshift({id:'own'+Date.now().toString(36),name:name,area:area,sport:$('oSport').value,price:Math.max(100,Number($('oPrice').value)||800),flood:$('oFlood').checked,size:$('oSize').value.trim()||'Standard',amen:amen.length?amen:['Parking'],demo:false,photo:photo||''});
  save('tm_turfs',turfs);renderTurfs();renderSlots();
- toast('Turf list aagiduchu da 🏟️ Mela listings-la paaru');
- document.getElementById('turfs').scrollIntoView({behavior:'smooth'});
+ toast('Your turf is listed 🏟️ See it in the listings above');
+ document.getElementById('turfs').scrollIntoView({behavior:'smooth'});};
+ var pf=$('oPhoto').files[0];if(pf&&pf.size<400000){var r=new FileReader();r.onload=function(){finish(r.result)};r.onerror=function(){finish('')};r.readAsDataURL(pf)}else finish('');
 }
 function renderOwner(){
  var b=load('tm_bookings',[]).filter(function(x){return x.status!=='cancelled'});
@@ -494,7 +497,7 @@ function renderPlans(){
 }
 function buyPlan(i){
  var sess=load('tm_session',null);
- if(!sess||sess.guest){toast('Plan choose panna login/signup pannu da');openAuth();return}
+ if(!sess||sess.guest){toast('Login to choose a plan — browsing stays open');openAuth();return}
  openCheckout('TurfBook Owner '+PLANS[i].name+' plan',PLANS[i].amt,'turfbook-plan-'+PLANS[i].name.toLowerCase());
 }
 
@@ -560,13 +563,13 @@ function doAuth(){
  }
  closeModal('authModal');renderAuth();toast('Welcome ⚽ Login aagiduchu');
 }
-function guestDemo(){save('tm_session',{guest:true,name:'Guest'});closeModal('authModal');renderAuth();toast('Guest demo da — booking-ku signup venum')}
+/* browsing needs no account; login only at booking/purchase */
 function logout(){localStorage.removeItem('tm_session');renderAuth();toast('Logout aagiduchu da')}
 function renderAuth(){
  var s=load('tm_session',null);
  if(s&&!s.guest){$('authBtn').textContent='👋 '+s.name.split(' ')[0]+' · Logout';$('authBtn').onclick=logout;
   if(!$('bName').value)$('bName').value=s.name;
- }else{$('authBtn').textContent=s?'Guest · Login':'Login / Signup';$('authBtn').onclick=openAuth}
+ }else{$('authBtn').textContent='Login / Signup';$('authBtn').onclick=openAuth}
 }
 
 /* Init */

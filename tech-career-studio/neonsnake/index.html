@@ -122,12 +122,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;colo
 
   <div class="overlay" id="startOv"><div class="card">
     <h1>NeonSnake</h1>
-    <p class="sub">Neon arena-la periya snake aagu da! Orbs saapidu, grow aagu, bot snakes-a trap panni kill pannu. <b>Note:</b> opponents are computer bots — no fake multiplayer, honest game.</p>
-    <input class="namein" id="playerName" maxlength="14" placeholder="Un peru (your name)">
-    <div class="row"><button class="btn" id="playBtn" style="font-size:19px;padding:15px 42px">▶ PLAY</button>
-    <button class="btn pink" id="guestBtn">Guest Play</button></div>
+    <p class="sub">Become the biggest snake in the neon arena! Eat orbs, grow long, trap the bot snakes. <b>Honest note:</b> opponents are computer bots — no fake multiplayer. No login, just play.</p>
+    <input class="namein" id="playerName" maxlength="14" placeholder="Your name (optional)">
+    <div class="row"><button class="btn" id="playBtn" style="font-size:19px;padding:15px 42px">▶ Play now</button>
+    <button class="btn pink" id="guestBtn">How to play</button></div>
     <div class="daily" id="dailyBox"></div>
-    <div style="font-weight:700">🎨 Skin choose pannu <span style="color:var(--mut);font-weight:500;font-size:13px">(coins-la unlock)</span></div>
+    <div style="font-weight:700">🎨 Choose your skin <span style="color:var(--mut);font-weight:500;font-size:13px">(unlock with coins)</span></div>
     <div class="skins" id="skins"></div>
     <div class="controls"><span>🖱 Mouse steer</span><span>⌨ Arrows / WASD</span><span>📱 Joystick / finger follow</span><span>⚡ Hold Space / Boost = speed, length cost</span></div>
   </div></div>
@@ -145,25 +145,25 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;colo
   </div></div>
 
   <div class="overlay hidden" id="pauseOv"><div class="card">
-    <h2>⏸ Paused</h2><p class="sub">Konjam rest edu da. Snake wait pannum.</p>
+    <h2>⏸ Paused</h2><p class="sub">Take a breath. Your snake will wait.</p>
     <div class="row"><button class="btn" id="resumeBtn">▶ Resume</button><button class="btn ghost" id="quitBtn">Quit to Menu</button></div>
   </div></div>
 </div></div>
 
 <main class="wrap">
 <section>
-  <h2 class="sec">Epdi vilayadanum? 🐍</h2>
-  <p class="sub" style="max-width:720px">Simple dhaan — adhaan reach. Orbs saapta length perusaagum. Vera snake body-la modhina nee sethuruva; avanga un body-la modhina avanga sethu, orbs-a sitharuvanga — adha saapidu, king aagu!</p>
+  <h2 class="sec" id="howto">How to play 🐍</h2>
+  <p class="sub" style="max-width:720px">Simple is the whole point. Eat orbs to grow. Hit another snake's body and you die; if they hit yours, they burst into orbs — eat them and become king!</p>
   <div class="feat">
-    <div><b>⚡ Boost smart-a use pannu</b><p>Boost speed tharum, aana length koraiyum. Kill panna, escape panna mattum use pannu.</p></div>
+    <div><b>⚡ Boost smartly</b><p>Boost gives speed but costs length. Save it for kills and escapes.</p></div>
     <div><b>🎯 Daily Challenge</b><p>Daily target length reach panna bonus coins. Coins-la skins unlock pannalam.</p></div>
-    <div><b>📱 Ellam phone-layum</b><p>Low-end phone friendly canvas, portrait + landscape, touch joystick + finger follow.</p></div>
+    <div><b>📱 Every phone</b><p>Low-end phone friendly canvas, portrait + landscape, touch joystick + finger follow.</p></div>
   </div>
 </section>
 
 <section id="pricing">
   <h2 class="sec">Premium Skins Pack 👑</h2>
-  <p class="sub">Game free dhaan. Premium skins + glow trails venumna plan choose pannu. Payment verify aanadhum dhaan unlock — fake unlock kedayadhu.</p>
+  <p class="sub">The game is free. Choose a plan only if you want premium skins + glow trails. Unlocks only after payment verification.</p>
   <div class="grid" id="plans"></div>
 </section>
 
@@ -310,7 +310,7 @@ function startGame(){
  orbs=[];spawnOrbs(ORB_N);
  kills=0;score=0;playing=true;paused=false;cam={x:player.x,y:player.y};
  $("startOv").classList.add("hidden");$("overOv").classList.add("hidden");$("pauseOv").classList.add("hidden");
- $("feed").innerHTML="";feed("🐍 Arena open! Bot snakes "+BOT_N+" peru irukanga");beep(523,.1);setTimeout(()=>beep(784,.12),110);
+ $("feed").innerHTML="";feed("🐍 Arena open! "+BOT_N+" bot snakes inside");beep(523,.1);setTimeout(()=>beep(784,.12),110);
 }
 function feed(msg){const d=document.createElement("div");d.className="feeditem";d.innerHTML=msg;$("feed").prepend(d);while($("feed").children.length>4)$("feed").lastChild.remove();setTimeout(()=>{if(d.parentNode)d.remove()},4200)}
 function angDiff(a,b){let d=a-b;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;return d}
@@ -478,7 +478,7 @@ bb.addEventListener("pointerdown",e=>{e.preventDefault();boost=true;bb.classList
 function togglePause(){if(!playing)return;paused=!paused;$("pauseOv").classList.toggle("hidden",!paused);$("pauseBtn").textContent=paused?"▶":"⏸"}
 $("pauseBtn").onclick=togglePause;$("resumeBtn").onclick=togglePause;
 $("quitBtn").onclick=()=>{playing=false;paused=false;$("pauseOv").classList.add("hidden");$("startOv").classList.remove("hidden")};
-$("playBtn").onclick=startGame;$("guestBtn").onclick=startGame;$("againBtn").onclick=startGame;
+$("playBtn").onclick=startGame;$("guestBtn").onclick=()=>document.getElementById("howto").scrollIntoView({behavior:"smooth"});$("againBtn").onclick=startGame;
 $("menuBtn").onclick=()=>{$("overOv").classList.add("hidden");$("startOv").classList.remove("hidden");renderSkins()};
 
 /* ---------- auth ---------- */

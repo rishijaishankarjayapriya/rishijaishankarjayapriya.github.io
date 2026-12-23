@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CropWise — Farm Helper | Tech Career Studio</title>
-<meta name="description" content="CropWise: crop calendar, fertilizer guidance, mandi demo prices, farm accounts ledger and Salem weather — English, for farmers. Product of Tech Career Studio.">
+<meta name="description" content="CropWise: crop calendar, fertilizer guidance, sample mandi prices, farm accounts ledger and Salem weather — English, for farmers. Product of Tech Career Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -196,14 +196,14 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
     <!-- ============ VAYAL (HOME) ============ -->
     <section class="page show" id="page-vayal">
       <div class="hero">
-        <div class="eyebrow">CropWise · Tanglish + English</div>
+        <div class="eyebrow">CropWise · For farmers · No account needed</div>
         <h1>Farm work, <em>easy accounts.</em></h1>
-        <p>Payir eppo aruvadai, evlo uram podanum, mandi vilai enna, expense-income accounts — ellame orey idathula. Simple Tamil-Tanglish-la, farmer-kaga design pannirukkom.</p>
+        <p>Know when to harvest, how much fertilizer to use, sample mandi prices, and your farm income and expenses — all in one place, made for farmers.</p>
         <div class="row">
           <button class="btn" data-goto="payir">🌾 View crop calendar</button>
-          <button class="btn ghost" id="guestBtnHero">Try guest demo</button>
+          <button class="btn ghost" id="guestBtnHero">Start — no account needed</button>
         </div>
-        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Login panna unga accounts indha browser-laye save aagum.</p>
+        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">No account needed: your entries save in this browser. Login is only needed to buy a plan.</p>
       </div>
 
       <div class="grid c2">
@@ -214,10 +214,10 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
           <div id="weatherBox"><p class="sub">Weather load aagudhu… konjam wait pannunga.</p></div>
         </article>
 
-        <article class="card" id="authCard">
-          <span class="tag">Local-only account</span>
-          <h2 id="authTitle">Login / Signup</h2>
-          <p class="sub">Email + password mattum. <b>OTP kedayadhu.</b> <b>Accounts save panna + plan vaanga account kandippa thevai.</b> Guest demo tools try panna mattum, data save aagadhu. Unga details indha browser localStorage-laye irukum — server-ku pogadhu (demo).</p>
+        <article class="card hidden" id="authCard">
+          <span class="tag">Optional account</span>
+          <h2 id="authTitle">Optional login</h2>
+          <p class="sub">You do <b>not</b> need an account to use CropWise or save entries on this device. Create one only if you want to buy a plan. Email + password, no OTP.</p>
           <div id="authForms">
             <div class="row" role="tablist" aria-label="Login or signup">
               <button class="btn green small" id="tabLogin" type="button">Login</button>
@@ -246,34 +246,34 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
               <button class="btn" type="submit" style="width:100%">Create account →</button>
             </form>
             <p style="text-align:center;margin:16px 0 0">
-              <button class="btn ghost-dark small" id="guestBtn" type="button">👀 Guest demo — view without login</button>
+              <button class="btn ghost-dark small" id="guestBtn" type="button">Continue without account →</button>
             </p>
           </div>
           <div id="authDone" class="hidden">
             <p class="ok" id="welcomeLine"></p>
-            <p class="sub">Unga accounts, payir plan ellame indha browser-la save aagum, plan-um vaangalam. Vera phone-la varadhu — idhu local demo account.</p>
+            <p class="sub">Your entries save in this browser. They do not sync to another phone yet.</p>
             <button class="btn ghost-dark small" id="logoutBtn" type="button">Logout</button>
           </div>
         </article>
       </div>
 
       <div class="grid c3">
-        <article class="card"><span style="font-size:2rem">🌾</span><h3>Payir Calendar</h3><p class="sub">Vithaicha date podunga — nursery, pookum time, aruvadai date ellam timeline-la varum.</p><button class="btn green small" data-goto="payir">Open</button></article>
-        <article class="card"><span style="font-size:2rem">🧪</span><h3>Uram Accounts</h3><p class="sub">Crop + acre podunga — NPK evlo kg, urea/DAP/MOP evlo mootai-nu accounts varum.</p><button class="btn green small" data-goto="uram">Open</button></article>
-        <article class="card"><span style="font-size:2rem">📒</span><h3>Expense–Income</h3><p class="sub">Expense, income ezhudhunga — labam evlo-nu automatic accounts. Save panna login thevai.</p><button class="btn green small" data-goto="accounts">Open</button></article>
+        <article class="card"><span style="font-size:2rem">🌾</span><h3>Payir Calendar</h3><p class="sub">Enter your sowing date to see nursery, flowering and harvest dates on a timeline.</p><button class="btn green small" data-goto="payir">Open</button></article>
+        <article class="card"><span style="font-size:2rem">🧪</span><h3>Uram Accounts</h3><p class="sub">Enter crop and acres to see NPK in kg and urea/DAP/MOP in bags.</p><button class="btn green small" data-goto="uram">Open</button></article>
+        <article class="card"><span style="font-size:2rem">📒</span><h3>Expense–Income</h3><p class="sub">Record expenses and income; your profit is calculated automatically. No account needed to save.</p><button class="btn green small" data-goto="accounts">Open</button></article>
       </div>
 
       <!-- pricing : 4 tiers -->
       <div class="page-head" style="margin-top:38px">
-        <span class="tag">Plan &amp; Payment · Account thevai</span>
+        <span class="tag">Plans &amp; payment</span>
         <h2>Choose the plan that fits you</h2>
-        <p><b>Plan vaanga + accounts save panna account create pannanum</b> (email + password, OTP illa). Guest demo tools try panna mattum — guest-la data save aagadhu, plan-um vaanga mudiyadhu. Ella plan-kum FamPay UPI checkout, unique-paise amount-oda. Payment exact amount + UTR verify aanadhum mattum access unlock aagum.</p>
+        <p>An account is needed only to buy a plan (email + password, no OTP). Using the tools and saving entries on this device needs no account. Pay by FamPay UPI; access unlocks only after the exact amount and UTR are verified.</p>
       </div>
       <div class="plans">
         <article class="plan">
           <span class="tag">Trial</span>
           <div class="amt">₹10<small style="font-size:1rem;color:var(--muted)">.xx / 1 day</small></div>
-          <ul><li>1 naal full try — ella tool-um</li><li>Payir calendar (8 crops)</li><li>Uram accounts</li><li>Salem live weather</li><li>Mandi demo prices paakalam</li><li>Account thevai (login pannanum)</li></ul>
+          <ul><li>1 naal full try — ella tool-um</li><li>Payir calendar (8 crops)</li><li>Uram accounts</li><li>Salem live weather</li><li>Sample mandi prices (labelled)</li><li>Account thevai (login pannanum)</li></ul>
           <button class="btn ghost-dark buyBtn" data-plan="Trial 1-Day Plan" data-amount="10" type="button">Start ₹10 Trial</button>
         </article>
         <article class="plan">
@@ -380,9 +380,9 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
     <!-- ============ MANDI ============ -->
     <section class="page" id="page-mandi">
       <div class="page-head">
-        <span class="tag demo">Demo / Sample prices</span>
+        <span class="tag demo">Sample prices — not live</span>
         <h2>Mandi vilai ⚖️</h2>
-        <p><b>Demo/sample prices — live mandi feed coming soon.</b> Keela irukardhu sample rate mattum, inniki real vilai illa. Vikkuradhuku munnadi unga local mandi / uzhavar sandhai-la inniki rate confirm pannunga.</p>
+        <p><b>Sample prices only — live mandi feed is not connected yet.</b> These are not today's real rates. Confirm today's rate at your local mandi before selling.</p>
       </div>
       <article class="card" style="margin-top:18px">
         <div class="row" style="justify-content:space-between">
@@ -396,7 +396,7 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
             <tbody id="mandiBody"></tbody>
           </table>
         </div>
-        <div class="note">📌 Live mandi feed connect aanadhum, Salem + pakkathu mandi real rate inga varum. Adhu varaikkum idhu <b>demo data</b> — decision edukka use pannaadhinga.</div>
+        <div class="note">📌 A live mandi feed is not connected yet. Until then these are <b>sample prices</b> — do not use them for selling decisions.</div>
       </article>
     </section>
 
@@ -438,8 +438,8 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
         </article>
         <article class="card">
           <h3>Unga accounts list</h3>
-          <p class="sub" id="ledgerEmpty">Innum entry illa. Mudhal expense / income podunga — illa sample paaka keela button.</p>
-          <p id="sampleRow"><button class="btn ghost-dark small" id="sampleBtn" type="button">Load sample entries (demo)</button></p>
+          <p class="sub" id="ledgerEmpty">No entries yet. Add your first expense or income above, or load the labelled sample entries below.</p>
+          <p id="sampleRow"><button class="btn ghost-dark small" id="sampleBtn" type="button">Load sample entries (labelled SAMPLE)</button></p>
           <div class="table-wrap hidden" id="ledgerWrap">
             <table>
               <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th></th></tr></thead>
@@ -469,7 +469,7 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
 <footer>
       <div><b>© 2026 Tech Career Studio. Product of Tech Career Studio.</b></div>
       <div>Privacy: unga account, accounts ellame <b>indha browser-laye</b> (localStorage) irukum. Server-ku edhuvum pogadhu. Browser data clear panna accounts poirum — mukkiyamana accounts note-la-yum ezhudhi vechukonga.</div>
-      <div>Honest demo note: mandi vilai sample data; uram + payir dates guidance mattum; weather mattum live (Open-Meteo). Payment access exact amount + UTR verify aanadhum mattum unlock aagum.</div>
+      <div>Please note: mandi prices are sample data; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
       <div><a href="../">← Tech Career Studio website-ku thirumba po</a></div>
     </footer>
   </main>
@@ -499,14 +499,16 @@ function setSession(label){ localStorage.setItem("cropwise_session",label); rend
 function renderAuth(){
   var session = localStorage.getItem("cropwise_session");
   var user = getUser();
-  if(session){
+  if(session && session!=="guest"){
+    $("authCard").classList.remove("hidden");
     $("authForms").classList.add("hidden"); $("authDone").classList.remove("hidden");
-    var name = session==="guest" ? "Guest nanba" : (user && user.name ? user.name : session);
-    $("welcomeLine").textContent = "Vanakkam, " + name + "! 👋" + (session==="guest" ? " (Guest demo mode)" : "");
-    $("heroUserLine").textContent = "Vanakkam " + name + " — unga accounts indha browser-la save aagum.";
+    var name = (user && user.name ? user.name : session);
+    $("welcomeLine").textContent = "Welcome, " + name + "! 👋";
+    $("heroUserLine").textContent = "Welcome " + name + " — your entries save in this browser.";
   } else {
+    $("authCard").classList.add("hidden");
     $("authForms").classList.remove("hidden"); $("authDone").classList.add("hidden");
-    $("heroUserLine").textContent = "Login panna unga accounts indha browser-laye save aagum.";
+    $("heroUserLine").textContent = "No account needed: your entries save in this browser. Login is only needed to buy a plan.";
   }
 }
 $("tabLogin").addEventListener("click",function(){ $("loginForm").classList.remove("hidden"); $("signupForm").classList.add("hidden"); });
@@ -524,11 +526,11 @@ $("signupForm").addEventListener("submit",function(e){
 $("loginForm").addEventListener("submit",function(e){
   e.preventDefault();
   var email=$("liEmail").value.trim().toLowerCase(), pass=$("liPass").value, user=getUser();
-  if(!user){ $("loginErr").textContent="Indha browser-la account illa. Mudhala Signup pannunga, illa Guest demo use pannunga."; return; }
+  if(!user){ $("loginErr").textContent="No account found in this browser. Sign up first, or continue without an account."; return; }
   if(user.email!==email || user.passHash!==simpleHash(email+":"+pass)){ $("loginErr").textContent="Email / password sari illa. Thirumba check pannunga."; return; }
   $("loginErr").textContent=""; setSession(email);
 });
-function guest(){ setSession("guest"); showPage("payir"); }
+function guest(){ showPage("payir"); }
 $("guestBtn").addEventListener("click",guest);
 $("guestBtnHero").addEventListener("click",guest);
 $("logoutBtn").addEventListener("click",function(){ localStorage.removeItem("cropwise_session"); renderAuth(); });
@@ -537,8 +539,9 @@ function isRealUser(){ var ses=localStorage.getItem("cropwise_session"); return 
 function requireAccount(msg){
   if(isRealUser()) return true;
   showPage("vayal");
+  $("authCard").classList.remove("hidden");
   $("signupForm").classList.remove("hidden"); $("loginForm").classList.add("hidden");
-  $("signupErr").textContent = msg || "Mudhala account create pannunga / login pannunga — apram dhaan save / plan mudiyum. Guest demo try panna mattum.";
+  $("signupErr").textContent = msg || "Please sign up or log in to buy a plan. Using the tools needs no account.";
   $("authCard").scrollIntoView({behavior:"smooth",block:"start"});
   return false;
 }
@@ -604,7 +607,7 @@ $("cropBtn").addEventListener("click",function(){
     var cls = now>to ? "done" : (now>=from && now<=to ? "now" : "");
     if(!nextStage && now<from) nextStage={name:s[0],from:from};
     if(cls==="now") nextStage={name:s[0]+" (ippo nadakudhu)",from:from};
-    html += '<div class="stage '+cls+'"><b>'+esc(s[0])+'</b>'+(cls==="now"?' <span class="tag demo">← Ippo indha stage</span>':"")
+    html += '<div class="stage '+cls+'"><b>'+esc(s[0])+'</b>'+(cls==="now"?' <span class="tag demo">← Current stage</span>':"")
       + '<div class="dates">'+fmtDate(from)+' → '+fmtDate(to)+' · '+s[1]+' days (approx)</div></div>';
   });
   var pct = Math.max(0,Math.min(100,Math.round(elapsed/total*100)));
@@ -638,7 +641,7 @@ $("fertBtn").addEventListener("click",function(){
     + '<p class="sub" style="margin-top:12px">Accounts: DAP-la irundhu varum N ('+nFromDap.toFixed(1)+' kg) kazhichu, meedhi N-ku urea accounts pannirukkom. Uram-a orey time-la podaama, stage-stage-a pirichu podunga.</p>';
 });
 
-/* ---------- mandi demo prices ---------- */
+/* ---------- sample mandi prices ---------- */
 var MANDI = [
   ["Nel / Paddy","₹2,200","▲ 1.2%","Common variety (sample)"],
   ["Vazhai / Banana","₹1,450","▼ 0.8%","Per quintal (sample)"],
@@ -682,7 +685,7 @@ function renderLedger(){
 $("leDate").value=todayISO();
 $("ledgerForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if(!requireAccount("Accounts save panna account thevai. Guest demo-la data save aagadhu — signup / login pannunga.")) return;
+  /* No account needed to save entries on this device. */
   var amt=parseFloat($("leAmt").value);
   if(!$("leDate").value || !amt || amt<=0){ $("ledgerErr").textContent="Date + correct amount podunga."; return; }
   $("ledgerErr").textContent="";
@@ -691,12 +694,12 @@ $("ledgerForm").addEventListener("submit",function(e){
   saveLedger(list); $("leAmt").value=""; $("leNote").value=""; renderLedger();
 });
 $("sampleBtn").addEventListener("click",function(){
-  if(!requireAccount("Sample accounts save panna kooda account thevai — signup / login pannunga.")) return;
+  /* Sample entries are labelled SAMPLE and can be deleted. */
   var t=todayISO();
   saveLedger([
-    {id:1,date:t,type:"expense",category:"Uram / Fertilizer",amount:2800,note:"SAMPLE entry — 2 mootai urea (demo)"},
-    {id:2,date:t,type:"expense",category:"Kooli / Labour",amount:1500,note:"SAMPLE entry — nadavu kooli (demo)"},
-    {id:3,date:t,type:"income",category:"Aruvadai income / Harvest sale",amount:9500,note:"SAMPLE entry — nel vithadhu (demo)"}
+    {id:1,date:t,type:"expense",category:"Uram / Fertilizer",amount:2800,note:"SAMPLE entry — 2 bags urea"},
+    {id:2,date:t,type:"expense",category:"Kooli / Labour",amount:1500,note:"SAMPLE entry — transplanting labour"},
+    {id:3,date:t,type:"income",category:"Aruvadai income / Harvest sale",amount:9500,note:"SAMPLE entry — paddy sale"}
   ]);
   renderLedger();
 });
@@ -706,7 +709,7 @@ renderLedger();
 var order=null;
 document.querySelectorAll(".buyBtn").forEach(function(b){
   b.addEventListener("click",function(){
-    if(!requireAccount("Plan vaanga account kandippa thevai. Mudhala signup / login pannunga, apram plan select pannunga.")) return;
+    if(!requireAccount("An account is needed to buy a plan. Please sign up or log in, then choose your plan.")) return;
     var base=parseInt(b.dataset.amount,10);
     var paise=11+Math.floor(Math.random()*89); /* 11–99 unique paise */
     var amount=(base+paise/100).toFixed(2);

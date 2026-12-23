@@ -136,7 +136,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <div class="wrap hero">
 <span class="badge">UPI Soundbox · 48 Languages</span>
 <h1>Every payment, <span>announced out loud.</span></h1>
-<p>Enter your shop UPI ID once. Show the QR, customer pays, and PayVoice shouts the amount in your language — English by default, changeable anytime. No costly soundbox device needed.</p>
+<p>Enter your shop UPI ID once. Show the QR, customer pays, and PayVoice shouts the amount in your language — English by default, changeable anytime. No costly soundbox device needed. No login needed — free trial, start now.</p>
+<p style="margin-top:16px"><a class="btn btn-green" href="#soundbox" style="display:inline-block;text-decoration:none">▶ Start free — set up my shop</a> <button class="btn btn-ghost" onclick="testSound()">🔊 Hear a sample announcement</button></p>
 </div>
 
 <div class="wrap grid" id="soundbox">
@@ -283,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 
 <div class="modal hidden" id="authModal"><div class="box">
 <h2 id="authTitle">Welcome to PayVoice</h2>
-<p class="sub">Login to save your shop on this device, or continue as guest — PayVoice is free trial for now.</p>
+<p class="sub">Optional — PayVoice works fully without login, free trial for now. Login only saves your profile on this device.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
 <div id="signupFields" class="hidden">
 <label>Your name</label><input id="authName" placeholder="Full name" autocomplete="name">
@@ -293,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <label>Password</label><input id="authPass" type="password" placeholder="Your password" autocomplete="current-password">
 <div class="err" id="authErr"></div>
 <button class="btn btn-green" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
-<button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeAuth()">Continue as guest</button>
+<button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeAuth()">Continue without login</button>
 <p class="sub" style="margin-top:12px">No OTP. Account is stored only on this device in this web version.</p>
 </div></div>
 
@@ -398,8 +399,8 @@ function syncAmt(){$('dispAmt').textContent=amtVal()?amtVal().toLocaleString('en
 $('amtInput').addEventListener('input',syncAmt);
 function setStatus(t,cls){const s=$('status');s.textContent=t;s.className='status '+(cls||'')}
 function generateQR(){
-  if(!shop.upi||!validUpi(shop.upi)){saveShop();if(!validUpi(shop.upi)){alert('First save your shop name and a valid UPI ID.');return}}
-  const a=amtVal();if(a<=0){alert('Enter the bill amount first.');return}
+  if(!shop.upi||!validUpi(shop.upi)){saveShop();if(!validUpi(shop.upi)){setStatus('Step 1 first: shop name + valid UPI ID','warn');$('upiId').focus();$('upiId').scrollIntoView({behavior:'smooth',block:'center'});return}}
+  const a=amtVal();if(a<=0){setStatus('Enter the bill amount first','warn');$('amtInput').focus();return}
   pendingAmt=a;pendingUpi=upiString(a);
   $('qrImg').src=qrUrl(pendingUpi,340);
   $('qrShop').textContent=shop.name;$('qrAmt').textContent=fmt(a);
@@ -432,9 +433,9 @@ function announce(amount){
 }
 function testSound(){announce(amtVal()||250)}
 function confirmReceived(){
-  if(!pendingAmt){alert('Generate a payment QR first.');return}
+  if(!pendingAmt){setStatus('Show a payment QR first, then tap after payment','warn');return}
   const utr=$('utrInput').value.trim();
-  if(utr&&!/^\d{12}$/.test(utr)){alert('UTR must be 12 digits, or leave it empty.');return}
+  if(utr&&!/^\d{12}$/.test(utr)){setStatus('UTR must be 12 digits, or leave it empty','warn');$('utrInput').focus();return}
   const entry={amt:pendingAmt,lang:langObj()[1],utr,time:new Date().toISOString()};
   history.unshift(entry);store.set('history',history);renderHistory();
   setStatus('Received '+fmt(pendingAmt)+' ✓','ok');

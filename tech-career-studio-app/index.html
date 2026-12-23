@@ -113,7 +113,7 @@ html,body{overflow-x:hidden}img,svg{max-width:100%}
 <header><div class="brand"><div class="logo">TCS</div><div><b>Tech Career Studio</b><br><small>Salem · Online + Offline</small></div></div><button class="pill" id="roleBtn" onclick="cycleRole()">Student</button></header>
 
 <section id="home" class="view on">
-<div class="hero"><div class="eyebrow">Learn · Build · Launch</div><h1>Your career,<br><em>royally built.</em></h1><p class="muted">Courses, batches, attendance, projects, internships, jobs and certificates — ellame ore edathula.</p><div class="row"><button class="btn" onclick="go('learn')">Explore courses</button><button class="btn btn2" onclick="go('admission')">Admission</button></div></div>
+<div class="hero"><div class="eyebrow">Learn · Build · Launch</div><h1>Your career,<br><em>royally built.</em></h1><p class="muted">Courses, batches, attendance, projects, internships, jobs and certificates — ellame ore edathula.</p><div class="row"><button class="btn" onclick="go('learn')">▶ Explore courses — first lesson FREE</button><button class="btn btn2" onclick="go('admission')">Admission enquiry</button></div><p class="muted small" style="margin-top:10px"><strong>Login thevai illa</strong> — courses ippove paakalam. Login/signup optional, course buy / certificate-kku mattum. Fees course paathu personally discuss pannuvom — no fixed price list.</p></div>
 
 <!-- ===== Login / Signup (tcs) ===== -->
 <div id="tcsAuth" style="background:linear-gradient(150deg,#2b0f1c,#5b1a33);color:#fff7e6;border-radius:120px 120px 24px 24px;padding:20px;margin:16px 0;border:2px solid #f2c66d">
@@ -124,7 +124,6 @@ html,body{overflow-x:hidden}img,svg{max-width:100%}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
 <button type="button" data-atab="login" style="padding:9px 16px;border-radius:99px;border:2px solid #f2c66d;background:#f2c66d;color:#2b0f1c;font-weight:900;cursor:pointer">Login</button>
 <button type="button" data-atab="signup" style="padding:9px 16px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff7e6;font-weight:900;cursor:pointer">Signup</button>
-<button type="button" id="tcsGuest" style="padding:9px 16px;border-radius:99px;border:2px dashed #f2c66d;background:transparent;color:#fff7e6;font-weight:900;cursor:pointer">Guest / Demo →</button>
 </div>
 <form data-aform="login">
 <label style="display:block;font-weight:800;margin:8px 0 4px">Email / Phone<input name="id" type="text" inputmode="email" autocomplete="username" required placeholder="you@example.com illa 9876543210" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
@@ -159,8 +158,8 @@ function draw(){
  var s=session(),st=$(APP+"AuthStatus");
  if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+escA(s.name)+"</b> · "+escA(s.email)+" · "+escA(s.phone)+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff7e6;font-weight:900;cursor:pointer">Logout</button>';
   $(APP+"AuthForms").style.display="none";
-  $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Guest/demo continue pannalam.")};
- }else{st.innerHTML=s&&s.guest?'🧪 Guest / Demo mode — signup panna payment + certificate unga email-ku tied aagum. <button type="button" id="'+APP+'GuestClear" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff7e6;font-weight:900;cursor:pointer">Exit guest</button>':"Login / Signup pannunga — payment, access code, certificate unga registered email-ku dhaan pogum.";
+  $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Account illaamaye app use pannalam.")};
+ }else{st.innerHTML=s&&s.guest?'Account optional — signup panna payment + certificate unga email-ku tied aagum. <button type="button" id="'+APP+'GuestClear" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff7e6;font-weight:900;cursor:pointer">Exit guest</button>':"Login / Signup pannunga — payment, access code, certificate unga registered email-ku dhaan pogum.";
   $(APP+"AuthForms").style.display="";
   var gc=$(APP+"GuestClear");if(gc)gc.onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Guest mode exit. Login / signup pannunga.")};}
 }
@@ -169,7 +168,7 @@ root.querySelectorAll("[data-atab]").forEach(function(b){b.onclick=function(){
  root.querySelectorAll("[data-aform]").forEach(function(f){f.style.display=f.getAttribute("data-aform")===b.getAttribute("data-atab")?"":"none"});
  root.querySelectorAll("[data-atab]").forEach(function(x){x.style.background="transparent";x.style.color="#fff7e6"});
  b.style.background="#f2c66d";b.style.color="#2b0f1c";}});
-$(APP+"Guest").onclick=function(){setSession({guest:true,name:"Guest"});msg("🧪 Guest/demo entry — ellame try pannalam.")};
+var _gb=$(APP+"Guest");if(_gb)_gb.onclick=function(){setSession({guest:true,name:"Guest"});msg("Account illaamaye ellame try pannalam.")};
 root.querySelector('[data-aform="login"]').onsubmit=async function(e){e.preventDefault();
  var f=new FormData(e.target),id=String(f.get("id")).trim().toLowerCase(),pw=String(f.get("pw"));
  var u=users().find(function(x){return x.email===id||x.phone===normPhone(id)});
@@ -191,7 +190,7 @@ draw();
 </script>
 
 <div class="grid3"><div class="card stat"><b>24</b><br><small>Courses</small></div><div class="card stat"><b>2</b><br><small>Modes</small></div><div class="card stat"><b>9–8</b><br><small>Open daily</small></div></div>
-<div class="card"><div class="row between"><div><small class="muted">Demo student progress</small><h3 id="dashName">Welcome da 👋</h3></div><span class="tag" id="dashCourse">Generative AI</span></div><div class="progress"><i id="progBar" style="width:68%"></i></div><p class="muted small"><span id="progText">68</span>% completed · Attendance <b id="attText">92%</b> · Next class today 6:00 PM</p></div>
+<div class="card"><div class="row between"><div><small class="muted">SAMPLE student progress — unga real progress illa</small><h3 id="dashName">Welcome da 👋</h3></div><span class="tag" id="dashCourse">Generative AI</span></div><div class="progress"><i id="progBar" style="width:68%"></i></div><p class="muted small"><span id="progText">68</span>% completed (sample) · Attendance (sample) <b id="attText">92%</b> · Next class today 6:00 PM</p></div>
 <h2>Quick actions</h2><div class="grid" id="quick"></div>
 <h2>Notices</h2><div id="notices"></div>
 </section>
@@ -447,7 +446,7 @@ function renderAnalytics(){renderCertAccess();let rows=[['Courses',24,24],['Enqu
 function addNotice(){if(S.role==='Student')return toast('Admin/Demo mode-la publish pannu');let n=$('newNotice').value.trim();if(!n)return;S.notices.unshift(n);save();renderNotices();$('newNotice').value='';toast('Notice published locally')}
 function submitEnquiry(){let e={name:$('enqName').value.trim(),phone:$('enqPhone').value.trim(),course:$('enqCourse').value,mode:$('enqMode').value,msg:$('enqMsg').value.trim(),at:new Date().toISOString()};e.phone=e.phone.replace(/\D/g,'');if(e.phone.length===12&&e.phone.startsWith('91'))e.phone=e.phone.slice(2);if(e.name.length<2||!/^[6-9][0-9]{9}$/.test(e.phone))return toast('Name + correct 10-digit mobile number enter pannu da');S.enquiries.unshift(e);save();renderAnalytics();let text=`Hi Tech Career Studio, naan ${e.name}. Enakku ${e.course} (${e.mode}) details venum. ${e.msg}`;open('https://wa.me/919047070597?text='+encodeURIComponent(text),'_blank');toast('Enquiry saved')}
 function addMsg(t,me){let d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=t;$('chatBox').appendChild(d);$('chatBox').scrollTop=99999}
-function botReply(q){q=q.toLowerCase();if(q.includes('utr')||q.includes('access code')||q.includes('payment')||q.includes('qr'))return 'Recorded course Buy click panna exact unique amount QR varum da. 9047070597@fam-ku pay panni, UTR submit panni, Email order record anuppu. Verify aana access code registered email-ku varum; Learn page Access code box-la paste pannu.';if(q.includes('login')||q.includes('signup')||q.includes('guest'))return 'Home page-la Royal Student Login irukku da. Email/phone + password login, illa Guest/Demo entry. Payment + certificate-ku registered email dhaan use aagum.';if(q.includes('recorded')||q.includes('free preview'))return 'Learn page-la 10 recorded courses irukku da. First lesson free preview, meedhi lessons unlock panna payment verify aaganum. Watch in app only — download illa.';if(q.includes('fee')||q.includes('evlo'))return 'Fees course + unga need base panni personally discuss pannuvom da. Fixed price list illa. WhatsApp 9047070597.';if(q.includes('certificate'))return 'Course/internship complete panna certificate kidaikum da. Certify tab-la request panna, CEO/Admin Rishi access kudutha dhaan download + verify panna mudiyum.';if(q.includes('online')||q.includes('offline'))return 'Rendum irukku da — online anywhere, offline Salem centre. Centre 9 AM–8 PM open.';if(q.includes('placement')||q.includes('job'))return 'Resume, mock interview, referral guidance, roadmap ellame support pannuvom. Fake job guarantee solla maatom da.';if(q.includes('course'))return '24 courses irukku da — Python, Java, GenAI, Data Science, Full Stack innum neraya. Learn tab-la paaru.';if(q.includes('address')||q.includes('salem'))return '207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem 636304.';return 'Puriyudhu da. Course, fees, certificate, online class, placement — edhu venum-nu kelu. Direct help-ku WhatsApp 9047070597.'}
+function botReply(q){q=q.toLowerCase();if(q.includes('utr')||q.includes('access code')||q.includes('payment')||q.includes('qr'))return 'Recorded course Buy click panna exact unique amount QR varum da. 9047070597@fam-ku pay panni, UTR submit panni, Email order record anuppu. Verify aana access code registered email-ku varum; Learn page Access code box-la paste pannu.';if(q.includes('login')||q.includes('signup')||q.includes('guest'))return 'Login thevai illa da — courses ippove paakalam. Header-la Account (optional) irukku; payment + certificate-ku mattum login/signup, registered email dhaan use aagum.';if(q.includes('recorded')||q.includes('free preview'))return 'Learn page-la 10 recorded courses irukku da. First lesson free preview, meedhi lessons unlock panna payment verify aaganum. Watch in app only — download illa.';if(q.includes('fee')||q.includes('evlo'))return 'Fees course + unga need base panni personally discuss pannuvom da. Fixed price list illa. WhatsApp 9047070597.';if(q.includes('certificate'))return 'Course/internship complete panna certificate kidaikum da. Certify tab-la request panna, CEO/Admin Rishi access kudutha dhaan download + verify panna mudiyum.';if(q.includes('online')||q.includes('offline'))return 'Rendum irukku da — online anywhere, offline Salem centre. Centre 9 AM–8 PM open.';if(q.includes('placement')||q.includes('job'))return 'Resume, mock interview, referral guidance, roadmap ellame support pannuvom. Fake job guarantee solla maatom da.';if(q.includes('course'))return '24 courses irukku da — Python, Java, GenAI, Data Science, Full Stack innum neraya. Learn tab-la paaru.';if(q.includes('address')||q.includes('salem'))return '207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem 636304.';return 'Puriyudhu da. Course, fees, certificate, online class, placement — edhu venum-nu kelu. Direct help-ku WhatsApp 9047070597.'}
 function sendChat(){let v=$('chatIn').value.trim();if(!v)return;addMsg(v,1);$('chatIn').value='';setTimeout(()=>addMsg(botReply(v)),350)}function quickChat(v){$('chatIn').value=v;sendChat()}
 
 /* ===== Recorded courses by Muse (curriculum + AI presenter demo player) ===== */
@@ -538,7 +537,7 @@ function aiSpeak(t){try{if('speechSynthesis' in window){speechSynthesis.cancel()
 function aiReply(q){
  const t=q.toLowerCase();let ans,view=null;
  if(/utr|access code|payment|pay pann|qr/.test(t)){ans='Recorded course Buy click panna exact unique amount QR varum da. 9047070597@fam-ku pay panni UTR submit pannu, Email order record anuppu. Verify aana access code registered email-ku varum — Learn page Access code box-la paste pannu.';view='learn'}
- else if(/login|signup|guest|account/.test(t)){ans='Home page Royal Student Login-la email/phone + password use pannu da, illa Guest/Demo entry irukku. Payment + certificate registered email-ku dhaan tied.';view='home'}
+ else if(/login|signup|guest|account/.test(t)){ans='Home page Royal Student Login-la email/phone + password use pannu da, account illaamaye courses paakalam. Payment + certificate registered email-ku dhaan tied.';view='home'}
  else if(/recorded|free preview|tamil|hindi|language/.test(t)){ans='10 recorded courses Learn page-la irukku da. First lesson free, English default, Tamil/Hindi player-laye switch pannalam. Watch in app only — download option illa.';view='learn'}
  else if(/certificat|saanridhazh|download/.test(t)){ans='Certificate page open panniten da. Name + course select panni request pannu da. CEO/Admin Rishi access kudutha dhaan download + verify open aagum.';view='certify'}
  else if(/fee|fees|evlo|price|cost/.test(t)){ans='Fees course + mode poruthu personal-aa discuss pannuvom da. Fees receipt section open panniten; exact fees-ku WhatsApp pannu.';view='learn'}
@@ -557,4 +556,14 @@ function aiSend(){const i=document.getElementById('aiIn');const q=i.value.trim()
 function aiVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){aiAdd('Indha browser-la voice support illa da, type pannu.','ai');return}const r=new SR();r.lang='en-IN';r.interimResults=false;aiAdd('Kelkuren da… pesu 🎙️','ai');r.onresult=e=>{const q=e.results[0][0].transcript;aiAsk(q)};r.onerror=()=>aiAdd('Voice puriyala da, marupadiyum try pannu illa type pannu.','ai');r.start()}
 /* TCS ROYAL v4 gallery — CEO prominent + full team */(function(){const h=document.querySelector('.hero');if(!h||typeof TEAM==='undefined')return;const ceo=TEAM[0],rest=TEAM.slice(1);const d=document.createElement('div');d.className='royalGallery';d.innerHTML=`<figure class="ceoFig"><img src="${ceo[2]}" alt="${ceo[0]}"><figcaption>👑 ${ceo[0]}<br><small>Founder & CEO</small></figcaption></figure><div class="teamRow">`+rest.map(t=>`<figure><img src="${t[2]}" alt="${t[0]}"><figcaption>${t[0]}</figcaption></figure>`).join('')+'</div>';h.appendChild(d)})();
 </script><script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script><footer style="text-align:center;padding:18px 16px 110px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b08d3e">© 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
+<script>
+/* No login wall: app opens usable; account optional (buy/save only), from header. */
+(function(){var root=document.getElementById("tcsAuth");if(!root)return;root.style.display="none";
+var host=document.querySelector("header");if(!host)return;
+var b=document.createElement("button");b.type="button";b.textContent="👤 Account (optional)";
+b.title="Login/signup — buy/save panna mattum thevai. App account illaamaye use pannalam.";
+b.style.cssText="padding:8px 14px;border-radius:99px;border:2px solid currentColor;background:transparent;font-weight:900;cursor:pointer;font:inherit;font-size:.85rem";
+b.onclick=function(){var open=root.style.display==="none";root.style.display=open?"":"none";if(open)root.scrollIntoView({behavior:"smooth",block:"start"})};
+host.appendChild(b);})();
+</script>
 </body></html>

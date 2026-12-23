@@ -160,7 +160,7 @@ footer a{color:#6ee7b7;font-weight:800}
       <button data-nav="pricing">Pricing</button>
     </nav>
     <div class="user-chip">
-      <span class="chip" id="userChip">Guest mode</span>
+      <span class="chip" id="userChip">No account needed</span>
       <button class="btn small secondary" id="authToggleBtn" type="button">Login / Signup</button>
       <button class="btn small danger hidden" id="logoutBtn" type="button">Logout</button>
     </div>
@@ -173,19 +173,19 @@ footer a{color:#6ee7b7;font-weight:800}
   <section class="view active" id="view-home">
     <div class="hero">
       <div class="hero-card">
-        <span class="eyebrow">Small clinic-ku smart admin</span>
+        <span class="eyebrow">Smart admin for small clinics · No account needed</span>
         <h2>Token queue, appointments, billing — all in one place.</h2>
-        <p>Reception velai easy aagum: patient token, doctor appointment, bill print, WhatsApp reminder. Data unga browser-laye safe-aa irukkum.</p>
+        <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Start now without an account — your data is saved in this browser.</p>
         <div class="hero-actions">
           <button class="btn" type="button" data-goto="queue">+ New Token</button>
           <button class="btn secondary" type="button" data-goto="appts">Book Appointment</button>
-          <button class="btn secondary" type="button" data-goto="pricing">See Plans — ₹10 Trial</button>
+          <button class="btn secondary" type="button" id="setupHeroBtn">⚙️ Set up my clinic (2 min)</button>
         </div>
       </div>
       <div class="now-card" aria-live="polite">
-        <small>Now Serving • Ippo Koopiduradhu</small>
+        <small>Now Serving</small>
         <div class="now-token" id="nowToken">—</div>
-        <p id="nowName">No patient called yet. Queue-la “Call Next” press pannunga.</p>
+        <p id="nowName">No patient called yet. Add a token, then tap “Call Next”.</p>
         <div class="actions" style="justify-content:center">
           <button class="btn" type="button" id="callNextHero">📣 Call Next</button>
         </div>
@@ -193,16 +193,33 @@ footer a{color:#6ee7b7;font-weight:800}
     </div>
 
     <div class="stats" aria-label="Today summary">
-      <div class="stat"><b id="statTokens">0</b><span>Tokens Today</span><em>Innaikku tokens</em></div>
-      <div class="stat"><b id="statWaiting">0</b><span>Waiting Now</span><em>Queue-la wait pandranga</em></div>
-      <div class="stat"><b id="statAppts">0</b><span>Appointments Today</span><em>Innaikku appointments</em></div>
-      <div class="stat"><b id="statBilled">₹0</b><span>Billed Today</span><em>Innaikku bill total</em></div>
+      <div class="stat"><b id="statTokens">0</b><span>Tokens Today</span><em>Given today</em></div>
+      <div class="stat"><b id="statWaiting">0</b><span>Waiting Now</span><em>In the queue</em></div>
+      <div class="stat"><b id="statAppts">0</b><span>Appointments Today</span><em>Booked for today</em></div>
+      <div class="stat"><b id="statBilled">₹0</b><span>Billed Today</span><em>Billed today</em></div>
     </div>
     <p class="muted">Day summary is computed live from your real data saved in this browser — no fake numbers.</p>
 
+    <div class="card" id="setupCard" style="margin-top:18px">
+      <div class="section-head"><div><h2>⚙️ Set up my clinic — under 2 minutes</h2><p>Add your doctor, main service and fee once. TokenCare saves them in this browser and uses them for appointments and bills. No account needed.</p></div></div>
+      <div class="form-row">
+        <div><label for="setupClinic">Clinic name</label><input id="setupClinic" placeholder="e.g. Priya Clinic, Salem"></div>
+        <div><label for="setupDoctor">Doctor name *</label><input id="setupDoctor" placeholder="e.g. Dr. Priya"></div>
+      </div>
+      <div class="form-row">
+        <div><label for="setupService">Main service</label><input id="setupService" placeholder="e.g. General consultation"></div>
+        <div><label for="setupFee">Consultation fee (₹) *</label><input id="setupFee" type="number" min="0" step="1" placeholder="e.g. 300"></div>
+      </div>
+      <div class="actions"><button class="btn" type="button" id="saveSetupBtn">Save my clinic setup ✓</button>
+      <button class="btn secondary" type="button" data-goto="queue">+ Add first patient token</button></div>
+      <p class="muted" id="setupStatus" style="margin-top:8px"></p>
+    </div>
+    <div class="note warn hidden" id="sampleBanner" style="margin-top:14px"><b>DEMO — sample data is showing.</b> Every sample patient is labelled “(Sample)” and is not a real patient.
+      <div class="actions" style="margin-top:8px"><button class="btn" type="button" id="clearDemoBtn">Clear demo, start my own →</button></div></div>
+
     <!-- AUTH -->
-    <div class="card" id="authCard" style="margin-top:18px">
-      <div class="section-head"><div><h2>Clinic Login / Signup</h2><p><b>Account required to save data &amp; buy a plan.</b> Email + password signup/login (no OTP) — data persistence-kum plan purchase-kum account kandippa venum. Guest demo is try-only: guest data is <b>not saved</b> and disappears on refresh. Account stays local-only in this browser (password saved only as a simple hash, never plain text).</p></div></div>
+    <div class="card hidden" id="authCard" style="margin-top:18px">
+      <div class="section-head"><div><h2>Optional account</h2><p>You do <b>not</b> need an account to use TokenCare or save data on this device. Create one only to buy a plan. Email + password, no OTP; the account stays in this browser.</p></div></div>
       <div class="tabs">
         <button type="button" id="tabSignup" class="active">Sign Up</button>
         <button type="button" id="tabLogin">Login</button>
@@ -217,8 +234,8 @@ footer a{color:#6ee7b7;font-weight:800}
           <div><label for="suPass">Password * (min 6 characters)</label><input id="suPass" type="password" required minlength="6" placeholder="••••••••" autocomplete="new-password"></div>
         </div>
         <div class="actions"><button class="btn" type="submit">Create Local Account</button>
-        <button class="btn soft" type="button" id="guestBtn1">👀 Try Guest Demo</button></div>
-        <div class="note"><b>Account illama data save aagaadhu, plan-um vaanga mudiyaadhu.</b> Local-only demo account: indha browser-la mattum dhaan save aagum. Vera device-la login / cloud sync indha demo-la illa — adhu paid-plan setup-la discuss panna vendiya step. Guest demo = try panna mattum, data persist aagaadhu.</div>
+        <button class="btn soft" type="button" id="guestBtn1">Continue without account</button></div>
+        <div class="note">Your clinic data saves in this browser with or without an account. It does not sync to another device yet.</div>
       </form>
       <form id="loginForm" class="hidden">
         <div class="form-row">
@@ -226,21 +243,21 @@ footer a{color:#6ee7b7;font-weight:800}
           <div><label for="liPass">Password *</label><input id="liPass" type="password" required placeholder="••••••••" autocomplete="current-password"></div>
         </div>
         <div class="actions"><button class="btn" type="submit">Login</button>
-        <button class="btn soft" type="button" id="guestBtn2">👀 Try Guest Demo</button></div>
+        <button class="btn soft" type="button" id="guestBtn2">Continue without account</button></div>
       </form>
     </div>
 
     <div class="grid3" style="margin-top:18px">
-      <div class="card"><h3>🎟️ Token Queue</h3><p class="muted" style="margin-top:8px">Patient vandha udane token kudunga. Call Next, waiting list, done — reception confusion illa.</p><div class="actions"><button class="btn small soft" data-goto="queue" type="button">Open Queue →</button></div></div>
-      <div class="card"><h3>📅 Appointments + WhatsApp</h3><p class="muted" style="margin-top:8px">Date, time, doctor fix panni, Tanglish WhatsApp reminder link one click-la ready.</p><div class="actions"><button class="btn small soft" data-goto="appts" type="button">Open Appointments →</button></div></div>
-      <div class="card"><h3>🧾 Billing & Print</h3><p class="muted" style="margin-top:8px">Consultation fee + items, GST toggle, neat bill print. Amount clear-aa theriyum.</p><div class="actions"><button class="btn small soft" data-goto="bill" type="button">Open Billing →</button></div></div>
+      <div class="card"><h3>🎟️ Token Queue</h3><p class="muted" style="margin-top:8px">Give a token as soon as a patient arrives. Call Next, waiting list and Done — no reception confusion.</p><div class="actions"><button class="btn small soft" data-goto="queue" type="button">Open Queue →</button></div></div>
+      <div class="card"><h3>📅 Appointments + WhatsApp</h3><p class="muted" style="margin-top:8px">Fix the date, time and doctor, then send a WhatsApp reminder in one tap.</p><div class="actions"><button class="btn small soft" data-goto="appts" type="button">Open Appointments →</button></div></div>
+      <div class="card"><h3>🧾 Billing & Print</h3><p class="muted" style="margin-top:8px">Consultation fee plus items, optional GST, and a neat printed bill.</p><div class="actions"><button class="btn small soft" data-goto="bill" type="button">Open Billing →</button></div></div>
     </div>
 
     <div class="card" style="margin-top:18px">
-      <h3>Try it with sample data</h3>
-      <p class="muted" style="margin-top:6px">App empty-aa dhaan start aagum — no fake patients. Venumna clearly-labelled sample demo data load panni test pannunga, apram delete pannidalaam.</p>
+      <h3>See it with sample data (DEMO)</h3>
+      <p class="muted" style="margin-top:6px">TokenCare starts empty — no fake patients. Load clearly labelled sample data to see how it works, then clear it in one tap and start your own.</p>
       <div class="actions">
-        <button class="btn secondary" type="button" id="loadSampleBtn">Load sample demo data</button>
+        <button class="btn secondary" type="button" id="loadSampleBtn">Load sample data (DEMO)</button>
         <button class="btn danger" type="button" id="clearAllBtn">Clear all my local data</button>
       </div>
     </div>
@@ -367,7 +384,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
   <!-- PRICING -->
   <section class="view" id="view-pricing">
-    <div class="section-head"><div><h2>Pricing — 4 Plans, Simple &amp; Honest</h2><p>₹10 Trial-la start pannunga, clinic grow aaga plan upgrade pannunga. <b>Account signup/login required to save data &amp; buy any plan</b> — guest demo try-only, data persist aagaadhu. Exact unique-paise amount (e.g. ₹999.xx) dhaan payment identify pannum.</p></div></div>
+    <div class="section-head"><div><h2>Pricing — 4 Plans, Simple &amp; Honest</h2><p>Start with the ₹10 trial and upgrade as your clinic grows. An account is needed only to buy a plan — using TokenCare and saving data on this device needs no account. The exact unique-paise amount (e.g. ₹999.xx) identifies your payment.</p></div></div>
     <div class="price-grid">
       <div class="price-card">
         <span class="chip">🧪 Trial</span>
@@ -379,7 +396,7 @@ footer a{color:#6ee7b7;font-weight:800}
           <li>Patient register &amp; search</li>
           <li>Billing + GST toggle + print</li>
           <li>Day summary stats</li>
-          <li>1 clinic, local-only demo data</li>
+          <li>1 clinic, data saved on this device</li>
         </ul>
         <button class="btn secondary plan-btn" type="button" data-plan="TokenCare Trial 1-Day" data-amount="10">Start Trial ₹10.xx</button>
       </div>
@@ -426,11 +443,11 @@ footer a{color:#6ee7b7;font-weight:800}
         <button class="btn secondary plan-btn" type="button" data-plan="TokenCare Pro" data-amount="1999">Choose Pro ₹1,999.xx</button>
       </div>
     </div>
-    <div class="note" style="margin-top:16px">Honest limits: Indha version local-only demo — data indha browser-laye save aagum (account login panna mattum persist aagum), cloud sync / multi-device login innum illa. *Pro-la adhu oru pilot discussion dhaan, ippo live feature illa. Medical advice / diagnosis endha plan-layum illa — admin tool mattum.</div>
+    <div class="note" style="margin-top:16px">Honest limits: your data is saved in this browser only; cloud sync and multi-device login are not available yet. No plan includes medical advice or diagnosis — this is an admin tool only.</div>
 
     <div class="card hidden" id="checkoutCard" style="margin-top:20px">
       <h3>💳 FamPay UPI Checkout</h3>
-      <div class="note warn hidden" id="checkoutAuthWarn" style="margin-top:10px"><b>Account required:</b> Plan vaanga first signup/login pannunga — guest demo-la payment verification submit panna mudiyaadhu. <button class="btn small" type="button" id="checkoutLoginBtn">Signup / Login</button></div>
+      <div class="note warn hidden" id="checkoutAuthWarn" style="margin-top:10px"><b>Account required to buy:</b> please sign up or log in first so your payment can be verified. <button class="btn small" type="button" id="checkoutLoginBtn">Signup / Login</button></div>
       <p class="muted" style="margin-top:6px">Exact amount pay pannunga — paise-la irukkura unique number dhaan unga payment-ai identify pannum. Screenshot vachu unlock aagaadhu.</p>
       <div class="grid2" style="margin-top:16px">
         <div class="qr-box">
@@ -458,7 +475,7 @@ footer a{color:#6ee7b7;font-weight:800}
         </form>
       </div>
     </div>
-    <div class="note warn" style="margin-top:18px">⚠️ Honest note: This is a working client-side demo. Paid access is activated manually after payment verification — no fake instant unlock.</div>
+    <div class="note warn" style="margin-top:18px">Paid access is activated after payment verification — there is no instant unlock before verification.</div>
   </section>
 
   <div class="note warn" style="margin:26px 0 6px">
@@ -509,8 +526,8 @@ var $=function(id){return document.getElementById(id)};
 function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
 function isRealUser(){return !!(typeof session!=="undefined"&&session&&!session.guest&&session.email)}
-function persistData(key,val){if(isRealUser()){save(key,val)}else{/* guest demo: try-only, data NOT persisted */}}
-function requireAccountForPlan(){if(isRealUser())return true;toast("Account required daa — plan vaanga first signup/login pannunga");showView("home");$("authCard").classList.remove("hidden");$("authCard").scrollIntoView({behavior:"smooth"});return false}
+function persistData(key,val){save(key,val)} /* No account needed: data persists in this browser. */
+function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");$("authCard").classList.remove("hidden");$("authCard").scrollIntoView({behavior:"smooth"});return false}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function todayStr(d){d=d||new Date();var m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -541,13 +558,13 @@ document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener(
 
 /* Auth */
 function renderSession(){
-  if(session&&session.name){$("userChip").textContent="👋 "+session.name+(session.guest?" (Guest Demo)":"");$("logoutBtn").classList.remove("hidden");$("authToggleBtn").classList.add("hidden")}
-  else{$("userChip").textContent="Guest — account required to save";$("logoutBtn").classList.add("hidden");$("authToggleBtn").classList.remove("hidden")}
+  if(session&&session.name&&!session.guest){$("userChip").textContent="👋 "+session.name;$("logoutBtn").classList.remove("hidden");$("authToggleBtn").classList.add("hidden")}
+  else{$("userChip").textContent="No account needed";$("logoutBtn").classList.add("hidden");$("authToggleBtn").classList.remove("hidden")}
 }
 $("authToggleBtn").addEventListener("click",function(){showView("home");$("authCard").classList.toggle("hidden")});
 $("tabSignup").addEventListener("click",function(){$("tabSignup").classList.add("active");$("tabLogin").classList.remove("active");$("signupForm").classList.remove("hidden");$("loginForm").classList.add("hidden")});
 $("tabLogin").addEventListener("click",function(){$("tabLogin").classList.add("active");$("tabSignup").classList.remove("active");$("loginForm").classList.remove("hidden");$("signupForm").classList.add("hidden")});
-function guestLogin(){session={name:"Guest",guest:true};save("tokencare_session",session);$("authCard").classList.add("hidden");renderSession();toast("Guest demo: try panna mattum — data save aagaadhu, account create panna dhaan persist aagum")}
+function guestLogin(){$("authCard").classList.add("hidden");renderSession();toast("No account needed — your data saves in this browser")}
 $("guestBtn1").addEventListener("click",guestLogin);
 $("guestBtn2").addEventListener("click",guestLogin);
 $("signupForm").addEventListener("submit",function(e){
@@ -578,7 +595,7 @@ function todaysTokens(){var t=todayStr();return tokens.filter(function(x){return
 function renderQueue(){
   var list=todaysTokens().slice().sort(function(a,b){return a.token-b.token});
   var box=$("queueList");
-  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🎟️</span><b>Innaikku tokens illa</b><br>First patient vandha token kudunga.</div>'}
+  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🎟️</span><b>No tokens yet today</b><br>Add your first patient above to give a token.</div>'}
   else{
     box.innerHTML=list.map(function(t){
       var pill=t.status==="waiting"?'<span class="pill wait">Waiting</span>':t.status==="called"?'<span class="pill called">Called</span>':'<span class="pill done">Done</span>';
@@ -589,7 +606,7 @@ function renderQueue(){
   }
   var called=list.filter(function(t){return t.status==="called"}).sort(function(a,b){return b.calledAt-a.calledAt})[0];
   $("nowToken").textContent=called?called.token:"—";
-  $("nowName").textContent=called?called.name+" — please come in / ulla vaanga 🙏":"No patient called yet. Queue-la “Call Next” press pannunga.";
+  $("nowName").textContent=called?called.name+" — please come in 🙏":"No patient called yet. Add a token, then tap “Call Next”.";
   box.querySelectorAll("[data-done]").forEach(function(b){b.addEventListener("click",function(){
     tokens=tokens.map(function(t){if(t.id===b.getAttribute("data-done"))t.status="done";return t});
     persistData("tokencare_tokens",tokens);renderAll();toast("Patient done ✅ Next patient ready");
@@ -774,11 +791,11 @@ function renderStats(){
 
 /* Sample data + clear */
 $("loadSampleBtn").addEventListener("click",function(){
-  if(!confirm("Sample DEMO data load pannalama? Ellame '(Sample)' nu label aayirukkum."))return;
+  if(!confirm("Load DEMO sample data? Every sample patient is labelled (Sample) and can be cleared in one tap."))return;
   var t=todayStr();
   patients.push(
-    {id:uid(),name:"(Sample) Kumar",phone:"9876543210",age:"42",gender:"Male",notes:"Sample demo patient — delete anytime",created:Date.now()},
-    {id:uid(),name:"(Sample) Anitha",phone:"9876543211",age:"31",gender:"Female",notes:"Sample demo patient — delete anytime",created:Date.now()}
+    {id:uid(),name:"(Sample) Kumar",phone:"9876543210",age:"42",gender:"Male",notes:"Sample patient — clear demo anytime",created:Date.now()},
+    {id:uid(),name:"(Sample) Anitha",phone:"9876543211",age:"31",gender:"Female",notes:"Sample patient — clear demo anytime",created:Date.now()}
   );
   var max=todaysTokens().reduce(function(m,x){return Math.max(m,x.token)},0);
   tokens.push(
@@ -787,11 +804,11 @@ $("loadSampleBtn").addEventListener("click",function(){
   );
   appts.push({id:uid(),patient:"(Sample) Anitha",phone:"9876543211",doctor:"(Sample) Dr. Priya",date:t,time:"18:30",reason:"Sample follow-up",created:Date.now()});
   persistData("tokencare_patients",patients);persistData("tokencare_tokens",tokens);persistData("tokencare_appts",appts);
-  renderAll();toast("Sample demo data loaded — '(Sample)' label-oda ✅");
+  renderAll();toast("DEMO sample data loaded — labelled (Sample). Clear it anytime.");
 });
 $("clearAllBtn").addEventListener("click",function(){
   if(!confirm("Ellaa local TokenCare data-vum delete pannalama? Idhu undo panna mudiyaadhu."))return;
-  ["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_users","tokencare_session"].forEach(function(k){localStorage.removeItem(k)});
+  ["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_users","tokencare_session","tokencare_setup"].forEach(function(k){localStorage.removeItem(k)});
   tokens=[];appts=[];patients=[];bills=[];billItems=[];session=null;
   renderSession();renderAll();toast("All local data cleared 🧹");
 });
@@ -845,10 +862,24 @@ $("verifyForm").addEventListener("submit",function(e){
 });
 
 /* Init */
-function renderAll(){renderQueue();renderAppts();renderPatients();renderBill();renderStats()}
+function hasSample(){var s=function(x){return /\(Sample\)|Sample:/.test(JSON.stringify(x))};return tokens.some(s)||appts.some(s)||patients.some(s)}
+function renderAll(){renderQueue();renderAppts();renderPatients();renderBill();renderStats();$("sampleBanner").classList.toggle("hidden",!hasSample())}
+/* Clinic setup: doctor/service/fee, saved in this browser, replaces sample defaults */
+function applySetup(){var st=load("tokencare_setup",null);if(!st)return;$("setupClinic").value=st.clinic||"";$("setupDoctor").value=st.doctor||"";$("setupService").value=st.service||"";$("setupFee").value=st.fee||"";
+ if(st.doctor)$("aDoctor").value=st.doctor;if(st.clinic)$("waClinic").value=st.clinic;if(st.fee)$("bFee").value=st.fee;
+ $("setupStatus").textContent="Saved ✓ "+[st.clinic,st.doctor,st.service,st.fee?("₹"+st.fee):""].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";renderBill()}
+$("saveSetupBtn").addEventListener("click",function(){var st={clinic:$("setupClinic").value.trim(),doctor:$("setupDoctor").value.trim(),service:$("setupService").value.trim(),fee:parseFloat($("setupFee").value)||0};
+ if(!st.doctor||!st.fee){toast("Add your doctor name and consultation fee");return}
+ save("tokencare_setup",st);applySetup();toast("Clinic setup saved ✓ Ready in under 2 minutes")});
+$("setupHeroBtn").addEventListener("click",function(){$("setupCard").scrollIntoView({behavior:"smooth"});$("setupDoctor").focus()});
+$("clearDemoBtn").addEventListener("click",function(){var keep=function(x){return !/\(Sample\)|Sample:/.test(JSON.stringify(x))};
+ tokens=tokens.filter(keep);appts=appts.filter(keep);patients=patients.filter(keep);bills=bills.filter(keep);
+ persistData("tokencare_tokens",tokens);persistData("tokencare_appts",appts);persistData("tokencare_patients",patients);persistData("tokencare_bills",bills);
+ renderAll();$("setupCard").scrollIntoView({behavior:"smooth"});$("setupDoctor").focus();toast("Demo cleared ✓ Now add your own doctor, service and fee")});
+applySetup();
 $("aDate").value=todayStr();
 renderSession();
-if(!isRealUser())$("authCard").classList.remove("hidden");else $("authCard").classList.add("hidden");
+$("authCard").classList.add("hidden"); /* No login at start: shown only from Login button or when buying. */
 renderAll();
 })();
 </script>

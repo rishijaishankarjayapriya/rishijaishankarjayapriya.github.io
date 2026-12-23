@@ -111,10 +111,10 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
       <div class="overlay" id="startOv">
         <div class="sheet">
           <h2>Rotate. Drop.<br>Smash! 🌀</h2>
-          <p>Ball-a gap vazhiya keezha vidu da. 3 floor continuous-a vizhundha <b>SMASH mode</b> — red zone-ayum odachiduva! Level mudicha coins + pudhu skins.</p>
-          <button class="bigbtn" id="playBtn">▶ Play Level <span id="playLevel">1</span></button>
+          <p>Drop the ball through the gaps. Fall 3 floors in a row for <b>SMASH mode</b> — you can break even the red zone! Finish levels for coins + new skins. No login, just play.</p>
+          <button class="bigbtn" id="playBtn">▶ Play now — Level <span id="playLevel">1</span></button>
           <button class="ghostbtn" id="dailyBtn">📅 Daily Challenge</button>
-          <button class="ghostbtn" id="guestBtn">Play as guest</button>
+          <button class="ghostbtn" id="guestBtn">How to play</button>
         </div>
       </div>
 
@@ -141,7 +141,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
       <div class="overlay" id="pauseOv" hidden>
         <div class="sheet">
           <h2>Paused ⏸</h2>
-          <p>Konjam rest edu da. Ready-na continue pannu.</p>
+          <p>Take a breath. Continue when ready.</p>
           <button class="bigbtn" id="resumeBtn">▶ Resume</button>
           <button class="ghostbtn" id="restartBtn2">↻ Restart Level</button>
         </div>
@@ -151,21 +151,21 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
     <div>
       <div class="panel">
         <h2>Ball skins 🎨</h2>
-        <p>Coins vechu skins unlock pannu. Premium skins pack plans-la varum. Ippo <b id="coinsPanel">0</b> coins iruku.</p>
+        <p>Unlock skins with coins you earn. Premium skin packs are in the plans below. You have <b id="coinsPanel">0</b> coins.</p>
         <div class="skins" id="skins"></div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="howto">
         <h2>How to play?</h2>
-        <p>1️⃣ Tower-a drag panni rotate pannu.<br>
-        2️⃣ Ball gap-la vizhundha keezha pogum, floor mela vizhundha bounce aagum.<br>
-        3️⃣ <b style="color:var(--red)">Red danger zone</b> mela vizhundha game over — aana 3+ floor continuous-a vizhundha smash panni odachidalam, combo points adhigam!<br>
-        4️⃣ Kadaisi goal floor-la land panna level complete, coins kidaikum.</p>
+        <p>1️⃣ Drag to rotate the tower.<br>
+        2️⃣ The ball falls through gaps and bounces on floors.<br>
+        3️⃣ Landing on a <b style="color:var(--red)">red danger zone</b> ends the run — but fall 3+ floors in a row to SMASH through it for combo points!<br>
+        4️⃣ Land on the final goal floor to complete the level and earn coins.</p>
       </div>
 
       <div class="panel" id="pricing">
         <h2>Premium plans 👑</h2>
-        <p>Premium skins, extra level packs, no-ads experience. Payment verify aanadhum dhaan access — fake unlock kedayadhu.</p>
+        <p>The game is free. Premium adds skins, extra level packs and no ads. Access only after payment verification.</p>
         <div class="plans" id="plans"></div>
       </div>
 
@@ -211,7 +211,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
     <label>Password</label><input id="auPass" type="password" autocomplete="current-password" placeholder="••••••••">
     <div class="err" id="authErr"></div>
     <button class="bigbtn" id="authSubmit">Login</button>
-    <button class="ghostbtn" id="authGuest">Play as guest</button>
+    <button class="ghostbtn" id="authGuest">Continue playing</button>
     <button class="ghostbtn" id="authClose">Close</button>
   </div>
 </div>
@@ -320,7 +320,7 @@ function startGame(lv,isDaily){
  ballY=-70;vy=0;cameraY=ballY;
  state="playing";
  $("startOv").hidden=true;$("overOv").hidden=true;$("winOv").hidden=true;$("pauseOv").hidden=true;
- updateHud();showCombo(daily?"📅 Daily Challenge!":"Level "+lv+" — Go da! 🚀");
+ updateHud();showCombo(daily?"📅 Daily Challenge!":"Level "+lv+" — Go! 🚀");
 }
 function showCombo(t){$("comboEl").textContent=t;clearTimeout(showCombo._t);showCombo._t=setTimeout(()=>$("comboEl").textContent="",1400)}
 function updateHud(){
@@ -551,7 +551,7 @@ $("authBtn").onclick=()=>{
 };
 $("authClose").onclick=()=>$("authModal").hidden=true;
 $("authGuest").onclick=()=>{$("authModal").hidden=true;startGame(level,false)};
-$("guestBtn").onclick=()=>startGame(level,false);
+$("guestBtn").onclick=()=>document.getElementById("howto").scrollIntoView({behavior:"smooth"});
 function setAuthMode(m){
  authMode=m;
  $("tabLogin").classList.toggle("on",m==="login");

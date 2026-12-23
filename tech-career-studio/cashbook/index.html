@@ -118,29 +118,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <main class="wrap" id="top">
 <div class="hero">
 <div>
-<span class="badge">💚 Tanglish money dosthu · Salem-la irundhu</span>
+<span class="badge">Your simple money tracker · Made in Salem</span>
 <h1>See clearly <em>where your money goes.</em></h1>
 <p>Salary gone in 10 days? CashBook shows your expenses, savings, EMI and lending all in one place — simple, and safe on your phone. No bank login, no investment advice, just clear tracking.</p>
 <div class="hero-cta">
-<a class="btn btn-gold" href="#tracker">Expense add pannu →</a>
-<button class="btn btn-ghost" onclick="guestDemo()">View guest demo</button>
+<a class="btn btn-gold" href="#tracker">Add an expense →</a>
+<button class="btn btn-ghost" onclick="guestDemo()">See sample data</button>
 </div>
-<p style="margin-top:16px;font-size:.88rem">Honest note: idhu working demo — data unga browser-laye dhaan save aagum (local-only). Sample data-vum label panni dhaan kaattum.</p>
+<p style="margin-top:16px;font-size:.88rem">No account needed — start now. Your entries are saved only in this browser, and sample entries are always labelled “Sample”.</p>
 </div>
 <div class="wallet">
-<div class="lbl">INDHA MAASAM BALANCE</div>
+<div class="lbl">THIS MONTH'S BALANCE</div>
 <div class="bal" id="wBal">₹0</div>
-<div class="sub" id="wSub">Income − expense, live-aa update aagum</div>
+<div class="sub" id="wSub">Income minus expenses, updated live</div>
 <div class="wrow">
-<div class="wmini"><span class="lbl">VARAVU ↑</span><b class="up" id="wInc">₹0</b></div>
-<div class="wmini"><span class="lbl">SELAVU ↓</span><b class="down" id="wExp">₹0</b></div>
+<div class="wmini"><span class="lbl">INCOME ↑</span><b class="up" id="wInc">₹0</b></div>
+<div class="wmini"><span class="lbl">EXPENSES ↓</span><b class="down" id="wExp">₹0</b></div>
 </div>
 </div>
 </div>
 
 <section id="tracker">
 <h2 class="sec-h">📒 Expense &amp; Income Tracker</h2>
-<p class="sec-p">Ovvoru expensem 10 second-la add pannunga. Chart-um tips-um unga real data-la irundhu dhaan varum.</p>
+<p class="sec-p">Add each expense in about 10 seconds. Your chart and tips come from your real entries.</p>
 <div class="grid">
 <div class="card">
 <h3>Pudhu entry</h3><p class="hint">Category select panni amount podunga, avlodhaan.</p>
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 </form>
 <div style="display:flex;gap:10px;flex-wrap:wrap" class="mt">
 <button class="btn btn-ghost" onclick="exportCSV()">⬇ CSV export</button>
-<button class="btn btn-ghost" onclick="loadSample()">Sample data load</button>
+<button class="btn btn-ghost" onclick="loadSample()">Load sample data</button>
 <button class="btn btn-ghost" onclick="clearAll()">Clear all</button>
 </div>
 </div>
@@ -229,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Tanglish money tips</li><li>Cloud sync (launch-la)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Popular vaangu →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Popular ellame</li><li>Family sharing (launch-la)</li><li>Multi-device sync (launch-la)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Pro vaangu</button></div>
 </div>
-<p class="hint mt">Free demo eppavum iruku — login/signup panni guest demo-vum paarkalam. Paid access verify aanadhum dhaan.</p>
+<p class="hint mt">You can use CashBook without an account. An account is only needed to buy a plan; paid access starts after payment verification.</p>
 </section>
 </main>
 
@@ -251,7 +251,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 </style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Tech Career Studio</a><br>
-Privacy: unga entries indha browser localStorage-laye dhaan irukum; server-ku pogadhu. Account-um local-only demo. Idhu tracking tool dhaan — investment/financial advice kedayadhu.<br>
+Privacy: your entries stay in this browser (localStorage) and are not sent to a server. This is a tracking tool only — not investment or financial advice.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
 
@@ -262,7 +262,7 @@ Privacy: unga entries indha browser localStorage-laye dhaan irukum; server-ku po
 <div class="modal" id="authModal"><div class="sheet">
 <button class="x" onclick="closeModal('authModal')">✕</button>
 <h3 id="authTitle">Welcome 👋</h3>
-<p class="hint">Email + password dhaan, OTP kedayadhu. Account indha device-laye dhaan save aagum (local-only demo), password hash-aa dhaan store aagum.</p>
+<p class="hint">Email + password dhaan, OTP kedayadhu. Optional account, only needed to buy a plan. It is saved on this device only; your password is stored as a hash.</p>
 <div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
 <form id="authForm">
 <div id="signupFields" style="display:none">
@@ -274,7 +274,7 @@ Privacy: unga entries indha browser localStorage-laye dhaan irukum; server-ku po
 <div class="err" id="authErr"></div>
 <button class="btn btn-gold full" id="authSubmit">Login</button>
 </form>
-<button class="btn btn-ghost full mt" onclick="guestDemo()">Continue as guest</button>
+<button class="btn btn-ghost full mt" onclick="guestDemo()">Continue without account</button>
 </div></div>
 
 <div class="modal" id="payModal"><div class="sheet">
@@ -328,7 +328,7 @@ const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.get
 tx.forEach(t=>{const m=months.find(x=>t.date.startsWith(x.k));if(m){if(t.type==="income")m.inc+=t.amt;else m.exp+=t.amt}});
 const max=Math.max(1,...months.map(m=>Math.max(m.inc,m.exp)));
 $("chart").innerHTML=months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar inc" style="height:${Math.max(3,m.inc/max*130)}px" title="Income ${inr(m.inc)}"></div><div class="bar exp" style="height:${Math.max(3,m.exp/max*130)}px" title="Expense ${inr(m.exp)}"></div></div><small>${m.lbl}</small></div>`).join("");
-$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">Innum entry illa da.<br>First expense add pannunga, illa sample data load pannunga.</div>';
+$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above, or load the labelled sample data.</div>';
 const tips=[];
 if(!tx.length)tips.push(["👋","First unga salary/income add pannunga, apram expense track panna start pannalam."]);
 else{
@@ -343,8 +343,8 @@ if(!goals.length)tips.push(["🎯","Oru chinna savings goal set pannunga — goa
 tips.push(["💡","50-30-20 try pannunga: 50% thevai, 30% aasai, 20% savings. Unga style-ku adjust pannikonga."]);
 }
 $("tips").innerHTML=tips.map(t=>`<div class="tip"><span>${t[0]}</span><div>${t[1]}</div></div>`).join("");
-$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · innum ${inr(Math.max(0,g.target-g.saved))} venum</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="1" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">Goal illa. Left side-la first goal create pannunga 🎯</div>';
-$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"Enakku varanum":"Naan kudukkanum"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button></div>`).join(""):'<div class="empty">Lending entry illa. Nalladhu! 😄</div>';
+$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · innum ${inr(Math.max(0,g.target-g.saved))} venum</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="1" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
+$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"Enakku varanum":"Naan kudukkanum"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
 }
 $("goalForm").addEventListener("submit",e=>{e.preventDefault();goals.unshift({name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:+$("goalSaved").value||0});store.set("mm_goals",goals);e.target.reset();render();toast("Goal ready 🎯")});
 function addGoal(i){const v=+$("ga"+i).value;if(!v)return;goals[i].saved+=v;store.set("mm_goals",goals);render();toast("Goal-ku serthachu 💚")}
@@ -357,7 +357,7 @@ $("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pa
 function exportCSV(){if(!tx.length)return toast("Export panna entry illa da");
 const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,t.cat,t.amt,'"'+(t.note||"").replace(/"/g,'""')+'"'].join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV download aachu ⬇")}
-function loadSample(){tx=sampleData();store.set("mm_tx",tx);render();toast("Sample data load aachu (demo)")}
+function loadSample(){if(tx.length&&!tx.every(t=>/^Sample:/.test(t.note||""))&&!confirm("Load sample data? This replaces your current entries. Sample entries are labelled \u201cSample\u201d."))return;tx=sampleData();store.set("mm_tx",tx);render();toast("Sample data loaded — every entry is labelled Sample")}
 function clearAll(){if(!confirm("Ellam entries-um delete pannava?"))return;tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render();toast("Clear aachu")}
 /* auth */
 let authMode="login";
@@ -378,7 +378,7 @@ users[email]={name,phone,pass:hash(pass)};store.set("mm_users",users);store.set(
 else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password match aagala. Signup pannirukeengala?";
 store.set("mm_session",{name:u.name,email});}
 closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook ready!")});
-function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document.querySelector("#tracker").scrollIntoView({behavior:"smooth"});toast("Guest demo — sample data label panni kaattum")}
+function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document.querySelector("#tracker").scrollIntoView({behavior:"smooth"});toast("Sample data shown — add your own expense to replace it")}
 /* checkout */
 let order=null;
 function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);

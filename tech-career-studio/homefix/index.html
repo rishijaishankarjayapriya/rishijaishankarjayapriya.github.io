@@ -110,19 +110,19 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="wrench">🔧</span><span>Home<b>Fix</b><small>PRODUCT OF TECH CAREER STUDIO</small></span></a>
 <nav><a href="#services">Services</a><a href="#estimate">Price estimate</a><a href="#book">Book</a><a href="#mybookings">My bookings</a><a href="#pricing">Partner</a></nav>
-<button class="btn btn-org" id="authBtn" style="margin-left:auto;padding:11px 19px">Login / Signup</button>
+<button class="btn btn-org" id="authBtn" style="margin-left:auto;padding:11px 19px">Account</button>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-<span class="badge">📍 Salem home services · Tanglish-la book pannunga</span>
-<h1>Veetla prachanaiya? <em>HomeFix</em> aal anuppum.</h1>
-<p>Plumber, electrician, AC, cleaning, painter, carpenter — price munnadiye theriyum, booking 1 minute-la mudiyum. No hidden charge surprise.</p>
+<span class="badge">📍 Salem home services · No account needed to book</span>
+<h1>Home problem? <em>HomeFix</em> sends help.</h1>
+<p>Plumber, electrician, AC, cleaning, painter, carpenter — see the price first, book in 1 minute. No hidden-charge surprise.</p>
 <div class="searchbar">
 <select id="heroSvc" aria-label="Service select pannunga"></select>
 <button class="btn btn-org" onclick="pickService(document.getElementById('heroSvc').value,true)">View price →</button>
 </div>
-<div class="trust"><span>✓ Munnadiye price estimate</span><span>✓ Booking free</span><span>✓ WhatsApp confirm</span><span>✓ Salem full coverage*</span></div>
-<p style="font-size:.82rem;margin-top:12px;color:#a9c8ea">*Demo launch phase: providers demo partners-aa label panni irukom; real partner onboarding nadandhutu iruku. Fake rating poda maatom — ellame “New” dhaan.</p>
+<div class="trust"><span>✓ Price estimate first</span><span>✓ Booking is free</span><span>✓ WhatsApp confirmation</span><span>✓ Across Salem*</span></div>
+<p style="font-size:.82rem;margin-top:12px;color:#a9c8ea">*Partner profiles marked SAMPLE are examples while real partners are onboarded. No fake ratings — new partners show “New”.</p>
 </div></div>
 
 <main class="wrap">
@@ -147,9 +147,16 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 <div class="estimate"><small style="font-weight:800;letter-spacing:.1em">ESTIMATE PRICE</small><div class="amt" id="estAmt">—</div><small id="estNote"></small></div>
 </div>
 <div class="card">
-<h3>👷 Demo partners</h3>
-<p class="hint">Ivanga demo partner profiles — real onboarding-la verified aana apram dhaan live aavanga. Rating illa, “New” dhaan kaattum. Poi solla maatom.</p>
+<h3>👷 Service partners</h3>
+<p class="hint">Profiles marked SAMPLE are examples. Are you a service partner? Clear them and add your own in under 2 minutes — it saves on this device.</p>
 <div id="provList"></div>
+<button class="btn btn-line full mt" type="button" onclick="clearSample()">Clear sample data, start my own</button>
+<form id="partnerForm" class="mt">
+<label>Your name / shop name</label><input id="pName" required placeholder="e.g. Kumar Plumbing Works">
+<label>Service</label><select id="pSvc"></select>
+<label>Starting price ₹</label><input id="pPrice" type="number" min="1" required placeholder="299">
+<label>Photo (optional)</label><input id="pPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
+<button class="btn btn-org full mt">+ Add my service</button></form>
 </div>
 </div>
 </section>
@@ -189,12 +196,12 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 <h2 class="sec-h">🤝 Pricing</h2>
 <p class="sec-p">Customers-ku booking eppavum free. Service partners-ku plans — ₹10 Trial-la start pannunga. Ella plan-um FamPay UPI checkout, verify aanadhum dhaan access.</p>
 <div class="price-grid">
-<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile 1 day</li><li>Booking leads paarunga</li><li>WhatsApp lead alert</li><li>Demo partner badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile 1 day</li><li>Booking leads paarunga</li><li>WhatsApp lead alert</li><li>Partner profile badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
 <div class="plan"><h3>Pilot</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Partner profile live</li><li>Salem booking leads</li><li>WhatsApp lead alerts</li><li>1 service category</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pilot — 1 month',199)">Pilot vaangu</button></div>
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Pilot ellame</li><li>3 service categories</li><li>Profile mela varum</li><li>Monthly earnings report</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Popular vaangu →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Popular ellame</li><li>Unlimited categories</li><li>Team members add</li><li>Priority leads + support</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Pro vaangu</button></div>
 </div>
-<p class="hint mt">Customer booking free dhaan — plan partners-ku mattum. Login/signup mandatory account-ku; guest demo-vum paarkalam.</p>
+<p class="hint mt">Booking is free for customers — plans are for service partners only. No account is needed to book; an account is optional, for your profile and purchases.</p>
 </section>
 </main>
 
@@ -216,20 +223,20 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;colo
 </style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Booking and technician arrival alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find services near your home, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Describe your problem by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--ink)">HomeFix</b> · <a href="../" style="color:var(--blue);font-weight:800">← Tech Career Studio</a> · Salem<br>
-Privacy: booking details indha browser-laye dhaan save aagum (local-only demo); WhatsApp button click panna mattum dhaan details WhatsApp-ku pogum. Account-um local-only, password hash-aa dhaan store aagum. Price estimates indicative dhaan, final quote velai paathadhum.<br>
+Privacy: booking details indha browser-laye dhaan save aagum (saved on this device only); WhatsApp button click panna mattum dhaan details WhatsApp-ku pogum. Account-um local-only, password hash-aa dhaan store aagum. Price estimates indicative dhaan, final quote velai paathadhum.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.
 </div></footer>
 
 <div class="stickybar"><div class="inner">
-<div class="txt">Veedu service venuma?<small>Price munnadiye paarunga, booking free</small></div>
+<div class="txt">Need a home service?<small>See the price first · booking is free</small></div>
 <a class="btn btn-line" href="#estimate">💰 Estimate</a>
-<a class="btn btn-org" href="#book">Book pannu →</a>
+<a class="btn btn-org" href="#book">Book now →</a>
 </div></div>
 
 <div class="modal" id="authModal"><div class="sheet">
 <button class="x" onclick="closeModal('authModal')">✕</button>
 <h3>Welcome 👋</h3>
-<p class="hint">Email + password dhaan, OTP kedayadhu. Account indha device-laye dhaan save aagum (local-only demo).</p>
+<p class="hint">Email + password dhaan, OTP kedayadhu. Account indha device-laye dhaan save aagum (saved on this device only).</p>
 <div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
 <form id="authForm">
 <div id="signupFields" style="display:none">
@@ -241,7 +248,6 @@ Privacy: booking details indha browser-laye dhaan save aagum (local-only demo); 
 <div class="err" id="authErr"></div>
 <button class="btn btn-org full" id="authSubmit">Login</button>
 </form>
-<button class="btn btn-line full mt" onclick="guestDemo()">Continue as guest</button>
 </div></div>
 
 <div class="modal" id="payModal"><div class="sheet">
@@ -283,18 +289,26 @@ const SERVICES=[
 {id:"carpenter",name:"Carpenter",ic:"🪚",bg:"#f3e8dc",desc:"Door, cupboard, bed repair & pudhu velai.",from:399,jobs:[["Door repair",499],["Lock / handle change",399],["Cupboard repair",899],["Pudhu furniture (estimate)",4999]]}
 ];
 const AREAS=["Salem Town","Fairlands","Hasthampatti","Alagapuram","Suramangalam","Kondalampatty","Omalur","Attur side","Vera area (Salem district)"];
-const PROVIDERS=[
-{name:"Demo Partner — Plumber",svc:"Plumber · Salem Town",color:"#0f4c9c"},
-{name:"Demo Partner — Electrician",svc:"Electrician · Fairlands",color:"#ff7a1a"},
-{name:"Demo Partner — AC Tech",svc:"AC Service · Hasthampatti",color:"#12805c"},
-{name:"Demo Partner — Cleaning Team",svc:"Home Cleaning · Alagapuram",color:"#7b3fa0"}
+const SAMPLE_PROVIDERS=[
+{name:"Sample Partner — Plumber",svc:"Plumber · Salem Town",color:"#0f4c9c",sample:1},
+{name:"Sample Partner — Electrician",svc:"Electrician · Fairlands",color:"#ff7a1a",sample:1},
+{name:"Sample Partner — AC Tech",svc:"AC Service · Hasthampatti",color:"#12805c",sample:1},
+{name:"Sample Partner — Cleaning Team",svc:"Home Cleaning · Alagapuram",color:"#7b3fa0",sample:1}
 ];
+let providers=store.get("sm_providers",null)||SAMPLE_PROVIDERS.slice();
+let photoData="";
+function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — your service will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
+function renderProviders(){$("provList").innerHTML=providers.length?providers.map(p=>`<div class="prov">${p.photo?`<img class="avatar" style="object-fit:cover" src="${p.photo}" alt="">`:`<span class="avatar" style="background:${p.color||"#0f4c9c"}">${esc(p.name.replace("Sample Partner — ",""))[0]||"P"}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><small>${esc(p.svc)}${p.price?" · from "+inr(p.price):""}</small></div>${p.sample?'<span class="pill">SAMPLE</span>':'<span class="pill blue">Your service</span>'}<span class="pill blue">New</span></div>`).join(""):'<div class="empty">No partners yet.<br>Add your service below — it takes under 2 minutes.</div>'}
+function clearSample(){providers=providers.filter(p=>!p.sample);store.set("sm_providers",providers);renderProviders();toast("Sample data cleared — add your own service");$("pName").focus()}
 let bookings=store.get("sm_bookings",[]);
 function svcOptions(sel){sel.innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.ic} ${s.name}</option>`).join("")}
-["heroSvc","estSvc","bkSvc"].forEach(id=>svcOptions($(id)));
+["heroSvc","estSvc","bkSvc","pSvc"].forEach(id=>svcOptions($(id)));
 $("bkArea").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
 $("svcGrid").innerHTML=SERVICES.map(s=>`<div class="svc" id="card-${s.id}" onclick="pickService('${s.id}',true)"><span class="newtag">NEW</span><div class="ic" style="background:${s.bg}">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="from">${inr(s.from)} <small>la irundhu start</small></div></div>`).join("");
-$("provList").innerHTML=PROVIDERS.map(p=>`<div class="prov"><span class="avatar" style="background:${p.color}">${p.name.replace("Demo Partner — ","")[0]}</span><div style="flex:1"><b>${p.name}</b><small>${p.svc}</small></div><span class="pill">DEMO</span><span class="pill blue">New</span></div>`).join("");
+renderProviders();
+$("partnerForm").addEventListener("submit",e=>{e.preventDefault();const svc=SERVICES.find(x=>x.id===$("pSvc").value);
+providers.unshift({name:$("pName").value.trim(),svc:svc.name+" · Salem",price:+$("pPrice").value||0,photo:photoData,color:"#0f4c9c"});
+store.set("sm_providers",providers);renderProviders();e.target.reset();photoData="";toast("Your service is saved on this device ✓")});
 function fillJobs(){const s=SERVICES.find(x=>x.id===$("estSvc").value);$("estJob").innerHTML=s.jobs.map((j,i)=>`<option value="${i}">${j[0]}</option>`).join("");estimate()}
 function estimate(){const s=SERVICES.find(x=>x.id===$("estSvc").value);const j=s.jobs[+$("estJob").value]||s.jobs[0];
 const mid=j[1]*+$("estSize").value*+$("estUrgent").value;const lo=Math.round(mid*0.85/10)*10,hi=Math.round(mid*1.2/10)*10;
@@ -324,7 +338,7 @@ function renderBookings(){
 $("bkList").innerHTML=bookings.length?bookings.map((b,i)=>`<div class="booking"><div class="booking-head"><b>${b.ic} ${b.svc}</b><span class="pill ${b.status==="Booked"?"green":""}">${b.status}</span><span class="pill blue">${b.id}</span></div>
 <small>📅 ${b.date} · ${b.time} · 📍 ${b.area}<br>👤 ${esc(b.name)} · 📱 ${b.phone}${b.note?("<br>📝 "+esc(b.note)):""}</small>
 ${b.status==="Booked"?`<button class="btn btn-line mt" style="padding:10px 18px" onclick="cancelBk(${i})">Cancel booking</button>`:""}</div>`).join("")
-:'<div class="empty">Innum booking illa da.<br>Left side-la first booking pannunga 📅</div>'}
+:'<div class="empty">No bookings yet.<br>Make your first booking with the form 📅</div>'}
 function cancelBk(i){bookings[i].status="Cancelled";store.set("sm_bookings",bookings);renderBookings();toast("Booking cancel aachu")}
 /* auth */
 let authMode="login";
@@ -334,7 +348,7 @@ $("authSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x===b));
 $("signupFields").style.display=authMode==="signup"?"block":"none";
 $("authSubmit").textContent=authMode==="signup"?"Create account":"Login";$("authErr").textContent=""});
-function setAuthBtn(){const u=store.get("sm_session",null);$("authBtn").textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Login / Signup";
+function setAuthBtn(){const u=store.get("sm_session",null);$("authBtn").textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Account";
 if(u){$("bkName").value=u.name;if(u.phone)$("bkPhone").value=u.phone;updateWa()}}
 $("authBtn").addEventListener("click",()=>{if(store.get("sm_session",null)){localStorage.removeItem("sm_session");setAuthBtn();toast("Logout aachu. Paakalaam da 👋")}else openModal("authModal")});
 $("authForm").addEventListener("submit",e=>{e.preventDefault();const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;let users=store.get("sm_users",{});
@@ -346,7 +360,6 @@ users[email]={name,phone,pass:hash(pass)};store.set("sm_users",users);store.set(
 else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password match aagala. Signup pannirukeengala?";
 store.set("sm_session",{name:u.name,email,phone:u.phone});}
 closeModal("authModal");setAuthBtn();toast("Welcome 👋 Service book pannalam!")});
-function guestDemo(){closeModal("authModal");document.querySelector("#services").scrollIntoView({behavior:"smooth"});toast("Guest mode — booking free dhaan")}
 /* checkout */
 let order=null;
 function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);

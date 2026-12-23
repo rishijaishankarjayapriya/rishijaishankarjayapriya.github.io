@@ -31,7 +31,7 @@ section{padding:48px 0 6px}h2{font-size:clamp(26px,4vw,38px);font-weight:900;tex
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;align-items:end}
 label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);display:block;margin-bottom:6px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mt{margin-top:16px}
-.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}.pill.ok{background:rgba(74,222,128,.15);color:var(--ok)}.pill.due{background:rgba(248,113,113,.15);color:var(--bad)}.pill.info{background:rgba(200,243,29,.14);color:var(--volt)}.pill.demo{background:#3f3f12;color:#fde68a}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}.pill.ok{background:rgba(74,222,128,.15);color:var(--ok)}.pill.due{background:rgba(248,113,113,.15);color:var(--bad)}.pill.info{background:rgba(200,243,29,.14);color:var(--volt)}.pill.sample{background:#3f3f12;color:#fde68a}
 table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}th{color:var(--volt);font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--panel2)}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
@@ -56,8 +56,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <span class="badge">Gyms • Fitness Studios • Salem → India</span>
 <h1>Members. Expiry.<br>Workout. <em>All in one app.</em></h1>
 <p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Register notebook-ku bye sollunga.</p>
-<div class="cta"><button class="btn" onclick="guest()">▶ Guest Demo</button><button class="btn ghost" onclick="openAuth('signup')">Free Signup</button><a class="btn ghost" href="#pricing">₹10 Trial Plans</a></div>
-<p class="note" style="margin-top:14px">Honest label: working demo — data indha device-la mattum (local-only). Workout/diet general fitness guidance, medical advice illa.</p>
+<div class="cta"><a class="btn" href="#app" style="text-decoration:none">▶ Start with my members</a><button class="btn ghost" onclick="clearSample()">Clear sample data, start my own</button><a class="btn ghost" href="#pricing">See plans · ₹10 trial</a></div>
+<p class="note" style="margin-top:14px">No account needed to start. Members marked SAMPLE are examples; your data saves on this device only. Workout/diet is general fitness guidance, not medical advice.</p>
 <div class="stats">
 <div class="stat"><b id="stMembers">0</b><small>Total Members</small></div>
 <div class="stat"><b id="stActive">0</b><small>Active Memberships</small></div>
@@ -66,7 +66,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </div></div></div>
 
 <section id="app"><div class="wrap">
-<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Demo members “Demo” label oda — delete panni unga real members add pannunga.</p>
+<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Sample members are labelled SAMPLE. One tap clears them, then add your own (name, fee, photo optional) — setup under 2 minutes, saved on this device.</p>
+<p class="row"><button class="btn" onclick="clearSample()">Clear sample data, start my own</button></p>
 <div class="tabs" id="tabs">
 <button class="tab on" data-p="members">👥 Members</button><button class="tab" data-p="checkin">✅ Check-in</button>
 <button class="tab" data-p="workout">🏋️ Workout Plan</button><button class="tab" data-p="health">🥗 BMI &amp; Diet</button>
@@ -79,6 +80,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <div><label>Plan</label><select id="mPlan"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select></div>
 <div><label>Fee ₹</label><input id="mFee" type="number" min="0" value="1000"></div>
 <div><label>Paid ₹</label><input id="mPaid" type="number" min="0" value="1000"></div>
+<div><label>Photo (optional)</label><input id="mPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
 <button class="btn" type="submit">Add Member</button></form></div>
 <div class="row mt"><input id="memSearch" placeholder="🔍 Search member..." style="max-width:340px" oninput="renderMembers()"></div>
 <div class="grid mt" id="memGrid"></div></div>
@@ -124,7 +126,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Member data indha device/browser-la mattum (localStorage). Server-ku pogadhu. Password hash panni save aagum, OTP kedayadhu. Demo data “Demo” label oda iruku — fake members/ratings illa. Workout &amp; diet general guidance dhaan, medical claims illa.</p>
+<h3>🔒 Privacy</h3><p>Member data indha device/browser-la mattum (localStorage). Server-ku pogadhu. Password hash panni save aagum, OTP kedayadhu. Sample data is labelled SAMPLE — no fake members or ratings. Workout &amp; diet general guidance dhaan, medical claims illa.</p>
 </div></div></section>
 
 
@@ -178,10 +180,13 @@ function waLink(phone,msg){const p=String(phone||'').replace(/\D/g,'').slice(-10
 /* ---------- data ---------- */
 let members=load('members',null);
 if(!members){members=[
-{id:1,name:'Karthik S (Demo)',phone:'',fee:1000,paid:1000,expiry:addMonths(today(),1),demo:1},
-{id:2,name:'Divya R (Demo)',phone:'',fee:3000,paid:1500,expiry:addMonths(today(),2),demo:1},
-{id:3,name:'Mohamed A (Demo)',phone:'',fee:1000,paid:0,expiry:addMonths(today(),0),demo:1},
-{id:4,name:'Sneha P (Demo)',phone:'',fee:6000,paid:6000,expiry:addMonths(today(),6),demo:1}];save('members',members)}
+{id:1,name:'Karthik S (Sample)',phone:'',fee:1000,paid:1000,expiry:addMonths(today(),1),sample:1},
+{id:2,name:'Divya R (Sample)',phone:'',fee:3000,paid:1500,expiry:addMonths(today(),2),sample:1},
+{id:3,name:'Mohamed A (Sample)',phone:'',fee:1000,paid:0,expiry:addMonths(today(),0),sample:1},
+{id:4,name:'Sneha P (Sample)',phone:'',fee:6000,paid:6000,expiry:addMonths(today(),6),sample:1}];save('members',members)}
+let photoData='';
+function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){toast('Photo is large — will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
+function clearSample(){members=members.filter(x=>!x.sample&&!x.demo);save('members',members);renderMembers();toast('Sample data cleared — add your first member');document.getElementById('app').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('mName').focus(),350)}
 let checkins=load('checkins',{});
 
 /* ---------- tabs ---------- */
@@ -198,16 +203,16 @@ function renderMembers(){const q=($('memSearch').value||'').toLowerCase();
 const list=members.filter(m=>m.name.toLowerCase().includes(q));
 $('memGrid').innerHTML=list.length?list.map(m=>{const due=Math.max(0,m.fee-m.paid);
 const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: membership expiry '+m.expiry+(due?', fee due '+inr(due):'')+'. — Tech Career Studio');
-return `<div class="card"><div class="row" style="justify-content:space-between"><h3>💪 ${esc(m.name)}</h3>${m.demo?'<span class="pill demo">Demo</span>':''}</div>
+return `<div class="card">${m.photo?`<img src="${m.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`:''}<div class="row" style="justify-content:space-between"><h3>💪 ${esc(m.name)}</h3>${m.sample?'<span class="pill sample">Sample</span>':''}</div>
 <p>Expiry <b>${m.expiry}</b> ${expiryPill(m)}<br>Fee ${inr(m.fee)} • Paid ${inr(m.paid)} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Paid ✓</span>'}</p>
 <div class="row mt">${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 WhatsApp</a>`:'<span class="pill info">Phone illa</span>'}
 <button class="btn sm ghost" onclick="delMember(${m.id})">Delete</button></div></div>`}).join('')
-:'<div class="card"><p>Members illa da. Mela form-la first member add pannunga.</p></div>';
+:'<div class="card"><p>No members yet. Add your first member with the form above.</p></div>';
 $('payMember').innerHTML=members.map(m=>`<option value="${m.id}">${esc(m.name)} — expiry ${m.expiry}</option>`).join('');
 renderStats();renderCheckin();renderDue()}
 $('memForm').onsubmit=e=>{e.preventDefault();
 members.push({id:Date.now(),name:$('mName').value.trim(),phone:$('mPhone').value.trim(),
-fee:+$('mFee').value||0,paid:+$('mPaid').value||0,expiry:addMonths(today(),$('mPlan').value)});
+fee:+$('mFee').value||0,paid:+$('mPaid').value||0,expiry:addMonths(today(),$('mPlan').value),photo:photoData});photoData='';
 save('members',members);e.target.reset();$('mFee').value=1000;$('mPaid').value=1000;renderMembers();toast('💪 Member added!')};
 function delMember(id){if(!confirm('Indha member delete pannava?'))return;members=members.filter(m=>m.id!=id);save('members',members);renderMembers();toast('Deleted')}
 
@@ -284,7 +289,7 @@ toast('🥗 Calculation ready!')};
 function renderDue(){
 $('dueBody').innerHTML=members.length?members.map(m=>{const due=Math.max(0,m.fee-m.paid);
 const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: '+(due?'fee due '+inr(due)+'. ':'')+'Membership expiry '+m.expiry+'. Renew pannunga! — Tech Career Studio');
-return `<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="pill demo">Demo</span>':''}</td><td>${m.expiry}<br>${expiryPill(m)}</td>
+return `<tr><td><b>${esc(m.name)}</b>${m.sample?' <span class="pill sample">Sample</span>':''}</td><td>${m.expiry}<br>${expiryPill(m)}</td>
 <td>${inr(m.fee)}</td><td>${inr(m.paid)}</td><td>${due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>'}</td>
 <td>${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')
 :'<tr><td colspan="6">Members illa</td></tr>'}
@@ -305,7 +310,6 @@ $('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.displ
 $('authSwitch').innerHTML=m==='signup'?'Already account iruka? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
 :'Account illaya? <a href="#" onclick="openAuth(\'signup\');return false"><b>Signup pannu</b></a>'}
 function closeModal(id){$(id).classList.remove('on')}
-function guest(){save('session',{guest:1,name:'Guest'});renderAuth();toast('👋 Guest demo — ellame try pannalam!');document.getElementById('app').scrollIntoView({behavior:'smooth'})}
 $('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
 let users=load('users',{});
 if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
@@ -320,7 +324,7 @@ closeModal('authModal');renderAuth()};
 function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
 function renderAuth(){const s=load('session',null);
 $('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
-:`<button class="btn sm ghost" onclick="openAuth('login')">Login</button> <button class="btn sm" onclick="openAuth('signup')">Signup</button>`}
+:`<button class="btn sm ghost" onclick="openAuth('login')">Account</button>`}
 
 /* ---------- pricing + FamPay ---------- */
 const PLANS=[

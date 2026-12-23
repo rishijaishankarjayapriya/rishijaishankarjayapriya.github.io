@@ -53,12 +53,12 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#082f49"></head><body>
 <header><div class="wrap nav"><a class="logo" href="../"><span class="mark">✈</span><span>VoyagePlan<small>Tech Career Studio</small></span></a>
 <nav><a href="#planner">Trip Planner</a><a href="#budget">Budget</a><a href="#packing">Packing</a><a href="#expenses">Expenses</a><a href="#pricing">Pricing</a></nav>
-<button class="btn sky" id="authBtn" onclick="openAuth()">Login / Signup</button></div></header>
+<button class="btn sky" id="authBtn" onclick="openAuth()">Account</button></div></header>
 
-<div class="hero"><div class="wrap"><div class="eyebrow">Tanglish Trip Planner • Family • Friends • Honeymoon</div>
+<div class="hero"><div class="wrap"><div class="eyebrow">Trip Planner • Family • Friends • Honeymoon</div>
 <h1>Plan your trip <em>without stress.</em></h1>
-<p class="lead">Destination, days, budget sollunga — VoyagePlan day-wise itinerary, budget estimate, packing checklist, expense tracker ellame ready pannidum. Itinerary template-based smart plan dhaan, live booking illa; cab/hotel enquiry WhatsApp-la anuppalam.</p>
-<div class="herocta"><a class="btn" href="#planner" style="text-decoration:none">🗺️ Plan your trip</a><button class="btn ghost" onclick="guestDemo()">Guest demo</button></div>
+<p class="lead">Tell VoyagePlan your destination, days and budget — it prepares a day-wise itinerary, budget estimate, packing checklist and expense tracker. No account needed to start. Itineraries are template-based plans, not live bookings; send a cab/hotel enquiry on WhatsApp.</p>
+<div class="herocta"><a class="btn" href="#planner" style="text-decoration:none">🗺️ Plan your trip</a><a class="btn ghost" href="#budget" style="text-decoration:none">Estimate my budget</a></div>
 <div class="chips" id="destChips"></div></div></div>
 
 <section id="planner"><div class="wrap"><div class="eyebrow">Trip planner</div><h2>Day-wise <em>itinerary</em></h2>
@@ -71,8 +71,8 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 <div><label>Start date</label><input id="tDate" type="date"></div>
 <div><label>From (city)</label><input id="tFrom" value="Salem"></div>
 <button class="btn full" type="submit">✨ Create itinerary</button>
-<p class="note full">Template-based smart itinerary (demo) — places/timings travel munnadi confirm pannikonga.</p></form>
-<div><div id="itinOut"><div class="card"><h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;margin-top:0">Your plan appears here 🧳</h3><p class="note">Left side form fill panni “Itinerary create” press pannunga. Ooty, Kodaikanal, Yercaud, Pondicherry, Madurai, Rameswaram, Munnar, Goa ready templates iruku.</p></div></div>
+<p class="note full">Template-based smart itinerary — places/timings travel munnadi confirm pannikonga.</p></form>
+<div><div id="itinOut"><div class="card"><h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;margin-top:0">Your plan appears here 🧳</h3><p class="note">Fill the form and press “Create itinerary”. Ready templates: Ooty, Kodaikanal, Yercaud, Pondicherry, Madurai, Rameswaram, Munnar and Goa.</p></div></div>
 <div class="row"><a class="btn sky" id="cabLink" target="_blank" href="https://wa.me/919047070597?text=Vanakkam%2C%20VoyagePlan-la%20trip%20plan%20pannen.%20Cab%20%2F%20hotel%20details%20venum.">🚖 Cab / hotel enquiry (WhatsApp)</a>
 <button class="btn ghost" onclick="downloadItin()">⬇ Itinerary download</button></div></div></div></div></section>
 
@@ -86,7 +86,7 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 <div><label>Transport total ₹</label><input id="bTrans" type="number" value="9000"></div>
 <div><label>Activities total ₹</label><input id="bAct" type="number" value="4000"></div>
 <div style="align-self:end"><button class="btn" style="width:100%" onclick="calcBudget()">Calculate</button></div></div>
-<div class="out" id="budgetOut">Budget inga varum.</div></div></div></section>
+<div class="out" id="budgetOut">Your budget estimate will appear here.</div></div></div></section>
 
 <section id="packing"><div class="wrap"><div class="eyebrow">Packing checklist</div><h2>Don't <em>forget</em></h2>
 <div class="split"><div class="card"><div class="progress"><i id="packBar"></i></div><p class="note" id="packMsg"></p><div id="packList"></div>
@@ -124,19 +124,19 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
 </style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Trip, cab and hotel reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Plans and places near your current location.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep itineraries safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b style="color:#147a9e">VoyagePlan</b> — Tanglish trip planner.<br>
-Privacy: demo-la trips, checklist, expenses ellame indha device-laye save aagum. Itinerary template-based dhaan; live prices/booking confirm panna WhatsApp enquiry use pannunga.<br>
+Privacy: trips, checklist and expenses save on this device only. Itinerary template-based dhaan; live prices/booking confirm panna WhatsApp enquiry use pannunga.<br>
 <a href="../">← Tech Career Studio</a> • <a href="../#products">All products</a><br><br>© 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <nav class="dock"><a href="#planner"><b>🗺️</b>Plan</a><a href="#budget"><b>₹</b>Budget</a><a href="#packing"><b>🧳</b>Packing</a><a href="#pricing"><b>⭐</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3>Vanakkam traveller 👋</h3><p class="note">Email + password mattum, OTP illa. Account indha device-laye save aagum (demo).</p>
+<div class="modal" id="authModal"><div class="sheet"><h3>Vanakkam traveller 👋</h3><p class="note">Email + password mattum, OTP illa. Optional account for your profile and purchases; saved on this device only.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <form id="authForm" class="form"><div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Ungal peyar"></div>
 <div id="phoneRow" style="display:none"><label>Indian mobile</label><input id="aPhone" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
 <div class="full"><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
 <div class="full"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="••••••••"></div>
 <button class="btn full" type="submit" id="authSubmit">Login</button></form>
-<p class="note" id="authMsg"></p><div class="row"><button class="btn ghost" onclick="guestDemo()">Guest demo</button><button class="btn sky" onclick="closeModal('authModal')">Close</button></div></div></div>
+<p class="note" id="authMsg"></p><div class="row"><button class="btn sky" onclick="closeModal('authModal')">Close — continue without account</button></div></div></div>
 
 <div class="modal" id="payModal"><div class="sheet"><h3 id="payTitle">Checkout</h3><p class="note" id="paySub"></p>
 <div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Exact amount-a FamPay Pay with UPInga. Paise unga order-ku mattum dhaan.</p>
@@ -171,7 +171,7 @@ for(let d=1;d<=days;d++){const s1=spots[(d-1)%spots.length],s2=spots[d%spots.len
 const items=d===1?['Kaala '+from+'-la irundhu kelambunga, vazhila breakfast','Hotel check-in + konjam rest','Evening: '+s1]:d===days?['Morning: '+s1,'Shopping + packing','Return to '+from+', safe-a veedu serunga']:['Morning: '+s1,'Lunch + rest','Evening: '+s2,'Dinner + next day plan'];
 html+='<div class="day"><h3>Day '+d+' — '+dest+'</h3><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
 itinText+='\nDay '+d+':\n'+items.map(i=>' - '+i).join('\n');}
-html+='</div><p class="note">Template-based smart itinerary (demo). '+type+' trip, '+style+' style-ku adjust panniruku.</p>';
+html+='</div><p class="note">Template-based smart itinerary. '+type+' trip, '+style+' style-ku adjust panniruku.</p>';
 $('itinOut').innerHTML=html;
 $('bDays').value=days;$('bPeople').value=ppl;calcBudget();
 $('cabLink').href='https://wa.me/919047070597?text='+encodeURIComponent('Vanakkam, VoyagePlan-la '+from+' to '+dest+' '+days+' days ('+ppl+' per, '+type+', '+style+') plan pannen. Cab / hotel details venum.');
@@ -224,8 +224,7 @@ if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="er
 users[email]={name:$('aName').value||'Traveller',phone:$('aPhone').value,pass};localStorage.setItem('tm_users',JSON.stringify(users));}
 else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password sari illa da.</span>';return;}
 localStorage.setItem('tm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Vanakkam '+users[email].name+' 👋');};
-function setAuthBtn(){const u=JSON.parse(localStorage.getItem('tm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Login / Signup';}
-function guestDemo(){closeModal('authModal');location.hash='#planner';}
+function setAuthBtn(){const u=JSON.parse(localStorage.getItem('tm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderPack();renderExp();calcBudget();setAuthBtn();
 </script>

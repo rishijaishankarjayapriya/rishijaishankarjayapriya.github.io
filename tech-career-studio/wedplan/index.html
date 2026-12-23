@@ -72,11 +72,11 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 
 <div class="hero"><div class="orn">✦ ❀ ✦</div>
 <h1>Plan your wedding,<br><em>beautifully</em></h1>
-<p>Budget, vendors, guest list, invitation card — ellame oru elegant planner-la. Tension illaama, step-by-step, Tanglish + English-la.</p>
-<div class="row" style="max-width:520px;margin:auto"><div><label style="text-align:left">WedPlan date</label><input type="date" id="wDate" onchange="saveDate()"></div>
-<div style="align-self:end"><button class="btn gold" style="width:100%" onclick="document.getElementById('budget').scrollIntoView({behavior:'smooth'})">Start plan ↓</button></div></div>
+<p>Budget, vendors, guest list and invitation card — one elegant planner, step by step. No login needed; your plan saves on this device.</p>
+<div class="row" style="max-width:520px;margin:auto"><div><label style="text-align:left">Wedding date</label><input type="date" id="wDate" onchange="saveDate()"></div>
+<div style="align-self:end"><button class="btn gold" style="width:100%" onclick="document.getElementById('budget').scrollIntoView({behavior:'smooth'})">Start my plan ↓</button></div></div>
 <div class="count"><div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Minutes</span></div><div><b id="cdS">–</b><span>Seconds</span></div></div>
-<p class="muted" id="cdMsg">Date select pannunga — countdown start aagum 💛 Demo data sample dhaan, unga details neenga podunga.</p></div>
+<p class="muted" id="cdMsg">Pick your wedding date — the countdown starts instantly 💛 Entries marked “(sample)” are examples; replace them with your own.</p></div>
 
 <div class="wrap">
 <section id="budget"><h2>Budget Planner</h2><p class="sub">Category-wise budget vs spent. Over-budget turns red — track every advance.</p>
@@ -87,16 +87,16 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 <div><label>Budget ₹</label><input id="bcAmt" type="number" min="0" placeholder="50000"></div>
 <div style="align-self:end"><button class="btn" style="width:100%" onclick="addCat()">+ Add Category</button></div></div></div></section>
 
-<section id="vendors"><h2>Vendor Checklist</h2><p class="sub">Hall, catering, photo, makeup — booking status ellame oru idathula.</p>
+<section id="vendors"><h2>Vendor Checklist</h2><p class="sub">Hall, catering, photo, makeup — every booking status in one place.</p>
 <div class="grid2"><div class="card"><div id="venList"></div></div>
-<div class="card"><h3 style="font-family:'Italiana',serif;font-weight:400;font-size:24px;margin-bottom:14px">Vendor Add Pannu</h3>
+<div class="card"><h3 style="font-family:'Italiana',serif;font-weight:400;font-size:24px;margin-bottom:14px">Add a Vendor</h3>
 <div class="field"><label>Vendor / service</label><input id="vName" placeholder="e.g. Sri Balaji Catering"></div>
 <div class="field"><label>Category</label><select id="vCat"><option>Hall / Venue</option><option>Catering</option><option>Photography</option><option>Makeup</option><option>Decoration</option><option>Music / DJ</option><option>Mehendi</option><option>Transport</option><option>Other</option></select></div>
 <div class="row"><div><label>Phone</label><input id="vPhone" placeholder="9876543210" maxlength="10"></div>
 <div><label>Advance paid ₹</label><input id="vAdv" type="number" min="0" placeholder="10000"></div></div>
 <button class="btn" style="width:100%;margin-top:16px" onclick="addVendor()">+ Add Vendor</button></div></div></section>
 
-<section id="guests"><h2>Guest List</h2><p class="sub">Yaar ellam varanga, evlo per — saapadu count-ku romba mukkiyam.</p>
+<section id="guests"><h2>Guest List</h2><p class="sub">Who is coming and how many — the headcount your caterer actually needs.</p>
 <div class="grid2"><div class="card" style="text-align:center"><span class="muted">TOTAL GUESTS (incl. family members)</span>
 <div class="big" id="guestTotal">0</div><p class="muted" id="guestSplit"></p>
 <div class="row" style="margin-top:16px"><div><label>Guest / family name</label><input id="gName" placeholder="e.g. Mama family"></div>
@@ -105,7 +105,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 <button class="btn" style="width:100%;margin-top:14px" onclick="addGuest()">+ Add Guest</button></div>
 <div class="card"><div id="guestList"></div></div></div></section>
 
-<section id="invite"><h2>Invitation Card Maker</h2><p class="sub">Peru, date, venue podunga — azhaana card ready. Print / PDF save pannalam.</p>
+<section id="invite"><h2>Invitation Card Maker</h2><p class="sub">Add names, date and venue — a beautiful card is ready to print or save as PDF.</p>
 <div class="grid2"><div class="card">
 <div class="row"><div><label>Bride name</label><input id="iBride" placeholder="Priya" oninput="renderInvite()"></div>
 <div><label>Groom name</label><input id="iGroom" placeholder="Arun" oninput="renderInvite()"></div></div>
@@ -116,9 +116,9 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 <button class="btn gold" style="width:100%" onclick="printInvite()">🖨 Print / Save PDF</button></div>
 <div class="invite" id="inviteCard"></div></div></section>
 
-<section id="pricing"><h2>Pricing Plans</h2><p class="sub">Mudhal ₹10 trial-la full planner paarunga. Payment FamPay UPI — exact amount + UTR verify aanadhum dhaan access unlock aagum.</p>
+<section id="pricing"><h2>Pricing Plans</h2><p class="sub">Start with the ₹10 one-day trial for the full planner. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
 <div class="plans" id="planBox"></div>
-<p class="muted" style="text-align:center;margin-top:14px">Demo note: budget/vendor/guest sample data demo-kaga. Unga real plan neenga poduradhu dhaan, indha device-laye save aagum.</p></section>
+<p class="muted" style="text-align:center;margin-top:14px">Sample note: budget, vendor and guest entries marked “(sample)” are examples. Your real plan saves on this device.</p></section>
 </div>
 
 
@@ -143,14 +143,14 @@ Privacy: unga budget, guest, vendor details indha device browser-la mattum save 
 © 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
 
 <div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
-<h3>Welcome 💛</h3><p class="muted">Email + password login. OTP illa. Account indha device-la mattum (local-only demo).</p>
+<h3>Welcome 💛</h3><p class="muted">Optional — plan freely without login. Login only saves your profile on this device. No OTP.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <div id="signupFields" style="display:none"><div class="field"><label>Full name</label><input id="aName" placeholder="Unga peru"></div>
 <div class="field"><label>Mobile number</label><input id="aPhone" placeholder="9876543210" maxlength="10"></div></div>
 <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@example.com"></div>
 <div class="field"><label>Password</label><input id="aPass" type="password" placeholder="••••••••"></div>
 <p class="err" id="authErr"></p><button class="btn" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
-<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestDemo()">Guest demo — try without login</button></div></div>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal('authModal')">Continue without login</button></div></div>
 
 <div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button><div id="payBody"></div></div></div>
 <div class="toast" id="toast"></div><div id="printArea"></div>
@@ -181,7 +181,7 @@ function doAuth(){const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPa
  else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email / password wrong. Signup panniyacha check pannunga.';return}
   store.set('user',{name:u.name,email});}
  closeModal('authModal');paintAuth();toast('Welcome 💛 Login success')}
-function guestDemo(){store.set('user',{name:'Guest',email:'guest@demo'});closeModal('authModal');paintAuth();toast('Guest demo mode — ellame try pannalam')}
+/* no account needed to plan */
 function paintAuth(){const u=store.get('user',null);$('authBtn').textContent=u?('💛 '+u.name.split(' ')[0]):'Login / Signup'}
 
 /* ---------- Countdown ---------- */
@@ -195,15 +195,15 @@ setInterval(tick,1000);
 
 /* ---------- Budget ---------- */
 function seed(){if(store.get('budget',null))return;
- store.set('budget',[{name:'Hall / Venue (demo)',amt:150000,spent:50000},{name:'Catering (demo)',amt:250000,spent:0},
- {name:'Gold & Jewellery (demo)',amt:400000,spent:400000},{name:'Photography (demo)',amt:60000,spent:20000},
- {name:'Decoration (demo)',amt:80000,spent:0},{name:'Dress & Makeup (demo)',amt:70000,spent:35000}]);
- store.set('vendors',[{name:'Sri Mahal, Salem (demo)',cat:'Hall / Venue',phone:'9876543210',adv:50000,status:'booked',done:true},
- {name:'Balaji Catering (demo)',cat:'Catering',phone:'9876543210',adv:0,status:'talk',done:false},
- {name:'Lens King Studio (demo)',cat:'Photography',phone:'9876543210',adv:20000,status:'booked',done:true},
- {name:'Makeup by Divya (demo)',cat:'Makeup',phone:'9876543210',adv:0,status:'todo',done:false}]);
- store.set('guests',[{name:'Parents family (demo)',count:12,side:'Common'},{name:'Uncle family (demo)',count:8,side:'Bride side'},
- {name:'Office friends (demo)',count:15,side:'Groom side'}]);}
+ store.set('budget',[{name:'Hall / Venue (sample)',amt:150000,spent:50000},{name:'Catering (sample)',amt:250000,spent:0},
+ {name:'Gold & Jewellery (sample)',amt:400000,spent:400000},{name:'Photography (sample)',amt:60000,spent:20000},
+ {name:'Decoration (sample)',amt:80000,spent:0},{name:'Dress & Makeup (sample)',amt:70000,spent:35000}]);
+ store.set('vendors',[{name:'Sri Mahal, Salem (sample)',cat:'Hall / Venue',phone:'9876543210',adv:50000,status:'booked',done:true},
+ {name:'Balaji Catering (sample)',cat:'Catering',phone:'9876543210',adv:0,status:'talk',done:false},
+ {name:'Lens King Studio (sample)',cat:'Photography',phone:'9876543210',adv:20000,status:'booked',done:true},
+ {name:'Makeup by Divya (sample)',cat:'Makeup',phone:'9876543210',adv:0,status:'todo',done:false}]);
+ store.set('guests',[{name:'Parents family (sample)',count:12,side:'Common'},{name:'Uncle family (sample)',count:8,side:'Bride side'},
+ {name:'Office friends (sample)',count:15,side:'Groom side'}]);}
 function renderBudget(){const b=store.get('budget',[]),tot=b.reduce((a,x)=>a+x.amt,0),sp=b.reduce((a,x)=>a+x.spent,0);
  $('budTotal').textContent=inr(tot);
  $('budSpent').textContent='Spent '+inr(sp)+' · Balance '+inr(tot-sp)+(sp>tot?' · ⚠️ Budget over aayachu!':'');

@@ -107,18 +107,18 @@ footer b{color:#fff}
 <div>
 <span class="pill">✨ Smart templates • Tanglish + English • No designer needed</span>
 <h1>Shop poster, reel script, caption — <em>ready in 2 minutes!</em></h1>
-<p class="lead">ReelForge small shops and creators-kaga: offer poster design pannu, Tanglish reel script ezhudhu, caption + hashtags generate pannu, 7-day content calendar plan pannu. Ellame phone-laye.</p>
-<div class="hero-cta"><button class="btn" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Create poster</button><button class="btn ghost" onclick="openAuth()">Free account</button></div>
-<div class="ticks"><span>✓ Guest demo</span><span>✓ PNG download</span><span>✓ Tanglish scripts</span><span>✓ ₹299/month</span></div>
-<p class="note">Honest label: Honest label: this is a smart template studio — no live smart model — ready-made professional templates fill in your details. Adhanala zero cost, instant result.</p>
+<p class="lead">For small shops and creators: design an offer poster, write a reel script, generate captions and hashtags, and plan a 7-day content calendar — all on your phone. No account needed to start.</p>
+<div class="hero-cta"><button class="btn" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Create poster</button><button class="btn ghost" onclick="document.getElementById('script-sec').scrollIntoView({behavior:'smooth'})">✍️ Write a reel script</button></div>
+<div class="ticks"><span>✓ No account needed</span><span>✓ PNG download</span><span>✓ Tanglish scripts</span><span>✓ ₹10 trial available</span></div>
+<p class="note">How it works: smart templates fill in your details instantly — no designer and no waiting.</p>
 </div>
-<div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Fresh Juice<br>Daily!</h3><p id="phoneSub">Fresh Juice Corner • Salem</p><div class="price" id="phonePrice">₹49 only</div><p>📞 Call / WhatsApp pannunga</p></div></div>
+<div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Fresh Juice<br>Daily!</h3><p id="phoneSub">Fresh Juice Corner • Salem</p><div class="price" id="phonePrice">₹49 only</div><p>📞 Call / WhatsApp us</p></div></div>
 </div></div>
 
 <section id="poster-sec"><div class="wrap">
-<div class="sec-head"><h2>🎨 Poster Studio</h2><p>Details type pannunga, poster live-a maarum. Pudichadhum PNG download panni WhatsApp status / Instagram-la podunga.</p></div>
+<div class="sec-head"><h2>🎨 Poster Studio</h2><p>Type your details and the poster updates live. Download the PNG for WhatsApp status or Instagram.</p></div>
 <div class="studio">
-<div class="card"><h3>Unga shop details</h3><p class="sub">Ellame unga phone-laye process aagum, server-ku pogadhu.</p>
+<div class="card"><h3>Your shop details</h3><p class="sub">The poster below starts with sample text — replace it with your shop name, offer and number. Everything stays on your phone.</p>
 <div class="grid2">
 <div class="field"><label>Shop / Business name</label><input id="pShop" value="Fresh Juice Corner" oninput="drawPoster()"></div>
 <div class="field"><label>Category</label><select id="pCat" onchange="drawPoster()"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option></select></div>
@@ -129,13 +129,13 @@ footer b{color:#fff}
 <div class="field"><label>Price</label><input id="pPrice" value="₹49 only" oninput="drawPoster()"></div>
 </div>
 <div class="grid2">
-<div class="field"><label>Phone / WhatsApp</label><input id="pPhone" value="90470 70597" oninput="drawPoster()"></div>
+<div class="field"><label>Phone / WhatsApp</label><input id="pPhone" value="" placeholder="Your WhatsApp number" oninput="drawPoster()"></div>
 <div class="field"><label>Place</label><input id="pPlace" value="Salem" oninput="drawPoster()"></div>
 </div>
 <label>Colour theme</label><div class="themes" id="themes"></div>
 <div class="row"><button class="btn" onclick="downloadPoster()">⬇ Download PNG</button><button class="btn ghost" onclick="surprisePoster()">🎲 Surprise headline</button></div>
 </div>
-<div class="poster-box"><canvas id="poster" width="1080" height="1350"></canvas><p class="note">1080 × 1350 • Instagram / WhatsApp ready</p></div>
+<div class="poster-box"><canvas id="poster" width="1080" height="1350"></canvas><p class="note">Sample poster — edit the details to make it yours • 1080 × 1350, Instagram / WhatsApp ready</p></div>
 </div></div></section>
 
 <section id="script-sec" style="background:#fff"><div class="wrap">
@@ -150,8 +150,8 @@ footer b{color:#fff}
 <div class="field"><label>Price / Offer (optional)</label><input id="sPrice" value="₹49, Buy 2 Get 1 Free"></div>
 <button class="btn" onclick="genScript()">✨ Generate script</button>
 </div>
-<div><div class="out" id="scriptOut">Inga unga script varum da 👆 Generate button press pannunga.</div>
-<div class="row"><button class="btn ghost small" onclick="copyText('scriptOut')">📋 Copy script</button><button class="btn ghost small" onclick="genScript()">🔄 Innoru version</button></div></div>
+<div><div class="out" id="scriptOut">Your script will appear here. Tap “Generate script” above.</div>
+<div class="row"><button class="btn ghost small" onclick="copyText('scriptOut')">📋 Copy script</button><button class="btn ghost small" onclick="genScript()">🔄 Another version</button></div></div>
 </div></div></section>
 
 <section id="caption-sec"><div class="wrap">
@@ -165,8 +165,8 @@ footer b{color:#fff}
 </div>
 <button class="btn" onclick="genCaption()">✨ Generate caption</button>
 </div>
-<div><div class="out" id="captionOut">Caption inga varum…</div>
-<div class="row"><button class="btn ghost small" onclick="copyText('captionOut')">📋 Copy caption</button><button class="btn ghost small" onclick="genCaption()">🔄 Innoru version</button></div></div>
+<div><div class="out" id="captionOut">Your caption will appear here. Tap “Generate caption” above.</div>
+<div class="row"><button class="btn ghost small" onclick="copyText('captionOut')">📋 Copy caption</button><button class="btn ghost small" onclick="genCaption()">🔄 Another version</button></div></div>
 </div></div></section>
 
 <section id="calendar-sec" style="background:#fff"><div class="wrap">
@@ -179,7 +179,7 @@ footer b{color:#fff}
 </div></section>
 
 <section id="pricing"><div class="wrap">
-<div class="sec-head"><h2>💎 Pricing</h2><p>₹10 trial-la start pannunga — designer salary vida romba kammi. Guest demo free, account create panni ellame try pannalam.</p></div>
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. No account is needed to use the tools; you only enter an email at checkout.</p></div>
 <div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generate pannalam</li><li>✓ PNG downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Tanglish scripts</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Pilot ellame</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">Payment verify aanadhum access code email varum. Exact amount + UTR rendu-me match aana dhaan unlock aagum.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Popular ellame</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
 
 
@@ -219,7 +219,7 @@ Privacy: unga details unga device-laye irukum (local storage). Account-um local-
 <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@gmail.com"></div>
 <div class="field"><label>Password</label><input id="aPass" type="password" placeholder="Password"></div>
 <button class="btn" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
-<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestMode()">Continue as guest</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestMode()">Continue without account</button>
 <p class="msg" id="authMsg"></p>
 </div></div>
 
@@ -270,7 +270,7 @@ function doAuth(){
   setSession(email,u[email].name);closeModal("authModal");toast("Welcome back da 👋");
  }
 }
-function guestMode(){closeModal("authModal");toast("Guest demo mode — ellame try pannalam da")}
+function guestMode(){closeModal("authModal");toast("No account needed — start creating")}
 
 /* ---------- FamPay checkout ---------- */
 let order=null;
@@ -382,7 +382,7 @@ function genCalendar(){
  toast("7-day calendar ready da 📅");
 }
 function copyCalendar(){if(!calText)genCalendar();navigator.clipboard&&navigator.clipboard.writeText(calText);toast("Calendar copy aachu 📋")}
-function copyText(id){navigator.clipboard&&navigator.clipboard.writeText($(id).textContent);toast("Copy aachu da 📋")}
+function copyText(id){var t=$(id).textContent.trim();if(/will appear here/.test(t)){toast("Generate it first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Copied 📋")}
 
 refreshAuth();drawPoster();genScript();genCaption();genCalendar();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);

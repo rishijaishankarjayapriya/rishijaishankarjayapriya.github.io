@@ -28,7 +28,7 @@ label{font-size:13px;color:#c6cdd8;display:block;margin:0 0 6px;font-weight:600}
 .card{background:linear-gradient(180deg,#182130,#131a26);border:1px solid #2a3342;padding:20px;border-radius:4px}
 .card h3{font-family:"Cormorant Garamond",serif;font-size:29px;margin:6px 0}.price{color:#e7c87e;font-size:24px;font-weight:800}
 .tag{display:inline-block;border:1px solid #c9a35c;color:#e7c87e;padding:3px 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.tag.demo{border-color:#64748b;color:#aeb8c6}.meta{color:#aeb8c6;line-height:1.6;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1}
+.tag.sample{border-color:#64748b;color:#aeb8c6}.meta{color:#aeb8c6;line-height:1.6;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
 .out{background:#0c1119;border:1px solid #2a3342;padding:18px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
 .big{font-family:"Cormorant Garamond",serif;font-size:44px;color:#e7c87e}
@@ -50,18 +50,19 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1e293b"></head><body>
 <header><div class="wrap nav"><a class="logo" href="../" style="text-decoration:none"><span class="mark">P</span><span>RentNest<small>Tech Career Studio</small></span></a>
 <nav><a href="#listings">Listings</a><a href="#add">Add Property</a><a href="#tools">EMI & Receipt</a><a href="#leads">Leads</a><a href="#pricing">Pricing</a></nav>
-<button class="btn ghost" id="authBtn" onclick="openAuth()">Login / Signup</button></div></header>
+<button class="btn ghost" id="authBtn" onclick="openAuth()">Account</button></div></header>
 
 <div class="hero"><div class="wrap">
 <div class="eyebrow">Salem Real Estate • Brokers • Owners • Tenants</div>
 <h1>Sell or rent your home — <em>all in one place.</em></h1>
-<p class="lead">RentNest helps Salem brokers and owners list properties, book site visits, track every lead, calculate EMI and generate rent receipts — Tanglish + English, phone-laye. Demo listings are clearly labelled; your listings stay on your device in this demo.</p>
-<div class="herocta"><a class="btn" href="#listings" style="text-decoration:none">🏠 Listings paarunga</a><a class="btn ghost" href="#add" style="text-decoration:none">+ Property add pannunga</a><button class="btn dark" onclick="guestDemo()">Try guest demonga</button></div>
+<p class="lead">RentNest helps Salem brokers and owners list properties, book site visits, track every lead, calculate EMI and generate rent receipts — right from your phone. No account needed to start. Sample listings are labelled SAMPLE; your listings save on this device.</p>
+<div class="herocta"><a class="btn" href="#listings" style="text-decoration:none">🏠 View listings</a><a class="btn ghost" href="#add" style="text-decoration:none">+ Add your property</a><button class="btn dark" onclick="clearSample()">Clear sample data, start my own</button></div>
 <div class="stats"><div class="stat"><b id="stList">0</b><span>Listings on this device</span></div><div class="stat"><b id="stLead">0</b><span>Leads tracked</span></div><div class="stat"><b id="stVisit">0</b><span>Site visits booked</span></div><div class="stat"><b>₹10</b><span>1-day trial start</span></div></div>
 </div></div>
 
 <section id="listings"><div class="wrap"><div class="eyebrow">Listings</div><h2>Properties in <em>Salem</em></h2>
-<p class="secsub">Search pannunga, filter pannunga, pudicha veetukku site visit book pannunga. “Demo listing” na sample dhaan — real property illa.</p>
+<p class="secsub">Search, filter, and book a site visit for a home you like. Listings marked SAMPLE are examples, not real properties.</p>
+<p><button class="btn dark" onclick="clearSample()">Clear sample data, start my own</button></p>
 <div class="filters"><input id="q" placeholder="Search area, title… e.g. Fairlands" oninput="renderListings()">
 <select id="fType" onchange="renderListings()"><option value="">Rent + Sale</option><option>Rent</option><option>Sale</option></select>
 <select id="fBhk" onchange="renderListings()"><option value="">Any BHK</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
@@ -77,8 +78,9 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 <div><label>BHK</label><select id="pBhk"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
 <div><label>Owner / broker phone (WhatsApp)</label><input id="pPhone" inputmode="tel" placeholder="98XXXXXXXX" pattern="[6-9][0-9]{9}"></div>
 <div><label>Furnishing</label><select id="pFurn"><option>Unfurnished</option><option>Semi-furnished</option><option>Fully furnished</option></select></div>
-<div class="full"><label>Details</label><textarea id="pDesc" rows="3" placeholder="Water, parking, school pakkam, advance evlo…"></textarea></div>
-<button class="btn full" type="submit">Publish listing (demo)</button><p class="note full" id="addMsg"></p></form>
+<div class="full"><label>Details</label><textarea id="pDesc" rows="3" placeholder="Water, parking, near school, advance amount…"></textarea></div>
+<div class="full"><label>Photo (optional)</label><input id="pPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
+<button class="btn full" type="submit">Publish my listing</button><p class="note full" id="addMsg"></p></form>
 
 <div class="card"><h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-top:0">📅 Site-visit booking</h3>
 <form class="form" id="visitForm"><div class="full"><label>Property</label><select id="vProp"></select></div>
@@ -132,13 +134,13 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
 </style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>New property and visit alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>See homes near you first, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep saved homes safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b style="color:#e7c87e">RentNest</b> — Salem real-estate assistant.<br>
-Privacy: demo-la listings, leads, bookings ellame indha device browser-laye save aagum; server-ku pogadhu. Payment verification-ku mattum neenga anuppura PAYVERIFY email use aagum.<br>
+Privacy: listings, leads and bookings save in this device’s browser only; nothing is sent to a server. Payment verification-ku mattum neenga anuppura PAYVERIFY email use aagum.<br>
 <a href="../">← Tech Career Studio</a> &nbsp;•&nbsp; <a href="../#products">All products</a><br><br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <nav class="dock"><a href="#listings"><b>🏠</b>Listings</a><a href="#add"><b>＋</b>Add</a><a href="#leads"><b>👥</b>Leads</a><a href="#pricing"><b>₹</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password mattum dhaan, OTP kedayadhu. Account indha device-laye save aagum (demo).</p>
+<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password mattum dhaan, OTP kedayadhu. Optional account for your profile and purchases; saved on this device only.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <form id="authForm" class="form">
 <div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Ungal peyar"></div>
@@ -146,7 +148,7 @@ Privacy: demo-la listings, leads, bookings ellame indha device browser-laye save
 <div class="full"><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
 <div class="full"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="••••••••"></div>
 <button class="btn full" type="submit" id="authSubmit">Login</button></form>
-<p class="note" id="authMsg"></p><div class="row"><button class="btn dark" onclick="guestDemo()">Guest demo</button><button class="btn ghost" onclick="closeModal('authModal')">Close</button></div></div></div>
+<p class="note" id="authMsg"></p><div class="row"><button class="btn ghost" onclick="closeModal('authModal')">Close — continue without account</button></div></div></div>
 
 <div class="modal" id="payModal"><div class="sheet"><h3 id="payTitle">Checkout</h3><p class="note" id="paySub"></p>
 <div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Indha exact amount-a FamPay Pay with UPInga. Paise amount unga order-ku mattum dhaan — maathadhinga.</p>
@@ -164,10 +166,13 @@ Privacy: demo-la listings, leads, bookings ellame indha device browser-laye save
 <script>
 const $=id=>document.getElementById(id), APP='rentnest', UPI='9047070597@fam';
 const AREAS=['Fairlands','Alagapuram','Hasthampatti','Suramangalam','Ammapet','Gugai','Shevapet','Kondalampatty','Junction','Five Roads','Meyyanur','Steel Plant Road','Omalur Road','Yercaud Road','Other Salem'];
-const DEMO=[{id:'d1',demo:1,title:'2BHK apartment near Fairlands',type:'Rent',area:'Fairlands',price:14000,bhk:2,furn:'Semi-furnished',phone:'9047070597',desc:'Demo listing — lift, parking, metro water. Sample dhaan.'},
-{id:'d2',demo:1,title:'3BHK independent house, Alagapuram',type:'Sale',area:'Alagapuram',price:8500000,bhk:3,furn:'Unfurnished',phone:'9047070597',desc:'Demo listing — 1800 sqft, bore + corporation water. Sample dhaan.'},
-{id:'d3',demo:1,title:'1BHK for bachelors, Suramangalam',type:'Rent',area:'Suramangalam',price:7000,bhk:1,furn:'Fully furnished',phone:'9047070597',desc:'Demo listing — cot, fan, kitchen ready. Sample dhaan.'}];
-let listings=JSON.parse(localStorage.getItem('pm_listings')||'null')||DEMO;
+const SAMPLE=[{id:'d1',sample:1,title:'2BHK apartment near Fairlands',type:'Rent',area:'Fairlands',price:14000,bhk:2,furn:'Semi-furnished',phone:'9047070597',desc:'Sample listing — lift, parking, metro water. Sample dhaan.'},
+{id:'d2',sample:1,title:'3BHK independent house, Alagapuram',type:'Sale',area:'Alagapuram',price:8500000,bhk:3,furn:'Unfurnished',phone:'9047070597',desc:'Sample listing — 1800 sqft, bore + corporation water. Sample dhaan.'},
+{id:'d3',sample:1,title:'1BHK for bachelors, Suramangalam',type:'Rent',area:'Suramangalam',price:7000,bhk:1,furn:'Fully furnished',phone:'9047070597',desc:'Sample listing — cot, fan, kitchen ready. Sample dhaan.'}];
+let listings=JSON.parse(localStorage.getItem('pm_listings')||'null')||SAMPLE;
+let photoData='';
+function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){alert('Photo is large — listing will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
+function clearSample(){listings=listings.filter(p=>!p.sample&&!p.demo);save();renderListings();location.hash='#add';setTimeout(()=>$('pTitle').focus(),350);alert('Sample data cleared — add your property (name, price, photo optional).')}
 let leads=JSON.parse(localStorage.getItem('pm_leads')||'[]');
 let visits=JSON.parse(localStorage.getItem('pm_visits')||'[]');
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
@@ -176,19 +181,19 @@ $('stList').textContent=listings.length;$('stLead').textContent=leads.length;$('
 AREAS.forEach(a=>{$('fArea').innerHTML+='<option>'+a+'</option>';$('pArea').innerHTML+='<option>'+a+'</option>';});
 function renderListings(){const q=$('q').value.toLowerCase(),t=$('fType').value,b=$('fBhk').value,ar=$('fArea').value;
 const list=listings.filter(p=>(!t||p.type===t)&&(!b||String(p.bhk)===b)&&(!ar||p.area===ar)&&(!q||(p.title+' '+p.area+' '+p.desc).toLowerCase().includes(q)));
-$('listingGrid').innerHTML=list.length?list.map(p=>'<article class="card"><span class="tag">'+p.type+'</span> '+(p.demo?'<span class="tag demo">Demo listing</span>':'<span class="tag">Your listing</span>')+
-'<h3>'+esc(p.title)+'</h3><div class="price">'+inr(p.price)+(p.type==='Rent'?'<small style="font-size:14px;color:#aeb8c6"> /month</small>':'')+'</div>'+
+$('listingGrid').innerHTML=list.length?list.map(p=>'<article class="card"><span class="tag">'+p.type+'</span> '+(p.sample?'<span class="tag sample">Sample listing</span>':'<span class="tag">Your listing</span>')+
+(p.photo?'<img src="'+p.photo+'" alt="" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin:.6rem 0">':'')+'<h3>'+esc(p.title)+'</h3><div class="price">'+inr(p.price)+(p.type==='Rent'?'<small style="font-size:14px;color:#aeb8c6"> /month</small>':'')+'</div>'+
 '<p class="meta">📍 '+esc(p.area)+', Salem • 🛏 '+p.bhk+' BHK • 🪑 '+esc(p.furn)+'<br>'+esc(p.desc)+'</p>'+
 '<div class="row"><button class="btn" onclick="enquiry(\''+p.id+'\')">Enquiry</button><a class="btn dark" style="text-align:center;text-decoration:none" target="_blank" href="https://wa.me/91'+p.phone+'?text='+encodeURIComponent('Vanakkam, RentNest-la paathen: '+p.title+' ('+inr(p.price)+'). Details sollunga.')+'">WhatsApp</a></div></article>').join('')
 :'<div class="card"><h3>No homes found</h3><p class="meta">Change the filters, or add your property.</p></div>';
 $('vProp').innerHTML=listings.map(p=>'<option value="'+p.id+'">'+esc(p.title)+' — '+esc(p.area)+'</option>').join('');save();}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function enquiry(id){const p=listings.find(x=>x.id===id);const name=prompt('Ungal peyar?');if(!name)return;const phone=prompt('Phone number (10 digit)?');if(!/^[6-9]\d{9}$/.test(phone||'')){alert('Correct 10-digit phone podunga da');return;}
-leads.unshift({name,phone,note:'Enquiry: '+p.title,when:new Date().toLocaleString('en-IN')});renderLeads();alert('Enquiry save aachu da ✅ Lead CRM-la paarunga.');location.hash='#leads';}
+function enquiry(id){const p=listings.find(x=>x.id===id);const name=prompt('Your name?');if(!name)return;const phone=prompt('Phone number (10 digit)?');if(!/^[6-9]\d{9}$/.test(phone||'')){alert('Please enter a correct 10-digit phone number');return;}
+leads.unshift({name,phone,note:'Enquiry: '+p.title,when:new Date().toLocaleString('en-IN')});renderLeads();alert('Enquiry saved ✅ See it in Lead CRM.');location.hash='#leads';}
 function renderLeads(){$('leadBody').innerHTML=leads.map(l=>'<tr><td>'+esc(l.name)+'</td><td>'+esc(l.phone)+'</td><td>'+esc(l.note)+'</td><td>'+esc(l.when)+'</td><td><a target="_blank" href="https://wa.me/91'+l.phone+'" style="color:#e7c87e;font-weight:700">WhatsApp</a></td></tr>').join('');
 $('leadEmpty').style.display=leads.length?'none':'block';save();}
-$('addForm').onsubmit=e=>{e.preventDefault();listings.unshift({id:'u'+Date.now(),title:$('pTitle').value,type:$('pType').value,area:$('pArea').value,price:+$('pPrice').value,bhk:+$('pBhk').value,furn:$('pFurn').value,phone:$('pPhone').value||'9047070597',desc:$('pDesc').value||'Details-ku call pannunga.'});
-e.target.reset();renderListings();$('addMsg').innerHTML='<span class="ok">✅ Listing live (indha device demo-la). Keela paarunga.</span>';location.hash='#listings';};
+$('addForm').onsubmit=e=>{e.preventDefault();listings.unshift({id:'u'+Date.now(),title:$('pTitle').value,type:$('pType').value,area:$('pArea').value,price:+$('pPrice').value,bhk:+$('pBhk').value,furn:$('pFurn').value,phone:$('pPhone').value||'9047070597',desc:$('pDesc').value||'Call for details.',photo:photoData});photoData='';
+e.target.reset();renderListings();$('addMsg').innerHTML='<span class="ok">✅ Your listing is saved on this device. See it below.</span>';location.hash='#listings';};
 $('visitForm').onsubmit=e=>{e.preventDefault();const p=listings.find(x=>x.id===$('vProp').value);
 const v={name:$('vName').value,phone:$('vPhone').value,note:'Site visit: '+(p?p.title:'')+' • '+$('vDate').value+' '+$('vTime').value,when:new Date().toLocaleString('en-IN')};
 visits.unshift(v);leads.unshift(v);renderLeads();$('visitMsg').innerHTML='<span class="ok">✅ Visit book aachu: '+esc(v.note)+'</span>';e.target.reset();};
@@ -230,8 +235,7 @@ if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="er
 users[email]={name:$('aName').value||'Broker',phone:$('aPhone').value,pass};localStorage.setItem('pm_users',JSON.stringify(users));}
 else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password sari illa da. Signup pannirukeengala?</span>';return;}
 localStorage.setItem('pm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Vanakkam '+users[email].name+' 👋');};
-function setAuthBtn(){const u=JSON.parse(localStorage.getItem('pm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Login / Signup';}
-function guestDemo(){closeModal('authModal');location.hash='#listings';}
+function setAuthBtn(){const u=JSON.parse(localStorage.getItem('pm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderListings();renderLeads();setAuthBtn();calcEmi();
 </script>
