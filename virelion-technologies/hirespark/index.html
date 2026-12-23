@@ -241,14 +241,14 @@ try{
 <!-- HOME -->
 <section class="view on" id="view-home">
  <div class="hero">
-  <span class="chip">For students &amp; job seekers · Login to start</span>
+  <span class="chip" id="hs-hero-chip">For students &amp; job seekers · Login to start</span>
   <h1 style="margin-top:16px">Get job-ready. <em>From resume to offer.</em></h1>
   <p>HireSpark helps you build a clean resume, check your ATS keyword score against a real job description, practise mock interviews, track every application and write HR emails — all in one place.</p>
   <div class="row">
    <button class="btn" onclick="go('resume')">▤ Build my resume</button>
    <button class="btn ghost" onclick="go('interview')">🎙 Practise interview</button>
   </div>
-  <p style="margin:18px 0 0;font-size:12.5px;color:#8fb3cc">Login to start. Tools work on your device; no job guarantee, just your effort + our tools.</p>
+  <p id="hs-login-note" style="margin:18px 0 0;font-size:12.5px;color:#8fb3cc">Login to start. Tools work on your device; no job guarantee, just your effort + our tools.</p>
  </div>
 
  <div class="grid g4 sec">
@@ -277,7 +277,7 @@ try{
    <div class="grid g2" style="gap:0 14px">
     <div class="field"><label>Full name</label><input id="r-name" placeholder="e.g. Arun Kumar S"></div>
     <div class="field"><label>Job role / headline</label><input id="r-role" placeholder="e.g. Python Developer"></div>
-    <div class="field"><label>Email</label><input id="r-email" type="email" placeholder="you@gmail.com"></div>
+    <div class="field"><label>Email</label><input id="r-email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="you@gmail.com"></div>
     <div class="field"><label>Phone</label><input id="r-phone" placeholder="+91 98765 43210"></div>
     <div class="field"><label>City</label><input id="r-city" placeholder="Salem, Tamil Nadu"></div>
     <div class="field"><label>LinkedIn / GitHub</label><input id="r-link" placeholder="linkedin.com/in/you"></div>
@@ -368,9 +368,9 @@ try{
  </div>
  <div class="card">
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="t-filters"></div>
-  <input class="tcs-search" id="t-search" type="search" placeholder="🔍 Search company, role or status…" aria-label="Search applications" oninput="var n=tcsFilter(this,'#t-body tr');document.getElementById('t-nomatch').style.display=(this.value&&!n)?'block':'none'">
+  <input class="tcs-search" id="t-search" type="search" autocomplete="off" placeholder="🔍 Search company, role or status…" aria-label="Search applications" oninput="var n=tcsFilter(this,'#t-body tr');document.getElementById('t-nomatch').style.display=(this.value&&!n)?'block':'none'">
   <p id="t-nomatch" style="display:none;color:var(--mut)">No applications match your search. Try a different company or role.</p>
-  <div class="tblwrap"><table><thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="t-body"></tbody></table></div>
+  <div class="tblwrap"><table><thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th>Delete</th></tr></thead><tbody id="t-body"></tbody></table></div>
   <div class="empty" id="t-empty"><div class="big">▦</div><b>No applications yet</b><p>Add your first company above to start tracking. 💪</p></div>
  </div></div>
 </section>
@@ -538,7 +538,7 @@ document.addEventListener("DOMContentLoaded",function(){
    <div style="margin-top:12px"><a class="btn sm" id="pay-upi" href="#">📱 Open UPI app &amp; pay</a></div>
   </div>
   <div class="err" id="pay-err"></div>
-  <div class="field"><label>Your email (access details will be sent here)</label><input id="pay-email" type="email" placeholder="you@gmail.com"></div>
+  <div class="field"><label>Your email (access details will be sent here)</label><input id="pay-email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="you@gmail.com"></div>
   <div class="field"><label>12-digit UTR / transaction ID</label><input id="pay-utr" inputmode="numeric" maxlength="12" placeholder="e.g. 612345678901"></div>
   <button class="btn" style="width:100%" onclick="submitPayment()">I have paid — verify</button>
   <p style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.6">A screenshot alone cannot unlock access. Access is confirmed only when the exact amount and exact UTR both match.</p>
@@ -714,7 +714,7 @@ function renderJobs(){
  $('t-body').innerHTML=list.map(j=>`<tr>
   <td><b>${esc(j.company)}</b></td><td>${esc(j.role)}</td><td>${esc(j.date||'—')}</td>
   <td><select style="width:auto;padding:7px 10px;font-size:13px" onchange="setStatus(${j.id},this.value)">${STATUSES.slice(1).map(s=>`<option ${s===j.status?'selected':''}>${s}</option>`).join('')}</select></td>
-  <td><button class="btn ghost sm" onclick="delJob(${j.id})">✕</button></td></tr>`).join('')
+  <td><button class="btn ghost sm hs-del" aria-label="Delete ${esc(j.company)} application" onclick="delJob(${j.id})">🗑 Delete</button></td></tr>`).join('')
   ||(jobs.length?'<tr><td colspan="5" style="color:var(--mut)">No applications with this status yet.</td></tr>':'');
  const q=$('t-search');if(q&&q.value)tcsFilter(q,'#t-body tr');
 }
@@ -726,14 +726,14 @@ function addJob(){
  saveJobs();toast('Application added. All the best! 🍀');
 }
 function setStatus(id,s){const j=jobs.find(x=>x.id===id);if(j){j.status=s;saveJobs();if(s==='Offer')toast('🎉 You got an OFFER! Amazing!')}}
-function delJob(id){const i=jobs.findIndex(x=>x.id===id);if(i<0)return;const gone=jobs[i];tcsConfirmDelete(gone.company+' application',()=>{jobs.splice(i,1);saveJobs();tcsUndo('Application deleted',()=>{jobs.splice(Math.min(i,jobs.length),0,gone);saveJobs()})})}
+function delJob(id){const i=jobs.findIndex(x=>x.id===id);if(i<0)return;const gone=jobs[i];const run=()=>{jobs.splice(i,1);saveJobs();tcsUndo('Application deleted',()=>{jobs.splice(Math.min(i,jobs.length),0,gone);saveJobs()})};if(window.hsConfirmDelete)hsConfirmDelete(gone.company+' application',run);else if(confirm('Delete '+gone.company+' application?'))run()}
 function renderStats(){
  $('st-total').textContent=jobs.length;
  $('st-interview').textContent=jobs.filter(j=>j.status==='Interview').length;
  $('st-offer').textContent=jobs.filter(j=>j.status==='Offer').length;
  const a=localStorage.getItem('jm_ats');$('st-ats').textContent=a?a+'%':'—';
 }
-$('t-date').value=new Date().toISOString().slice(0,10);
+$('t-date').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 renderJobs();renderStats();renderUser();/* Mandatory login gate applies before opening. */
 function genEmail(){
  const n=$('e-name').value.trim()||'Your Name',c=$('e-company').value.trim()||'your company',r=$('e-role').value.trim()||'the open role',
@@ -769,7 +769,7 @@ function openCheckout(item,base){
  const upi=`upi://pay?pa=9047070597@fam&pn=Virelion%20Technologies&am=${amt}&cu=INR&tn=${order}`;
  $('pay-upi').href=upi;
  $('pay-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=380x380&data='+encodeURIComponent(upi);
- const u=currentUser();if(u&&u.email)$('pay-email').value=u.email;
+ $('pay-email').value='';/* azfix1: no prefilled email */
  $('pay-step1').style.display='block';$('pay-step2').style.display='none';$('pay-err').style.display='none';
  $('pay-overlay').classList.add('on');
 }
@@ -1301,7 +1301,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
 <b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
-<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<input id="tcsRedeemEmail" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
 <div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
@@ -1422,6 +1422,114 @@ setTimeout(check,1800);
 })();
 </script>
 <!--/tcs-login-visible-->
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=english4").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=azfix1").catch(function(){});});}</script>
+
+<!--hirespark-azfix1-->
+<meta name="hirespark-version" content="azfix1">
+<style id="hirespark-azfix1-css">
+/* azfix1: Access-code button stacked clear above Add job / dock / chat,
+   labelled Delete buttons tappable, delete confirm dialog, clear-email ✕. */
+#tcs-pay-redeem{bottom:calc(232px + env(safe-area-inset-bottom,0px))!important;right:14px!important;z-index:2147481700!important}
+#tcsRedeemCard{max-height:calc(100dvh - 320px);overflow-y:auto}
+body:has(#tcsChatPanel.open) #tcs-pay-redeem,body:has(#tcs-profile-menu.open) #tcs-pay-redeem{display:none!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(320px + env(safe-area-inset-bottom,0px))!important}
+.hs-del{min-height:44px!important;white-space:nowrap;color:#b91c1c!important;border:1px solid #fecaca!important;background:#fff5f5!important}
+#hsDelBox{display:none}
+#hsDelBox.open{display:flex!important;position:fixed!important;inset:0!important;z-index:2147483190!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;padding:16px;box-sizing:border-box;background:rgba(4,20,38,.66)}
+#hsDelBox .card{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto}
+.hs-clear-wrap{position:relative}
+.hs-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#eef2f7;color:#334155;font-weight:800;cursor:pointer;display:none}
+.hs-clear-wrap.has-val .hs-clear{display:block}
+.hs-clear-wrap input{padding-right:48px!important}
+#hsVersionBadge{margin-top:10px;font-size:.82rem;font-weight:800;opacity:.8;text-align:center}
+</style>
+<script id="hirespark-azfix1-js">
+(function(){
+window.__HIRESPARK_VERSION='azfix1';
+function $(id){return document.getElementById(id)}
+function todayIST(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+window.hsTodayIST=todayIST;
+/* applied date always IST today on load (never yesterday-UTC) */
+var td=$('t-date');if(td&&!td.dataset.hsTouched){td.value=todayIST();
+ td.addEventListener('change',function(){td.dataset.hsTouched='1'})}
+
+/* --- signed-in wording: no "Login to start" once signed in --- */
+function signedIn(){
+ var gate=$('tcs-auth-gate'),btn=$('tcs-profile-btn');
+ if(btn&&!btn.hidden&&(!gate||gate.hidden))return true;
+ try{var s=JSON.parse(localStorage.getItem('jm_session')||'null');
+  if(s&&s.email)return true;}catch(e){}
+ var em=document.querySelector('#tcs-profile-menu .tcs-pm-email');
+ if(em&&/@/.test(em.textContent||'')&&(!gate||gate.hidden))return true;
+ return false;}
+function paintWording(){
+ var chip=$('hs-hero-chip'),note=$('hs-login-note');if(!chip&&!note)return;
+ if(signedIn()){
+  if(chip)chip.textContent='For students & job seekers · Welcome back 👋';
+  if(note)note.textContent='You are signed in ✅ Tools work on your device; no job guarantee, just your effort + our tools.';
+ }else{
+  if(chip)chip.textContent='For students & job seekers · Login to start';
+  if(note)note.textContent='Login to start. Tools work on your device; no job guarantee, just your effort + our tools.';
+ }}
+paintWording();setInterval(paintWording,700);
+
+/* --- prefill email clear: wipe autofilled values, ✕ clear buttons --- */
+function addClear(input){
+ if(!input||input.dataset.hsClear)return;input.dataset.hsClear='1';
+ input.setAttribute('autocomplete','off');
+ var wrap=document.createElement('div');wrap.className='hs-clear-wrap';
+ input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+ var b=document.createElement('button');b.type='button';b.className='hs-clear';
+ b.textContent='✕';b.setAttribute('aria-label','Clear email');
+ wrap.appendChild(b);
+ function sync(){wrap.classList.toggle('has-val',!!input.value)}
+ input.addEventListener('input',sync);sync();
+ b.onclick=function(){input.value='';sync();input.focus();
+  input.dispatchEvent(new Event('input',{bubbles:true}));};}
+['pay-email','tcsRedeemEmail'].forEach(function(id){
+ var el=$(id);if(el){el.value='';addClear(el);}});
+/* search must never start prefilled with an email/autofill */
+var ts=$('t-search');if(ts){ts.value='';ts.setAttribute('autocomplete','off');}
+/* resume email: only clear stale brand/example prefills, keep user's own */
+var re=$('r-email');
+if(re&&/vireliontechnologies@|techcareerstudio|you@gmail\.com|example\.com/i.test(re.value||'')){
+ re.value='';re.dispatchEvent(new Event('input',{bubbles:true}));}
+if(re)addClear(re);
+
+/* --- delete job: visible in-page confirm (native confirm can be blocked) --- */
+function ensureDelBox(){
+ var box=$('hsDelBox');
+ if(!box){box=document.createElement('div');box.id='hsDelBox';
+  box.setAttribute('role','dialog');box.setAttribute('aria-label','Delete application');
+  box.innerHTML='<div class="card"><h2>🗑 Delete application?</h2>'+
+   '<p class="sub" id="hsDelText"></p>'+
+   '<div class="row"><button class="btn" id="hsDelYes" type="button">🗑 Yes, delete</button>'+
+   '<button class="btn ghost" id="hsDelNo" type="button">✕ Cancel</button></div></div>';
+  document.body.appendChild(box);}
+ if(box.parentNode!==document.body)document.body.appendChild(box);
+ return box;}
+var pendingRun=null;
+window.hsConfirmDelete=function(label,run){
+ var box=ensureDelBox();pendingRun=run;
+ var t=$('hsDelText');
+ if(t)t.textContent='Delete '+label+'? You can undo for a few seconds after deleting.';
+ box.classList.add('open');
+ var no=$('hsDelNo');if(no){try{no.focus({preventScroll:true})}catch(e){}}};
+function closeDel(){var box=$('hsDelBox');if(box)box.classList.remove('open');pendingRun=null;}
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#hsDelYes')){e.preventDefault();var run=pendingRun;closeDel();if(run)run();return}
+ if(t.closest('#hsDelNo')){e.preventDefault();closeDel();
+  if(window.toast)try{toast('Delete cancelled — application kept')}catch(err){}return}
+ if(t.id==='hsDelBox'){closeDel();return}
+},true);
+
+/* version badge in footer */
+var foot=document.querySelector('footer');
+if(foot&&!$('hsVersionBadge')){var v=document.createElement('div');
+ v.id='hsVersionBadge';v.textContent='HireSpark · Version azfix1 · Product of Virelion Technologies';
+ foot.appendChild(v);}
+})();
+</script>
 </body>
 </html>
