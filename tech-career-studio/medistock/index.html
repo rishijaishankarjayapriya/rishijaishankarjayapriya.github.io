@@ -175,8 +175,8 @@ function addMed(){const name=$('mName').value.trim(),qty=parseInt($('mQty').valu
  if(!name||isNaN(qty)||isNaN(mrp)||!exp){toast('Medicine name, qty, MRP, expiry ellame podunga da');return}
  const s=store.get('stock',[]);s.unshift({name,batch:$('mBatch').value.trim()||'—',qty,mrp,exp});store.set('stock',s);
  ['mName','mBatch','mQty','mMrp','mExp'].forEach(i=>$(i).value='');renderAll();toast('Medicine add aayachu ✅')}
-function delMed(i){const s=store.get('stock',[]);s.splice(i,1);store.set('stock',s);renderAll()}
-function chQty(i,d){const s=store.get('stock',[]);s[i].qty=Math.max(0,s[i].qty+d);store.set('stock',s);renderAll()}
+function delMed(i){const s=store.get('stock',[]);if(!s[i])return;s.splice(i,1);store.set('stock',s);renderAll()}
+function chQty(i,d){const s=store.get('stock',[]);if(!s[i])return;s[i].qty=Math.max(0,s[i].qty+d);store.set('stock',s);renderAll()}
 function renderStock(){const s=store.get('stock',[]),q=$('mSearch').value.toLowerCase(),f=$('mFilter').value;
  $('stockBody').innerHTML=s.map((m,i)=>({m,i,st:medStatus(m)})).filter(({m,st})=>
   (m.name+' '+m.batch).toLowerCase().includes(q)&&(f==='all'||(f==='low'&&m.qty<=10)||(f==='exp'&&st.days<=30)))

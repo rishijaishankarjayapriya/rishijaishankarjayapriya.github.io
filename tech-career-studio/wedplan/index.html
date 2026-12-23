@@ -203,9 +203,9 @@ function addCat(){const name=$('bcName').value.trim(),amt=parseFloat($('bcAmt').
  if(!name||isNaN(amt)||amt<0){toast('Category + budget amount podunga');return}
  const b=store.get('budget',[]);b.push({name,amt,spent:0});store.set('budget',b);
  $('bcName').value='';$('bcAmt').value='';renderBudget();toast('Category add aayachu ❀')}
-function addSpent(i){const v=parseFloat($('sp'+i).value);if(isNaN(v)||v<=0){toast('Spent amount podunga');return}
- const b=store.get('budget',[]);b[i].spent+=v;store.set('budget',b);renderBudget()}
-function delCat(i){const b=store.get('budget',[]);b.splice(i,1);store.set('budget',b);renderBudget()}
+function addSpent(i){const el=$('sp'+i);if(!el)return;const v=parseFloat(el.value);if(isNaN(v)||v<=0){toast('Spent amount podunga');return}
+ const b=store.get('budget',[]);if(!b[i])return;b[i].spent+=v;store.set('budget',b);renderBudget()}
+function delCat(i){const b=store.get('budget',[]);if(!b[i])return;b.splice(i,1);store.set('budget',b);renderBudget()}
 
 /* ---------- Vendors ---------- */
 const ST={booked:'Booked ✓',talk:'Pesitu irukom',todo:'Innum book pannala'};
@@ -222,9 +222,9 @@ function addVendor(){const name=$('vName').value.trim(),phone=$('vPhone').value.
  if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Vendor peru + correct mobile podunga');return}
  const v=store.get('vendors',[]);v.unshift({name,cat:$('vCat').value,phone,adv:parseFloat($('vAdv').value)||0,status:'todo',done:false});
  store.set('vendors',v);['vName','vPhone','vAdv'].forEach(i=>$(i).value='');renderVendors();toast('Vendor add aayachu ❀')}
-function togVendor(i){const v=store.get('vendors',[]);v[i].done=!v[i].done;if(v[i].done)v[i].status='booked';store.set('vendors',v);renderVendors()}
-function setStatus(i,s){const v=store.get('vendors',[]);v[i].status=s;v[i].done=s==='booked';store.set('vendors',v);renderVendors()}
-function delVendor(i){const v=store.get('vendors',[]);v.splice(i,1);store.set('vendors',v);renderVendors()}
+function togVendor(i){const v=store.get('vendors',[]);if(!v[i])return;v[i].done=!v[i].done;if(v[i].done)v[i].status='booked';store.set('vendors',v);renderVendors()}
+function setStatus(i,s){const v=store.get('vendors',[]);if(!v[i])return;v[i].status=s;v[i].done=s==='booked';store.set('vendors',v);renderVendors()}
+function delVendor(i){const v=store.get('vendors',[]);if(!v[i])return;v.splice(i,1);store.set('vendors',v);renderVendors()}
 
 /* ---------- Guests ---------- */
 function renderGuests(){const g=store.get('guests',[]),tot=g.reduce((a,x)=>a+x.count,0);
@@ -238,7 +238,7 @@ function addGuest(){const name=$('gName').value.trim(),count=Math.max(1,parseInt
  if(!name){toast('Guest / family peru podunga');return}
  const g=store.get('guests',[]);g.unshift({name,count,side:$('gSide').value});store.set('guests',g);
  $('gName').value='';renderGuests();toast('Guest add aayachu ❀')}
-function delGuest(i){const g=store.get('guests',[]);g.splice(i,1);store.set('guests',g);renderGuests()}
+function delGuest(i){const g=store.get('guests',[]);if(!g[i])return;g.splice(i,1);store.set('guests',g);renderGuests()}
 
 /* ---------- Invitation ---------- */
 function inviteHTML(){const bride=$('iBride').value.trim()||'Priya',groom=$('iGroom').value.trim()||'Arun';
