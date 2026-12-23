@@ -1038,7 +1038,7 @@ function renderCustomers(){
   </div>
   <div class="card"><h3>➕ New customer</h3>
     <form class="inline" id="customerForm" style="grid-template-columns:1fr">
-      <label>Name<input name="name" required placeholder="Anitha Akka"></label>
+      <label>Name<input name="name" required placeholder="Customer name"></label>
       <label>WhatsApp number<input name="phone" inputmode="tel" placeholder="98XXX XXXXX"></label>
       <label>Area<input name="area" placeholder="Om Sakthi Nagar"></label>
       <button class="btn gold" type="submit">👥 Add customer</button>
@@ -1373,7 +1373,7 @@ function aiChatHTML(){
     <button class="btn wa" id="aiSend">Send ➤</button>
     <button class="btn small" id="aiVoiceToggle" title="Voice reply on/off">${aiVoiceOut?"🔊":"🔇"}</button>
   </div>
-  <p class="note" style="margin-top:10px">The chatbot answers only from your shop data — sales, stock, credit, profit, forecast, reorder and offers. It also creates orders and reminders. Voice input in English (en-IN), voice reply-um varum.</p></div>`;
+  <p class="note" style="margin-top:10px">The chatbot answers only from your shop data — sales, stock, credit, profit, forecast, reorder and offers. It also creates orders and reminders. Voice input in English (en-IN), voice replies are available.</p></div>`;
 }
 /* ===== AI Brain view ===== */
 function renderAI(){
@@ -2311,7 +2311,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
     <p class="note">${S.orders.length} orders will be exported. Confirm Tally mapping with your accountant.</p></div>
    <div class="card"><h3>📍 Delivery GPS</h3>
     <label>Customer<select id="gpsCust">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.area)}</option>`).join("")}</select></label>
-    <div class="actions"><button class="btn gold" id="gpsBtn">📍 En location + route</button><a class="btn" target="_blank" rel="noopener" id="gpsMap" href="https://www.google.com/maps/search/?api=1&query=Salem">🗺️ Google Maps</a></div>
+    <div class="actions"><button class="btn gold" id="gpsBtn">📍 My location + route</button><a class="btn" target="_blank" rel="noopener" id="gpsMap" href="https://www.google.com/maps/search/?api=1&query=Salem">🗺️ Google Maps</a></div>
     <p class="note" id="gpsStatus">With GPS permission you get a current-location link + customer-area route. Live rider tracking comes with the backend pilot.</p></div>
    <div class="card" style="grid-column:span 2"><h3>🏪 Supplier Marketplace <small>(demo listings)</small></h3>
     ${market.map(m=>`<div class="row"><div class="grow"><b>${m[0]}</b><small>${m[1]} · ${m[2]} · ${m[3]}</small></div>
@@ -2411,7 +2411,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
 (function(){
  function paint(){try{
   if(typeof S!=="undefined"&&S.ownShop){
-   document.getElementById("ownShopTitle").textContent="✅ Your own shop — "+(S.shop&&S.shop.name||"En Kadai");
+   document.getElementById("ownShopTitle").textContent="✅ Your own shop — "+(S.shop&&S.shop.name||"My Shop");
    document.getElementById("ownShopText").textContent="Your products sync to your account. Sample data was cleared. Add more products — name + price is enough.";
    var _c=document.getElementById("clearSampleBtn");if(_c)_c.style.display="none";
    var pill=document.querySelector(".pill.live");if(pill)pill.textContent="● MY SHOP";
@@ -2421,12 +2421,12 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
  document.getElementById("addOwnBtn").onclick=function(){form.style.display="flex";form.querySelector('[name="name"]').focus();form.scrollIntoView({behavior:"smooth",block:"center"})};
  var _csb=document.getElementById("clearSampleBtn");if(_csb)_csb.onclick=function(){
   if(!confirm("Sample products, customers, orders and credit will all be cleared. Start your own shop?"))return;
-  var name=prompt("Your shop name?","En Kadai");if(name===null)return;
+  var name=prompt("Your shop name?","My Shop");if(name===null)return;
   try{
    S.products=[];S.customers=[];S.orders=[];S.udhaar=[];
    if(Array.isArray(S.history))S.history=S.history.map(function(d){return{day:d.day,sales:0,profit:0,orders:0}});
    if(Array.isArray(S.chat))S.chat=[];if(Array.isArray(S.activity))S.activity=[];
-   S.shop=Object.assign({},S.shop,{name:(name.trim()||"En Kadai")});S.ownShop=true;
+   S.shop=Object.assign({},S.shop,{name:(name.trim()||"My Shop")});S.ownShop=true;
    save();renderAll();paint();
    form.style.display="flex";form.querySelector('[name="name"]').focus();
    document.getElementById("ownProductMsg").textContent="✅ Sample cleared! Now add your first product.";
@@ -3028,10 +3028,14 @@ setTimeout(check,1800);
 })();
 </script>
 <!--/tcs-login-visible-->
-<script>(function(){try{var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
-for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(!k||/password|auth|session|token/i.test(k))continue;
-var v=localStorage.getItem(k);if(v&&v.indexOf(OLD)>-1)localStorage.setItem(k,v.split(OLD).join(NEW));}
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('input[type=email]').forEach(function(el){
-if(el.value===OLD)el.value='';});});}catch(e){}})();</script>
-</body>
+
+<script>/*virelion-english3*/(function(){try{
+var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
+var PAIRS=[[OLD,NEW],['Vanakkam','Welcome'],['vanakkam','welcome'],['En location','My location'],['en location','my location'],['voice reply-um varum','voice replies are available'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance']];
+function scrub(v){if(!v)return v;var o=v;PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});return o}
+[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v);if(n!==v)st.setItem(k,n)}}catch(e){}});
+function fixDom(){try{document.querySelectorAll('input,textarea').forEach(function(el){if(el.value&&el.value.indexOf(OLD)>-1)el.value=el.value.split(OLD).join('');if(el.placeholder)el.placeholder=scrub(el.placeholder)});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=scrub(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixDom);else fixDom();
+var _n=0,_iv=setInterval(function(){fixDom();if(++_n>20)clearInterval(_iv)},1500);
+}catch(e){}})();</script></body>
 </html>

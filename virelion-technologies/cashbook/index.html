@@ -1258,5 +1258,13 @@ setTimeout(check,350);
 })();
 </script>
 <!--/tcs-login-visible-->
-</body>
+<script>/*virelion-english3*/(function(){try{
+var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
+var PAIRS=[[OLD,NEW],['Vanakkam','Welcome'],['vanakkam','welcome'],['En location','My location'],['en location','my location'],['voice reply-um varum','voice replies are available'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance']];
+function scrub(v){if(!v)return v;var o=v;PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});return o}
+[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v);if(n!==v)st.setItem(k,n)}}catch(e){}});
+function fixDom(){try{document.querySelectorAll('input,textarea').forEach(function(el){if(el.value&&el.value.indexOf(OLD)>-1)el.value=el.value.split(OLD).join('');if(el.placeholder)el.placeholder=scrub(el.placeholder)});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=scrub(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixDom);else fixDom();
+var _n=0,_iv=setInterval(function(){fixDom();if(++_n>20)clearInterval(_iv)},1500);
+}catch(e){}})();</script></body>
 </html>
