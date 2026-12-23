@@ -738,7 +738,7 @@ function seed(){
     seq:100};
 }
 const KEY="kadaimate-v1";
-function emptyState(){return{shop:{name:"My Shop",area:"",phone:"",upi:""},products:[],customers:[],orders:[],udhaar:[],history:["Mon","Tue","Wed","Thu","Fri","Sat"].map(day=>({day,sales:0,profit:0,orders:0})),chat:[],activity:[],seq:100,ownShop:true,emptyV1:true}}
+function emptyState(){return{shop:{name:"My Shop",area:"",phone:"",upi:"",reportWhatsApp:""},products:[],customers:[],orders:[],udhaar:[],history:["Mon","Tue","Wed","Thu","Fri","Sat"].map(day=>({day,sales:0,profit:0,orders:0})),chat:[],activity:[],seq:100,ownShop:true,emptyV1:true}}
 function sanitizeState(x){
   const base=emptyState();
   if(!x||typeof x!=="object"||Array.isArray(x))return base;
@@ -872,6 +872,29 @@ function billText(order,customer){
 function upiLink(order){
   return `upi://pay?pa=${encodeURIComponent(S.shop.upi)}&pn=${encodeURIComponent(S.shop.name)}&am=${order.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent("KadaiMate bill "+order.id)}`;
 }
+function reportWhatsAppNumber(){
+  let n=String((S.shop&&S.shop.reportWhatsApp)||"").replace(/\D/g,"");
+  if(!n){try{const pr=JSON.parse(localStorage.getItem("tcs_profile_kadaimate")||"{}");n=String(pr.reportWhatsApp||"").replace(/\D/g,"")}catch(e){}}
+  if(n.length===11&&n.startsWith("0"))n=n.slice(1);
+  if(n.length===10)n="91"+n;
+  return n.length>=11?n:"";
+}
+function dailyReportText(){
+  return `KadaiMate Daily Report\nShop: ${S.shop.name}\nDate: ${dateStr(Date.now())}\nToday's sales: ${inr(todaySales())}\nOrders: ${todayOrders().length}\nProfit (est.): ${inr(todayProfit())}\nCredit outstanding: ${inr(totalUdhaar())}\nLow stock items: ${lowStock().length}\n— KadaiMate AI, Product of Virelion Technologies`;
+}
+function reportWhatsAppHref(){
+  const n=reportWhatsAppNumber();if(!n)return null;
+  return "https://wa.me/"+n+"?text="+encodeURIComponent(dailyReportText());
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-report-wa]");if(!b)return;
+  const href=reportWhatsAppHref();
+  if(!href){toast("Add your WhatsApp number in Settings first");
+    try{showView("setup");renderSetup()}catch(_){}
+    setTimeout(()=>{const el=document.querySelector("#shopForm input[name='reportWhatsApp']");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus()}},200);
+    return;}
+  window.open(href,"_blank","noopener");
+});
 
 /* ---- Renderers ---- */
 let currentBill=null, chatCustomer="c1";
@@ -904,7 +927,7 @@ function renderDashboard(){
   <h2 class="sec">Shop pulse <small>— everything at a glance</small></h2>
   <div class="grid cols2">
     <div class="card"><h3>🧾 Recent orders</h3>${[...S.orders].sort((a,b)=>b.time-a.time).slice(0,5).map(orderRow).join("")||'<p class="note">No orders yet. Try an order in the WhatsApp tab!</p>'}
-      <div class="actions"><button class="btn wa small" data-goto="orders">💬 New WhatsApp order</button><button class="btn small" data-goto="reports">📈 Full report</button></div></div>
+      <div class="actions"><button class="btn wa small" data-goto="orders">💬 New WhatsApp order</button><button class="btn small" data-goto="reports">📈 Full report</button><button class="btn wa small" data-report-wa>📲 Send report to WhatsApp</button></div><p class="note">Report opens in WhatsApp to your own number (set in Settings) — press Send there.</p></div>
     <div>
       ${low.length?`<div class="alert">⚠️ <b>Stock alert:</b> ${low.map(p=>`${esc(p.name)} (${fmtQty(p.stock,p.unit)} left)`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="stock">View reorder list →</button></div></div>`:""}
       ${overdue.length?`<div class="alert red">📒 <b>Credit overdue:</b> ${overdue.map(u=>`${esc(cust(u.customerId).name)} ${inr(u.amount-u.paid)}`).join(" · ")}<div class="actions"><button class="btn small gold" data-goto="udhaar">Send polite reminder →</button></div></div>`:""}
@@ -1121,8 +1144,8 @@ function renderReports(){
       ${topList.map(([pid,v])=>`<div class="row"><div class="grow"><b>${prod(pid).emoji} ${esc(prod(pid).name)}</b></div><b>${inr(v)}</b></div>`).join("")||'<p class="note">No orders yet.</p>'}
       </div>
       <div class="card" style="margin-top:16px"><h3>📲 Daily summary message</h3>
-      <div class="msg out" style="max-width:100%">${esc(summary)}</div>
-      <div class="actions"><a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary)}">💬 Send on WhatsApp</a>
+      <div class="msg out" style="max-width:100%">${esc(summary)}</div><p class="note">Opens WhatsApp to your own report number (Settings) — press Send there. Not automatic.</p>
+      <div class="actions"><button class="btn wa small" data-report-wa>📲 Send report to WhatsApp</button>
       <button class="btn small" id="copySummary">📋 Copy summary</button></div></div>
     </div>
   </div>`;
@@ -1908,6 +1931,7 @@ function renderSetup(){
   if(_profile.business&&(!S.shop.name||S.shop.name==="My Shop"))S.shop.name=_profile.business;
   if(_profile.area&&!S.shop.area)S.shop.area=_profile.area;
   if(_profile.phone&&!S.shop.phone)S.shop.phone=_profile.phone;
+  if(_profile.reportWhatsApp&&!S.shop.reportWhatsApp)S.shop.reportWhatsApp=_profile.reportWhatsApp;
   $("#view-setup").innerHTML=`<h2 class="sec">⚙️ Settings <small>shop profile · theme · accessibility</small></h2>
   <div class="grid cols2">
    <div class="card"><h3>🏪 Shop profile</h3>
@@ -1916,6 +1940,7 @@ function renderSetup(){
      <label>Shop name<input name="name" value="${esc(S.shop.name)}" required></label>
      <label>Area / address<input name="area" value="${esc(S.shop.area)}"></label>
      <label>WhatsApp phone<input name="phone" value="${esc(S.shop.phone)}"></label>
+     <label>Report WhatsApp number (with country code)<input name="reportWhatsApp" inputmode="tel" value="${esc(S.shop.reportWhatsApp||"")}" placeholder="e.g. 919047070597"><small class="note">Daily report goes to this number. Enter your own WhatsApp number.</small></label>
      <label>UPI ID (pilot collection)<input name="upi" value="${esc(S.shop.upi)}"></label>
      <button class="btn gold" type="submit">💾 Save shop profile</button></form>
     <div class="actions"><button class="btn" id="rerunOnboard">🧭 Re-run onboarding wizard</button></div></div>
@@ -2108,9 +2133,9 @@ document.addEventListener("submit",e=>{
     m.campaigns.unshift({id:"cp"+(++S.seq),name:String(f.get("name")),segment:String(f.get("segment")),channel:"WhatsApp",when:String(f.get("when")||"—"),status:"Scheduled",msg:String(f.get("msg"))});
     save();renderAll();showView("campaigns");toast("📣 Campaign scheduled ✓")}
   if(e.target.id==="shopForm"){e.preventDefault();
-    S.shop={name:String(f.get("name")).trim(),area:String(f.get("area")).trim(),phone:String(f.get("phone")).trim(),upi:String(f.get("upi")).trim()};
+    S.shop={...S.shop,name:String(f.get("name")).trim(),area:String(f.get("area")).trim(),phone:String(f.get("phone")).trim(),upi:String(f.get("upi")).trim(),reportWhatsApp:String(f.get("reportWhatsApp")||"").replace(/\D/g,"")};
     try{const p=JSON.parse(localStorage.getItem("tcs_profile_kadaimate")||"{}")||{};
-      p.name=String(f.get("owner")||p.name||"").trim();p.business=S.shop.name;p.area=S.shop.area;p.phone=S.shop.phone;
+      p.name=String(f.get("owner")||p.name||"").trim();p.business=S.shop.name;p.area=S.shop.area;p.phone=S.shop.phone;p.reportWhatsApp=S.shop.reportWhatsApp;
       localStorage.setItem("tcs_profile_kadaimate",JSON.stringify(p));
       const t=document.getElementById("ownShopTitle");if(t)t.textContent="✅ "+S.shop.name+(S.shop.area?" · "+S.shop.area:"");
       document.querySelectorAll(".pill.live").forEach(el=>el.textContent="● "+S.shop.name.toUpperCase());
@@ -2120,7 +2145,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=azfix2").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=azfix3").catch(()=>{});
 }
 
 
