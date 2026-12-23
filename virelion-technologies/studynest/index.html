@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyNest — Notes to Quiz, Flashcards & Focus Timer | Virelion Technologies</title>
+<meta name="description" content="StudyNest by Virelion Technologies: paste your notes, get summary, flashcards, MCQ quiz, important questions, Pomodoro focus timer and syllabus tracker.-friendly.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fdf6e9;--paper2:#fffdf6;--ink:#3b2f23;--mut:#8a7761;--terra:#c65d21;--terra2:#e8843c;--leaf:#4c7a4f;--gold:#e9b44c;--pink:#f7c8c8;--mint:#cfe8d4;--sky:#c7dff2;--lilac:#ddd0f2;--line:#ecdcc0;--bad:#b3382e;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Karla,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(198,93,33,.07) 32px)}
+h1,h2,h3,.fr{font-family:Fraunces,Georgia,serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0}
+input,textarea,select{font-family:inherit;font-size:15.5px;width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:14px;background:var(--paper2);color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--terra2);box-shadow:0 0 0 3px rgba(232,132,60,.2)}
+label{font-size:12.5px;font-weight:800;color:var(--mut);display:block;margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.field{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:13px 22px;border-radius:999px;font-weight:800;font-size:15px;background:var(--terra);color:#fff;box-shadow:0 6px 0 #9c4714;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9c4714}
+.btn.soft{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.leaf{background:var(--leaf);box-shadow:0 6px 0 #375c3a}
+.btn.sm{padding:9px 16px;font-size:13.5px}
+.chip{display:inline-flex;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;background:#fbe3cf;color:#8a4210}
+.chip.green{background:var(--mint);color:#2f5a34}.chip.red{background:#f8d7d2;color:#8c2b21}.chip.grey{background:#f1e7d3;color:var(--mut)}
+header{position:sticky;top:0;z-index:50;background:rgba(253,246,233,.94);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.hwrap{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto}
+.logo-mark{width:46px;height:46px;border-radius:14px 14px 14px 4px;background:linear-gradient(135deg,var(--terra2),var(--terra));display:grid;place-items:center;font-size:24px;transform:rotate(-4deg);box-shadow:0 8px 18px rgba(198,93,33,.35)}
+.logo b{font-family:Fraunces;font-size:21px;display:block;line-height:1}
+.logo small{color:var(--mut);font-weight:700;font-size:11.5px}
+.tabsbar{max-width:1180px;margin:0 auto;padding:0 20px 13px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabsbar::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:10px 17px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:14px;color:var(--mut)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.view{display:none;animation:fade .3s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center;padding:22px 0 8px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06}
+.hero h1 em{font-style:normal;color:var(--terra);text-decoration:underline wavy var(--gold) 3px;text-underline-offset:6px}
+.hero p{color:#6d5a46;font-size:17px;line-height:1.65;margin:18px 0 24px;max-width:560px}
+.sticky{border-radius:6px 6px 22px 6px;padding:22px;box-shadow:0 14px 30px rgba(59,47,35,.14);position:relative;transform:rotate(1.6deg)}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:92px;height:24px;background:rgba(233,180,76,.55);border-radius:3px}
+.sticky h3{font-size:20px;margin-bottom:8px}
+.sticky p{color:#5d4c39;line-height:1.6;font-size:14.5px}
+.s-yellow{background:#fdeec0}.s-pink{background:var(--pink)}.s-mint{background:var(--mint)}.s-sky{background:var(--sky)}.s-lilac{background:var(--lilac)}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper2);border:2px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 5px 0 rgba(236,220,192,.8)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:#6d5a46;font-size:14.5px;line-height:1.65}
+.sec{margin-top:30px}.sec>h2{font-size:30px;margin-bottom:6px}
+.sec>.sub{color:#6d5a46;font-size:15.5px;margin-bottom:20px;line-height:1.65;max-width:760px}
+.big-ic{font-size:36px;margin-bottom:10px}
+.kws{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.progress{height:14px;background:#f0e2c8;border-radius:99px;overflow:hidden;border:1.5px solid var(--line)}
+.progress i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--leaf),var(--leaf) 10px,#5d8f61 10px,#5d8f61 20px);border-radius:99px;transition:width .4s}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.fc{perspective:900px;height:210px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px 8px 24px 8px;padding:22px;display:flex;flex-direction:column;box-shadow:0 12px 26px rgba(59,47,35,.15);overflow:auto}
+.fc-front{background:#fdeec0;transform:rotate(-1deg)}
+.fc-back{background:var(--mint);transform:rotateY(180deg) rotate(1deg)}
+.fc-face small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-size:11px}
+.fc-face div{font-family:Fraunces;font-size:19px;line-height:1.4;margin:auto 0}
+.fc-face p{font-size:14.5px;line-height:1.6;margin:auto 0;color:#42563f}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;padding:15px 18px;border-radius:15px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;margin-bottom:11px;color:var(--ink)}
+.opt:hover{border-color:var(--terra2)}
+.opt.right{background:var(--mint);border-color:var(--leaf)}
+.opt.wrong{background:#f8d7d2;border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.92}
+.pomo{font-family:Fraunces;font-size:clamp(64px,14vw,110px);font-weight:800;text-align:center;line-height:1}
+.topic{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:2px solid var(--line);border-radius:15px;margin-bottom:11px}
+.topic.done{opacity:.65}.topic.done b{text-decoration:line-through}
+.check{width:30px;height:30px;flex:0 0 30px;border-radius:9px;border:2.5px solid var(--terra2);background:#fff;font-size:17px;color:#fff;display:grid;place-items:center}
+.topic.done .check{background:var(--leaf);border-color:var(--leaf)}
+.price-card{position:relative}
+.price-card.hot{border:3px solid var(--terra);box-shadow:0 16px 36px rgba(198,93,33,.25);transform:rotate(-.6deg)}
+.price{font-family:Fraunces;font-size:42px;font-weight:800}
+.price small{font-size:14px;color:var(--mut);font-family:Karla;font-weight:700}
+.tick{list-style:none;margin:16px 0 20px;display:grid;gap:9px;font-size:14.5px;color:#57452f}
+.tick li::before{content:"✏️ "}
+.empty{text-align:center;padding:40px 18px;color:var(--mut)}
+.empty .big{font-size:44px;margin-bottom:10px}
+footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);color:var(--mut);font-size:13.5px;line-height:1.75}
+.overlay{position:fixed;inset:0;background:rgba(59,47,35,.6);backdrop-filter:blur(4px);display:none;place-items:center;z-index:80;padding:16px}
+.overlay.on{display:grid}
+.modal{background:var(--paper2);border-radius:24px;max-width:470px;width:100%;max-height:92vh;overflow:auto;padding:28px;border:2px solid var(--line)}
+.modal h3{font-size:24px;margin-bottom:6px}
+.modal .sub{color:#6d5a46;font-size:13.5px;line-height:1.65;margin-bottom:18px}
+.mtabs{display:flex;background:#f3e8d2;border-radius:13px;padding:4px;margin-bottom:18px}
+.mtabs button{flex:1;padding:10px;border-radius:10px;background:transparent;font-weight:800;font-size:14px;color:var(--mut)}
+.mtabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(59,47,35,.14)}
+.x{float:right;background:#f3e8d2;width:34px;height:34px;border-radius:50%;font-size:16px;color:var(--mut)}
+.err{background:#f8d7d2;color:#8c2b21;border-radius:12px;padding:11px 14px;font-size:13.5px;margin-bottom:14px;display:none;font-weight:700}
+.qrbox{text-align:center;background:#fff;border:2px dashed #e8c9a0;border-radius:18px;padding:18px;margin:14px 0}
+.qrbox img{width:190px;height:190px;max-width:70vw}
+.amt{font-family:Fraunces;font-size:32px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 21px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}main{padding:20px 15px 70px}}
+@media(max-width:540px){.g3,.g4{grid-template-columns:1fr}.logo small{display:none}}
+/* learn: class setup, subjects, step lesson, video */
+.learn-setup{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
+.subj-card{cursor:pointer;transition:.15s}.subj-card:hover{transform:translateY(-3px)}
+.subj-card .topics{margin-top:12px;display:grid;gap:8px}
+.topic-row{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:13px;padding:10px 12px;font-size:14px;font-weight:700}
+.topic-row.done{opacity:.6}.topic-row.done span{text-decoration:line-through}
+.topic-row .check{width:26px;height:26px;flex-basis:26px;font-size:14px}
+.topic-row button.learn-btn{margin-left:auto;background:var(--terra);color:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:12.5px;flex:0 0 auto}
+.step{display:flex;gap:14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.step .n{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.step h4{font-size:16px;margin-bottom:4px}.step p{color:#6d5a46;font-size:14.5px;line-height:1.65}
+.timeline{border-left:3px dashed var(--terra2);margin:8px 0 4px 10px;padding-left:20px;display:grid;gap:14px}
+.timeline div{position:relative}.timeline div::before{content:"●";position:absolute;left:-29px;color:var(--terra)}
+#lesson-video{width:100%;border-radius:18px;background:#241a10;aspect-ratio:16/9;display:block}
+@media(max-width:900px){.learn-setup{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.learn-setup{grid-template-columns:1fr}}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#3b2f1e"><script>/*TCS-SAMPLE-PURGE-V2*/
+(function(){
+var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+"Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
+"Karthik (Sample)":1,"Demo Student":1};
+var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
+"sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
+var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
+"onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
+var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+function isSample(o){
+ if(!o||typeof o!=="object")return false;
+ if(o.sample===true||o.demo===true||o.isSample===true)return true;
+ if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
+ if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
+ if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
+ if(o.id&&PIDS[o.id]&&o.price!=null&&o.stock!=null&&!o.own)return true;
+ if(o.pid&&PIDS[o.pid]&&o.qty!=null&&o.price!=null)return false; /* cart line kept, filtered by parent context */
+ if(o.text&&TEXTRE.test(o.text))return true;
+ return false;
+}
+function clean(v){
+ if(Array.isArray(v))return v.filter(function(x){return !isSample(x);}).map(clean);
+ if(v&&typeof v==="object"){
+  Object.keys(v).forEach(function(k){v[k]=clean(v[k]);});
+  if(v.shop&&v.shop.name==="Sri Murugan Stores")v.shop.name="My Shop";
+  if(Array.isArray(v.orders)&&Array.isArray(v.products)&&!v.orders.length&&!v.products.length){
+   if(Array.isArray(v.history))v.history=v.history.map(function(h){return{day:h.day||"",sales:0,profit:0,orders:0};});
+   if(Array.isArray(v.chat))v.chat=v.chat.filter(function(c){return !(c.text&&TEXTRE.test(c.text));});
+   if(Array.isArray(v.activity))v.activity=v.activity.filter(function(a){return !(a.text&&TEXTRE.test(a.text));});
+  }
+  if(v.mega&&typeof v.mega==="object"){
+   if(Array.isArray(v.mega.posCart))v.mega.posCart=v.mega.posCart.filter(function(i){return !PIDS[i.pid];});
+   ["suppliers","campaigns"].forEach(function(k){if(Array.isArray(v.mega[k]))v.mega[k]=v.mega[k].filter(function(x){return !isSample(x);});});
+  }
+  v.samplePurgeV2=true;
+ }
+ return v;
+}
+window.__tcsPurgeSample=clean;
+window.__tcsPurgeString=function(s){
+ if(typeof s!=="string")return s;
+ try{var v=JSON.parse(s);if(v&&typeof v==="object")return JSON.stringify(clean(v));}catch(e){}
+ return s;
+};
+try{
+ for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+  if(!k||/^sb-|^tcs_profile_|password|auth|session|token/i.test(k))continue;
+  var raw=localStorage.getItem(k);if(!raw)continue;
+  var out=window.__tcsPurgeString(raw);
+  if(out!==raw)localStorage.setItem(k,out);
+ }
+ localStorage.setItem("tcs_sample_purge_v2","1");
+}catch(e){}
+})();
+</script>
+</head>
+<body><!-- TCS-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#f59e0b33,transparent 65%),linear-gradient(165deg,#3b2f1e,#3b2f1e 55%,#f59e0b55 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="StudyNest logo"><h1>StudyNest</h1><p>Notes · Flashcards · Focus</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+<header>
+ <div class="hwrap">
+  <a class="logo" href="#" onclick="go('home');return false"><span class="logo-mark">📚</span><span><b>StudyNest</b><small>Virelion Technologies · Salem</small></span></a>
+  <span id="userbox" style="font-size:13.5px;font-weight:800;color:var(--mut)"></span>
+ </div>
+ <nav class="tabsbar" id="tabsbar"></nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view on" id="view-home">
+ <div class="hero">
+  <div>
+   <span class="chip">📝 Notes → Quiz · Flashcards · Focus</span>
+   <h1 style="margin-top:16px">Studying made easy. <em>Notes in, quiz ready.</em></h1>
+   <p>Paste your class notes and StudyNest makes a summary, flashcards, an MCQ quiz and important questions. Then focus with the Pomodoro timer and track your syllabus.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn" onclick="go('learn')">🎓 My class &amp; subjects</button>
+    <button class="btn soft" onclick="go('notes')">📝 Paste notes</button>
+    <button class="btn soft" onclick="go('focus')">🍅 Focus timer</button>
+   </div>
+   <p style="font-size:13px;margin:18px 0 0">Login to start. Everything works in your browser; your notes are never sent to a server.</p>
+  </div>
+  <div class="sticky s-yellow">
+   <h3>📌 Your pre-exam plan</h3>
+   <p>1️⃣ Paste notes<br>2️⃣ Flip flashcards to revise<br>3️⃣ Take the quiz and see your score<br>4️⃣ Read the important questions<br>5️⃣ 25 min focus, 5 min break 🍅</p>
+  </div>
+ </div>
+
+ <div class="grid g4 sec">
+  <div class="card" style="text-align:center"><div class="big-ic">🎓</div><h3>My Class</h3><p>Pick your medium &amp; standard, upload your syllabus, learn every subject step by step with a video lesson.</p><br><button class="btn soft sm" onclick="go('learn')">Start learning →</button></div>
+  <div class="card" style="text-align:center"><div class="big-ic">📝</div><h3>Smart Summary</h3><p>Long notes → only the key lines.</p><br><button class="btn soft sm" onclick="go('notes')">Try now →</button></div>
+  <div class="card" style="text-align:center"><div class="big-ic">🃏</div><h3>Flashcards</h3><p>Tap a card to flip it and test your memory.</p><br><button class="btn soft sm" onclick="go('cards')">Try now →</button></div>
+  <div class="card" style="text-align:center"><div class="big-ic">❓</div><h3>MCQ Quiz</h3><p>Questions and a score, made from your own notes.</p><br><button class="btn soft sm" onclick="go('quiz')">Try now →</button></div>
+  <div class="card" style="text-align:center"><div class="big-ic">🍅</div><h3>Focus Timer</h3><p>25 minutes of study, 5 minutes break. Put your phone aside.</p><br><button class="btn soft sm" onclick="go('focus')">Start →</button></div>
+ </div>
+
+ <div class="grid g3 sec">
+  <div class="sticky s-pink"><h3>🎓 For students</h3><p>Turn college / school notes into last-minute revision material that is easy to understand.</p></div>
+  <div class="sticky s-mint"><h3>🔒 Private</h3><p>Your notes and topics sync to your account.</p></div>
+  <div class="sticky s-sky"><h3>💸 ₹10 trial</h3><p>Try full access for 1 day. Upgrade to Pilot, Popular or Pro if you like it.</p></div>
+ </div>
+</section>
+
+
+<!-- LEARN: MY CLASS -->
+<section class="view" id="view-learn">
+ <div class="sec" style="margin-top:0"><h2>🎓 My Class — Learn Step by Step</h2>
+ <p class="sub">First tell us your <b>medium</b> and <b>standard</b>. Then upload your syllabus, see every subject and what to learn in it, and learn each topic in clear steps — with an easy video lesson, like a story for History.</p>
+
+ <div class="card" style="margin-bottom:18px">
+  <h3>1️⃣ Your class details</h3>
+  <div class="learn-setup" style="margin-top:14px">
+   <div class="field" style="margin:0"><label>Medium (language)</label>
+    <select id="lc-medium">
+     <option>English</option><option>Tamil</option><option>Hindi</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Urdu</option><option>Bengali</option><option>Marathi</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option><option>Assamese</option>
+    </select></div>
+   <div class="field" style="margin:0"><label>Standard / class</label>
+    <select id="lc-standard">
+     <option value="1">1st Standard</option><option value="2">2nd Standard</option><option value="3">3rd Standard</option><option value="4">4th Standard</option><option value="5">5th Standard</option><option value="6">6th Standard</option><option value="7">7th Standard</option><option value="8">8th Standard</option><option value="9">9th Standard</option><option value="10">10th Standard</option><option value="11">11th Standard</option><option value="12">12th Standard</option><option value="college">College / Degree</option>
+    </select></div>
+   <div class="field" style="margin:0"><label>Board</label>
+    <select id="lc-board"><option>State Board</option><option>CBSE</option><option>ICSE</option><option>Matriculation</option><option>Other</option></select></div>
+   <button class="btn" onclick="saveClass()">✅ Save my class</button>
+  </div>
+  <p id="lc-saved" style="margin-top:14px;font-weight:800;color:var(--leaf)"></p>
+ </div>
+
+ <div class="card" style="margin-bottom:18px">
+  <h3>2️⃣ Upload your syllabus</h3>
+  <p style="margin:6px 0 14px">Upload the syllabus file your school gave you (text file, PDF or photo), or paste the syllabus topics below. StudyNest will add them to your subjects and your Syllabus Tracker.</p>
+  <div class="grid g2" style="align-items:start">
+   <div>
+    <div class="field"><label>Syllabus file (PDF / photo / text)</label>
+     <input type="file" id="lc-file" accept=".txt,.md,.pdf,image/*" onchange="uploadSyllabus(this)"></div>
+    <p id="lc-file-msg" style="font-size:13.5px;color:#6d5a46;line-height:1.6"></p>
+   </div>
+   <div>
+    <div class="field"><label>Subject for these topics</label><select id="lc-syllabus-subject"></select></div>
+    <div class="field"><label>Paste syllabus topics (one per line)</label>
+     <textarea id="lc-syllabus-text" rows="5" placeholder="e.g.&#10;Chapter 1 — Numbers&#10;Chapter 2 — Addition and Subtraction&#10;Chapter 3 — Shapes"></textarea></div>
+    <button class="btn leaf" onclick="addSyllabusTopics()">＋ Add these topics</button>
+   </div>
+  </div>
+ </div>
+
+ <h3 style="font-size:22px;margin:26px 0 6px">3️⃣ Your subjects — what to learn</h3>
+ <p class="sub" id="lc-subjects-sub">Tap <b>Learn</b> on any topic. Every step will be clear and easy.</p>
+ <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px"><span>Class progress</span><span id="lc-pct">0%</span></div>
+ <div class="progress" style="margin-bottom:20px"><i id="lc-bar" style="width:0%"></i></div>
+ <div class="grid g2" id="lc-subjects" style="align-items:start"></div>
+
+ <div id="lc-lesson" style="margin-top:28px"></div>
+ </div>
+</section>
+
+<!-- NOTES -->
+<section class="view" id="view-notes">
+ <div class="sec" style="margin-top:0"><h2>📝 Notes → Summary</h2><p class="sub">Paste your class notes or a textbook paragraph. Your summary, keywords, flashcards, quiz and important questions are all created from it.</p>
+ <div class="grid g2" style="align-items:start">
+  <div class="card">
+   <div class="field"><label>Subject / chapter name</label><input id="n-title" placeholder="e.g. Operating Systems — Unit 3"></div>
+   <div class="field"><label>Your notes (paste here)</label><textarea id="n-text" rows="13" placeholder="Paste your notes here... At least 5–6 lines makes a good quiz."></textarea></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" onclick="analyse()">✨ Make summary</button>
+    <button class="btn soft" onclick="sampleNotes()">Show sample notes (example)</button>
+   </div>
+   <p style="font-size:12.5px;margin-top:14px">Sample notes are example content only — paste your real notes to study.</p>
+  </div>
+  <div>
+   <div class="sticky s-yellow" id="summary-box" style="transform:rotate(-.8deg)">
+    <h3>📌 Your summary will appear here</h3><p>Paste your notes, then tap “Make summary”.</p>
+   </div>
+   <div class="card" style="margin-top:22px">
+    <h3>🔑 Keywords</h3>
+    <div class="kws" id="kw-box"><span class="chip grey">None yet — paste notes first</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+     <button class="btn leaf sm" onclick="go('cards')">🃏 View flashcards</button>
+     <button class="btn leaf sm" onclick="go('quiz')">❓ Take the quiz</button>
+     <button class="btn leaf sm" onclick="go('important')">⭐ Important questions</button>
+      <button class="btn leaf sm" onclick="shareSummary()">📤 Share summary</button>
+    </div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="view" id="view-cards">
+ <div class="sec" style="margin-top:0"><h2>🃏 Flashcards</h2><p class="sub">Tap a card to flip it — read the question, think of the answer, then flip to check. <span id="fc-count"></span></p>
+ <input class="tcs-search" type="search" placeholder="🔍 Search flashcards…" aria-label="Search flashcards" oninput="var n=tcsFilter(this,'#fc-area .fc');document.getElementById('fc-nomatch').style.display=(this.value&&!n)?'block':'none'">
+  <p id="fc-nomatch" style="display:none;color:var(--mut)">No flashcards match your search.</p>
+  <div id="fc-area"><div class="empty"><div class="big">🃏</div><b>Paste your notes first</b><p>Paste notes in the Notes tab and flashcards will be ready automatically.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="view-quiz">
+ <div class="sec" style="margin-top:0"><h2>❓ MCQ Quiz</h2><p class="sub">Questions from your own notes. Select an answer and see instantly if it is correct. Your score appears at the end.</p>
+ <div class="card" style="max-width:760px" id="quiz-card">
+  <div class="empty"><div class="big">❓</div><b>Ready to start the quiz?</b><p id="quiz-hint">Paste notes first — your quiz will appear here.</p><br>
+  <button class="btn" onclick="startQuiz()">▶ Start quiz</button></div>
+ </div></div>
+</section>
+
+<!-- IMPORTANT -->
+<section class="view" id="view-important">
+ <div class="sec" style="margin-top:0"><h2>⭐ Important Questions</h2><p class="sub">Exam-style questions from your notes' keywords. Practise writing a 5-line answer for each question.</p>
+ <div id="imp-area"><div class="empty"><div class="big">⭐</div><b>Paste your notes first</b><p>Your important questions will appear here.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
+ </div>
+</section>
+
+<!-- FOCUS -->
+<section class="view" id="view-focus">
+ <div class="sec" style="margin-top:0"><h2>🍅 Pomodoro Focus Timer</h2><p class="sub">25 minutes of full-focus study, then a 5-minute break. A sound plays when the timer ends, and your session count is saved.</p>
+ <div class="grid g2" style="align-items:start">
+  <div class="card" style="text-align:center">
+   <span class="chip green" id="pomo-mode">📚 STUDY TIME</span>
+   <div class="pomo" id="pomo-time" style="margin:18px 0">25:00</div>
+   <div class="progress" style="margin-bottom:22px"><i id="pomo-bar" style="width:100%"></i></div>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="btn leaf" id="pomo-go" onclick="togglePomo()">▶ Start focus</button>
+    <button class="btn soft" onclick="resetPomo()">↻ Reset</button>
+   </div>
+   <div style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+    <button class="btn soft sm" onclick="setPomo(15)">15 min</button>
+    <button class="btn soft sm" onclick="setPomo(25)">25 min</button>
+    <button class="btn soft sm" onclick="setPomo(45)">45 min</button>
+    <button class="btn soft sm" onclick="setPomo(5,true)">☕ 5 min break</button>
+   </div>
+  </div>
+  <div>
+   <div class="sticky s-mint"><h3>🏆 Focus sessions</h3><p style="font-size:17px">Sessions completed on this device: <b id="pomo-count">0</b></p><p>4 sessions a day = 100 minutes of study. That is enough — consistency is what matters.</p></div>
+   <div class="card" style="margin-top:22px"><h3>💡 Focus tips</h3>
+    <ul class="tick"><li>Keep your phone silent, in another room</li><li>Decide what you will study before starting the timer</li><li>Drink water on your break; avoid screens</li><li>If it feels hard, start with 15 minutes</li></ul>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- SYLLABUS -->
+<section class="view" id="view-syllabus">
+ <div class="sec" style="margin-top:0"><h2>✅ Syllabus Tracker</h2><p class="sub">Add topics and tick them off as you finish. Watching the progress bar grow keeps you motivated. Data stays only in this browser.</p>
+ <div class="card" style="margin-bottom:18px">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+   <div class="field" style="flex:1;min-width:200px;margin:0"><label>Topic / unit name</label><input id="s-topic" placeholder="e.g. Unit 3 — Memory Management" onkeydown="if(event.key==='Enter')addTopic()"></div>
+   <button class="btn" onclick="addTopic()">＋ Add topic</button>
+  </div>
+  <div style="margin-top:20px">
+   <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px"><span>Progress</span><span id="s-pct">0%</span></div>
+   <div class="progress"><i id="s-bar" style="width:0%"></i></div>
+   <p id="s-msg" style="margin-top:10px;font-size:14px">Add your first topic 💪</p>
+  </div>
+ </div>
+ <input class="tcs-search" id="s-search" type="search" placeholder="🔍 Search topics…" aria-label="Search topics" oninput="var n=tcsFilter(this,'#s-list .topic');document.getElementById('s-nomatch').style.display=(this.value&&!n)?'block':'none'">
+   <p id="s-nomatch" style="display:none;color:var(--mut)">No topics match your search.</p>
+   <div id="s-list"></div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section class="view" id="view-pricing">
+ <div class="sec" style="margin-top:0"><h2>💸 Pricing</h2><p class="sub">Start with the ₹10 trial. Pay by UPI to unlock a plan — access starts only after payment verification; a screenshot alone cannot unlock it.</p>
+ <div class="grid g4">
+  <div class="card price-card"><span class="chip grey">TRIAL · 1 DAY</span><div class="price" style="margin-top:12px">₹10<small>.xx / 1 day</small></div>
+   <ul class="tick"><li>Full StudyNest access 24 hours</li><li>Summary + flashcards</li><li>MCQ quiz + important questions</li><li>Focus timer + tracker</li></ul>
+   <button class="btn soft" style="width:100%" onclick="openCheckout('StudyNest — 1-Day Trial',10)">Start ₹10 trial</button></div>
+  <div class="card price-card"><span class="chip">PILOT</span><div class="price" style="margin-top:12px">₹99<small> / month</small></div>
+   <ul class="tick"><li>Everything in Trial</li><li>Unlimited notes analysis*</li><li>Syllabus tracker sync*</li><li>Exam revision plans*</li></ul>
+   <button class="btn soft" style="width:100%" onclick="openCheckout('StudyNest — Pilot Monthly',99)">Pay ₹99 via UPI</button></div>
+  <div class="card price-card hot"><span class="chip">⭐ POPULAR</span><div class="price" style="margin-top:12px">₹299<small> / 6 months</small></div>
+   <ul class="tick"><li>Everything in Pilot</li><li>Full semester cover</li><li>Important-question banks*</li><li>Priority WhatsApp support</li></ul>
+   <button class="btn" style="width:100%" onclick="openCheckout('StudyNest — Popular 6 Months',299)">Pay ₹299 via UPI</button></div>
+  <div class="card price-card"><span class="chip" style="background:#fdeec0;color:#8a5a10">PRO</span><div class="price" style="margin-top:12px">₹499<small> / year</small></div>
+   <ul class="tick"><li>Everything in Popular</li><li>Full year — both semesters</li><li>Doubt-clearing sessions*</li><li>Certificate of completion*</li></ul>
+   <button class="btn leaf" style="width:100%" onclick="openCheckout('StudyNest — Pro Yearly',499)">Pay ₹499 via UPI</button></div>
+ </div>
+ <p style="color:var(--mut);font-size:13.5px;margin-top:18px;line-height:1.75">* Pro access is confirmed by the Virelion Technologies team after payment verification, only when the exact amount and exact UTR match.</p>
+ </div>
+</section>
+
+
+<!-- tcs-perm-center --><style id="tcs-perm-css">
+.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
+.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
+.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
+.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
+.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
+.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
+.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
+.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="studynest",NAME="StudyNest",PREFIXES="sm_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Study reminders and revision alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Read notes aloud and practice speaking.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep notes and flashcards safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer>
+ <b>StudyNest</b> — a Virelion Technologies product for students, Salem, Tamil Nadu.<br>
+ Privacy: your notes, topics and account details sync to your account. We do not sell your data. Payment verification uses your UTR + amount only.<br>
+ <a href="../" style="color:var(--terra);font-weight:800">← Back to Virelion Technologies</a> · Contact: vireliontechnologies@gmail.com<br>
+ <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
+</footer>
+</main>
+
+<!-- AUTH MODAL -->
+
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="pay-overlay"><div class="modal">
+ <button class="x" onclick="closeModal('pay-overlay')">✕</button>
+ <div id="pay-step1">
+  <h3 id="pay-title">Checkout</h3>
+  <p class="sub">Please pay the exact amount — even the paise must match, so verification can happen automatically.</p>
+  <div class="qrbox">
+   <div class="amt" id="pay-amt">₹10.00</div>
+   <div style="color:var(--mut);font-size:13px;margin:4px 0 12px">UPI ID: <b>9047070597@fam</b> · Order: <b id="pay-order"></b></div>
+   <img id="pay-qr" alt="UPI QR code">
+   <div style="margin-top:12px"><a class="btn sm" id="pay-upi" href="#">📱 Open UPI app &amp; pay</a></div>
+  </div>
+  <div class="err" id="pay-err"></div>
+  <div class="field"><label>Your email (access details will be sent here)</label><input id="pay-email" type="email" placeholder="you@gmail.com"></div>
+  <div class="field"><label>12-digit UTR / transaction ID</label><input id="pay-utr" inputmode="numeric" maxlength="12" placeholder="e.g. 612345678901"></div>
+  <button class="btn" style="width:100%" onclick="submitPayment()">I have paid — verify</button>
+  <p style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.65">A screenshot alone cannot unlock access. Access is confirmed only when the exact amount and exact UTR both match.</p>
+ </div>
+ <div id="pay-step2" style="display:none;text-align:center;padding:14px 0">
+  <div style="font-size:52px">⏳</div>
+  <h3 style="margin:12px 0 8px">Wait few minutes, we are verifying your payment</h3>
+  <p class="sub">Order <b id="ver-order"></b> · <b id="ver-amt"></b><br>Once your payment matches, access details will be emailed to you. There is no fake unlock on this page.</p>
+  <a class="btn" id="ver-mailto" href="#">✉ Send verification record</a>
+  <p style="font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.65">Tap the button above to open the PAYVERIFY record email — send it and the automatic check will start.</p>
+  <button class="btn soft" onclick="closeModal('pay-overlay')">Close</button>
+ </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+const VIEWS=[['home','⌂ Home'],['learn','🎓 My Class'],['notes','📝 Notes'],['cards','🃏 Flashcards'],['quiz','❓ Quiz'],['important','⭐ Important'],['focus','🍅 Focus'],['syllabus','✅ Syllabus'],['pricing','💸 Pricing']];
+$('tabsbar').innerHTML=VIEWS.map(v=>`<button class="tab ${v[0]==='home'?'on':''}" data-view="${v[0]}">${v[1]}</button>`).join('');
+function go(v){
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+v));
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+/* auth cloud sync */
+let authMode='login';
+function openAuth(){(($('auth-overlay')||document.createElement("div"))||document.createElement("div")).classList.add('on')}
+function closeModal(id){$(id).classList.remove('on')}
+function authTab(m){authMode=m;($('tab-login')||document.createElement("div")).classList.toggle('on',m==='login');($('tab-signup')||document.createElement("div")).classList.toggle('on',m==='signup');($('signup-fields')||document.createElement("div")).style.display=m==='signup'?'block':'none';($('auth-go')||document.createElement("div")).textContent=m==='signup'?'Create account':'Login';($('auth-err')||document.createElement("div")).style.display='none'}
+function authErr(m){const e=($('auth-err')||document.createElement("div"));e.textContent=m;e.style.display='block'}
+function currentUser(){try{return JSON.parse(localStorage.getItem('sm_session')||'null')}catch(e){return null}}
+function renderUser(){
+ const u=currentUser(),box=$('userbox');
+ if(u)box.innerHTML=`${esc((u.name||u.email||'').split(' ')[0])}  · <a href="#" onclick="logout();return false" style="color:var(--terra)">Logout</a>`;
+ else box.innerHTML=`<a href="#" onclick="openAuth();return false" style="color:var(--terra)">Profile</a>`;
+}
+function doAuth(){
+ const email=($('a-email')||document.createElement("div")).value.trim().toLowerCase(),pass=($('a-pass')||document.createElement("div")).value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Please enter a correct email address.');
+ if(pass.length<6)return authErr('Password must be at least 6 characters.');
+ let users={};try{users=JSON.parse(localStorage.getItem('sm_users')||'{}')}catch(e){}
+ if(authMode==='signup'){
+  const name=($('a-name')||document.createElement("div")).value.trim(),phone=($('a-phone')||document.createElement("div")).value.replace(/\D/g,'').slice(-10);
+  if(!name)return authErr('Please enter your name.');
+  if(!/^[6-9]\d{9}$/.test(phone))return authErr('Please enter a correct 10-digit Indian mobile number.');
+  if(users[email])return authErr('This email is already registered. Please log in.');
+  users[email]={name,phone,pass:hash(pass)};
+  localStorage.setItem('sm_users',JSON.stringify(users));
+  localStorage.setItem('sm_session',JSON.stringify({name,email}));
+  toast('Account ready, '+name.split(' ')[0]+'! 🎉');
+ }else{
+  const u=users[email];
+  if(!u||u.pass!==hash(pass))return authErr('Email / password do not match. Have you signed up yet?');
+  localStorage.setItem('sm_session',JSON.stringify({name:u.name,email}));
+  toast('Welcome back! 👋');
+ }
+ closeModal('auth-overlay');renderUser();
+}
+function guestLogin(){closeModal('auth-overlay');renderUser();toast('Login to continue — start using StudyNest')}
+function logout(){localStorage.removeItem('sm_session');renderUser();toast('You have been logged out')}
+/* notes analysis — fully client-side extractive tools */
+const STOP=new Set('the and for with you your are will our this that from have has who can all any per into their they them then than more most other such also well when where which while what there these those been being because between through during before after above below under over again further once here about would should could its itself is am an as at be by do if in it me my of on or so to up us we'.split(' '));
+let DATA={sentences:[],keywords:[],cards:[],quiz:[],important:[]};
+function splitSentences(text){
+ return text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>25);
+}
+function wordFreq(text){
+ const f={};
+ (text.toLowerCase().match(/[a-z][a-z0-9-]{2,}/g)||[]).forEach(w=>{if(!STOP.has(w))f[w]=(f[w]||0)+1});
+ return f;
+}
+function sampleNotes(){
+ $('n-title').value='Operating Systems — Process Scheduling';
+ $('n-text').value=`An operating system is system software that manages computer hardware and software resources. Process scheduling is the activity of selecting which process runs on the CPU next. The CPU scheduler selects a process from the ready queue and allocates the CPU to it. First Come First Served scheduling executes processes in the order they arrive in the ready queue. Shortest Job First scheduling selects the process with the smallest execution time next. Round Robin scheduling gives each process a fixed time quantum in a cyclic order. Priority scheduling assigns a priority to each process and the highest priority process runs first. Starvation occurs when a low priority process waits indefinitely because higher priority processes keep arriving. Aging is a technique that gradually increases the priority of waiting processes to prevent starvation. Context switching is the process of saving the state of one process and loading the state of another process. Throughput is the number of processes completed per unit time. Turnaround time is the total time from process submission to completion.`;
+ analyse();
+}
+function analyse(){
+ const text=$('n-text').value.trim(),title=$('n-title').value.trim();
+ if(text.length<200)return toast('Please paste a little more notes (minimum 5–6 lines)');
+ const sentences=splitSentences(text);
+ const freq=wordFreq(text);
+ const keywords=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0]);
+ const scored=sentences.map((s,i)=>{
+  const words=s.toLowerCase().match(/[a-z][a-z0-9-]{2,}/g)||[];
+  const score=words.reduce((a,w)=>a+(freq[w]||0),0)/Math.max(words.length,1)+(i===0?2:0);
+  return {s,i,score};
+ });
+ const summary=[...scored].sort((a,b)=>b.score-a.score).slice(0,Math.min(5,sentences.length)).sort((a,b)=>a.i-b.i).map(x=>x.s);
+ /* flashcards: definition-style + cloze */
+ const cards=[];
+ sentences.forEach(s=>{
+  const m=s.match(/^(.{3,60}?)\s+(is|are|means|refers to)\s+(.+)$/i);
+  if(m&&cards.length<14)cards.push({q:'What '+m[2].toLowerCase()+' '+m[1].trim()+'?',a:s});
+ });
+ keywords.forEach(k=>{
+  if(cards.length>=14)return;
+  const s=sentences.find(x=>x.toLowerCase().includes(k));
+  if(s&&!cards.some(c=>c.a===s))cards.push({q:'Explain: '+k,a:s});
+ });
+ /* quiz: cloze MCQ */
+ const quiz=[];
+ const shuffledKw=[...keywords].sort(()=>Math.random()-.5);
+ shuffledKw.forEach(k=>{
+  if(quiz.length>=8)return;
+  const s=sentences.find(x=>new RegExp('\\b'+k+'\\b','i').test(x));
+  if(!s)return;
+  const q=s.replace(new RegExp('\\b'+k+'\\b','i'),'______');
+  const distractors=keywords.filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,3);
+  if(distractors.length<3)return;
+  const opts=[k,...distractors].sort(()=>Math.random()-.5);
+  quiz.push({q,opts,ans:k,full:s});
+ });
+ const important=keywords.slice(0,8).map((k,i)=>{
+  const forms=[`Explain ${k} in detail with an example.`,'What is '+k+'? Write its advantages and disadvantages.',`Define ${k}. How does it work?`,'Write short notes on '+k+'.',`Compare and explain the importance of ${k}.`];
+  return forms[i%forms.length];
+ });
+ DATA={sentences,keywords,cards,quiz,important};
+ localStorage.setItem('sm_notes',JSON.stringify({title,text}));
+ $('summary-box').innerHTML=`<h3>📌 ${esc(title)||'Summary'}</h3>`+summary.map(s=>`<p style="margin-bottom:10px">• ${esc(s)}</p>`).join('')+`<p style="font-size:12px;color:var(--mut)">On-device extractive summary — the most important lines were selected for you.</p>`;
+ $('kw-box').innerHTML=keywords.map(k=>`<span class="chip">${esc(k)}</span>`).join('');
+ renderCards();renderImportant();
+ $('quiz-hint').textContent=quiz.length?quiz.length+' questions ready from your notes. All the best! 🍀':'Could not create a quiz from these notes — please add a few more lines.';
+ toast('Summary + flashcards + quiz ready ✨');
+}
+function shareSummary(){const t=$('summary-box').innerText.trim();if(/will appear here/.test(t)){toast('Make a summary first, then share');return}const kw=$('kw-box').innerText.trim();tcsShare('StudyNest summary',t+(kw&&!/None yet/.test(kw)?'\n\nKeywords: '+kw:''))}
+function renderCards(){
+ if(!DATA.cards.length)return;
+ $('fc-count').textContent=DATA.cards.length+' cards ready.';
+ const colors=['s-yellow','s-pink','s-mint','s-sky','s-lilac'];
+ $('fc-area').innerHTML='<div class="fc-grid">'+DATA.cards.map((c,i)=>`
+  <div class="fc" onclick="this.classList.toggle('flipped')"><div class="fc-inner">
+   <div class="fc-face fc-front ${colors[i%5]}"><small>Card ${i+1} · Tap to flip</small><div>${esc(c.q)}</div><small>Think of the answer 🤔</small></div>
+   <div class="fc-face fc-back"><small>Answer</small><p>${esc(c.a)}</p><small>Tap to flip back</small></div>
+  </div></div>`).join('')+'</div>';
+}
+function renderImportant(){
+ if(!DATA.important.length)return;
+ $('imp-area').innerHTML='<div class="grid g2">'+DATA.important.map((q,i)=>`
+  <div class="sticky ${['s-yellow','s-pink','s-mint','s-sky'][i%4]}" style="transform:rotate(${i%2?1:-1}deg)">
+   <h3>⭐ Q${i+1}</h3><p style="font-size:16px;font-weight:700;color:var(--ink)">${esc(q)}</p>
+   <p style="margin-top:8px">5-mark answer: definition → explanation → example → conclusion.</p>
+  </div>`).join('')+'</div>';
+}
+/* quiz */
+let QZ={i:0,score:0,answered:false};
+function startQuiz(){
+ if(!DATA.quiz.length){toast('First paste your notes and make a summary');go('notes');return}
+ QZ={i:0,score:0,answered:false};showQ();
+}
+function showQ(){
+ const q=DATA.quiz[QZ.i];QZ.answered=false;
+ $('quiz-card').innerHTML=`
+  <span class="chip">Question ${QZ.i+1} / ${DATA.quiz.length}</span>
+  <span class="chip green">Score: ${QZ.score}</span>
+  <h3 style="font-size:20px;line-height:1.5;margin:18px 0">${esc(q.q)}</h3>
+  ${q.opts.map(o=>`<button class="opt" onclick="answerQ(this,'${esc(o)}')">${esc(o)}</button>`).join('')}
+  <div id="q-feed"></div>`;
+}
+function answerQ(btn,choice){
+ if(QZ.answered)return;QZ.answered=true;
+ const q=DATA.quiz[QZ.i],right=choice===q.ans;
+ if(right)QZ.score++;
+ document.querySelectorAll('.opt').forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===q.ans)b.classList.add('right');
+  else if(b===btn)b.classList.add('wrong');
+ });
+ $('q-feed').innerHTML=`
+  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct! Excellent!':'❌ Wrong. Correct answer: '+esc(q.ans)}</p>
+  <p style="color:#6d5a46;line-height:1.65;margin-bottom:16px">${esc(q.full)}</p>
+  <button class="btn" onclick="nextQ()">${QZ.i+1>=DATA.quiz.length?'🏆 View result':'Next question →'}</button>`;
+}
+function nextQ(){
+ QZ.i++;
+ if(QZ.i>=DATA.quiz.length){
+  const pct=Math.round(QZ.score/DATA.quiz.length*100);
+  $('quiz-card').innerHTML=`<div class="empty"><div class="big">${pct>=75?'🏆':pct>=50?'👍':'💪'}</div>
+   <b style="font-size:22px;color:var(--ink)">Score: ${QZ.score} / ${DATA.quiz.length} (${pct}%)</b>
+   <p>${pct>=75?'Excellent! You are exam-ready 🔥':pct>=50?'Good start. Revise the flashcards and try again.':'That is okay — read your notes once more and try again.'}</p><br>
+   <button class="btn" onclick="startQuiz()">↻ Retake quiz</button>
+   <button class="btn soft" onclick="go('cards')">🃏 Flashcards revise</button></div>`;
+ }else showQ();
+}
+/* pomodoro */
+let pomo={total:25*60,left:25*60,timer:null,running:false,breakMode:false};
+function pomoText(){
+ const m=String(Math.floor(pomo.left/60)).padStart(2,'0'),s=String(pomo.left%60).padStart(2,'0');
+ $('pomo-time').textContent=m+':'+s;
+ $('pomo-bar').style.width=(pomo.total?pomo.left/pomo.total*100:0)+'%';
+ $('pomo-count').textContent=localStorage.getItem('sm_sessions')||0;
+}
+function beep(){
+ try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.18;o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.28)})}catch(e){}
+ if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+function togglePomo(){
+ if(pomo.running){clearInterval(pomo.timer);pomo.running=false;$('pomo-go').textContent='▶ Resume';return}
+ pomo.running=true;$('pomo-go').textContent='⏸ Pause';
+ pomo.timer=setInterval(()=>{
+  pomo.left--;
+  if(pomo.left<=0){
+   clearInterval(pomo.timer);pomo.running=false;pomo.left=0;beep();
+   if(!pomo.breakMode){
+    const n=parseInt(localStorage.getItem('sm_sessions')||'0')+1;
+    localStorage.setItem('sm_sessions',n);
+    toast('🎉 Session complete! Take a 5-minute break');
+    setPomo(5,true);
+   }else{toast('☕ Break over — back to studying!');setPomo(25)}
+   return;
+  }
+  pomoText();
+ },1000);
+}
+function setPomo(min,isBreak){
+ clearInterval(pomo.timer);pomo={total:min*60,left:min*60,timer:null,running:false,breakMode:!!isBreak};
+ $('pomo-mode').textContent=isBreak?'☕ BREAK TIME':'📚 STUDY TIME';
+ $('pomo-mode').className='chip '+(isBreak?'':'green');
+ $('pomo-go').textContent='▶ Start '+(isBreak?'break':'focus');
+ pomoText();
+}
+function resetPomo(){setPomo(pomo.total/60,pomo.breakMode)}
+pomoText();
+/* syllabus */
+let topics=[];try{topics=JSON.parse(localStorage.getItem('sm_topics')||'[]')}catch(e){}
+function saveTopics(){localStorage.setItem('sm_topics',JSON.stringify(topics));renderTopics()}
+function renderTopics(){
+ const done=topics.filter(t=>t.done).length;
+ const pct=topics.length?Math.round(done/topics.length*100):0;
+ $('s-pct').textContent=pct+'% ('+done+'/'+topics.length+')';
+ $('s-bar').style.width=pct+'%';
+ $('s-msg').textContent=!topics.length?'Add your first topic 💪':pct===100?'🏆 All done! You are exam-ready!':pct>=50?'🔥 Halfway there — keep going!':'You have started — finish a little every day.';
+ $('s-list').innerHTML=topics.length?topics.map(t=>`
+  <div class="topic ${t.done?'done':''}">
+   <button class="check" onclick="toggleTopic(${t.id})">${t.done?'✓':''}</button>
+   <b style="flex:1">${esc(t.name)}</b>
+   <button class="btn soft sm" onclick="delTopic(${t.id})">✕</button>
+  </div>`).join('')
+ :'<div class="empty"><div class="big">✅</div><b>No topics yet</b><p>Add your unit names above, then tick them off as you finish.</p></div>';
+}
+function addTopic(){
+ const v=$('s-topic').value.trim();
+ if(!v)return toast('Please enter a topic name');
+ topics.push({id:Date.now(),name:v,done:false});$('s-topic').value='';saveTopics();
+}
+function toggleTopic(id){const t=topics.find(x=>x.id===id);if(t){t.done=!t.done;saveTopics();if(t.done)toast('✅ Done — next topic!')}}
+function delTopic(id){const i=topics.findIndex(x=>x.id===id);if(i<0)return;const gone=topics[i];tcsConfirmDelete('topic “'+gone.name+'”',()=>{topics.splice(i,1);saveTopics();tcsUndo('Topic deleted',()=>{topics.splice(Math.min(i,topics.length),0,gone);saveTopics()})})}
+renderTopics();renderUser();
+/* No login wall: opens straight into the tools. Login is only for buying a plan. */
+try{const saved=JSON.parse(localStorage.getItem('sm_notes')||'null');if(saved&&saved.text){$('n-title').value=saved.title||'';$('n-text').value=saved.text;analyse()}}catch(e){}
+
+/* ===== My Class: medium + standard + syllabus upload + step learning + video lesson ===== */
+const SN_LANG={English:'en-IN',Tamil:'ta-IN',Hindi:'hi-IN',Telugu:'te-IN',Malayalam:'ml-IN',Kannada:'kn-IN',Urdu:'ur-IN',Bengali:'bn-IN',Marathi:'mr-IN',Gujarati:'gu-IN',Punjabi:'pa-IN',Odia:'or-IN',Assamese:'as-IN'};
+function snSubjects(std){
+ const n=parseInt(std)||0;
+ if(std==='college')return[
+  {name:'Core Subject',icon:'🎓',topics:['Unit 1 — Foundations','Unit 2 — Core Concepts','Unit 3 — Applications','Unit 4 — Case Studies','Unit 5 — Revision & Exam']},
+  {name:'English / Communication',icon:'🗣️',topics:['Reading & Comprehension','Writing Skills','Speaking & Presentation','Vocabulary Building']},
+  {name:'Mathematics / Statistics',icon:'🔢',topics:['Basics & Formulae','Problem Solving','Data & Graphs','Exam Practice']},
+  {name:'Computer / IT',icon:'💻',topics:['Computer Basics','Internet & Safety','Tools & Software','Mini Project']}];
+ if(n<=2)return[
+  {name:'Tamil / Mother Tongue',icon:'🅰️',topics:['Letters & Sounds','Simple Words','Reading Small Sentences','Rhymes & Stories']},
+  {name:'English',icon:'🔤',topics:['ABC Letters','Phonics Sounds','Simple Words','Colours, Animals & Things']},
+  {name:'Mathematics',icon:'🔢',topics:['Numbers 1–100','Addition','Subtraction','Shapes & Patterns']},
+  {name:'Environmental Studies',icon:'🌿',topics:['My Family & School','Animals & Birds','Plants Around Us','Good Habits']}];
+ if(n<=5)return[
+  {name:'Tamil / Mother Tongue',icon:'📖',topics:['Reading & Writing','Grammar Basics','Poems','Stories & Comprehension']},
+  {name:'English',icon:'🔤',topics:['Reading & Vocabulary','Grammar — Nouns & Verbs','Sentence Making','Comprehension']},
+  {name:'Mathematics',icon:'🔢',topics:['Numbers & Place Value','Addition & Subtraction','Multiplication & Division','Fractions','Measurement & Shapes']},
+  {name:'Science / EVS',icon:'🔬',topics:['Plants & Animals','Our Body','Water & Air','Earth & Sky']},
+  {name:'Social Studies',icon:'🌍',topics:['Our Village / City','Maps & Directions','Our Country','Festivals & Culture']},
+  {name:'Computer',icon:'💻',topics:['Parts of a Computer','Typing Practice','Paint & Drawing','Internet Safety']}];
+ if(n<=8)return[
+  {name:'Tamil / Mother Tongue',icon:'📖',topics:['Prose & Poetry','Grammar','Essay Writing','Comprehension']},
+  {name:'English',icon:'🔤',topics:['Prose & Poetry','Grammar — Tenses','Vocabulary','Writing Skills']},
+  {name:'Mathematics',icon:'🔢',topics:['Number System','Algebra Basics','Geometry','Fractions & Decimals','Data Handling']},
+  {name:'Science',icon:'🔬',topics:['Living World','Matter & Materials','Force & Motion','Light & Sound','Earth & Environment']},
+  {name:'Social Science',icon:'🏛️',topics:['History — Early Civilisations','History — Kingdoms & Empires','Geography — Earth & Maps','Civics — Our Government']},
+  {name:'Computer Science',icon:'💻',topics:['Computer Fundamentals','Internet & Email','Word & Presentation','Coding Basics']}];
+ if(n<=10)return[
+  {name:'Tamil / Mother Tongue',icon:'📖',topics:['Prose','Poetry','Grammar','Writing & Comprehension']},
+  {name:'English',icon:'🔤',topics:['Prose & Poetry','Grammar','Vocabulary','Writing Skills']},
+  {name:'Mathematics',icon:'🔢',topics:['Algebra','Geometry','Trigonometry','Statistics & Probability','Mensuration']},
+  {name:'Science',icon:'🔬',topics:['Physics — Motion, Light, Electricity','Chemistry — Matter & Reactions','Biology — Life Processes','Environment']},
+  {name:'Social Science',icon:'🏛️',topics:['History — Freedom Struggle','History — World Events','Geography','Civics & Economics']},
+  {name:'Computer Science',icon:'💻',topics:['Computer Systems','Internet & Web','Programming Basics','Cyber Safety']}];
+ return[
+  {name:'Language',icon:'📖',topics:['Prose & Poetry','Grammar','Writing Skills','Comprehension']},
+  {name:'English',icon:'🔤',topics:['Prose & Poetry','Grammar','Vocabulary','Writing Skills']},
+  {name:'Mathematics',icon:'🔢',topics:['Algebra','Calculus Basics','Trigonometry','Statistics','Probability']},
+  {name:'Physics',icon:'⚛️',topics:['Mechanics','Optics','Electricity & Magnetism','Modern Physics']},
+  {name:'Chemistry',icon:'🧪',topics:['Physical Chemistry','Organic Chemistry','Inorganic Chemistry','Practical Work']},
+  {name:'Biology / Computer Science',icon:'🧬',topics:['Core Concepts','Diagrams & Definitions','Applications','Exam Revision']},
+  {name:'History / Commerce / Arts',icon:'🏛️',topics:['Key Events & Timeline','Causes & Effects','Important Personalities','Map & Source Work']}];
+}
+let snClass={medium:'English',standard:'1',board:'State Board'};
+try{const c=JSON.parse(localStorage.getItem('sm_class')||'null');if(c&&c.medium)snClass=c}catch(e){}
+let snDone={};try{snDone=JSON.parse(localStorage.getItem('sm_learn_done')||'{}')}catch(e){}
+let snExtra=[];try{snExtra=JSON.parse(localStorage.getItem('sm_syllabus_topics')||'[]')}catch(e){}
+function snStdLabel(v){return v==='college'?'College / Degree':v+({1:'st',2:'nd',3:'rd'}[v]||'th')+' Standard'}
+function snAllSubjects(){
+ const base=snSubjects(snClass.standard).map(s=>({name:s.name,icon:s.icon,topics:s.topics.slice()}));
+ snExtra.forEach(x=>{
+  let sub=base.find(b=>b.name===x.subject);
+  if(!sub){sub={name:x.subject,icon:'📌',topics:[]};base.push(sub)}
+  if(!sub.topics.includes(x.topic))sub.topics.push(x.topic);
+ });
+ return base;
+}
+function snKey(subject,topic){return snClass.standard+'|'+subject+'|'+topic}
+function renderClass(){
+ $('lc-medium').value=snClass.medium;$('lc-standard').value=snClass.standard;$('lc-board').value=snClass.board;
+ $('lc-saved').textContent='✅ '+snStdLabel(snClass.standard)+' · '+snClass.medium+' medium · '+snClass.board+' — lessons and video voice will use '+snClass.medium+'.';
+ const subs=snAllSubjects();
+ $('lc-syllabus-subject').innerHTML=subs.map(s=>`<option>${esc(s.name)}</option>`).join('');
+ let total=0,done=0;
+ $('lc-subjects').innerHTML=subs.map(s=>`
+  <div class="card subj-card"><div class="big-ic">${s.icon}</div><h3>${esc(s.name)}</h3>
+   <p>${s.topics.length} topics to learn in ${esc(snStdLabel(snClass.standard))}</p>
+   <div class="topics">${s.topics.map(t=>{total++;const d=!!snDone[snKey(s.name,t)];if(d)done++;return `
+    <div class="topic-row ${d?'done':''}">
+     <button class="check" title="Mark done" onclick="toggleLearnDone('${esc(s.name).replace(/'/g,"\\'")}','${esc(t).replace(/'/g,"\\'")}')">${d?'✓':''}</button>
+     <span>${esc(t)}</span>
+     <button class="learn-btn" onclick="openLesson('${esc(s.name).replace(/'/g,"\\'")}','${esc(t).replace(/'/g,"\\'")}')">▶ Learn</button>
+    </div>`}).join('')}</div>
+  </div>`).join('');
+ const pct=total?Math.round(done/total*100):0;
+ $('lc-pct').textContent=pct+'% ('+done+'/'+total+' topics)';
+ $('lc-bar').style.width=pct+'%';
+}
+function saveClass(){
+ snClass={medium:$('lc-medium').value,standard:$('lc-standard').value,board:$('lc-board').value};
+ localStorage.setItem('sm_class',JSON.stringify(snClass));
+ renderClass();toast('🎓 Class saved — '+snStdLabel(snClass.standard)+', '+snClass.medium+' medium');
+}
+function toggleLearnDone(subject,topic){
+ const k=snKey(subject,topic);snDone[k]=!snDone[k];
+ localStorage.setItem('sm_learn_done',JSON.stringify(snDone));renderClass();
+}
+function snParseTopics(text){
+ return text.split(/[\n;]+/).map(l=>l.replace(/^\s*(chapter|unit|lesson)?\s*\d+\s*[\.\-:)]\s*/i,'').trim())
+  .filter(l=>l.length>2&&l.length<120).slice(0,60);
+}
+function snAddTopics(subject,list){
+ let added=0;
+ list.forEach(topic=>{
+  if(!snExtra.some(x=>x.subject===subject&&x.topic===topic)){snExtra.push({subject,topic});added++}
+  if(!topics.some(t=>t.name===subject+' — '+topic))topics.push({id:Date.now()+added,name:subject+' — '+topic,done:false});
+ });
+ localStorage.setItem('sm_syllabus_topics',JSON.stringify(snExtra));
+ saveTopics();renderClass();
+ return added;
+}
+function addSyllabusTopics(){
+ const list=snParseTopics($('lc-syllabus-text').value);
+ if(!list.length)return toast('Paste at least one syllabus topic first');
+ const n=snAddTopics($('lc-syllabus-subject').value,list);
+ $('lc-syllabus-text').value='';
+ toast('✅ '+n+' syllabus topics added to your subjects');
+}
+function uploadSyllabus(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const msg=$('lc-file-msg');
+ if(/\.txt$|\.md$/i.test(f.name)||f.type.indexOf('text')===0){
+  const r=new FileReader();
+  r.onload=()=>{const list=snParseTopics(String(r.result||''));
+   if(list.length){const n=snAddTopics($('lc-syllabus-subject').value,list);
+    msg.innerHTML='✅ <b>'+esc(f.name)+'</b> uploaded — '+n+' topics added below and to your Syllabus Tracker.';toast('✅ Syllabus uploaded — '+n+' topics added')}
+   else msg.textContent='File received, but no topics found inside. Paste the topics in the box and tap “Add these topics”.'};
+  r.readAsText(f);
+ }else{
+  localStorage.setItem('sm_syllabus_file',f.name);
+  msg.innerHTML='✅ <b>'+esc(f.name)+'</b> received and saved as your syllabus file. For PDF / photo, also paste the topic names in the box beside it — then every topic becomes a step-by-step lesson below.';
+  toast('✅ Syllabus file received');
+ }
+ input.value='';
+}
+/* step-by-step lesson, easy words, story mode for History */
+let snLesson=null;
+function snIsHistory(subject,topic){return /history|social|civics|freedom|kingdom|empire|civilisation|civilization/i.test(subject+' '+topic)}
+function snSteps(subject,topic){
+ const med=snClass.medium,std=snStdLabel(snClass.standard),hist=snIsHistory(subject,topic);
+ const intro={
+  English:'Today we learn “'+topic+'” in '+subject+'. Do not worry — we will go slowly, one small step at a time.',
+  Tamil:'இன்று '+subject+' பாடத்தில் “'+topic+'” கற்றுக்கொள்வோம். கவலை வேண்டாம் — மெதுவாக, ஒவ்வொரு படியாகப் படிப்போம்.',
+  Hindi:'आज हम '+subject+' में “'+topic+'” सीखेंगे। चिंता मत करो — हम धीरे-धीरे, एक-एक कदम करके सीखेंगे।'}[med]
+  ||'Today we learn “'+topic+'” in '+subject+'. Do not worry — we will go slowly, one small step at a time.';
+ const steps=[
+  {t:'Understand the idea',icon:'💡',p:intro+' First ask: what is this topic about, and why do we learn it in '+std+'? Read the chapter name and the first paragraph of your textbook slowly.'},
+  {t:hist?'Learn it like a story':'See a simple example',icon:hist?'📜':'🧩',p:hist
+    ?'History is a story. Find: (1) When did it happen? (2) Who were the people? (3) What happened first, next, and last? (4) Why did it happen, and what changed after it? Say the story aloud in your own words — that is how you will remember it in the exam.'
+    :'Find one easy example from daily life for “'+topic+'”. Say the example aloud. If you can explain it to a friend in simple words, you have understood it.'},
+  {t:'Learn the key words',icon:'🔑',p:'Write 5 important words from this topic in your notebook. For each word write one short meaning line. These key words are what examiners look for.'},
+  {t:'Practise questions',icon:'✍️',p:'Answer these aloud, then write them: (1) What is '+topic+'? (2) Write 3 important points about it. (3) Give one example. (4) Why is it important?'},
+  {t:'Revise and finish',icon:'🏆',p:'Close the book and say the whole topic in 5 lines from memory. Then make flashcards and a quiz from your notes below, and tick this topic as done. Well done!'}];
+ return {intro,steps,hist};
+}
+function openLesson(subject,topic){
+ const L=snSteps(subject,topic);
+ snLesson={subject,topic,steps:L.steps,hist:L.hist};
+ const timeline=L.hist?`<div class="card" style="margin-bottom:16px"><h3>📜 Story timeline — fill it as you read</h3>
+  <div class="timeline">
+   <div><b>Beginning</b><p>When and where did it start? Who were the people?</p></div>
+   <div><b>Middle</b><p>What happened? What problems came?</p></div>
+   <div><b>Turning point</b><p>What big event changed everything?</p></div>
+   <div><b>End &amp; result</b><p>How did it end? What changed for the people after it?</p></div>
+  </div></div>`:'';
+ $('lc-lesson').innerHTML=`
+  <div class="sticky s-yellow" style="transform:rotate(-.5deg);margin-bottom:20px">
+   <h3>📚 ${esc(subject)} — ${esc(topic)}</h3>
+   <p>${esc(snStdLabel(snClass.standard))} · ${esc(snClass.medium)} medium · ${esc(snClass.board)}<br>${esc(L.intro)}</p>
+  </div>
+  ${L.steps.map((st,i)=>`<div class="step"><div class="n">${i+1}</div><div><h4>${st.icon} Step ${i+1} — ${esc(st.t)}</h4><p>${esc(st.p)}</p></div></div>`).join('')}
+  ${timeline}
+  <div class="card">
+   <h3>🎬 Video lesson — watch &amp; listen</h3>
+   <p style="margin-bottom:14px">StudyNest creates an easy animated video for this topic with voice in <b>${esc(snClass.medium)}</b>. Press play and learn like watching a story. You can also download the video file.</p>
+   <canvas id="lesson-video" width="960" height="540"></canvas>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn" id="lv-play" onclick="playLessonVideo()">▶ Play video lesson</button>
+    <button class="btn soft" onclick="stopLessonVideo()">⏹ Stop</button>
+    <button class="btn leaf" onclick="downloadLessonVideo()">⬇ Download video</button>
+   </div>
+   <p id="lv-status" style="margin-top:12px;font-size:13.5px;color:#6d5a46"></p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+    <button class="btn soft" onclick="lessonToNotes()">🃏 Make flashcards &amp; quiz</button>
+    <button class="btn soft" onclick="go('focus')">🍅 Focus timer</button>
+    <button class="btn leaf" onclick="toggleLearnDone('${esc(subject).replace(/'/g,"\\'")}','${esc(topic).replace(/'/g,"\\'")}');toast('✅ Topic marked done — great work!')">✅ I finished this topic</button>
+   </div>
+  </div>`;
+ drawLessonScene(0);
+ $('lc-lesson').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function lessonToNotes(){
+ if(!snLesson)return;
+ $('n-title').value=snLesson.subject+' — '+snLesson.topic;
+ $('n-text').value=snLesson.steps.map(st=>st.t+' is an important part of '+snLesson.topic+'. '+st.p).join(' ');
+ go('notes');analyse();
+}
+/* animated video lesson: canvas scenes + voice in the student's medium */
+let lvTimer=null,lvScene=0,lvPlaying=false;
+function lvScenes(){
+ if(!snLesson)return[];
+ const scenes=[{icon:'📚',title:snLesson.topic,body:snLesson.subject+' · '+snStdLabel(snClass.standard)+' · '+snClass.medium+' medium'}];
+ snLesson.steps.forEach((st,i)=>scenes.push({icon:st.icon,title:'Step '+(i+1)+' — '+st.t,body:st.p}));
+ scenes.push({icon:'🏆',title:'Well done!',body:'Now say the topic in 5 lines from memory, practise the questions, and tick it as done.'});
+ return scenes;
+}
+function lvWrap(ctx,text,x,y,maxW,lh,maxLines){
+ const words=text.split(/\s+/);let line='',lines=0;
+ for(const w of words){
+  const test=line?line+' '+w:w;
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;if(++lines>=maxLines)return y}
+  else line=test;
+ }
+ if(line&&lines<maxLines)ctx.fillText(line,x,y);
+ return y+lh;
+}
+function drawLessonScene(i){
+ const cv=$('lesson-video');if(!cv||!snLesson)return;
+ const scenes=lvScenes(),sc=scenes[Math.min(i,scenes.length-1)],ctx=cv.getContext('2d');
+ const g=ctx.createLinearGradient(0,0,960,540);g.addColorStop(0,'#3b2f23');g.addColorStop(1,'#c65d21');
+ ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+ ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.arc(850,80,150,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(90,480,120,0,7);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#fff';
+ ctx.font='92px serif';ctx.fillText(sc.icon,480,150);
+ ctx.font='800 44px Georgia,serif';
+ lvWrap(ctx,sc.title,480,225,820,52,2);
+ ctx.font='400 27px system-ui,sans-serif';ctx.fillStyle='#ffe9d2';
+ lvWrap(ctx,sc.body,480,345,800,38,4);
+ ctx.font='700 20px system-ui,sans-serif';ctx.fillStyle='#fff';
+ ctx.fillText('StudyNest · Product of Virelion Technologies    '+(i+1)+' / '+scenes.length,480,505);
+ ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(80,520,800,7);
+ ctx.fillStyle='#e9b44c';ctx.fillRect(80,520,800*(i+1)/scenes.length,7);
+}
+function lvSpeak(text){
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=SN_LANG[snClass.medium]||'en-IN';u.rate=.92;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function playLessonVideo(){
+ if(!snLesson)return toast('Pick a topic first');
+ stopLessonVideo();lvPlaying=true;lvScene=0;
+ const scenes=lvScenes();
+ $('lv-status').textContent='▶ Playing video lesson in '+snClass.medium+'… listen and watch each step.';
+ const next=()=>{
+  if(!lvPlaying)return;
+  if(lvScene>=scenes.length){stopLessonVideo();$('lv-status').textContent='🏆 Video finished. Now practise the questions in Step 4.';return}
+  drawLessonScene(lvScene);
+  const sc=scenes[lvScene];
+  lvSpeak(sc.title+'. '+sc.body);
+  lvScene++;
+  lvTimer=setTimeout(next,6500);
+ };
+ next();
+}
+function stopLessonVideo(){
+ lvPlaying=false;clearTimeout(lvTimer);
+ try{speechSynthesis.cancel()}catch(e){}
+}
+function downloadLessonVideo(){
+ if(!snLesson)return toast('Pick a topic first');
+ const cv=$('lesson-video');
+ if(!cv.captureStream||typeof MediaRecorder==='undefined')
+  return toast('Video download is not supported in this browser — press Play and watch here');
+ const scenes=lvScenes(),chunks=[];
+ let rec;
+ try{rec=new MediaRecorder(cv.captureStream(30),{mimeType:'video/webm'})}
+ catch(e){try{rec=new MediaRecorder(cv.captureStream(30))}catch(e2){return toast('Video download is not supported in this browser')}}
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+  a.download='StudyNest-'+snLesson.topic.replace(/[^\w]+/g,'-')+'.webm';a.click();
+  $('lv-status').textContent='✅ Video downloaded. Voice plays inside StudyNest; the downloaded file is the animated lesson.';
+ };
+ $('lv-status').textContent='🎬 Creating your video… please wait, do not close this page.';
+ rec.start();let i=0;drawLessonScene(0);
+ const iv=setInterval(()=>{i++;if(i>=scenes.length){clearInterval(iv);setTimeout(()=>rec.stop(),600)}else drawLessonScene(i)},2200);
+}
+renderClass();
+
+/* checkout FamPay — exact amount + UTR only, never fake-unlock */
+let pay={};
+function openCheckout(item,base){
+ const cu=currentUser();
+ if(!cu||cu.guest){openAuth();toast('Please log in first, then choose your plan');return}
+ const paise=base*100+Math.floor(Math.random()*90)+10;
+ const amt=(paise/100).toFixed(2);
+ const order='SM'+Date.now().toString(36).toUpperCase();
+ pay={item,paise,amt,order};
+ $('pay-title').textContent=item;
+ $('pay-amt').textContent='₹'+amt;
+ $('pay-order').textContent=order;
+ const upi=`upi://pay?pa=9047070597@fam&pn=Virelion%20Technologies&am=${amt}&cu=INR&tn=${order}`;
+ $('pay-upi').href=upi;
+ $('pay-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=380x380&data='+encodeURIComponent(upi);
+ if(cu.email)$('pay-email').value=cu.email;
+ $('pay-step1').style.display='block';$('pay-step2').style.display='none';$('pay-err').style.display='none';
+ $('pay-overlay').classList.add('on');
+}
+function submitPayment(){
+ const email=$('pay-email').value.trim().toLowerCase(),utr=$('pay-utr').value.trim();
+ const err=m=>{const e=$('pay-err');e.textContent=m;e.style.display='block'};
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Please enter a correct email address.');
+ if(!/^\d{12}$/.test(utr))return err('UTR must be 12 digits. Check the transaction ID in your UPI app.');
+ const body=`PAYVERIFY\nAPP: studynest\nORDER_ID: ${pay.order}\nITEM: ${pay.item}\nAMOUNT_PAISE: ${pay.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
+ $('ver-mailto').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+pay.order)+'&body='+encodeURIComponent(body);
+ $('ver-order').textContent=pay.order;$('ver-amt').textContent='₹'+pay.amt;
+ $('pay-step1').style.display='none';$('pay-step2').style.display='block';
+}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
+</script>
+
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
+</script>
+
+
+
+
+
+
+
+<!--tcs-auth-->
+<style id="tcs-auth-css">
+#tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+body:has(>#tcs-auth-gate:not([hidden])){overflow:hidden!important}
+body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-btn):not(#tcs-profile-menu):not(#tcs-drawer-backdrop):not(#tcs-quick-add):not(script):not(style):not(link){visibility:hidden!important}
+#tcs-auth-gate[hidden]{display:none}
+.tcs-auth-card{background:#fff;color:#111827;max-width:420px;width:100%;border-radius:22px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tcs-auth-card h1{font-size:1.5rem;margin:0 0 4px}.tcs-auth-card p{color:#4b5563;line-height:1.5;margin:6px 0 14px}
+.tcs-auth-card label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.tcs-auth-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:1rem}
+.tcs-auth-btn:disabled{opacity:.55;cursor:wait}
+.tcs-auth-btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:#059669;color:#fff}
+.tcs-auth-google{background:#fff;color:#111827;border:1.5px solid #d1d5db;display:flex;align-items:center;justify-content:center;gap:10px}
+.tcs-auth-alt{background:transparent;color:#059669;border:0;width:100%;padding:10px;font-weight:700;cursor:pointer}
+.tcs-auth-or{text-align:center;color:#9ca3af;margin:16px 0 2px;font-size:.85rem}
+#tcs-auth-msg{min-height:22px;font-weight:700;color:#b91c1c;margin-top:10px;line-height:1.4}
+#tcs-auth-msg.ok{color:#047857}
+.tcs-auth-foot{font-size:.8rem;color:#6b7280;text-align:center;margin-top:12px}
+#tcs-profile-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px;border-radius:50%;z-index:2147482000;background:#059669;color:#fff;border:2px solid rgba(255,255,255,.9);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-profile-btn[hidden]{display:none}
+#tcs-profile-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#tcs-profile-btn{overflow:hidden}
+#tcs-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147482000;opacity:0;pointer-events:none;transition:opacity .25s}
+#tcs-drawer-backdrop.open{opacity:1;pointer-events:auto}
+#tcs-profile-menu{position:fixed;top:0;right:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:-16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(105%);transition:transform .28s ease;touch-action:pan-y}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-pm-dp{width:76px;height:76px;border-radius:50%;background:#059669;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+#tcs-pm-dp img{width:100%;height:100%;object-fit:cover;display:block}
+#tcs-profile-menu .tcs-pm-name{font-weight:800;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcs-profile-menu .tcs-pm-email{color:#6b7280;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 14px}
+#tcs-profile-menu>button{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #e5e7eb;padding:14px 2px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827}
+#tcs-profile-menu>button#tcs-pm-logout{color:#b91c1c}
+#tcs-pm-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;font-size:16px;cursor:pointer;color:#111827}
+#tcs-quick-add{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147481900;background:#059669;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-quick-add[hidden]{display:none}
+#tcs-quick-add:active{transform:scale(.96)}
+</style>
+<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
+ <div class="tcs-auth-card">
+  <h1>StudyNest</h1>
+  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
+  <div id="tcs-auth-login">
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <div class="tcs-auth-or">— or with email —</div>
+   <label for="tcs-email">Email</label>
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <div id="tcs-otp-row" hidden>
+    <label for="tcs-otp">6-digit code from your email</label>
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+   </div>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
+   <div id="tcs-pw-row" hidden>
+    <label for="tcs-pw">Password</label>
+    <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+   </div>
+  </div>
+  <form id="tcs-profile-form" hidden></form>
+  <div id="tcs-auth-msg" role="status"></div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+ </div>
+</div>
+<button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
+<div id="tcs-drawer-backdrop"></div>
+<aside id="tcs-profile-menu" role="menu" aria-label="Profile">
+ <button type="button" id="tcs-pm-close" aria-label="Close">✕</button>
+ <div id="tcs-pm-dp">?</div>
+ <div class="tcs-pm-name" id="tcs-pm-name"></div>
+ <div class="tcs-pm-email" id="tcs-pm-email"></div>
+ <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
+ <input type="file" id="tcs-dp-file" accept="image/*" hidden>
+ <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
+ <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
+</aside>
+<button type="button" id="tcs-quick-add" hidden>＋ Add topic</button>
+<script id="tcs-auth-js">
+(function(){
+var SLUG="studynest",NAME="StudyNest",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone number", "tel", 0], ["course", "Class / course", "text", 0]],ADDPAT=["add topic"];
+var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
+var sb=null,user=null,syncTimer=null,lastHash="";
+function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
+window.__tcsAuthValidEmail=validEmail;
+var SB_URL="https://iavdtclirxzfbepleyxf.supabase.co",SB_KEY="sb_publishable_nmdTf8rqSEfXGvog5crSUQ_BuzvlpWW",restMode=false,restSession=null,authReady=null;
+var CDNS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"];
+window.__tcsAuthCdns=CDNS;
+function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
+ try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
+function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+ var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+function loadScript(src,ms){return new Promise(function(res){var done=false;
+ var sc=document.createElement("script");sc.src=src;sc.async=true;
+ var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
+ sc.onload=function(){if(!done){done=true;clearTimeout(t);res(!!(window.supabase&&window.supabase.createClient));}};
+ sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
+ document.head.appendChild(sc);});}
+function loadSdk(){if(client())return Promise.resolve(true);
+ var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
+ CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+  return ok?true:loadScript(src,ms);});});
+ return chain.then(function(ok){return ok&&!!client();});}
+function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
+ if(authReady)return authReady;
+ setLoading(true);
+ authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
+  window.__tcsRestMode=restMode;return true;});
+ return authReady;}
+/* ---- direct REST fallback (no SDK needed) ---- */
+function restToken(){return restSession&&restSession.access_token;}
+function saveRestSession(sess){restSession=sess;
+ try{if(sess)localStorage.setItem("tcs_rest_session_"+SLUG,JSON.stringify(sess));
+ else localStorage.removeItem("tcs_rest_session_"+SLUG);}catch(e){}}
+function restFetch(path,opts){opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+ h["Authorization"]="Bearer "+(restToken()||SB_KEY);
+ if(opts.headers)Object.keys(opts.headers).forEach(function(k){h[k]=opts.headers[k];});
+ return fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
+  body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
+  return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+   return {ok:r.ok,status:r.status,json:j};});});}
+function restUserFrom(sess){return sess&&(sess.user||null);}
+function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_session_"+SLUG)||"null");
+  if(r&&r.access_token&&r.user)return r;}catch(e){}
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^sb-.*-auth-token$/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));
+   var sess=v&&(v.access_token?v:(v.currentSession||null));
+   if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
+ return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/studynest/";
+function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
+ encodeURIComponent(AUTH_REDIRECT);}
+window.__tcsGoogleUrl=googleUrl;
+function profileKey(){return SLUG+"-profile";}
+function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
+function showProfile(prefill,editing){setLoading(false);
+ document.getElementById("tcs-auth-login").hidden=true;
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
+ FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
+  if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
+  f.appendChild(l);f.appendChild(i);});
+ var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
+ if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
+  cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
+ f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+  FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
+  for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
+  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  pushRow(profileKey(),p).then(function(){openApp();});};
+ gate.hidden=false;}
+function dpKey(){return "tcs_dp_"+SLUG;}
+function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.user_metadata&&user.user_metadata.full_name)||"";
+ var em=(user&&user.email)||p.email||"";var btn=document.getElementById("tcs-profile-btn");
+ var dp=localStorage.getItem(dpKey())||p.dp||"";
+ var initial=((nm||em||"?").trim().charAt(0)||"?").toUpperCase();
+ if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
+  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
+ else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
+ document.getElementById("tcs-pm-name").textContent=nm||"My profile";
+ document.getElementById("tcs-pm-email").textContent=em;
+ btn.hidden=false;document.getElementById("tcs-quick-add").hidden=false;}
+function closeDrawer(){document.getElementById("tcs-profile-menu").classList.remove("open");
+ document.getElementById("tcs-drawer-backdrop").classList.remove("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","false");}
+function openDrawer(){showProfileBtn();
+ document.getElementById("tcs-profile-menu").classList.add("open");
+ document.getElementById("tcs-drawer-backdrop").classList.add("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
+function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+ pullSync();startSyncWatch();}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
+ d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
+function pushRow(app,data){if(!user)return Promise.resolve(false);
+ var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
+ var c=client();
+ if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
+  .then(function(r){return !r.error;}).catch(function(){return false;});
+ if(!restToken())return Promise.resolve(false);
+ return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
+  headers:{"Prefer":"resolution=merge-duplicates"}})
+  .then(function(r){return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){var c=client();
+ if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
+  .then(function(r){return (r.data&&r.data.data)||null;});
+ if(!restToken())return Promise.resolve(null);
+ return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
+  "&app=eq."+encodeURIComponent(app)).then(function(r){
+  return (r.ok&&r.json&&r.json[0]&&r.json[0].data)||null;});}
+function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
+ if(h===lastHash)return;lastHash=h;
+ pushRow(SLUG,{keys:d,ts:Date.now()}).then(function(ok){if(ok)localStorage.setItem("tcs_sync_ts_"+SLUG,String(Date.now()));});}
+function pullSync(){if(!user)return;
+ fetchRow(SLUG).then(function(cloud){if(!cloud)return;
+  var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
+  if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
+   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
+ .catch(function(){});}
+function startSyncWatch(){if(syncTimer)return;
+ syncTimer=setInterval(pushSync,15000);
+ window.addEventListener("beforeunload",pushSync);
+ window.addEventListener("online",function(){pullSync();pushSync();});}
+function afterLogin(u){user=u;var lp=localProfile();
+ if(lp&&lp.email===u.email){openApp();return;}
+ fetchRow(profileKey()).then(function(d){
+  if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
+  else showProfile(lp);})
+ .catch(function(){if(lp)openApp();else showProfile(lp);});}
+function init(){
+ document.querySelectorAll("button,a").forEach(function(el){
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
+ gate.hidden=false;setLoading(true);
+ if(location.hash&&location.hash.indexOf("access_token=")>-1){
+  var hp=new URLSearchParams(location.hash.slice(1));
+  var at=hp.get("access_token");
+  if(at){restSession={access_token:at,refresh_token:hp.get("refresh_token")};
+   try{history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+   restFetch("/auth/v1/user").then(function(r){
+    if(r.ok&&r.json){restSession.user=r.json;saveRestSession(restSession);
+     restMode=true;setLoading(false);afterLogin(r.json);}
+    else{restSession=null;ensureAuth();}}).catch(function(){ensureAuth();});
+   return;}}
+ var stored=storedSession();
+ if(stored){restSession=stored;
+  if(localProfile()&&localProfile().email===stored.user.email){setLoading(false);afterLogin(stored.user);
+   ensureAuth().then(function(){var c=client();if(c)c.auth.getSession().then(function(r){
+    if(r.data&&r.data.session&&r.data.session.user)user=r.data.session.user;}).catch(function(){});});
+   return;}}
+ if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
+ ensureAuth().then(function(){
+  var c=client();if(!c){gate.hidden=false;return;}
+  c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
+  c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
+  .catch(function(){gate.hidden=false;});});
+}
+document.getElementById("tcs-google").onclick=function(){
+ say("Opening Google…",1);
+ ensureAuth().then(function(){var c=client();
+  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
+  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
+  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
+document.getElementById("tcs-send-otp").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ say("Sending code…",1);
+ ensureAuth().then(function(){var c=client();
+  var done=function(err){if(err)return say(err);
+   document.getElementById("tcs-otp-row").hidden=false;
+   say("Code sent to "+email+". Check inbox (and spam).",1);};
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
+   .catch(function(){done("Could not send code. Check internet and try again.");});
+  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
+   .catch(function(){done("Could not send code. Check internet and try again.");});});};
+document.getElementById("tcs-verify").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ var code=document.getElementById("tcs-otp").value.trim();
+ if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
+ say("Verifying…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
+   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
+    if(r.data&&r.data.user)afterLogin(r.data.user);})
+   .catch(function(){say("Verification failed. Try again.");});
+  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
+    saveRestSession(r.json);afterLogin(r.json.user);})
+   .catch(function(){say("Verification failed. Try again.");});});};
+document.getElementById("tcs-toggle-pw").onclick=function(){
+ var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
+function pwAuth(signup){
+ var email=document.getElementById("tcs-email").value.trim();
+ var pw=document.getElementById("tcs-pw").value;
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
+ say(signup?"Creating account…":"Logging in…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
+    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
+    else say("Account created. Confirm your email, then login.",1);})
+   .catch(function(){say("Login failed. Check internet and try again.");});return;}
+  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
+   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
+   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
+   else say("Account created. Confirm your email, then login.",1);})
+  .catch(function(){say("Login failed. Check internet and try again.");});});}
+document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
+document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+function doLogout(){var c=client();pushSync();
+ function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ if(c)c.auth.signOut().then(done).catch(done);
+ else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
+ else{saveRestSession(null);done();}}
+document.getElementById("tcs-pm-logout").onclick=doLogout;
+window.tcsAuthLogout=doLogout;
+document.getElementById("tcs-profile-btn").onclick=function(ev){ev.stopPropagation();openDrawer();};
+document.getElementById("tcs-pm-close").onclick=closeDrawer;
+document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
+document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
+document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
+document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
+  var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
+  var x=c.getContext("2d");var m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+  var url=c.toDataURL("image/jpeg",0.82);
+  try{localStorage.setItem(dpKey(),url);}catch(e){}
+  var p=localProfile()||{};p.dp=url;localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));
+  pushRow(profileKey(),p);showProfileBtn();};
+  img.src=rd.result;};rd.readAsDataURL(f);this.value="";};
+/* drag drawer closed + edge swipe open */
+(function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
+ dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointerup",function(){sx=null;});
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+})();
+/* easy quick add: tap the app's own primary add action */
+document.getElementById("tcs-quick-add").onclick=function(){
+ var els=document.querySelectorAll("button,a");var best=null;
+ for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
+  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
+ if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){best.click();},350);return;}
+ var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
+ if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-auth-->
+<!--tcs-ui-polish-->
+<style id="tcs-ui-polish-css">
+html,body{overflow-x:clip!important;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+img,video{height:auto}
+p,h1,h2,h3,h4,li,td,th{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(37,99,235,.55)!important;outline-offset:2px}
+/* profile: proper 44px tap target, small + professional */
+#tcs-profile-btn{width:44px!important;height:44px!important;font-size:17px!important}
+/* keep app header clear of the profile button */
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-right:66px!important}
+/* quick-add clear of bottom nav + content reserve */
+#tcs-quick-add{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;min-height:48px;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+/* login card fits small screens, scrolls inside */
+.tcs-auth-card{max-height:calc(100dvh - 36px);overflow-y:auto}
+.tcs-auth-card input{font-size:16px}
+#tcs-profile-menu>button{min-height:48px}
+@media(max-width:640px){
+ button{min-height:44px}
+ input,select,textarea{font-size:16px!important;min-height:44px}
+ .bottomnav button,.bottom-nav button,.dock button,.bottomnav a,.bottom-nav a,.dock a{min-height:48px;font-size:11.5px}
+ .bottomnav,.bottom-nav,.dock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<!--/tcs-ui-polish-->
+
+
+<!--tcs-drawer-nav-->
+<style id="tcs-drawer-nav-css">
+/* bottom menu venda — side drawer dhaan */
+.bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
+#tcs-hamburger[hidden]{display:none}
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-left:66px!important}
+/* profile drawer -> LEFT side */
+#tcs-profile-menu{left:0!important;right:auto!important;transform:translateX(-105%);box-shadow:16px 0 44px rgba(0,0,0,.32);overflow-y:auto}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-drawer-nav{margin:6px 0 10px;border-top:1px solid #e5e7eb;padding-top:8px}
+#tcs-drawer-nav .tcs-dn-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#9ca3af;text-transform:uppercase;margin:8px 2px}
+#tcs-drawer-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:13px 12px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827;min-height:48px}
+#tcs-drawer-nav button:hover,#tcs-drawer-nav button.on{background:#f3f4f6}
+</style>
+<button type="button" id="tcs-hamburger" hidden aria-label="Open menu">☰</button>
+<script id="tcs-drawer-nav-js">
+(function(){
+function build(){
+ var menu=document.getElementById("tcs-profile-menu");if(!menu||document.getElementById("tcs-drawer-nav"))return;
+ var nav=document.createElement("div");nav.id="tcs-drawer-nav";
+ nav.innerHTML='<div class="tcs-dn-title">Menu</div>';
+ var seen={},items=[];
+ var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
+ document.querySelectorAll(sels).forEach(function(el){
+  if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
+  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
+ if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
+ items.slice(0,18).forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.textContent=it.t;
+  b.onclick=function(){menu.classList.remove("open");
+   var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+   try{it.el.click();}catch(e){}
+   window.scrollTo({top:0,behavior:"smooth"});};
+  nav.appendChild(b);});
+ var edit=document.getElementById("tcs-pm-edit");
+ if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
+}
+function syncBtn(){
+ var pb=document.getElementById("tcs-profile-btn"),hb=document.getElementById("tcs-hamburger");
+ if(pb&&hb)hb.hidden=pb.hidden;
+}
+function init(){build();syncBtn();var tries=0,iv=setInterval(function(){var n=document.querySelectorAll("#tcs-drawer-nav button").length;if(n>2||++tries>10){clearInterval(iv);return}var old=document.getElementById("tcs-drawer-nav");if(old)old.remove();build();},700);
+ var hb=document.getElementById("tcs-hamburger");
+ if(hb)hb.onclick=function(){var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();};
+ /* left-edge swipe opens drawer */
+ var sx=null;
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  sx=(t.clientX<24&&!document.getElementById("tcs-hamburger").hidden)?t.clientX:null;},{passive:true});
+ document.addEventListener("touchmove",function(e){
+  if(sx!==null&&e.touches[0].clientX-sx>60){sx=null;
+   var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();}},{passive:true});
+ setInterval(syncBtn,800);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-drawer-nav-->
+
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="studynest",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>StudyNest AI</b><small>Notes, quiz, flashcards & My Class · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "studynest", "name": "StudyNest", "tag": "Notes, quiz, flashcards & My Class", "topics": [["my class", "My Class tab: choose medium + standard, subjects and topics appear, upload your syllabus and learn step by step."], ["flashcard", "Paste notes and tap Flashcards — cards are created automatically for revision."], ["quiz mcq", "Quiz tab makes MCQs from your notes with instant answers."], ["video lesson", "In My Class, open a topic and tap Video lesson — animated scenes with voice in your medium."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
+<!--tcs-login-visible-->
+<script id="tcs-login-visible-js">
+(function(){
+var KEY="tcs_login_seen_"+location.pathname;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+function email(){
+ var em=document.getElementById("tcs-pm-email");
+ if(em&&em.textContent.trim())return em.textContent.trim();
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
+  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
+   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
+ return "";}
+function show(){
+ var gate=document.getElementById("tcs-auth-gate");
+ var name="this app";
+ if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
+ var ov=document.createElement("div");ov.id="tcs-login-visible";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
+ ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ var em=email();
+ ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
+ +'<div style="font-size:40px;line-height:1">🔐</div>'
+ +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
+ +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
+ +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
+ +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
+ ov.querySelector("h1").textContent=name;
+ if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
+ ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
+ document.body.appendChild(ov);
+ document.getElementById("tcs-lv-continue").onclick=function(){
+  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
+ document.getElementById("tcs-lv-switch").onclick=function(){
+  try{sessionStorage.removeItem(KEY);}catch(e){}
+  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
+  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
+  location.reload();};}
+var tries=0;
+function check(){
+ tries++;
+ var gate=document.getElementById("tcs-auth-gate");
+ var btn=document.getElementById("tcs-profile-btn");
+ if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
+ if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
+ if(tries<60)setTimeout(check,500);}
+setTimeout(check,1800);
+})();
+</script>
+<!--/tcs-login-visible-->
+</body>
+</html>

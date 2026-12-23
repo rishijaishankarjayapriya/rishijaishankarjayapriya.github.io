@@ -1,5 +1,5 @@
 const CACHE = 'agent-bazaar-v19';
-const ASSETS = ['./?v=18','index.html?v=18','styles.css?v=18','core.js?v=18','app.js?v=18','manifest.webmanifest?v=18','icon.svg?v=18','virelion-logo.svg'];
+const ASSETS = ['./?v=18','index.html?v=18','styles.css?v=18','core.js?v=18','app.js?v=18','manifest.webmanifest?v=18','icon.svg?v=18','https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

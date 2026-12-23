@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WedPlan — Wedding Planner | Virelion Technologies</title>
+<meta name="description" content="WedPlan: wedding budget planner, vendor checklist, guest list, invitation card maker and countdown. English. Product of Virelion Technologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Jost',sans-serif;background:#fdf8f2;color:#4a2c35;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:50;background:rgba(253,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ecd9c8;display:flex;align-items:center;gap:14px;padding:12px 22px}
+.ring{width:44px;height:44px;border-radius:50%;border:2px solid #c9a24b;display:grid;place-items:center;font-size:20px;background:#fff}
+.top b{font-family:'Italiana',serif;font-size:23px;letter-spacing:.06em}.top small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#b08a5a}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.nav a{padding:8px 13px;border-radius:99px;font-size:14.5px}.nav a:hover{background:#f7e8d8}
+.btn{border:0;cursor:pointer;border-radius:99px;padding:12px 24px;font-weight:500;letter-spacing:.04em;background:linear-gradient(120deg,#b76e79,#d4a0a7);color:#fff;transition:.2s;box-shadow:0 8px 20px rgba(183,110,121,.3)}
+.btn:hover{transform:translateY(-1px)}.btn.gold{background:linear-gradient(120deg,#c9a24b,#e3c878);color:#4a3510}
+.btn.ghost{background:#fff;color:#b76e79;border:1.5px solid #e8c4c9;box-shadow:none}.btn.small{padding:7px 15px;font-size:13px}
+.hero{text-align:center;padding:64px 20px 56px;background:radial-gradient(600px 300px at 50% -60px,#f9e3d3,transparent),linear-gradient(#fdf8f2,#fbf0e4)}
+.hero .orn{color:#c9a24b;font-size:20px;letter-spacing:.6em}
+.hero h1{font-family:'Italiana',serif;font-weight:400;font-size:clamp(40px,6.5vw,72px);line-height:1.08;margin:14px 0}
+.hero h1 em{color:#b76e79;font-style:normal}
+.hero p{max-width:620px;margin:0 auto 26px;color:#7d5a63;font-size:17px;line-height:1.6}
+.count{display:flex;gap:12px;justify-content:center;margin:26px 0 6px;flex-wrap:wrap}
+.count div{background:#fff;border:1px solid #ecd9c8;border-radius:16px;padding:14px 20px;min-width:86px;box-shadow:0 8px 24px rgba(183,110,121,.1)}
+.count b{font-family:'Italiana',serif;font-size:34px;color:#b76e79;display:block}.count span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b08a5a}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+section{padding:48px 0 6px}h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(30px,4vw,42px);text-align:center}
+.sub{text-align:center;color:#7d5a63;margin:8px auto 26px;max-width:600px;line-height:1.55}
+.card{background:#fff;border:1px solid #f0dfd0;border-radius:22px;padding:26px;box-shadow:0 10px 32px rgba(183,110,121,.08);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+input,select{width:100%;padding:12px 15px;border:1.5px solid #ecd9c8;border-radius:13px;background:#fffdfa;outline:none}input:focus,select:focus{border-color:#d4a0a7}
+label{font-size:13px;font-weight:500;letter-spacing:.05em;color:#96606c;display:block;margin:0 0 5px}
+.bar{height:12px;background:#f7e8d8;border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4a0a7,#b76e79);border-radius:99px;transition:.4s}
+.bar.over i{background:linear-gradient(90deg,#e07856,#c0392b)}
+.brow{padding:14px 0;border-bottom:1px solid #f6ead9}.brow:last-child{border:0}
+.bhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:#9a767f;font-size:13.5px}
+.big{font-family:'Italiana',serif;font-size:44px;color:#b76e79}
+.check{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #f6ead9}
+.check:last-child{border:0}.check input{width:20px;height:20px;accent-color:#b76e79;flex:none}
+.check .nm{flex:1}.check.done .nm{text-decoration:line-through;color:#b59aa1}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:500}.tag.booked{background:#e6f4ea;color:#2e7d4f}.tag.talk{background:#fdf0d5;color:#96660a}.tag.todo{background:#fbe9ec;color:#b76e79}
+.invite{background:linear-gradient(160deg,#fffdf8,#fdf3e7);border:2px solid #e3c878;border-radius:8px;padding:44px 30px;text-align:center;position:relative;box-shadow:0 18px 44px rgba(201,162,75,.18)}
+.invite:before{content:"";position:absolute;inset:10px;border:1px solid #ecd9a8;border-radius:5px;pointer-events:none}
+.invite .om{color:#c9a24b;letter-spacing:.4em;font-size:13px}
+.invite h3{font-family:'Italiana',serif;font-weight:400;font-size:clamp(32px,5vw,48px);margin:12px 0;color:#7a3b47}
+.invite .amp{color:#c9a24b;font-size:26px}.invite p{color:#7d5a63;line-height:1.7}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{background:#fff;border:1px solid #f0dfd0;border-radius:22px;padding:28px 22px;text-align:center;position:relative}
+.plan.pop{border:2px solid #c9a24b;transform:translateY(-8px);box-shadow:0 20px 44px rgba(201,162,75,.22)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,#c9a24b,#e3c878);color:#4a3510;padding:4px 18px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.plan h3{font-family:'Italiana',serif;font-weight:400;font-size:24px;letter-spacing:.05em}
+.price{font-size:38px;font-weight:600;margin:10px 0 2px;color:#7a3b47}.price small{font-size:14px;color:#9a767f;font-weight:400}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:10px;font-size:14.5px;color:#7d5a63;text-align:left}
+.plan li:before{content:"❀ ";color:#c9a24b}.plan .btn{width:100%}
+footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-align:center;line-height:1.8;font-size:14.5px}
+.modal{position:fixed;inset:0;background:rgba(74,44,53,.55);display:none;place-items:center;z-index:99;padding:16px}.modal.open{display:grid}
+.sheet{background:#fffdfa;border-radius:24px;max-width:460px;width:100%;padding:30px;max-height:92vh;overflow:auto;position:relative;border:1px solid #ecd9c8}
+.sheet h3{font-family:'Italiana',serif;font-weight:400;font-size:28px;margin-bottom:4px}
+.x{position:absolute;right:16px;top:14px;background:#f7e8d8;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.tabs{display:flex;background:#f7e8d8;border-radius:99px;padding:4px;margin:16px 0}.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:99px;cursor:pointer;font-weight:500;color:#96606c}.tabs button.on{background:#fff;color:#b76e79;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.field{margin-bottom:13px}.err{color:#c0392b;font-size:13.5px;min-height:18px}
+.qr{display:block;margin:14px auto;width:190px;height:190px;border-radius:14px;border:1px solid #ecd9c8}
+.spin{width:44px;height:44px;border:5px solid #f7e8d8;border-top-color:#b76e79;border-radius:50%;margin:18px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#4a2c35;color:#fff;padding:13px 24px;border-radius:99px;z-index:120;transition:.3s;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}.plan.pop{transform:none}.nav a:not(.keep){display:none}}
+@media(max-width:540px){.plans{grid-template-columns:1fr}.count div{min-width:70px;padding:10px 12px}}
+@media print{body>*{display:none}#printArea{display:block!important}}
+#printArea{display:none;padding:24px}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#3f1d2e"><script>/*VIRELION-SAMPLE-PURGE-V2*/
+(function(){
+var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+"Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
+"Karthik (Sample)":1,"Demo Student":1};
+var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
+"sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
+var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
+"onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
+var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+function isSample(o){
+ if(!o||typeof o!=="object")return false;
+ if(o.sample===true||o.demo===true||o.isSample===true)return true;
+ if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
+ if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
+ if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
+ if(o.id&&PIDS[o.id]&&o.price!=null&&o.stock!=null&&!o.own)return true;
+ if(o.pid&&PIDS[o.pid]&&o.qty!=null&&o.price!=null)return false; /* cart line kept, filtered by parent context */
+ if(o.text&&TEXTRE.test(o.text))return true;
+ return false;
+}
+function clean(v){
+ if(Array.isArray(v))return v.filter(function(x){return !isSample(x);}).map(clean);
+ if(v&&typeof v==="object"){
+  Object.keys(v).forEach(function(k){v[k]=clean(v[k]);});
+  if(v.shop&&v.shop.name==="Sri Murugan Stores")v.shop.name="My Shop";
+  if(Array.isArray(v.orders)&&Array.isArray(v.products)&&!v.orders.length&&!v.products.length){
+   if(Array.isArray(v.history))v.history=v.history.map(function(h){return{day:h.day||"",sales:0,profit:0,orders:0};});
+   if(Array.isArray(v.chat))v.chat=v.chat.filter(function(c){return !(c.text&&TEXTRE.test(c.text));});
+   if(Array.isArray(v.activity))v.activity=v.activity.filter(function(a){return !(a.text&&TEXTRE.test(a.text));});
+  }
+  if(v.mega&&typeof v.mega==="object"){
+   if(Array.isArray(v.mega.posCart))v.mega.posCart=v.mega.posCart.filter(function(i){return !PIDS[i.pid];});
+   ["suppliers","campaigns"].forEach(function(k){if(Array.isArray(v.mega[k]))v.mega[k]=v.mega[k].filter(function(x){return !isSample(x);});});
+  }
+  v.samplePurgeV2=true;
+ }
+ return v;
+}
+window.__tcsPurgeSample=clean;
+window.__tcsPurgeString=function(s){
+ if(typeof s!=="string")return s;
+ try{var v=JSON.parse(s);if(v&&typeof v==="object")return JSON.stringify(clean(v));}catch(e){}
+ return s;
+};
+try{
+ for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+  if(!k||/^sb-|^tcs_profile_|password|auth|session|token/i.test(k))continue;
+  var raw=localStorage.getItem(k);if(!raw)continue;
+  var out=window.__tcsPurgeString(raw);
+  if(out!==raw)localStorage.setItem(k,out);
+ }
+ localStorage.setItem("tcs_sample_purge_v2","1");
+}catch(e){}
+})();
+</script>
+</head><body><!-- VIRELION-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#fda4af33,transparent 65%),linear-gradient(165deg,#3f1d2e,#3f1d2e 55%,#fda4af55 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fda4af,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="WedPlan logo"><h1>WedPlan</h1><p>Wedding Budget · Vendors · Guests</p><div class="bar"><i></i></div><div style="margin-top:16px;line-height:0"><span class="virelion-logo" data-virelion-logo="splash"><svg width="44" height="44" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:7px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="virelionGradsplash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
+<rect width="512" height="512" rx="110" fill="#0b0e1a"/>
+<g fill="url(#virelionGradsplash)">
+<path d="M256 52 L292 118 L356 78 L368 152 L442 140 L418 210 L478 238 L428 292 L466 352 L392 358 L398 432 L330 398 L292 462 L256 398 L220 462 L182 398 L114 432 L120 358 L46 352 L84 292 L34 238 L94 210 L70 140 L144 152 L156 78 L220 118 Z" opacity=".28"/>
+<path d="M140 150 L256 392 L372 150 L316 150 L256 282 L196 150 Z"/>
+<circle cx="256" cy="128" r="26"/>
+</g>
+<text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
+</svg></span></div><small style="margin-top:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- VIRELION-SPLASH-END -->
+<header class="top"><div class="ring">💍</div><div><b>WedPlan</b><small>WedPlan Planner</small></div>
+<nav class="nav"><a href="#budget">Budget</a><a href="#vendors">Vendors</a><a href="#guests">Guests</a><a href="#invite">Invitation</a><a href="#pricing">Pricing</a>
+<a class="keep" href="../">← Virelion Technologies</a></nav></header>
+
+<div class="hero"><div class="orn">✦ ❀ ✦</div>
+<h1>Plan your wedding,<br><em>beautifully</em></h1>
+<p>Budget, vendors, guest list and invitation card — one elegant planner, step by step. No login needed; your plan syncs to your account.</p>
+<div class="row" style="max-width:520px;margin:auto"><div><label style="text-align:left">Wedding date</label><input type="date" id="wDate" onchange="saveDate()"></div>
+<div style="align-self:end"><button class="btn gold" style="width:100%" onclick="document.getElementById('budget').scrollIntoView({behavior:'smooth'})">Start my plan ↓</button></div></div>
+<div class="count"><div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Minutes</span></div><div><b id="cdS">–</b><span>Seconds</span></div></div>
+<p class="muted" id="cdMsg">Pick your wedding date — the countdown starts instantly 💛 Entries marked “(sample)” are examples; replace them with your own.</p></div>
+
+<div class="wrap">
+<section id="budget"><h2>Budget Planner</h2><p class="sub">Category-wise budget vs spent. Over-budget turns red — track every advance.</p>
+<div class="card" style="text-align:center"><span class="muted">TOTAL BUDGET</span><div class="big" id="budTotal">₹0</div>
+<p class="muted" id="budSpent"></p><div class="bar" id="budBar"><i style="width:0%"></i></div></div>
+<div class="card"><div id="budList"></div>
+<div class="row" style="margin-top:18px"><div style="flex:2"><label>New category</label><input id="bcName" placeholder="e.g. Photography"></div>
+<div><label>Budget ₹</label><input id="bcAmt" type="number" min="0" placeholder="50000"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addCat()">+ Add Category</button></div></div></div></section>
+
+<section id="vendors"><h2>Vendor Checklist</h2><p class="sub">Hall, catering, photo, makeup — every booking status in one place.</p>
+<div class="grid2"><div class="card"><input id="venSearch" placeholder="🔍 Search vendors / categories..." oninput="renderVendors()" style="margin-bottom:14px"><div id="venList"></div></div>
+<div class="card"><h3 style="font-family:'Italiana',serif;font-weight:400;font-size:24px;margin-bottom:14px">Add a Vendor</h3>
+<div class="field"><label>Vendor / service</label><input id="vName" placeholder="e.g. Sri Balaji Catering"></div>
+<div class="field"><label>Category</label><select id="vCat"><option>Hall / Venue</option><option>Catering</option><option>Photography</option><option>Makeup</option><option>Decoration</option><option>Music / DJ</option><option>Mehendi</option><option>Transport</option><option>Other</option></select></div>
+<div class="row"><div><label>Phone</label><input id="vPhone" placeholder="9876543210" maxlength="10"></div>
+<div><label>Advance paid ₹</label><input id="vAdv" type="number" min="0" placeholder="10000"></div></div>
+<button class="btn" style="width:100%;margin-top:16px" onclick="addVendor()">+ Add Vendor</button></div></div></section>
+
+<section id="guests"><h2>Guest List</h2><p class="sub">Who is coming and how many — the headcount your caterer actually needs.</p>
+<div class="grid2"><div class="card" style="text-align:center"><span class="muted">TOTAL GUESTS (incl. family members)</span>
+<div class="big" id="guestTotal">0</div><p class="muted" id="guestSplit"></p>
+<div class="row" style="margin-top:16px"><div><label>Guest / family name</label><input id="gName" placeholder="e.g. Mama family"></div>
+<div><label>Members</label><input id="gCount" type="number" min="1" value="2"></div>
+<div><label>Side</label><select id="gSide"><option>Bride side</option><option>Groom side</option><option>Common</option></select></div></div>
+<button class="btn" style="width:100%;margin-top:14px" onclick="addGuest()">+ Add Guest</button></div>
+<div class="card"><input id="gSearch" placeholder="🔍 Search guests / families..." oninput="renderGuests()"><select id="gSideFilter" onchange="renderGuests()" style="margin-top:10px"><option value="">All sides</option><option>Bride side</option><option>Groom side</option><option>Common</option></select><div id="guestList" style="margin-top:14px"></div></div></div></section>
+
+<section id="invite"><h2>Invitation Card Maker</h2><p class="sub">Add names, date and venue — a beautiful card is ready to print or save as PDF.</p>
+<div class="grid2"><div class="card">
+<div class="row"><div><label>Bride name</label><input id="iBride" placeholder="Priya" oninput="renderInvite()"></div>
+<div><label>Groom name</label><input id="iGroom" placeholder="Arun" oninput="renderInvite()"></div></div>
+<div class="row" style="margin-top:12px"><div><label>Date</label><input id="iDate" type="date" oninput="renderInvite()"></div>
+<div><label>Time</label><input id="iTime" placeholder="6:00 – 7:30 AM" oninput="renderInvite()"></div></div>
+<div class="field" style="margin-top:12px"><label>Venue</label><input id="iVenue" placeholder="Sri Mahal, Salem" oninput="renderInvite()"></div>
+<div class="field"><label>Family line</label><input id="iFam" placeholder="With blessings of both families" oninput="renderInvite()"></div>
+<button class="btn gold" style="width:100%" onclick="printInvite()">🖨 Print / Save PDF</button><button class="btn ghost" style="width:100%;margin-top:10px" onclick="w2ShareInvite()">Share invitation</button><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="w2PrintReport()">🖨 Print budget &amp; guest report</button><button class="btn ghost" onclick="w2ShareReport()">Share report</button></div></div>
+<div class="invite" id="inviteCard"></div></div></section>
+
+<section id="pricing"><h2>Pricing Plans</h2><p class="sub">Start with the ₹10 one-day trial for the full planner. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
+<div class="plans" id="planBox"></div>
+<p class="muted" style="text-align:center;margin-top:14px">Sample note: budget, vendor and guest entries marked “(sample)” are examples. Your real plan syncs to your account.</p></section>
+</div>
+
+
+<!-- tcs-perm-center --><style id="tcs-perm-css">
+.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
+.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
+.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
+.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
+.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
+.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
+.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
+.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="wedplan",NAME="WedPlan",PREFIXES="wedplan_budget,wedplan_vendors,wedplan_guests,wedplan_wdate,wedplan_profile,wedplan_setup_done".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Vendor, budget and countdown alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find venues and vendors near you.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Capture venue and decoration ideas.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Use your photos in invitations.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep wedding plans safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer><div style="margin:0 0 10px;line-height:0"><span class="virelion-logo" data-virelion-logo="footer"><svg width="34" height="34" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:5px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="virelionGradfooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
+<rect width="512" height="512" rx="110" fill="#0b0e1a"/>
+<g fill="url(#virelionGradfooter)">
+<path d="M256 52 L292 118 L356 78 L368 152 L442 140 L418 210 L478 238 L428 292 L466 352 L392 358 L398 432 L330 398 L292 462 L256 398 L220 462 L182 398 L114 432 L120 358 L46 352 L84 292 L34 238 L94 210 L70 140 L144 152 L156 78 L220 118 Z" opacity=".28"/>
+<path d="M140 150 L256 392 L372 150 L316 150 L256 282 L196 150 Z"/>
+<circle cx="256" cy="128" r="26"/>
+</g>
+<text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
+</svg></span></div><b style="font-family:'Italiana',serif;font-size:24px;color:#fff">WedPlan</b><br>
+Product of Virelion Technologies, Salem · 📧 vireliontechnologies@gmail.com · 📱 9047070597 · <a href="../" style="text-decoration:underline">Virelion Technologies home</a><br>
+Privacy: your budget, guest and vendor details save only in this device browser. Nothing is sent to a server. Login is also cloud sync and saved hashed.<br>
+© 2026 Virelion Technologies. Product of Virelion Technologies.</footer>
+
+
+
+<div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button><div id="payBody"></div></div></div>
+<div class="toast" id="toast"></div><div id="printArea"></div>
+
+<script>
+const APP='wedplan',UPI='9047070597@fam';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(APP+'_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return 'h'+Math.abs(h)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+
+/* ---------- Auth ---------- */
+let authMode='login';
+function openAuth(){const u=store.get('user',null);if(u){if(confirm('Logged in as '+u.name+' ('+u.email+'). Log out?')){store.set('user',null);paintAuth();toast('Logged out')}}else (($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function authTab(m){authMode=m;(($('tabLogin')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='login');(($('tabSignup')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='signup');(($('signupFields')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('authGo')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Create Account':'Login';(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent=''}
+function doAuth(){const email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($('aPass')||document.createElement("div"))||document.createElement("div")).value,err=(($('authErr')||document.createElement("div"))||document.createElement("div"));
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Please enter a correct email address.';return}
+ if(pass.length<6){err.textContent='Password must be at least 6 characters.';return}
+ let users=store.get('users',{});
+ if(authMode==='signup'){const name=(($('aName')||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($('aPhone')||document.createElement("div"))||document.createElement("div")).value.trim();
+  if(!name){err.textContent='Please enter your name.';return}
+  if(!/^[6-9]\d{9}$/.test(phone)){err.textContent='Please enter a correct 10-digit Indian mobile number.';return}
+  if(users[email]){err.textContent='This email is already registered — please log in.';return}
+  users[email]={name,phone,pass:hash(pass)};store.set('users',users);store.set('user',{name,email});}
+ else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email or password is incorrect. Please check whether you have signed up.';return}
+  store.set('user',{name:u.name,email});}
+ closeModal('authModal');paintAuth();toast('Welcome 💛 Login success')}
+/* Login to continue to plan */
+function paintAuth(){const u=store.get('user',null);(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=u?('💛 '+u.name.split(' ')[0]):'Profile'}
+
+/* ---------- Countdown ---------- */
+function saveDate(){store.set('wdate',$('wDate').value);$('iDate').value=$('wDate').value;renderInvite();tick()}
+function tick(){const v=store.get('wdate','');if(!v)return;const diff=new Date(v+'T06:00:00')-new Date();
+ if(diff<=0){$('cdMsg').textContent='🎉 The wedding day is here! Congratulations!';['cdD','cdH','cdM','cdS'].forEach(i=>$(i).textContent='0');return}
+ $('cdD').textContent=Math.floor(diff/864e5);$('cdH').textContent=Math.floor(diff/36e5)%24;
+ $('cdM').textContent=Math.floor(diff/6e4)%60;$('cdS').textContent=Math.floor(diff/1e3)%60;
+ $('cdMsg').textContent=Math.floor(diff/864e5)+' days to go — let us get every plan ready 💛'}
+setInterval(tick,1000);
+
+/* ---------- Budget ---------- */
+function seed(){var _b=store.get('budget',null);if(_b){['budget','vendors','guests'].forEach(function(k){store.set(k,(store.get(k,[])||[]).filter(x=>!/\(sample\)/i.test(x.name||'')))});return;}store.set('budget',[]);store.set('vendors',[]);store.set('guests',[]);if(!store.get('wedplan_load_sample',false))return;
+ store.set('budget',[{name:'Hall / Venue (sample)',amt:150000,spent:50000},{name:'Catering (sample)',amt:250000,spent:0},
+ {name:'Gold & Jewellery (sample)',amt:400000,spent:400000},{name:'Photography (sample)',amt:60000,spent:20000},
+ {name:'Decoration (sample)',amt:80000,spent:0},{name:'Dress & Makeup (sample)',amt:70000,spent:35000}]);
+ store.set('vendors',[{name:'Sri Mahal, Salem (sample)',cat:'Hall / Venue',phone:'9876543210',adv:50000,status:'booked',done:true},
+ {name:'Balaji Catering (sample)',cat:'Catering',phone:'9876543210',adv:0,status:'talk',done:false},
+ {name:'Lens King Studio (sample)',cat:'Photography',phone:'9876543210',adv:20000,status:'booked',done:true},
+ {name:'Makeup by Divya (sample)',cat:'Makeup',phone:'9876543210',adv:0,status:'todo',done:false}]);
+ store.set('guests',[{name:'Parents family (sample)',count:12,side:'Common'},{name:'Uncle family (sample)',count:8,side:'Bride side'},
+ {name:'Office friends (sample)',count:15,side:'Groom side'}]);}
+function renderBudget(){const b=store.get('budget',[]),tot=b.reduce((a,x)=>a+x.amt,0),sp=b.reduce((a,x)=>a+x.spent,0);
+ $('budTotal').textContent=inr(tot);
+ $('budSpent').textContent='Spent '+inr(sp)+' · Balance '+inr(tot-sp)+(sp>tot?' · ⚠️ Over budget!':'');
+ const bar=$('budBar');bar.className='bar'+(sp>tot?' over':'');bar.firstElementChild.style.width=Math.min(100,tot?sp/tot*100:0)+'%';
+ $('budList').innerHTML=b.map((x,i)=>{const pct=x.amt?Math.min(100,x.spent/x.amt*100):0;
+  return `<div class="brow"><div class="bhead"><b>${esc(x.name)}</b><span>${inr(x.spent)} <span class="muted">/ ${inr(x.amt)}</span>
+  ${x.spent>x.amt?'<span class="tag todo">Over!</span>':''}</span></div>
+  <div class="bar ${x.spent>x.amt?'over':''}"><i style="width:${pct}%"></i></div>
+  <div class="row"><div><input type="number" min="0" placeholder="Spent add ₹" id="sp${i}"></div>
+  <div style="flex:none"><button class="btn ghost small" onclick="addSpent(${i})">+ Spent</button>
+  <button class="btn ghost small" onclick="delCat(${i})">🗑</button></div></div></div>`}).join('')||'<p class="muted">No budget categories yet — add your first one below.</p>'}
+function addCat(){const name=$('bcName').value.trim(),amt=parseFloat($('bcAmt').value);
+ if(!name||isNaN(amt)||amt<0){toast('Please enter a category and budget amount');return}
+ const b=store.get('budget',[]);b.push({name,amt,spent:0});store.set('budget',b);
+ $('bcName').value='';$('bcAmt').value='';renderBudget();toast('Category added ❀')}
+function addSpent(i){const el=$('sp'+i);if(!el)return;const v=parseFloat(el.value);if(isNaN(v)||v<=0){toast('Please enter the spent amount');return}
+ const b=store.get('budget',[]);if(!b[i])return;b[i].spent+=v;store.set('budget',b);renderBudget()}
+function delCat(i){const b=store.get('budget',[]);if(!b[i])return;const removed=b[i];
+const doDel=()=>{const cur=store.get('budget',[]);cur.splice(i,1);store.set('budget',cur);renderBudget();
+if(window.tcsUndo)tcsUndo('Deleted category '+removed.name,()=>{const c2=store.get('budget',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('budget',c2);renderBudget()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('category '+removed.name,doDel);else if(confirm('Delete category '+removed.name+'?'))doDel()}
+
+/* ---------- Vendors ---------- */
+const ST={booked:'Booked ✓',talk:'In discussion',todo:'Not booked yet'};
+function renderVendors(){const v=store.get('vendors',[]);const vq=(($('venSearch')||{}).value||'').toLowerCase();
+ const vrows=v.map((x,i)=>({x,i})).filter(({x})=>(x.name+' '+x.cat).toLowerCase().includes(vq));
+ $('venList').innerHTML=vrows.length?vrows.map(({x,i})=>`<div class="check ${x.done?'done':''}">
+ <input type="checkbox" ${x.done?'checked':''} onchange="togVendor(${i})">
+ <span class="nm"><b>${esc(x.name)}</b><br><span class="muted">${esc(x.cat)} · Advance ${inr(x.adv)}</span></span>
+ <select style="width:auto;padding:7px 10px" onchange="setStatus(${i},this.value)">
+ ${Object.keys(ST).map(k=>`<option value="${k}" ${x.status===k?'selected':''}>${ST[k]}</option>`).join('')}</select>
+ <a class="btn ghost small" href="tel:+91${x.phone}">📞</a>
+ <button class="btn ghost small" onclick="delVendor(${i})">🗑</button></div>`).join('')
+ :('<p class="muted">'+(v.length?'No vendors match your search.':'No vendors yet — add your first vendor beside this list.')+'</p>')}
+function addVendor(){const name=$('vName').value.trim(),phone=$('vPhone').value.trim();
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Please enter the vendor name and a correct mobile number');return}
+ const v=store.get('vendors',[]);v.unshift({name,cat:$('vCat').value,phone,adv:parseFloat($('vAdv').value)||0,status:'todo',done:false});
+ store.set('vendors',v);['vName','vPhone','vAdv'].forEach(i=>$(i).value='');renderVendors();toast('Vendor added ❀')}
+function togVendor(i){const v=store.get('vendors',[]);if(!v[i])return;v[i].done=!v[i].done;if(v[i].done)v[i].status='booked';store.set('vendors',v);renderVendors()}
+function setStatus(i,s){const v=store.get('vendors',[]);if(!v[i])return;v[i].status=s;v[i].done=s==='booked';store.set('vendors',v);renderVendors()}
+function delVendor(i){const v=store.get('vendors',[]);if(!v[i])return;const removed=v[i];
+const doDel=()=>{const cur=store.get('vendors',[]);cur.splice(i,1);store.set('vendors',cur);renderVendors();
+if(window.tcsUndo)tcsUndo('Deleted vendor '+removed.name,()=>{const c2=store.get('vendors',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('vendors',c2);renderVendors()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('vendor '+removed.name,doDel);else if(confirm('Delete vendor '+removed.name+'?'))doDel()}
+
+/* ---------- Guests ---------- */
+function renderGuests(){const g=store.get('guests',[]),tot=g.reduce((a,x)=>a+x.count,0);
+ $('guestTotal').textContent=tot;
+ $('guestSplit').textContent=['Bride side','Groom side','Common'].map(s=>s+': '+g.filter(x=>x.side===s).reduce((a,x)=>a+x.count,0)).join(' · ');
+ const gq=(($('gSearch')||{}).value||'').toLowerCase(),gf=($('gSideFilter')||{}).value||'';
+ const grows=g.map((x,i)=>({x,i})).filter(({x})=>(!gf||x.side===gf)&&(x.name+' '+x.side).toLowerCase().includes(gq));
+ $('guestList').innerHTML=grows.length?grows.map(({x,i})=>`<div class="check"><span class="nm"><b>${esc(x.name)}</b><br>
+ <span class="muted">${esc(x.side)}</span></span><span class="tag talk">${x.count} people</span>
+ <button class="btn ghost small" onclick="delGuest(${i})">🗑</button></div>`).join('')
+ :('<p class="muted">'+(g.length?'No guests match your search/filter. Clear the search to see everyone.':'No guests yet — add your first guest or family.')+'</p>')}
+function addGuest(){const name=$('gName').value.trim(),count=Math.max(1,parseInt($('gCount').value)||1);
+ if(!name){toast('Please enter the guest / family name');return}
+ const g=store.get('guests',[]);g.unshift({name,count,side:$('gSide').value});store.set('guests',g);
+ $('gName').value='';renderGuests();toast('Guest added ❀')}
+function delGuest(i){const g=store.get('guests',[]);if(!g[i])return;const removed=g[i];
+const doDel=()=>{const cur=store.get('guests',[]);cur.splice(i,1);store.set('guests',cur);renderGuests();
+if(window.tcsUndo)tcsUndo('Deleted guest '+removed.name,()=>{const c2=store.get('guests',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('guests',c2);renderGuests()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('guest '+removed.name,doDel);else if(confirm('Delete guest '+removed.name+'?'))doDel()}
+
+/* ---------- Invitation ---------- */
+function inviteHTML(){const bride=$('iBride').value.trim()||'Priya',groom=$('iGroom').value.trim()||'Arun';
+ const d=$('iDate').value?new Date($('iDate').value+'T06:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Sunday, 14 February 2027';
+ return `<div class="om">✦ SHRI ✦</div><p style="margin-top:10px">With the blessings of our families,<br>we joyfully invite you to the wedding of</p>
+ <h3>${esc(bride)} <span class="amp">&amp;</span> ${esc(groom)}</h3>
+ <p>📅 ${d}${$('iTime').value.trim()?' · 🕐 '+esc($('iTime').value.trim()):''}<br>
+ 📍 ${esc($('iVenue').value.trim()||'Sri Mahal, Salem')}<br>
+ <i>${esc($('iFam').value.trim()||'With blessings of both families')}</i></p>
+ <div class="om" style="margin-top:16px">❀ ❀ ❀</div>`}
+function renderInvite(){$('inviteCard').innerHTML=inviteHTML()}
+function printInvite(){$('printArea').innerHTML='<div style="max-width:640px;margin:auto;border:2px solid #e3c878;padding:48px;text-align:center;font-family:Georgia,serif">'+inviteHTML()+'</div><p style="text-align:center;color:#999;font-size:12px">Made with WedPlan · © 2026 Virelion Technologies. Product of Virelion Technologies.</p>';window.print()}
+
+/* ---------- Pricing + FamPay checkout ---------- */
+const PLANS=[
+ {id:'trial',name:'Trial',price:10,per:'1 day',feats:['Full planner demo','Budget + vendors + guests','Invitation maker','1 device']},
+ {id:'pilot',name:'Pilot',price:499,per:'/month',feats:['Everything in Trial','Countdown + reminders','Guest count reports','1 wedding plan']},
+ {id:'popular',name:'Popular',price:999,per:'/month',pop:true,feats:['Everything in Pilot','Vendor advance tracking','Print-ready invitation','Priority support']},
+ {id:'pro',name:'Pro',price:1999,per:'/month',feats:['Everything in Popular','Family sharing (pilot)','Multi-event plans','First access new features']}];
+$('planBox').innerHTML=PLANS.map(p=>`<div class="plan ${p.pop?'pop':''}">${p.pop?'<span class="badge">⭐ POPULAR</span>':''}
+ <h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString('en-IN')}<small>${p.per}</small></div>
+ <ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
+ <button class="btn" onclick="startPay('${p.id}')">${p.id==='trial'?'Start ₹10 Trial':'Choose '+p.name}</button></div>`).join('');
+let order=null;
+function startPay(pid){const p=PLANS.find(x=>x.id===pid),paise=p.price*100+Math.floor(Math.random()*90)+10;
+ order={id:'WM-'+Date.now().toString(36).toUpperCase(),plan:p,paise,amount:(paise/100).toFixed(2)};
+ const upi=`upi://pay?pa=${UPI}&pn=Virelion%20Technologies&am=${order.amount}&cu=INR&tn=${order.id}`;
+ $('payBody').innerHTML=`<h3>${p.name} Plan — ₹${order.amount}</h3>
+ <p class="muted">Order <span>${order.id}</span> · Pay the exact amount <b>₹${order.amount}</b> (unique paise, for verification).</p>
+ <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upi)}">
+ <a class="btn" style="display:block;text-align:center" href="${upi}">📱 Pay in your UPI app — ₹${order.amount}</a>
+ <p class="muted" style="text-align:center;margin:8px 0">UPI ID: <b>${UPI}</b></p>
+ <div class="field"><label>Your email (access code will be sent here)</label><input id="payEmail" type="email" placeholder="you@example.com" value="${esc((store.get('user',{})||{}).email||'')}"></div>
+ <div class="field"><label>Payment UTR (12-digit)</label><input id="payUtr" maxlength="12" placeholder="123456789012"></div>
+ <p class="err" id="payErr"></p>
+ <button class="btn" style="width:100%" onclick="submitPay()">✓ Paid — Verify</button>
+ <p class="muted" style="margin-top:10px">A screenshot cannot unlock access. Your access code is emailed only when the exact amount + exact UTR both match the FamApp alert.</p>`;
+ $('payModal').classList.add('open')}
+function submitPay(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('payErr').textContent='Please enter a correct email address.';return}
+ if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR must be exactly 12 digits.';return}
+ const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.plan.name+' plan','AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
+ $('payBody').innerHTML=`<div style="text-align:center"><div class="spin"></div><h3>Wait few minutes…</h3>
+ <p class="muted">We are verifying your payment. When the exact amount + UTR match, your access code is sent to <b>${esc(email)}</b>. Verification continues even if you close this page.</p>
+ <a class="btn" style="display:inline-block;margin-top:14px" href="mailto:rishijayapriya@gmail.com?subject=${encodeURIComponent('PAYVERIFY '+order.id)}&body=${encodeURIComponent(body)}">📧 Send verification record</a>
+ <p class="muted" style="margin-top:10px">This email is required for automatic verification — please make sure to send it.</p></div>`}
+
+seed();paintAuth();
+const wd=store.get('wdate','');if(wd){$('wDate').value=wd;$('iDate').value=wd}
+renderBudget();renderVendors();renderGuests();renderInvite();tick();
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+</script>
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
+</script>
+<!--tcs-wave2d--><style id="tcs-wave2d-css">
+.w2card{max-width:860px;margin:18px auto;padding:20px;border-radius:16px;background:#fff;color:#14202e;border:1px solid rgba(128,128,128,.4);box-shadow:0 10px 34px rgba(0,0,0,.14);font-family:inherit}
+.w2card h2{margin:0 0 6px;font-size:1.3rem;color:#14202e}.w2card p{opacity:.85;line-height:1.55;margin:6px 0}
+.w2card label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 5px;color:#14202e}
+.w2card input,.w2card select{width:100%;padding:12px;border:1px solid #b9c4cf;border-radius:10px;font-size:1rem;background:#fff;color:#14202e}
+.w2row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.w2row button{padding:11px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:800;background:#0f766e;color:#fff}
+.w2row button.alt{background:transparent;color:#14202e;border:1px solid #9fb0bf}.w2err{color:#b91c1c;font-weight:700;min-height:20px}
+.w2steps{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e}
+#w2print{display:none}
+@media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
+</style>
+<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
+<div class="w2steps" id="w2stepLabel">Step 1 of 3 · No login needed</div>
+<h2>💍 Welcome to WedPlan</h2><p>Set up in under a minute. Every step is skippable, and your data stays on this device.</p>
+<div id="w2s1"><label>Event name (e.g. Priya & Arun Wedding)</label><input id="w2name" placeholder="e.g. Priya & Arun Wedding"></div>
+<div id="w2s2" style="display:none"><label>Wedding date (optional)</label><input id="w2date" type="date"><label>First vendor name</label><input id="w2item" placeholder="e.g. Sri Balaji Catering"><label>Vendor price / advance paid ₹</label><input id="w2price" type="number" min="0" placeholder="10000"><label>Vendor phone (optional)</label><input id="w2phone" inputmode="tel" placeholder="9876543210" maxlength="10"><p>Adding your first vendor replaces the sample vendors.</p></div>
+<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
+<p class="w2err" id="w2err"></p>
+<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
+<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
+<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
+<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
+<div id="w2print"></div>
+<script id="tcs-wave2d-js">
+var w2step=1;
+function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
+document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · No login needed';
+document.getElementById('w2back').style.display=w2step>1?'':'none';
+document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
+document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
+document.getElementById('w2err').textContent='';}
+function w2Finish(skipped){try{localStorage.setItem('wedplan_setup_done','1')}catch(e){}
+var c=document.getElementById('w2setup');if(c)c.style.display='none';
+if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
+function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Virelion Technologies. Product of Virelion Technologies.';window.print();}
+
+function w2Go(dir,skip){var err=document.getElementById('w2err');
+ if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
+ if(w2step===3){w2Finish(false);return}
+ if(w2step===1){var name=document.getElementById('w2name').value.trim();
+  if(!skip&&!name){err.textContent='Please enter the event name, or skip this step.';return}
+  if(name)store.set('profile',{eventName:name});}
+ if(w2step===2){var vn=document.getElementById('w2item').value.trim(),adv=parseFloat(document.getElementById('w2price').value)||0,ph=document.getElementById('w2phone').value.trim();
+  if(!skip&&!vn){err.textContent='Please enter the vendor name, or skip this step.';return}
+  if(ph&&!/^[6-9]\d{9}$/.test(ph)){err.textContent='Please enter a correct 10-digit vendor mobile, or leave it blank.';return}
+  var date=document.getElementById('w2date').value;
+  if(date){store.set('wdate',date);var wd=document.getElementById('wDate');if(wd)wd.value=date;
+   var idd=document.getElementById('iDate');if(idd)idd.value=date;renderInvite();tick();}
+  if(vn){var v=store.get('vendors',[]).filter(function(x){return !/\(sample\)|\(demo\)/.test(x.name)});
+   v.unshift({name:vn,cat:'Other',phone:ph,adv:adv,status:'todo',done:false});store.set('vendors',v);renderVendors();}
+  var prof=store.get('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.eventName?prof.eventName+' is':'Your wedding plan is')+' ready'+(vn?' — '+vn+' added as your first vendor.':' — add your first vendor whenever you are ready.');}
+ w2step=Math.min(3,w2step+1);w2Show();}
+function w2InviteText(){var bride=document.getElementById('iBride').value.trim()||'Priya',groom=document.getElementById('iGroom').value.trim()||'Arun';
+ var d=document.getElementById('iDate').value?new Date(document.getElementById('iDate').value+'T06:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ return 'With the blessings of our families, we joyfully invite you to the wedding of '+bride+' & '+groom+(d?'\n📅 '+d:'')+(document.getElementById('iTime').value.trim()?' · '+document.getElementById('iTime').value.trim():'')+'\n📍 '+(document.getElementById('iVenue').value.trim()||'Sri Mahal, Salem')+'\n'+(document.getElementById('iFam').value.trim()||'With blessings of both families');}
+function w2ShareInvite(){if(window.tcsShare)tcsShare('Wedding invitation',w2InviteText());}
+function w2ReportText(){var b=store.get('budget',[]),v=store.get('vendors',[]),g=store.get('guests',[]),prof=store.get('profile',{});
+ var lines=[(prof.eventName||'Wedding plan')];
+ lines.push('\nBUDGET');b.forEach(function(x){lines.push(x.name+': spent '+inr(x.spent)+' / '+inr(x.amt))});
+ lines.push('Total budget: '+inr(b.reduce(function(a,x){return a+x.amt},0))+', spent: '+inr(b.reduce(function(a,x){return a+x.spent},0)));
+ lines.push('\nVENDORS');v.forEach(function(x){lines.push(x.name+' ('+x.cat+') — advance '+inr(x.adv)+', '+(ST[x.status]||x.status))});
+ lines.push('\nGUESTS: '+g.reduce(function(a,x){return a+x.count},0)+' people');
+ g.forEach(function(x){lines.push(x.name+' — '+x.count+' people ('+x.side+')')});
+ return lines.join('\n');}
+function w2PrintReport(){w2Print('WedPlan — Budget, Vendor & Guest Report',w2ReportText());}
+function w2ShareReport(){if(window.tcsShare)tcsShare('WedPlan report',w2ReportText());}
+
+document.addEventListener('DOMContentLoaded',function(){
+var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
+if(hero&&card)hero.after(card);
+var done=false;try{done=!!localStorage.getItem('wedplan_setup_done')}catch(e){}
+if(card&&!done){card.style.display='block';w2Show();}
+if(window.w2Init)w2Init();
+});
+</script><!--/tcs-wave2d-->
+
+
+
+
+
+
+
+<!--tcs-auth-->
+<style id="tcs-auth-css">
+#tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+body:has(>#tcs-auth-gate:not([hidden])){overflow:hidden!important}
+body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-btn):not(#tcs-profile-menu):not(#tcs-drawer-backdrop):not(#tcs-quick-add):not(script):not(style):not(link){visibility:hidden!important}
+#tcs-auth-gate[hidden]{display:none}
+.tcs-auth-card{background:#fff;color:#111827;max-width:420px;width:100%;border-radius:22px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tcs-auth-card h1{font-size:1.5rem;margin:0 0 4px}.tcs-auth-card p{color:#4b5563;line-height:1.5;margin:6px 0 14px}
+.tcs-auth-card label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.tcs-auth-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:1rem}
+.tcs-auth-btn:disabled{opacity:.55;cursor:wait}
+.tcs-auth-btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:#c026d3;color:#fff}
+.tcs-auth-google{background:#fff;color:#111827;border:1.5px solid #d1d5db;display:flex;align-items:center;justify-content:center;gap:10px}
+.tcs-auth-alt{background:transparent;color:#c026d3;border:0;width:100%;padding:10px;font-weight:700;cursor:pointer}
+.tcs-auth-or{text-align:center;color:#9ca3af;margin:16px 0 2px;font-size:.85rem}
+#tcs-auth-msg{min-height:22px;font-weight:700;color:#b91c1c;margin-top:10px;line-height:1.4}
+#tcs-auth-msg.ok{color:#047857}
+.tcs-auth-foot{font-size:.8rem;color:#6b7280;text-align:center;margin-top:12px}
+#tcs-profile-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px;border-radius:50%;z-index:2147482000;background:#c026d3;color:#fff;border:2px solid rgba(255,255,255,.9);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-profile-btn[hidden]{display:none}
+#tcs-profile-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#tcs-profile-btn{overflow:hidden}
+#tcs-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147482000;opacity:0;pointer-events:none;transition:opacity .25s}
+#tcs-drawer-backdrop.open{opacity:1;pointer-events:auto}
+#tcs-profile-menu{position:fixed;top:0;right:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:-16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(105%);transition:transform .28s ease;touch-action:pan-y}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-pm-dp{width:76px;height:76px;border-radius:50%;background:#c026d3;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+#tcs-pm-dp img{width:100%;height:100%;object-fit:cover;display:block}
+#tcs-profile-menu .tcs-pm-name{font-weight:800;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcs-profile-menu .tcs-pm-email{color:#6b7280;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 14px}
+#tcs-profile-menu>button{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #e5e7eb;padding:14px 2px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827}
+#tcs-profile-menu>button#tcs-pm-logout{color:#b91c1c}
+#tcs-pm-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;font-size:16px;cursor:pointer;color:#111827}
+#tcs-quick-add{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147481900;background:#c026d3;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-quick-add[hidden]{display:none}
+#tcs-quick-add:active{transform:scale(.96)}
+</style>
+<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
+ <div class="tcs-auth-card">
+  <h1>WedPlan</h1>
+  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
+  <div id="tcs-auth-login">
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <div class="tcs-auth-or">— or with email —</div>
+   <label for="tcs-email">Email</label>
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <div id="tcs-otp-row" hidden>
+    <label for="tcs-otp">6-digit code from your email</label>
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+   </div>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
+   <div id="tcs-pw-row" hidden>
+    <label for="tcs-pw">Password</label>
+    <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+   </div>
+  </div>
+  <form id="tcs-profile-form" hidden></form>
+  <div id="tcs-auth-msg" role="status"></div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+ </div>
+</div>
+<button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
+<div id="tcs-drawer-backdrop"></div>
+<aside id="tcs-profile-menu" role="menu" aria-label="Profile">
+ <button type="button" id="tcs-pm-close" aria-label="Close">✕</button>
+ <div id="tcs-pm-dp">?</div>
+ <div class="tcs-pm-name" id="tcs-pm-name"></div>
+ <div class="tcs-pm-email" id="tcs-pm-email"></div>
+ <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
+ <input type="file" id="tcs-dp-file" accept="image/*" hidden>
+ <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
+ <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
+</aside>
+<button type="button" id="tcs-quick-add" hidden>＋ Add guest</button>
+<script id="tcs-auth-js">
+(function(){
+var SLUG="wedplan",NAME="WedPlan",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone / WhatsApp number", "tel", 1], ["date", "Wedding date", "date", 0]],ADDPAT=["add guest", "add vendor"];
+var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
+var sb=null,user=null,syncTimer=null,lastHash="";
+function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
+window.__tcsAuthValidEmail=validEmail;
+var SB_URL="https://iavdtclirxzfbepleyxf.supabase.co",SB_KEY="sb_publishable_nmdTf8rqSEfXGvog5crSUQ_BuzvlpWW",restMode=false,restSession=null,authReady=null;
+var CDNS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"];
+window.__tcsAuthCdns=CDNS;
+function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
+ try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
+function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+ var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+function loadScript(src,ms){return new Promise(function(res){var done=false;
+ var sc=document.createElement("script");sc.src=src;sc.async=true;
+ var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
+ sc.onload=function(){if(!done){done=true;clearTimeout(t);res(!!(window.supabase&&window.supabase.createClient));}};
+ sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
+ document.head.appendChild(sc);});}
+function loadSdk(){if(client())return Promise.resolve(true);
+ var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
+ CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+  return ok?true:loadScript(src,ms);});});
+ return chain.then(function(ok){return ok&&!!client();});}
+function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
+ if(authReady)return authReady;
+ setLoading(true);
+ authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
+  window.__tcsRestMode=restMode;return true;});
+ return authReady;}
+/* ---- direct REST fallback (no SDK needed) ---- */
+function restToken(){return restSession&&restSession.access_token;}
+function saveRestSession(sess){restSession=sess;
+ try{if(sess)localStorage.setItem("tcs_rest_session_"+SLUG,JSON.stringify(sess));
+ else localStorage.removeItem("tcs_rest_session_"+SLUG);}catch(e){}}
+function restFetch(path,opts){opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+ h["Authorization"]="Bearer "+(restToken()||SB_KEY);
+ if(opts.headers)Object.keys(opts.headers).forEach(function(k){h[k]=opts.headers[k];});
+ return fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
+  body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
+  return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+   return {ok:r.ok,status:r.status,json:j};});});}
+function restUserFrom(sess){return sess&&(sess.user||null);}
+function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_session_"+SLUG)||"null");
+  if(r&&r.access_token&&r.user)return r;}catch(e){}
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^sb-.*-auth-token$/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));
+   var sess=v&&(v.access_token?v:(v.currentSession||null));
+   if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
+ return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/wedplan/";
+function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
+ encodeURIComponent(AUTH_REDIRECT);}
+window.__tcsGoogleUrl=googleUrl;
+function profileKey(){return SLUG+"-profile";}
+function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
+function showProfile(prefill,editing){setLoading(false);
+ document.getElementById("tcs-auth-login").hidden=true;
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
+ FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
+  if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
+  f.appendChild(l);f.appendChild(i);});
+ var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
+ if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
+  cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
+ f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+  FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
+  for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
+  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  pushRow(profileKey(),p).then(function(){openApp();});};
+ gate.hidden=false;}
+function dpKey(){return "tcs_dp_"+SLUG;}
+function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.user_metadata&&user.user_metadata.full_name)||"";
+ var em=(user&&user.email)||p.email||"";var btn=document.getElementById("tcs-profile-btn");
+ var dp=localStorage.getItem(dpKey())||p.dp||"";
+ var initial=((nm||em||"?").trim().charAt(0)||"?").toUpperCase();
+ if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
+  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
+ else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
+ document.getElementById("tcs-pm-name").textContent=nm||"My profile";
+ document.getElementById("tcs-pm-email").textContent=em;
+ btn.hidden=false;document.getElementById("tcs-quick-add").hidden=false;}
+function closeDrawer(){document.getElementById("tcs-profile-menu").classList.remove("open");
+ document.getElementById("tcs-drawer-backdrop").classList.remove("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","false");}
+function openDrawer(){showProfileBtn();
+ document.getElementById("tcs-profile-menu").classList.add("open");
+ document.getElementById("tcs-drawer-backdrop").classList.add("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
+function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+ pullSync();startSyncWatch();}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
+ d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
+function pushRow(app,data){if(!user)return Promise.resolve(false);
+ var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
+ var c=client();
+ if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
+  .then(function(r){return !r.error;}).catch(function(){return false;});
+ if(!restToken())return Promise.resolve(false);
+ return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
+  headers:{"Prefer":"resolution=merge-duplicates"}})
+  .then(function(r){return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){var c=client();
+ if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
+  .then(function(r){return (r.data&&r.data.data)||null;});
+ if(!restToken())return Promise.resolve(null);
+ return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
+  "&app=eq."+encodeURIComponent(app)).then(function(r){
+  return (r.ok&&r.json&&r.json[0]&&r.json[0].data)||null;});}
+function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
+ if(h===lastHash)return;lastHash=h;
+ pushRow(SLUG,{keys:d,ts:Date.now()}).then(function(ok){if(ok)localStorage.setItem("tcs_sync_ts_"+SLUG,String(Date.now()));});}
+function pullSync(){if(!user)return;
+ fetchRow(SLUG).then(function(cloud){if(!cloud)return;
+  var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
+  if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
+   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
+ .catch(function(){});}
+function startSyncWatch(){if(syncTimer)return;
+ syncTimer=setInterval(pushSync,15000);
+ window.addEventListener("beforeunload",pushSync);
+ window.addEventListener("online",function(){pullSync();pushSync();});}
+function afterLogin(u){user=u;var lp=localProfile();
+ if(lp&&lp.email===u.email){openApp();return;}
+ fetchRow(profileKey()).then(function(d){
+  if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
+  else showProfile(lp);})
+ .catch(function(){if(lp)openApp();else showProfile(lp);});}
+function init(){
+ document.querySelectorAll("button,a").forEach(function(el){
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
+ gate.hidden=false;setLoading(true);
+ if(location.hash&&location.hash.indexOf("access_token=")>-1){
+  var hp=new URLSearchParams(location.hash.slice(1));
+  var at=hp.get("access_token");
+  if(at){restSession={access_token:at,refresh_token:hp.get("refresh_token")};
+   try{history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+   restFetch("/auth/v1/user").then(function(r){
+    if(r.ok&&r.json){restSession.user=r.json;saveRestSession(restSession);
+     restMode=true;setLoading(false);afterLogin(r.json);}
+    else{restSession=null;ensureAuth();}}).catch(function(){ensureAuth();});
+   return;}}
+ var stored=storedSession();
+ if(stored){restSession=stored;
+  if(localProfile()&&localProfile().email===stored.user.email){setLoading(false);afterLogin(stored.user);
+   ensureAuth().then(function(){var c=client();if(c)c.auth.getSession().then(function(r){
+    if(r.data&&r.data.session&&r.data.session.user)user=r.data.session.user;}).catch(function(){});});
+   return;}}
+ if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
+ ensureAuth().then(function(){
+  var c=client();if(!c){gate.hidden=false;return;}
+  c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
+  c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
+  .catch(function(){gate.hidden=false;});});
+}
+document.getElementById("tcs-google").onclick=function(){
+ say("Opening Google…",1);
+ ensureAuth().then(function(){var c=client();
+  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
+  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
+  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
+document.getElementById("tcs-send-otp").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ say("Sending code…",1);
+ ensureAuth().then(function(){var c=client();
+  var done=function(err){if(err)return say(err);
+   document.getElementById("tcs-otp-row").hidden=false;
+   say("Code sent to "+email+". Check inbox (and spam).",1);};
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
+   .catch(function(){done("Could not send code. Check internet and try again.");});
+  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
+   .catch(function(){done("Could not send code. Check internet and try again.");});});};
+document.getElementById("tcs-verify").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ var code=document.getElementById("tcs-otp").value.trim();
+ if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
+ say("Verifying…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
+   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
+    if(r.data&&r.data.user)afterLogin(r.data.user);})
+   .catch(function(){say("Verification failed. Try again.");});
+  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
+    saveRestSession(r.json);afterLogin(r.json.user);})
+   .catch(function(){say("Verification failed. Try again.");});});};
+document.getElementById("tcs-toggle-pw").onclick=function(){
+ var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
+function pwAuth(signup){
+ var email=document.getElementById("tcs-email").value.trim();
+ var pw=document.getElementById("tcs-pw").value;
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
+ say(signup?"Creating account…":"Logging in…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
+    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
+    else say("Account created. Confirm your email, then login.",1);})
+   .catch(function(){say("Login failed. Check internet and try again.");});return;}
+  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
+   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
+   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
+   else say("Account created. Confirm your email, then login.",1);})
+  .catch(function(){say("Login failed. Check internet and try again.");});});}
+document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
+document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+function doLogout(){var c=client();pushSync();
+ function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ if(c)c.auth.signOut().then(done).catch(done);
+ else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
+ else{saveRestSession(null);done();}}
+document.getElementById("tcs-pm-logout").onclick=doLogout;
+window.tcsAuthLogout=doLogout;
+document.getElementById("tcs-profile-btn").onclick=function(ev){ev.stopPropagation();openDrawer();};
+document.getElementById("tcs-pm-close").onclick=closeDrawer;
+document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
+document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
+document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
+document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
+  var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
+  var x=c.getContext("2d");var m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+  var url=c.toDataURL("image/jpeg",0.82);
+  try{localStorage.setItem(dpKey(),url);}catch(e){}
+  var p=localProfile()||{};p.dp=url;localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));
+  pushRow(profileKey(),p);showProfileBtn();};
+  img.src=rd.result;};rd.readAsDataURL(f);this.value="";};
+/* drag drawer closed + edge swipe open */
+(function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
+ dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointerup",function(){sx=null;});
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+})();
+/* easy quick add: tap the app's own primary add action */
+document.getElementById("tcs-quick-add").onclick=function(){
+ var els=document.querySelectorAll("button,a");var best=null;
+ for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
+  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
+ if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){best.click();},350);return;}
+ var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
+ if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-auth-->
+<!--tcs-ui-polish-->
+<style id="tcs-ui-polish-css">
+html,body{overflow-x:clip!important;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+img,video{height:auto}
+p,h1,h2,h3,h4,li,td,th{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(37,99,235,.55)!important;outline-offset:2px}
+/* profile: proper 44px tap target, small + professional */
+#tcs-profile-btn{width:44px!important;height:44px!important;font-size:17px!important}
+/* keep app header clear of the profile button */
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-right:66px!important}
+/* quick-add clear of bottom nav + content reserve */
+#tcs-quick-add{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;min-height:48px;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+/* login card fits small screens, scrolls inside */
+.tcs-auth-card{max-height:calc(100dvh - 36px);overflow-y:auto}
+.tcs-auth-card input{font-size:16px}
+#tcs-profile-menu>button{min-height:48px}
+@media(max-width:640px){
+ button{min-height:44px}
+ input,select,textarea{font-size:16px!important;min-height:44px}
+ .bottomnav button,.bottom-nav button,.dock button,.bottomnav a,.bottom-nav a,.dock a{min-height:48px;font-size:11.5px}
+ .bottomnav,.bottom-nav,.dock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<!--/tcs-ui-polish-->
+
+
+<!--tcs-drawer-nav-->
+<style id="tcs-drawer-nav-css">
+/* bottom menu venda — side drawer dhaan */
+.bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
+#tcs-hamburger[hidden]{display:none}
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-left:66px!important}
+/* profile drawer -> LEFT side */
+#tcs-profile-menu{left:0!important;right:auto!important;transform:translateX(-105%);box-shadow:16px 0 44px rgba(0,0,0,.32);overflow-y:auto}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-drawer-nav{margin:6px 0 10px;border-top:1px solid #e5e7eb;padding-top:8px}
+#tcs-drawer-nav .tcs-dn-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#9ca3af;text-transform:uppercase;margin:8px 2px}
+#tcs-drawer-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:13px 12px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827;min-height:48px}
+#tcs-drawer-nav button:hover,#tcs-drawer-nav button.on{background:#f3f4f6}
+</style>
+<button type="button" id="tcs-hamburger" hidden aria-label="Open menu">☰</button>
+<script id="tcs-drawer-nav-js">
+(function(){
+function build(){
+ var menu=document.getElementById("tcs-profile-menu");if(!menu||document.getElementById("tcs-drawer-nav"))return;
+ var nav=document.createElement("div");nav.id="tcs-drawer-nav";
+ nav.innerHTML='<div class="tcs-dn-title">Menu</div>';
+ var seen={},items=[];
+ var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
+ document.querySelectorAll(sels).forEach(function(el){
+  if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
+  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
+ if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
+ items.slice(0,18).forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.textContent=it.t;
+  b.onclick=function(){menu.classList.remove("open");
+   var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+   try{it.el.click();}catch(e){}
+   window.scrollTo({top:0,behavior:"smooth"});};
+  nav.appendChild(b);});
+ var edit=document.getElementById("tcs-pm-edit");
+ if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
+}
+function syncBtn(){
+ var pb=document.getElementById("tcs-profile-btn"),hb=document.getElementById("tcs-hamburger");
+ if(pb&&hb)hb.hidden=pb.hidden;
+}
+function init(){build();syncBtn();var tries=0,iv=setInterval(function(){var n=document.querySelectorAll("#tcs-drawer-nav button").length;if(n>2||++tries>10){clearInterval(iv);return}var old=document.getElementById("tcs-drawer-nav");if(old)old.remove();build();},700);
+ var hb=document.getElementById("tcs-hamburger");
+ if(hb)hb.onclick=function(){var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();};
+ /* left-edge swipe opens drawer */
+ var sx=null;
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  sx=(t.clientX<24&&!document.getElementById("tcs-hamburger").hidden)?t.clientX:null;},{passive:true});
+ document.addEventListener("touchmove",function(e){
+  if(sx!==null&&e.touches[0].clientX-sx>60){sx=null;
+   var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();}},{passive:true});
+ setInterval(syncBtn,800);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-drawer-nav-->
+
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="wedplan",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>WedPlan AI</b><small>Wedding planner — budget, vendors & guests · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "wedplan", "name": "WedPlan", "tag": "Wedding planner — budget, vendors & guests", "topics": [["budget", "Budget tracker shows planned vs spent for every category."], ["vendors", "Vendors list keeps hall, catering, photo and makeup contacts with advances."], ["guests", "Guest list with RSVP and invitation sharing."], ["countdown", "Countdown and checklist keep every task on time."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
+</body></html>

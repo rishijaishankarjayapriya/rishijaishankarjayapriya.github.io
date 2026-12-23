@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GlowBook — Salon Booking, Billing & Memberships | Virelion Technologies</title>
+<meta name="description" content="GlowBook by Virelion Technologies: appointment slots, services & packages, stylists, customer register, billing, memberships and WhatsApp reminders for salons and spas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#f7e3dc;--blush2:#efd0c6;--rose:#c96f5a;--rose-d:#a94f3b;--char:#211d1e;--char2:#332c2e;--gold:#c9a24b;--cream:#fffaf6;--mut:#7d6f6c;--ok:#2e7d5b;--line:#ecd9d1;--r:20px;--sh:0 18px 44px rgba(90,45,32,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--char);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem;width:100%;padding:.72rem .9rem;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--char);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rose)}
+label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin:.7rem 0 .3rem;font-weight:600}
+/* layout */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--char),var(--char2));color:#f3e7e1;padding:1.6rem 1.2rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:.4rem}
+.logo{display:flex;gap:.7rem;align-items:center;margin-bottom:.4rem}
+.logo .mark{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f6cdbd,var(--rose) 62%,var(--rose-d));display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff;box-shadow:0 8px 22px rgba(201,111,90,.45)}
+.logo b{font-family:'Playfair Display',serif;font-size:1.35rem;line-height:1}
+.logo small{display:block;font-family:'Jost';font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:.25rem}
+.side .tag{font-size:.86rem;color:#cbb8b1;line-height:1.5;margin:.6rem 0 1.1rem}
+.navbtn{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:transparent;border:0;color:#ead9d2;padding:.72rem .9rem;border-radius:14px;font-size:1rem;letter-spacing:.02em}
+.navbtn:hover{background:rgba(255,255,255,.07)}
+.navbtn.on{background:linear-gradient(90deg,rgba(201,111,90,.35),rgba(201,162,75,.18));color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.side .sp{flex:1}
+.side .who{font-size:.85rem;color:#cbb8b1;border-top:1px solid rgba(255,255,255,.12);padding-top:.9rem;line-height:1.6}
+.side .who a{color:var(--gold)}
+main{padding:2rem clamp(1rem,3.5vw,3rem) 6.5rem;max-width:1180px;width:100%;margin:0 auto}
+.hero{background:linear-gradient(120deg,var(--blush),#fff 55%,var(--blush2));border:1px solid var(--line);border-radius:28px;padding:clamp(1.4rem,4vw,2.6rem);position:relative;overflow:hidden;box-shadow:var(--sh)}
+.hero:after{content:"✂";position:absolute;right:-10px;bottom:-46px;font-size:11rem;color:rgba(201,111,90,.13);transform:rotate(-18deg)}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--rose-d);font-weight:700}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.05;margin:.5rem 0}
+.hero h1 em{color:var(--rose-d)}
+.hero p{max-width:620px;color:#5d4f4b;line-height:1.65;font-size:1.05rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;font-size:.86rem;font-weight:600}
+.pill b{color:var(--rose-d)}
+section.view{display:none;margin-top:2rem;animation:fade .35s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.8rem;margin-bottom:1.1rem}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.sec-head p{color:var(--mut);max-width:560px;line-height:1.55}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;box-shadow:0 8px 26px rgba(90,45,32,.07)}
+.card h3{font-size:1.25rem;margin-bottom:.35rem}
+.card p{color:var(--mut);line-height:1.55;font-size:.95rem}
+.stat b{font-family:'Playfair Display',serif;font-size:2.1rem;display:block;color:var(--rose-d)}
+.stat span{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--mut);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:linear-gradient(120deg,var(--rose),var(--rose-d));color:#fff;border:0;border-radius:999px;padding:.78rem 1.5rem;font-weight:600;font-size:1rem;box-shadow:0 10px 24px rgba(201,111,90,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--char);border:1.5px solid var(--line);box-shadow:none}
+.btn.dark{background:var(--char);box-shadow:none}
+.btn.sm{padding:.5rem 1rem;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mt{margin-top:1rem}.mb{margin-bottom:1rem}
+.svc{display:flex;justify-content:space-between;gap:1rem;align-items:start}
+.svc .price{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--rose-d);white-space:nowrap}
+.svc .dur{font-size:.82rem;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stylist{text-align:center}
+.avatar{width:74px;height:74px;border-radius:50%;margin:0 auto .7rem;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:#fff}
+.plan-tag{display:inline-block;background:var(--blush);color:var(--rose-d);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+th{text-align:left;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;color:var(--mut);padding:.6rem .5rem;border-bottom:2px solid var(--line)}
+td{padding:.65rem .5rem;border-bottom:1px solid #f4e6df;vertical-align:top}
+.badge{display:inline-block;border-radius:999px;padding:.18rem .65rem;font-size:.78rem;font-weight:700}
+.badge.booked{background:var(--blush);color:var(--rose-d)}
+.badge.done{background:#e2f2ea;color:var(--ok)}
+.badge.cancel{background:#f1e7e4;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:2rem 1rem;line-height:1.6}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:.4rem}
+.slots{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.45rem .85rem;font-weight:600}
+.slot.on{background:var(--char);color:#fff;border-color:var(--char)}
+.slot.taken{opacity:.35;text-decoration:line-through;pointer-events:none}
+/* pricing */
+.plan{position:relative;display:flex;flex-direction:column}
+.plan .amt{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--char)}
+.plan .amt small{font-size:.95rem;font-family:'Jost';color:var(--mut)}
+.plan ul{list-style:none;margin:1rem 0 1.3rem;display:grid;gap:.5rem;color:#5d4f4b}
+.plan ul li:before{content:"✦ ";color:var(--gold)}
+.plan.pop{border:2px solid var(--rose);transform:translateY(-8px);box-shadow:var(--sh)}
+.plan .flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-weight:700;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;white-space:nowrap}
+.plan .btn{margin-top:auto}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(33,29,30,.62);backdrop-filter:blur(4px);display:none;place-items:center;z-index:60;padding:1rem}
+.modal.on{display:grid}
+.sheet{background:var(--cream);border-radius:26px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:1.7rem;box-shadow:var(--sh)}
+.sheet h3{font-size:1.7rem;margin-bottom:.3rem}
+.sheet .x{float:right;background:var(--blush);border:0;width:38px;height:38px;border-radius:50%;font-size:1.05rem}
+.qrbox{text-align:center;background:#fff;border:1.5px dashed var(--blush2);border-radius:18px;padding:1rem;margin:1rem 0}
+.qrbox img{width:190px;height:190px;max-width:70vw}
+.note{background:var(--blush);border-radius:14px;padding:.85rem 1rem;font-size:.92rem;line-height:1.55;color:#6b4a40}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--char);color:#fff;padding:.8rem 1.4rem;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center;box-shadow:var(--sh)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color:var(--mut);font-size:.92rem;line-height:1.7}
+.bottomnav{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  main{padding-top:1.1rem}
+  .plan.pop{transform:none}
+  .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(33,29,30,.96);border-radius:24px;z-index:50;padding:.45rem;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .bottomnav button{flex:1;background:transparent;border:0;color:#d9c4bc;font-size:.68rem;font-weight:600;padding:.5rem .1rem;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:.15rem}
+  .bottomnav button span{font-size:1.15rem}
+  .bottomnav button.on{background:linear-gradient(120deg,var(--rose),var(--rose-d));color:#fff}
+  .topbar{display:flex!important}
+}
+.topbar{display:none;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.topbar .logo b{color:var(--char)}
+@media print{body>*{display:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2b1220"><script>/*TCS-SAMPLE-PURGE-V2*/
+(function(){
+var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+"Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
+"Karthik (Sample)":1,"Demo Student":1};
+var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
+"sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
+var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
+"onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
+var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+function isSample(o){
+ if(!o||typeof o!=="object")return false;
+ if(o.sample===true||o.demo===true||o.isSample===true)return true;
+ if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
+ if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
+ if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
+ if(o.id&&PIDS[o.id]&&o.price!=null&&o.stock!=null&&!o.own)return true;
+ if(o.pid&&PIDS[o.pid]&&o.qty!=null&&o.price!=null)return false; /* cart line kept, filtered by parent context */
+ if(o.text&&TEXTRE.test(o.text))return true;
+ return false;
+}
+function clean(v){
+ if(Array.isArray(v))return v.filter(function(x){return !isSample(x);}).map(clean);
+ if(v&&typeof v==="object"){
+  Object.keys(v).forEach(function(k){v[k]=clean(v[k]);});
+  if(v.shop&&v.shop.name==="Sri Murugan Stores")v.shop.name="My Shop";
+  if(Array.isArray(v.orders)&&Array.isArray(v.products)&&!v.orders.length&&!v.products.length){
+   if(Array.isArray(v.history))v.history=v.history.map(function(h){return{day:h.day||"",sales:0,profit:0,orders:0};});
+   if(Array.isArray(v.chat))v.chat=v.chat.filter(function(c){return !(c.text&&TEXTRE.test(c.text));});
+   if(Array.isArray(v.activity))v.activity=v.activity.filter(function(a){return !(a.text&&TEXTRE.test(a.text));});
+  }
+  if(v.mega&&typeof v.mega==="object"){
+   if(Array.isArray(v.mega.posCart))v.mega.posCart=v.mega.posCart.filter(function(i){return !PIDS[i.pid];});
+   ["suppliers","campaigns"].forEach(function(k){if(Array.isArray(v.mega[k]))v.mega[k]=v.mega[k].filter(function(x){return !isSample(x);});});
+  }
+  v.samplePurgeV2=true;
+ }
+ return v;
+}
+window.__tcsPurgeSample=clean;
+window.__tcsPurgeString=function(s){
+ if(typeof s!=="string")return s;
+ try{var v=JSON.parse(s);if(v&&typeof v==="object")return JSON.stringify(clean(v));}catch(e){}
+ return s;
+};
+try{
+ for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+  if(!k||/^sb-|^tcs_profile_|password|auth|session|token/i.test(k))continue;
+  var raw=localStorage.getItem(k);if(!raw)continue;
+  var out=window.__tcsPurgeString(raw);
+  if(out!==raw)localStorage.setItem(k,out);
+ }
+ localStorage.setItem("tcs_sample_purge_v2","1");
+}catch(e){}
+})();
+</script>
+</head>
+<body><!-- TCS-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#f472b633,transparent 65%),linear-gradient(165deg,#2b1220,#2b1220 55%,#f472b655 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f472b6,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="GlowBook logo"><h1>GlowBook</h1><p>Salon Booking · Billing</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><div class="mark">S</div><div><b>GlowBook</b><small>Product of Virelion Technologies</small></div></div>
+    <p class="tag">Salon &amp; spa full control — bookings, stylists, billing, memberships. Manage everything easily.</p>
+    <nav id="sideNav"></nav>
+    <div class="sp"></div>
+    <div class="who" id="whoBox">Your salon, ready to use<br><a href="../">← Virelion Technologies</a></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="logo"><div class="mark">S</div><div><b>GlowBook</b><small>Virelion Technologies</small></div></div>
+      <button class="btn sm" onclick="go('account')">Account</button>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow">Salon · Spa · Beauty Studio</div>
+      <h1>Your salon, <em>fully booked</em> and organised.</h1>
+      <p>Appointment slots, service packages, stylists, customer register, billing, memberships and WhatsApp reminders — in one app. Login to start. Add your own services; your data syncs to your account.</p>
+      <div class="pills">
+        <span class="pill">✂ <b id="pillSvc">0</b> services</span>
+        <span class="pill">📅 <b id="pillToday">0</b> bookings today</span>
+        <span class="pill">💎 Memberships ready</span>
+        <span class="pill">₹10 trial start</span>
+      </div>
+      <div class="row mt">
+        <button class="btn" onclick="go('book')">Book appointment →</button>
+        
+        <button class="btn ghost" onclick="go('plans')">View plans</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="view on" id="v-home">
+      <div class="sec-head"><div><h2>Today at your salon</h2><p>These numbers come from your real bookings &amp; bills synced to your account. No fake numbers.</p></div></div>
+      <div class="grid g4">
+        <div class="card stat"><b id="stToday">0</b><span>Bookings today</span></div>
+        <div class="card stat"><b id="stUpcoming">0</b><span>Upcoming</span></div>
+        <div class="card stat"><b id="stCustomers">0</b><span>Customers</span></div>
+        <div class="card stat"><b id="stRevenue">₹0</b><span>Billed (this device)</span></div>
+      </div>
+      <div class="grid g2 mt">
+        <div class="card">
+          <h3>Upcoming bookings</h3>
+          <div id="nextBookings"></div>
+          <button class="btn sm mt" onclick="go('book')">+ New booking</button>
+        </div>
+        <div class="card">
+          <h3>Quick actions</h3>
+          <p class="mb">All your daily salon work, one tap away.</p>
+          <div class="row">
+            <button class="btn ghost sm" onclick="go('services')">✂ Services</button>
+            <button class="btn ghost sm" onclick="go('customers')">👥 Customers</button>
+            <button class="btn ghost sm" onclick="go('billing')">🧾 Billing</button>
+            <button class="btn ghost sm" onclick="go('plans')">💎 Membership &amp; Plans</button>
+          </div>
+          <div class="note mt">💡 <b>Start:</b> add your services (name, price, photo optional) — setup takes under 2 minutes and syncs to your account.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="view" id="v-book">
+      <div class="sec-head"><div><h2>Book appointment</h2><p>Select the date, time slot, service and stylist. Booked slots block automatically.</p></div></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>New booking</h3>
+          <label>Customer name</label><input id="bkName" placeholder="e.g. Priya Sharma">
+          <label>Mobile (WhatsApp)</label><input id="bkPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+          <label>Service</label><select id="bkService"></select>
+          <label>Stylist</label><select id="bkStylist"></select>
+          <label>Date</label><input type="date" id="bkDate">
+          <label>Time slot</label>
+          <div class="slots" id="bkSlots"></div>
+          <div class="note mt" id="bkSummary">Select a service to see its price &amp; duration here.</div>
+          <button class="btn mt" style="width:100%" onclick="saveBooking()">Confirm booking ✓</button>
+        </div>
+        <div class="card">
+          <h3>Bookings list</h3>
+          <label>Filter by date</label><input type="date" id="bkFilter">
+          <label>Search bookings</label><input type="search" id="bkSearch" placeholder="🔍 Name, service or mobile…" oninput="renderBookings()">
+          <div id="bookingList" class="mt"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="view" id="v-services">
+      <div class="sec-head"><div><h2>Services &amp; packages</h2><p>Add your own services and rates. Prices stay transparent.</p></div>
+      <button class="btn sm" onclick="document.getElementById('addSvc').scrollIntoView({behavior:'smooth'})">+ Add service</button></div>
+      <input class="tcs-search" type="search" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid>.card','svcNoResult')" aria-label="Search services">
+      <div class="grid g3" id="svcGrid"></div><div class="tcs-noresult" id="svcNoResult">No service matches your search.</div>
+      <h3 class="serif mt" style="font-size:1.6rem;margin-top:2rem">Stylists</h3>
+      <p style="color:var(--mut);margin:.3rem 0 1rem">Add your own team members.</p>
+      <div class="grid g4" id="stylistGrid"></div>
+      <div class="card mt" id="addSvc">
+        <h3>Add your service</h3>
+        <div class="grid g3">
+          <div><label>Service name</label><input id="nsName" placeholder="e.g. Balayage Colour"></div>
+          <div><label>Price ₹</label><input id="nsPrice" type="number" min="1" placeholder="1499"></div>
+          <div><label>Duration (mins)</label><input id="nsDur" type="number" min="5" step="5" placeholder="60"></div>
+        </div>
+        <label>Category</label>
+        <select id="nsCat"><option>Hair</option><option>Skin</option><option>Bridal</option><option>Nails</option><option>Spa</option><option>Package</option></select>
+        <label>Photo (optional)</label><input id="nsPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
+        <button class="btn mt" onclick="addService()">Add service</button>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="view" id="v-customers">
+      <div class="sec-head"><div><h2>Customer register</h2><p>Regular customers, visit history and WhatsApp reminders — all here.</p></div></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Add customer</h3>
+          <label>Name</label><input id="cuName" placeholder="Customer name">
+          <label>Mobile</label><input id="cuPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+          <label>Note (preference / allergy)</label><input id="cuNote" placeholder="e.g. Sensitive skin, likes layer cut">
+          <label>Membership</label>
+          <select id="cuMember"><option>None</option><option>Silver</option><option>Gold</option><option>Platinum</option></select>
+          <button class="btn mt" onclick="addCustomer()">Save customer</button>
+        </div>
+        <div class="card">
+          <h3>Customers</h3>
+          <label>Search</label><input id="cuSearch" placeholder="Name or mobile search…" oninput="renderCustomers()">
+          <div id="customerList" class="mt"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BILLING -->
+    <section class="view" id="v-billing">
+      <div class="sec-head"><div><h2>Billing</h2><p>Select services, apply the membership discount, and print the bill.</p></div></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>New bill</h3>
+          <label>Customer name</label><input id="blName" placeholder="Customer name">
+          <label>Add service</label>
+          <div class="row"><select id="blService" style="flex:1"></select><button class="btn sm" onclick="addBillItem()">+ Add</button></div>
+          <div id="billItems" class="mt"></div>
+          <label>Membership discount</label>
+          <select id="blMember" onchange="renderBill()">
+            <option value="0">None — 0%</option><option value="10">Silver — 10%</option>
+            <option value="15">Gold — 15%</option><option value="20">Platinum — 20%</option>
+          </select>
+          <label>Payment</label>
+          <select id="blPay"><option>UPI</option><option>Cash</option><option>Card</option></select>
+          <div class="note mt" id="billTotal">Total: ₹0</div>
+          <div class="row mt">
+            <button class="btn" onclick="saveBill(true)">Save &amp; print bill 🧾</button>
+            <button class="btn ghost" onclick="saveBill(false)">Save only</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Recent bills</h3>
+          <div id="billList"></div>
+          <button class="btn ghost sm mt" onclick="tcsDayReport()">🖨️ Print day report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="view" id="v-plans">
+      <div class="sec-head"><div><h2>Memberships &amp; GlowBook plans</h2><p>Customer membership packages + a GlowBook subscription for your salon. Simple pricing — start with the trial.</p></div></div>
+      <h3 class="serif" style="font-size:1.5rem;margin-bottom:1rem">Customer membership packages</h3>
+      <div class="grid g3 mb">
+        <div class="card plan"><span class="plan-tag">Silver</span><div class="amt">₹999<small> / 6 months</small></div>
+          <ul><li>10% off every visit</li><li>Free haircut on birthday</li><li>Priority slots</li></ul>
+          <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
+        <div class="card plan"><span class="plan-tag">Gold</span><div class="amt">₹1,999<small> / 6 months</small></div>
+          <ul><li>15% off every visit</li><li>1 free facial</li><li>Priority slots + free head massage</li></ul>
+          <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
+        <div class="card plan"><span class="plan-tag">Platinum</span><div class="amt">₹3,499<small> / 6 months</small></div>
+          <ul><li>20% off every visit</li><li>2 free facials + bridal trial</li><li>VIP slots, companion pass</li></ul>
+          <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
+      </div>
+      <h3 class="serif" style="font-size:1.5rem;margin:1.6rem 0 1rem">GlowBook subscription — for your salon</h3>
+      <div class="grid g4" id="planGrid" style="padding-top:1rem"></div>
+      <div class="note mt">Payment is by FamPay UPI. Access unlocks only when the exact amount + exact UTR both match — a screenshot cannot unlock it. The access code comes by email.</div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="view" id="v-account">
+      <div class="sec-head"><div><h2>Account</h2><p>Your account for your profile and purchases — the  Email OTP / Google login; data syncs to your account.</p></div></div>
+      <div class="grid g2">
+        
+        <div class="card">
+          <h3>Privacy note</h3>
+          <p>Bookings, customers, bills and account — everything stays only in this browser's local storage. Nothing is sent to a server. Passwords are never saved as plain text (hash only). When you pay, order details are emailed for verification.</p>
+          <p class="mt"><a href="../" style="color:var(--rose-d);font-weight:700">← Virelion Technologies home</a></p>
+        </div>
+      </div>
+    </section>
+
+    
+<!-- tcs-perm-center --><style id="tcs-perm-css">
+.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
+.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
+.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
+.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
+.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
+.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
+.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
+.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="glowbook",NAME="GlowBook",PREFIXES="glowbook_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Appointment and offer alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your salon easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer>
+      <b>GlowBook</b> — salon booking, billing &amp; memberships — easy in English.<br>
+      <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.<br>
+      Your services, stylists and customers are your own data. Payment unlocks only on an exact amount + exact UTR match.
+    </footer>
+  </main>
+</div>
+
+<nav class="bottomnav" id="bottomNav"></nav>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="sheet">
+    <button class="x" onclick="closeModal('checkoutModal')">✕</button>
+    <h3 id="coTitle">Checkout</h3>
+    <p style="color:var(--mut)" id="coSub"></p>
+    <div class="qrbox">
+      <img id="coQr" alt="FamPay UPI QR code">
+      <div style="font-weight:700;margin-top:.5rem" id="coAmount"></div>
+      <div style="color:var(--mut);font-size:.9rem">UPI ID: 9047070597@fam</div>
+      <a class="btn sm mt" id="coUpi" href="#">Pay in UPI app</a>
+    </div>
+    <label>Your email (access code will come here)</label><input id="coEmail" type="email" placeholder="you@example.com">
+    <label>UTR / Transaction ID (12 digits)</label><input id="coUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR">
+    <button class="btn mt" style="width:100%" onclick="submitPayment()">Paid ✓ — Verify</button>
+    <div class="note mt" id="coStatus" style="display:none"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("glowbook_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem("glowbook_"+k,JSON.stringify(v))}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3400)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+
+/* ---------- data ---------- */
+let stylists=(store.get("stylists",[])||[]).filter(x=>!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name||""));
+let photoData="";
+function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — service will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
+const SLOTS=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
+const PLANS=[
+ {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Bookings + billing","1 stylist"]},
+ {id:"pilot",name:"Pilot",base:499,per:"/month",feats:["Unlimited bookings","Customer register","Billing + print","2 stylists"]},
+ {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Memberships + discounts","WhatsApp reminders","5 stylists","Day summary reports"]},
+ {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Unlimited stylists","Multi-branch ready","Priority support","Custom packages"]}
+];
+let services=(store.get("services",[])||[]).filter(x=>!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name||""));
+let bookings=store.get("bookings",[]);
+let customers=store.get("customers",[]);
+let bills=store.get("bills",[]);
+let billItems=[];
+let pickedSlot="";
+
+/* ---------- nav ---------- */
+const NAV=[["home","🏠","Home"],["book","📅","Book"],["services","✂️","Services"],["customers","👥","Customers"],["billing","🧾","Billing"],["plans","💎","Plans"],["account","👤","Account"]];
+function buildNav(){
+  $("sideNav").innerHTML=NAV.map(n=>'<button class="navbtn" data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span>'+n[1]+'</span>'+n[2]+'</button>').join("");
+  $("bottomNav").innerHTML=NAV.slice(0,6).map(n=>'<button data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span>'+n[1]+'</span>'+n[2]+'</button>').join("");
+}
+function go(view){
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===view));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- renderers ---------- */
+function svcOptions(sel){sel.innerHTML=services.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+" — "+inr(s.price)+" ("+s.dur+" min)</option>").join("")}
+function renderServices(){
+  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(s.photo?'<img src="'+s.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+s.dur+' min</span>'+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button>'+' <button class="btn ghost sm mt" onclick="tcsDelService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Delete</button>'+'</div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br><b>＋ Add your first service</b> below — name, price, photo optional.</div>';
+  $("stylistGrid").innerHTML=stylists.length?stylists.map(s=>'<div class="card stylist"><div class="avatar" style="background:'+s.color+'">'+esc(s.name[0])+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.role)+'</p>'+'</div>').join(""):'<div class="card empty">No stylists yet — bookings will use “Any stylist”.</div>';
+  svcOptions($("bkService"));svcOptions($("blService"));
+  $("bkStylist").innerHTML=stylists.length?stylists.map(s=>'<option>'+esc(s.name)+"</option>").join(""):'<option>Any stylist</option>';
+  $("pillSvc").textContent=services.length;
+}
+function bookService(name){go("book");const i=services.findIndex(s=>s.name===name);if(i>=0)$("bkService").value=i;updateBkSummary()}
+function takenSlots(date){return bookings.filter(b=>b.date===date&&b.status!=="cancelled").map(b=>b.slot)}
+function renderSlots(){
+  const date=$("bkDate").value||todayStr();const taken=takenSlots(date);
+  if(taken.includes(pickedSlot))pickedSlot="";
+  $("bkSlots").innerHTML=SLOTS.map(s=>'<button type="button" class="slot'+(s===pickedSlot?" on":"")+(taken.includes(s)?" taken":"")+'" onclick="pickSlot(\''+s+'\')">'+s+"</button>").join("");
+}
+function pickSlot(s){pickedSlot=s;renderSlots();updateBkSummary()}
+function updateBkSummary(){
+  const s=services[Number($("bkService").value||0)];if(!s)return;
+  $("bkSummary").innerHTML="<b>"+esc(s.name)+"</b> · "+inr(s.price)+" · "+s.dur+" mins"+(pickedSlot?" · Slot <b>"+pickedSlot+"</b>":" · Please select a time slot");
+}
+function bookingRow(b,showActions){
+  const wa=b.phone?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(b.phone)+"?text="+encodeURIComponent("Hello "+b.name+"! Your salon appointment on "+b.date+" at "+b.slot+" ("+b.service+") is confirmed. GlowBook — Virelion Technologies")+'">WhatsApp reminder</a>':"";
+  const acts=showActions&&b.status==="booked"?'<div class="row mt"><button class="btn sm" onclick="setBooking(\''+b.id+'\',\'done\')">Done ✓</button><button class="btn ghost sm" onclick="setBooking(\''+b.id+'\',\'cancelled\')">Cancel</button>'+wa+"</div>":(wa?'<div class="row mt">'+wa+"</div>":"");
+  return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(b.name)+"</b> · "+esc(b.service)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.slot)+" · "+esc(b.stylist)+" · "+inr(b.price)+'</span> <span class="badge '+(b.status==="done"?"done":b.status==="cancelled"?"cancel":"booked")+'">'+esc(b.status)+"</span>"+acts+"</div>";
+}
+function renderBookings(){
+  const f=$("bkFilter").value;const q=(($("bkSearch")||{}).value||"").toLowerCase();
+  const list=bookings.filter(b=>(!f||b.date===f)&&(!q||(b.name+" "+b.service+" "+b.phone+" "+b.stylist).toLowerCase().includes(q))).slice().sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+  $("bookingList").innerHTML=list.length?list.map(b=>bookingRow(b,true)).join(""):(bookings.length?'<div class="empty"><span class="big">🔍</span>No booking matches your search / date filter.</div>':'<div class="empty"><span class="big">📅</span>No bookings yet.<br>Create your first booking!</div>');
+  const upcoming=bookings.filter(b=>b.status==="booked"&&b.date>=todayStr()).sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot)).slice(0,4);
+  $("nextBookings").innerHTML=upcoming.length?upcoming.map(b=>bookingRow(b,false)).join(""):'<div class="empty"><span class="big">✂️</span>No upcoming bookings.</div>';
+  renderStats();renderSlots();
+}
+function renderStats(){
+  const t=todayStr();
+  $("stToday").textContent=bookings.filter(b=>b.date===t&&b.status!=="cancelled").length;
+  $("pillToday").textContent=$("stToday").textContent;
+  $("stUpcoming").textContent=bookings.filter(b=>b.status==="booked"&&b.date>=t).length;
+  $("stCustomers").textContent=customers.length;
+  $("stRevenue").textContent=inr(bills.reduce((a,b)=>a+b.total,0));
+}
+function saveBooking(){
+  const name=$("bkName").value.trim(),phone=$("bkPhone").value.trim(),date=$("bkDate").value;
+  const s=services[Number($("bkService").value||0)];
+  if(!s)return toast("Add your first service first (Services tab)");
+  if(!name)return toast("Enter the customer name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(!date)return toast("Select a date");
+  if(!pickedSlot)return toast("Select a time slot");
+  if(takenSlots(date).includes(pickedSlot))return toast("This slot is already booked!");
+  bookings.push({id:"bk"+Date.now(),name,phone,service:s.name,price:s.price,stylist:$("bkStylist").value,date,slot:pickedSlot,status:"booked"});
+  store.set("bookings",bookings);
+  if(!customers.some(c=>c.phone===phone)){customers.push({id:"cu"+Date.now(),name,phone,note:"",member:"None"});store.set("customers",customers)}
+  pickedSlot="";$("bkName").value="";$("bkPhone").value="";
+  renderBookings();renderCustomers();updateBkSummary();
+  toast("Booking confirmed ✓ "+date);
+}
+function setBooking(id,status){const b=bookings.find(x=>x.id===id);if(!b)return;const prev=b.status;const apply=()=>{b.status=status;store.set("bookings",bookings);renderBookings();toast(status==="done"?"Appointment done ✓":"Booking cancelled");if(status==="cancelled"&&window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("bookings",bookings);renderBookings()})};if(status==="cancelled"&&window.tcsConfirmDelete)tcsConfirmDelete("the booking for "+b.name,apply);else apply()}
+function addService(){
+  const name=$("nsName").value.trim(),price=Number($("nsPrice").value),dur=Number($("nsDur").value);
+  if(!name||!(price>0)||!(dur>0))return toast("Enter the name, price and duration");
+  services.push({name,cat:$("nsCat").value,price,dur,desc:"Your salon service",photo:photoData});photoData="";
+  store.set("services",services);renderServices();updateBkSummary();
+  $("nsName").value=$("nsPrice").value=$("nsDur").value="";$("nsPhoto").value="";
+  toast("Service added ✂️");
+}
+function renderCustomers(){
+  const q=($("cuSearch").value||"").toLowerCase();
+  const list=customers.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q));
+  $("customerList").innerHTML=list.length?list.map(c=>{
+    const visits=bookings.filter(b=>b.phone===c.phone&&b.status==="done").length;
+    return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(c.name)+'</b> <span class="badge booked">'+esc(c.member)+'</span><br><span style="color:var(--mut)">'+esc(c.phone)+" · "+visits+" completed visits"+(c.note?" · "+esc(c.note):"")+'</span><div class="row mt"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(c.phone)+"?text="+encodeURIComponent("Hello "+c.name+"! We have new offers at the salon — book your appointment. — GlowBook")+'">WhatsApp</a><button class="btn ghost sm" onclick="delCustomer(\''+c.id+'\')">Remove</button></div></div>';
+  }).join(""):(customers.length?'<div class="empty"><span class="big">🔍</span>No customer matches your search.</div>':'<div class="empty"><span class="big">👥</span>No customers yet.<br>Add your first customer with the form.</div>');
+  renderStats();
+}
+function addCustomer(){
+  const name=$("cuName").value.trim(),phone=$("cuPhone").value.trim();
+  if(!name)return toast("Enter the customer name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(customers.some(c=>c.phone===phone))return toast("This number is already registered");
+  customers.push({id:"cu"+Date.now(),name,phone,note:$("cuNote").value.trim(),member:$("cuMember").value});
+  store.set("customers",customers);renderCustomers();
+  $("cuName").value=$("cuPhone").value=$("cuNote").value="";
+  toast("Customer saved ✓");
+}
+function delCustomer(id){const idx=customers.findIndex(c=>c.id===id);if(idx<0)return;const gone=customers[idx];const del=()=>{customers=customers.filter(c=>c.id!==id);store.set("customers",customers);renderCustomers();if(window.tcsUndo)tcsUndo("Customer deleted",()=>{customers.splice(Math.min(idx,customers.length),0,gone);store.set("customers",customers);renderCustomers()})};if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}
+/* billing */
+function addBillItem(){const s=services[Number($("blService").value||0)];if(!s)return;billItems.push({name:s.name,price:s.price});renderBill()}
+function removeBillItem(i){billItems.splice(i,1);renderBill()}
+function billMath(){const sub=billItems.reduce((a,i)=>a+i.price,0);const disc=Math.round(sub*Number($("blMember").value||0)/100);return{sub,disc,total:sub-disc}}
+function renderBill(){
+  $("billItems").innerHTML=billItems.length?billItems.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid #f4e6df;padding:.5rem 0"><span>'+esc(it.name)+'</span><span><b>'+inr(it.price)+'</b> <button class="btn ghost sm" onclick="removeBillItem('+i+')">✕</button></span></div>').join(""):'<p style="color:var(--mut)">Add a service to the bill.</p>';
+  const m=billMath();
+  $("billTotal").innerHTML="Subtotal: "+inr(m.sub)+(m.disc?"<br>Membership discount: −"+inr(m.disc):"")+"<br><b style='font-size:1.15rem'>Total: "+inr(m.total)+"</b>";
+}
+function saveBill(print){
+  if(!billItems.length)return toast("Add a service to the bill");
+  const m=billMath();
+  const bill={id:"BL"+Date.now().toString().slice(-6),name:$("blName").value.trim()||"Walk-in customer",items:billItems.slice(),sub:m.sub,disc:m.disc,total:m.total,pay:$("blPay").value,date:todayStr()};
+  bills.unshift(bill);store.set("bills",bills);
+  billItems=[];$("blName").value="";renderBill();renderBills();renderStats();
+  toast("Bill saved 🧾 "+inr(bill.total));
+  if(print)printBill(bill);
+}
+function printBill(b){
+  const w=window.open("","_blank","width=420,height=640");if(!w)return toast("Allow popups to print");
+  w.document.write("<html><head><title>GlowBook Bill "+esc(b.id)+"</title><style>body{font-family:Georgia,serif;padding:24px;color:#211d1e}h2{margin:0}table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:6px 0;border-bottom:1px dotted #ccc}.r{text-align:right}</style></head><body>"
+    +"<h2>GlowBook</h2><div>Product of Virelion Technologies</div><hr>"
+    +"<div>Bill: <b>"+esc(b.id)+"</b> · "+esc(b.date)+"<br>Customer: "+esc(b.name)+" · Payment: "+esc(b.pay)+"</div>"
+    +"<table>"+b.items.map(i=>"<tr><td>"+esc(i.name)+"</td><td class='r'>"+inr(i.price)+"</td></tr>").join("")
+    +"<tr><td>Subtotal</td><td class='r'>"+inr(b.sub)+"</td></tr>"
+    +(b.disc?"<tr><td>Membership discount</td><td class='r'>−"+inr(b.disc)+"</td></tr>":"")
+    +"<tr><td><b>Total</b></td><td class='r'><b>"+inr(b.total)+"</b></td></tr></table>"
+    +"<p>Thank you! Please visit again 💐<br>© 2026 Virelion Technologies. Product of Virelion Technologies.</p>"
+    +"<scr"+"ipt>window.print()<\/scr"+"ipt><\/body><\/html>");
+  w.document.close();
+}
+function renderBills(){
+  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div style="border-bottom:1px solid #f4e6df;padding:.7rem 0"><b>'+esc(b.id)+"</b> · "+esc(b.name)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.pay)+" · "+b.items.length+' items</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
+}
+/* plans + checkout */
+function renderPlans(){
+  $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
+    +'<span class="plan-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
+    +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
+    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trial":"Choose "+p.name)+"</button></div>").join("");
+}
+let order=null;
+function openCheckout(planId){
+  const p=PLANS.find(x=>x.id===planId);if(!p)return;
+  const paise=p.base*100+Math.floor(Math.random()*90)+10; /* unique paise */
+  const amount=(paise/100).toFixed(2);
+  order={app:"glowbook",id:"SM"+Date.now().toString().slice(-8),item:"GlowBook "+p.name+" ("+p.per+")",paise,amount};
+  const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Virelion Technologies")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
+  $("coTitle").textContent="GlowBook "+p.name+" plan";
+  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the paise make it unique, do not change it.";
+  $("coAmount").textContent="₹"+amount;
+  $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
+  $("coUpi").href=upi;
+  const user=store.get("user",null);if(user&&user.email)$("coEmail").value=user.email;
+  $("coStatus").style.display="none";$("coUtr").value="";
+  $("checkoutModal").classList.add("on");
+}
+function closeModal(id){$(id).classList.remove("on")}
+function submitPayment(){
+  if(!order)return;
+  const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
+  if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
+  const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+  const st=$("coStatus");st.style.display="block";
+  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code <b>"+esc(email)+"</b> will be emailed to you. A screenshot cannot unlock access."
+    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Send verification email →</a>';
+  toast("Verifying… please send the email");
+}
+/* auth */
+function setUser(u){store.set("user",u);renderAuth()}
+function renderAuth(){
+  const u=store.get("user",null);
+  (($("authForm")||document.createElement("div"))||document.createElement("div")).style.display=u?"none":"block";
+  (($("authDone")||document.createElement("div"))||document.createElement("div")).style.display=u?"block":"none";
+  if(u)(($("authWho")||document.createElement("div"))||document.createElement("div")).innerHTML="Hello, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account synced to your account only.</span>";
+  $("whoBox").innerHTML=(u?esc(u.name)+"<br>"+esc(u.email):"Your salon, ready to use")+'<br><a href="../">← Virelion Technologies</a>';
+}
+function signup(){
+  const name=(($("auName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("auPhone")||document.createElement("div"))||document.createElement("div")).value.trim(),email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;
+  if(!name)return toast("Enter your name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
+  if(pass.length<6)return toast("Password minimum 6 characters");
+  const users=store.get("users",{});
+  if(users[email])return toast("This email is already registered — please log in");
+  users[email]={name,phone,pass:hash(pass)};store.set("users",users);
+  setUser({name,phone,email});toast("Account created 🎉");go("home");
+}
+function login(){
+  const email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;
+  const users=store.get("users",{});const u=users[email];
+  if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
+  setUser({name:u.name,phone:u.phone,email});toast("Logged in 👋");go("home");
+}
+function logout(){localStorage.removeItem("glowbook_user");renderAuth();toast("Logged out")}
+/* init */
+buildNav();renderServices();renderPlans();renderBookings();renderCustomers();renderBill();renderBills();renderAuth();
+$("bkDate").value=todayStr();$("bkDate").min=todayStr();$("bkFilter").value="";
+$("bkDate").addEventListener("change",renderSlots);
+$("bkService").addEventListener("change",updateBkSummary);
+$("bkFilter").addEventListener("change",renderBookings);
+renderSlots();updateBkSummary();
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")}));
+</script>
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
+</script>
+<!--tcs-wave2-wizard-->
+<style id="tcs-wiz-css">
+#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
+.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
+.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
+.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
+.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
+.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
+#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
+#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
+.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
+@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
+</style>
+<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
+ <div class="tcs-wiz-card">
+  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
+  <div id="wz-s1"><h2>👋 Welcome to GlowBook</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-salon">Salon name</label><input id="wz-salon" placeholder="e.g. Priya Beauty Salon" autocomplete="organization"></div>
+  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-svc">Your first service *</label><input id="wz-svc" placeholder="e.g. Signature Haircut"><label for="wz-price">Price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 399"><label for="wz-dur">Duration (minutes)</label><input id="wz-dur" type="number" min="5" step="5" value="60"></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <p id="tcs-wiz-err" role="alert"></p>
+  <div class="tcs-wiz-row">
+   <button type="button" class="alt" id="wz-skip">Skip setup</button>
+   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
+   <button type="button" id="wz-next">Next →</button>
+  </div>
+ </div>
+</div>
+<script id="tcs-wiz-js">
+(function(){
+var FLAG="glowbook_wizard_done",step=1,summary=[];
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():""}
+function err(m){$("tcs-wiz-err").textContent=m||""}
+window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
+window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Virelion Technologies</p><scr"+"ipt>window.print()<\/scr"+"ipt><\/body><\/html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");try{go("services")}catch(e){}}
+function saveStep1(){ var n=val("wz-salon");if(!n){err("Please enter your salon name, or tap Skip setup.");return false}
+   localStorage.setItem("glowbook_setup",JSON.stringify({salon:n}));summary.push(n);return true; }
+function saveStep2(){ var name=val("wz-svc"),price=parseFloat(val("wz-price")),dur=parseInt(val("wz-dur"),10)||60;
+   if(!name||!(price>0)){err("Please enter a service name and a price above ₹0.");return false}
+   try{services.unshift({name:name,cat:"General",price:price,dur:dur,desc:"Your salon service"});
+       store.set("services",services);renderServices();updateBkSummary()}catch(e){err("Could not save — please add it from the Services tab.");return false}
+   summary.push(name+" · ₹"+price+" · "+dur+" mins");return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+(function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("glowbook_setup")||"{}")).salon}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
+var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
+window.tcsDelService=function(name){try{var idx=services.findIndex(function(x){return x.name===name&&!x.sample});if(idx<0)return;var gone=services[idx];
+ var del=function(){services.splice(idx,1);store.set("services",services);renderServices();updateBkSummary();
+  if(window.tcsUndo)tcsUndo("Service deleted",function(){services.splice(Math.min(idx,services.length),0,gone);store.set("services",services);renderServices();updateBkSummary()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
+window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var setup={};try{setup=JSON.parse(localStorage.getItem("glowbook_setup")||"{}")}catch(e){}
+ var txt=(setup.salon?setup.salon+" — ":"")+"GlowBook bill "+b.id+" for "+b.name+": "+b.items.map(function(x){return x.name+" ₹"+x.price}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
+ if(window.tcsShare)tcsShare("GlowBook Bill "+b.id,txt)}catch(e){}};
+window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
+ var del=function(){bills.splice(i,1);store.set("bills",bills);renderBills();renderStats();
+  if(window.tcsUndo)tcsUndo("Bill deleted",function(){bills.splice(Math.min(i,bills.length),0,gone);store.set("bills",bills);renderBills();renderStats()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("bill "+gone.id,del);else if(confirm("Delete bill "+gone.id+"?"))del()}catch(e){}};
+window.tcsDayReport=function(){try{var t=todayStr();var todays=bills.filter(function(b){return b.date===t});
+ var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
+ var lines=todays.length?todays.map(function(b){return b.id+" — "+b.name+" — ₹"+b.total}):["No bills today yet."];
+ lines.push("<b>Total today: ₹"+total+" ("+todays.length+" bills)</b>");
+ if(window.tcsPrintReport)tcsPrintReport("GlowBook — Day Report ("+t+")",lines)}catch(e){}};
+</script>
+<!--tcs-auth-->
+<style id="tcs-auth-css">
+#tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+body:has(>#tcs-auth-gate:not([hidden])){overflow:hidden!important}
+body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-btn):not(#tcs-profile-menu):not(#tcs-drawer-backdrop):not(#tcs-quick-add):not(script):not(style):not(link){visibility:hidden!important}
+#tcs-auth-gate[hidden]{display:none}
+.tcs-auth-card{background:#fff;color:#111827;max-width:420px;width:100%;border-radius:22px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tcs-auth-card h1{font-size:1.5rem;margin:0 0 4px}.tcs-auth-card p{color:#4b5563;line-height:1.5;margin:6px 0 14px}
+.tcs-auth-card label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.tcs-auth-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:1rem}
+.tcs-auth-btn:disabled{opacity:.55;cursor:wait}
+.tcs-auth-btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:#e11d63;color:#fff}
+.tcs-auth-google{background:#fff;color:#111827;border:1.5px solid #d1d5db;display:flex;align-items:center;justify-content:center;gap:10px}
+.tcs-auth-alt{background:transparent;color:#e11d63;border:0;width:100%;padding:10px;font-weight:700;cursor:pointer}
+.tcs-auth-or{text-align:center;color:#9ca3af;margin:16px 0 2px;font-size:.85rem}
+#tcs-auth-msg{min-height:22px;font-weight:700;color:#b91c1c;margin-top:10px;line-height:1.4}
+#tcs-auth-msg.ok{color:#047857}
+.tcs-auth-foot{font-size:.8rem;color:#6b7280;text-align:center;margin-top:12px}
+#tcs-profile-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px;border-radius:50%;z-index:2147482000;background:#e11d63;color:#fff;border:2px solid rgba(255,255,255,.9);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-profile-btn[hidden]{display:none}
+#tcs-profile-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#tcs-profile-btn{overflow:hidden}
+#tcs-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147482000;opacity:0;pointer-events:none;transition:opacity .25s}
+#tcs-drawer-backdrop.open{opacity:1;pointer-events:auto}
+#tcs-profile-menu{position:fixed;top:0;right:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:-16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(105%);transition:transform .28s ease;touch-action:pan-y}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-pm-dp{width:76px;height:76px;border-radius:50%;background:#e11d63;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+#tcs-pm-dp img{width:100%;height:100%;object-fit:cover;display:block}
+#tcs-profile-menu .tcs-pm-name{font-weight:800;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcs-profile-menu .tcs-pm-email{color:#6b7280;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 14px}
+#tcs-profile-menu>button{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #e5e7eb;padding:14px 2px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827}
+#tcs-profile-menu>button#tcs-pm-logout{color:#b91c1c}
+#tcs-pm-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;font-size:16px;cursor:pointer;color:#111827}
+#tcs-quick-add{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147481900;background:#e11d63;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-quick-add[hidden]{display:none}
+#tcs-quick-add:active{transform:scale(.96)}
+</style>
+<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
+ <div class="tcs-auth-card">
+  <h1>GlowBook</h1>
+  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
+  <div id="tcs-auth-login">
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <div class="tcs-auth-or">— or with email —</div>
+   <label for="tcs-email">Email</label>
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <div id="tcs-otp-row" hidden>
+    <label for="tcs-otp">6-digit code from your email</label>
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+   </div>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
+   <div id="tcs-pw-row" hidden>
+    <label for="tcs-pw">Password</label>
+    <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+   </div>
+  </div>
+  <form id="tcs-profile-form" hidden></form>
+  <div id="tcs-auth-msg" role="status"></div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+ </div>
+</div>
+<button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
+<div id="tcs-drawer-backdrop"></div>
+<aside id="tcs-profile-menu" role="menu" aria-label="Profile">
+ <button type="button" id="tcs-pm-close" aria-label="Close">✕</button>
+ <div id="tcs-pm-dp">?</div>
+ <div class="tcs-pm-name" id="tcs-pm-name"></div>
+ <div class="tcs-pm-email" id="tcs-pm-email"></div>
+ <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
+ <input type="file" id="tcs-dp-file" accept="image/*" hidden>
+ <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
+ <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
+</aside>
+<button type="button" id="tcs-quick-add" hidden>＋ New booking</button>
+<script id="tcs-auth-js">
+(function(){
+var SLUG="glowbook",NAME="GlowBook",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone / WhatsApp number", "tel", 1], ["business", "Salon name", "text", 1], ["area", "Salon area / city", "text", 0]],ADDPAT=["new booking"];
+var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
+var sb=null,user=null,syncTimer=null,lastHash="";
+function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
+window.__tcsAuthValidEmail=validEmail;
+var SB_URL="https://iavdtclirxzfbepleyxf.supabase.co",SB_KEY="sb_publishable_nmdTf8rqSEfXGvog5crSUQ_BuzvlpWW",restMode=false,restSession=null,authReady=null;
+var CDNS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"];
+window.__tcsAuthCdns=CDNS;
+function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
+ try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
+function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+ var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+function loadScript(src,ms){return new Promise(function(res){var done=false;
+ var sc=document.createElement("script");sc.src=src;sc.async=true;
+ var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
+ sc.onload=function(){if(!done){done=true;clearTimeout(t);res(!!(window.supabase&&window.supabase.createClient));}};
+ sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
+ document.head.appendChild(sc);});}
+function loadSdk(){if(client())return Promise.resolve(true);
+ var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
+ CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+  return ok?true:loadScript(src,ms);});});
+ return chain.then(function(ok){return ok&&!!client();});}
+function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
+ if(authReady)return authReady;
+ setLoading(true);
+ authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
+  window.__tcsRestMode=restMode;return true;});
+ return authReady;}
+/* ---- direct REST fallback (no SDK needed) ---- */
+function restToken(){return restSession&&restSession.access_token;}
+function saveRestSession(sess){restSession=sess;
+ try{if(sess)localStorage.setItem("tcs_rest_session_"+SLUG,JSON.stringify(sess));
+ else localStorage.removeItem("tcs_rest_session_"+SLUG);}catch(e){}}
+function restFetch(path,opts){opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+ h["Authorization"]="Bearer "+(restToken()||SB_KEY);
+ if(opts.headers)Object.keys(opts.headers).forEach(function(k){h[k]=opts.headers[k];});
+ return fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
+  body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
+  return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+   return {ok:r.ok,status:r.status,json:j};});});}
+function restUserFrom(sess){return sess&&(sess.user||null);}
+function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_session_"+SLUG)||"null");
+  if(r&&r.access_token&&r.user)return r;}catch(e){}
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^sb-.*-auth-token$/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));
+   var sess=v&&(v.access_token?v:(v.currentSession||null));
+   if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
+ return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/glowbook/";
+function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
+ encodeURIComponent(AUTH_REDIRECT);}
+window.__tcsGoogleUrl=googleUrl;
+function profileKey(){return SLUG+"-profile";}
+function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
+function showProfile(prefill,editing){setLoading(false);
+ document.getElementById("tcs-auth-login").hidden=true;
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
+ FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
+  if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
+  f.appendChild(l);f.appendChild(i);});
+ var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
+ if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
+  cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
+ f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+  FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
+  for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
+  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  pushRow(profileKey(),p).then(function(){openApp();});};
+ gate.hidden=false;}
+function dpKey(){return "tcs_dp_"+SLUG;}
+function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.user_metadata&&user.user_metadata.full_name)||"";
+ var em=(user&&user.email)||p.email||"";var btn=document.getElementById("tcs-profile-btn");
+ var dp=localStorage.getItem(dpKey())||p.dp||"";
+ var initial=((nm||em||"?").trim().charAt(0)||"?").toUpperCase();
+ if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
+  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
+ else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
+ document.getElementById("tcs-pm-name").textContent=nm||"My profile";
+ document.getElementById("tcs-pm-email").textContent=em;
+ btn.hidden=false;document.getElementById("tcs-quick-add").hidden=false;}
+function closeDrawer(){document.getElementById("tcs-profile-menu").classList.remove("open");
+ document.getElementById("tcs-drawer-backdrop").classList.remove("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","false");}
+function openDrawer(){showProfileBtn();
+ document.getElementById("tcs-profile-menu").classList.add("open");
+ document.getElementById("tcs-drawer-backdrop").classList.add("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
+function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+ pullSync();startSyncWatch();}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
+ d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
+function pushRow(app,data){if(!user)return Promise.resolve(false);
+ var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
+ var c=client();
+ if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
+  .then(function(r){return !r.error;}).catch(function(){return false;});
+ if(!restToken())return Promise.resolve(false);
+ return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
+  headers:{"Prefer":"resolution=merge-duplicates"}})
+  .then(function(r){return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){var c=client();
+ if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
+  .then(function(r){return (r.data&&r.data.data)||null;});
+ if(!restToken())return Promise.resolve(null);
+ return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
+  "&app=eq."+encodeURIComponent(app)).then(function(r){
+  return (r.ok&&r.json&&r.json[0]&&r.json[0].data)||null;});}
+function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
+ if(h===lastHash)return;lastHash=h;
+ pushRow(SLUG,{keys:d,ts:Date.now()}).then(function(ok){if(ok)localStorage.setItem("tcs_sync_ts_"+SLUG,String(Date.now()));});}
+function pullSync(){if(!user)return;
+ fetchRow(SLUG).then(function(cloud){if(!cloud)return;
+  var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
+  if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
+   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
+ .catch(function(){});}
+function startSyncWatch(){if(syncTimer)return;
+ syncTimer=setInterval(pushSync,15000);
+ window.addEventListener("beforeunload",pushSync);
+ window.addEventListener("online",function(){pullSync();pushSync();});}
+function afterLogin(u){user=u;var lp=localProfile();
+ if(lp&&lp.email===u.email){openApp();return;}
+ fetchRow(profileKey()).then(function(d){
+  if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
+  else showProfile(lp);})
+ .catch(function(){if(lp)openApp();else showProfile(lp);});}
+function init(){
+ document.querySelectorAll("button,a").forEach(function(el){
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
+ gate.hidden=false;setLoading(true);
+ if(location.hash&&location.hash.indexOf("access_token=")>-1){
+  var hp=new URLSearchParams(location.hash.slice(1));
+  var at=hp.get("access_token");
+  if(at){restSession={access_token:at,refresh_token:hp.get("refresh_token")};
+   try{history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+   restFetch("/auth/v1/user").then(function(r){
+    if(r.ok&&r.json){restSession.user=r.json;saveRestSession(restSession);
+     restMode=true;setLoading(false);afterLogin(r.json);}
+    else{restSession=null;ensureAuth();}}).catch(function(){ensureAuth();});
+   return;}}
+ var stored=storedSession();
+ if(stored){restSession=stored;
+  if(localProfile()&&localProfile().email===stored.user.email){setLoading(false);afterLogin(stored.user);
+   ensureAuth().then(function(){var c=client();if(c)c.auth.getSession().then(function(r){
+    if(r.data&&r.data.session&&r.data.session.user)user=r.data.session.user;}).catch(function(){});});
+   return;}}
+ if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
+ ensureAuth().then(function(){
+  var c=client();if(!c){gate.hidden=false;return;}
+  c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
+  c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
+  .catch(function(){gate.hidden=false;});});
+}
+document.getElementById("tcs-google").onclick=function(){
+ say("Opening Google…",1);
+ ensureAuth().then(function(){var c=client();
+  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
+  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
+  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
+document.getElementById("tcs-send-otp").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ say("Sending code…",1);
+ ensureAuth().then(function(){var c=client();
+  var done=function(err){if(err)return say(err);
+   document.getElementById("tcs-otp-row").hidden=false;
+   say("Code sent to "+email+". Check inbox (and spam).",1);};
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
+   .catch(function(){done("Could not send code. Check internet and try again.");});
+  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
+   .catch(function(){done("Could not send code. Check internet and try again.");});});};
+document.getElementById("tcs-verify").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ var code=document.getElementById("tcs-otp").value.trim();
+ if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
+ say("Verifying…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
+   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
+    if(r.data&&r.data.user)afterLogin(r.data.user);})
+   .catch(function(){say("Verification failed. Try again.");});
+  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
+    saveRestSession(r.json);afterLogin(r.json.user);})
+   .catch(function(){say("Verification failed. Try again.");});});};
+document.getElementById("tcs-toggle-pw").onclick=function(){
+ var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
+function pwAuth(signup){
+ var email=document.getElementById("tcs-email").value.trim();
+ var pw=document.getElementById("tcs-pw").value;
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
+ say(signup?"Creating account…":"Logging in…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
+    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
+    else say("Account created. Confirm your email, then login.",1);})
+   .catch(function(){say("Login failed. Check internet and try again.");});return;}
+  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
+   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
+   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
+   else say("Account created. Confirm your email, then login.",1);})
+  .catch(function(){say("Login failed. Check internet and try again.");});});}
+document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
+document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+function doLogout(){var c=client();pushSync();
+ function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ if(c)c.auth.signOut().then(done).catch(done);
+ else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
+ else{saveRestSession(null);done();}}
+document.getElementById("tcs-pm-logout").onclick=doLogout;
+window.tcsAuthLogout=doLogout;
+document.getElementById("tcs-profile-btn").onclick=function(ev){ev.stopPropagation();openDrawer();};
+document.getElementById("tcs-pm-close").onclick=closeDrawer;
+document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
+document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
+document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
+document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
+  var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
+  var x=c.getContext("2d");var m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+  var url=c.toDataURL("image/jpeg",0.82);
+  try{localStorage.setItem(dpKey(),url);}catch(e){}
+  var p=localProfile()||{};p.dp=url;localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));
+  pushRow(profileKey(),p);showProfileBtn();};
+  img.src=rd.result;};rd.readAsDataURL(f);this.value="";};
+/* drag drawer closed + edge swipe open */
+(function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
+ dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointerup",function(){sx=null;});
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+})();
+/* easy quick add: tap the app's own primary add action */
+document.getElementById("tcs-quick-add").onclick=function(){
+ var els=document.querySelectorAll("button,a");var best=null;
+ for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
+  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
+ if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){best.click();},350);return;}
+ var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
+ if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-auth-->
+<!--tcs-ui-polish-->
+<style id="tcs-ui-polish-css">
+html,body{overflow-x:clip!important;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+img,video{height:auto}
+p,h1,h2,h3,h4,li,td,th{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(37,99,235,.55)!important;outline-offset:2px}
+/* profile: proper 44px tap target, small + professional */
+#tcs-profile-btn{width:44px!important;height:44px!important;font-size:17px!important}
+/* keep app header clear of the profile button */
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-right:66px!important}
+/* quick-add clear of bottom nav + content reserve */
+#tcs-quick-add{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;min-height:48px;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+/* login card fits small screens, scrolls inside */
+.tcs-auth-card{max-height:calc(100dvh - 36px);overflow-y:auto}
+.tcs-auth-card input{font-size:16px}
+#tcs-profile-menu>button{min-height:48px}
+@media(max-width:640px){
+ button{min-height:44px}
+ input,select,textarea{font-size:16px!important;min-height:44px}
+ .bottomnav button,.bottom-nav button,.dock button,.bottomnav a,.bottom-nav a,.dock a{min-height:48px;font-size:11.5px}
+ .bottomnav,.bottom-nav,.dock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<!--/tcs-ui-polish-->
+
+
+<!--tcs-drawer-nav-->
+<style id="tcs-drawer-nav-css">
+/* bottom menu venda — side drawer dhaan */
+.bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
+#tcs-hamburger[hidden]{display:none}
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-left:66px!important}
+/* profile drawer -> LEFT side */
+#tcs-profile-menu{left:0!important;right:auto!important;transform:translateX(-105%);box-shadow:16px 0 44px rgba(0,0,0,.32);overflow-y:auto}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-drawer-nav{margin:6px 0 10px;border-top:1px solid #e5e7eb;padding-top:8px}
+#tcs-drawer-nav .tcs-dn-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#9ca3af;text-transform:uppercase;margin:8px 2px}
+#tcs-drawer-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:13px 12px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827;min-height:48px}
+#tcs-drawer-nav button:hover,#tcs-drawer-nav button.on{background:#f3f4f6}
+</style>
+<button type="button" id="tcs-hamburger" hidden aria-label="Open menu">☰</button>
+<script id="tcs-drawer-nav-js">
+(function(){
+function build(){
+ var menu=document.getElementById("tcs-profile-menu");if(!menu||document.getElementById("tcs-drawer-nav"))return;
+ var nav=document.createElement("div");nav.id="tcs-drawer-nav";
+ nav.innerHTML='<div class="tcs-dn-title">Menu</div>';
+ var seen={},items=[];
+ var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
+ document.querySelectorAll(sels).forEach(function(el){
+  if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
+  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
+ if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
+ items.slice(0,18).forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.textContent=it.t;
+  b.onclick=function(){menu.classList.remove("open");
+   var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+   try{it.el.click();}catch(e){}
+   window.scrollTo({top:0,behavior:"smooth"});};
+  nav.appendChild(b);});
+ var edit=document.getElementById("tcs-pm-edit");
+ if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
+}
+function syncBtn(){
+ var pb=document.getElementById("tcs-profile-btn"),hb=document.getElementById("tcs-hamburger");
+ if(pb&&hb)hb.hidden=pb.hidden;
+}
+function init(){build();syncBtn();var tries=0,iv=setInterval(function(){var n=document.querySelectorAll("#tcs-drawer-nav button").length;if(n>2||++tries>10){clearInterval(iv);return}var old=document.getElementById("tcs-drawer-nav");if(old)old.remove();build();},700);
+ var hb=document.getElementById("tcs-hamburger");
+ if(hb)hb.onclick=function(){var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();};
+ /* left-edge swipe opens drawer */
+ var sx=null;
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  sx=(t.clientX<24&&!document.getElementById("tcs-hamburger").hidden)?t.clientX:null;},{passive:true});
+ document.addEventListener("touchmove",function(e){
+  if(sx!==null&&e.touches[0].clientX-sx>60){sx=null;
+   var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();}},{passive:true});
+ setInterval(syncBtn,800);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-drawer-nav-->
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>GlowBook AI</b><small>Salon booking, billing & memberships · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "glowbook", "name": "GlowBook", "tag": "Salon booking, billing & memberships", "topics": [["appointment", "Add appointments by service and staff — today list stays clear."], ["membership", "Memberships track packages and remaining sessions per customer."], ["bill", "Billing creates the bill with services and offers applied."], ["staff", "Staff section manages beauticians and their daily work."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="glowbook",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+<!--tcs-login-visible-->
+<script id="tcs-login-visible-js">
+(function(){
+var KEY="tcs_login_seen_"+location.pathname;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+function email(){
+ var em=document.getElementById("tcs-pm-email");
+ if(em&&em.textContent.trim())return em.textContent.trim();
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
+  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
+   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
+ return "";}
+function show(){
+ var gate=document.getElementById("tcs-auth-gate");
+ var name="this app";
+ if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
+ var ov=document.createElement("div");ov.id="tcs-login-visible";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
+ ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ var em=email();
+ ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
+ +'<div style="font-size:40px;line-height:1">🔐</div>'
+ +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
+ +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
+ +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
+ +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
+ ov.querySelector("h1").textContent=name;
+ if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
+ ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
+ document.body.appendChild(ov);
+ document.getElementById("tcs-lv-continue").onclick=function(){
+  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
+ document.getElementById("tcs-lv-switch").onclick=function(){
+  try{sessionStorage.removeItem(KEY);}catch(e){}
+  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
+  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
+  location.reload();};}
+var tries=0;
+function check(){
+ tries++;
+ var gate=document.getElementById("tcs-auth-gate");
+ var btn=document.getElementById("tcs-profile-btn");
+ if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
+ if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
+ if(tries<60)setTimeout(check,500);}
+setTimeout(check,1800);
+})();
+</script>
+<!--/tcs-login-visible-->
+</body>
+</html>

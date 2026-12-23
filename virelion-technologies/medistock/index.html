@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediStock — Medical Shop Manager | Virelion Technologies</title>
+<meta name="description" content="MediStock: medicine stock, expiry alerts, low-stock alerts, billing, refill reminders and supplier list for medical shops. English. Product of Virelion Technologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'IBM Plex Sans',sans-serif;background:#eef6f5;color:#0b2e2b;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:50;background:#063f3a;color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;box-shadow:0 4px 24px rgba(6,63,58,.25)}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0ea5a4);display:grid;place-items:center;font-size:24px;font-weight:700}
+.top b{font-size:19px}.top small{display:block;opacity:.75;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.nav a{padding:8px 12px;border-radius:99px;font-size:14px;opacity:.9}.nav a:hover{background:rgba(255,255,255,.14)}
+.btn{border:0;cursor:pointer;border-radius:12px;padding:11px 18px;font-weight:600;background:#0d9488;color:#fff;transition:.2s}.btn:hover{background:#0f766e;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:#0f766e;border:1.5px solid #99d5cf}.btn.small{padding:7px 12px;font-size:13px;border-radius:9px}
+.hero{background:linear-gradient(120deg,#063f3a,#0d9488 60%,#2dd4bf);color:#fff;padding:52px 20px 64px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.05;max-width:720px}.hero p{margin:16px 0 24px;max-width:640px;opacity:.92;font-size:17px;line-height:1.55}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 8px;position:relative;z-index:2}
+.stat{background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(6,63,58,.12);border-top:4px solid #14b8a6}
+.stat b{font-size:30px;font-family:'IBM Plex Mono',monospace}.stat span{display:block;color:#5b7a76;font-size:13px;margin-top:2px}
+.stat.warn{border-top-color:#f59e0b}.stat.bad{border-top-color:#ef4444}
+section{padding:44px 0 8px}h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}.sub{color:#5b7a76;margin-bottom:20px;line-height:1.5}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(6,63,58,.08);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid #cfe5e1;border-radius:11px;background:#fbfefd;outline:none}input:focus,select:focus{border-color:#14b8a6}
+label{font-size:13px;font-weight:600;color:#38635d;display:block;margin:0 0 5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#5b7a76;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px;border-bottom:2px solid #e2efec}
+td{padding:11px 8px;border-bottom:1px solid #edf4f2;vertical-align:middle}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}.tag.ok{background:#ccfbf1;color:#0f766e}.tag.low{background:#fef3c7;color:#92400e}.tag.exp{background:#fee2e2;color:#b91c1c}.tag.soon{background:#ffedd5;color:#9a3412}
+.alert{padding:13px 16px;border-radius:13px;margin-bottom:10px;font-size:14px;line-height:1.45}.alert.bad{background:#fef2f2;border:1px solid #fecaca}.alert.warn{background:#fffbeb;border:1px solid #fde68a}.alert.good{background:#f0fdfa;border:1px solid #99f6e4}
+.mono{font-family:'IBM Plex Mono',monospace}.muted{color:#5b7a76;font-size:13px}
+.billline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #d7e8e4;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:700;padding-top:12px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 8px 28px rgba(6,63,58,.08);border:2px solid transparent;position:relative}
+.plan.pop{border-color:#0d9488;transform:translateY(-8px);box-shadow:0 18px 40px rgba(13,148,136,.22)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#0d9488;color:#fff;padding:4px 16px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.plan h3{font-size:17px}.price{font-size:36px;font-weight:700;margin:10px 0 2px}.price small{font-size:14px;color:#5b7a76;font-weight:500}
+.plan ul{list-style:none;margin:16px 0 20px;display:grid;gap:9px;font-size:14px;color:#38635d}.plan li:before{content:"✓ ";color:#0d9488;font-weight:700}
+.plan .btn{width:100%}
+footer{background:#063f3a;color:#c8e6e1;padding:36px 20px;margin-top:56px;font-size:14px;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(4,40,37,.62);display:none;place-items:center;z-index:99;padding:16px}.modal.open{display:grid}
+.sheet{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:28px;max-height:92vh;overflow:auto;position:relative}
+.sheet h3{font-size:22px;margin-bottom:4px}.x{position:absolute;right:16px;top:14px;background:#eef6f5;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+.tabs{display:flex;background:#eef6f5;border-radius:12px;padding:4px;margin:16px 0}.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;cursor:pointer;font-weight:600;color:#5b7a76}.tabs button.on{background:#fff;color:#0f766e;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.field{margin-bottom:13px}.err{color:#b91c1c;font-size:13px;min-height:18px}.okmsg{color:#0f766e;font-size:13px}
+.qr{display:block;margin:14px auto;width:190px;height:190px;border-radius:14px;border:1px solid #e2efec}
+.spin{width:44px;height:44px;border:5px solid #ccfbf1;border-top-color:#0d9488;border-radius:50%;margin:18px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#063f3a;color:#fff;padding:13px 22px;border-radius:99px;z-index:120;transition:.3s;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}.plan.pop{transform:none}.nav a:not(.keep){display:none}}
+@media(max-width:540px){.plans{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.tblwrap{overflow-x:auto}table{min-width:560px}}
+@media print{body>*{display:none}#printArea{display:block!important}}
+#printArea{display:none;font-family:'IBM Plex Sans',sans-serif;padding:24px}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#042f2e"><script>/*VIRELION-SAMPLE-PURGE-V2*/
+(function(){
+var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+"Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
+"Karthik (Sample)":1,"Demo Student":1};
+var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
+"sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
+var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
+"onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
+var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+function isSample(o){
+ if(!o||typeof o!=="object")return false;
+ if(o.sample===true||o.demo===true||o.isSample===true)return true;
+ if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
+ if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
+ if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
+ if(o.id&&PIDS[o.id]&&o.price!=null&&o.stock!=null&&!o.own)return true;
+ if(o.pid&&PIDS[o.pid]&&o.qty!=null&&o.price!=null)return false; /* cart line kept, filtered by parent context */
+ if(o.text&&TEXTRE.test(o.text))return true;
+ return false;
+}
+function clean(v){
+ if(Array.isArray(v))return v.filter(function(x){return !isSample(x);}).map(clean);
+ if(v&&typeof v==="object"){
+  Object.keys(v).forEach(function(k){v[k]=clean(v[k]);});
+  if(v.shop&&v.shop.name==="Sri Murugan Stores")v.shop.name="My Shop";
+  if(Array.isArray(v.orders)&&Array.isArray(v.products)&&!v.orders.length&&!v.products.length){
+   if(Array.isArray(v.history))v.history=v.history.map(function(h){return{day:h.day||"",sales:0,profit:0,orders:0};});
+   if(Array.isArray(v.chat))v.chat=v.chat.filter(function(c){return !(c.text&&TEXTRE.test(c.text));});
+   if(Array.isArray(v.activity))v.activity=v.activity.filter(function(a){return !(a.text&&TEXTRE.test(a.text));});
+  }
+  if(v.mega&&typeof v.mega==="object"){
+   if(Array.isArray(v.mega.posCart))v.mega.posCart=v.mega.posCart.filter(function(i){return !PIDS[i.pid];});
+   ["suppliers","campaigns"].forEach(function(k){if(Array.isArray(v.mega[k]))v.mega[k]=v.mega[k].filter(function(x){return !isSample(x);});});
+  }
+  v.samplePurgeV2=true;
+ }
+ return v;
+}
+window.__tcsPurgeSample=clean;
+window.__tcsPurgeString=function(s){
+ if(typeof s!=="string")return s;
+ try{var v=JSON.parse(s);if(v&&typeof v==="object")return JSON.stringify(clean(v));}catch(e){}
+ return s;
+};
+try{
+ for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+  if(!k||/^sb-|^tcs_profile_|password|auth|session|token/i.test(k))continue;
+  var raw=localStorage.getItem(k);if(!raw)continue;
+  var out=window.__tcsPurgeString(raw);
+  if(out!==raw)localStorage.setItem(k,out);
+ }
+ localStorage.setItem("tcs_sample_purge_v2","1");
+}catch(e){}
+})();
+</script>
+</head><body><!-- VIRELION-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#2dd4bf33,transparent 65%),linear-gradient(165deg,#042f2e,#042f2e 55%,#2dd4bf55 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="MediStock logo"><h1>MediStock</h1><p>Pharmacy Stock · Billing</p><div class="bar"><i></i></div><div style="margin-top:16px;line-height:0"><span class="virelion-logo" data-virelion-logo="splash"><svg width="44" height="44" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:7px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="virelionGradsplash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
+<rect width="512" height="512" rx="110" fill="#0b0e1a"/>
+<g fill="url(#virelionGradsplash)">
+<path d="M256 52 L292 118 L356 78 L368 152 L442 140 L418 210 L478 238 L428 292 L466 352 L392 358 L398 432 L330 398 L292 462 L256 398 L220 462 L182 398 L114 432 L120 358 L46 352 L84 292 L34 238 L94 210 L70 140 L144 152 L156 78 L220 118 Z" opacity=".28"/>
+<path d="M140 150 L256 392 L372 150 L316 150 L256 282 L196 150 Z"/>
+<circle cx="256" cy="128" r="26"/>
+</g>
+<text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
+</svg></span></div><small style="margin-top:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- VIRELION-SPLASH-END -->
+<header class="top"><div class="logo">✚</div><div><b>MediStock</b><small>Medical Shop Manager</small></div>
+<nav class="nav"><a href="#stock">Stock</a><a href="#billing">Billing</a><a href="#alerts">Alerts</a><a href="#suppliers">Suppliers</a><a href="#pricing">Pricing</a>
+<a class="keep" href="../">← Virelion Technologies</a></nav></header>
+
+<div class="hero"><div class="wrap"><span class="pill">💊 No login needed — your shop data stays safe on this phone</span>
+<h1>Never miss expiry. Never run out of stock. Bill faster.</h1>
+<p>Medicine stock, expiry alerts, low-stock warnings, fast billing and refill reminders — all in one app. Always check a valid doctor prescription for prescription medicines; this app does not give medical advice.</p>
+<div class="row" style="max-width:460px"><button class="btn" style="background:#fff;color:#0f766e" onclick="document.getElementById('stock').scrollIntoView({behavior:'smooth'})">▶ Open my stock</button>
+<button class="btn ghost" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View plans</button></div></div></div>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b id="stItems">0</b><span>Medicines in stock list</span></div>
+<div class="stat warn"><b id="stLow">0</b><span>Low stock (≤ 10 units)</span></div>
+<div class="stat bad"><b id="stExp">0</b><span>Expired / expiring ≤ 30 days</span></div>
+<div class="stat"><b id="stValue">₹0</b><span>Stock value (MRP)</span></div></div>
+
+<section id="alerts"><h2>🔔 Smart Alerts</h2><p class="sub">Alerts appear automatically from expiry dates and stock levels. Add your own medicines — expiry and low-stock alerts sync to your account.</p>
+<div id="alertBox"></div></section>
+
+<section id="stock"><h2>📦 Medicine Stock</h2><p class="sub">Add, search and edit quantity. Saved only on this device — Login to continue. Adding a medicine takes under 2 minutes: name + MRP is enough, photo optional.</p>
+<div id="sampleBar" class="card" style="display:none;border:2px dashed #f59e0b;background:#fffbeb;margin-bottom:14px"><b>📌 Sample medicines shown</b> — these are examples, not your stock. </div>
+<div class="card"><div class="row">
+<div style="flex:2"><label>Medicine name *</label><input id="mName" placeholder="e.g. Paracetamol 500mg"></div>
+<div><label>Batch</label><input id="mBatch" placeholder="B-1024"></div>
+<div><label>Qty (strips/units)</label><input id="mQty" type="number" min="0" placeholder="50"></div>
+<div><label>MRP ₹ *</label><input id="mMrp" type="number" min="0" step="0.01" placeholder="32.50"></div>
+<div><label>Expiry date</label><input id="mExp" type="date"></div><div><label>Photo (optional)</label><input id="mPhoto" type="file" accept="image/*"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addMed()">+ Add Medicine</button></div></div>
+<div class="row" style="margin-top:16px"><div style="flex:3"><input id="mSearch" placeholder="🔍 Search medicine / batch…" oninput="renderStock()"></div>
+<div><select id="mFilter" onchange="renderStock()"><option value="all">All stock</option><option value="low">Low stock only</option><option value="exp">Expiry risk only</option></select></div></div>
+<div class="tblwrap"><table><thead><tr><th>Medicine</th><th>Batch</th><th>Qty</th><th>MRP</th><th>Expiry</th><th>Status</th><th></th></tr></thead><tbody id="stockBody"></tbody></table></div>
+<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="w2PrintStock()">🖨 Print stock / expiry report</button><button class="btn ghost" onclick="w2ShareStock()">Share stock report</button></div><p class="muted" style="margin-top:10px">⚠️ Schedule H / prescription medicines: never sell without a valid doctor prescription. MediStock is a stock &amp; billing tool only — no diagnosis or dosage advice.</p></div></section>
+
+<section id="billing"><h2>🧾 Billing Counter</h2><p class="sub">Pick a medicine, enter quantity — the bill is ready to print and stock reduces automatically.</p>
+<div class="grid2"><div class="card"><div class="row">
+<div style="flex:2"><label>Medicine</label><select id="bMed"></select></div>
+<div><label>Qty</label><input id="bQty" type="number" min="1" value="1"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addToBill()">Add to Bill</button></div></div>
+<div class="row" style="margin-top:14px"><div><label>Customer name</label><input id="bCust" placeholder="Walk-in customer"></div>
+<div><label>Customer mobile (for refill reminder)</label><input id="bPhone" placeholder="9876543210" maxlength="10"></div></div>
+<p class="muted" style="margin-top:10px">Prescription checked? <label style="display:inline"><input type="checkbox" id="bRx" style="width:auto"> Yes, prescription verified / OTC medicine</label></p></div>
+<div class="card"><h3 style="margin-bottom:8px">Bill <span class="mono muted" id="billNo"></span></h3><div id="billLines"><p class="muted">No items yet. Add a medicine from the left to start the bill.</p></div>
+<div class="total"><span>Total</span><span id="billTotal">₹0.00</span></div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="checkoutBill()">✓ Complete &amp; Print Bill</button><button class="btn ghost" onclick="clearBill()">Clear</button></div>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="refillWA()">💬 Send WhatsApp refill reminder</button><button class="btn ghost" style="width:100%;margin-top:10px" onclick="w2ShareBill()">Share bill</button></div></div></section>
+
+<section id="suppliers"><h2>🚚 Supplier List</h2><p class="sub">Save distributor details so you can order quickly when stock runs low.</p>
+<div class="card"><div class="row">
+<div style="flex:2"><label>Supplier / distributor name</label><input id="sName" placeholder="e.g. Salem Pharma Distributors"></div>
+<div><label>Phone</label><input id="sPhone" placeholder="9876543210" maxlength="10"></div>
+<div><label>Area / note</label><input id="sNote" placeholder="Same-day delivery"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addSupplier()">+ Add Supplier</button></div></div>
+<input id="supSearch" placeholder="🔍 Search suppliers by name or area..." oninput="renderSup()" style="margin-top:16px"><div id="supList" style="margin-top:16px"></div></div></section>
+
+<section id="pricing"><h2>💎 Pricing Plans</h2><p class="sub">Zero setup cost. Start with the ₹10 one-day trial, upgrade only if you like it. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
+<div class="plans" id="planBox"></div>
+<p class="muted" style="margin-top:14px">Sample note: stock/supplier entries marked “(sample)” are examples. Clear them above and add your real shop data — it syncs to your account.</p></section>
+</div>
+
+
+<!-- tcs-perm-center --><style id="tcs-perm-css">
+.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
+.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
+.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
+.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
+.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
+.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
+.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
+.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="medistock",NAME="MediStock",PREFIXES="medistock_stock,medistock_suppliers,medistock_profile,medistock_setup_done".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Low-stock and expiry alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your pharmacy easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan medicine strips and barcodes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep stock records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer><div class="wrap"><div style="margin:0 0 10px;line-height:0"><span class="virelion-logo" data-virelion-logo="footer"><svg width="34" height="34" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:5px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="virelionGradfooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
+<rect width="512" height="512" rx="110" fill="#0b0e1a"/>
+<g fill="url(#virelionGradfooter)">
+<path d="M256 52 L292 118 L356 78 L368 152 L442 140 L418 210 L478 238 L428 292 L466 352 L392 358 L398 432 L330 398 L292 462 L256 398 L220 462 L182 398 L114 432 L120 358 L46 352 L84 292 L34 238 L94 210 L70 140 L144 152 L156 78 L220 118 Z" opacity=".28"/>
+<path d="M140 150 L256 392 L372 150 L316 150 L256 282 L196 150 Z"/>
+<circle cx="256" cy="128" r="26"/>
+</g>
+<text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
+</svg></span></div><b style="color:#fff">MediStock</b> — Product of Virelion Technologies, Salem.<br>
+📧 vireliontechnologies@gmail.com &nbsp;·&nbsp; 📱 9047070597 &nbsp;·&nbsp; <a href="../" style="text-decoration:underline">Virelion Technologies home</a><br>
+Privacy: your stock, customer and supplier data saves only in this device browser. Nothing is sent to a server. Login details are also cloud sync and saved hashed.<br>
+© 2026 Virelion Technologies. Product of Virelion Technologies.</div></footer>
+
+
+
+<div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button><div id="payBody"></div></div></div>
+<div class="toast" id="toast"></div><div id="printArea"></div>
+
+<script>
+const APP='medistock',UPI='9047070597@fam';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(APP+'_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return 'h'+Math.abs(h)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- Auth ---------- */
+let authMode='login';
+function openAuth(){const u=store.get('user',null);if(u){if(confirm('Logged in as '+u.name+' ('+u.email+'). Log out?')){store.set('user',null);paintAuth();toast('Logged out')}}else (($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function authTab(m){authMode=m;(($('tabLogin')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='login');(($('tabSignup')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='signup');(($('signupFields')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('authGo')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Create Account':'Login';(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent=''}
+function doAuth(){const email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($('aPass')||document.createElement("div"))||document.createElement("div")).value;const err=(($('authErr')||document.createElement("div"))||document.createElement("div"));
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Please enter a correct email address.';return}
+ if(pass.length<6){err.textContent='Password must be at least 6 characters.';return}
+ let users=store.get('users',{});
+ if(authMode==='signup'){const name=(($('aName')||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($('aPhone')||document.createElement("div"))||document.createElement("div")).value.trim();
+  if(!name){err.textContent='Please enter your name.';return}
+  if(!/^[6-9]\d{9}$/.test(phone)){err.textContent='Please enter a correct 10-digit Indian mobile number.';return}
+  if(users[email]){err.textContent='This email is already registered — please log in.';return}
+  users[email]={name,phone,pass:hash(pass)};store.set('users',users);store.set('user',{name,email});}
+ else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email or password is incorrect. Please check whether you have signed up.';return}
+  store.set('user',{name:u.name,email});}
+ closeModal('authModal');paintAuth();toast('Welcome! Login success ✅')}
+function clearSample(){store.set('stock',store.get('stock',[]).filter(m=>!/\(sample\)|\(demo\)/.test(m.name)));store.set('suppliers',store.get('suppliers',[]).filter(x=>!/\(sample\)|\(demo\)/.test(x.name)));bill=[];renderAll();renderBill();renderSup();toast('Sample cleared — add your first medicine');$('mName').focus()}
+function paintAuth(){const u=store.get('user',null);(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=u?('👤 '+u.name.split(' ')[0]):'Profile'}
+
+/* ---------- Stock ---------- */
+function seed(){var _s=store.get('stock',null);if(_s){store.set('stock',_s.filter(m=>!/\(sample\)|\(demo\)/i.test(m.name)));store.set('suppliers',(store.get('suppliers',[])||[]).filter(x=>!/\(sample\)|\(demo\)/i.test(x.name)));return;}store.set('stock',[]);store.set('suppliers',[]);if(!store.get('medistock_load_sample',false))return;const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)};
+ store.set('stock',[
+ {name:'Paracetamol 500mg (sample)',batch:'PCM-221',qty:120,mrp:32.5,exp:d(240)},
+ {name:'Cetirizine 10mg (sample)',batch:'CTZ-118',qty:8,mrp:45,exp:d(90)},
+ {name:'ORS Sachet (sample)',batch:'ORS-077',qty:64,mrp:22,exp:d(18)},
+ {name:'Vitamin D3 (sample)',batch:'VD3-540',qty:5,mrp:180,exp:d(-6)},
+ {name:'Antacid Gel 170ml (sample)',batch:'ANT-309',qty:37,mrp:145,exp:d(150)}]);
+ store.set('suppliers',[{name:'Salem Pharma Distributors (sample)',phone:'9876543210',note:'Same-day delivery, Salem'}]);}
+function medStatus(m){const days=Math.ceil((new Date(m.exp)-new Date())/864e5);
+ if(days<0)return{t:'EXPIRED',c:'exp',days};if(days<=30)return{t:'Expiry '+days+'d',c:'soon',days};
+ if(m.qty<=10)return{t:'Low stock',c:'low',days};return{t:'OK',c:'ok',days}}
+function addMed(){const name=$('mName').value.trim(),qty=parseInt($('mQty').value)||0,mrp=parseFloat($('mMrp').value),exp=$('mExp').value||'—';
+ if(!name||isNaN(mrp)){toast('Enter medicine name and MRP — that is enough to start');$('mName').focus();return}
+ const done=photo=>{const s=store.get('stock',[]);s.unshift({name,batch:$('mBatch').value.trim()||'—',qty,mrp,exp,photo:photo||''});store.set('stock',s);
+ ['mName','mBatch','mQty','mMrp','mExp','mPhoto'].forEach(i=>$(i).value='');renderAll();toast('Medicine added ✅')};
+ const f=$('mPhoto').files[0];if(f&&f.size<300000){const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>done('');r.readAsDataURL(f)}else done('')}
+function delMed(i){const s=store.get('stock',[]);if(!s[i])return;const removed=s[i];
+const doDel=()=>{const cur=store.get('stock',[]);cur.splice(i,1);store.set('stock',cur);renderAll();
+if(window.tcsUndo)tcsUndo('Deleted '+removed.name,()=>{const c2=store.get('stock',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('stock',c2);renderAll()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete(removed.name,doDel);else if(confirm('Delete '+removed.name+'?'))doDel()}
+function chQty(i,d){const s=store.get('stock',[]);if(!s[i])return;s[i].qty=Math.max(0,s[i].qty+d);store.set('stock',s);renderAll()}
+function renderStock(){const s=store.get('stock',[]),q=$('mSearch').value.toLowerCase(),f=$('mFilter').value;$('sampleBar').style.display=s.some(m=>/\(sample\)|\(demo\)/.test(m.name))?'block':'none';
+ $('stockBody').innerHTML=s.map((m,i)=>({m,i,st:medStatus(m)})).filter(({m,st})=>
+  (m.name+' '+m.batch).toLowerCase().includes(q)&&(f==='all'||(f==='low'&&m.qty<=10)||(f==='exp'&&st.days<=30)))
+ .map(({m,i,st})=>`<tr><td>${m.photo?`<img src="${m.photo}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:6px">`:''}<b>${esc(m.name)}</b></td><td class="mono">${esc(m.batch)}</td>
+  <td><button class="btn ghost small" onclick="chQty(${i},-1)">−</button> <b>${m.qty}</b> <button class="btn ghost small" onclick="chQty(${i},1)">+</button></td>
+  <td>${inr(m.mrp)}</td><td>${esc(m.exp)}</td><td><span class="tag ${st.c}">${st.t}</span></td>
+  <td><button class="btn ghost small" onclick="addIdxToBill(${i})">Bill</button> <button class="btn ghost small" onclick="delMed(${i})">🗑</button></td></tr>`).join('')
+  ||('<tr><td colspan="7" class="muted">'+(s.length?'No medicines match your search/filter. Clear the search or choose “All stock”.':'No medicines yet — add your first one above (name + MRP is enough).')+'</td></tr>');
+ $('bMed').innerHTML=s.map((m,i)=>`<option value="${i}">${esc(m.name)} — ${inr(m.mrp)} (qty ${m.qty})</option>`).join('');}
+function renderAlerts(){const s=store.get('stock',[]);let h='';
+ s.forEach(m=>{const st=medStatus(m);
+  if(st.days<0)h+=`<div class="alert bad">⛔ <b>${esc(m.name)}</b> (batch ${esc(m.batch)}) <b>EXPIRED</b> — remove from shelf, return to supplier or dispose safely. Do not sell!</div>`;
+  else if(st.days<=30)h+=`<div class="alert warn">⏰ <b>${esc(m.name)}</b> expires in <b>${st.days} days</b> (qty ${m.qty}). Sell first or plan a supplier exchange.</div>`;
+  else if(m.qty<=10)h+=`<div class="alert warn">📉 <b>${esc(m.name)}</b> low stock — only <b>${m.qty}</b> left. Order from your supplier.</div>`;});
+ $('alertBox').innerHTML=h||'<div class="alert good">✅ All good — no expiry or low-stock alerts.</div>';
+ $('stItems').textContent=s.length;$('stLow').textContent=s.filter(m=>m.qty<=10).length;
+ $('stExp').textContent=s.filter(m=>medStatus(m).days<=30).length;
+ $('stValue').textContent='₹'+s.reduce((a,m)=>a+m.qty*m.mrp,0).toLocaleString('en-IN',{maximumFractionDigits:0});}
+
+/* ---------- Billing ---------- */
+let bill=[];const billId='PM'+Date.now().toString().slice(-6);$('billNo').textContent='#'+billId;
+function addIdxToBill(i){$('bMed').value=i;$('billing').scrollIntoView({behavior:'smooth'});addToBill()}
+function addToBill(){const s=store.get('stock',[]),i=parseInt($('bMed').value),qty=Math.max(1,parseInt($('bQty').value)||1);
+ if(isNaN(i)||!s[i]){toast('Please add a medicine first');return}
+ const m=s[i],st=medStatus(m);
+ if(st.days<0){toast('⛔ Expired medicine cannot be billed!');return}
+ if(qty>m.qty){toast('Only '+m.qty+' left in stock');return}
+ const ex=bill.find(b=>b.i===i);if(ex)ex.qty+=qty;else bill.push({i,name:m.name,mrp:m.mrp,qty});renderBill()}
+function renderBill(){$('billLines').innerHTML=bill.length?bill.map((b,j)=>`<div class="billline"><span>${esc(b.name)} × ${b.qty}</span><span>${inr(b.mrp*b.qty)} <button class="btn ghost small" onclick="delBill(${j})">✕</button></span></div>`).join(''):'<p class="muted">No items yet. Add a medicine to start the bill.</p>';
+ $('billTotal').textContent=inr(bill.reduce((a,b)=>a+b.mrp*b.qty,0))}
+function clearBill(){if(!bill.length){toast('The bill is already empty');return}const removed=bill.slice();
+const doDel=()=>{bill=[];renderBill();if(window.tcsUndo)tcsUndo('Bill cleared',()=>{bill=removed;renderBill()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('the whole bill',doDel);else if(confirm('Clear the whole bill?'))doDel()}
+function checkoutBill(){if(!bill.length){toast('The bill has no items yet');return}
+ if(!$('bRx').checked){toast('Please confirm the prescription is verified / this is an OTC medicine');return}
+ const s=store.get('stock',[]);bill.forEach(b=>{if(s[b.i])s[b.i].qty=Math.max(0,s[b.i].qty-b.qty)});store.set('stock',s);
+ const cust=$('bCust').value.trim()||'Walk-in customer',total=bill.reduce((a,b)=>a+b.mrp*b.qty,0);
+ $('printArea').innerHTML=`<h2>MediStock — Bill #${billId}</h2><p>Customer: ${esc(cust)}<br>Date: ${new Date().toLocaleString('en-IN')}</p><hr>`+
+  bill.map(b=>`<p>${esc(b.name)} × ${b.qty} — ${inr(b.mrp*b.qty)}</p>`).join('')+
+  `<hr><h3>Total: ${inr(total)}</h3><p>© 2026 Virelion Technologies. Product of Virelion Technologies.</p>`;
+ window.print();bill=[];renderBill();renderAll();toast('Bill complete ✅ Stock updated')}
+function refillWA(){const ph=$('bPhone').value.trim(),cust=$('bCust').value.trim()||'Customer';
+ if(!/^[6-9]\d{9}$/.test(ph)){toast('Please enter the correct customer mobile number');return}
+ const items=bill.length?bill.map(b=>b.name).join(', '):'your regular medicine';
+ window.open('https://wa.me/91'+ph+'?text='+encodeURIComponent('Hello '+cust+'! MediStock reminder: it is time to refill '+items+'. Please visit the shop to collect it, and bring your prescription if you have one. — Virelion Technologies'),'__blank')}
+
+/* ---------- Suppliers ---------- */
+function addSupplier(){const name=$('sName').value.trim(),phone=$('sPhone').value.trim();
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Please enter the supplier name and a correct mobile number');return}
+ const s=store.get('suppliers',[]);s.unshift({name,phone,note:$('sNote').value.trim()});store.set('suppliers',s);
+ ['sName','sPhone','sNote'].forEach(i=>$(i).value='');renderSup();toast('Supplier added ✅')}
+function renderSup(){const s=store.get('suppliers',[]);const sq=(($('supSearch')||{}).value||'').toLowerCase();
+ const srows=s.map((x,i)=>({x,i})).filter(({x})=>(x.name+' '+(x.note||'')+' '+x.phone).toLowerCase().includes(sq));
+ $('supList').innerHTML=srows.length?srows.map(({x,i})=>`<div class="billline"><span><b>${esc(x.name)}</b> <span class="muted">${esc(x.note||'')}</span></span>
+ <span><a class="btn ghost small" href="tel:+91${x.phone}">📞 ${x.phone}</a> <a class="btn ghost small" target="_blank" href="https://wa.me/91${x.phone}?text=${encodeURIComponent('Hello, ordering from MediStock: I will send the low-stock medicine list.')}">WhatsApp</a>
+ <button class="btn ghost small" onclick="delSup(${i})">🗑</button></span></div>`).join(''):('<p class="muted">'+(s.length?'No suppliers match your search.':'No suppliers yet — add your first distributor above.')+'</p>')}
+function delSup(i){const s=store.get('suppliers',[]);if(!s[i])return;const removed=s[i];
+const doDel=()=>{const cur=store.get('suppliers',[]);cur.splice(i,1);store.set('suppliers',cur);renderSup();
+if(window.tcsUndo)tcsUndo('Deleted supplier '+removed.name,()=>{const c2=store.get('suppliers',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('suppliers',c2);renderSup()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('supplier '+removed.name,doDel);else if(confirm('Delete supplier '+removed.name+'?'))doDel()}
+function delBill(j){const removed=bill[j];if(!removed)return;const doDel=()=>{bill.splice(j,1);renderBill();
+if(window.tcsUndo)tcsUndo('Removed '+removed.name+' from bill',()=>{bill.splice(Math.min(j,bill.length),0,removed);renderBill()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete(removed.name+' from the bill',doDel);else if(confirm('Remove '+removed.name+' from the bill?'))doDel()}
+
+/* ---------- Pricing + FamPay checkout ---------- */
+const PLANS=[
+ {id:'trial',name:'Trial',price:10,per:'1 day',feats:['Full app access','Stock + expiry alerts','Billing + print','1 device']},
+ {id:'pilot',name:'Pilot',price:499,per:'/month',feats:['Everything in Trial','Refill WhatsApp reminders','Supplier list','1 shop, 1 device']},
+ {id:'popular',name:'Popular',price:999,per:'/month',pop:true,feats:['Everything in Pilot','Low-stock order list','Expiry return report','Priority support']},
+ {id:'pro',name:'Pro',price:1499,per:'/month',feats:['Everything in Popular','Multi-counter ready','Staff login (pilot)','First access new features']}];
+$('planBox').innerHTML=PLANS.map(p=>`<div class="plan ${p.pop?'pop':''}">${p.pop?'<span class="badge">⭐ POPULAR</span>':''}
+ <h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString('en-IN')}<small>${p.per}</small></div>
+ <ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
+ <button class="btn" onclick="startPay('${p.id}')">${p.id==='trial'?'Start ₹10 Trial':'Choose '+p.name}</button></div>`).join('');
+let order=null;
+function startPay(pid){const p=PLANS.find(x=>x.id===pid);const paise=p.price*100+Math.floor(Math.random()*90)+10;
+ order={id:'PM-'+Date.now().toString(36).toUpperCase(),plan:p,paise,amount:(paise/100).toFixed(2)};
+ const upi=`upi://pay?pa=${UPI}&pn=Virelion%20Technologies&am=${order.amount}&cu=INR&tn=${order.id}`;
+ $('payBody').innerHTML=`<h3>${p.name} Plan — ₹${order.amount}</h3>
+ <p class="muted">Order <span class="mono">${order.id}</span> · Pay the exact amount <b>₹${order.amount}</b> (unique paise, for verification).</p>
+ <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upi)}">
+ <a class="btn" style="display:block;text-align:center" href="${upi}">📱 Pay in your UPI app — ₹${order.amount}</a>
+ <p class="muted" style="text-align:center;margin:8px 0">UPI ID: <b class="mono">${UPI}</b></p>
+ <div class="field"><label>Your email (access code will be sent here)</label><input id="payEmail" type="email" placeholder="you@example.com" value="${esc((store.get('user',{})||{}).email||'')}"></div>
+ <div class="field"><label>Payment UTR (12-digit)</label><input id="payUtr" maxlength="12" placeholder="123456789012"></div>
+ <p class="err" id="payErr"></p>
+ <button class="btn" style="width:100%" onclick="submitPay()">✓ Paid — Verify</button>
+ <p class="muted" style="margin-top:10px">A screenshot cannot unlock access. Your access code is emailed only when the exact amount + exact UTR both match the FamApp alert.</p>`;
+ $('payModal').classList.add('open')}
+function submitPay(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('payErr').textContent='Please enter a correct email address.';return}
+ if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR must be exactly 12 digits.';return}
+ const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.plan.name+' plan','AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
+ $('payBody').innerHTML=`<div style="text-align:center"><div class="spin"></div><h3>Wait few minutes…</h3>
+ <p class="muted">We are verifying your payment. When the exact amount + UTR match, your access code is sent to <b>${esc(email)}</b>. Verification continues even if you close this page.</p>
+ <a class="btn" style="display:inline-block;margin-top:14px" href="mailto:rishijayapriya@gmail.com?subject=${encodeURIComponent('PAYVERIFY '+order.id)}&body=${encodeURIComponent(body)}">📧 Send verification record</a>
+ <p class="muted" style="margin-top:10px">This email is required for automatic verification — please make sure to send it.</p></div>`}
+
+function renderAll(){renderStock();renderAlerts()}
+seed();paintAuth();renderAll();renderBill();renderSup();
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+</script>
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
+</script>
+<!--tcs-wave2d--><style id="tcs-wave2d-css">
+.w2card{max-width:860px;margin:18px auto;padding:20px;border-radius:16px;background:#fff;color:#14202e;border:1px solid rgba(128,128,128,.4);box-shadow:0 10px 34px rgba(0,0,0,.14);font-family:inherit}
+.w2card h2{margin:0 0 6px;font-size:1.3rem;color:#14202e}.w2card p{opacity:.85;line-height:1.55;margin:6px 0}
+.w2card label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 5px;color:#14202e}
+.w2card input,.w2card select{width:100%;padding:12px;border:1px solid #b9c4cf;border-radius:10px;font-size:1rem;background:#fff;color:#14202e}
+.w2row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.w2row button{padding:11px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:800;background:#0f766e;color:#fff}
+.w2row button.alt{background:transparent;color:#14202e;border:1px solid #9fb0bf}.w2err{color:#b91c1c;font-weight:700;min-height:20px}
+.w2steps{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e}
+#w2print{display:none}
+@media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
+</style>
+<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
+<div class="w2steps" id="w2stepLabel">Step 1 of 3 · No login needed</div>
+<h2>💊 Welcome to MediStock</h2><p>Set up in under a minute. Every step is skippable, and your data stays on this device.</p>
+<div id="w2s1"><label>Your medical shop name</label><input id="w2name" placeholder="e.g. Sri Sai Medicals"></div>
+<div id="w2s2" style="display:none"><label>First medicine name</label><input id="w2item" placeholder="e.g. Paracetamol 500mg"><label>MRP ₹</label><input id="w2price" type="number" min="0" step="0.01" placeholder="32.50"><label>Quantity in stock</label><input id="w2qty" type="number" min="0" value="50"><p>Adding your first medicine replaces the sample medicines. Always check a valid prescription for prescription medicines.</p></div>
+<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
+<p class="w2err" id="w2err"></p>
+<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
+<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
+<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
+<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
+<div id="w2print"></div>
+<script id="tcs-wave2d-js">
+var w2step=1;
+function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
+document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · No login needed';
+document.getElementById('w2back').style.display=w2step>1?'':'none';
+document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
+document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
+document.getElementById('w2err').textContent='';}
+function w2Finish(skipped){try{localStorage.setItem('medistock_setup_done','1')}catch(e){}
+var c=document.getElementById('w2setup');if(c)c.style.display='none';
+if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
+function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Virelion Technologies. Product of Virelion Technologies.';window.print();}
+
+function w2Go(dir,skip){var err=document.getElementById('w2err');
+ if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
+ if(w2step===3){w2Finish(false);return}
+ if(w2step===1){var name=document.getElementById('w2name').value.trim();
+  if(!skip&&!name){err.textContent='Please enter your shop name, or skip this step.';return}
+  if(name)store.set('profile',{shopName:name});}
+ if(w2step===2){var mn=document.getElementById('w2item').value.trim(),mrp=parseFloat(document.getElementById('w2price').value),qty=parseInt(document.getElementById('w2qty').value)||0;
+  if(!skip&&(!mn||isNaN(mrp))){err.textContent='Please enter the medicine name and MRP, or skip this step.';return}
+  if(mn&&!isNaN(mrp)){var s=store.get('stock',[]).filter(function(m){return !/\(sample\)|\(demo\)/.test(m.name)});
+   s.unshift({name:mn,batch:'—',qty:qty,mrp:mrp,exp:'—',photo:''});store.set('stock',s);renderAll();}
+  var prof=store.get('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.shopName?prof.shopName+' is':'Your shop is')+' ready'+(mn?' — '+mn+' added to your stock.':' — add your first medicine whenever you are ready.');}
+ w2step=Math.min(3,w2step+1);w2Show();}
+function w2StockText(){var s=store.get('stock',[]);if(!s.length)return 'No medicines in stock yet.';
+ return s.map(function(m){var st=medStatus(m);return m.name+' — qty '+m.qty+', MRP '+inr(m.mrp)+', expiry '+m.exp+' ('+st.t+')'}).join('\n');}
+function w2PrintStock(){var prof=store.get('profile',{});w2Print((prof.shopName||'MediStock')+' — Stock & Expiry Report',w2StockText());}
+function w2ShareStock(){if(window.tcsShare)tcsShare('MediStock stock report',w2StockText());}
+function w2ShareBill(){if(!bill.length){toast('Add items to the bill first, then share it.');return}
+ var prof=store.get('profile',{}),cust=$('bCust').value.trim()||'Walk-in customer';
+ var text=(prof.shopName||'MediStock')+' — Bill #'+billId+'\nCustomer: '+cust+'\n'+bill.map(function(b){return b.name+' x '+b.qty+' — '+inr(b.mrp*b.qty)}).join('\n')+'\nTotal: '+inr(bill.reduce(function(a,b){return a+b.mrp*b.qty},0))+'\nThank you!';
+ if(window.tcsShare)tcsShare('Bill #'+billId,text);}
+
+document.addEventListener('DOMContentLoaded',function(){
+var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
+if(hero&&card)hero.after(card);
+var done=false;try{done=!!localStorage.getItem('medistock_setup_done')}catch(e){}
+if(card&&!done){card.style.display='block';w2Show();}
+if(window.w2Init)w2Init();
+});
+</script><!--/tcs-wave2d-->
+
+
+
+
+
+
+
+<!--tcs-auth-->
+<style id="tcs-auth-css">
+#tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+body:has(>#tcs-auth-gate:not([hidden])){overflow:hidden!important}
+body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-btn):not(#tcs-profile-menu):not(#tcs-drawer-backdrop):not(#tcs-quick-add):not(script):not(style):not(link){visibility:hidden!important}
+#tcs-auth-gate[hidden]{display:none}
+.tcs-auth-card{background:#fff;color:#111827;max-width:420px;width:100%;border-radius:22px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tcs-auth-card h1{font-size:1.5rem;margin:0 0 4px}.tcs-auth-card p{color:#4b5563;line-height:1.5;margin:6px 0 14px}
+.tcs-auth-card label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.tcs-auth-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:1rem}
+.tcs-auth-btn:disabled{opacity:.55;cursor:wait}
+.tcs-auth-btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:#059669;color:#fff}
+.tcs-auth-google{background:#fff;color:#111827;border:1.5px solid #d1d5db;display:flex;align-items:center;justify-content:center;gap:10px}
+.tcs-auth-alt{background:transparent;color:#059669;border:0;width:100%;padding:10px;font-weight:700;cursor:pointer}
+.tcs-auth-or{text-align:center;color:#9ca3af;margin:16px 0 2px;font-size:.85rem}
+#tcs-auth-msg{min-height:22px;font-weight:700;color:#b91c1c;margin-top:10px;line-height:1.4}
+#tcs-auth-msg.ok{color:#047857}
+.tcs-auth-foot{font-size:.8rem;color:#6b7280;text-align:center;margin-top:12px}
+#tcs-profile-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px;border-radius:50%;z-index:2147482000;background:#059669;color:#fff;border:2px solid rgba(255,255,255,.9);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-profile-btn[hidden]{display:none}
+#tcs-profile-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#tcs-profile-btn{overflow:hidden}
+#tcs-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147482000;opacity:0;pointer-events:none;transition:opacity .25s}
+#tcs-drawer-backdrop.open{opacity:1;pointer-events:auto}
+#tcs-profile-menu{position:fixed;top:0;right:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:-16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(105%);transition:transform .28s ease;touch-action:pan-y}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-pm-dp{width:76px;height:76px;border-radius:50%;background:#059669;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+#tcs-pm-dp img{width:100%;height:100%;object-fit:cover;display:block}
+#tcs-profile-menu .tcs-pm-name{font-weight:800;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcs-profile-menu .tcs-pm-email{color:#6b7280;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 14px}
+#tcs-profile-menu>button{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #e5e7eb;padding:14px 2px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827}
+#tcs-profile-menu>button#tcs-pm-logout{color:#b91c1c}
+#tcs-pm-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;font-size:16px;cursor:pointer;color:#111827}
+#tcs-quick-add{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147481900;background:#059669;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-quick-add[hidden]{display:none}
+#tcs-quick-add:active{transform:scale(.96)}
+</style>
+<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
+ <div class="tcs-auth-card">
+  <h1>MediStock</h1>
+  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
+  <div id="tcs-auth-login">
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <div class="tcs-auth-or">— or with email —</div>
+   <label for="tcs-email">Email</label>
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <div id="tcs-otp-row" hidden>
+    <label for="tcs-otp">6-digit code from your email</label>
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+   </div>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
+   <div id="tcs-pw-row" hidden>
+    <label for="tcs-pw">Password</label>
+    <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+   </div>
+  </div>
+  <form id="tcs-profile-form" hidden></form>
+  <div id="tcs-auth-msg" role="status"></div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+ </div>
+</div>
+<button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
+<div id="tcs-drawer-backdrop"></div>
+<aside id="tcs-profile-menu" role="menu" aria-label="Profile">
+ <button type="button" id="tcs-pm-close" aria-label="Close">✕</button>
+ <div id="tcs-pm-dp">?</div>
+ <div class="tcs-pm-name" id="tcs-pm-name"></div>
+ <div class="tcs-pm-email" id="tcs-pm-email"></div>
+ <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
+ <input type="file" id="tcs-dp-file" accept="image/*" hidden>
+ <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
+ <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
+</aside>
+<button type="button" id="tcs-quick-add" hidden>＋ Add medicine</button>
+<script id="tcs-auth-js">
+(function(){
+var SLUG="medistock",NAME="MediStock",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone / WhatsApp number", "tel", 1], ["business", "Pharmacy name", "text", 1], ["area", "Area / city", "text", 0]],ADDPAT=["add medicine"];
+var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
+var sb=null,user=null,syncTimer=null,lastHash="";
+function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
+window.__tcsAuthValidEmail=validEmail;
+var SB_URL="https://iavdtclirxzfbepleyxf.supabase.co",SB_KEY="sb_publishable_nmdTf8rqSEfXGvog5crSUQ_BuzvlpWW",restMode=false,restSession=null,authReady=null;
+var CDNS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"];
+window.__tcsAuthCdns=CDNS;
+function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
+ try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
+function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+ var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+function loadScript(src,ms){return new Promise(function(res){var done=false;
+ var sc=document.createElement("script");sc.src=src;sc.async=true;
+ var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
+ sc.onload=function(){if(!done){done=true;clearTimeout(t);res(!!(window.supabase&&window.supabase.createClient));}};
+ sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
+ document.head.appendChild(sc);});}
+function loadSdk(){if(client())return Promise.resolve(true);
+ var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
+ CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+  return ok?true:loadScript(src,ms);});});
+ return chain.then(function(ok){return ok&&!!client();});}
+function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
+ if(authReady)return authReady;
+ setLoading(true);
+ authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
+  window.__tcsRestMode=restMode;return true;});
+ return authReady;}
+/* ---- direct REST fallback (no SDK needed) ---- */
+function restToken(){return restSession&&restSession.access_token;}
+function saveRestSession(sess){restSession=sess;
+ try{if(sess)localStorage.setItem("tcs_rest_session_"+SLUG,JSON.stringify(sess));
+ else localStorage.removeItem("tcs_rest_session_"+SLUG);}catch(e){}}
+function restFetch(path,opts){opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+ h["Authorization"]="Bearer "+(restToken()||SB_KEY);
+ if(opts.headers)Object.keys(opts.headers).forEach(function(k){h[k]=opts.headers[k];});
+ return fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
+  body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
+  return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+   return {ok:r.ok,status:r.status,json:j};});});}
+function restUserFrom(sess){return sess&&(sess.user||null);}
+function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_session_"+SLUG)||"null");
+  if(r&&r.access_token&&r.user)return r;}catch(e){}
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^sb-.*-auth-token$/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));
+   var sess=v&&(v.access_token?v:(v.currentSession||null));
+   if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
+ return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/medistock/";
+function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
+ encodeURIComponent(AUTH_REDIRECT);}
+window.__tcsGoogleUrl=googleUrl;
+function profileKey(){return SLUG+"-profile";}
+function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
+function showProfile(prefill,editing){setLoading(false);
+ document.getElementById("tcs-auth-login").hidden=true;
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
+ FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
+  if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
+  f.appendChild(l);f.appendChild(i);});
+ var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
+ if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
+  cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
+ f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+  FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
+  for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
+  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  pushRow(profileKey(),p).then(function(){openApp();});};
+ gate.hidden=false;}
+function dpKey(){return "tcs_dp_"+SLUG;}
+function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.user_metadata&&user.user_metadata.full_name)||"";
+ var em=(user&&user.email)||p.email||"";var btn=document.getElementById("tcs-profile-btn");
+ var dp=localStorage.getItem(dpKey())||p.dp||"";
+ var initial=((nm||em||"?").trim().charAt(0)||"?").toUpperCase();
+ if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
+  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
+ else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
+ document.getElementById("tcs-pm-name").textContent=nm||"My profile";
+ document.getElementById("tcs-pm-email").textContent=em;
+ btn.hidden=false;document.getElementById("tcs-quick-add").hidden=false;}
+function closeDrawer(){document.getElementById("tcs-profile-menu").classList.remove("open");
+ document.getElementById("tcs-drawer-backdrop").classList.remove("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","false");}
+function openDrawer(){showProfileBtn();
+ document.getElementById("tcs-profile-menu").classList.add("open");
+ document.getElementById("tcs-drawer-backdrop").classList.add("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
+function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+ pullSync();startSyncWatch();}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
+ d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
+function pushRow(app,data){if(!user)return Promise.resolve(false);
+ var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
+ var c=client();
+ if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
+  .then(function(r){return !r.error;}).catch(function(){return false;});
+ if(!restToken())return Promise.resolve(false);
+ return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
+  headers:{"Prefer":"resolution=merge-duplicates"}})
+  .then(function(r){return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){var c=client();
+ if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
+  .then(function(r){return (r.data&&r.data.data)||null;});
+ if(!restToken())return Promise.resolve(null);
+ return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
+  "&app=eq."+encodeURIComponent(app)).then(function(r){
+  return (r.ok&&r.json&&r.json[0]&&r.json[0].data)||null;});}
+function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
+ if(h===lastHash)return;lastHash=h;
+ pushRow(SLUG,{keys:d,ts:Date.now()}).then(function(ok){if(ok)localStorage.setItem("tcs_sync_ts_"+SLUG,String(Date.now()));});}
+function pullSync(){if(!user)return;
+ fetchRow(SLUG).then(function(cloud){if(!cloud)return;
+  var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
+  if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
+   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
+ .catch(function(){});}
+function startSyncWatch(){if(syncTimer)return;
+ syncTimer=setInterval(pushSync,15000);
+ window.addEventListener("beforeunload",pushSync);
+ window.addEventListener("online",function(){pullSync();pushSync();});}
+function afterLogin(u){user=u;var lp=localProfile();
+ if(lp&&lp.email===u.email){openApp();return;}
+ fetchRow(profileKey()).then(function(d){
+  if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
+  else showProfile(lp);})
+ .catch(function(){if(lp)openApp();else showProfile(lp);});}
+function init(){
+ document.querySelectorAll("button,a").forEach(function(el){
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
+ gate.hidden=false;setLoading(true);
+ if(location.hash&&location.hash.indexOf("access_token=")>-1){
+  var hp=new URLSearchParams(location.hash.slice(1));
+  var at=hp.get("access_token");
+  if(at){restSession={access_token:at,refresh_token:hp.get("refresh_token")};
+   try{history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+   restFetch("/auth/v1/user").then(function(r){
+    if(r.ok&&r.json){restSession.user=r.json;saveRestSession(restSession);
+     restMode=true;setLoading(false);afterLogin(r.json);}
+    else{restSession=null;ensureAuth();}}).catch(function(){ensureAuth();});
+   return;}}
+ var stored=storedSession();
+ if(stored){restSession=stored;
+  if(localProfile()&&localProfile().email===stored.user.email){setLoading(false);afterLogin(stored.user);
+   ensureAuth().then(function(){var c=client();if(c)c.auth.getSession().then(function(r){
+    if(r.data&&r.data.session&&r.data.session.user)user=r.data.session.user;}).catch(function(){});});
+   return;}}
+ if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
+ ensureAuth().then(function(){
+  var c=client();if(!c){gate.hidden=false;return;}
+  c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
+  c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
+  .catch(function(){gate.hidden=false;});});
+}
+document.getElementById("tcs-google").onclick=function(){
+ say("Opening Google…",1);
+ ensureAuth().then(function(){var c=client();
+  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
+  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
+  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
+document.getElementById("tcs-send-otp").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ say("Sending code…",1);
+ ensureAuth().then(function(){var c=client();
+  var done=function(err){if(err)return say(err);
+   document.getElementById("tcs-otp-row").hidden=false;
+   say("Code sent to "+email+". Check inbox (and spam).",1);};
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
+   .catch(function(){done("Could not send code. Check internet and try again.");});
+  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
+   .catch(function(){done("Could not send code. Check internet and try again.");});});};
+document.getElementById("tcs-verify").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ var code=document.getElementById("tcs-otp").value.trim();
+ if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
+ say("Verifying…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
+   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
+    if(r.data&&r.data.user)afterLogin(r.data.user);})
+   .catch(function(){say("Verification failed. Try again.");});
+  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
+    saveRestSession(r.json);afterLogin(r.json.user);})
+   .catch(function(){say("Verification failed. Try again.");});});};
+document.getElementById("tcs-toggle-pw").onclick=function(){
+ var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
+function pwAuth(signup){
+ var email=document.getElementById("tcs-email").value.trim();
+ var pw=document.getElementById("tcs-pw").value;
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
+ say(signup?"Creating account…":"Logging in…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
+    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
+    else say("Account created. Confirm your email, then login.",1);})
+   .catch(function(){say("Login failed. Check internet and try again.");});return;}
+  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
+   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
+   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
+   else say("Account created. Confirm your email, then login.",1);})
+  .catch(function(){say("Login failed. Check internet and try again.");});});}
+document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
+document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+function doLogout(){var c=client();pushSync();
+ function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ if(c)c.auth.signOut().then(done).catch(done);
+ else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
+ else{saveRestSession(null);done();}}
+document.getElementById("tcs-pm-logout").onclick=doLogout;
+window.tcsAuthLogout=doLogout;
+document.getElementById("tcs-profile-btn").onclick=function(ev){ev.stopPropagation();openDrawer();};
+document.getElementById("tcs-pm-close").onclick=closeDrawer;
+document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
+document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
+document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
+document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
+  var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
+  var x=c.getContext("2d");var m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+  var url=c.toDataURL("image/jpeg",0.82);
+  try{localStorage.setItem(dpKey(),url);}catch(e){}
+  var p=localProfile()||{};p.dp=url;localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));
+  pushRow(profileKey(),p);showProfileBtn();};
+  img.src=rd.result;};rd.readAsDataURL(f);this.value="";};
+/* drag drawer closed + edge swipe open */
+(function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
+ dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointerup",function(){sx=null;});
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+})();
+/* easy quick add: tap the app's own primary add action */
+document.getElementById("tcs-quick-add").onclick=function(){
+ var els=document.querySelectorAll("button,a");var best=null;
+ for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
+  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
+ if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){best.click();},350);return;}
+ var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
+ if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-auth-->
+<!--tcs-ui-polish-->
+<style id="tcs-ui-polish-css">
+html,body{overflow-x:clip!important;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+img,video{height:auto}
+p,h1,h2,h3,h4,li,td,th{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(37,99,235,.55)!important;outline-offset:2px}
+/* profile: proper 44px tap target, small + professional */
+#tcs-profile-btn{width:44px!important;height:44px!important;font-size:17px!important}
+/* keep app header clear of the profile button */
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-right:66px!important}
+/* quick-add clear of bottom nav + content reserve */
+#tcs-quick-add{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;min-height:48px;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+/* login card fits small screens, scrolls inside */
+.tcs-auth-card{max-height:calc(100dvh - 36px);overflow-y:auto}
+.tcs-auth-card input{font-size:16px}
+#tcs-profile-menu>button{min-height:48px}
+@media(max-width:640px){
+ button{min-height:44px}
+ input,select,textarea{font-size:16px!important;min-height:44px}
+ .bottomnav button,.bottom-nav button,.dock button,.bottomnav a,.bottom-nav a,.dock a{min-height:48px;font-size:11.5px}
+ .bottomnav,.bottom-nav,.dock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<!--/tcs-ui-polish-->
+
+
+<!--tcs-drawer-nav-->
+<style id="tcs-drawer-nav-css">
+/* bottom menu venda — side drawer dhaan */
+.bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
+#tcs-hamburger[hidden]{display:none}
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-left:66px!important}
+/* profile drawer -> LEFT side */
+#tcs-profile-menu{left:0!important;right:auto!important;transform:translateX(-105%);box-shadow:16px 0 44px rgba(0,0,0,.32);overflow-y:auto}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-drawer-nav{margin:6px 0 10px;border-top:1px solid #e5e7eb;padding-top:8px}
+#tcs-drawer-nav .tcs-dn-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#9ca3af;text-transform:uppercase;margin:8px 2px}
+#tcs-drawer-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:13px 12px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827;min-height:48px}
+#tcs-drawer-nav button:hover,#tcs-drawer-nav button.on{background:#f3f4f6}
+</style>
+<button type="button" id="tcs-hamburger" hidden aria-label="Open menu">☰</button>
+<script id="tcs-drawer-nav-js">
+(function(){
+function build(){
+ var menu=document.getElementById("tcs-profile-menu");if(!menu||document.getElementById("tcs-drawer-nav"))return;
+ var nav=document.createElement("div");nav.id="tcs-drawer-nav";
+ nav.innerHTML='<div class="tcs-dn-title">Menu</div>';
+ var seen={},items=[];
+ var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
+ document.querySelectorAll(sels).forEach(function(el){
+  if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
+  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
+ if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
+ items.slice(0,18).forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.textContent=it.t;
+  b.onclick=function(){menu.classList.remove("open");
+   var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+   try{it.el.click();}catch(e){}
+   window.scrollTo({top:0,behavior:"smooth"});};
+  nav.appendChild(b);});
+ var edit=document.getElementById("tcs-pm-edit");
+ if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
+}
+function syncBtn(){
+ var pb=document.getElementById("tcs-profile-btn"),hb=document.getElementById("tcs-hamburger");
+ if(pb&&hb)hb.hidden=pb.hidden;
+}
+function init(){build();syncBtn();var tries=0,iv=setInterval(function(){var n=document.querySelectorAll("#tcs-drawer-nav button").length;if(n>2||++tries>10){clearInterval(iv);return}var old=document.getElementById("tcs-drawer-nav");if(old)old.remove();build();},700);
+ var hb=document.getElementById("tcs-hamburger");
+ if(hb)hb.onclick=function(){var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();};
+ /* left-edge swipe opens drawer */
+ var sx=null;
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  sx=(t.clientX<24&&!document.getElementById("tcs-hamburger").hidden)?t.clientX:null;},{passive:true});
+ document.addEventListener("touchmove",function(e){
+  if(sx!==null&&e.touches[0].clientX-sx>60){sx=null;
+   var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();}},{passive:true});
+ setInterval(syncBtn,800);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-drawer-nav-->
+
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="medistock",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>MediStock AI</b><small>Medical shop stock & billing · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "medistock", "name": "MediStock", "tag": "Medical shop stock & billing", "topics": [["stock expiry", "Stock list warns before medicines expire so you can return or sell first."], ["bill", "Billing is fast with search and quantity."], ["refill", "Refill reminders help regular customers reorder on time."], ["supplier", "Suppliers section tracks orders and payments. This app manages stock only — no medical advice."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
+</body></html>

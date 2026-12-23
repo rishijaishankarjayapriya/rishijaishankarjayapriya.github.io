@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReelForge — Script to Reel, Business Poster & Caption Studio | Virelion Technologies</title>
+<meta name="description" content="ReelForge by Virelion Technologies: paste your script and create a real reel video in 48 languages, plus business poster maker, captions, hashtags and 7-day content calendar for shops and creators.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--coral:#ff4d6d;--violet:#7c3aed;--amber:#ffb703;--ink:#1d1029;--mut:#6f6480;--bg:#fff7f2;--card:#fff;--line:#f0e2ea;--rad:22px}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Inter,sans-serif}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,247,242,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0}
+.logo{font-size:25px;font-weight:800;letter-spacing:-.5px}.logo span{background:linear-gradient(90deg,var(--coral),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-badge{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--coral),var(--violet));display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 10px 24px rgba(255,77,109,.35)}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:14px;color:var(--mut)}
+.nav nav a:hover{color:var(--coral)}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;background:linear-gradient(90deg,var(--coral),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(124,58,237,.28);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 15px;font-size:13px}
+.hero{padding:52px 0 30px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(560px 320px at 88% 0%,rgba(255,183,3,.35),transparent 60%),radial-gradient(640px 380px at 0% 20%,rgba(255,77,109,.22),transparent 60%),radial-gradient(520px 340px at 55% 110%,rgba(124,58,237,.18),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--violet)}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-1.5px;margin:16px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--coral),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;line-height:1.65;max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ticks{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;font-weight:700;color:#4c3a63}
+.phone{width:min(300px,86vw);margin:auto;background:#160a24;border-radius:42px;padding:12px;box-shadow:0 34px 70px rgba(29,16,41,.35);transform:rotate(3deg)}
+.phone-in{border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#ff4d6d,#7c3aed 70%);aspect-ratio:9/16;position:relative;color:#fff;padding:22px;display:flex;flex-direction:column}
+.phone-in:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,183,3,.5);right:-90px;top:-70px}
+.phone-in .tag{position:relative;background:#fff;color:#d90452;font-weight:800;border-radius:999px;padding:6px 12px;font-size:12px;width:max-content}
+.phone-in h3{position:relative;font-size:34px;line-height:1.05;margin-top:auto}
+.phone-in p{position:relative;opacity:.92;font-weight:600;margin-top:8px}
+.phone-in .price{position:relative;font-family:"Bricolage Grotesque";font-size:44px;font-weight:800;color:#ffe45e;margin-top:10px}
+section{padding:44px 0}
+.sec-head{max-width:680px;margin-bottom:24px}.sec-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1px}
+.sec-head p{color:var(--mut);line-height:1.6;margin-top:8px}
+.studio{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px;box-shadow:0 14px 36px rgba(29,16,41,.06)}
+.card h3{font-size:21px;margin-bottom:4px}.card .sub{color:var(--mut);font-size:13.5px;margin-bottom:16px;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12.5px;font-weight:800;color:#55466e;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;font:inherit;font-size:14.5px;background:#fffdfb;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,77,109,.35);border-color:var(--coral)}
+.field{margin-bottom:12px}
+.themes{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 14px}
+.theme{width:42px;height:42px;border-radius:13px;border:3px solid transparent;cursor:pointer}
+.theme.on{border-color:var(--ink);transform:scale(1.06)}
+.poster-box{position:sticky;top:86px;text-align:center}
+#poster{width:min(360px,100%);height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(29,16,41,.25);background:#eee}
+#reelCanvas{width:min(320px,100%);height:auto;border-radius:24px;box-shadow:0 24px 50px rgba(29,16,41,.35);background:#160a24}
+#rResult{width:min(320px,100%);border-radius:20px;margin-top:14px;background:#000}
+.reel-box{position:sticky;top:86px;text-align:center}
+.checkline{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px;font-weight:700;font-size:14px}
+.checkline label{display:flex;gap:7px;align-items:center;margin:0}
+.checkline input{width:auto}
+@media(max-width:900px){.reel-box{position:static}}
+.out{background:#1d1029;color:#ffeef4;border-radius:16px;padding:18px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-height:120px}
+.out b{color:#ffb703}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.day{background:linear-gradient(160deg,#fff,#fff3f6);border:1px solid var(--line);border-radius:18px;padding:16px}
+.day b{font-family:"Bricolage Grotesque";color:var(--coral)}
+.day h4{margin:6px 0;font-size:15px}.day p{color:var(--mut);font-size:13px;line-height:1.55}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.plan{border-radius:24px;padding:26px;background:#fff;border:1.5px solid var(--line)}
+.plan.hot{background:linear-gradient(160deg,#2a1145,#571c87);color:#fff;border:0;box-shadow:0 24px 50px rgba(87,28,135,.35)}
+.plan .amt{font-family:"Bricolage Grotesque";font-size:42px;font-weight:800;margin:10px 0}
+.plan ul{list-style:none;line-height:2;font-size:14px;margin:12px 0 18px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:12px}
+.plan.hot .note{color:#d9c8ff}
+footer{background:#1d1029;color:#cfc3e6;padding:36px 0 110px;margin-top:30px;font-size:14px;line-height:1.8}
+footer b{color:#fff}
+.bottom-nav{display:none}
+.modal{position:fixed;inset:0;background:rgba(20,8,32,.62);backdrop-filter:blur(6px);z-index:100;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:26px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:26px;position:relative}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.x{position:absolute;right:16px;top:14px;border:0;background:#fff1f4;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:800}
+.tabs{display:flex;background:#fff1f4;border-radius:999px;padding:4px;margin:14px 0}
+.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:999px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--coral);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.msg{font-size:13.5px;font-weight:700;margin-top:10px;line-height:1.55}.msg.ok{color:#0a7d42}.msg.err{color:#d90429}
+.qr{width:210px;height:210px;display:block;margin:14px auto;border-radius:16px;border:1px solid var(--line)}
+.amt-big{text-align:center;font-family:"Bricolage Grotesque";font-size:36px;font-weight:800;color:var(--violet)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#1d1029;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+ .nav nav{display:none}.hero .wrap{grid-template-columns:1fr}.studio{grid-template-columns:1fr}
+ .poster-box{position:static}.grid2{grid-template-columns:1fr}
+ .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(29,16,41,.94);backdrop-filter:blur(12px);border-radius:24px;padding:8px;justify-content:space-around;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+ .bottom-nav a{color:#e9defc;font-size:11px;font-weight:800;text-align:center;padding:7px 6px;border-radius:16px}
+ .bottom-nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+ .bottom-nav a:active{background:rgba(255,77,109,.35)}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+(function(){
+var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
+"Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
+"FreshVeg Salem":1,"DailyDairy Distributors":1,"Weekend Fresh Offer":1,"Udhaar Gentle Reminder":1,
+"(Sample) Anitha":1,"(Sample) Kumar":1,"Anitha (Sample)":1,"Divya (Sample)":1,"Rahul (Sample)":1,
+"Karthik (Sample)":1,"Demo Student":1};
+var IDS={"c1":1,"c2":1,"c3":1,"c4":1,"c5":1,"o1":1,"o2":1,"o3":1,"o4":1,"u1":1,"u2":1,"u3":1,"u4":1,
+"sup1":1,"sup2":1,"sup3":1,"sup4":1,"cp1":1,"cp2":1};
+var PIDS={"rice":1,"milk":1,"sugar":1,"oil":1,"dal":1,"atta":1,"egg":1,"banana":1,"tomato":1,
+"onion":1,"potato":1,"tea":1,"coffee":1,"soap":1,"biscuit":1,"salt":1};
+var TEXTRE=/Meena Akka|Rajendran Anna|Priya Madam|Kumar \(Tea Stall\)|Selvi Amma|Sri Murugan Stores|POS bill o10[12]\b|Order #o[1-4]\b/;
+function isSample(o){
+ if(!o||typeof o!=="object")return false;
+ if(o.sample===true||o.demo===true||o.isSample===true)return true;
+ if(o.name&&NAMES[o.name])return true;
+ if(o.name&&/\(sample\)|\(demo\)|^sample partner/i.test(o.name))return true;
+ if(o.id&&IDS[o.id]&&(o.customerId||o.amount!=null||o.items||o.phone||o.payable!=null||o.segment))return true;
+ if(o.customerId&&IDS[o.customerId]&&/^c[1-5]$/.test(o.customerId))return true;
+ if(o.id&&PIDS[o.id]&&o.price!=null&&o.stock!=null&&!o.own)return true;
+ if(o.pid&&PIDS[o.pid]&&o.qty!=null&&o.price!=null)return false; /* cart line kept, filtered by parent context */
+ if(o.text&&TEXTRE.test(o.text))return true;
+ return false;
+}
+function clean(v){
+ if(Array.isArray(v))return v.filter(function(x){return !isSample(x);}).map(clean);
+ if(v&&typeof v==="object"){
+  Object.keys(v).forEach(function(k){v[k]=clean(v[k]);});
+  if(v.shop&&v.shop.name==="Sri Murugan Stores")v.shop.name="My Shop";
+  if(Array.isArray(v.orders)&&Array.isArray(v.products)&&!v.orders.length&&!v.products.length){
+   if(Array.isArray(v.history))v.history=v.history.map(function(h){return{day:h.day||"",sales:0,profit:0,orders:0};});
+   if(Array.isArray(v.chat))v.chat=v.chat.filter(function(c){return !(c.text&&TEXTRE.test(c.text));});
+   if(Array.isArray(v.activity))v.activity=v.activity.filter(function(a){return !(a.text&&TEXTRE.test(a.text));});
+  }
+  if(v.mega&&typeof v.mega==="object"){
+   if(Array.isArray(v.mega.posCart))v.mega.posCart=v.mega.posCart.filter(function(i){return !PIDS[i.pid];});
+   ["suppliers","campaigns"].forEach(function(k){if(Array.isArray(v.mega[k]))v.mega[k]=v.mega[k].filter(function(x){return !isSample(x);});});
+  }
+  v.samplePurgeV2=true;
+ }
+ return v;
+}
+window.__tcsPurgeSample=clean;
+window.__tcsPurgeString=function(s){
+ if(typeof s!=="string")return s;
+ try{var v=JSON.parse(s);if(v&&typeof v==="object")return JSON.stringify(clean(v));}catch(e){}
+ return s;
+};
+try{
+ for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+  if(!k||/^sb-|^tcs_profile_|password|auth|session|token/i.test(k))continue;
+  var raw=localStorage.getItem(k);if(!raw)continue;
+  var out=window.__tcsPurgeString(raw);
+  if(out!==raw)localStorage.setItem(k,out);
+ }
+ localStorage.setItem("tcs_sample_purge_v2","1");
+}catch(e){}
+})();
+</script>
+</head>
+<body><!-- TCS-SPLASH-START --><style>
+#tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#e879f933,transparent 65%),linear-gradient(165deg,#2a0a3a,#2a0a3a 55%,#e879f955 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
+#tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
+#tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
+#tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
+#tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e879f9,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
+@keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tcsLoad{to{width:100%}}
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="ReelForge logo"><h1>ReelForge</h1><p>Script → Reel · Posters · 48 Languages</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+<header><div class="wrap nav">
+<a href="../" style="display:flex;align-items:center;gap:11px"><span class="logo-badge">🎬</span><span class="logo">Reel<span>Forge</span></span></a>
+<nav><a href="#poster-sec">Poster</a><a href="#script-sec">Script</a><a href="#reel-sec">Create Reel</a><a href="#caption-sec">Caption</a><a href="#calendar-sec">Calendar</a><a href="#pricing">Pricing</a></nav>
+
+<button class="btn small" onclick="document.getElementById('reel-sec').scrollIntoView({behavior:'smooth'})">Create reel</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<span class="pill">🎬 Script → Reel video • 48 languages • Business posters</span>
+<h1>Give your script — <em>get a ready reel!</em></h1>
+<p class="lead">Paste your script in any of 48 languages and ReelForge creates the reel video for you — animated scenes, subtitles, voice, music and your business end-card. Plus business posters, captions and a 7-day calendar. Login to start.</p>
+<div class="hero-cta"><button class="btn" onclick="document.getElementById('reel-sec').scrollIntoView({behavior:'smooth'})">🎬 Create my reel</button><button class="btn ghost" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Business poster</button></div>
+<div class="ticks"><span>✓ Login to continue</span><span>✓ Real reel video download</span><span>✓ 48 languages</span><span>✓ Business poster PNG</span><span>✓ ₹10 trial available</span></div>
+<p class="note">How it works: script → scenes → voice + music → download reel. No designer, no editor, no waiting.</p>
+</div>
+<div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Your<br>Headline</h3><p id="phoneSub">Your Business • Your place</p><div class="price" id="phonePrice">₹ —</div><p>📞 Call / WhatsApp us</p></div></div>
+</div></div>
+
+<section id="poster-sec"><div class="wrap">
+<div class="sec-head"><h2>🎨 Business Poster Studio</h2><p>Make a poster for your business — shop, hotel, salon, course, service or any business. Add your photo and logo, pick a size, download PNG for WhatsApp status, Instagram or print.</p></div>
+<div class="studio">
+<div class="card"><h3>Your business details</h3><p class="sub">Type your own business name, offer and number — poster updates live. Everything stays on your phone.</p>
+<div class="grid2">
+<div class="field"><label>Shop / Business name</label><input id="pShop" value="" placeholder="Your business name" oninput="drawPoster()"></div>
+<div class="field"><label>Category</label><select id="pCat" onchange="drawPoster()"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option><option>Restaurant</option><option>Bakery &amp; Sweets</option><option>Real Estate</option><option>Clinic</option><option>Travel</option><option>Events</option><option>Services</option></select></div>
+</div>
+<div class="field"><label>Headline (big text)</label><input id="pHead" value="" placeholder="Your big headline" oninput="drawPoster()"></div>
+<div class="grid2">
+<div class="field"><label>Offer</label><input id="pOffer" value="" placeholder="Your offer" oninput="drawPoster()"></div>
+<div class="field"><label>Price</label><input id="pPrice" value="" placeholder="₹ price" oninput="drawPoster()"></div>
+</div>
+<div class="grid2">
+<div class="field"><label>Phone / WhatsApp</label><input id="pPhone" value="" placeholder="Your WhatsApp number" oninput="drawPoster()"></div>
+<div class="field"><label>Place</label><input id="pPlace" value="" placeholder="Your place" oninput="drawPoster()"></div>
+</div>
+<div class="grid2">
+<div class="field"><label>Poster size</label><select id="pSize" onchange="drawPoster()"><option value="1350">Instagram Post 1080×1350</option><option value="1920">Story / Reel Cover 1080×1920</option><option value="1080">Square 1080×1080</option></select></div>
+<div class="field"><label>Business photo (optional)</label><input type="file" accept="image/*" onchange="posterPhotoLoad(this)"></div>
+</div>
+<div class="field"><label>Business logo (optional)</label><input type="file" accept="image/*" onchange="posterLogoLoad(this)"></div>
+<label>Colour theme</label><div class="themes" id="themes"></div>
+<div class="row"><button class="btn" onclick="downloadPoster()">⬇ Download PNG</button>
+    <button class="btn ghost" onclick="sharePoster()">📤 Share poster</button><button class="btn ghost" onclick="surprisePoster()">🎲 Surprise headline</button></div>
+</div>
+<div class="poster-box"><canvas id="poster" width="1080" height="1350"></canvas><p class="note" id="posterNote">Your business poster • 1080 × 1350, Instagram / WhatsApp ready</p></div>
+</div></div></section>
+
+<section id="script-sec" style="background:#fff"><div class="wrap">
+<div class="sec-head"><h2>🎤 Reel Script Generator</h2><p>No script? Generate one — hook, body and CTA — then send it straight into the Reel Creator below. Or paste your own script there in any language.</p></div>
+<div class="studio">
+<div class="card"><h3>Reel details</h3><p class="sub">Pick your language in the Reel Creator (48 languages). Auto-script templates cover major languages; your own script works in all 48.</p>
+<div class="field"><label>Topic / Product</label><input id="sTopic" value="" placeholder="Your product / topic"></div>
+<div class="grid2">
+<div class="field"><label>Who is it for? (Audience)</label><select id="sAud"><option>shop customers</option><option>students</option><option>families</option><option>youngsters</option><option>small business owners</option></select></div>
+<div class="field"><label>Style</label><select id="sTone"><option value="mass">Mass / Energetic 🔥</option><option value="funny">Funny 😄</option><option value="trust">Trust / Friendly 🤝</option><option value="offer">Offer Special 🏷️</option></select></div>
+</div>
+<div class="field"><label>Price / Offer (optional)</label><input id="sPrice" value="" placeholder="Your price / offer"></div>
+<button class="btn" onclick="genScript()">✨ Generate script</button>
+</div>
+<div><div class="out" id="scriptOut">Your script will appear here. Tap “Generate script” above.</div>
+<div class="row"><button class="btn small" onclick="rfUseScript()">🎬 Use this script → Create Reel</button><button class="btn ghost small" onclick="copyText('scriptOut')">📋 Copy script</button><button class="btn ghost small" onclick="shareOut('scriptOut','Reel script')">📤 Share</button><button class="btn ghost small" onclick="clearOut('scriptOut','script')">🗑 Clear</button><button class="btn ghost small" onclick="genScript()">🔄 Another version</button></div></div>
+</div></div></section>
+
+
+<section id="reel-sec"><div class="wrap">
+<div class="sec-head"><h2>🎬 Script → Reel Creator</h2><p>Give your script — ReelForge creates the reel for you. Animated scenes, big subtitles, voice, music and your business end-card. Download and post.</p></div>
+<div class="studio">
+<div class="card"><h3>Your script</h3><p class="sub">Paste your own script in any language, or generate one above. One line = one scene. English is the default language.</p>
+<div class="field"><label>Script (your words)</label><textarea id="rScript" rows="6" placeholder="Type or paste your reel script here, one line per scene…" oninput="rfDraw(0)"></textarea></div>
+<div class="grid2">
+<div class="field"><label>Language (48 languages)</label><select id="rLang" onchange="rfLangNote();rfDraw(0)"></select></div>
+<div class="field"><label>Visual</label><select id="rVisual" onchange="rfDraw(0)"><option value="auto">Auto (business type)</option><option value="🔥">🔥 Offer</option><option value="🛍️">🛍️ Shopping</option><option value="🍔">🍔 Food</option><option value="💄">💄 Beauty</option><option value="🎓">🎓 Course</option><option value="🏋️">🏋️ Gym</option><option value="📱">📱 Mobile</option><option value="✨">✨ Sparkle</option></select></div>
+</div>
+<p class="note" id="rLangNote" style="margin:0 0 12px"></p>
+<div class="grid2">
+<div class="field"><label>Business name (end card)</label><input id="rBiz" placeholder="Your business name" oninput="rfDraw(0)"></div>
+<div class="field"><label>Offer / Price (end card)</label><input id="rOffer" placeholder="Your offer • price" oninput="rfDraw(0)"></div>
+</div>
+<div class="grid2">
+<div class="field"><label>Phone / WhatsApp • Place</label><input id="rPhone" placeholder="Number • place" oninput="rfDraw(0)"></div>
+<div class="field"><label>Reel photo background (optional)</label><input type="file" accept="image/*" onchange="rfPhotoLoad(this)"></div>
+</div>
+<div class="checkline">
+<label><input type="checkbox" id="rVoice" checked> 🔊 Voice</label>
+<label><input type="checkbox" id="rMusic" checked> 🎵 Music</label>
+<label>Speed <select id="rSpeed" style="width:auto;padding:6px 8px"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></label>
+</div>
+<div class="row">
+<button class="btn ghost" id="rPlayBtn" onclick="rfPlay()">▶ Preview reel</button>
+<button class="btn ghost" id="rMicBtn" onclick="rfRecordVoice()">🎤 Record my voice</button>
+<button class="btn" id="rExportBtn" onclick="rfExport()">🎬 Create &amp; Download Reel</button>
+</div>
+<p class="note" id="rStatus">720×1280 vertical reel • Preview plays AI voice in your language. Downloaded reel has music + subtitles; record your own voice above to embed your voice inside the video (browsers cannot record AI voice).</p>
+<div class="row"><a class="btn" id="rDownload" style="display:none;text-decoration:none" href="#">⬇ Download reel</a><button class="btn ghost" id="rShare" style="display:none">📤 Share reel</button></div>
+</div>
+<div class="reel-box"><canvas id="reelCanvas" width="720" height="1280"></canvas><p class="note">Your reel preview • 9:16 vertical, Instagram / YouTube Shorts ready</p><video id="rResult" controls playsinline style="display:none"></video></div>
+</div></div></section>
+
+<section id="caption-sec"><div class="wrap">
+<div class="sec-head"><h2>✍️ Caption + Hashtags</h2><p>Struggling to write a caption after posting? One click gives you a caption, emojis and hashtags, all ready.</p></div>
+<div class="studio">
+<div class="card"><h3>Post details</h3><p class="sub">Works for Instagram, Facebook and WhatsApp status.</p>
+<div class="field"><label>What is the post about?</label><input id="cWhat" value="" placeholder="What is the post about?"></div>
+<div class="grid2">
+<div class="field"><label>Shop name</label><input id="cShop" value="" placeholder="Your shop name"></div>
+<div class="field"><label>Place</label><input id="cPlace" value="" placeholder="Your place"></div>
+</div>
+<button class="btn" onclick="genCaption()">✨ Generate caption</button>
+</div>
+<div><div class="out" id="captionOut">Your caption will appear here. Tap “Generate caption” above.</div>
+<div class="row"><button class="btn ghost small" onclick="copyText('captionOut')">📋 Copy caption</button><button class="btn ghost small" onclick="shareOut('captionOut','Caption + hashtags')">📤 Share</button><button class="btn ghost small" onclick="clearOut('captionOut','caption')">🗑 Clear</button><button class="btn ghost small" onclick="genCaption()">🔄 Another version</button></div></div>
+</div></div></section>
+
+<section id="calendar-sec" style="background:#fff"><div class="wrap">
+<div class="sec-head"><h2>📅 7-Day Content Calendar</h2><p>Confused about what to post daily? Get a 7-day plan for your business — reels, posters, stories and offers.</p></div>
+<div class="card" style="margin-bottom:18px"><div class="grid2">
+<div class="field" style="margin:0"><label>Business type</label><select id="calType"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option></select></div>
+<div class="field" style="margin:0"><label>Shop name</label><input id="calShop" value="" placeholder="Your shop name"></div>
+</div><div class="row"><button class="btn" onclick="genCalendar()">📅 Generate calendar</button><button class="btn ghost" onclick="copyCalendar()">📋 Copy plan</button><button class="btn ghost" onclick="shareCalendar()">📤 Share plan</button><button class="btn ghost" onclick="clearCalendar()">🗑 Clear</button></div></div>
+<input class="tcs-search" type="search" placeholder="🔍 Search your 7-day plan…" aria-label="Search calendar plan" oninput="var n=tcsFilter(this,'#calOut .day');document.getElementById('cal-nomatch').style.display=(this.value&&!n)?'block':'none'">
+<p id="cal-nomatch" style="display:none;color:var(--mut)">No days match your search. Generate a calendar first if the plan is empty.</p>
+<div class="cal" id="calOut"><p style="color:var(--mut)">No plan yet — choose your business type and tap “Generate calendar”.</p></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. Login to use the tools; checkout uses your account email.</p></div>
+<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Script → reel creator, 48 languages</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generator</li><li>✓ Poster PNG + reel video downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Reel creator + 48-language voice</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Everything in Popular</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
+
+
+<!-- tcs-perm-center --><style id="tcs-perm-css">
+.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
+.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
+.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
+.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
+.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
+.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
+.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
+.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="reelforge",NAME="ReelForge",PREFIXES="reelforge_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Posting-time reminders for your reels.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Shoot posters and reel covers in the app.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Record voiceovers for your reels.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Use your photos in posters.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep drafts and calendars safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer><div class="wrap">
+<b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
+<a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
+Privacy: your details stay on your device (local storage). Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
+</div></footer>
+
+<nav class="bottom-nav">
+<a href="#poster-sec"><i>🎨</i>Poster</a><a href="#script-sec"><i>🎤</i>Script</a><a href="#reel-sec"><i>🎬</i>Reel</a><a href="#caption-sec"><i>✍️</i>Caption</a><a href="#pricing"><i>💎</i>Price</a>
+</nav>
+
+
+
+<div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button>
+<h3 id="payTitle">Payment</h3><p class="note">Pay the exact amount with UPI. The paise amount is unique to your order — please do not change it.</p>
+<div class="amt-big" id="payAmt">₹299.00</div>
+<img class="qr" id="payQr" alt="UPI QR code">
+<div class="row" style="justify-content:center"><a class="btn small" id="payLink" href="#">📱 Pay in UPI app</a><button class="btn ghost small" onclick="copyUpi()">Copy UPI ID</button></div>
+<p class="note" style="text-align:center">UPI ID: <b>9047070597@fam</b> • Order: <b id="payOrder"></b></p>
+<div class="field" style="margin-top:14px"><label>Your email (access code will be sent here)</label><input id="payEmail" type="email" placeholder="you@gmail.com"></div>
+<div class="field"><label>UTR / Transaction ID (12 digits)</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR"></div>
+<button class="btn" style="width:100%" onclick="submitPay()">✅ Paid — verify</button>
+<p class="msg" id="payMsg"></p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const APP="reelforge";
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+
+/* ---------- Auth (cloud sync) ---------- */
+let authMode="login";
+function openAuth(){(($("authModal")||document.createElement("div"))||document.createElement("div")).classList.add("open")}
+function authTab(m){authMode=m;(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="login");(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="signup");(($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=m==="signup"?"block":"none";(($("authGo")||document.createElement("div"))||document.createElement("div")).textContent=m==="signup"?"Create account":"Login";(($("authMsg")||document.createElement("div"))||document.createElement("div")).textContent=""}
+function users(){try{return JSON.parse(localStorage.getItem(APP+"_users")||"{}")}catch(e){return{}}}
+function setSession(email,name){localStorage.setItem(APP+"_session",JSON.stringify({email,name}));refreshAuth()}
+function refreshAuth(){try{const s=JSON.parse(localStorage.getItem(APP+"_session")||"null");(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=s?("👋 "+(s.name||s.email).split(" ")[0]):"Login";if(s&&s.email)$("payEmail").value=s.email}catch(e){}}
+function doAuth(){
+ const email=(($("aEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("aPass")||document.createElement("div"))||document.createElement("div")).value,msg=(($("authMsg")||document.createElement("div"))||document.createElement("div"));
+ msg.className="msg err";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter a correct email address.";return}
+ if(pass.length<6){msg.textContent="Password must be at least 6 characters.";return}
+ const u=users();
+ if(authMode==="signup"){
+  const name=(($("aName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("aPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
+  if(name.length<2){msg.textContent="Please enter your name.";return}
+  if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent="Please enter a correct 10-digit mobile number.";return}
+  if(u[email]){msg.textContent="This email is already registered — please log in.";return}
+  u[email]={name,phone,pass:hash(pass)};localStorage.setItem(APP+"_users",JSON.stringify(u));
+  setSession(email,name);closeModal("authModal");toast("Account ready 🎉 Welcome "+name.split(" ")[0]+"!");
+ }else{
+  if(!u[email]||u[email].pass!==hash(pass)){msg.textContent="Email / password is incorrect. If you do not have an account, please sign up.";return}
+  setSession(email,u[email].name);closeModal("authModal");toast("Welcome back 👋");
+ }
+}
+function guestMode(){closeModal("authModal");toast("Login to continue — start creating")}
+
+/* ---------- FamPay checkout ---------- */
+let order=null;
+function openCheckout(item,rupees){
+ const paise=rupees*100+Math.floor(Math.random()*89)+11;
+ order={id:"RM"+Date.now().toString(36).toUpperCase(),item,paise};
+ const amt=(paise/100).toFixed(2);
+ $("payTitle").textContent=item;$("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;$("payMsg").textContent="";$("payUtr").value="";
+ const upi="upi://pay?pa=9047070597@fam&pn=Virelion%20Technologies&am="+amt+"&cu=INR&tn="+encodeURIComponent(order.id);
+ $("payLink").href=upi;
+ $("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data="+encodeURIComponent(upi);
+ refreshAuth();$("payModal").classList.add("open");
+}
+function copyUpi(){navigator.clipboard&&navigator.clipboard.writeText("9047070597@fam");toast("UPI ID copied 📋")}
+function submitPay(){
+ const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.trim(),msg=$("payMsg");
+ msg.className="msg err";
+ if(!order){msg.textContent="No order yet — please start from Pricing.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter the correct email for your access code.";return}
+ if(!/^\d{12}$/.test(utr)){msg.textContent="UTR must be exactly 12 digits.";return}
+ const body=["PAYVERIFY","APP: "+APP,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+ msg.className="msg ok";msg.textContent="Please wait a few minutes — we are verifying your payment ⏳ Once the exact amount + UTR match, your access code will be emailed to "+email+".";
+ setTimeout(()=>{window.location.href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)},700);
+}
+
+/* ---------- Poster studio ---------- */
+const THEMES=[["#ff4d6d","#7c3aed","#ffb703"],["#ff7b00","#d90429","#ffe45e"],["#06d6a0","#118ab2","#ffd166"],["#3a0ca3","#f72585","#4cc9f0"],["#111827","#b45309","#fbbf24"],["#ef476f","#ffd166","#06d6a0"]];
+let theme=0;
+THEMES.forEach((t,i)=>{const d=document.createElement("div");d.className="theme"+(i===0?" on":"");d.style.background="linear-gradient(135deg,"+t[0]+","+t[1]+")";d.title="Theme "+(i+1);d.onclick=()=>{theme=i;document.querySelectorAll(".theme").forEach((e,j)=>e.classList.toggle("on",j===i));drawPoster()};$("themes").appendChild(d)});
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line)ctx.fillText(line,x,yy);return yy}
+function drawPoster(){
+ const c=$("poster"),H=parseInt(($("pSize")||{}).value||"1350",10);
+ if(c.height!==H)c.height=H;
+ const x=c.getContext("2d"),t=THEMES[theme];
+ const g=x.createLinearGradient(0,0,1080,H);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);
+ x.fillStyle=g;x.fillRect(0,0,1080,H);
+ if(window.posterPhoto){const im=window.posterPhoto,sc=Math.max(1080/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(1080-dw)/2,(H-dh)/2,dw,dh);const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,"rgba(16,6,32,.42)");og.addColorStop(.55,"rgba(16,6,32,.25)");og.addColorStop(1,"rgba(16,6,32,.82)");x.fillStyle=og;x.fillRect(0,0,1080,H)}
+ x.globalAlpha=.28;x.fillStyle=t[2];x.beginPath();x.arc(950,90,330,0,7);x.fill();
+ x.globalAlpha=.18;x.fillStyle="#ffffff";x.beginPath();x.arc(60,H-110,300,0,7);x.fill();x.globalAlpha=1;
+ x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.strokeRect(42,42,996,H-84);
+ if(window.posterLogo){x.save();x.beginPath();x.arc(150,150,78,0,7);x.clip();const im=window.posterLogo,sc=Math.max(156/im.width,156/im.height);x.drawImage(im,150-im.width*sc/2,150-im.height*sc/2,im.width*sc,im.height*sc);x.restore();x.strokeStyle="#fff";x.lineWidth=6;x.beginPath();x.arc(150,150,78,0,7);x.stroke()}
+ x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=10;
+ x.font="800 44px Inter,sans-serif";
+ const offer=$("pOffer").value.trim()||"Special Offer";
+ const ow=Math.min(920,x.measureText("🔥 "+offer).width+90);
+ x.fillStyle="#ffffff";x.beginPath();x.roundRect(540-ow/2,96,ow,92,46);x.fill();
+ x.fillStyle=t[1];x.fillText("🔥 "+offer,540,158);
+ x.fillStyle="#fff";x.font="800 118px 'Bricolage Grotesque',Inter,sans-serif";
+ const headY=wrap(x,$("pHead").value.trim()||"Your Headline",540,Math.round(H*0.32),900,128);
+ x.font="700 52px Inter,sans-serif";x.globalAlpha=.95;
+ x.fillText($("pCat").value,540,headY+120);x.globalAlpha=1;
+ if(H>=1700){x.font="800 210px Inter,sans-serif";x.fillText((window.RF_EMOJI||{})[$("pCat").value]||"🎉",540,headY+400)}
+ x.font="800 150px 'Bricolage Grotesque',Inter,sans-serif";x.fillStyle=t[2];
+ x.fillText($("pPrice").value.trim()||"₹ —",540,H-430);
+ x.fillStyle="#fff";x.font="800 64px 'Bricolage Grotesque',Inter,sans-serif";
+ wrap(x,$("pShop").value.trim()||"Your Business",540,H-270,920,72);
+ x.font="700 46px Inter,sans-serif";
+ const contact=[$("pPlace").value.trim()?("📍 "+$("pPlace").value.trim()):"", $("pPhone").value.trim()?("📞 "+$("pPhone").value.trim()):""].filter(Boolean).join("   ");
+ if(contact)x.fillText(contact,540,H-140);
+ x.shadowBlur=0;
+ const pn=$("posterNote");if(pn)pn.textContent="Your business poster • 1080 × "+H+", Instagram / WhatsApp ready";
+ $("phoneHead").innerHTML=($("pHead").value.trim()||"Your Headline").replace(/\s+/g,"<br>");
+ $("phoneSub").textContent=($("pShop").value.trim()||"Your Business")+" • "+($("pPlace").value.trim()||"Your place");
+ $("phonePrice").textContent=$("pPrice").value.trim()||"₹ —";
+}
+async function sharePoster(){try{const blob=await new Promise(r=>$('poster').toBlob(r,'image/png'));const file=new File([blob],'reelforge-poster.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'ReelForge poster'});return}}catch(e){if(e&&e.name==='AbortError')return}downloadPoster();toast('Poster downloaded — share it from your gallery 📤')}
+function clearOut(id,label){const el=$(id),prev=el.textContent;if(/will appear here/.test(prev)){toast('Nothing to clear yet');return}tcsConfirmDelete(label,()=>{el.textContent='Your '+label+' will appear here. Generate it above.';tcsUndo(label[0].toUpperCase()+label.slice(1)+' cleared',()=>{el.textContent=prev})})}
+function shareOut(id,title){const t=$(id).textContent.trim();if(/will appear here/.test(t)){toast('Generate it first, then share');return}tcsShare(title,t)}
+function downloadPoster(){const a=document.createElement("a");a.download="reelforge-poster.png";a.href=$("poster").toDataURL("image/png");a.click();toast("Poster downloaded 🎨")}
+const HEADLINES=["Innaiku Special Offer!","Vera Level Taste!","Weekend Dhamaka!","Fresh & Hot Daily!","Offer Mudiyuradhukulla Vaanga!","Quality-ku Guarantee!","New Arrival Vandhuruchu!","Family Pack Super Deal!"];
+function surprisePoster(){$("pHead").value=HEADLINES[Math.floor(Math.random()*HEADLINES.length)];theme=Math.floor(Math.random()*THEMES.length);document.querySelectorAll(".theme").forEach((e,j)=>e.classList.toggle("on",j===theme));drawPoster()}
+
+/* ---------- Script / caption / calendar (smart templates) ---------- */
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function genScript(){
+ const topic=$("sTopic").value.trim()||"namma product",aud=$("sAud").value,tone=$("sTone").value,price=$("sPrice").value.trim();
+ const hooks={
+  mass:["Vaa da vaa da! "+topic+" paathiya? Vera level da! 🔥","Stop da stop! "+topic+" miss pannidaadha!","Salem fulla pesuradhu indha "+topic+" pathi dhaan da!"],
+  funny:["En pocket azhudhu, aana manasu "+topic+" kekudhu da 😂","Amma kitta poi sollitu vandhen… "+topic+"-kaga dhaan!","Diet start pannalamnu nenachen, "+topic+" paathadhum plan cancel da!"],
+  trust:["Nambikkai dhaan mukkiyam — adhanala dhaan "+topic+" quality-la compromise illa.","Romba varushama "+aud+" namburadhu enga "+topic+" dhaan.","Neenga ketta quality, nanga kudutha "+topic+"."],
+  offer:["Offer offer offer! "+topic+" ippo dhaan best price da! 🏷️","Innaiku mattum dhaan indha deal — "+topic+" seekiram vaanga!","Price paathu shock aagaadhinga da, "+topic+" ivlo kammi!"]
+ };
+ const bodies=[
+  "Paarunga da, fresh-a ready pannirukom. Quality check panni dhaan kudukurom, adhanala "+aud+" ellarum thirumba thirumba varanga.",
+  "Oru vaati try panni paarunga, apram neengale solluvinga vera level-nu. Enga regular customers ellarum idha dhaan solranga.",
+  "Vilai kammi, quality adhigam — indha combination enga mattum dhaan da kidaikum. Stock limited, seekiram vaanga."
+ ];
+ const ctas=[
+  "Comment-la 'OFFER' nu podunga, details anupurom. Follow pannunga, daily offers varum! 👇",
+  "Shop-ku direct-a vaanga illa WhatsApp pannunga. Share panna marakadhinga da! 📲",
+  "Indha reel-a save pannunga, offer mudiyuradhukulla use pannunga. Follow for daily updates! 🔔"
+ ];
+ $("scriptOut").textContent="🎬 HOOK (first 3 seconds, say it with energy to camera):\n"+pick(hooks[tone])+"\n\n🎤 BODY (show the product and speak):\n"+pick(bodies)+(price?"\nPrice: "+price+" — you will not find this rate anywhere else!":"")+"\n\n📣 CTA (at the end):\n"+pick(ctas)+"\n\n💡 Tip: vertical video, good light, energy from the first line. Keep subtitles small at the bottom.";
+}
+function genCaption(){
+ const what=$("cWhat").value.trim()||"Today special",shop=$("cShop").value.trim()||"Our Shop",place=$("cPlace").value.trim()||"Salem";
+ const lines=[
+  "🔥 "+what+" 🔥\nVaa da vaa da, "+shop+"-la innaiku vera level scene! 😍",
+  "✨ "+what+" ✨\n"+place+" makkaley, idha miss pannidaadhinga da! 🙌",
+  "😍 "+what+"\nQuality + price rendu-me super-na, adhu "+shop+" dhaan da!"
+ ];
+ const tags=["#"+place.replace(/\s+/g,""),"#"+shop.replace(/[^a-zA-Z0-9]/g,""),"#TamilBusiness","#SmallBusinessIndia","#OfferAlert","#SupportLocal","#Tanglish","#ReelsIndia","#ShopLocal","#DailyOffer"];
+ $("captionOut").textContent=pick(lines)+"\n\n📍 "+shop+", "+place+"\n📞 WhatsApp us for orders / details\n👉 Follow for daily offers!\n\n"+tags.join(" ");
+}
+const CAL={
+ "Juice & Snacks":[["Reel","Fresh juice seiyura video — fruit cut to glass"],["Poster","Today offer poster"],["Story","Poll: Mosambi vs Orange?"],["Reel","Customer reaction / taste test"],["Poster","Weekend family pack"],["Reel","Behind the scenes — fresh fruits"],["Offer","Sunday special combo announce"]],
+ "Hotel / Food":[["Reel","Sizzling dish close-up"],["Poster","Today meals offer"],["Story","Menu of the day"],["Reel","Chef special making"],["Poster","Family pack deal"],["Reel","Customer review pesuradhu"],["Offer","Weekend biryani fest"]],
+ "Salon & Beauty":[["Reel","Before → After transformation"],["Poster","Haircut offer"],["Story","Slot availability poll"],["Reel","Bridal makeup timelapse"],["Poster","Facial combo pack"],["Reel","Tips: hair care home remedy"],["Offer","Sunday grooming package"]],
+ "Fashion & Textiles":[["Reel","New collection try-on"],["Poster","Festival sale poster"],["Story","Which colour? poll"],["Reel","Saree draping style"],["Poster","Combo offer"],["Reel","Customer happy moment"],["Offer","Clearance sale announce"]],
+ "Mobile & Electronics":[["Reel","New phone unboxing"],["Poster","EMI offer poster"],["Story","Price guess poll"],["Reel","Top 3 features explain"],["Poster","Exchange bonus"],["Reel","Service / repair trust video"],["Offer","Weekend gadget deal"]],
+ "Gym & Fitness":[["Reel","Morning workout energy"],["Poster","Admission offer"],["Story","Protein tip of the day"],["Reel","Member transformation"],["Poster","Personal training pack"],["Reel","Form correction tips"],["Offer","Free trial Sunday"]],
+ "Tuition & Courses":[["Reel","1-minute concept explain"],["Poster","New batch admission"],["Story","Quiz question poll"],["Reel","Student success pesuradhu"],["Poster","Free demo class"],["Reel","Exam tips series"],["Offer","Weekend workshop announce"]],
+ "General Store":[["Reel","Fresh stock vandhuruchu"],["Poster","Monthly offer list"],["Story","Today price update"],["Reel","Home delivery scene"],["Poster","Combo pack deal"],["Reel","Customer nambikkai video"],["Offer","Sunday mega offer"]]
+};
+let calText="";
+function genCalendar(){
+ const type=$("calType").value,shop=$("calShop").value.trim()||"Our Shop",days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ calText="📅 "+shop+" — 7-Day Content Calendar\n";
+ $("calOut").innerHTML=CAL[type].map((d,i)=>{calText+=days[i]+": ["+d[0]+"] "+d[1]+"\n";return '<div class="day"><b>'+days[i]+'</b><h4>'+d[0]+'</h4><p>'+d[1]+'</p></div>'}).join("");
+ toast("7-day calendar ready 📅");
+}
+function shareCalendar(){if(!calText){toast('Generate your calendar first, then share');return}tcsShare('7-Day Content Calendar',calText)}
+function clearCalendar(){if(!calText){toast('Nothing to clear yet');return}const prevHtml=$('calOut').innerHTML,prevText=calText;tcsConfirmDelete('your 7-day plan',()=>{calText='';$('calOut').innerHTML='<p style="color:var(--mut)">No plan yet — choose your business type and tap “Generate calendar”.</p>';tcsUndo('Plan cleared',()=>{calText=prevText;$('calOut').innerHTML=prevHtml})})}
+function copyCalendar(){if(!calText)genCalendar();navigator.clipboard&&navigator.clipboard.writeText(calText);toast("Calendar copied 📋")}
+function copyText(id){var t=$(id).textContent.trim();if(/will appear here/.test(t)){toast("Generate it first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Copied 📋")}
+
+refreshAuth();drawPoster();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
+</script>
+<script id="reelforge-reel-js">
+/* ---------- ReelForge: Script -> Reel Creator + 48 languages + business poster photo/logo ---------- */
+const RF_LANGS=[['en-IN','English'],['hi-IN','Hindi'],['ta-IN','Tamil'],['te-IN','Telugu'],['kn-IN','Kannada'],['ml-IN','Malayalam'],['mr-IN','Marathi'],['bn-IN','Bengali'],['gu-IN','Gujarati'],['pa-IN','Punjabi'],['or-IN','Odia'],['as-IN','Assamese'],['ur-IN','Urdu'],['es-ES','Spanish'],['fr-FR','French'],['de-DE','German'],['pt-PT','Portuguese'],['ru-RU','Russian'],['ja-JP','Japanese'],['ko-KR','Korean'],['zh-CN','Chinese'],['ar-SA','Arabic'],['id-ID','Indonesian'],['ms-MY','Malay'],['th-TH','Thai'],['vi-VN','Vietnamese'],['tr-TR','Turkish'],['it-IT','Italian'],['nl-NL','Dutch'],['pl-PL','Polish'],['uk-UA','Ukrainian'],['fa-IR','Persian'],['sw-KE','Swahili'],['fil-PH','Filipino'],['si-LK','Sinhala'],['ne-NP','Nepali'],['my-MM','Burmese'],['km-KH','Khmer'],['lo-LA','Lao'],['he-IL','Hebrew'],['el-GR','Greek'],['cs-CZ','Czech'],['ro-RO','Romanian'],['hu-HU','Hungarian'],['sv-SE','Swedish'],['nb-NO','Norwegian'],['da-DK','Danish'],['fi-FI','Finnish']];
+const RF_EMOJI={'Juice & Snacks':'🥤','Hotel / Food':'🍽️','Restaurant':'🍔','Bakery & Sweets':'🧁','Salon & Beauty':'💄','Fashion & Textiles':'👗','Mobile & Electronics':'📱','Gym & Fitness':'🏋️','Tuition & Courses':'🎓','General Store':'🛍️','Real Estate':'🏠','Clinic':'🩺','Travel':'✈️','Events':'🎉','Services':'🛠️'};
+/* Auto-script templates: major languages. Any of the 48 can be used by pasting your own script — voice + subtitles follow the selected language. */
+const RF_TPL={
+en:{h:t=>'Stop scrolling! Look at this '+t+'!',b:(t,p)=>'Fresh quality, honest price and made for you.'+(p?' Now only '+p+'.':''),c:'Comment OFFER, visit us today and follow for daily updates!'},
+ta:{h:t=>'Vaa da vaa da! Indha '+t+' paathiya? Vera level da!',b:(t,p)=>'Fresh quality, nalla price, unga kaga dhaan ready pannirukom.'+(p?' Ippo '+p+' mattum dhaan.':''),c:'Comment la OFFER podunga, innaike vaanga, follow pannunga!'},
+hi:{h:t=>'Ruko! Yeh '+t+' dekho, kamaal hai!',b:(t,p)=>'Fresh quality aur sahi daam, sirf aapke liye.'+(p?' Ab sirf '+p+'.':''),c:'Comment mein OFFER likho, aaj hi aao aur follow karo!'},
+te:{h:t=>'Aagandi! Ee '+t+' choodandi, super undi!',b:(t,p)=>'Fresh quality, manchi price, mee kosame.'+(p?' Ippudu kevalam '+p+'.':''),c:'Comment lo OFFER pettandi, ivvale randi, follow cheyandi!'},
+kn:{h:t=>'Nilli! Ee '+t+' nodi, super ide!',b:(t,p)=>'Fresh quality, olle bele, nimagagi.'+(p?' Eega kevala '+p+'.':''),c:'Comment nalli OFFER haaki, ivatte banni, follow maadi!'},
+ml:{h:t=>'Nillu! Ee '+t+' kando, super aanu!',b:(t,p)=>'Fresh quality, nalla vila, ningalkku vendi.'+(p?' Ippo '+p+' mathram.':''),c:'Comment il OFFER idu, innu thanne vaa, follow cheyyu!'},
+mr:{h:t=>'Thamba! He '+t+' bagha, ekdam bhari!',b:(t,p)=>'Fresh quality ani yogya kimmat, tumchyasathi.'+(p?' Aata fakt '+p+'.':''),c:'Comment madhe OFFER liha, aajach ya ani follow kara!'},
+bn:{h:t=>'Darao! Ei '+t+' dekho, darun!',b:(t,p)=>'Fresh quality ar sothik daam, shudhu tomar jonno.'+(p?' Ekhon matro '+p+'.':''),c:'Comment e OFFER lekho, aajkei eso ar follow koro!'},
+gu:{h:t=>'Ubha raho! Aa '+t+' juo, jordar chhe!',b:(t,p)=>'Fresh quality ane sachi keemat, tamara mate j.'+(p?' Have fakt '+p+'.':''),c:'Comment ma OFFER lakho, aaje j aavo ane follow karo!'},
+pa:{h:t=>'Ruko! Eh '+t+' vekho, kamaal hai!',b:(t,p)=>'Fresh quality te sahi keemat, sirf tuhade layi.'+(p?' Hun sirf '+p+'.':''),c:'Comment vich OFFER likho, ajj hi aao te follow karo!'},
+ur:{h:t=>'Ruko! Yeh '+t+' dekho, zabardast hai!',b:(t,p)=>'Fresh quality aur sahi qeemat, sirf aap ke liye.'+(p?' Ab sirf '+p+'.':''),c:'Comment mein OFFER likho, aaj hi aao aur follow karo!'},
+es:{h:t=>'¡Espera! ¡Mira esto: '+t+'!',b:(t,p)=>'Calidad fresca y precio honesto, hecho para ti.'+(p?' Ahora solo '+p+'.':''),c:'Comenta OFERTA, visítanos hoy y síguenos.'},
+fr:{h:t=>'Attends ! Regarde ça : '+t+' !',b:(t,p)=>'Qualité fraîche et prix honnête, fait pour vous.'+(p?' Maintenant '+p+' seulement.':''),c:'Commente OFFRE, viens aujourd’hui et suis-nous !'},
+de:{h:t=>'Stopp! Schau dir das an: '+t+'!',b:(t,p)=>'Frische Qualität und ehrlicher Preis, für dich gemacht.'+(p?' Jetzt nur '+p+'.':''),c:'Kommentiere ANGEBOT, komm heute vorbei und folge uns!'},
+pt:{h:t=>'Espera! Olha isto: '+t+'!',b:(t,p)=>'Qualidade fresca e preço justo, feito para você.'+(p?' Agora só '+p+'.':''),c:'Comenta OFERTA, visita-nos hoje e segue-nos.'},
+it:{h:t=>'Aspetta! Guarda questo: '+t+'!',b:(t,p)=>'Qualità fresca e prezzo onesto, fatto per te.'+(p?' Ora solo '+p+'.':''),c:'Commenta OFFERTA, vieni oggi e seguici!'},
+ru:{h:t=>'Stop! Posmotri na eto: '+t+'!',b:(t,p)=>'Svezhee kachestvo i chestnaya tsena, sdelano dlya vas.'+(p?' Seychas tolko '+p+'.':''),c:'Napishi v kommentariyakh PREDLOZHENIE, prikhodi segodnya i podpishis!'},
+ar:{h:t=>'Intazir! Unzur ila hatha: '+t+'!',b:(t,p)=>'Jawda tazija wa siar adil, masnoo lak.'+(p?' Alaan faqat '+p+'.':''),c:'Iktub ARD fi altaliqat, zuruna alyawm wa tabiuna!'},
+id:{h:t=>'Tunggu! Lihat ini: '+t+'!',b:(t,p)=>'Kualitas segar dan harga jujur, dibuat untukmu.'+(p?' Sekarang hanya '+p+'.':''),c:'Komentar PROMO, datang hari ini dan ikuti kami!'},
+ms:{h:t=>'Tunggu! Tengok ini: '+t+'!',b:(t,p)=>'Kualiti segar dan harga jujur, dibuat untuk anda.'+(p?' Sekarang hanya '+p+'.':''),c:'Komen PROMO, datang hari ini dan ikuti kami!'},
+th:{h:t=>'Yut kon! Du ni: '+t+'!',b:(t,p)=>'Khunaphap sot lae rakha thi pen tham, tham phuea khun.'+(p?' Ton ni phiang '+p+'.':''),c:'Khian kham wa PROMO, ma wan ni lae tit tam rao!'},
+vi:{h:t=>'Khoan! Xem nay: '+t+'!',b:(t,p)=>'Chat luong tuoi va gia trung thuc, lam cho ban.'+(p?' Bay gio chi '+p+'.':''),c:'Binh luan UU DAI, den ngay hom nay va theo doi chung toi!'},
+tr:{h:t=>'Dur! Buna bak: '+t+'!',b:(t,p)=>'Taze kalite ve durust fiyat, senin icin yapildi.'+(p?' Simdi sadece '+p+'.':''),c:'Yoruma TEKLIF yaz, bugun gel ve bizi takip et!'},
+ja:{h:t=>'Matte! Kore wo mite: '+t+'!',b:(t,p)=>'Shinsen na hinshitsu to tekisei na kakaku, anata no tame ni.'+(p?' Ima dake '+p+'.':''),c:'Komento ni OFFER to kaite, kyo kite, foro shite ne!'},
+ko:{h:t=>'Jamkkan! Igeol bwayo: '+t+'!',b:(t,p)=>'Sinseonhan pumjil gwa jeongjikhan gagyeok, dangshineul wihae.'+(p?' Jigeum '+p+' ppun.':''),c:'Daetgeure OFFER rago sseugo, oneul waseo palroweo haseyo!'},
+zh:{h:t=>'Deng yi xia! Kan zhe ge: '+t+'!',b:(t,p)=>'Xin xian pin zhi, gong dao jia ge, wei ni er zuo.'+(p?' Xian zai zhi yao '+p+'.':''),c:'Ping lun YOUHUI, jin tian jiu lai, guan zhu wo men!'}
+};
+function rfLang(){const s=$('rLang');return s?s.value:'en-IN'}
+function rfLangName(){const f=RF_LANGS.find(l=>l[0]===rfLang());return f?f[1]:'English'}
+function rfFillLangs(){const s=$('rLang');if(!s||s.options.length)return;RF_LANGS.forEach(l=>{const o=document.createElement('option');o.value=l[0];o.textContent=l[1]+' ('+l[0]+')';s.appendChild(o)});s.value=localStorage.getItem('reelforge_lang')||'en-IN';rfLangNote()}
+function rfLangNote(){const n=$('rLangNote');if(!n)return;const code=rfLang().split('-')[0];const hasTpl=!!RF_TPL[code];n.textContent=rfLangName()+' selected • 48 languages • '+(hasTpl?'auto-script + voice in this language.':'paste/type your script in this language — voice + subtitles will use it (device voice).');localStorage.setItem('reelforge_lang',rfLang())}
+/* Language-aware script generator (overrides template-only version) */
+function genScript(){
+ const topic=($('sTopic').value.trim()||'our special product'),price=$('sPrice').value.trim();
+ const code=rfLang().split('-')[0],tpl=RF_TPL[code]||RF_TPL.en;
+ const hook=tpl.h(topic),body=tpl.b(topic,price),cta=tpl.c;
+ $('scriptOut').textContent='🎬 HOOK:\n'+hook+'\n\n🎤 BODY:\n'+body+'\n\n📣 CTA:\n'+cta+'\n\n🌐 Language: '+rfLangName()+' • Then tap “Use this script → Create Reel” below.';
+ const rs=$('rScript');if(rs&&!rs.value.trim())rs.value=hook+'\n'+body+'\n'+cta;
+ rfDraw(0);
+}
+function rfUseScript(){
+ let t=$('scriptOut').textContent||'';
+ t=t.replace(/🎬 HOOK:?/g,'').replace(/🎤 BODY:?/g,'').replace(/📣 CTA:?/g,'').replace(/🌐 Language:.*$/m,'').trim();
+ if(!t||/will appear here/.test(t)){genScript();t=$('rScript').value}
+ $('rScript').value=t;rfSyncBiz();rfDraw(0);
+ var _rs=document.getElementById('reel-sec');if(_rs&&_rs.scrollIntoView)_rs.scrollIntoView({behavior:'smooth'});
+ toast('Script loaded — now create your reel 🎬');
+}
+function rfSyncBiz(){
+ if($('rBiz')&&!$('rBiz').value.trim())$('rBiz').value=$('pShop').value.trim();
+ if($('rOffer')&&!$('rOffer').value.trim())$('rOffer').value=[$('pOffer').value.trim(),$('pPrice').value.trim()].filter(Boolean).join(' • ');
+ if($('rPhone')&&!$('rPhone').value.trim())$('rPhone').value=[$('pPhone').value.trim(),$('pPlace').value.trim()].filter(Boolean).join(' • ');
+}
+function rfScenes(){
+ let raw=($('rScript').value||'').replace(/🎬|🎤|📣/g,'').replace(/^\s*(HOOK|BODY|CTA)\s*:?\s*/gim,'').trim();
+ if(!raw)return[];
+ let parts=[];
+ raw.split(/\n+/).forEach(line=>{line.split(/(?<=[.!?।])\s+/).forEach(s=>{s=s.trim();if(s)parts.push(s)})});
+ let scenes=[];
+ parts.forEach(p=>{const w=p.split(/\s+/);if(w.length<=13)scenes.push(p);else for(let i=0;i<w.length;i+=11)scenes.push(w.slice(i,i+11).join(' '))});
+ return scenes.slice(0,14);
+}
+function rfDur(scene){const w=scene.split(/\s+/).length;return Math.min(5.5,Math.max(2.2,0.8+w*0.42))}
+function rfTotal(scenes){return scenes.reduce((a,s)=>a+rfDur(s),0)+2.6}
+let rfPhoto=null,rfAnim=null,rfStart=0,rfPlaying=false,rfExporting=false,rfRecorder=null,rfChunks=[],rfAudioCtx=null,rfMusicTimer=null,rfVoiceBlob=null,rfVoiceUrl='',rfVoiceEl=null,rfMicRec=null,rfMicChunks=[],rfStreamDest=null,rfVoiceSrc=null;
+function rfPhotoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{rfPhoto=img;rfDraw(0);toast('Photo added to reel 📸')};img.src=URL.createObjectURL(f)}
+function rfWrapWords(x,text,maxW){const words=text.split(/\s+/),lines=[];let line=[];words.forEach(w=>{const t=line.concat(w).join(' ');if(x.measureText(t).width>maxW&&line.length){lines.push(line);line=[w]}else line.push(w)});if(line.length)lines.push(line);return lines}
+function rfDraw(t){
+ const c=$('reelCanvas');if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,th=THEMES[theme];
+ const scenes=rfScenes();const total=scenes.length?rfTotal(scenes):8;
+ let elapsed=Math.min(t,total);
+ /* background */
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(rfPhoto){const zoom=1.08+0.10*Math.min(1,elapsed/total);const scale=Math.max(W/rfPhoto.width,H/rfPhoto.height)*zoom;const dw=rfPhoto.width*scale,dh=rfPhoto.height*scale;const dx=(W-dw)/2+Math.sin(elapsed*0.35)*14,dy=(H-dh)/2;x.drawImage(rfPhoto,dx,dy,dw,dh);const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,'rgba(10,4,24,.45)');og.addColorStop(.55,'rgba(10,4,24,.28)');og.addColorStop(1,'rgba(10,4,24,.78)');x.fillStyle=og;x.fillRect(0,0,W,H)}
+ /* moving glow shapes */
+ x.globalAlpha=.30;x.fillStyle=th[2];x.beginPath();x.arc(W-70+Math.sin(elapsed*1.4)*26,150+Math.cos(elapsed*1.1)*22,190,0,7);x.fill();
+ x.globalAlpha=.18;x.fillStyle='#fff';x.beginPath();x.arc(30, H-260+Math.sin(elapsed)*30,170,0,7);x.fill();x.globalAlpha=1;
+ /* progress */
+ x.fillStyle='rgba(255,255,255,.35)';x.fillRect(28,26,W-56,7);x.fillStyle='#fff';x.fillRect(28,26,(W-56)*Math.min(1,elapsed/total),7);
+ /* business top */
+ const biz=($('rBiz').value.trim()||$('pShop').value.trim()||'Your Business');
+ x.textAlign='center';x.fillStyle='#fff';x.font='800 34px Inter,sans-serif';
+ x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;x.fillText(biz,W/2,92);x.shadowBlur=0;
+ x.font='700 22px Inter,sans-serif';x.globalAlpha=.92;x.fillText(rfLangName()+' • ReelForge',W/2,126);x.globalAlpha=1;
+ if(!scenes.length){
+  x.font='800 120px Inter,sans-serif';x.fillText('🎬',W/2,H/2-90);
+  x.fillStyle='#fff';x.font='800 46px "Bricolage Grotesque",Inter,sans-serif';
+  rfWrapWords(x,'Paste your script, then create your reel',W-140).forEach((ln,i)=>x.fillText(ln.join(' '),W/2,H/2+10+i*58));
+  x.font='600 27px Inter,sans-serif';x.globalAlpha=.9;x.fillText('48 languages • voice • music • download',W/2,H/2+170);x.globalAlpha=1;return;
+ }
+ /* find scene */
+ let acc=0,idx=scenes.length,local=0,dur=2.6;
+ for(let i=0;i<scenes.length;i++){const d=rfDur(scenes[i]);if(elapsed<acc+d){idx=i;local=elapsed-acc;dur=d;break}acc+=d}
+ if(idx>=scenes.length){ /* end card = business poster */
+  const pop=1+0.05*Math.sin(Math.min(1,(elapsed-acc)/0.5)*Math.PI);
+  x.save();x.translate(W/2,H/2-70);x.scale(pop,pop);x.translate(-W/2,-(H/2-70));
+  x.font='800 130px Inter,sans-serif';x.fillText(RF_EMOJI[$('pCat').value]||'🎉',W/2,H/2-210);
+  x.fillStyle='#fff';x.font='800 62px "Bricolage Grotesque",Inter,sans-serif';
+  let y=H/2-110;rfWrapWords(x,biz,W-120).slice(0,2).forEach(ln=>{x.fillText(ln.join(' '),W/2,y);y+=72});
+  const offer=$('rOffer').value.trim();if(offer){x.fillStyle=th[2];x.font='800 52px "Bricolage Grotesque",Inter,sans-serif';rfWrapWords(x,offer,W-120).slice(0,2).forEach(ln=>{x.fillText(ln.join(' '),W/2,y+26);y+=62})}
+  const phone=$('rPhone').value.trim();if(phone){x.fillStyle='#fff';x.font='700 36px Inter,sans-serif';x.fillText('📞 '+phone,W/2,y+70)}
+  x.restore();
+  x.fillStyle='rgba(255,255,255,.92)';x.font='700 25px Inter,sans-serif';x.fillText('Follow for daily offers 👇',W/2,H-92);
+  return;
+ }
+ const scene=scenes[idx],prog=Math.min(1,local/dur);
+ const emojiSel=$('rVisual')?$('rVisual').value:'auto';
+ const emoji=emojiSel==='auto'?(RF_EMOJI[$('pCat').value]||'🔥'):emojiSel;
+ const bounce=Math.abs(Math.sin(elapsed*3.2))*22,scaleIn=0.85+0.15*Math.min(1,local/0.35);
+ x.save();x.translate(W/2,330-bounce);x.scale(scaleIn,scaleIn);x.font='800 170px Inter,sans-serif';x.fillText(emoji,0,60);x.restore();
+ /* karaoke big text */
+ x.font='800 57px "Bricolage Grotesque",Inter,sans-serif';
+ const lines=rfWrapWords(x,scene,W-110).slice(0,5);
+ const totalWords=scene.split(/\s+/).length,active=Math.floor(prog*totalWords);
+ let wi=0;let y=H/2+40-(lines.length-1)*36;
+ x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=14;
+ lines.forEach(ln=>{const widths=ln.map(w=>x.measureText(w).width);const lineW=widths.reduce((a,b)=>a+b,0)+(ln.length-1)*16;let cx=W/2-lineW/2;x.textAlign='left';
+  ln.forEach((w,j)=>{x.fillStyle=(wi<=active)?'#ffe45e':'#ffffff';x.fillText(w,cx,y);cx+=widths[j]+16;wi++});y+=74});
+ x.shadowBlur=0;x.textAlign='center';
+ /* small subtitle bottom (does not cover face/centre) */
+ x.font='600 27px Inter,sans-serif';const sub=rfWrapWords(x,scene,W-130).slice(0,2);
+ x.fillStyle='rgba(0,0,0,.55)';const sh=sub.length*38+26;x.beginPath();x.roundRect(42,H-150-sh+38,W-84,sh,18);x.fill();
+ x.fillStyle='#fff';sub.forEach((ln,i)=>x.fillText(ln.join(' '),W/2,H-118+i*38));
+ x.font='700 22px Inter,sans-serif';x.globalAlpha=.9;x.fillText((idx+1)+' / '+scenes.length,W/2,H-52);x.globalAlpha=1;
+}
+function rfSpeak(scenes){
+ if(!$('rVoice').checked||!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ const voices=speechSynthesis.getVoices()||[];const lang=rfLang();
+ const v=voices.find(v=>v.lang&&v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase()));
+ scenes.forEach(s=>{const u=new SpeechSynthesisUtterance(s);u.lang=lang;if(v)u.voice=v;u.rate=parseFloat($('rSpeed').value||'1');u.pitch=1.02;speechSynthesis.speak(u)});
+}
+function rfMusicStart(dest){
+ if(!$('rMusic').checked)return null;
+ try{
+  rfAudioCtx=rfAudioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const ctx=rfAudioCtx;if(ctx.state==='suspended')ctx.resume();
+  const master=ctx.createGain();master.gain.value=0.16;master.connect(ctx.destination);if(dest)master.connect(dest);
+  let step=0;const notes=[220,220,261.63,329.63,220,220,392,329.63];
+  const tick=()=>{const t0=ctx.currentTime+0.02;
+   /* kick */
+   const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(48,t0+0.14);og.gain.setValueAtTime(step%2?0.35:0.8,t0);og.gain.exponentialRampToValueAtTime(0.001,t0+0.16);o.connect(og);og.connect(master);o.start(t0);o.stop(t0+0.18);
+   /* bass note */
+   if(step%2===0){const b=ctx.createOscillator(),bg=ctx.createGain();b.type='triangle';b.frequency.value=notes[(step/2)%notes.length]/2;bg.gain.setValueAtTime(0.5,t0);bg.gain.exponentialRampToValueAtTime(0.001,t0+0.24);b.connect(bg);bg.connect(master);b.start(t0);b.stop(t0+0.26)}
+   /* hat */
+   const len=ctx.sampleRate*0.04,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+   const src=ctx.createBufferSource();src.buffer=buf;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=6500;const hg=ctx.createGain();hg.gain.value=step%2?0.22:0.08;src.connect(hp);hp.connect(hg);hg.connect(master);src.start(t0);
+   step++};
+  tick();rfMusicTimer=setInterval(tick,268); /* ~112 BPM eighth notes */
+  return master;
+ }catch(e){return null}
+}
+function rfMusicStop(){if(rfMusicTimer){clearInterval(rfMusicTimer);rfMusicTimer=null}}
+function rfStopAll(){rfPlaying=false;if(rfAnim)cancelAnimationFrame(rfAnim);rfAnim=null;rfMusicStop();if('speechSynthesis' in window)speechSynthesis.cancel();if(rfVoiceEl){rfVoiceEl.pause()}const b=$('rPlayBtn');if(b)b.textContent='▶ Preview reel'}
+function rfPlay(){
+ if(rfPlaying){rfStopAll();rfDraw(0);return}
+ const scenes=rfScenes();if(!scenes.length){toast('Paste or generate a script first ✍️');$('rScript').focus();return}
+ rfSyncBiz();rfPlaying=true;$('rPlayBtn').textContent='⏹ Stop preview';
+ if(rfVoiceUrl){rfVoiceEl=rfVoiceEl||new Audio();rfVoiceEl.src=rfVoiceUrl;rfVoiceEl.currentTime=0;rfVoiceEl.play().catch(()=>{})}
+ else rfSpeak(scenes);
+ rfMusicStart(null);
+ const total=rfTotal(scenes);rfStart=performance.now();
+ const loop=now=>{if(!rfPlaying)return;const t=(now-rfStart)/1000;rfDraw(t);$('rStatus').textContent='▶ Preview '+Math.min(total,t).toFixed(1)+'s / '+total.toFixed(1)+'s • '+scenes.length+' scenes • '+rfLangName();if(t<total)rfAnim=requestAnimationFrame(loop);else{rfStopAll();rfDraw(total);$('rStatus').textContent='✅ Preview done — tap Create & Download Reel'}};
+ rfAnim=requestAnimationFrame(loop);
+}
+async function rfRecordVoice(){
+ const btn=$('rMicBtn');
+ if(rfMicRec&&rfMicRec.state==='recording'){rfMicRec.stop();return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  rfMicChunks=[];rfMicRec=new MediaRecorder(stream);
+  rfMicRec.ondataavailable=e=>{if(e.data.size)rfMicChunks.push(e.data)};
+  rfMicRec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());rfVoiceBlob=new Blob(rfMicChunks,{type:rfMicRec.mimeType||'audio/webm'});if(rfVoiceUrl)URL.revokeObjectURL(rfVoiceUrl);rfVoiceUrl=URL.createObjectURL(rfVoiceBlob);btn.textContent='🎤 Record my voice again';$('rStatus').textContent='🎤 Your voice recorded — it will be inside the downloaded reel ✅';toast('Voice recorded 🎤')};
+  rfMicRec.start();btn.textContent='⏹ Stop recording';$('rStatus').textContent='🔴 Recording… read your script now, then tap Stop';
+ }catch(e){toast('Microphone permission needed for your voice 🎤')}
+}
+function rfMime(){const list=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];for(const m of list){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ''}
+async function rfExport(){
+ if(rfExporting)return;
+ const scenes=rfScenes();if(!scenes.length){toast('Paste or generate a script first ✍️');$('rScript').focus();return}
+ const c=$('reelCanvas');if(!c.captureStream||!window.MediaRecorder){toast('Video export not supported in this browser — try Chrome');return}
+ rfStopAll();rfSyncBiz();rfExporting=true;
+ const btn=$('rExportBtn');btn.disabled=true;btn.textContent='⏳ Creating reel…';
+ const total=rfTotal(scenes);
+ try{
+  rfAudioCtx=rfAudioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(rfAudioCtx.state==='suspended')await rfAudioCtx.resume();
+  rfStreamDest=rfAudioCtx.createMediaStreamDestination();
+  const tracks=[...c.captureStream(30).getVideoTracks(),...rfStreamDest.stream.getAudioTracks()];
+  const stream=new MediaStream(tracks);const mime=rfMime();
+  rfChunks=[];rfRecorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:128000}:{videoBitsPerSecond:6000000});
+  rfRecorder.ondataavailable=e=>{if(e.data.size)rfChunks.push(e.data)};
+  const done=new Promise(res=>rfRecorder.onstop=res);
+  rfRecorder.start(250);
+  rfMusicStart(rfStreamDest);
+  if(rfVoiceUrl){rfVoiceEl=rfVoiceEl||new Audio();rfVoiceEl.src=rfVoiceUrl;rfVoiceEl.crossOrigin='anonymous';
+    try{if(!rfVoiceSrc){rfVoiceSrc=rfAudioCtx.createMediaElementSource(rfVoiceEl);rfVoiceSrc.connect(rfAudioCtx.destination)}rfVoiceSrc.connect(rfStreamDest)}catch(e){}
+    rfVoiceEl.currentTime=0;await rfVoiceEl.play().catch(()=>{})}
+  const t0=performance.now();
+  await new Promise(res=>{const loop=now=>{const t=(now-t0)/1000;rfDraw(t);const pct=Math.min(100,Math.round(t/total*100));btn.textContent='⏳ Creating reel… '+pct+'%';$('rStatus').textContent='🎬 Rendering '+pct+'% • '+total.toFixed(1)+'s • 720×1280 • '+rfLangName()+(rfVoiceUrl?' • your voice inside':' • music + subtitles inside');if(t<total)requestAnimationFrame(loop);else res()};requestAnimationFrame(loop)});
+  rfMusicStop();if(rfVoiceEl)rfVoiceEl.pause();
+  rfRecorder.stop();await done;
+  const type=(rfRecorder.mimeType||mime||'video/webm').split(';')[0];
+  const blob=new Blob(rfChunks,{type});const ext=type.includes('mp4')?'mp4':'webm';
+  const url=URL.createObjectURL(blob);
+  const v=$('rResult');v.src=url;v.style.display='block';
+  const dl=$('rDownload');dl.href=url;dl.download='reelforge-reel.'+ext;dl.style.display='inline-block';dl.textContent='⬇ Download reel ('+ext.toUpperCase()+', '+(blob.size/1048576).toFixed(1)+' MB)';
+  const sh=$('rShare');sh.style.display='inline-block';sh.onclick=async()=>{try{const file=new File([blob],'reelforge-reel.'+ext,{type});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'My ReelForge reel'});else{dl.click();toast('Reel downloaded — share from gallery 📤')}}catch(e){if(!e||e.name!=='AbortError')dl.click()}};
+  $('rStatus').textContent='✅ Reel ready! '+total.toFixed(1)+'s • '+scenes.length+' scenes • '+rfLangName()+(rfVoiceUrl?' • your voice + music inside':' • music + subtitles inside (browser cannot record AI voice — record your voice to embed it)');
+  toast('Reel ready 🎬 Download it now');
+ }catch(e){$('rStatus').textContent='⚠️ Reel creation failed in this browser. Try Chrome, or shorten the script.';rfMusicStop()}
+ rfExporting=false;btn.disabled=false;btn.textContent='🎬 Create & Download Reel';
+}
+/* poster photo/logo */
+window.posterPhoto=null;window.posterLogo=null;
+function posterPhotoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{window.posterPhoto=img;drawPoster();toast('Business photo added to poster 📸')};img.src=URL.createObjectURL(f)}
+function posterLogoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{window.posterLogo=img;drawPoster();toast('Logo added to poster 🏷️')};img.src=URL.createObjectURL(f)}
+document.addEventListener('DOMContentLoaded',()=>{rfFillLangs();rfSyncBiz();rfDraw(0);if('speechSynthesis' in window)speechSynthesis.getVoices()});
+setTimeout(()=>{rfFillLangs();rfDraw(0)},600);
+
+</script>
+
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
+</script>
+
+
+
+
+
+
+
+<!--tcs-auth-->
+<style id="tcs-auth-css">
+#tcs-auth-gate{position:fixed;inset:0;z-index:2147483000;background:#0b1220;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);opacity:1;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+body:has(>#tcs-auth-gate:not([hidden])){overflow:hidden!important}
+body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-btn):not(#tcs-profile-menu):not(#tcs-drawer-backdrop):not(#tcs-quick-add):not(script):not(style):not(link){visibility:hidden!important}
+#tcs-auth-gate[hidden]{display:none}
+.tcs-auth-card{background:#fff;color:#111827;max-width:420px;width:100%;border-radius:22px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tcs-auth-card h1{font-size:1.5rem;margin:0 0 4px}.tcs-auth-card p{color:#4b5563;line-height:1.5;margin:6px 0 14px}
+.tcs-auth-card label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.tcs-auth-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:1rem}
+.tcs-auth-btn:disabled{opacity:.55;cursor:wait}
+.tcs-auth-btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:#db2777;color:#fff}
+.tcs-auth-google{background:#fff;color:#111827;border:1.5px solid #d1d5db;display:flex;align-items:center;justify-content:center;gap:10px}
+.tcs-auth-alt{background:transparent;color:#db2777;border:0;width:100%;padding:10px;font-weight:700;cursor:pointer}
+.tcs-auth-or{text-align:center;color:#9ca3af;margin:16px 0 2px;font-size:.85rem}
+#tcs-auth-msg{min-height:22px;font-weight:700;color:#b91c1c;margin-top:10px;line-height:1.4}
+#tcs-auth-msg.ok{color:#047857}
+.tcs-auth-foot{font-size:.8rem;color:#6b7280;text-align:center;margin-top:12px}
+#tcs-profile-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px;border-radius:50%;z-index:2147482000;background:#db2777;color:#fff;border:2px solid rgba(255,255,255,.9);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-profile-btn[hidden]{display:none}
+#tcs-profile-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#tcs-profile-btn{overflow:hidden}
+#tcs-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147482000;opacity:0;pointer-events:none;transition:opacity .25s}
+#tcs-drawer-backdrop.open{opacity:1;pointer-events:auto}
+#tcs-profile-menu{position:fixed;top:0;right:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:-16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(105%);transition:transform .28s ease;touch-action:pan-y}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-pm-dp{width:76px;height:76px;border-radius:50%;background:#db2777;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+#tcs-pm-dp img{width:100%;height:100%;object-fit:cover;display:block}
+#tcs-profile-menu .tcs-pm-name{font-weight:800;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcs-profile-menu .tcs-pm-email{color:#6b7280;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0 14px}
+#tcs-profile-menu>button{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #e5e7eb;padding:14px 2px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827}
+#tcs-profile-menu>button#tcs-pm-logout{color:#b91c1c}
+#tcs-pm-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;font-size:16px;cursor:pointer;color:#111827}
+#tcs-quick-add{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147481900;background:#db2777;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tcs-quick-add[hidden]{display:none}
+#tcs-quick-add:active{transform:scale(.96)}
+</style>
+<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
+ <div class="tcs-auth-card">
+  <h1>ReelForge</h1>
+  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
+  <div id="tcs-auth-login">
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <div class="tcs-auth-or">— or with email —</div>
+   <label for="tcs-email">Email</label>
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <div id="tcs-otp-row" hidden>
+    <label for="tcs-otp">6-digit code from your email</label>
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+   </div>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
+   <div id="tcs-pw-row" hidden>
+    <label for="tcs-pw">Password</label>
+    <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+   </div>
+  </div>
+  <form id="tcs-profile-form" hidden></form>
+  <div id="tcs-auth-msg" role="status"></div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+ </div>
+</div>
+<button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
+<div id="tcs-drawer-backdrop"></div>
+<aside id="tcs-profile-menu" role="menu" aria-label="Profile">
+ <button type="button" id="tcs-pm-close" aria-label="Close">✕</button>
+ <div id="tcs-pm-dp">?</div>
+ <div class="tcs-pm-name" id="tcs-pm-name"></div>
+ <div class="tcs-pm-email" id="tcs-pm-email"></div>
+ <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
+ <input type="file" id="tcs-dp-file" accept="image/*" hidden>
+ <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
+ <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
+</aside>
+<button type="button" id="tcs-quick-add" hidden>＋ Create poster</button>
+<script id="tcs-auth-js">
+(function(){
+var SLUG="reelforge",NAME="ReelForge",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone number", "tel", 0], ["business", "Business / page name", "text", 0]],ADDPAT=["create poster"];
+var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
+var sb=null,user=null,syncTimer=null,lastHash="";
+function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
+window.__tcsAuthValidEmail=validEmail;
+var SB_URL="https://iavdtclirxzfbepleyxf.supabase.co",SB_KEY="sb_publishable_nmdTf8rqSEfXGvog5crSUQ_BuzvlpWW",restMode=false,restSession=null,authReady=null;
+var CDNS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"];
+window.__tcsAuthCdns=CDNS;
+function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
+ try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
+function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+ var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+function loadScript(src,ms){return new Promise(function(res){var done=false;
+ var sc=document.createElement("script");sc.src=src;sc.async=true;
+ var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
+ sc.onload=function(){if(!done){done=true;clearTimeout(t);res(!!(window.supabase&&window.supabase.createClient));}};
+ sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
+ document.head.appendChild(sc);});}
+function loadSdk(){if(client())return Promise.resolve(true);
+ var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
+ CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+  return ok?true:loadScript(src,ms);});});
+ return chain.then(function(ok){return ok&&!!client();});}
+function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
+ if(authReady)return authReady;
+ setLoading(true);
+ authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
+  window.__tcsRestMode=restMode;return true;});
+ return authReady;}
+/* ---- direct REST fallback (no SDK needed) ---- */
+function restToken(){return restSession&&restSession.access_token;}
+function saveRestSession(sess){restSession=sess;
+ try{if(sess)localStorage.setItem("tcs_rest_session_"+SLUG,JSON.stringify(sess));
+ else localStorage.removeItem("tcs_rest_session_"+SLUG);}catch(e){}}
+function restFetch(path,opts){opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+ h["Authorization"]="Bearer "+(restToken()||SB_KEY);
+ if(opts.headers)Object.keys(opts.headers).forEach(function(k){h[k]=opts.headers[k];});
+ return fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
+  body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
+  return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+   return {ok:r.ok,status:r.status,json:j};});});}
+function restUserFrom(sess){return sess&&(sess.user||null);}
+function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_session_"+SLUG)||"null");
+  if(r&&r.access_token&&r.user)return r;}catch(e){}
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^sb-.*-auth-token$/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));
+   var sess=v&&(v.access_token?v:(v.currentSession||null));
+   if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
+ return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/";
+function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
+ encodeURIComponent(AUTH_REDIRECT);}
+window.__tcsGoogleUrl=googleUrl;
+function profileKey(){return SLUG+"-profile";}
+function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
+function showProfile(prefill,editing){setLoading(false);
+ document.getElementById("tcs-auth-login").hidden=true;
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
+ FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
+  if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
+  f.appendChild(l);f.appendChild(i);});
+ var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
+ if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
+  cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
+ f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+  FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
+  for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
+  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  pushRow(profileKey(),p).then(function(){openApp();});};
+ gate.hidden=false;}
+function dpKey(){return "tcs_dp_"+SLUG;}
+function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.user_metadata&&user.user_metadata.full_name)||"";
+ var em=(user&&user.email)||p.email||"";var btn=document.getElementById("tcs-profile-btn");
+ var dp=localStorage.getItem(dpKey())||p.dp||"";
+ var initial=((nm||em||"?").trim().charAt(0)||"?").toUpperCase();
+ if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
+  var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
+ else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
+ document.getElementById("tcs-pm-name").textContent=nm||"My profile";
+ document.getElementById("tcs-pm-email").textContent=em;
+ btn.hidden=false;document.getElementById("tcs-quick-add").hidden=false;}
+function closeDrawer(){document.getElementById("tcs-profile-menu").classList.remove("open");
+ document.getElementById("tcs-drawer-backdrop").classList.remove("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","false");}
+function openDrawer(){showProfileBtn();
+ document.getElementById("tcs-profile-menu").classList.add("open");
+ document.getElementById("tcs-drawer-backdrop").classList.add("open");
+ document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
+function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+ pullSync();startSyncWatch();}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
+ d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
+function pushRow(app,data){if(!user)return Promise.resolve(false);
+ var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
+ var c=client();
+ if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
+  .then(function(r){return !r.error;}).catch(function(){return false;});
+ if(!restToken())return Promise.resolve(false);
+ return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
+  headers:{"Prefer":"resolution=merge-duplicates"}})
+  .then(function(r){return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){var c=client();
+ if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
+  .then(function(r){return (r.data&&r.data.data)||null;});
+ if(!restToken())return Promise.resolve(null);
+ return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
+  "&app=eq."+encodeURIComponent(app)).then(function(r){
+  return (r.ok&&r.json&&r.json[0]&&r.json[0].data)||null;});}
+function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
+ if(h===lastHash)return;lastHash=h;
+ pushRow(SLUG,{keys:d,ts:Date.now()}).then(function(ok){if(ok)localStorage.setItem("tcs_sync_ts_"+SLUG,String(Date.now()));});}
+function pullSync(){if(!user)return;
+ fetchRow(SLUG).then(function(cloud){if(!cloud)return;
+  var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
+  if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
+   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
+ .catch(function(){});}
+function startSyncWatch(){if(syncTimer)return;
+ syncTimer=setInterval(pushSync,15000);
+ window.addEventListener("beforeunload",pushSync);
+ window.addEventListener("online",function(){pullSync();pushSync();});}
+function afterLogin(u){user=u;var lp=localProfile();
+ if(lp&&lp.email===u.email){openApp();return;}
+ fetchRow(profileKey()).then(function(d){
+  if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
+  else showProfile(lp);})
+ .catch(function(){if(lp)openApp();else showProfile(lp);});}
+function init(){
+ document.querySelectorAll("button,a").forEach(function(el){
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
+ gate.hidden=false;setLoading(true);
+ if(location.hash&&location.hash.indexOf("access_token=")>-1){
+  var hp=new URLSearchParams(location.hash.slice(1));
+  var at=hp.get("access_token");
+  if(at){restSession={access_token:at,refresh_token:hp.get("refresh_token")};
+   try{history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+   restFetch("/auth/v1/user").then(function(r){
+    if(r.ok&&r.json){restSession.user=r.json;saveRestSession(restSession);
+     restMode=true;setLoading(false);afterLogin(r.json);}
+    else{restSession=null;ensureAuth();}}).catch(function(){ensureAuth();});
+   return;}}
+ var stored=storedSession();
+ if(stored){restSession=stored;
+  if(localProfile()&&localProfile().email===stored.user.email){setLoading(false);afterLogin(stored.user);
+   ensureAuth().then(function(){var c=client();if(c)c.auth.getSession().then(function(r){
+    if(r.data&&r.data.session&&r.data.session.user)user=r.data.session.user;}).catch(function(){});});
+   return;}}
+ if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
+ ensureAuth().then(function(){
+  var c=client();if(!c){gate.hidden=false;return;}
+  c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
+  c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
+  .catch(function(){gate.hidden=false;});});
+}
+document.getElementById("tcs-google").onclick=function(){
+ say("Opening Google…",1);
+ ensureAuth().then(function(){var c=client();
+  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
+  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
+  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
+document.getElementById("tcs-send-otp").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ say("Sending code…",1);
+ ensureAuth().then(function(){var c=client();
+  var done=function(err){if(err)return say(err);
+   document.getElementById("tcs-otp-row").hidden=false;
+   say("Code sent to "+email+". Check inbox (and spam).",1);};
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
+   .catch(function(){done("Could not send code. Check internet and try again.");});
+  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
+   .catch(function(){done("Could not send code. Check internet and try again.");});});};
+document.getElementById("tcs-verify").onclick=function(){
+ var email=document.getElementById("tcs-email").value.trim();
+ var code=document.getElementById("tcs-otp").value.trim();
+ if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
+ say("Verifying…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
+   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
+    if(r.data&&r.data.user)afterLogin(r.data.user);})
+   .catch(function(){say("Verification failed. Try again.");});
+  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
+    saveRestSession(r.json);afterLogin(r.json.user);})
+   .catch(function(){say("Verification failed. Try again.");});});};
+document.getElementById("tcs-toggle-pw").onclick=function(){
+ var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
+function pwAuth(signup){
+ var email=document.getElementById("tcs-email").value.trim();
+ var pw=document.getElementById("tcs-pw").value;
+ if(!validEmail(email))return say("Please enter a valid email address.");
+ if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
+ say(signup?"Creating account…":"Logging in…",1);
+ ensureAuth().then(function(){var c=client();
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
+    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
+    else say("Account created. Confirm your email, then login.",1);})
+   .catch(function(){say("Login failed. Check internet and try again.");});return;}
+  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
+   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
+   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
+   else say("Account created. Confirm your email, then login.",1);})
+  .catch(function(){say("Login failed. Check internet and try again.");});});}
+document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
+document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+function doLogout(){var c=client();pushSync();
+ function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ if(c)c.auth.signOut().then(done).catch(done);
+ else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
+ else{saveRestSession(null);done();}}
+document.getElementById("tcs-pm-logout").onclick=doLogout;
+window.tcsAuthLogout=doLogout;
+document.getElementById("tcs-profile-btn").onclick=function(ev){ev.stopPropagation();openDrawer();};
+document.getElementById("tcs-pm-close").onclick=closeDrawer;
+document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
+document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
+document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
+document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
+  var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
+  var x=c.getContext("2d");var m=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+  var url=c.toDataURL("image/jpeg",0.82);
+  try{localStorage.setItem(dpKey(),url);}catch(e){}
+  var p=localProfile()||{};p.dp=url;localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));
+  pushRow(profileKey(),p);showProfileBtn();};
+  img.src=rd.result;};rd.readAsDataURL(f);this.value="";};
+/* drag drawer closed + edge swipe open */
+(function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
+ dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointerup",function(){sx=null;});
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+})();
+/* easy quick add: tap the app's own primary add action */
+document.getElementById("tcs-quick-add").onclick=function(){
+ var els=document.querySelectorAll("button,a");var best=null;
+ for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
+  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
+  var t=(el.textContent||"").trim().toLowerCase();
+  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
+ if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){best.click();},350);return;}
+ var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
+ if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-auth-->
+<!--tcs-ui-polish-->
+<style id="tcs-ui-polish-css">
+html,body{overflow-x:clip!important;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+img,video{height:auto}
+p,h1,h2,h3,h4,li,td,th{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(37,99,235,.55)!important;outline-offset:2px}
+/* profile: proper 44px tap target, small + professional */
+#tcs-profile-btn{width:44px!important;height:44px!important;font-size:17px!important}
+/* keep app header clear of the profile button */
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-right:66px!important}
+/* quick-add clear of bottom nav + content reserve */
+#tcs-quick-add{bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;min-height:48px;z-index:2147481800!important}body:has(.chat-panel.open) #tcs-quick-add,body:has(#chatPanel.open) #tcs-quick-add{display:none!important}.fab,#fabChat{z-index:2147481850!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+/* login card fits small screens, scrolls inside */
+.tcs-auth-card{max-height:calc(100dvh - 36px);overflow-y:auto}
+.tcs-auth-card input{font-size:16px}
+#tcs-profile-menu>button{min-height:48px}
+@media(max-width:640px){
+ button{min-height:44px}
+ input,select,textarea{font-size:16px!important;min-height:44px}
+ .bottomnav button,.bottom-nav button,.dock button,.bottomnav a,.bottom-nav a,.dock a{min-height:48px;font-size:11.5px}
+ .bottomnav,.bottom-nav,.dock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<!--/tcs-ui-polish-->
+
+
+<!--tcs-drawer-nav-->
+<style id="tcs-drawer-nav-css">
+/* bottom menu venda — side drawer dhaan */
+.bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
+body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
+#tcs-hamburger[hidden]{display:none}
+header,.topbar,.app-bar,.appbar,.header,.top-bar{padding-left:66px!important}
+/* profile drawer -> LEFT side */
+#tcs-profile-menu{left:0!important;right:auto!important;transform:translateX(-105%);box-shadow:16px 0 44px rgba(0,0,0,.32);overflow-y:auto}
+#tcs-profile-menu.open{transform:translateX(0)}
+#tcs-drawer-nav{margin:6px 0 10px;border-top:1px solid #e5e7eb;padding-top:8px}
+#tcs-drawer-nav .tcs-dn-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#9ca3af;text-transform:uppercase;margin:8px 2px}
+#tcs-drawer-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:13px 12px;font-weight:700;font-size:.98rem;cursor:pointer;color:#111827;min-height:48px}
+#tcs-drawer-nav button:hover,#tcs-drawer-nav button.on{background:#f3f4f6}
+</style>
+<button type="button" id="tcs-hamburger" hidden aria-label="Open menu">☰</button>
+<script id="tcs-drawer-nav-js">
+(function(){
+function build(){
+ var menu=document.getElementById("tcs-profile-menu");if(!menu||document.getElementById("tcs-drawer-nav"))return;
+ var nav=document.createElement("div");nav.id="tcs-drawer-nav";
+ nav.innerHTML='<div class="tcs-dn-title">Menu</div>';
+ var seen={},items=[];
+ var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
+ document.querySelectorAll(sels).forEach(function(el){
+  if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
+  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
+ if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
+ items.slice(0,18).forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.textContent=it.t;
+  b.onclick=function(){menu.classList.remove("open");
+   var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+   try{it.el.click();}catch(e){}
+   window.scrollTo({top:0,behavior:"smooth"});};
+  nav.appendChild(b);});
+ var edit=document.getElementById("tcs-pm-edit");
+ if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
+}
+function syncBtn(){
+ var pb=document.getElementById("tcs-profile-btn"),hb=document.getElementById("tcs-hamburger");
+ if(pb&&hb)hb.hidden=pb.hidden;
+}
+function init(){build();syncBtn();var tries=0,iv=setInterval(function(){var n=document.querySelectorAll("#tcs-drawer-nav button").length;if(n>2||++tries>10){clearInterval(iv);return}var old=document.getElementById("tcs-drawer-nav");if(old)old.remove();build();},700);
+ var hb=document.getElementById("tcs-hamburger");
+ if(hb)hb.onclick=function(){var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();};
+ /* left-edge swipe opens drawer */
+ var sx=null;
+ document.addEventListener("touchstart",function(e){var t=e.touches[0];
+  sx=(t.clientX<24&&!document.getElementById("tcs-hamburger").hidden)?t.clientX:null;},{passive:true});
+ document.addEventListener("touchmove",function(e){
+  if(sx!==null&&e.touches[0].clientX-sx>60){sx=null;
+   var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();}},{passive:true});
+ setInterval(syncBtn,800);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<!--/tcs-drawer-nav-->
+
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="reelforge",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>ReelForge AI</b><small>Script to reel & business posters · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "reelforge", "name": "ReelForge", "tag": "Script to reel & business posters", "topics": [["create reel", "Paste your script, choose language, tap Create & Download Reel — a vertical video is made for you."], ["poster", "Poster Studio makes business posters in Post, Story and Square sizes with your photo and logo."], ["language", "48 languages are available for voice preview and subtitles. English is the default."], ["caption", "Caption tool writes ready-to-post captions and hashtags for your business."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
+<!--tcs-login-visible-->
+<script id="tcs-login-visible-js">
+(function(){
+var KEY="tcs_login_seen_"+location.pathname;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+function email(){
+ var em=document.getElementById("tcs-pm-email");
+ if(em&&em.textContent.trim())return em.textContent.trim();
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
+  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
+   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
+ return "";}
+function show(){
+ var gate=document.getElementById("tcs-auth-gate");
+ var name="this app";
+ if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
+ var ov=document.createElement("div");ov.id="tcs-login-visible";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
+ ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ var em=email();
+ ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
+ +'<div style="font-size:40px;line-height:1">🔐</div>'
+ +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
+ +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
+ +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
+ +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
+ ov.querySelector("h1").textContent=name;
+ if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
+ ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
+ document.body.appendChild(ov);
+ document.getElementById("tcs-lv-continue").onclick=function(){
+  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
+ document.getElementById("tcs-lv-switch").onclick=function(){
+  try{sessionStorage.removeItem(KEY);}catch(e){}
+  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
+  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
+  location.reload();};}
+var tries=0;
+function check(){
+ tries++;
+ var gate=document.getElementById("tcs-auth-gate");
+ var btn=document.getElementById("tcs-profile-btn");
+ if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
+ if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
+ if(tries<60)setTimeout(check,500);}
+setTimeout(check,1800);
+})();
+</script>
+<!--/tcs-login-visible-->
+</body>
+</html>
