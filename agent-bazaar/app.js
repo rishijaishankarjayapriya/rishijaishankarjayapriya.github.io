@@ -122,7 +122,7 @@ function load(){
     credits:200, coins200Granted:true, trialGranted:true, plan:'free', paymentRequests:[], favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); localStorage.setItem('ab-filter', JSON.stringify({query:state.query||'',category:state.category||'All'})); }catch(e){} }
+function save(){ if(state.query&&/@/.test(state.query))state.query=''; try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); localStorage.setItem('ab-filter', JSON.stringify({query:state.query||'',category:state.category||'All'})); }catch(e){} }
 function allAgents(){ return SEED; } /* platform-owned catalog only */
 function agentById(id){ return allAgents().find(a=>a.id===id); }
 function withReviews(a){ const extra = state.reviews[a.id]||[]; return {...a, reviews:[...extra, ...(a.reviews||[])]}; }
@@ -254,7 +254,7 @@ function viewHome(){
       </div>
       <div class="searchbar">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#123332" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="search" placeholder="${t('searchPh')}" value="${esc(/@/.test(state.query)?'':state.query)}" autocomplete="off" autocapitalize="off" spellcheck="false" name="ab-agent-search" data-lpignore="true" aria-label="Search agents">
+        <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="${t('searchPh')}" value="${esc(/@/.test(state.query)?'':state.query)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" name="ab-q-x7" readonly data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-label="Search agents"><button type="button" id="searchClear" class="search-clear" aria-label="Clear search" ${state.query&&!/@/.test(state.query)?'':'hidden'}>✕</button>
       </div>
       <div class="chips" role="tablist" aria-label="Categories">
         ${C.CATEGORIES.map(cat=>`<button class="chip ${state.category===cat?'on':''}" data-cat="${cat}">${cat}</button>`).join('')}
@@ -301,7 +301,7 @@ function viewFavorites(){
   const favs = state.favorites.map(agentById).filter(Boolean);
   return `<div class="view"><section class="hero"><h1 style="font-size:clamp(28px,7vw,42px)">♥ ${t('favorites')}</h1>
     <p>Your saved agents, ready in one tap.</p></section>
-    <section class="section">${favs.length?`<input class="tcs-search" type="search" placeholder="🔍 Search favorites…" aria-label="Search favorites" oninput="var n=window.tcsFilter?tcsFilter(this,'.fav-grid .card'):1;var e=document.getElementById('favEmpty');if(e)e.style.display=n?'none':'block'"><p class="note" id="favEmpty" style="display:none">🔍 No favorite matches that search. Try another word.</p><div class="grid fav-grid">${favs.map(cardHTML).join('')}</div>`
+    <section class="section">${favs.length?`<input class="tcs-search" type="text" inputmode="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" name="ab-fav-x7" readonly data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="🔍 Search favorites…" aria-label="Search favorites" oninput="var n=window.tcsFilter?tcsFilter(this,'.fav-grid .card'):1;var e=document.getElementById('favEmpty');if(e)e.style.display=n?'none':'block'"><p class="note" id="favEmpty" style="display:none">🔍 No favorite matches that search. Try another word.</p><div class="grid fav-grid">${favs.map(cardHTML).join('')}</div>`
       :`<div class="empty"><div class="big">♡</div><h3>No favorites yet</h3><p>Tap the heart on any agent to save it here.</p><div class="mt"><button class="btn btn-primary" data-nav="home">${t('ctaBrowse')}</button></div></div>`}
     </section>${footerHTML()}</div>`;
 }
@@ -807,12 +807,22 @@ function render(){
   if(state.view==='create') bindCreate();
   if(state.view==='dashboard') bindDashboard();
   const si = $('#searchInput');
-  if(si) si.addEventListener('input', ()=>{
-    state.query = si.value; save();
-    const pos = si.selectionStart;
-    render();
-    const n = $('#searchInput'); n.focus(); n.setSelectionRange(pos,pos);
-  });
+  if(si){
+    const emailLike=v=>/@/.test(v||'');
+    const scrub=()=>{ if(emailLike(si.value)){ si.value=''; if(state.query){state.query='';save();} } };
+    scrub(); setTimeout(scrub,350); setTimeout(scrub,1200);
+    const unlock=()=>{ scrub(); si.removeAttribute('readonly'); };
+    si.addEventListener('pointerdown',unlock); si.addEventListener('focus',unlock);
+    si.addEventListener('input', ()=>{
+      if(emailLike(si.value)){ si.value=''; state.query=''; save(); render(); const n=$('#searchInput'); if(n){n.removeAttribute('readonly');n.focus();} return; }
+      state.query = si.value; save();
+      const pos = si.selectionStart;
+      render();
+      const n = $('#searchInput'); n.removeAttribute('readonly'); n.focus(); n.setSelectionRange(pos,pos);
+    });
+    const sc=$('#searchClear');
+    if(sc) sc.onclick=()=>{ state.query=''; save(); render(); const n=$('#searchInput'); if(n){n.removeAttribute('readonly');n.focus();} };
+  }
 }
 
 function bindDynamic(root){
@@ -899,6 +909,6 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=azfix3').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=azfix4').catch(()=>{});
   }
 })();
