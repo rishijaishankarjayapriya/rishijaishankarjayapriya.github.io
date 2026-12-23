@@ -1417,12 +1417,16 @@ services:'Services — Tech Career Studio Salem',courses:'Courses Online + Offli
 projects:'Final-Year Projects — Tech Career Studio Salem',products:'Our Products — Rishu AI Agent & KadaiMate AI for Small Shops',internship:'Internships Online + Offline Salem — Tech Career Studio',
 videos:'AI Promotional Videos — Tech Career Studio',about:'About CEO Rishi Jaishankar Jayapriya — Tech Career Studio',
 contact:'Contact Tech Career Studio Salem — 9047070597'};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(){let p=(location.hash.replace('#/','')||'home').split('?')[0];
  if(!PAGES.includes(p))p='home';
  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.dataset.page===p));
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===p));
- document.title=TITLES[p];window.scrollTo({top:0,behavior:'instant'});
- document.getElementById('drawer').classList.remove('open');observe();}
+ document.title=TITLES[p];
+ window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
+ requestAnimationFrame(()=>{window.scrollTo(0,0);});
+ document.getElementById('drawer').classList.remove('open');observe();
+ setTimeout(()=>document.querySelectorAll('.page.on .reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),60);}
 window.addEventListener('hashchange',route);
 const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
 burger.addEventListener('click',()=>{const o=drawer.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
@@ -1530,13 +1534,7 @@ function answer(raw){
             waBtn('🎬 Video enquiry','Hi Tech Career Studio, enakku AI promotional video details venum.')],
    suggest:['📱 Website / App','💰 Fees evlo?','✅ Join / Enquire']};
  if(has('rishu','kadaimate','kadai','udhaar','our product','products','product portfolio','hirespark','turfbook','game','games'))
-  return{text:'Enga studio-la 26 products irukku 🚀
-🤖 Rishu — personal AI agent
-🛒 KadaiMate — shop WhatsApp manager
-🏪 Agent Bazaar — 42 AI agents store
-👑 TCS App — courses & certificates
-🛸 Neon Wars AR — shooting game
-Plus 21 new: HireSpark, StudyNest, ReelForge, CutStudio, TokenCare, CropWise, CashBook, HomeFix, GlowBook, DineBill, ClassBook, GymTrack, RentNest, VoyagePlan, MediStock, WedPlan, TurfBook, PayVoice + games TowerStack, NeonSnake, BallDrop. Ellame live demo, ₹10 trial-la start pannalam!',
+  return{text:'Enga studio-la 26 products irukku 🚀\n🤖 Rishu — personal AI agent\n🛒 KadaiMate — shop WhatsApp manager\n🏪 Agent Bazaar — 42 AI agents store\n👑 TCS App — courses & certificates\n🛸 Neon Wars AR — shooting game\nPlus 21 new: HireSpark, StudyNest, ReelForge, CutStudio, TokenCare, CropWise, CashBook, HomeFix, GlowBook, DineBill, ClassBook, GymTrack, RentNest, VoyagePlan, MediStock, WedPlan, TurfBook, PayVoice + games TowerStack, NeonSnake, BallDrop. Ellame live demo, ₹10 trial-la start pannalam!',
    actions:[{label:'🚀 Products page',href:'products.html',alt:true},
             {label:'🤖 Open Rishu',href:'https://rishijaishankarjayapriya.github.io/rishu/'},
             {label:'🛒 Open KadaiMate',href:'https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/'},
