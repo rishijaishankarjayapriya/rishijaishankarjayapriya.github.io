@@ -990,8 +990,9 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/tech-career-studio/cutstudio/";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
- encodeURIComponent(location.href.split("#")[0]);}
+ encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
 function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
@@ -1106,7 +1107,7 @@ document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
  ensureAuth().then(function(){var c=client();
   if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
-  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}})
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
   .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
   .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
 document.getElementById("tcs-send-otp").onclick=function(){
