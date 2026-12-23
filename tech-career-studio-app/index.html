@@ -260,7 +260,7 @@ try{
 @media(max-width:430px){.portalBtns{grid-template-columns:1fr 1fr 1fr;gap:6px}.portalBtns button{font-size:.8rem;padding:12px 2px}.idCard .idTop{gap:10px}.idCard img.idPhoto{width:76px;height:96px;flex-basis:76px}.idQr{width:60px;height:60px;flex-basis:60px}}
 </style>
 <section id="idcards" class="view"><h1>ID Cards & Entry</h1>
-<p class="muted">Only Student / Parent profiles can sign up · Staff need a staff email + entry code · CEO needs Rishi's email login. A student account cannot log in as Staff/CEO.</p>
+<p class="muted">Only Student / Parent profiles can sign up · Staff can use any email + the staff password · CEO needs Rishi's email login.</p>
 <div class="card"><h2>🚪 Entry Portal</h2>
 <div class="portalBtns">
 <button id="pbStudent" onclick="portalMode('student')">🎓 Student</button>
@@ -327,12 +327,12 @@ window.downloadPersonId=function(i){let t=TEAM[i];cardCanvas(i===0?'ceo':'staff'
 let portal={mode:'student',who:'',email:''};try{portal=JSON.parse(localStorage.getItem('tcs-portal')||'{"mode":"student","who":"","email":""}')}catch(e){}
 const CEO_EMAILS=['rishijaishankarjayapriya@gmail.com','techcareerstudio.salem@gmail.com'];
 const STAFF_PUBLIC_KEY={kty:'EC',x:'xsOWeG5t1ZnckupAUyF2yBKfEdcggyI08TiX_mFq1a8',y:'PpJo3RfFyB66N-YEI6j1h6h-ioF-SyTKZ9Dm88nEJWQ',crv:'P-256'};
-const STAFF_ENTRY_SALT='tcs-staff-entry-v1-2026';
-const STAFF_ENTRY_HASH='3a8f8d616e946cf9b4aa1db972113d3216e4900f392fb59a982b5fae87b70b1e';
-async function staffCodeOk(code){try{let km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);let bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(STAFF_ENTRY_SALT),iterations:120000,hash:'SHA-256'},km,256);let hex=[...new Uint8Array(bits)].map(v=>v.toString(16).padStart(2,'0')).join('');let diff=hex.length^STAFF_ENTRY_HASH.length;for(let i=0;i<hex.length;i++)diff|=hex.charCodeAt(i)^STAFF_ENTRY_HASH.charCodeAt(i);return diff===0}catch(e){return false}}
+const STAFF_PASSWORD_SALT='tcs-staff-password-v2-2026';
+const STAFF_PASSWORD_HASH='c6a2d65cd88b8bbaf668c7db90b390c97d4d1b82809e288b10ee59bfc87e00a4';
+async function staffPasswordOk(password){try{let km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);let bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(STAFF_PASSWORD_SALT),iterations:120000,hash:'SHA-256'},km,256);let hex=[...new Uint8Array(bits)].map(v=>v.toString(16).padStart(2,'0')).join('');let diff=hex.length^STAFF_PASSWORD_HASH.length;for(let i=0;i<hex.length;i++)diff|=hex.charCodeAt(i)^STAFF_PASSWORD_HASH.charCodeAt(i);return diff===0}catch(e){return false}}
 function curUser(){return stuUser()} function curEmail(){return (curUser().email||'').toLowerCase()} function isCeoAccount(){return CEO_EMAILS.includes(curEmail())}
 function b64u(b){return btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')} function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
-function guardPortal(){let em=curEmail();if(portal.mode!=='student'&&(!em||portal.email!==em)){portal={mode:'student',who:'',email:''};savePortal()}if(portal.mode==='ceo'&&!isCeoAccount()){portal={mode:'student',who:'',email:''};savePortal()}}
+function guardPortal(){let em=curEmail();if(portal.mode==='staff'&&portal.who&&(!em||(portal.account?portal.account!==em:portal.email!==em))){portal={mode:'student',who:'',email:''};savePortal()}if(portal.mode==='ceo'&&(!em||portal.email!==em||!isCeoAccount())){portal={mode:'student',who:'',email:''};savePortal()}}
 function savePortal(){localStorage.setItem('tcs-portal',JSON.stringify(portal))}
 async function shaT(x){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return 'h'+hashN(x)}}
 window.portalMode=function(m){guardPortal();if(m==='ceo'&&!isCeoAccount()){portal.mode='ceo';portal.who='';savePortal();renderPortal();return}if(m==='student'){portal.who='';portal.email=''}portal.mode=m;savePortal();renderPortal()};
@@ -343,7 +343,7 @@ $('updatePost').classList.toggle('hidden',portal.mode==='student')}
 function renderPortal(){guardPortal();['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
 let f=$('portalForm'),d=$('portalDash');
 if(portal.mode==='student'){let u=stuUser();f.innerHTML='<p class="muted">🎓 Student entry — log in / sign up on Home and your ID card is created automatically. Now: <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p>';d.innerHTML='';setRoleUI();renderStudentId();return}
-if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 How to enter as Staff?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First log in / sign up normally (with your staff email).</li><li>Select Staff here and enter your <b>staff email</b> + the <b>entry code</b> given by the CEO.</li><li>Click <b>Staff Entry</b> — staff mode will open.</li><li>A student account cannot log in as staff. The entry code is for staff only — do not share it with anyone.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: staff email + entry code.</p><label>Select staff</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff entry code (given by CEO — not an email OTP)</label><input class="field" id="staffCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6-digit staff entry code"><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">Your login email and staff email must be the same. If you do not know the code, ask CEO Rishi.</p>';d.innerHTML='';setRoleUI();return}
+if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 How to enter as Staff?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First log in / sign up normally with any email.</li><li>Select Staff here and enter <b>any email</b> + the <b>staff password</b> given by the CEO.</li><li>Click <b>Staff Entry</b> — staff mode will open.</li><li>The staff password is for staff only — do not share it with anyone.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: any email + staff password.</p><label>Select staff</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email (any email)</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff password (given by CEO — not an email OTP)</label><input class="field" id="staffCode" type="password" autocomplete="current-password" placeholder="Staff password"><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">You can use any email. If you do not know the staff password, ask CEO Rishi.</p>';d.innerHTML='';setRoleUI();return}
 if(portal.mode==='ceo'&&!portal.who){if(!isCeoAccount()){f.innerHTML='<p>🔒 <b>CEO entry locked.</b> It opens only when logged in with the CEO email of Rishi. A Student/Staff account cannot log in as CEO.</p>';d.innerHTML='';setRoleUI();return}portal.who='Rishi';portal.email=curEmail();savePortal()}
 /* logged in staff/ceo dashboard */
 let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
@@ -353,17 +353,16 @@ let students=users.length?users.map(u=>u.name):[];
 let today=new Date().toISOString().slice(0,10);if(!S.staffAtt[today])S.staffAtt[today]={};
 d.innerHTML='<h3>📋 Today Attendance ('+today+')</h3>'+(students.length?'':'<p class="muted">No student accounts added yet.</p>')+students.map(n=>'<div class="attRow"><span>'+esc(n)+'</span><button class="chip '+(S.staffAtt[today][n]?'on':'')+'" onclick="toggleAtt(\''+esc(n).replace(/'/g,"\\'")+'\')">'+(S.staffAtt[today][n]?'✅ Present':'Mark present')+'</button></div>').join('')
 +'<h3>⚡ Quick professional actions</h3><div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" onclick="go(\'more\')">📊 Admin / Certificates</button><button class="chip" onclick="go(\'learn\')">📚 Batches</button><button class="chip" onclick="go(\'admission\')">✍️ Enquiries</button></div>'
-+(portal.mode==='ceo'?'<h3>🧑‍🏫 Staff approval code</h3><label>Staff</label><select class="field" id="approveStaff">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff login email</label><input class="field" id="approveEmail" type="email" placeholder="staff@gmail.com"><label>CEO signing key (paste only the first time)</label><textarea class="field" id="ceoKey" rows="2" placeholder="CEO key JSON"></textarea><button class="btn" onclick="makeStaffCode()">Generate approval code</button><textarea class="field" id="staffCodeOut" rows="3" readonly placeholder="Generated code will appear here"></textarea><p class="muted small">You can also use the staff default entry code (staff email + code). An approval code is valid for 30 days, only for that staff email.</p>':'')
++(portal.mode==='ceo'?'<h3>🧑‍🏫 Staff approval code</h3><label>Staff</label><select class="field" id="approveStaff">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff login email</label><input class="field" id="approveEmail" type="email" placeholder="staff@gmail.com"><label>CEO signing key (paste only the first time)</label><textarea class="field" id="ceoKey" rows="2" placeholder="CEO key JSON"></textarea><button class="btn" onclick="makeStaffCode()">Generate approval code</button><textarea class="field" id="staffCodeOut" rows="3" readonly placeholder="Generated code will appear here"></textarea><p class="muted small">Staff can also use any email + the default staff password. An approval code is valid for 30 days, only for that staff email.</p>':'')
 +(portal.mode==='ceo'?'<p class="muted small">👑 CEO: certificate grant/revoke + payment approval are in More → Admin dashboard.</p>':'');
 setRoleUI()}
 window.portalExit=function(){portal.who='';portal.email='';portal.mode='student';savePortal();renderPortal();toast('Switched to Student mode')};
 window.toggleAtt=function(n){let today=new Date().toISOString().slice(0,10);S.staffAtt[today][n]=!S.staffAtt[today][n];save();renderPortal()};
-window.staffEnter=async function(){let name=$('staffSel').value,code=$('staffCode').value.trim(),em=curEmail(),sem=($('staffEmail')?$('staffEmail').value:'').trim().toLowerCase();if(!em)return toast('🔐 First log in with your staff email account');if(!sem||sem!==em)return toast('🔒 Staff email must match your login email');let lock=JSON.parse(localStorage.getItem('tcs-staff-lock')||'{"n":0,"until":0}');if(lock.until>Date.now())return toast('🔒 Too many tries — please wait a few minutes and try again');
+window.staffEnter=async function(){let name=$('staffSel').value,code=$('staffCode').value,em=curEmail(),sem=($('staffEmail')?$('staffEmail').value:'').trim().toLowerCase();if(!em)return toast('🔐 First log in with any email account');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sem))return toast('🔒 Please enter a valid staff email');let lock=JSON.parse(localStorage.getItem('tcs-staff-lock')||'{"n":0,"until":0}');if(lock.until>Date.now())return toast('🔒 Too many tries — please wait a few minutes and try again');
 let ok=false;
-if(/^\d{6}$/.test(code)){ok=await staffCodeOk(code)}
-else{try{let parts=code.split('.');if(parts.length!==2)throw 0;let payload=JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));if(payload.app!=='tcs-staff'||payload.name!==name||payload.email!==em||!payload.exp||payload.exp<Date.now())throw 0;let key=await crypto.subtle.importKey('jwk',STAFF_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(parts[1]),new TextEncoder().encode(parts[0]))}catch(e){ok=false}}
-if(!ok){lock.n=(lock.n||0)+1;if(lock.n>=5){lock.until=Date.now()+5*60e3;lock.n=0}localStorage.setItem('tcs-staff-lock',JSON.stringify(lock));return toast('🔒 Entry code is not correct — please check with the CEO')}
-localStorage.removeItem('tcs-staff-lock');portal={mode:'staff',who:name,email:em};savePortal();renderPortal();toast('✅ Welcome '+name)};
+ok=await staffPasswordOk(code);if(!ok&&code.includes('.')){try{let parts=code.split('.');if(parts.length!==2)throw 0;let payload=JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));if(payload.app!=='tcs-staff'||payload.name!==name||payload.email!==sem||!payload.exp||payload.exp<Date.now())throw 0;let key=await crypto.subtle.importKey('jwk',STAFF_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(parts[1]),new TextEncoder().encode(parts[0]))}catch(e){ok=false}}
+if(!ok){lock.n=(lock.n||0)+1;if(lock.n>=5){lock.until=Date.now()+5*60e3;lock.n=0}localStorage.setItem('tcs-staff-lock',JSON.stringify(lock));return toast('🔒 Staff password is not correct — please check with the CEO')}
+localStorage.removeItem('tcs-staff-lock');portal={mode:'staff',who:name,email:sem,account:em};savePortal();renderPortal();toast('✅ Welcome '+name)};
 window.makeStaffCode=async function(){if(!isCeoAccount()||portal.mode!=='ceo')return toast('🔒 Only the CEO can generate a code');let name=$('approveStaff').value,em=$('approveEmail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Please enter a correct staff email');try{let raw=$('ceoKey').value.trim()||localStorage.getItem('tcs-ceo-signing-key')||'';if(!raw)return toast('Please paste the CEO signing key');let parsed=JSON.parse(raw),jwk=parsed.privateKey||parsed;let key=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);localStorage.setItem('tcs-ceo-signing-key',raw);let body=b64u(new TextEncoder().encode(JSON.stringify({app:'tcs-staff',name:name,email:em,exp:Date.now()+30*864e5})));let sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(body));$('staffCodeOut').value=body+'.'+b64u(sig);toast('✅ Approval code ready — send it only to that staff member')}catch(e){toast('CEO key is not correct')}};
 window.ceoEnter=function(){if(!isCeoAccount())return toast('🔒 Please log in with the CEO email');portal={mode:'ceo',who:'Rishi',email:curEmail()};savePortal();renderPortal()};
 /* updates */
@@ -517,7 +516,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am TCS AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal15').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal16').catch(()=>{});
 
 /* TCS AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -673,14 +672,14 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
  <div class="tcs-auth-card">
   <h1>Tech Career Studio</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
-  <div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;font-size:.92rem;line-height:1.5;margin-bottom:6px">🧑‍🏫 <b>Staff?</b> Do not enter the staff entry code here — this is only the login page. First log in with Google / email, then open the drawer (☰) → <b>🧑‍🏫 Staff Entry</b> and enter your entry code there.</div>
+  <div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;font-size:.92rem;line-height:1.5;margin-bottom:6px">🧑‍🏫 <b>Staff?</b> Do not enter the staff password here — this is only the login page. First log in with Google / email, then open the drawer (☰) → <b>🧑‍🏫 Staff Entry</b> and enter any email + the staff password there.</div>
   <div id="tcs-auth-login">
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
-    <label for="tcs-otp">Email login code (not the staff entry code)</label>
+    <label for="tcs-otp">Email login code (not the staff password)</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code from your email">
     <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify email code &amp; login</button>
    </div>
@@ -904,15 +903,15 @@ document.getElementById("tcs-send-otp").onclick=function(){
 document.getElementById("tcs-verify").onclick=function(){
  var email=document.getElementById("tcs-email").value.trim();
  var code=document.getElementById("tcs-otp").value.trim();
- if(!/^\d{6}$/.test(code))return say("Please enter the 6-digit login code from your email (not the staff entry code).");
+ if(!/^\d{6}$/.test(code))return say("Please enter the 6-digit login code from your email (not the staff password).");
  say("Verifying…",1);
  ensureAuth().then(function(){var c=client();
   if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
-   .then(function(r){if(r.error)return say("Wrong/expired email code. The staff entry code does not work here — log in first, then drawer → 🧑‍🏫 Staff Entry.");
+   .then(function(r){if(r.error)return say("Wrong/expired email code. The staff password does not work here — log in first, then drawer → 🧑‍🏫 Staff Entry.");
     if(r.data&&r.data.user)afterLogin(r.data.user);})
    .catch(function(){say("Verification failed. Try again.");});
   else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
-   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong/expired email code. The staff entry code does not work here — log in first, then drawer → 🧑‍🏫 Staff Entry.");
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong/expired email code. The staff password does not work here — log in first, then drawer → 🧑‍🏫 Staff Entry.");
     saveRestSession(r.json);afterLogin(r.json.user);})
    .catch(function(){say("Verification failed. Try again.");});});};
 document.getElementById("tcs-toggle-pw").onclick=function(){
