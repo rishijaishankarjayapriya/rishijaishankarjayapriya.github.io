@@ -240,14 +240,14 @@ try{
 <section id="career" class="view"><h1>Career</h1><div class="card"><h2>Projects</h2><div id="projects"></div></div><div class="card"><h2>Internships</h2><p>Mentor-guided online + offline internships with real work and certificate on completion.</p><button class="btn" onclick="applyItem('Internship')">Apply interest</button></div><div class="card"><h2>Jobs & placement support</h2><p class="muted">Resume, mock interviews, referral guidance and roadmap. Honest promise: full support, no fake job guarantee.</p><div id="jobs"></div></div></section>
 
 <section id="certify" class="view"><h1>Certificates & ID</h1>
-<div class="card"><h2>Request certificate</h2><p class="muted small">🔒 Certificate download is <b>locked</b> until CEO/Admin Rishi grants access. Create a request below, then wait for approval. Requests & approvals are stored on this device and synced to your account.</p><label>Student name</label><input class="field" id="certName" value="" placeholder="Your full name"><label>Course / Internship</label><select class="field" id="certCourse"></select><label>Completion date</label><input class="field" id="certDate" type="date"><button class="btn" onclick="makeCert()">Create certificate request</button></div>
+<div class="card"><h2>Request certificate</h2><p class="muted small">🔒 Certificate download is <b>locked</b> until CEO/Admin Rishi grants access. Create a request below, then wait for approval. Requests & approvals are saved on this device. Export a backup from the app to keep a copy.</p><label>Student name</label><input class="field" id="certName" value="" placeholder="Your full name"><label>Course / Internship</label><select class="field" id="certCourse"></select><label>Completion date</label><input class="field" id="certDate" type="date"><button class="btn" onclick="makeCert()">Create certificate request</button></div>
 <div id="certWrap" class="hidden"><div class="card" id="certStatus"></div><div class="cert" id="certBox"></div><div class="row" style="margin-top:12px"><button class="btn" id="reqBtn" onclick="requestCert()">Request access from CEO/Admin</button><button class="btn" id="dlBtn" onclick="downloadCert()">🔒 Download image</button><button class="btn btnTeal" id="pdfBtn" onclick="printCert()">🔒 Download PDF</button><button class="btn btn2" onclick="shareCert()">📤 Share certificate</button></div></div><div class="card"><h2>My certificate requests</h2><div id="myCerts"></div></div>
 <div class="card"><h2>Verify certificate</h2><input class="field" id="verifyId" placeholder="Certificate ID"><button class="btn" onclick="verifyCert()">Verify</button><p id="verifyOut"></p></div>
 <div class="card"><h2>Student ID card</h2><div class="idcard"><small>VIRELION TECHNOLOGIES · SALEM</small><h2 id="idName">Please log in</h2><p id="idCourse">Generative AI</p><p class="small">ID: VIR-STU-001 · Valid: Course period<br>Call/WhatsApp: 9047070597</p></div><br><button class="btn" onclick="downloadId()">Download ID image</button></div>
 </section>
 
 <section id="more" class="view"><h1>More</h1><div class="grid" id="moreGrid"></div>
-<div class="card" id="adminCard"><h2>Admin dashboard</h2><p class="muted small">Staff/CEO only. Data stored on this device and synced to your account.</p><div id="analytics"></div><label>Publish notice</label><input class="field" id="newNotice" placeholder="New notice"><button class="btn" onclick="addNotice()">Publish locally</button><h3>🔐 Certificate access (CEO/Admin only)</h3><p class="muted small">Grant or revoke download access per student/certificate. Students can download & verify only after you grant. Stored on this device and synced to your account.</p><div id="certAdmin"></div><h3>💳 Course UPI payments (Admin approval)</h3><p class="muted small">FamApp email auto-verification is primary; admin approval is only a fallback. You can also reject/revoke here. Requests stored on this device and synced to your account.</p><div id="payAdmin"></div><h3>Enquiries on this device</h3><div id="enquiryList"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="printReport()">🖨️ Print report</button><button class="btn btn2" onclick="shareReport()">📤 Share report</button></div></div>
+<div class="card" id="adminCard"><h2>Admin dashboard</h2><p class="muted small">Staff/CEO only. Data is saved on this device. Export a backup to keep a copy.</p><div id="analytics"></div><label>Publish notice</label><input class="field" id="newNotice" placeholder="New notice"><button class="btn" onclick="addNotice()">Publish locally</button><h3>🔐 Certificate access (CEO/Admin only)</h3><p class="muted small">Grant or revoke download access per student/certificate. Students can download & verify only after you grant. Saved on this device; export a backup to keep a copy.</p><div id="certAdmin"></div><h3>💳 Course UPI payments (Admin approval)</h3><p class="muted small">FamApp email auto-verification is primary; admin approval is only a fallback. You can also reject/revoke here. Requests are saved on this device; export a backup to keep a copy.</p><div id="payAdmin"></div><h3>Enquiries on this device</h3><div id="enquiryList"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="printReport()">🖨️ Print report</button><button class="btn btn2" onclick="shareReport()">📤 Share report</button></div></div>
 <h2>Our team</h2><div class="team" id="team"></div>
 <h2>Gallery</h2><div class="gallery" id="gallery"></div>
 <div class="card"><h2>Visit us</h2><p>207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem, Tamil Nadu 636304, India</p><p>Open 9:00 AM – 8:00 PM, all seven days<br>Call / WhatsApp: <a href="tel:+919047070597" style="color:#f2c66d">9047070597</a></p><a class="btn btnTeal" target="_blank" href="https://www.google.com/maps/search/?api=1&query=207+JJDR+Nivas+Om+Sakthi+Nagar+Boominaickenpatti+Salem+636304">Open Google Map</a></div>
@@ -267,7 +267,7 @@ try{
 <div class="card"><h2>📍 Visit us</h2><p>207 JJDR Nivas, Om Sakthi Nagar, Boominaickenpatti, Salem, Tamil Nadu 636304, India<br>Open 9:00 AM – 8:00 PM, all seven days<br>Call / WhatsApp: <a href="tel:+919047070597" style="color:#f2c66d">9047070597</a></p><a class="btn btnTeal" target="_blank" href="https://www.google.com/maps/search/?api=1&query=207+JJDR+Nivas+Om+Sakthi+Nagar+Boominaickenpatti+Salem+636304">Open Google Map</a></div>
 <p class="muted small" style="text-align:center">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html" style="color:#c9963c">Privacy Policy</a></p></section>
 
-<section id="admission" class="view"><h1>Admission / Enquiry</h1><div class="card"><label>Your name</label><input class="field" id="enqName"><label>Phone / WhatsApp</label><input class="field" id="enqPhone"><label>Interested in</label><select class="field" id="enqCourse"></select><label>Mode</label><select class="field" id="enqMode"><option>Online</option><option>Offline Salem</option><option>Both / Not sure</option></select><label>Message</label><textarea class="field" id="enqMsg" rows="3"></textarea><button class="btn" onclick="submitEnquiry()">Save + WhatsApp enquiry</button><p class="muted small">synced to your account and opened in WhatsApp for you to send. Fees discussed personally.</p></div></section>
+<section id="admission" class="view"><h1>Admission / Enquiry</h1><div class="card"><label>Your name</label><input class="field" id="enqName"><label>Phone / WhatsApp</label><input class="field" id="enqPhone"><label>Interested in</label><select class="field" id="enqCourse"></select><label>Mode</label><select class="field" id="enqMode"><option>Online</option><option>Offline Salem</option><option>Both / Not sure</option></select><label>Message</label><textarea class="field" id="enqMsg" rows="3"></textarea><button class="btn" onclick="submitEnquiry()">Save + WhatsApp enquiry</button><p class="muted small">saved on this device and opened in WhatsApp for you to send. Fees discussed personally.</p></div></section>
 
 <section id="support" class="view"><h1>Support chat</h1><div class="card"><div class="chatBox" id="chatBox"></div><div class="row"><input class="field" id="chatIn" placeholder="Ask in English..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div><div class="row"><button class="chip" onclick="quickChat('What are the course fees?')">Fees</button><button class="chip" onclick="quickChat('Will I get a certificate?')">Certificate</button><button class="chip" onclick="quickChat('Is online class available?')">Online</button><button class="chip" onclick="quickChat('Is placement support available?')">Placement</button></div></div><a class="btn btnTeal" target="_blank" href="https://wa.me/919047070597?text=Hi%20Virelion%20Technologies%2C%20I%20need%20help">Chat on WhatsApp</a></section>
 <!-- Virelion ID CARDS + PORTAL v1 -->
@@ -324,7 +324,7 @@ try{
 <p class="muted small" style="text-align:center">© 2026 Virelion Technologies. Product of Virelion Technologies.</p>
 </section>
 <script>
-/* ===== Virelion ID cards + Staff/CEO portal (cloud sync) ===== */
+/* ===== Virelion ID cards + Staff/CEO portal ===== */
 (function(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -392,7 +392,7 @@ let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
 f.innerHTML='<p>✅ <b>'+esc(who)+'</b> · '+(portal.mode==='ceo'?'👑 CEO mode':'🧑‍🏫 Staff mode')+' <button class="chip" onclick="portalExit()">Exit</button></p>';
 let users=[];try{users=JSON.parse(localStorage.getItem('tcs-users')||'[]')}catch(e){}
 let students=users.length?users.map(u=>u.name):[];
-let today=new Date().toISOString().slice(0,10);if(!S.staffAtt[today])S.staffAtt[today]={};
+let today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(!S.staffAtt[today])S.staffAtt[today]={};
 d.innerHTML='<h3>📋 Today Attendance ('+today+')</h3>'+(students.length?'':'<p class="muted">No student accounts added yet.</p>')+students.map(n=>'<div class="attRow"><span>'+esc(n)+'</span><button class="chip '+(S.staffAtt[today][n]?'on':'')+'" onclick="toggleAtt(\''+esc(n).replace(/'/g,"\\'")+'\')">'+(S.staffAtt[today][n]?'✅ Present':'Mark present')+'</button></div>').join('')
 +'<h3>⚡ Quick professional actions</h3><div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" onclick="go(\'more\')">📊 Admin / Certificates</button><button class="chip" onclick="go(\'learn\')">📚 Batches</button><button class="chip" onclick="go(\'admission\')">✍️ Enquiries</button></div>'
 +(portal.mode==='ceo'?'<h3>🧑‍🏫 Staff approval code</h3><label>Staff</label><select class="field" id="approveStaff">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff login email</label><input class="field" id="approveEmail" type="email" placeholder="staff@gmail.com"><label>CEO signing key (paste only the first time)</label><textarea class="field" id="ceoKey" rows="2" placeholder="CEO key JSON"></textarea><button class="btn" onclick="makeStaffCode()">Generate approval code</button><textarea class="field" id="staffCodeOut" rows="3" readonly placeholder="Generated code will appear here"></textarea><p class="muted small">Staff can also use your own staff email + the default staff password. An approval code is valid for 30 days, only for that staff email.</p>':'')
@@ -400,12 +400,12 @@ d.innerHTML='<h3>📋 Today Attendance ('+today+')</h3>'+(students.length?'':'<p
 setRoleUI()}
 window.staffPasswordOk=staffPasswordOk;window.renderPortal=renderPortal;window.savePortal=savePortal;window.__tcsStaffPortalSet=function(nm,email){portal={mode:'staff',who:nm,email:email,account:email};savePortal();try{renderPortal()}catch(e){}};
 window.portalExit=function(){portal.who='';portal.email='';portal.mode='student';savePortal();renderPortal();toast('Switched to Student mode')};
-window.toggleAtt=function(n){let today=new Date().toISOString().slice(0,10);S.staffAtt[today][n]=!S.staffAtt[today][n];save();renderPortal()};
+window.toggleAtt=function(n){let today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());S.staffAtt[today][n]=!S.staffAtt[today][n];save();renderPortal()};
 window.staffEnter=async function(){let msg=t=>{let m=$('staffMsg');if(m)m.textContent=t;toast(t)};let name=$('staffSel').value,code=($('staffCode').value||'').trim(),sem=(($('staffEmail')?$('staffEmail').value:'')||curEmail()).trim().toLowerCase(),em=curEmail()||sem;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sem))return msg('🔒 Please enter a valid staff email (your staff email)');if(!code)return msg('🔒 Please enter the staff password');let lock;try{lock=JSON.parse(localStorage.getItem('tcs-staff-lock-v3')||'{"n":0,"until":0}')}catch(e){lock={n:0,until:0}}if(lock.until>Date.now())return msg('🔒 Too many wrong tries — wait '+Math.ceil((lock.until-Date.now())/60000)+' minute(s), then try again');let btn=$('staffEnterBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Checking…'}let ok=false;try{ok=await staffPasswordOk(code);if(!ok&&code.includes('.')){try{let parts=code.split('.');if(parts.length!==2)throw 0;let payload=JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));if(payload.app!=='tcs-staff'||payload.name!==name||payload.email!==sem||!payload.exp||payload.exp<Date.now())throw 0;let key=await crypto.subtle.importKey('jwk',STAFF_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(parts[1]),new TextEncoder().encode(parts[0]))}catch(e){ok=false}}}catch(e){ok=false}if(btn){btn.disabled=false;btn.textContent='🧑‍🏫 Staff Entry →'}if(!ok){lock.n=(lock.n||0)+1;if(lock.n>=5){lock.until=Date.now()+5*60e3;lock.n=0;localStorage.setItem('tcs-staff-lock-v3',JSON.stringify(lock));return msg('🔒 Wrong password 5 times — wait 5 minutes, then try again')}localStorage.setItem('tcs-staff-lock-v3',JSON.stringify(lock));return msg('🔒 Staff password is not correct ('+(5-lock.n)+' tries left) — check capital/small letters, or tap 👁 Show password')}localStorage.removeItem('tcs-staff-lock-v3');localStorage.removeItem('tcs-staff-lock');portal={mode:'staff',who:name,email:sem,account:em};savePortal();renderPortal();toast('✅ Welcome '+name+' — Staff mode open');let d=$('portalDash');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})};
 window.makeStaffCode=async function(){if(!isCeoAccount()||portal.mode!=='ceo')return toast('🔒 Only the CEO can generate a code');let name=$('approveStaff').value,em=$('approveEmail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Please enter a correct staff email');try{let raw=$('ceoKey').value.trim()||localStorage.getItem('tcs-ceo-signing-key')||'';if(!raw)return toast('Please paste the CEO signing key');let parsed=JSON.parse(raw),jwk=parsed.privateKey||parsed;let key=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);localStorage.setItem('tcs-ceo-signing-key',raw);let body=b64u(new TextEncoder().encode(JSON.stringify({app:'tcs-staff',name:name,email:em,exp:Date.now()+30*864e5})));let sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(body));$('staffCodeOut').value=body+'.'+b64u(sig);toast('✅ Approval code ready — send it only to that staff member')}catch(e){toast('CEO key is not correct')}};
 window.ceoEnter=function(){if(!isCeoAccount())return toast('🔒 Please log in with the CEO email');portal={mode:'ceo',who:'Rishi',email:curEmail()};savePortal();renderPortal()};
 /* updates */
-function renderUpdates(){ensureState();let html=S.updates.slice(0,10).map(u=>'<div class="updItem"><b>'+esc(u.t)+'</b><br><small class="muted">'+esc(u.by||'Virelion Technologies')+' · '+new Date(u.at).toLocaleDateString('en-IN')+'</small></div>').join('')||'<p class="muted">No updates yet.</p>';
+function renderUpdates(){ensureState();let html=S.updates.slice(0,10).map(u=>'<div class="updItem"><b>'+esc(u.t)+'</b><br><small class="muted">'+esc(u.by||'Virelion Technologies')+' · '+new Date(u.at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'})+'</small></div>').join('')||'<p class="muted">No updates yet.</p>';
 $('updatesList').innerHTML=html;let hu=$('homeUpdates');if(hu)hu.innerHTML=html}
 window.postUpdate=function(){if(portal.mode==='student')return toast('🔐 Only Staff/CEO entry can post updates');
 let t=$('updateText').value.trim();if(t.length<3)return toast('⚠️ Please type an update');
@@ -451,20 +451,20 @@ function renderAssign(){$('assignments').innerHTML=ASSIGN.map((a,i)=>`<div class
 function toggleAssign(i){S.done[i]=!S.done[i];S.prog=Math.min(100,62+Object.values(S.done).filter(Boolean).length*8);save();renderAssign();renderDash();toast(S.done[i]?'Assignment submitted':'Submission removed')}
 function renderDash(){$('progBar').style.width=S.prog+'%';$('progText').textContent=S.prog;$('attText').textContent=S.att+'%'}
 function markAttendance(){let d=new Date().toDateString();if(S.lastAtt===d){$('attMsg').textContent='Already marked today ✓';return}S.lastAtt=d;S.att=Math.min(100,S.att+1);save();renderDash();$('attMsg').textContent='Present marked ✓';toast('Attendance marked')}
-function feeReceipt(){let a=+$('feeAmt').value;if(!(a>0&&a<=10000000))return toast('Please enter a correct amount');let id='VIR-FEE-'+Date.now().toString().slice(-6);$('feeOut').innerHTML=`Receipt <b>${id}</b> · ₹${a.toLocaleString('en-IN')} · ${new Date().toLocaleDateString('en-IN')}<br>Real payment/receipt is confirmed personally by Virelion Technologies.`}
+function feeReceipt(){let a=+$('feeAmt').value;if(!(a>0&&a<=10000000))return toast('Please enter a correct amount');let id='VIR-FEE-'+Date.now().toString().slice(-6);$('feeOut').innerHTML=`Receipt <b>${id}</b> · ₹${a.toLocaleString('en-IN')} · ${new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'})}<br>Real payment/receipt is confirmed personally by Virelion Technologies.`}
 $('projects').innerHTML=['AI Resume Analyzer','Smart Attendance System','E-Commerce Web App','AI Chatbot Assistant','IoT Smart Monitoring'].map((p,i)=>`<div class="row between"><div><b>${p}</b><br><small class="muted">Final-year project concept · report, PPT, viva support</small></div><button class="chip" onclick="applyItem('${p}')">Enquire</button></div><hr style="border-color:#ffffff18">`).join('');
 $('jobs').innerHTML=[['AI / ML Intern','Salem + Online'],['Python Developer Trainee','Online'],['Full Stack Intern','Salem + Online'],['Data Analyst Trainee','Online']].map(j=>`<div class="row between"><div><b>${j[0]}</b><br><small class="muted">${j[1]} · Support track</small></div><button class="chip" onclick="applyItem('${j[0]}')">Apply</button></div><hr style="border-color:#ffffff18">`).join('');
 function applyItem(x){$('enqMsg').value='I need details about '+x+'.';go('admission');toast(x+' selected')}
-$('certCourse').innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).concat('<option>Internship</option>').join('');$('enqCourse').innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).concat('<option>Internship</option><option>Final-Year Project</option><option>Website / App</option>').join('');$('certDate').value=new Date().toISOString().slice(0,10);
+$('certCourse').innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).concat('<option>Internship</option>').join('');$('enqCourse').innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).concat('<option>Internship</option><option>Final-Year Project</option><option>Website / App</option>').join('');$('certDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function makeCert(){let name=$('certName').value.trim(),course=$('certCourse').value,date=$('certDate').value;if(name.length<2)return toast('Please enter a correct student name');let d=new Date(date+'T00:00:00');if(!date||isNaN(d))return toast('Please select the completion date');if(d>new Date())return toast('Completion date cannot be in the future');let id;do{id='VIR-'+d.getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}while(S.certs[id]);currentCert={id,name,course,date,status:'locked'};S.certs[id]=currentCert;save();$('certBox').innerHTML=`<small>VIRELION TECHNOLOGIES · SALEM</small><h2>Certificate of Completion</h2><p>This is to certify that</p><h2>${esc(name)}</h2><p>has successfully completed</p><h3>${esc(course)}</h3><p>${new Date(date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p><p><b>Certificate ID: ${id}</b></p><p class="small">Rishi Jaishankar Jayapriya · Founder & CEO<br>Verify in this app using Certificate ID</p>`;$('certWrap').classList.remove('hidden');$('verifyId').value=id;$('idName').textContent=name;$('idCourse').textContent=course;renderCertAccess();toast('🔒 Locked — request access from CEO/Admin')}
-function canvasCert(){let c=currentCert||{id:'',name:$('certName').value,course:$('certCourse').value,date:$('certDate').value};let cv=document.createElement('canvas');cv.width=1600;cv.height=1131;let x=cv.getContext('2d');x.fillStyle='#fffaf0';x.fillRect(0,0,1600,1131);x.strokeStyle='#c9963c';x.lineWidth=18;x.strokeRect(45,45,1510,1041);x.strokeRect(80,80,1440,971);x.fillStyle='#17233d';x.textAlign='center';x.font='700 34px Arial';x.fillText('VIRELION TECHNOLOGIES · SALEM',800,190);x.font='700 76px Georgia';x.fillText('Certificate of Completion',800,300);x.font='34px Arial';x.fillText('This is to certify that',800,410);x.font='700 72px Georgia';x.fillText(c.name,800,520);x.font='34px Arial';x.fillText('has successfully completed',800,620);x.font='700 52px Arial';x.fillText(c.course,800,710);x.font='32px Arial';x.fillText(new Date(c.date).toLocaleDateString('en-IN'),800,810);x.font='700 30px Arial';x.fillText('Certificate ID: '+c.id,800,920);x.font='28px Arial';x.fillText('Rishi Jaishankar Jayapriya · Founder & CEO',800,990);return cv}
+function canvasCert(){let c=currentCert||{id:'',name:$('certName').value,course:$('certCourse').value,date:$('certDate').value};let cv=document.createElement('canvas');cv.width=1600;cv.height=1131;let x=cv.getContext('2d');x.fillStyle='#fffaf0';x.fillRect(0,0,1600,1131);x.strokeStyle='#c9963c';x.lineWidth=18;x.strokeRect(45,45,1510,1041);x.strokeRect(80,80,1440,971);x.fillStyle='#17233d';x.textAlign='center';x.font='700 34px Arial';x.fillText('VIRELION TECHNOLOGIES · SALEM',800,190);x.font='700 76px Georgia';x.fillText('Certificate of Completion',800,300);x.font='34px Arial';x.fillText('This is to certify that',800,410);x.font='700 72px Georgia';x.fillText(c.name,800,520);x.font='34px Arial';x.fillText('has successfully completed',800,620);x.font='700 52px Arial';x.fillText(c.course,800,710);x.font='32px Arial';x.fillText(new Date(c.date).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}),800,810);x.font='700 30px Arial';x.fillText('Certificate ID: '+c.id,800,920);x.font='28px Arial';x.fillText('Rishi Jaishankar Jayapriya · Founder & CEO',800,990);return cv}
 function downloadCert(){if(!certGranted())return toast('🔒 Locked — CEO/Admin access is required');let a=document.createElement('a');a.download='Virelion-Technologies-Certificate.png';a.href=canvasCert().toDataURL('image/png');a.click()}
 function printCert(){if(!certGranted())return toast('🔒 Locked — CEO/Admin access is required');let w=open('','_blank');if(!w)return toast('Please allow popups to open the PDF');w.document.write('<title>Certificate</title><style>body{font-family:Georgia;text-align:center;padding:50px}.cert{border:8px double #c9963c;padding:60px}</style><div class="cert">'+$('certBox').innerHTML+'</div><script>print()<\/script>');w.document.close()}
 function shareCert(){if(!certGranted())return toast('🔒 Locked — CEO/Admin access is required');let c=S.certs[currentCert.id];let txt='🏅 '+c.name+' completed '+c.course+' at Virelion Technologies, Salem. Certificate ID: '+currentCert.id+' — verify in the Virelion Technologies app.';if(window.tcsShare)tcsShare('Virelion Technologies Certificate',txt);else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('Certificate details copied ✅')}}
-function reportText(){return 'Virelion Technologies — report ('+new Date().toLocaleDateString('en-IN')+')\nCourses: 24\nEnquiries on this device: '+S.enquiries.length+'\nCertificates: '+Object.keys(S.certs).length+'\nAttendance: '+S.att+'% · Progress: '+S.prog+'%'+(S.enquiries.length?'\n\nEnquiries:\n'+S.enquiries.map(e=>'- '+e.name+' — '+e.course+' ('+e.mode+')').join('\n'):'')}
+function reportText(){return 'Virelion Technologies — report ('+new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'})+')\nCourses: 24\nEnquiries on this device: '+S.enquiries.length+'\nCertificates: '+Object.keys(S.certs).length+'\nAttendance: '+S.att+'% · Progress: '+S.prog+'%'+(S.enquiries.length?'\n\nEnquiries:\n'+S.enquiries.map(e=>'- '+e.name+' — '+e.course+' ('+e.mode+')').join('\n'):'')}
 function printReport(){let w=open('','_blank');if(!w)return toast('Please allow popups to print the report');w.document.write('<title>Virelion Technologies report</title><pre style="font-family:monospace;font-size:15px;white-space:pre-wrap">'+esc(reportText())+'</pre><script>print()<\/script>');w.document.close()}
 function shareReport(){if(window.tcsShare)tcsShare('Virelion Technologies report',reportText());else if(navigator.clipboard){navigator.clipboard.writeText(reportText());toast('Report copied ✅')}}
-function verifyCert(){let id=$('verifyId').value.trim().toUpperCase(),c=S.certs[id];if(!c){$('verifyOut').innerHTML='❌ Certificate ID not found on this device. Check ID or contact 9047070597.';return}if(c.status!=='granted'){$('verifyOut').innerHTML='🔒 <b>Not approved yet</b> — this certificate is '+esc(c.status)+'. It becomes valid only after CEO/Admin Rishi grants access.';return}$('verifyOut').innerHTML=`✅ <b>Valid & approved by CEO/Admin</b><br>${esc(c.name)} · ${esc(c.course)} · ${esc(c.date)}<br><span class="muted small">Certificate records are stored on this device and synced to your account.</span>`}
+function verifyCert(){let id=$('verifyId').value.trim().toUpperCase(),c=S.certs[id];if(!c){$('verifyOut').innerHTML='❌ Certificate ID not found on this device. Check ID or contact 9047070597.';return}if(c.status!=='granted'){$('verifyOut').innerHTML='🔒 <b>Not approved yet</b> — this certificate is '+esc(c.status)+'. It becomes valid only after CEO/Admin Rishi grants access.';return}$('verifyOut').innerHTML=`✅ <b>Valid & approved by CEO/Admin</b><br>${esc(c.name)} · ${esc(c.course)} · ${esc(c.date)}<br><span class="muted small">Certificate records are saved on this device. Export a backup to keep a copy.</span>`}
 
 function certGranted(){return !!(currentCert&&S.certs[currentCert.id]&&S.certs[currentCert.id].status==='granted')}
 function requestCert(){if(!currentCert)return toast('First create a certificate request');let c=S.certs[currentCert.id];if(!c)return toast('Please create the certificate request again');if(c.status==='granted')return toast('✅ Already approved — you can download it');c.status='requested';c.requestedAt=new Date().toISOString();currentCert=c;save();renderCertAccess();toast('📩 Request sent — please wait for CEO/Admin approval')}
@@ -525,7 +525,7 @@ $('plMeta').textContent=`${l.chap} · Lesson ${curLesson+1}/${c.lessons.length}:
 $('subtitle').textContent=locked?t.locked:t.welcome(c.t,l.title);
 $('transcript').textContent=locked?t.locked+' — '+t.demo:t.welcome(c.t,l.title)+' '+t.body(l.title);
 $('notes').innerHTML=locked?'':t.note(l.title).map(n=>`<p>• ${esc(n)}</p>`).join('');
-$('quiz').innerHTML=locked?'':`<p><b>${esc(t.quizQ(l.title))}</b></p>`+t.opts.map((o,i)=>`<button class="chip lessonBtn" onclick="answerQuiz(${i})">${esc(o)}</button>`).join('')+'<p id="quizOut"></p>';
+$('quiz').innerHTML=locked?'':`<p><b>${esc(t.quizQ(l.title))}</b></p>`+t.opts.map((o,i)=>`<button class="chip lessonBtn" onclick="answerQuiz(${i})">${esc(o)}</button>`).join('')+'<p id="quizOut">'+(S.quizDone&&S.quizDone[c.id+':'+curLesson]?'✅ Assessment passed — saved on this device':'')+'</p>';
 $('lessonList').innerHTML='<h3>Curriculum</h3>'+c.lessons.map((x,i)=>`<button class="chip lessonBtn ${i===curLesson?'on':''}" onclick="jumpLesson(${i})">${i===0?'▶':S.owned[c.id]?'▶':'🔒'} ${x.chap} · ${x.title} (${x.mins}m) ${S.lessonDone[c.id+':'+i]?'✓':''}</button>`).join('');
 let wp=S.watched[c.id+':'+curLesson]||0;playSec=Math.round(wp/100*l.mins*60);$('plBar').style.width=wp+'%';stopPlay();renderCertProgress()}
 function jumpLesson(i){if(!curCourse||i<0||i>=curCourse.lessons.length)return;curLesson=i;renderLesson()}
@@ -544,7 +544,7 @@ if(!pr.eligible){toast('🏅 '+pr.done+'/'+pr.total+' lessons and assessment '+p
 let user=window.tcsUser;if(!user||!user.email){toast('🔐 Please log in / sign up first — the certificate goes to your registered email');go('home');return}
 if(!S.owned[curCourse.id]){toast('🔒 Certificate is only for owned courses — please verify payment');return}
 let exist=Object.entries(S.certs).find(([k,v])=>v.course===curCourse.t&&v.email===user.email&&v.status==='granted');let id=exist?exist[0]:'VIR-REC-'+curCourse.id.toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
-let date=new Date().toISOString().slice(0,10);
+let date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 if(!exist)S.certs[id]={name:user.name,course:curCourse.t,date,status:'granted',grantedBy:'Recorded course watch + assessment completion',email:user.email,phone:user.phone||''};else date=S.certs[id].date||date;
 currentCert=S.certs[id];currentCert.id=id;save();
 $('certName').value=user.name;go('certify');loadCert(id);
@@ -556,7 +556,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am Virelion AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix2').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix3').catch(()=>{});
 
 /* Virelion AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -607,7 +607,7 @@ function aiVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p>Your data is <b>saved on this phone</b> for offline use. Export a backup anytime to keep a copy or move to a new phone.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -617,7 +617,7 @@ function aiVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -629,7 +629,7 @@ function status(){var el=document.getElementById("tcs-backup-status");if(!el)ret
  if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
  else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
- download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
 window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
  Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
@@ -639,7 +639,7 @@ window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
    rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
   else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
- download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+".csv");window.tcsToast("CSV downloaded ✅");};
 var undoFn=null,undoTimer=null;
 window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
@@ -711,8 +711,8 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
  <div class="tcs-auth-card">
   <h1>Virelion Technologies</h1>
-  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
-  <div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;margin-bottom:6px">
+  <p id="tcs-auth-sub">Students: continue with Google — no code needed. Login is required to use this app.</p>
+  <div id="tcs-staff-box" style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;margin-bottom:6px">
    <button type="button" class="tcs-auth-btn" id="tcs-staff-toggle" style="margin:0">🧑‍🏫 Staff Entry</button>
    <div id="tcs-staff-form" hidden>
     <p style="margin:10px 0 2px;font-size:.92rem;line-height:1.5">Staff: enter your <b>mail id + staff password</b>. No code needed.</p>
@@ -726,16 +726,16 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
   </div>
   <div id="tcs-auth-login">
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
-   <div class="tcs-auth-or">— or with email —</div>
-   <label for="tcs-email">Email</label>
-   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <div style="display:none!important" aria-hidden="true" class="tcs-auth-or">— or with email —</div>
+   <label style="display:none!important" aria-hidden="true" for="tcs-email">Email</label>
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com" style="display:none!important" aria-hidden="true" tabindex="-1">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">Email login code</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code from your email">
     <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify email code &amp; login</button>
    </div>
-   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
-   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled style="display:none!important" aria-hidden="true" tabindex="-1">Loading login…</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw" style="display:none!important" aria-hidden="true" tabindex="-1">Use email + password instead</button>
    <div id="tcs-pw-row" hidden>
     <label for="tcs-pw">Password</label>
     <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
@@ -745,7 +745,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
   </div>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
-  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.<br><a href="privacy.html">Privacy Policy</a> · <a href="https://wa.me/919047070597" target="_blank">WhatsApp Support 9047070597</a></div>
  </div>
 </div>
 <button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
@@ -780,7 +780,7 @@ function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createCl
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
 function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
- var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ var so=document.getElementById("tcs-send-otp");if(so)so.textContent="";
  if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
  var sc=document.createElement("script");sc.src=src;sc.async=true;
@@ -890,7 +890,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(k!=="tcs-portal"&&!/^tcs-staff-lock/.test(k)&&!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(k!=="tcs-portal"&&!/^tcs-staff-lock/.test(k)&&!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1&&!sessionStorage.getItem('az3PurgeReload')){window.__tcsSamplePurgedReload=1;try{sessionStorage.setItem('az3PurgeReload','1')}catch(e){}var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -1274,7 +1274,7 @@ setTimeout(applyIdentity,1200);setTimeout(applyIdentity,3000);
 var CODE={
 genai:['prompt = "Explain RAG in simple words"','answer = llm.generate(prompt)','print(answer)  # AI reply appears here'],
 prompt:['role = "You are a career coach"','task = "Write a 3-line resume summary"','prompt = role + "\\n" + task','print(prompt)'],
-python:['name = "Rishi"','for day in range(1, 4):','    print(name, "Day", day)','# Output: Rishi Day 1 ...'],
+python:['name = "Rishi"  # variable stores text','age = 21        # variable stores a number','for day in range(1, 4):  # loop 3 times','    print(name, "Day", day)','# Output: Rishi Day 1 / Day 2 / Day 3'],
 fullstack:['<button onclick="buy()">Buy course</button>','<script>','function buy(){ alert("Order placed!") }','<\/script>'],
 datasci:['import pandas as pd','df = pd.read_csv("sales.csv")','print(df.groupby("city").sum())'],
 ml:['from sklearn.linear_model import LinearRegression','model = LinearRegression()','model.fit(X_train, y_train)','print(model.predict(X_test))'],
@@ -1299,7 +1299,14 @@ function lessonInfo(){
  else if(/machine/.test(t))key='ml';else if(/react/.test(t))key='react';
  else if(/java/.test(t))key='java';else if(/sql|power bi/.test(t))key='sqlbi';
  else if(/flutter/.test(t))key='flutter';
- return {title:title,meta:meta,lines:CODE[key]};}
+ var lines=CODE[key];
+ if(key==='python'){var m=meta.toLowerCase();
+  if(/function|oop/.test(m))lines=['def greet(name):  # function definition','    return "Hello " + name','print(greet("Rishi"))','# Output: Hello Rishi'];
+  else if(/file|api/.test(m))lines=['import requests  # call an API','data = requests.get("https://api.example.com").json()','print(data)  # show the response'];
+  else if(/pandas|data/.test(m))lines=['import pandas as pd','df = pd.read_csv("sales.csv")','print(df.head())  # first 5 rows'];
+  else if(/automation/.test(m))lines=['import os  # automate files','for f in os.listdir("."):','    print(f)  # every file name'];
+  else if(/project/.test(m))lines=['tasks = []  # mini project: to-do app','tasks.append("Learn Python")','print(tasks)'];}
+ return {title:title,meta:meta,lines:lines};}
 function renderCode(step){
  var cs=ensureStage();if(!cs)return;cs.classList.add('on');
  var info=lessonInfo();
@@ -1404,4 +1411,121 @@ document.addEventListener('tcs-login',function(){setTimeout(tick,400)});
 })();
 </script>
 <!-- /virelion-azfix2 -->
+
+<!-- virelion-azfix3 -->
+<style id="virelion-azfix3-css">
+html,body{overflow-x:hidden!important;max-width:100%}
+.app{padding-bottom:190px!important}
+/* single drawer only: native duplicate drawer + header menuBtn removed */
+#drawerWrap,#menuBtn{display:none!important}
+/* profile drawer is LEFT drawer: closed must slide LEFT out of frame (was stuck visible) */
+#tcs-profile-menu{transform:translateX(-115%)!important;transition:transform .28s ease!important;visibility:hidden}
+#tcs-profile-menu.open{transform:translateX(0)!important;visibility:visible}
+#tcs-drawer-backdrop{z-index:94!important}
+#tcs-profile-menu{z-index:95!important}
+/* student login: Google prominent first, staff below, no code method */
+.tcs-auth-card{display:flex;flex-direction:column}
+.tcs-auth-card h1{order:1}#tcs-auth-sub{order:2}#tcs-auth-login{order:3}#tcs-staff-box{order:5;margin-top:16px}
+#tcs-profile-form{order:6}#tcs-auth-msg{order:7}.tcs-auth-foot{order:8}
+#tcs-google{padding:19px 16px!important;font-size:1.12rem!important;border:2px solid #c9963c!important;border-radius:16px!important;box-shadow:0 14px 34px rgba(201,150,60,.35);background:#fff!important}
+#tcs-send-otp,#tcs-toggle-pw,#tcs-otp-row,#tcs-pw-row,.tcs-auth-or{display:none!important}
+#tcs-auth-login label[for="tcs-email"],#tcs-email{display:none!important}
+/* chatbot visible pill above Admission, panel centred in frame */
+#az2Chat{width:auto!important;height:52px!important;border-radius:999px!important;padding:0 18px;font-size:1rem!important;font-weight:900;color:#3d1226;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;z-index:46!important}
+body:has(>#tcs-auth-gate:not([hidden])) #az2Chat,body:has(>#tcs-auth-gate:not([hidden])) #tcs-quick-add{display:none!important}
+.aiPanel{left:50%!important;transform:translate(-50%,24px) scale(.97)!important}
+.aiPanel.open{transform:translate(-50%,0) scale(1)!important}
+#codeStage{display:block}
+#codeStage:not(.on){display:none}
+@media(max-width:430px){header{padding-left:56px!important;padding-right:56px!important}#roleBtn{max-width:76px!important}}
+</style>
+<script id="virelion-azfix3-js">
+(function(){
+var CEO={'rishijaishankarjayapriya@gmail.com':1,'vireliontechnologies@gmail.com':1,'rishuapp.official@gmail.com':1,'rishijayapriya@gmail.com':1};
+var STAFF={'gobikakt24@gmail.com':'Gobika K'};
+function email(){try{if(window.tcsUser&&tcsUser.email)return String(tcsUser.email).toLowerCase()}catch(e){}
+ try{var pr=JSON.parse(localStorage.getItem('tcs_profile_tcsapp')||'null');if(pr&&pr.email)return String(pr.email).toLowerCase()}catch(e){}
+ try{var ss=JSON.parse(localStorage.getItem('tcs-session')||'null');if(ss&&ss.email)return String(ss.email).toLowerCase()}catch(e){}return ''}
+function portal(){try{return JSON.parse(localStorage.getItem('tcs-portal')||'{}')}catch(e){return{}}}
+function loggedIn(){var g=document.getElementById('tcs-auth-gate');return !g||g.hidden}
+function toast3(t){if(window.toast)toast(t)}
+/* --- drawer: single, toggleable, never stuck/auto --- */
+function closeDrawers(){var m=document.getElementById('tcs-profile-menu');if(m)m.classList.remove('open');
+ var b=document.getElementById('tcs-drawer-backdrop');if(b)b.classList.remove('open');
+ var d=document.getElementById('drawerWrap');if(d)d.classList.remove('open');
+ var pb=document.getElementById('tcs-profile-btn');if(pb)pb.setAttribute('aria-expanded','false');}
+function toggleDrawer(){var m=document.getElementById('tcs-profile-menu');if(!m)return;
+ var open=!m.classList.contains('open');closeDrawers();
+ if(open){m.classList.add('open');var b=document.getElementById('tcs-drawer-backdrop');if(b)b.classList.add('open');
+  var pb=document.getElementById('tcs-profile-btn');if(pb)pb.setAttribute('aria-expanded','true');}}
+closeDrawers();
+var hb=document.getElementById('tcs-hamburger');if(hb)hb.onclick=function(e){e.stopPropagation();toggleDrawer()};
+var pb=document.getElementById('tcs-profile-btn');if(pb)pb.onclick=function(e){e.stopPropagation();toggleDrawer()};
+var bd=document.getElementById('tcs-drawer-backdrop');if(bd)bd.onclick=closeDrawers;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawers();if(window.toggleAI)toggleAI(false)}});
+if(window.go&&!window.go.__az3){var og=window.go;window.go=function(v){closeDrawers();return og.apply(this,arguments)};window.go.__az3=1}
+function dedupeMenu(){var navs=document.querySelectorAll('#tcs-drawer-nav');
+ navs.forEach(function(n,i){if(i>0)n.remove()});
+ var nav=document.getElementById('tcs-drawer-nav');if(!nav)return;
+ var seen={};nav.querySelectorAll('button').forEach(function(b){var k=b.dataset.az2view||b.textContent.trim();
+  if(seen[k])b.remove();else seen[k]=1;
+  if(!b.__az3){b.__az3=1;b.addEventListener('click',closeDrawers)}});}
+/* --- role tabs security + CEO/staff restore on load/login --- */
+function authorized(m){var em=email(),po=portal();
+ if(m==='ceo')return !!CEO[em];
+ if(m==='staff')return !!STAFF[em]||(po.mode==='staff'&&!!po.who&&(!po.account||po.account===em||po.email===em));
+ return true}
+if(window.portalMode&&!window.portalMode.__az3){var op=window.portalMode;
+ window.portalMode=function(m){if((m==='ceo'||m==='staff')&&!authorized(m)){
+   toast3(m==='ceo'?'🔒 CEO entry opens only with the CEO Google login':'🔒 Staff entry: use Staff Entry on the login page with your staff email');
+   return op('student')}return op(m)};window.portalMode.__az3=1}
+function fixTabs(){var s=document.getElementById('pbStaff'),c=document.getElementById('pbCeo');
+ if(s)s.style.display=authorized('staff')?'':'none';
+ if(c)c.style.display=authorized('ceo')?'':'none';
+ var rb=document.getElementById('roleBtn'),po=portal();
+ if(rb)rb.textContent=(po.mode==='ceo'&&authorized('ceo'))?'👑 CEO':(po.mode==='staff'&&authorized('staff'))?'🧑‍🏫 Staff':'Student';}
+var restoredFor='';
+function restoreRole(){if(!loggedIn())return;var em=email();if(!em||restoredFor===em)return;
+ if(CEO[em]){restoredFor=em;try{localStorage.setItem('tcs-portal',JSON.stringify({mode:'ceo',who:'Rishi',email:em,account:em}))}catch(e){}
+  if(window.portalMode)portalMode('ceo');}
+ else if(STAFF[em]){restoredFor=em;if(window.__tcsStaffPortalSet)__tcsStaffPortalSet(STAFF[em],em);}}
+document.addEventListener('tcs-login',function(){restoredFor='';closeDrawers();setTimeout(restoreRole,350);setTimeout(fixTabs,500)});
+/* --- ID privacy strong + download guard --- */
+function fixIds3(){var em=email(),isCeo=!!CEO[em]&&portal().mode==='ceo',staffName=(portal().mode==='staff'&&portal().who)||STAFF[em]||'';
+ var ceo=document.getElementById('ceoIdWrap'),st=document.getElementById('staffIdWrap');
+ if(ceo){var cc=ceo.closest('.card')||ceo;cc.style.display=isCeo?'':'none';ceo.style.display=isCeo?'':'none'}
+ if(st){var sc=st.closest('.card')||st;sc.style.display=staffName?'':'none';st.style.display=staffName?'':'none';
+  if(staffName)st.querySelectorAll('.idCard').forEach(function(c){var mine=c.textContent.indexOf(staffName)>-1;
+   c.style.display=mine?'':'none';var btn=c.nextElementSibling;
+   if(btn&&btn.tagName==='BUTTON')btn.style.display=mine?'':'none'})}
+ var mine2=document.getElementById('myStaffId');
+ if(mine2&&!isCeo&&!staffName)mine2.remove();
+ if(mine2&&staffName&&mine2.textContent.indexOf(staffName)<0&&!isCeo)mine2.remove();}
+if(window.downloadPersonId&&!window.downloadPersonId.__az3){var od=window.downloadPersonId;
+ window.downloadPersonId=function(i){var em=email(),po=portal();
+  if(i===0&&!(CEO[em]&&po.mode==='ceo'))return toast3('🔒 CEO ID card is private');
+  if(i>0&&po.mode!=='staff'&&!STAFF[em])return toast3('🔒 Staff ID cards are private');
+  return od.apply(this,arguments)};window.downloadPersonId.__az3=1}
+/* --- chatbot visible labelled pill --- */
+function fixChat(){var b=document.getElementById('az2Chat');
+ if(!b){b=document.createElement('button');b.id='az2Chat';document.body.appendChild(b)}
+ b.textContent='💬 Virelion AI';b.setAttribute('aria-label','Open Virelion AI chatbot');
+ b.style.display=loggedIn()?'':'none';
+ b.onclick=function(){if(window.toggleAI)toggleAI()};}
+/* --- Google-only student login tidy --- */
+function fixLogin(){['tcs-send-otp','tcs-toggle-pw','tcs-otp-row','tcs-pw-row','tcs-email'].forEach(function(id){
+  var e=document.getElementById(id);if(e){e.style.display='none';e.setAttribute('aria-hidden','true')}});
+ var g=document.getElementById('tcs-google');if(g&&!g.dataset.az3){g.dataset.az3='1';
+  var note=document.createElement('p');note.id='az3GoogleNote';
+  note.style.cssText='text-align:center;font-weight:700;color:#4b5563;margin:10px 0 0';
+  note.textContent='Student login: Google only — no code needed.';
+  g.parentNode.insertBefore(note,g.nextSibling);}}
+function tick(){dedupeMenu();fixTabs();fixIds3();fixChat();fixLogin();
+ var m=document.getElementById('tcs-profile-menu'),b=document.getElementById('tcs-drawer-backdrop');
+ if(b&&(!m||!m.classList.contains('open')))b.classList.remove('open');
+ if(!loggedIn())closeDrawers();}
+setInterval(tick,1000);setTimeout(tick,250);setTimeout(restoreRole,900);setTimeout(restoreRole,2500);
+})();
+</script>
+<!-- /virelion-azfix3 -->
 </body></html>
