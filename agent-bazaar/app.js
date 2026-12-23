@@ -105,8 +105,6 @@ function analyticsHTML(){
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
  en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Agent Bazaar builds and owns every agent in this store — resume, tutor, shop, reels and more. You just use them: pay per use or subscribe. Every language, fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
- tanglish:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Namma agents · Ellaa language-um',heroH:'Powerful AI agents.<br><span class="grad">Oru simple subscription.</span>',heroP:'Indha store-la irukura ellaa agents-um Agent Bazaar create panni own pandrom — resume, tutor, kadai, reels ellame. Nee use mattum pannu: per-use pay pannu illa subscribe pannu. Ellaa language-um, ovvoru country-kum fair price.',ctaCreate:'Idea suggest pannu',ctaBrowse:'Agents paaru',searchPh:'Agent, skill search pannu…',trending:'Trending agents',trendingSub:'Inga start pannunga — free try irukku',perUse:'/ use',free:'FREE',useAgent:'Use pannu',how:'Epdi work aagum'},
- ta:{store:'கடை',favorites:'பிடித்தவை',create:'யோசனை',earn:'பற்றி',pricing:'விலை',heroK:'எங்கள் agents · எல்லா மொழிகளும்',heroH:'சக்திவாய்ந்த AI agents.<br><span class="grad">ஒரே எளிய subscription.</span>',heroP:'இந்தக் கடையில் உள்ள எல்லா agents-உம் Agent Bazaar உருவாக்கி சொந்தமாக வைத்திருக்கிறது. நீங்கள் பயன்படுத்தினால் போதும் — per-use அல்லது subscription. எல்லா மொழிகளும், நியாயமான விலை.',ctaCreate:'யோசனை சொல்லுங்கள்',ctaBrowse:'Agents பார்',searchPh:'Agent தேடுங்கள்…',trending:'பிரபல agents',trendingSub:'இந்த வாரம் உலகம் முழுவதும்',perUse:'/ பயன்பாடு',free:'இலவசம்',useAgent:'பயன்படுத்து',how:'எப்படி வேலை செய்கிறது'},
  hi:{store:'स्टोर',favorites:'पसंदीदा',create:'आइडिया',earn:'बारे में',pricing:'कीमत',heroK:'हमारे agents · हर भाषा',heroH:'शक्तिशाली AI agents।<br><span class="grad">एक आसान subscription।</span>',heroP:'इस स्टोर के सभी agents Agent Bazaar बनाता और own करता है। आप बस उपयोग करें — per-use या subscription। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'आइडिया दें',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कैसे काम करता है'},
  es:{store:'Tienda',favorites:'Favoritos',create:'Idea',earn:'Info',pricing:'Precios',heroK:'Agentes propios · Todos los idiomas',heroH:'Agentes de IA potentes.<br><span class="grad">Una suscripción simple.</span>',heroP:'Agent Bazaar crea y es dueño de cada agente de esta tienda. Tú solo los usas: paga por uso o suscríbete. Todos los idiomas, precio justo en cada país.',ctaCreate:'Sugerir una idea',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo funciona'},
  ar:{store:'المتجر',favorites:'المفضلة',create:'فكرة',earn:'حول',pricing:'الأسعار',heroK:'وكلاؤنا · كل اللغات',heroH:'وكلاء ذكاء اصطناعي أقوياء.<br><span class="grad">اشتراك واحد بسيط.</span>',heroP:'Agent Bazaar يبني ويمتلك كل وكيل في هذا المتجر. أنت تستخدم فقط: ادفع لكل استخدام أو اشترك. كل اللغات، وسعر عادل في كل دولة.',ctaCreate:'اقترح فكرة',ctaBrowse:'تصفح الوكلاء',searchPh:'ابحث عن وكيل…',trending:'الوكلاء الرائجون',trendingSub:'الأكثر استخدامًا هذا الأسبوع',perUse:'/ استخدام',free:'مجاني',useAgent:'استخدم الوكيل',how:'كيف يعمل'},
@@ -121,7 +119,7 @@ let state = load();
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('agent-bazaar-v1') || 'null');
-    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.trialGranted) { s.credits = Math.max(s.credits||0, 49); s.trialGranted = true; } return s; }
+    if (s && (s.v === 1 || s.v === 2)) { s.v = 2; if(s.lang==='tanglish'||s.lang==='ta')s.lang='en'; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.trialGranted) { s.credits = Math.max(s.credits||0, 49); s.trialGranted = true; } return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
   return { v:2, sessions:{}, view:'home', lang: 'en', country:'IN',
@@ -240,7 +238,7 @@ function viewHome(){
       <div class="how">
         <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
         <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0.19,state.country)}</h3><p>Preview free. One paid session includes up to 10 messages. Or subscribe for monthly credits. Price auto-adjusts to your country.</p></div>
-        <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>Tamil, Tanglish, Hindi, Spanish, Arabic — type how you speak. The agent replies in your language.</p></div>
+        <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>English by default worldwide — type naturally and the agent replies in English.</p></div>
       </div>
       <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
     </section>
@@ -325,37 +323,25 @@ function openAgent(id){
 }
 
 /* ---------- chat (simulated agent brain, language-aware) ---------- */
-const LANG_NAME = {en:'English',tanglish:'Tanglish',ta:'தமிழ்',hi:'हिन्दी',bn:'বাংলা',te:'తెలుగు',kn:'ಕನ್ನಡ',ml:'മലയാളം',ar:'العربية',zh:'中文',ja:'日本語',ko:'한국어',ru:'Русский',es:'Español',fr:'Français',pt:'Português',de:'Deutsch',sw:'Kiswahili',id:'Bahasa Indonesia'};
+const LANG_NAME = {en:'English',hi:'हिन्दी',bn:'বাংলা',te:'తెలుగు',kn:'ಕನ್ನಡ',ml:'മലയാളം',ar:'العربية',zh:'中文',ja:'日本語',ko:'한국어',ru:'Русский',es:'Español',fr:'Français',pt:'Português',de:'Deutsch',sw:'Kiswahili',id:'Bahasa Indonesia'};
 
 function agentReply(a, userText, lang){
   const q = userText.toLowerCase();
-  const tg = lang==='tanglish' || lang==='ta';
+  const tg = false; /* English only UI */
   const R = {
-    resume: tg ? `Super da! Resume ready pandren.\n\n**Structure:**\n1. Name + target role headline\n2. Skills (job-ku match aagura keywords)\n3. Experience — numbers-oda achievements\n4. Education + projects\n\nUn experience illa old resume paste pannu, naan ATS-ready-aa rewrite panni tharen. Endha job-ku apply pandra-nu sollu, adhukku etha maadhiri keywords add panniduven.`
-      : `Let's build your resume.\n\n**Structure I'll use:**\n1. Name + target-role headline\n2. Skills with ATS keywords for your role\n3. Experience as achievements with numbers\n4. Education + projects\n\nPaste your experience or old resume, and tell me the job you're targeting — I'll rewrite it ATS-ready.`,
-    interview: tg ? `Va da, mock interview start pannalam! Naan oru question keppen, nee answer pannu, naan score + improvement solluven.\n\n**Question 1:** "Tell me about yourself."\n\n60 seconds-la sollu — past, present, future. Ready-aa?`
-      : `Let's start your mock interview. I'll ask one question at a time, score your answer, and show how to improve it.\n\n**Question 1:** "Tell me about yourself."\n\nKeep it to 60 seconds: past → present → future. Go ahead.`,
-    shop: tg ? `Bill ready da 🧾\n\nItems paste pannu illa voice-la sollu — naan total, balance, udhaar ellame calculate panniduven.\n\nExample: "2 kg rice 120, 1 litre oil 145, Ramesh udhaar-la add pannu"\n\nInnaiku sales summary venum-na "summary" nu sollu.`
-      : `Ready to bill 🧾\n\nType or speak the order — I'll calculate the total, change and udhaar automatically.\n\nExample: "2 kg rice 120, 1 litre oil 145, add to Ramesh udhaar"\n\nSay "summary" for today's sales report.`,
-    tutor: tg ? `Va da, step-by-step solli tharen.\n\nProblem-a paste pannu. Naan answer mattum thara maatten — epdi solve pannanum-nu puriya vechu, apram oru practice question-um tharuven.\n\nExample: "3x + 7 = 22" illa "percentage epdi calculate pandradhu?"`
-      : `Let's learn it step by step.\n\nPaste your problem. I won't just give the answer — I'll explain the method, then give you a practice question.\n\nExample: "3x + 7 = 22" or "How do percentages work?"`,
-    reel: tg ? `Reel script ready pandren da 🎬\n\nTopic sollu, naan tharen:\n• 2-second hook\n• 30-second script (timing-oda)\n• Screen text\n• Caption + hashtags\n\nExample: "AI jobs pathi Tanglish reel" illa "en cooking page-ku hook ideas"`
-      : `Give me a topic and I'll write your hook, 30-second script with timing, on-screen text, caption and hashtags.`,
+    resume: `Let's build your resume.\n\n**Structure I'll use:**\n1. Name + target-role headline\n2. Skills with ATS keywords for your role\n3. Experience as achievements with numbers\n4. Education + projects\n\nPaste your experience or old resume, and tell me the job you're targeting — I'll rewrite it ATS-ready.`,
+    interview: `Let's start your mock interview. I'll ask one question at a time, score your answer, and show how to improve it.\n\n**Question 1:** "Tell me about yourself."\n\nKeep it to 60 seconds: past → present → future. Go ahead.`,
+    shop: `Ready to bill 🧾\n\nType or speak the order — I'll calculate the total, change and udhaar automatically.\n\nExample: "2 kg rice 120, 1 litre oil 145, add to Ramesh udhaar"\n\nSay "summary" for today's sales report.`,
+    tutor: `Let's learn it step by step.\n\nPaste your problem. I won't just give the answer — I'll explain the method, then give you a practice question.\n\nExample: "3x + 7 = 22" or "How do percentages work?"`,
+    reel: `Give me a topic and I'll write your hook, 30-second script with timing, on-screen text, caption and hashtags.`,
     language: `Great, let's practice! I'll correct you gently and teach the phrase you actually need.\n\nTry this: tell me about your day in 2–3 English sentences. Don't worry about mistakes — that's my job to fix.`,
-    money: tg ? `Money plan ready pandren da 💰\n\nUn monthly income + main expenses sollu. Naan budget, emergency fund target, savings plan ellame simple-aa ready panniduven.\n\nExample: "Salary 25,000. Rent 6,000. Bike-ku 6 months-la save pannanum."`
-      : `Tell me your monthly income and main expenses. I'll build a simple budget, emergency-fund target and savings plan.`,
-    poster: tg ? `Poster copy ready da 🎨\n\nShop name + offer sollu. Naan poster text, WhatsApp message, caption — moonume ready panni tharen.\n\nExample: "Mobile shop, Diwali 20% offer"`
-      : `Tell me your shop name and offer. I'll write poster copy, a WhatsApp message and a caption.`,
-    exam: tg ? `Study plan ready pandren da 📚\n\nSubjects, exam date, daily evlo hours padikkalam-nu sollu. Revision timetable + daily targets ready panniduven.`
-      : `Tell me your subjects, exam date and daily study hours. I'll build a revision timetable with daily targets.`,
-    sales: tg ? `Customer reply ready pandren da 💬\n\nCustomer message-a paste pannu. Friendly, short, closing — 3 options tharen. Discount kettaalum price protect panni reply pannalam.`
-      : `Paste the customer message. I'll give friendly, short and closing reply options.`,
-    chef: tg ? `Samaikalam va da 🍲\n\nFridge-la enna irukku, evlo time irukku-nu sollu. Exact quantity-oda recipe tharen.\n\nExample: "Egg, tomato, onion irukku. 15 minutes dhaan."`
-      : `Tell me what's in your fridge and how much time you have. I'll give a recipe with exact quantities.`,
-    story: tg ? `Kadhai sollren da 🌙\n\nKuzhandhai peru, vayasu, pidicha animal sollu. Avane hero-va vechu oru azhagana kadhai ready panniduven.`
-      : `Tell me the child's name, age and favourite animal. I'll create a gentle original story with them as the hero.`,
-    custom: tg ? `Vanakkam da! Naan **${a.name}**. ${a.tagline}\n\nUnakku enna help venum-nu sollu, naan seiyren.`
-      : `Hello! I'm **${a.name}**. ${a.tagline}\n\nTell me what you need and I'll get it done.`
+    money: `Tell me your monthly income and main expenses. I'll build a simple budget, emergency-fund target and savings plan.`,
+    poster: `Tell me your shop name and offer. I'll write poster copy, a WhatsApp message and a caption.`,
+    exam: `Tell me your subjects, exam date and daily study hours. I'll build a revision timetable with daily targets.`,
+    sales: `Paste the customer message. I'll give friendly, short and closing reply options.`,
+    chef: `Tell me what's in your fridge and how much time you have. I'll give a recipe with exact quantities.`,
+    story: `Tell me the child's name, age and favourite animal. I'll create a gentle original story with them as the hero.`,
+    custom: `Hello! I'm **${a.name}**. ${a.tagline}\n\nTell me what you need and I'll get it done.`
   };
   if (!R[a.kind]) a = {...a, kind:'custom'};
   let reply = R[a.kind] || R.custom;
@@ -365,10 +351,10 @@ function agentReply(a, userText, lang){
     const x=parseFloat(math[1]), y=parseFloat(math[3]); let ans;
     if(math[2]==='+')ans=x+y; else if(math[2]==='-')ans=x-y;
     else if(math[2]==='/')ans=y===0?'undefined (divide by zero)':x/y; else ans=x*y;
-    reply = `${x} ${math[2]} ${y} = **${ans}**\n\n${tg?'Puriyudha da? Ippo nee try pannu:':'Got it? Now you try:'} ${Math.abs(x)+3} ${math[2]} ${Math.abs(y)+2} = ?`;
+    reply = `${x} ${math[2]} ${y} = **${ans}**\n\nGot it? Now you try: ${Math.abs(x)+3} ${math[2]} ${Math.abs(y)+2} = ?`;
   }
   if (/summary|sales/.test(q) && a.kind==='shop')
-    reply = tg ? `Innaiku summary da 📊\n\n• Total sales: ₹4,850\n• Bills: 37\n• Udhaar collected: ₹1,200\n• Top item: Rice (18 kg)\n• Stock alert: Oil — 4 litre dhaan irukku, order pannu!\n\n(demo data)` : `Today's summary 📊\n\n• Total sales: ₹4,850\n• Bills: 37\n• Udhaar collected: ₹1,200\n• Top item: Rice (18 kg)\n• Stock alert: Oil — only 4 litres left\n\n(demo data)`;
+    reply = `Today's summary 📊\n\n• Total sales: ₹4,850\n• Bills: 37\n• Udhaar collected: ₹1,200\n• Top item: Rice (18 kg)\n• Stock alert: Oil — only 4 litres left\n\n(demo data)`;
   return reply;
 }
 
@@ -406,7 +392,7 @@ function openChat(id){
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   };
   if (!state.chats[id].length){
-    const greetLang = state.lang==='tanglish'||state.lang==='ta' ? 'tanglish' : 'en';
+    const greetLang = 'en';
     addMsg('agent', agentReply(a,'hello',greetLang));
   } else state.chats[id].forEach(m=>addMsg(m.who,m.text,m.lang));
   paintCost();
@@ -438,7 +424,7 @@ function openChat(id){
       state.chats[id].push({who:'agent',text:reply});
       if ($('#speakToggle')?.checked && 'speechSynthesis' in window) {
         const u = new SpeechSynthesisUtterance(reply.replace(/[*#]/g,''));
-        u.lang = lang==='ta'||lang==='tanglish' ? 'ta-IN' : 'en-IN';
+        u.lang = 'en-IN';
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       }
       save();
@@ -451,7 +437,7 @@ function openChat(id){
   if (!SR && mic) { mic.disabled = true; mic.title = 'Voice not supported in this browser'; mic.style.opacity = .45; }
   if (SR && mic) mic.onclick = () => {
     const rec = new SR();
-    rec.lang = state.lang==='ta'||state.lang==='tanglish' ? 'ta-IN' : (state.lang==='en' ? 'en-IN' : state.lang);
+    rec.lang = state.lang==='en' ? 'en-IN' : state.lang;
     rec.interimResults = false;
     mic.classList.add('listening'); mic.textContent = '🔴';
     rec.onresult = e => { const txt = e.results[0][0].transcript; $('#chatText').value = txt; send(txt); };
@@ -522,7 +508,7 @@ function viewDashboard(){
     <div class="dash-grid">
       <div class="dash-card"><span>Agents live</span><b>${SEED.length}</b><small>all Bazaar Originals</small></div>
       <div class="dash-card"><span>Total uses</span><b>${fmtNum(totalUses)}</b><small>worldwide</small></div>
-      <div class="dash-card"><span>Languages</span><b>32</b><small>incl. Tanglish</small></div>
+      <div class="dash-card"><span>Languages</span><b>32</b><small>English default</small></div>
       <div class="dash-card"><span>Countries priced</span><b>20</b><small>local currency</small></div>
     </div>
     <div class="panel"><h3>🏛️ Ownership &amp; licence</h3>
@@ -655,7 +641,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 function syncWallet(){ $('#walletCredits').textContent = state.credits; }
 function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
-  document.documentElement.lang = state.lang==='tanglish' ? 'ta' : state.lang;
+  document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang==='ar' || state.lang==='ur' ? 'rtl' : 'ltr';
 }
 function nav(view){

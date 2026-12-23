@@ -1314,7 +1314,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 <div class="tc-head"><div>🤖</div><div><b>HireSpark AI</b><small>Resume, ATS, interview & jobs · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
 (function(){var CFG={"slug": "hirespark", "name": "HireSpark", "tag": "Resume, ATS, interview & jobs", "topics": [["resume", "Build your resume in the Resume tab — fill details, pick a template, preview and share/download."], ["ats score", "Open ATS Check, paste the job description and your resume text — you get a score plus missing keywords."], ["interview", "Mock Interview asks real questions one by one and scores your answers. Practice daily!"], ["job tracker", "Tracker tab saves every application with status, search and reminders."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
@@ -1326,7 +1326,7 @@ function reply(q){q=(' '+q.toLowerCase()+' ');
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world.';
  if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';

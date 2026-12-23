@@ -132,7 +132,7 @@
   function detectLanguage(text){
     if (!text) return 'en';
     var t = String(text);
-    if (/[\u0B80-\u0BFF]/.test(t)) return 'ta';            // Tamil
+    if (/[\u0B80-\u0BFF]/.test(t)) return 'en';            // English-only UI
     if (/[\u0900-\u097F]/.test(t)) return 'hi';            // Devanagari
     if (/[\u0980-\u09FF]/.test(t)) return 'bn';            // Bengali
     if (/[\u0C00-\u0C7F]/.test(t)) return 'te';            // Telugu
@@ -143,7 +143,7 @@
     if (/[\u3040-\u30FF]/.test(t)) return 'ja';            // Japanese kana
     if (/[\uAC00-\uD7AF]/.test(t)) return 'ko';            // Korean
     if (/[\u0400-\u04FF]/.test(t)) return 'ru';            // Cyrillic
-    if (TANGLISH.test(t)) return 'tanglish';
+    if (TANGLISH.test(t)) return 'en';
     if (/\b(hola|gracias|quiero|necesito|por favor)\b/i.test(t)) return 'es';
     if (/\b(bonjour|merci|je veux|s'il vous)\b/i.test(t)) return 'fr';
     if (/\b(obrigado|quero|preciso)\b/i.test(t)) return 'pt';
@@ -154,8 +154,7 @@
   }
 
   var LANGUAGES = [
-    ['auto','🌐 Auto-detect'],['en','English'],['tanglish','Tanglish (Tamil + English)'],['ta','தமிழ் Tamil'],
-    ['hi','हिन्दी Hindi'],['te','తెలుగు Telugu'],['kn','ಕನ್ನಡ Kannada'],['ml','മലയാളം Malayalam'],
+    ['auto','🌐 Auto-detect'],['en','English'],['hi','हिन्दी Hindi'],['te','తెలుగు Telugu'],['kn','ಕನ್ನಡ Kannada'],['ml','മലയാളം Malayalam'],
     ['bn','বাংলা Bengali'],['mr','मराठी Marathi'],['gu','ગુજરાતી Gujarati'],['pa','ਪੰਜਾਬੀ Punjabi'],
     ['ur','اردو Urdu'],['ar','العربية Arabic'],['es','Español'],['fr','Français'],['de','Deutsch'],
     ['pt','Português'],['it','Italiano'],['ru','Русский'],['zh','中文 Chinese'],['ja','日本語 Japanese'],
