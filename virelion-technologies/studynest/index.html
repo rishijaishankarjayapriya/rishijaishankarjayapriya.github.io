@@ -244,7 +244,7 @@ try{
     <button class="btn soft" onclick="go('notes')">📝 Paste notes</button>
     <button class="btn soft" onclick="go('focus')">🍅 Focus timer</button>
    </div>
-   <p style="font-size:13px;margin:18px 0 0">Everything works in your browser; your notes are never sent to a server.</p>
+   <p style="font-size:13px;margin:18px 0 0">Summary, flashcards and quiz are made on your device from your notes. Your study data syncs to your account when you are signed in.</p>
   </div>
   <div class="sticky s-yellow">
    <h3>📌 Your pre-exam plan</h3>
@@ -403,7 +403,7 @@ try{
 
 <!-- SYLLABUS -->
 <section class="view" id="view-syllabus">
- <div class="sec" style="margin-top:0"><h2>✅ Syllabus Tracker</h2><p class="sub">Add topics and tick them off as you finish. Watching the progress bar grow keeps you motivated. Data stays only in this browser.</p>
+ <div class="sec" style="margin-top:0"><h2>✅ Syllabus Tracker</h2><p class="sub">Add topics and tick them off as you finish. Watching the progress bar grow keeps you motivated. Topics sync to your account and stay saved on this phone.</p>
  <div class="card" style="margin-bottom:18px">
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
    <div class="field" style="flex:1;min-width:200px;margin:0"><label>Topic / unit name</label><input id="s-topic" placeholder="e.g. Unit 3 — Memory Management" onkeydown="if(event.key==='Enter')addTopic()"></div>
@@ -531,7 +531,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
  <b>StudyNest</b> — a Virelion Technologies product for students, Salem, Tamil Nadu.<br>
- Privacy: your notes, topics and account details sync to your account. We do not sell your data. Payment verification uses your UTR + amount only.<br>
+ Privacy: your notes, topics and account details sync to your account. We do not sell your data. Payment verification uses your UTR + amount only. <a href="privacy.html" style="color:var(--terra);font-weight:800">Privacy Policy</a><br>
  <a href="../" style="color:var(--terra);font-weight:800">← Back to Virelion Technologies</a> · Contact: vireliontechnologies@gmail.com<br>
  <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
@@ -572,6 +572,8 @@ document.addEventListener("DOMContentLoaded",function(){
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ACR={cpu:'CPU',os:'OS',ram:'RAM',rom:'ROM',ai:'AI',ml:'ML',api:'API',sql:'SQL',html:'HTML',css:'CSS',mcq:'MCQ',utr:'UTR',upi:'UPI',id:'ID',url:'URL'};
+const cap=w=>{w=String(w||'');return ACR[w.toLowerCase()]||(w.charAt(0).toUpperCase()+w.slice(1))};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
 const VIEWS=[['home','⌂ Home'],['learn','🎓 My Class'],['notes','📝 Notes'],['cards','🃏 Flashcards'],['quiz','❓ Quiz'],['important','⭐ Important'],['focus','🍅 Focus'],['syllabus','✅ Syllabus'],['pricing','💸 Pricing']];
@@ -655,7 +657,7 @@ function analyse(){
  keywords.forEach(k=>{
   if(cards.length>=14)return;
   const s=sentences.find(x=>x.toLowerCase().includes(k));
-  if(s&&!cards.some(c=>c.a===s))cards.push({q:'Explain: '+k,a:s});
+  if(s&&!cards.some(c=>c.a===s))cards.push({q:'Explain: '+cap(k),a:s});
  });
  /* quiz: cloze MCQ */
  const quiz=[];
@@ -677,7 +679,7 @@ function analyse(){
  DATA={sentences,keywords,cards,quiz,important};
  localStorage.setItem('sm_notes',JSON.stringify({title,text}));
  $('summary-box').innerHTML=`<h3>📌 ${esc(title)||'Summary'}</h3>`+summary.map(s=>`<p style="margin-bottom:10px">• ${esc(s)}</p>`).join('')+`<p style="font-size:12px;color:var(--mut)">On-device extractive summary — the most important lines were selected for you.</p>`;
- $('kw-box').innerHTML=keywords.map(k=>`<span class="chip">${esc(k)}</span>`).join('');
+ $('kw-box').innerHTML=keywords.map(k=>`<span class="chip">${esc(cap(k))}</span>`).join('');
  renderCards();renderImportant();
  $('quiz-hint').textContent=quiz.length?quiz.length+' questions ready from your notes. All the best! 🍀':'Could not create a quiz from these notes — please add a few more lines.';
  toast('Summary + flashcards + quiz ready ✨');
@@ -713,20 +715,20 @@ function showQ(){
   <span class="chip">Question ${QZ.i+1} / ${DATA.quiz.length}</span>
   <span class="chip green">Score: ${QZ.score}</span>
   <h3 style="font-size:20px;line-height:1.5;margin:18px 0">${esc(q.q)}</h3>
-  ${q.opts.map(o=>`<button class="opt" onclick="answerQ(this,'${esc(o)}')">${esc(o)}</button>`).join('')}
+  ${q.opts.map(o=>`<button class="opt" onclick="answerQ(this,'${esc(o)}')">${esc(cap(o))}</button>`).join('')}
   <div id="q-feed"></div>`;
 }
 function answerQ(btn,choice){
  if(QZ.answered)return;QZ.answered=true;
- const q=DATA.quiz[QZ.i],right=choice===q.ans;
+ const q=DATA.quiz[QZ.i],right=String(choice).toLowerCase()===String(q.ans).toLowerCase();
  if(right)QZ.score++;
  document.querySelectorAll('.opt').forEach(b=>{
   b.disabled=true;
-  if(b.textContent===q.ans)b.classList.add('right');
+  if(b.textContent.toLowerCase()===cap(q.ans).toLowerCase())b.classList.add('right');
   else if(b===btn)b.classList.add('wrong');
  });
  $('q-feed').innerHTML=`
-  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct! Excellent!':'❌ Wrong. Correct answer: '+esc(q.ans)}</p>
+  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct! Excellent!':'❌ Wrong. Correct answer: '+esc(cap(q.ans))}</p>
   <p style="color:#6d5a46;line-height:1.65;margin-bottom:16px">${esc(q.full)}</p>
   <button class="btn" onclick="nextQ()">${QZ.i+1>=DATA.quiz.length?'🏆 View result':'Next question →'}</button>`;
 }
@@ -734,9 +736,13 @@ function nextQ(){
  QZ.i++;
  if(QZ.i>=DATA.quiz.length){
   const pct=Math.round(QZ.score/DATA.quiz.length*100);
+  let best={score:0,total:0,pct:0};try{best=JSON.parse(localStorage.getItem('sm_quiz_best')||'null')||best}catch(e){}
+  if(pct>=best.pct){best={score:QZ.score,total:DATA.quiz.length,pct};try{localStorage.setItem('sm_quiz_best',JSON.stringify(best))}catch(e){}}
+  try{localStorage.setItem('sm_quiz_last',JSON.stringify({score:QZ.score,total:DATA.quiz.length,pct,at:Date.now()}))}catch(e){}
   $('quiz-card').innerHTML=`<div class="empty"><div class="big">${pct>=75?'🏆':pct>=50?'👍':'💪'}</div>
    <b style="font-size:22px;color:var(--ink)">Score: ${QZ.score} / ${DATA.quiz.length} (${pct}%)</b>
-   <p>${pct>=75?'Excellent! You are exam-ready 🔥':pct>=50?'Good start. Revise the flashcards and try again.':'That is okay — read your notes once more and try again.'}</p><br>
+   <p>${pct>=75?'Excellent! You are exam-ready 🔥':pct>=50?'Good start. Revise the flashcards and try again.':'That is okay — read your notes once more and try again.'}</p>
+   <p style="font-weight:800">🏅 Best score: ${best.score} / ${best.total} (${best.pct}%)</p><br>
    <button class="btn" onclick="startQuiz()">↻ Retake quiz</button>
    <button class="btn soft" onclick="go('cards')">🃏 Flashcards revise</button></div>`;
  }else showQ();
@@ -1710,5 +1716,110 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
+
+<!--studynest-azfix1-->
+<meta name="studynest-version" content="azfix1">
+<style id="studynest-azfix1-css">
+/* azfix1: backup status live + privacy-safe backup, flashcard search clear/count,
+   quiz best score, privacy link, caps display, splash icon fallback. */
+#sn-fc-clear{margin:0 0 10px;padding:9px 16px;border-radius:999px;border:2px solid var(--line,#ecdcc0);
+ background:#fff;color:inherit;font-weight:800;cursor:pointer;min-height:44px}
+#tcs-backup-status{min-height:22px}
+#sn-quiz-best{font-weight:800;margin-top:10px}
+#sn-version{text-align:center;color:var(--mut,#8a7761);font-size:12.5px;font-weight:700;padding:6px 0 18px}
+#tcsSplash .lg{object-fit:cover;background:#fff}
+</style>
+<script id="studynest-azfix1-js">
+(function(){
+window.__STUDYNEST_VERSION='azfix1';
+function $(id){return document.getElementById(id)}
+/* ---- splash: icon fallback + guaranteed removal ---- */
+var sp=$('tcsSplash');
+if(sp){var img=sp.querySelector('img.lg');
+ if(img){img.onerror=function(){img.onerror=null;img.src='virelion-logo.svg';};}
+ setTimeout(function(){if(sp.parentNode){sp.classList.add('hide');
+  setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
+/* ---- version badge ---- */
+if(!$('sn-version')){var v=document.createElement('div');v.id='sn-version';
+ v.textContent='StudyNest · Version azfix1 · Product of Virelion Technologies';
+ document.body.appendChild(v);}
+/* ---- backup: privacy-safe collect (never credentials/session/profile) ---- */
+var ALLOW=['sm_notes','sm_topics','sm_sessions','sm_class','sm_learn_done',
+ 'sm_syllabus_topics','sm_syllabus_file','sm_quiz_best','sm_quiz_last'];
+function collectSafe(){var d={};ALLOW.forEach(function(k){
+ var val=null;try{val=localStorage.getItem(k)}catch(e){}
+ if(val!=null)d[k]=val;});return d;}
+function download(blob,fn){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function toastSafe(m){if(window.tcsToast)window.tcsToast(m);}
+function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
+ el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+ var n=Object.keys(collectSafe()).length,last=null;
+ try{last=localStorage.getItem('studynest_last_backup')}catch(e){}
+ if(!last){el.innerHTML=n?('⚠️ <span class="warn">No backup yet.</span> '+n+
+   ' study item'+(n===1?'':'s')+' saved on this phone — export a backup to keep them safe. '+
+   'Passwords and sign-in sessions are never included.')
+  :'No study data saved yet — add notes or topics, then export a backup. Passwords and sign-in sessions are never included.';}
+ else{var d=new Date(+last),days=Math.floor((Date.now()-+last)/86400000);
+  var when=d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  el.innerHTML='Last backup: '+when+' IST · '+n+' study item'+(n===1?'':'s')+' on this phone'+
+   (days>=7?' — <span class="warn">over a week ago, export a fresh backup.</span>':' ✅')+
+   ' Passwords and sign-in sessions are never included.';}}
+window.tcsExportBackup=function(){var payload={app:'studynest',name:'StudyNest',version:3,
+ exportedAt:new Date().toISOString(),data:collectSafe()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
+  'studynest-backup-'+new Date().toISOString().slice(0,10)+'.json');
+ try{localStorage.setItem('studynest_last_backup',String(Date.now()))}catch(e){}
+ backupStatus();toastSafe('Backup downloaded ✅');return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);
+ if(!p||typeof p.data!=='object'||p.data===null)throw new Error('Invalid backup file');
+ if(p.app&&p.app!=='studynest')throw new Error('Wrong app backup');
+ var n=0;Object.keys(p.data).forEach(function(k){
+  if(ALLOW.indexOf(k)>-1&&typeof p.data[k]==='string'){localStorage.setItem(k,p.data[k]);n++;}});
+ if(!n)throw new Error('No StudyNest study data in file');return n;};
+window.tcsExportCSV=function(){var rows=[['key','value']],d=collectSafe();
+ Object.keys(d).forEach(function(k){rows.push([k,d[k]]);});
+ var csv=rows.map(function(r){return r.map(function(c){
+  return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+ download(new Blob([csv],{type:'text/csv'}),
+  'studynest-export-'+new Date().toISOString().slice(0,10)+'.csv');
+ toastSafe('CSV downloaded ✅');};
+function bindBackup(){var ex=$('tcs-export'),cv=$('tcs-csv');
+ if(ex)ex.onclick=window.tcsExportBackup;
+ if(cv)cv.onclick=window.tcsExportCSV;backupStatus();}
+bindBackup();setInterval(backupStatus,4000);
+/* ---- flashcard search: caps-insensitive, trim, count + clear ---- */
+var fcInput=document.querySelector('#view-cards .tcs-search');
+if(fcInput){fcInput.setAttribute('autocomplete','off');
+ var clear=document.createElement('button');clear.id='sn-fc-clear';clear.type='button';
+ clear.textContent='✕ Clear search';clear.style.display='none';
+ fcInput.insertAdjacentElement('afterend',clear);
+ function fcSearch(){var q=(fcInput.value||'').trim().toLowerCase();
+  var cards=document.querySelectorAll('#fc-area .fc'),shown=0;
+  cards.forEach(function(el){var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
+   el.style.display=hit?'':'none';if(hit)shown++;else el.classList.remove('flipped');});
+  var nm=$('fc-nomatch');if(nm)nm.style.display=(q&&cards.length&&!shown)?'block':'none';
+  var cnt=$('fc-count');
+  if(cnt&&cards.length)cnt.textContent=q?(shown+' of '+cards.length+' cards match your search.')
+                                          :(cards.length+' cards ready.');
+  clear.style.display=q?'':'none';return shown;}
+ fcInput.oninput=fcSearch;
+ clear.onclick=function(){fcInput.value='';fcSearch();fcInput.focus();};
+ window.__snFcSearch=fcSearch;}
+/* ---- quiz best score on the start card ---- */
+function quizBest(){var card=$('quiz-card');if(!card)return;
+ if(card.querySelector('.opt')||$('sn-quiz-best'))return;
+ var best=null;try{best=JSON.parse(localStorage.getItem('sm_quiz_best')||'null')}catch(e){}
+ if(best&&best.total){var d=document.createElement('p');d.id='sn-quiz-best';
+  d.textContent='🏅 Best score: '+best.score+' / '+best.total+' ('+best.pct+'%)';
+  card.appendChild(d);}}
+quizBest();setInterval(quizBest,3000);
+/* ---- service worker (cache-bust for installed app) ---- */
+if('serviceWorker' in navigator){try{
+ navigator.serviceWorker.register('sw.js?v=azfix1').then(function(r){
+  if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
+})();
+</script>
 </body>
 </html>
