@@ -157,8 +157,8 @@ try{
 <div class="wrap"><div class="stats">
 <div class="stat"><b id="stStudents">0</b><small>Total Students</small></div>
 <div class="stat"><b id="stPresent">–</b><small>Today Present %</small></div>
-<div class="stat"><b id="stCollected">₹0</b><small>Fees Collected</small></div>
-<div class="stat"><b id="stDue">₹0</b><small>Fees Due</small></div>
+<div class="stat"><b id="stCollected">₹0</b><small>Fees Collected (all time)</small></div>
+<div class="stat"><b id="stDue">₹0</b><small>Fees Due (this month)</small></div>
 </div></div>
 
 <section id="app"><div class="wrap">
@@ -170,14 +170,14 @@ try{
 
 <div class="panel on" id="p-students">
 <div class="card"><h3>➕ Add New Student</h3><form class="form" id="stuForm">
-<div><label>Student Name</label><input required id="sName" placeholder="e.g. Anitha R"></div>
-<div><label>Class</label><select id="sClass"><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Tuition Batch</option></select></div>
-<div><label>Parent Phone (WhatsApp)</label><input id="sPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
-<div><label>Monthly Fee ₹</label><input id="sFee" type="number" min="0" value="1000"></div>
-<div><label>Photo (optional)</label><input id="sPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
+<div><label for="sName">Student Name</label><input required id="sName" placeholder="e.g. Anitha R" maxlength="80" autocomplete="off"></div>
+<div><label for="sClass">Class</label><select id="sClass"><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Tuition Batch</option></select></div>
+<div><label for="sPhone">Parent Phone (WhatsApp)</label><input id="sPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98XXXXXXXX" maxlength="15"></div>
+<div><label for="sFee">Monthly Fee ₹</label><input id="sFee" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="e.g. 1000"></div>
+<div><label for="sPhoto">Photo (optional)</label><input id="sPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
 <button class="btn" type="submit">Add Student</button></form></div>
 <div id="tcs-class-strip" style="margin-top:12px"></div>
-<div class="row mt"><input id="stuSearch" placeholder="🔍 Search student / class..." style="max-width:340px" oninput="renderStudents()"></div>
+<div class="row mt"><input id="stuSearch" type="search" autocomplete="off" aria-label="Search students" placeholder="🔍 Search name / class / phone..." style="max-width:340px" oninput="renderStudents()"><span id="stuCount" class="note" role="status" aria-live="polite"></span></div>
 <div class="grid mt" id="stuGrid"></div></div>
 
 <div class="panel" id="p-attendance">
@@ -186,22 +186,22 @@ try{
 <div id="attList" class="mt"></div>
 <div class="row mt"><button class="btn" onclick="saveAttendance()">Save Attendance</button>
 <button class="btn ghost" onclick="markAll(true)">All Present</button><button class="btn ghost" onclick="markAll(false)">Clear</button>
-<b id="attResult"></b></div></div></div>
+<b id="attResult" role="status" aria-live="polite"></b></div><div id="attHistory" class="mt"></div></div></div>
 
 <div class="panel" id="p-fees">
 <div class="card"><h3>💰 Collect Fees</h3><form class="form" id="feeForm">
-<div><label>Student</label><select id="fStudent" required></select></div>
-<div><label>Amount Paid ₹</label><input id="fAmount" type="number" min="1" required placeholder="1000"></div>
-<div><label>Month</label><input id="fMonth" type="month" required></div>
+<div><label for="fStudent">Student</label><select id="fStudent" required></select></div>
+<div><label for="fAmount">Amount Paid ₹</label><input id="fAmount" type="number" min="1" max="1000000" step="1" inputmode="numeric" required placeholder="1000"></div>
+<div><label for="fMonth">Month</label><input id="fMonth" type="month" required></div>
 <button class="btn" type="submit">Collect + Receipt</button></form></div>
-<h3 class="mt" style="margin-bottom:12px">🔴 Due List</h3><input class="tcs-search" type="search" placeholder="🔍 Search due list…" oninput="tcsSearch(this,'#dueBody tr','dueNoResult')" aria-label="Search due list"><div class="tcs-noresult" id="dueNoResult">No student in the due list matches your search.</div><button class="btn ghost sm" onclick="tcsDueReport()">🖨️ Print / share due report</button><div class="tblwrap"><table><thead><tr><th>Student</th><th>Class</th><th>Fee</th><th>Paid</th><th>Due</th><th>Parent</th></tr></thead><tbody id="dueBody"></tbody></table></div>
-<h3 class="mt" style="margin-bottom:12px">🧾 Recent Collections</h3><div class="tblwrap"><table><thead><tr><th>Date</th><th>Student</th><th>Month</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="feeBody"></tbody></table></div></div>
+<h3 class="mt" style="margin-bottom:12px">🔴 Due List — <span id="dueMonth"></span></h3><p class="note">Due is calculated for the current month only. Advance payments for a future month do not reduce this month's due.</p><input class="tcs-search" type="search" placeholder="🔍 Search due list…" oninput="tcsSearch(this,'#dueBody tr','dueNoResult')" aria-label="Search due list"><div class="tcs-noresult" id="dueNoResult">No student in the due list matches your search.</div><button class="btn ghost sm" onclick="tcsDueReport()">🖨️ Print / share due report</button><div class="tblwrap"><table><thead><tr><th>Student</th><th>Class</th><th>Fee</th><th>Paid</th><th>Due</th><th>Parent</th></tr></thead><tbody id="dueBody"></tbody></table></div>
+<h3 class="mt" style="margin-bottom:12px">🧾 Recent Collections</h3><input class="tcs-search" id="feeSearch" type="search" autocomplete="off" placeholder="🔍 Search collections…" aria-label="Search collections"><div class="tcs-noresult" id="feeNoResult">No collection matches your search.</div><p class="note" id="feeCount"></p><div class="tblwrap"><table><thead><tr><th>Date</th><th>Student</th><th>Month</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="feeBody"></tbody></table></div></div>
 
 <div class="panel" id="p-board">
 <div class="card"><h3>📌 Post Homework / Notice</h3><form class="form" id="noticeForm">
-<div><label>Type</label><select id="nType"><option>Homework</option><option>Notice</option><option>Exam</option><option>Holiday</option></select></div>
-<div><label>Class</label><input id="nClass" placeholder="e.g. 10 / All"></div>
-<div style="grid-column:span 2"><label>Message</label><input id="nMsg" required placeholder="e.g. Complete Maths Ex 5.1"></div>
+<div><label for="nType">Type</label><select id="nType"><option>Homework</option><option>Notice</option><option>Exam</option><option>Holiday</option></select></div>
+<div><label for="nClass">Class</label><input id="nClass" placeholder="e.g. 10 / All" maxlength="30" autocomplete="off"></div>
+<div style="grid-column:span 2"><label for="nMsg">Message</label><input id="nMsg" required placeholder="e.g. Complete Maths Ex 5.1" maxlength="500" autocomplete="off"></div>
 <button class="btn" type="submit">Post</button></form></div>
 <input class="tcs-search" type="search" placeholder="🔍 Search notices…" oninput="tcsSearch(this,'#noticeGrid>.card','noticeNoResult')" aria-label="Search notices"><div class="grid mt" id="noticeGrid"></div><div class="tcs-noresult" id="noticeNoResult">No notice matches your search.</div></div>
 </div></section>
@@ -211,7 +211,7 @@ try{
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Student data syncs to your account and this device. Login is by email code / Google. Order details are emailed only for payment verification. Only students you add appear here — no fake users or ratings.</p>
+<h3>🔒 Privacy</h3><p>Student data syncs to your account and this device. Login is mandatory: Continue with Google, email login code, or email + password. Order details are emailed only for payment verification. Only students you add appear here — no fake users or ratings. <a href="privacy.html" style="text-decoration:underline;font-weight:800">Read the Privacy Policy</a> · Contact: <a href="mailto:vireliontechnologies@gmail.com" style="text-decoration:underline;font-weight:800">vireliontechnologies@gmail.com</a></p>
 </div></div></section>
 
 
@@ -254,7 +254,7 @@ try{
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works on this device. Changes sync to your account when you are back online.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -301,9 +301,9 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Homework, fee and exam alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice announcements for parents.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep school records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Browser alerts from this app when it sends them. No automatic homework or fee reminders are scheduled.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice questions in the AI chatbot only. Nothing is recorded or sent to parents.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep school records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b>ClassBook</b> — a smart manager for schools &amp; tuition centres.<br>
-<a href="../">← Virelion Technologies</a> • Salem, India<br><br>
+<a href="../">← Virelion Technologies</a> • Salem, India<br><a href="privacy.html">Privacy Policy</a> • <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a><br><br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
@@ -315,19 +315,29 @@ document.addEventListener("DOMContentLoaded",function(){
 const APP='classbook',UPI='9047070597@fam';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-const today=()=>new Date().toISOString().slice(0,10);
+const inr=n=>{const v=Number(n);return '₹'+(isFinite(v)?Math.round(v):0).toLocaleString('en-IN')};
+const cleanText=(v,max)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,max||500);
+const money=v=>{const n=Number(v);return isFinite(n)?Math.min(1000000,Math.max(0,Math.round(n))):0};
+let __uidSeq=0;const uid=()=>Date.now()*1000+(++__uidSeq%1000);
+const normPhone=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
+const today=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+const thisMonth=()=>today().slice(0,7);
+const monthLabel=m=>{const d=new Date((m||thisMonth())+'-02T00:00:00');return isNaN(d)?String(m||''):d.toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
 function load(k,d){try{return JSON.parse(localStorage.getItem(APP+'_'+k))??d}catch(e){return d}}
 function save(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
 
 /* ---------- data ---------- */
-let students=(load('students',[])||[]).filter(x=>!x.sample&&!x.demo);save('students',students)
+function saneStudents(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&!x.sample&&!x.demo&&cleanText(x.name,80)).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,name:cleanText(x.name,80),cls:cleanText(x.cls,30)||'All',phone:normPhone(x.phone),fee:money(x.fee),photo:(typeof x.photo==='string'&&/^data:image\//.test(x.photo))?x.photo:''}})}
+function saneFees(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&money(x.amount)>0&&/^\d{4}-\d{2}$/.test(String(x.month||''))).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,sid:Number(x.sid)||0,amount:money(x.amount),month:String(x.month),date:/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))?String(x.date):today()}})}
+function saneNotices(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&!x.sample&&!x.demo&&cleanText(x.msg,500)).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,type:['Homework','Notice','Exam','Holiday'].includes(x.type)?x.type:'Notice',cls:cleanText(x.cls,30)||'All',msg:cleanText(x.msg,500),date:/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))?String(x.date):today()}})}
+function saneAttendance(o){if(!o||typeof o!=='object'||Array.isArray(o))return{};const out={};Object.keys(o).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])){out[k]={};Object.keys(o[k]).forEach(id=>{if(/^\d+$/.test(id))out[k][id]=!!o[k][id]})}});return out}
+let students=saneStudents(load('students',[]));save('students',students)
 let photoData='';
 function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){toast('Photo is large — will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
 function clearSample(){students=students.filter(x=>!x.sample&&!x.demo);notices=notices.filter(x=>!x.sample&&!x.demo);save('students',students);save('notices',notices);renderStudents();renderNotices();toast('Sample data cleared — add your first student');document.getElementById('app').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('sName').focus(),350)}
-let fees=load('fees',[]),attendance=load('attendance',{}),notices=(load('notices',[])||[]).filter(x=>!x.sample&&!x.demo);
+let fees=saneFees(load('fees',[])),attendance=saneAttendance(load('attendance',{})),notices=saneNotices(load('notices',[]));save('fees',fees);save('attendance',attendance);save('notices',notices);
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
@@ -335,77 +345,120 @@ document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));b.c
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$('p-'+b.dataset.p).classList.add('on')});
 
 /* ---------- students ---------- */
-function paidOf(id){return fees.filter(f=>f.sid==id).reduce((a,f)=>a+ +f.amount,0)}
+function paidOf(id,month){const m=month||thisMonth();return fees.filter(f=>f.sid==id&&f.month===m).reduce((a,f)=>a+money(f.amount),0)}
+function paidTotalOf(id){return fees.filter(f=>f.sid==id).reduce((a,f)=>a+money(f.amount),0)}
 function waLink(phone,msg){const p=String(phone||'').replace(/\D/g,'').slice(-10);return p.length===10?'https://wa.me/91'+p+'?text='+encodeURIComponent(msg):null}
-function renderStudents(){const q=($('stuSearch').value||'').toLowerCase();
-const list=students.filter(s=>(s.name+' '+s.cls).toLowerCase().includes(q));
+function renderStudents(){const q=cleanText($('stuSearch').value,80).toLowerCase();
+const list=students.filter(s=>(s.name+' '+s.cls+' '+s.phone).toLowerCase().includes(q));
+const sc=$('stuCount');if(sc)sc.textContent=students.length?(q?list.length+' of '+students.length+' students match.':students.length+' student'+(students.length===1?'':'s')+'.'):'';
 $('stuGrid').innerHTML=list.length?list.map(s=>{const due=Math.max(0,s.fee-paidOf(s.id));
-const wa=waLink(s.phone,'Hello! '+s.name+' — ClassBook update: fees due '+inr(due)+'. — Virelion Technologies');
-return `<div class="card">${s.photo?`<img src="${s.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`:''}<div class="row" style="justify-content:space-between"><h3>👩‍🎓 ${esc(s.name)}</h3>${(s.sample||s.demo)?'<span class="pill sample">Sample</span>':''}</div>
-<p>Class <b>${esc(s.cls)}</b> • Fee ${inr(s.fee)}/month<br>Paid ${inr(paidOf(s.id))} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Fees Clear ✓</span>'}</p>
+const wa=waLink(s.phone,'Hello! '+s.name+' — ClassBook update: fees due for '+monthLabel()+' is '+inr(due)+'. — Virelion Technologies');
+return `<div class="card">${s.photo?`<img src="${esc(s.photo)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`:''}<div class="row" style="justify-content:space-between"><h3>👩‍🎓 ${esc(s.name)}</h3>${(s.sample||s.demo)?'<span class="pill sample">Sample</span>':''}</div>
+<p>Class <b>${esc(s.cls)}</b> • Fee ${inr(s.fee)}/month<br>Paid this month ${inr(paidOf(s.id))} • Paid all time ${inr(paidTotalOf(s.id))} • ${due?'<span class="pill due">Due this month '+inr(due)+'</span>':'<span class="pill ok">Fees Clear this month ✓</span>'}</p>
 <div class="row mt">${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Parent WhatsApp</a>`:'<span class="pill info">No phone added</span>'}
 <button class="btn sm ghost" onclick="editStudent(${s.id})">Edit</button> <button class="btn sm ghost" onclick="delStudent(${s.id})">Delete</button></div></div>`}).join('')
 :(students.length?'<div class="card"><p>🔍 No student matches your search.</p></div>':'<div class="card"><p>No students yet.<br><b>＋ Add your first student</b> with the form above.</p></div>');
 $('fStudent').innerHTML=students.map(s=>`<option value="${s.id}">${esc(s.name)} — Class ${esc(s.cls)}</option>`).join('');
 renderStats();renderAttendance();renderFees()}
 $('stuForm').onsubmit=e=>{e.preventDefault();
-if(!$('sName').value.trim())return toast('Enter the student name');if(+$('sFee').value<0)return toast('Fee cannot be negative');students.push({id:Date.now(),name:$('sName').value.trim(),cls:$('sClass').value,phone:$('sPhone').value.trim(),fee:+$('sFee').value||0,photo:photoData});photoData='';
-save('students',students);e.target.reset();$('sFee').value=1000;renderStudents();toast('✅ Student added!')};
-function editStudent(id){const s=students.find(x=>x.id==id);if(!s)return;const n=prompt('Student name',s.name);if(n===null||!n.trim())return;const f=prompt('Monthly fee ₹',s.fee);if(f===null)return;if(+f<0||isNaN(+f))return toast('Fee cannot be negative');const ph=prompt('Parent phone (WhatsApp)',s.phone||'');if(ph===null)return;s.name=n.trim();s.fee=+f;s.phone=ph.trim();save('students',students);renderStudents();renderFees();toast('✅ Student updated')} function delStudent(id){const idx=students.findIndex(x=>x.id==id);if(idx<0)return;const gone=students[idx];const del=()=>{students=students.filter(x=>x.id!=id);save('students',students);renderStudents();if(window.tcsUndo)tcsUndo('Student deleted',()=>{students.splice(Math.min(idx,students.length),0,gone);save('students',students);renderStudents()})};if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm('Delete this student?'))del()}
+const name=cleanText($('sName').value,80),feeRaw=$('sFee').value.trim(),phone=normPhone($('sPhone').value);
+if(name.length<2)return toast('Enter the student name (at least 2 characters)');
+if(feeRaw===''||!isFinite(+feeRaw)||+feeRaw<0||+feeRaw>1000000)return toast('Enter a monthly fee between ₹0 and ₹10,00,000');
+if($('sPhone').value.trim()&&phone.length!==10)return toast('Parent phone must be a 10-digit WhatsApp number, or leave it empty');
+if(students.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.cls===$('sClass').value)&&!confirm(name+' is already in Class '+$('sClass').value+'. Add another student with the same name?'))return;
+students.push({id:uid(),name,cls:$('sClass').value||'All',phone,fee:money(feeRaw),photo:photoData});photoData='';
+save('students',students);e.target.reset();renderStudents();toast('✅ Student added!')};
+function editStudent(id){const s=students.find(x=>x.id==id);if(!s)return;
+const n=prompt('Student name',s.name);if(n===null)return;const name=cleanText(n,80);if(name.length<2)return toast('Name must be at least 2 characters');
+const c=prompt('Class (e.g. 10, LKG, Tuition Batch)',s.cls);if(c===null)return;const cls=cleanText(c,30);if(!cls)return toast('Class cannot be empty');
+const f=prompt('Monthly fee ₹',s.fee);if(f===null)return;if(String(f).trim()===''||!isFinite(+f)||+f<0||+f>1000000)return toast('Enter a monthly fee between ₹0 and ₹10,00,000');
+const ph=prompt('Parent phone (WhatsApp, 10 digits or empty)',s.phone||'');if(ph===null)return;const phone=normPhone(ph);
+if(String(ph).trim()&&phone.length!==10)return toast('Parent phone must be 10 digits, or empty');
+s.name=name;s.cls=cls;s.fee=money(f);s.phone=phone;save('students',students);renderStudents();toast('✅ Student updated')}
+function delStudent(id){const idx=students.findIndex(x=>x.id==id);if(idx<0)return;const gone=students[idx];
+const goneFees=fees.filter(f=>f.sid==id),attCopy=JSON.parse(JSON.stringify(attendance));
+const del=()=>{students=students.filter(x=>x.id!=id);fees=fees.filter(f=>f.sid!=id);
+Object.keys(attendance).forEach(d=>delete attendance[d][id]);
+save('students',students);save('fees',fees);save('attendance',attendance);renderStudents();
+if(window.tcsUndo)tcsUndo('Student deleted'+(goneFees.length?' (with '+goneFees.length+' fee record'+(goneFees.length===1?'':'s')+')':''),()=>{
+students.splice(Math.min(idx,students.length),0,gone);fees=goneFees.concat(fees);attendance=attCopy;
+save('students',students);save('fees',fees);save('attendance',attendance);renderStudents()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name+(goneFees.length?' and their '+goneFees.length+' fee record(s)':''),del);else if(confirm('Delete this student?'))del()}
 
 /* ---------- attendance ---------- */
-$('attDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-function renderAttendance(){const saved=attendance[today()]||{};
+$('attDate').textContent=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',year:'numeric'})+' (IST)';
+function renderAttendance(){const saved=Object.assign({},attendance[today()]||{});
+document.querySelectorAll('.attChk').forEach(c=>{saved[c.value]=c.checked});
 $('attList').innerHTML=students.length?students.map(s=>`<label style="display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);padding:10px 4px;border-bottom:1px solid var(--line)">
 <input type="checkbox" class="attChk" value="${s.id}" ${saved[s.id]?'checked':''} style="width:22px;height:22px;accent-color:var(--ind2)">
 <b>${esc(s.name)}</b><span class="pill info">Class ${esc(s.cls)}</span></label>`).join(''):'<p class="note">Add students first.</p>';
-updateAttResult()}
-function markAll(v){document.querySelectorAll('.attChk').forEach(c=>c.checked=v);updateAttResult()}
+updateAttResult();renderAttHistory()}
+function renderAttHistory(){const el=$('attHistory');if(!el)return;const days=Object.keys(attendance).sort().reverse().slice(0,7);
+el.innerHTML=days.length?'<p class="note"><b>Recent attendance:</b> '+days.map(d=>{const rec=attendance[d];const ids=students.map(x=>String(x.id));const on=ids.filter(id=>rec[id]).length;return esc(d)+' — '+on+'/'+ids.length+' present'}).join(' · ')+'</p>':'<p class="note">No attendance saved yet.</p>'}
+function markAll(v){const all=document.querySelectorAll('.attChk');if(!all.length)return toast('Add students first');all.forEach(c=>c.checked=v);updateAttResult()}
 function updateAttResult(){const all=document.querySelectorAll('.attChk'),on=[...all].filter(c=>c.checked).length;
 const pct=all.length?Math.round(on/all.length*100):0;
 $('attResult').textContent=all.length?on+'/'+all.length+' present ('+pct+'%)':'';
 $('stPresent').textContent=all.length?pct+'%':'–'}
 document.addEventListener('change',e=>{if(e.target.classList.contains('attChk'))updateAttResult()});
-function saveAttendance(){const rec={};document.querySelectorAll('.attChk').forEach(c=>rec[c.value]=c.checked);
+function saveAttendance(){if(!students.length)return toast('Add students first');const rec={};document.querySelectorAll('.attChk').forEach(c=>rec[c.value]=c.checked);
 attendance[today()]=rec;save('attendance',attendance);toast('✅ Attendance saved — '+$('attResult').textContent)}
 
 /* ---------- fees ---------- */
 $('fMonth').value=today().slice(0,7);
-$('feeForm').onsubmit=e=>{e.preventDefault();const sid=+$('fStudent').value,amt=+$('fAmount').value;
-const rec={id:Date.now(),sid,amount:amt,month:$('fMonth').value,date:today()};
-fees.unshift(rec);save('fees',fees);renderStudents();toast('💰 '+inr(amt)+' collected!');printReceipt(rec)};
-function renderFees(){
+$('feeForm').onsubmit=e=>{e.preventDefault();const sid=+$('fStudent').value,amtRaw=$('fAmount').value.trim(),month=$('fMonth').value;
+const stu=students.find(x=>x.id===sid);
+if(!stu)return toast('Add and select a student first');
+if(amtRaw===''||!isFinite(+amtRaw)||+amtRaw<1||+amtRaw>1000000)return toast('Enter an amount between ₹1 and ₹10,00,000');
+if(!/^\d{4}-\d{2}$/.test(month))return toast('Select the fee month');
+const amt=money(amtRaw),due=Math.max(0,stu.fee-paidOf(sid,month));
+if(amt>due&&!confirm(inr(amt)+' is more than the '+monthLabel(month)+' due of '+inr(due)+' for '+stu.name+'. Record it as advance / extra payment?'))return;
+const rec={id:uid(),sid,amount:amt,month,date:today()};
+fees.unshift(rec);save('fees',fees);$('fAmount').value='';renderStudents();toast('💰 '+inr(amt)+' collected!');printReceipt(rec)};
+function delFee(id){const idx=fees.findIndex(f=>f.id==id);if(idx<0)return;const gone=fees[idx];
+const del=()=>{fees=fees.filter(f=>f.id!=id);save('fees',fees);renderStudents();
+if(window.tcsUndo)tcsUndo('Fee record deleted',()=>{fees.splice(Math.min(idx,fees.length),0,gone);save('fees',fees);renderStudents()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('this fee record of '+inr(gone.amount),del);else if(confirm('Delete this fee record?'))del()}
+function renderFees(){const dm=$('dueMonth');if(dm)dm.textContent=monthLabel();const fc=$('feeCount');if(fc)fc.textContent=fees.length?('Showing latest '+Math.min(30,fees.length)+' of '+fees.length+' collections. Search filters the rows shown.'):'No collections yet.';
 $('dueBody').innerHTML=students.map(s=>{const paid=paidOf(s.id),due=Math.max(0,s.fee-paid);
-const wa=waLink(s.phone,'Hello! '+s.name+' fees due '+inr(due)+' — please pay. ClassBook / Virelion Technologies');
+const wa=waLink(s.phone,'Hello! '+s.name+' fees due for '+monthLabel()+' is '+inr(due)+' — please pay. ClassBook / Virelion Technologies');
 return `<tr><td><b>${esc(s.name)}</b>${s.sample?' <span class="pill sample">Sample</span>':''}</td><td>${esc(s.cls)}</td><td>${inr(s.fee)}</td><td>${inr(paid)}</td>
 <td>${due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>'}</td>
 <td>${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6">No students yet</td></tr>';
-$('feeBody').innerHTML=fees.slice(0,15).map(f=>{const s=students.find(x=>x.id==f.sid);
-return `<tr><td>${f.date}</td><td>${esc(s?s.name:'(deleted)')}</td><td>${esc(f.month)}</td><td><b>${inr(f.amount)}</b></td>
-<td><button class="btn sm ghost" onclick="printReceiptById(${f.id})">🖨 Receipt</button> <button class="btn sm ghost" onclick="tcsShareReceipt(${f.id})">📤 Share</button></td></tr>`}).join('')||'<tr><td colspan="5">No collections yet</td></tr>'}
+$('feeBody').innerHTML=fees.slice(0,30).map(f=>{const s=students.find(x=>x.id==f.sid);
+return `<tr><td>${esc(f.date)}</td><td>${esc(s?s.name:'(deleted student)')}</td><td>${esc(monthLabel(f.month))}</td><td><b>${inr(f.amount)}</b></td>
+<td><button class="btn sm ghost" onclick="printReceiptById(${f.id})">🖨 Receipt</button> <button class="btn sm ghost" onclick="tcsShareReceipt(${f.id})">📤 Share</button> <button class="btn sm ghost" onclick="delFee(${f.id})">Delete</button></td></tr>`}).join('')||'<tr><td colspan="5">No collections yet</td></tr>'}
 function printReceiptById(id){const f=fees.find(x=>x.id==id);if(f)printReceipt(f)}
 function printReceipt(f){const s=students.find(x=>x.id==f.sid)||{name:'Student',cls:'-'};
 const w=window.open('','_blank','width=420,height=560');if(!w){toast('Allow popups to print the receipt');return}
 w.document.write(`<html><head><title>Fee Receipt</title><style>body{font-family:Arial;padding:28px;color:#171a3d}h2{color:#3730a3}.box{border:3px solid #3730a3;border-radius:16px;padding:24px}table{width:100%}td{padding:8px 0;border-bottom:1px dashed #ccc}</style></head><body><div class="box">
 <h2>🎓 ClassBook — Fee Receipt</h2><table>
-<tr><td>Receipt No</td><td><b>SM-${f.id}</b></td></tr><tr><td>Date</td><td>${f.date}</td></tr>
+<tr><td>Receipt No</td><td><b>SM-${esc(f.id)}</b></td></tr><tr><td>Date</td><td>${esc(f.date)}</td></tr>
 <tr><td>Student</td><td><b>${esc(s.name)}</b> (Class ${esc(s.cls)})</td></tr>
-<tr><td>Month</td><td>${esc(f.month)}</td></tr><tr><td>Amount Paid</td><td><b>${inr(f.amount)}</b></td></tr></table>
+<tr><td>Month</td><td>${esc(monthLabel(f.month))}</td></tr><tr><td>Amount Paid</td><td><b>${inr(f.amount)}</b></td></tr></table>
 <p>© 2026 Virelion Technologies. Product of Virelion Technologies.</p></div><\script>window.print()<\/script><\/body><\/html>`);w.document.close()}
 
 /* ---------- notices ---------- */
 function renderNotices(){$('noticeGrid').innerHTML=notices.length?notices.map(n=>`<div class="card">
 <div class="row" style="justify-content:space-between"><span class="pill info">${esc(n.type)}</span>${n.sample?'<span class="pill sample">Sample</span>':''}</div>
 <h3 class="mt">Class ${esc(n.cls||'All')}</h3><p>${esc(n.msg)}</p><p class="note mt">${n.date}</p>
-<button class="btn sm ghost mt" onclick="delNotice(${n.id})">Delete</button></div>`).join('')
+<div class="row mt"><button class="btn sm ghost" onclick="editNotice(${n.id})">Edit</button> <button class="btn sm ghost" onclick="shareNotice(${n.id})">📤 Share</button> <button class="btn sm ghost" onclick="delNotice(${n.id})">Delete</button></div></div>`).join('')
 :'<div class="card"><p>No notices yet. Post your first notice.</p></div>'}
-$('noticeForm').onsubmit=e=>{e.preventDefault();
-notices.unshift({id:Date.now(),type:$('nType').value,cls:$('nClass').value.trim()||'All',msg:$('nMsg').value.trim(),date:today()});
+$('noticeForm').onsubmit=e=>{e.preventDefault();const msg=cleanText($('nMsg').value,500);
+if(msg.length<2)return toast('Enter the homework / notice message');
+notices.unshift({id:uid(),type:$('nType').value,cls:cleanText($('nClass').value,30)||'All',msg,date:today()});
 save('notices',notices);e.target.reset();renderNotices();toast('📌 Posted!')};
+function editNotice(id){const n=notices.find(x=>x.id==id);if(!n)return;
+const m=prompt('Message',n.msg);if(m===null)return;const msg=cleanText(m,500);if(msg.length<2)return toast('Message cannot be empty');
+const c=prompt('Class (e.g. 10 / All)',n.cls);if(c===null)return;
+n.msg=msg;n.cls=cleanText(c,30)||'All';save('notices',notices);renderNotices();toast('✅ Notice updated')}
+function shareNotice(id){const n=notices.find(x=>x.id==id);if(!n)return;
+const txt='ClassBook '+n.type+' — Class '+n.cls+': '+n.msg+' ('+n.date+')';
+if(window.tcsShare)tcsShare('ClassBook '+n.type,txt);else toast(txt)}
 function delNotice(id){const idx=notices.findIndex(n=>n.id==id);if(idx<0)return;const gone=notices[idx];const del=()=>{notices=notices.filter(n=>n.id!=id);save('notices',notices);renderNotices();if(window.tcsUndo)tcsUndo('Notice deleted',()=>{notices.splice(Math.min(idx,notices.length),0,gone);save('notices',notices);renderNotices()})};if(window.tcsConfirmDelete)tcsConfirmDelete('this notice',del);else if(confirm('Delete this notice?'))del()}
 
 function renderStats(){$('stStudents').textContent=students.length;
-const coll=fees.reduce((a,f)=>a+ +f.amount,0);
+const coll=fees.reduce((a,f)=>a+money(f.amount),0);
 $('stCollected').textContent=inr(coll);
 $('stDue').textContent=inr(students.reduce((a,s)=>a+Math.max(0,s.fee-paidOf(s.id)),0))}
 
@@ -437,9 +490,9 @@ function renderAuth(){const s=load('session',null);
 /* ---------- pricing + FamPay ---------- */
 const PLANS=[
 {name:'Trial',base:10,per:'1 day',feats:['Full app access 1 day','Students + attendance + fees','Parent WhatsApp links','Receipt print']},
-{name:'Pilot',base:499,per:'month',feats:['Up to 100 students','Attendance + % reports','Fees + due list + receipts','Homework / notice board']},
-{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 students','Everything in Pilot','Class-wise summary','Priority support (WhatsApp)','Parent update templates']},
-{name:'Pro',base:1499,per:'month',feats:['Unlimited students','Class-wise fee + due reports','Everything in Popular','Priority help from Virelion Technologies team']}];
+{name:'Pilot',base:499,per:'month',feats:['For small classes and tuition batches','Attendance + % and recent history','Fees + due list + receipts','Homework / notice board']},
+{name:'Popular',base:999,per:'month',pop:1,feats:['For growing schools and centres','Everything in Pilot','Due report print / share','Parent WhatsApp reminder links','Backup export and restore']},
+{name:'Pro',base:1499,per:'month',feats:['For large schools','Everything in Popular','Fee receipts print / share','WhatsApp support from Virelion Technologies']}];
 $('plans').innerHTML=PLANS.map((p,i)=>`<div class="plan ${p.pop?'pop':''}">
 ${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
 <div class="price">${inr(p.base)}<small style="font-size:15px;color:var(--mut)">/${p.per}</small></div>
@@ -447,7 +500,7 @@ ${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
 <button class="btn ${p.pop?'yel':''}" onclick="checkout(${i})">${p.name==='Trial'?'₹10 Trial Start':'Choose '+p.name}</button></div>`).join('');
 
 let order=null;
-function checkout(i){const p=PLANS[i];const paise=p.base*100+(11+Math.floor(Math.random()*88));
+function checkout(i){const p=PLANS[i];if(!p)return toast('Please choose a plan');const paise=p.base*100+(11+Math.floor(Math.random()*88));
 order={id:'SM'+Date.now().toString(36).toUpperCase(),item:p.name+' Plan',paise};
 const amt=(paise/100).toFixed(2);
 const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Virelion Technologies')+'&am='+amt+'&cu=INR&tn='+order.id;
@@ -458,15 +511,16 @@ $('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
 <p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
 <a class="btn yel" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 Pay in UPI App ₹${amt}</a>
 <form id="utrForm" style="display:grid;gap:12px">
-<div><label>Your Email (access code will come here)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
-<div><label>12-Digit UTR (from your payment)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
+<div><label for="payEmail">Your Email (access code will come here)</label><input id="payEmail" type="email" autocomplete="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
+<div><label for="payUtr">12-Digit UTR (from your payment)</label><input id="payUtr" required maxlength="20" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012"></div>
 <p class="err" id="payErr"></p><button class="btn" type="submit">Paid ✓ Verify</button></form>
-<p class="note mt">A screenshot cannot unlock access — only an exact amount + exact UTR match can. That is the safe way.</p>
+<p class="note mt">The QR image is generated by an external QR service from the UPI payment link. A screenshot cannot unlock access — only an exact amount + exact UTR match can. That is the safe way.</p>
 <button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button>`;
 $('payModal').classList.add('on');
 $('utrForm').onsubmit=e=>{e.preventDefault();submitPayment()}}
-function submitPayment(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
-if(!/^\d{12}$/.test(utr)){$('payErr').textContent='Enter the correct 12-digit UTR';return}
+function submitPayment(){if(!order){$('payErr').textContent='Please choose a plan again';return}const email=$('payEmail').value.trim().toLowerCase(),utr=$('payUtr').value.replace(/\D/g,'');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('payErr').textContent='Enter a valid email address';return}
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='Enter the correct 12-digit UTR (spaces are okay)';return}
 const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.item,'AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
 const mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
 $('paySheet').innerHTML=`<div style="text-align:center"><div class="spin"></div>
@@ -544,25 +598,42 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
 window.tcsRenderClasses=function(selCls,selFee){try{var classes=JSON.parse(localStorage.getItem("classbook_classes")||"[]");
  var strip=document.getElementById("tcs-class-strip");if(!strip)return;
- if(!classes.length){strip.innerHTML="";return}
- strip.innerHTML="<b>Your classes:</b> "+classes.map(function(c){
-   return '<button type="button" class="btn sm ghost" style="margin:4px" onclick="tcsPickClass(\''+String(c.name).replace(/'/g,"\\'")+'\','+c.fee+')">'+c.name.replace(/</g,"&lt;")+" · ₹"+c.fee+"/month</button>"}).join("");
+ if(!Array.isArray(classes)||!classes.length){strip.innerHTML="";return}
+ strip.innerHTML="<b>Your classes:</b> ";
+ classes.slice(0,30).forEach(function(c){if(!c||typeof c!=="object")return;
+  var name=String(c.name||"").replace(/\s+/g," ").trim().slice(0,30);if(!name)return;
+  var fee=Math.min(1000000,Math.max(0,Math.round(Number(c.fee)||0)));
+  var b=document.createElement("button");b.type="button";b.className="btn sm ghost";b.style.margin="4px";
+  b.textContent=name+" · ₹"+fee.toLocaleString("en-IN")+"/month";
+  b.onclick=function(){tcsPickClass(name,fee)};strip.appendChild(b);});
  if(selCls)tcsPickClass(selCls,selFee)}catch(e){}};
-window.tcsPickClass=function(cls,fee){var a=document.getElementById("sClass");if(a)a.value=cls;
- var b=document.getElementById("sFee");if(b)b.value=fee;var c=document.getElementById("fAmount");if(c&&!c.value)c.value=fee;
- if(window.tcsToast)tcsToast(cls+" selected — fee ₹"+fee+" filled in the student form")};
+window.tcsPickClass=function(cls,fee){var a=document.getElementById("sClass");
+ var name=String(cls||"").replace(/\s+/g," ").trim().slice(0,30);if(!name)return;
+ if(a){var found=false;for(var i=0;i<a.options.length;i++)if(a.options[i].value===name)found=true;
+  if(!found){var o=document.createElement("option");o.value=name;o.textContent=name;a.appendChild(o);}a.value=name;}
+ var b=document.getElementById("sFee");if(b)b.value=Math.min(1000000,Math.max(0,Math.round(Number(fee)||0)));
+ var c=document.getElementById("fAmount");if(c&&!c.value)c.value=b?b.value:"";
+ if(window.tcsToast)tcsToast(name+" selected — fee filled in the student form")};
 document.addEventListener("DOMContentLoaded",function(){tcsRenderClasses()});
 window.tcsShareReceipt=function(id){try{var f=fees.find(function(x){return x.id==id});if(!f)return;
  var st=students.find(function(x){return x.id==f.sid})||{name:"Student",cls:"-"};
  var cfg={};try{cfg=JSON.parse(localStorage.getItem("classbook_setup")||"{}")}catch(e){}
- var txt=(cfg.school?cfg.school+" — ":"")+"ClassBook fee receipt SM-"+f.id+": "+st.name+" (Class "+st.cls+") paid ₹"+f.amount+" for "+f.month+" on "+f.date+".";
+ var txt=(cfg.school?cfg.school+" — ":"")+"ClassBook fee receipt SM-"+f.id+": "+st.name+" (Class "+st.cls+") paid ₹"+f.amount+" for "+monthLabel(f.month)+" on "+f.date+".";
  if(window.tcsShare)tcsShare("Fee Receipt",txt)}catch(e){}};
+window.tcsPrintReport=function(title,lines){var esc=function(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ var w=window.open("","_blank","width=520,height=640");
+ if(!w){if(window.tcsShare)tcsShare(title,lines.join("\n"));return false;}
+ w.document.write("<html><head><title>"+esc(title)+"</title><style>body{font-family:Arial;padding:28px;color:#171a3d}h2{color:#3730a3}li{margin:8px 0}</style></head><body><h2>"+esc(title)+"</h2><ul>"+
+  lines.map(function(l){return "<li>"+esc(l)+"</li>"}).join("")+
+  "</ul><p>Product of Virelion Technologies.</p><"+"script>window.print()<"+"/script><\/body><\/html>");
+ w.document.close();return true;};
 window.tcsDueReport=function(){try{var lines=students.map(function(st){var due=Math.max(0,st.fee-paidOf(st.id));
-   return st.name+" — Class "+st.cls+" — fee ₹"+st.fee+" — due ₹"+due});
+   return st.name+" — Class "+st.cls+" — fee ₹"+st.fee.toLocaleString("en-IN")+" — paid this month ₹"+paidOf(st.id).toLocaleString("en-IN")+" — due ₹"+due.toLocaleString("en-IN")});
  if(!lines.length)lines=["No students yet."];
  var total=students.reduce(function(a,st){return a+Math.max(0,st.fee-paidOf(st.id))},0);
- lines.push("<b>Total due: ₹"+total+"</b>");
- if(window.tcsPrintReport)tcsPrintReport("ClassBook — Fee Due Report",lines)}catch(e){}};
+ lines.push("Total due for "+monthLabel()+": ₹"+total.toLocaleString("en-IN"));
+ window.tcsPrintReport("ClassBook — Fee Due Report ("+monthLabel()+")",lines)}catch(e){}};
+
 </script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
@@ -743,9 +814,10 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
 function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
-function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
- var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
+function collect(){var ALLOW=["classbook_students","classbook_fees","classbook_attendance","classbook_notices","classbook_classes","classbook_setup"];var d={};
+ ALLOW.forEach(function(k){var v=localStorage.getItem(k);if(v==null)return;
+  if(window.__virelionScrubString)v=window.__virelionScrubString(v);
+  d[k]=window.__tcsPurgeString?window.__tcsPurgeString(v):v;});return d;}
 function pushRow(app,data){if(!user)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
@@ -769,7 +841,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(["classbook_students","classbook_fees","classbook_attendance","classbook_notices","classbook_classes","classbook_setup"].indexOf(k)>-1&&typeof cloud.keys[k]==="string"){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -981,7 +1053,7 @@ function build(){
   b.onclick=function(){menu.classList.remove("open");
    var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
    try{it.el.click();}catch(e){}
-   window.scrollTo({top:0,behavior:"smooth"});};
+   var appEl=document.getElementById("app");if(appEl&&/students|attendance|fees|homework/i.test(it.t))appEl.scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});};
   nav.appendChild(b);});
  var edit=document.getElementById("tcs-pm-edit");
  if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
@@ -1031,14 +1103,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="tc-head"><div>🤖</div><div><b>ClassBook AI</b><small>School & tuition manager · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off" maxlength="500" aria-label="Ask ClassBook AI"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "classbook", "name": "ClassBook", "tag": "School & tuition manager", "topics": [["attendance", "Mark attendance per class in seconds; absent list is ready for parents."], ["fees", "Fees section tracks paid and pending amounts with receipts."], ["homework", "Homework can be sent to parents on WhatsApp."], ["students", "Students list holds class, contact and fee details in one place."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "classbook", "name": "ClassBook", "tag": "School & tuition manager", "topics": [["attendance", "Tick present students for today, save, and see the percentage plus recent attendance history."], ["fees", "Fees section tracks paid and pending amounts with receipts."], ["homework", "Post homework and notices on the board, then use Share on a notice to send it through WhatsApp or copy it."], ["students", "Students list holds class, contact and fee details in one place."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. ClassBook Trial is ₹10 for 1 day, Pilot ₹499/month, Popular ₹999/month and Pro ₹1,499/month. The checkout shows a unique exact amount to pay.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1047,8 +1119,8 @@ function reply(q){q=(' '+q.toLowerCase()+' ');
  if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
- if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
- var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'full',timeStyle:'short'})+' IST'+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3];var r;if(m[2]==='/'&&b===0)return 'Division by zero is not possible. Please try another calculation.';r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?a/b:a*b);return a+' '+m[2]+' '+b+' = '+(Math.round(r*100)/100)}
  return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
 function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
 document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
@@ -1056,7 +1128,7 @@ document.getElementById('tcsChatClose').onclick=function(){panel.classList.remov
 document.getElementById('tcsChatSend').onclick=function(){send()};
 input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
 var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
-document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.onerror=function(){add('Voice input did not work. Please check microphone permission or type your question.','ai')};try{r.start()}catch(e){add('Voice input could not start. Please type your question.','ai')}};
 window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 })();
 </script>
@@ -1065,7 +1137,7 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
 <b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
-<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<input id="tcsRedeemEmail" type="email" autocomplete="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
 <div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
@@ -1076,7 +1148,7 @@ try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>D
 open.onclick=function(){card.hidden=!card.hidden;};
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.replace(/\s+/g,""),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
 <!--tcs-login-visible-->
 <script id="tcs-login-visible-js">
@@ -1131,4 +1203,158 @@ setTimeout(check,350);
 })();
 </script>
 <!--/tcs-login-visible-->
+
+<!--classbook-azfix1-->
+<meta name="classbook-version" content="azfix1">
+<style id="classbook-azfix1-css">
+.tcs-noresult{display:none;color:var(--mut);font-weight:700;margin:8px 0}
+.cb-clear{margin:0 0 10px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ind);font-weight:800;cursor:pointer;min-height:44px}
+#cb-version{text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;padding:6px 12px 96px}
+#tcsSplash .lg{object-fit:cover;background:#fff}
+.tblwrap table{min-width:600px}
+.card h3,.card p{overflow-wrap:anywhere}
+.stat b{font-size:clamp(20px,5vw,30px);overflow-wrap:anywhere}
+.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.tab{white-space:nowrap}
+@media(max-width:640px){.sheet{padding:20px 16px}.form{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+ #tcs-quick-add{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
+ .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px));width:max-content}}
+</style>
+<script id="classbook-azfix1-js">
+(function(){
+window.__CLASSBOOK_VERSION='azfix1';
+function $(id){return document.getElementById(id)}
+/* splash fallback + guaranteed removal */
+var sp=$('tcsSplash');
+if(sp){var img=sp.querySelector('img.lg');
+ if(img){img.onerror=function(){img.onerror=null;img.src='virelion-logo.svg';};}
+ setTimeout(function(){if(sp.parentNode){sp.classList.add('hide');
+  setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
+/* version badge */
+if(!$('cb-version')){var v=document.createElement('div');v.id='cb-version';
+ v.textContent='ClassBook · Version azfix1 · Product of Virelion Technologies';
+ document.body.appendChild(v);}
+/* purge dead legacy local-auth credentials (never used by mandatory login) */
+try{localStorage.removeItem('classbook_users');localStorage.removeItem('classbook_session');}catch(e){}
+/* ---- backup: allowlist only, never credentials/session/profile/access ---- */
+var ALLOW=['classbook_students','classbook_fees','classbook_attendance',
+ 'classbook_notices','classbook_classes','classbook_setup'];
+function collectSafe(){var d={};ALLOW.forEach(function(k){
+ var val=null;try{val=localStorage.getItem(k)}catch(e){}
+ if(val!=null)d[k]=val;});return d;}
+function download(blob,fn){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function toastSafe(m){if(window.tcsToast)window.tcsToast(m);}
+function istToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
+ el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+ var n=Object.keys(collectSafe()).length,last=null;
+ try{last=localStorage.getItem('classbook_last_backup')}catch(e){}
+ if(!last){el.innerHTML=n?('⚠️ <span class="warn">No backup yet.</span> '+n+
+   ' ClassBook data item'+(n===1?'':'s')+' saved on this phone — export a backup to keep them safe. '+
+   'Passwords, sign-in sessions and access codes are never included.')
+  :'No ClassBook data saved yet — add a student, then export a backup. Passwords, sign-in sessions and access codes are never included.';}
+ else{var d=new Date(+last),days=Math.floor((Date.now()-+last)/86400000);
+  var when=isNaN(d)?'':d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  el.innerHTML='Last backup: '+when+' IST · '+n+' data item'+(n===1?'':'s')+' on this phone'+
+   (days>=7?' — <span class="warn">over a week ago, export a fresh backup.</span>':' ✅')+
+   ' Passwords, sign-in sessions and access codes are never included.';}}
+window.tcsExportBackup=function(){var payload={app:'classbook',name:'ClassBook',version:3,
+ exportedAt:new Date().toISOString(),data:collectSafe()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
+  'classbook-backup-'+istToday()+'.json');
+ try{localStorage.setItem('classbook_last_backup',String(Date.now()))}catch(e){}
+ backupStatus();toastSafe('Backup downloaded ✅');return payload;};
+window.tcsImportBackup=function(text){
+ if(typeof text!=='string'||text.length>5000000)throw new Error('Backup file is too large');
+ var p=JSON.parse(text);
+ if(!p||typeof p.data!=='object'||p.data===null||Array.isArray(p.data))throw new Error('Invalid backup file');
+ if(p.app&&p.app!=='classbook')throw new Error('Wrong app backup');
+ var n=0;Object.keys(p.data).forEach(function(k){
+  if(ALLOW.indexOf(k)>-1&&typeof p.data[k]==='string'&&p.data[k].length<2000000){
+   localStorage.setItem(k,p.data[k]);n++;}});
+ if(!n)throw new Error('No ClassBook data in file');return n;};
+window.tcsExportCSV=function(){var rows=[['key','value']],d=collectSafe();
+ Object.keys(d).forEach(function(k){rows.push([k,d[k]]);});
+ var csv=rows.map(function(r){return r.map(function(c){
+  var v=String(c);if(/^[=+\-@\t\r]/.test(v))v="'"+v;
+  return '"'+v.replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+ download(new Blob([csv],{type:'text/csv'}),
+  'classbook-export-'+istToday()+'.csv');
+ toastSafe('CSV downloaded ✅');};
+function bindBackup(){var ex=$('tcs-export'),cv=$('tcs-csv');
+ if(ex)ex.onclick=window.tcsExportBackup;
+ if(cv)cv.onclick=window.tcsExportCSV;backupStatus();}
+bindBackup();setInterval(backupStatus,4000);
+/* ---- search: tcsSearch was undefined (due/notice search threw) ---- */
+window.tcsSearch=function(input,itemSelector,noResultId){
+ var q=(input.value||'').replace(/\s+/g,' ').trim().toLowerCase(),shown=0,total=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){
+  if(el.querySelector&&el.querySelector('td[colspan]'))return;
+  total++;var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
+  if(hit){el.style.display='';el.removeAttribute('hidden');shown++;}
+  else el.style.display='none';});
+ var nm=noResultId?$(noResultId):null;
+ if(nm)nm.style.display=(q&&total&&!shown)?'block':'none';
+ return shown;};
+function wireSearch(input,selector,noResultId,containerId){
+ if(!input)return;input.setAttribute('autocomplete','off');
+ var clear=document.createElement('button');clear.type='button';clear.className='cb-clear';
+ clear.textContent='✕ Clear search';clear.style.display='none';
+ input.insertAdjacentElement('afterend',clear);
+ function run(){window.tcsSearch(input,selector,noResultId);
+  clear.style.display=input.value.trim()?'':'none';}
+ input.addEventListener('input',run);
+ clear.onclick=function(){input.value='';run();input.focus();};
+ var box=containerId?$(containerId):null;
+ if(box&&window.MutationObserver){
+  var busy=false;
+  new MutationObserver(function(){if(busy)return;busy=true;
+   setTimeout(function(){run();busy=false;},0);})
+   .observe(box,{childList:true});}
+ run();}
+wireSearch(document.querySelector('#p-fees .tcs-search'),'#dueBody tr','dueNoResult','dueBody');
+wireSearch(document.querySelector('#p-board .tcs-search'),'#noticeGrid>.card','noticeNoResult','noticeGrid');
+wireSearch($('feeSearch'),'#feeBody tr','feeNoResult','feeBody');
+/* student search clear */
+var stu=$('stuSearch');
+if(stu){var sc=document.createElement('button');sc.type='button';sc.className='cb-clear';
+ sc.id='cb-stu-clear';sc.textContent='✕ Clear search';sc.style.display='none';
+ stu.insertAdjacentElement('afterend',sc);
+ stu.addEventListener('input',function(){sc.style.display=stu.value.trim()?'':'none';});
+ sc.onclick=function(){stu.value='';sc.style.display='none';
+  if(window.renderStudents)renderStudents();stu.focus();};}
+/* ---- share: clipboard denial must not throw ---- */
+window.tcsShare=function(title,text){
+ if(navigator.share)return navigator.share({title:title,text:text}).catch(function(){});
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  return navigator.clipboard.writeText(text)
+   .then(function(){toastSafe('Copied — paste anywhere to share ✅');})
+   .catch(function(){toastSafe(text);});
+ toastSafe(text);return Promise.resolve();};
+/* ---- quick-add: focus the form, never submit it empty ---- */
+var qa=$('tcs-quick-add');
+if(qa)qa.onclick=function(){
+ var tab=document.querySelector('#tabs .tab[data-p="students"]');
+ if(tab)tab.click();
+ var inp=$('sName');
+ if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){inp.focus();},350);}};
+/* ---- autofill hints for profile form (built after login) ---- */
+function autofillHints(){
+ var map={name:'name',phone:'tel',business:'organization'};
+ document.querySelectorAll('#tcs-profile-form input').forEach(function(i){
+  if(map[i.name])i.setAttribute('autocomplete',map[i.name]);
+  if(i.name==='phone')i.setAttribute('inputmode','tel');
+  i.setAttribute('maxlength','80');});
+ var pw=$('tcs-pw'),su=$('tcs-pw-signup');
+ if(pw&&su&&!su.dataset.cbBound){su.dataset.cbBound='1';
+  su.addEventListener('click',function(){pw.setAttribute('autocomplete','new-password');});}}
+autofillHints();setInterval(autofillHints,2000);
+/* ---- service worker ---- */
+if('serviceWorker' in navigator){try{
+ navigator.serviceWorker.register('sw.js?v=azfix1').then(function(r){
+  if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
+})();
+</script>
 </body></html>
