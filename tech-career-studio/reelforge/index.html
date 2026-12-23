@@ -477,7 +477,7 @@ function genScript(){
   "Shop-ku direct-a vaanga illa WhatsApp pannunga. Share panna marakadhinga da! 📲",
   "Indha reel-a save pannunga, offer mudiyuradhukulla use pannunga. Follow for daily updates! 🔔"
  ];
- $("scriptOut").textContent="🎬 HOOK (first 3 seconds, camera paathu mass-a sollunga):\n"+pick(hooks[tone])+"\n\n🎤 BODY (product kaatitu pesunga):\n"+pick(bodies)+(price?"\nPrice: "+price+" — indha rate-la vera enga kidaikum sollunga!":"")+"\n\n📣 CTA (kadaisila):\n"+pick(ctas)+"\n\n💡 Tip: vertical video, nalla light, first line-la ye energy. Subtitle bottom-la small-a podunga.";
+ $("scriptOut").textContent="🎬 HOOK (first 3 seconds, say it with energy to camera):\n"+pick(hooks[tone])+"\n\n🎤 BODY (show the product and speak):\n"+pick(bodies)+(price?"\nPrice: "+price+" — you will not find this rate anywhere else!":"")+"\n\n📣 CTA (at the end):\n"+pick(ctas)+"\n\n💡 Tip: vertical video, good light, energy from the first line. Keep subtitles small at the bottom.";
 }
 function genCaption(){
  const what=$("cWhat").value.trim()||"Today special",shop=$("cShop").value.trim()||"Our Shop",place=$("cPlace").value.trim()||"Salem";
@@ -487,7 +487,7 @@ function genCaption(){
   "😍 "+what+"\nQuality + price rendu-me super-na, adhu "+shop+" dhaan da!"
  ];
  const tags=["#"+place.replace(/\s+/g,""),"#"+shop.replace(/[^a-zA-Z0-9]/g,""),"#TamilBusiness","#SmallBusinessIndia","#OfferAlert","#SupportLocal","#Tanglish","#ReelsIndia","#ShopLocal","#DailyOffer"];
- $("captionOut").textContent=pick(lines)+"\n\n📍 "+shop+", "+place+"\n📞 Order / details-ku WhatsApp pannunga\n👉 Follow pannunga daily offers-kaga!\n\n"+tags.join(" ");
+ $("captionOut").textContent=pick(lines)+"\n\n📍 "+shop+", "+place+"\n📞 WhatsApp us for orders / details\n👉 Follow for daily offers!\n\n"+tags.join(" ");
 }
 const CAL={
  "Juice & Snacks":[["Reel","Fresh juice seiyura video — fruit cut to glass"],["Poster","Today offer poster"],["Story","Poll: Mosambi vs Orange?"],["Reel","Customer reaction / taste test"],["Poster","Weekend family pack"],["Reel","Behind the scenes — fresh fruits"],["Offer","Sunday special combo announce"]],
@@ -1026,7 +1026,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
-<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">Payment verify aana access code email-la varum. Registered email + code paste pannunga.</p>
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
 <input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>

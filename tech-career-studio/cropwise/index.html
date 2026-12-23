@@ -673,11 +673,11 @@ var CROPS = {
   paddy:    {icon:"🌾", ta:"Nel", en:"Paddy", stages:[["Nursery (Naatru)",25],["Vegetative (tillering) (Valarchi)",35],["Flowering (panicle) (Pookum)",30],["Grain filling (Nel pidikum)",25],["Harvest (Aruvadai)",15]], npk:[50,25,25]},
   banana:   {icon:"🍌", ta:"Vazhai", en:"Banana", stages:[["Planting & establishment (Nadavu)",60],["Vegetative growth (Valarchi)",150],["Bunch emergence (Poo)",60],["Fruit filling (Kaai valarchi)",60],["Harvest (Aruvadai)",30]], npk:[80,40,80]},
   turmeric: {icon:"🟡", ta:"Manjal", en:"Turmeric", stages:[["Sprouting (Mulaipu)",45],["Vegetative (Valarchi)",90],["Rhizome bulking (Kizhangu valarchi)",75],["Leaf drying (Ilai kaayum)",30],["Harvest (Aruvadai)",15]], npk:[60,30,60]},
-  groundnut:{icon:"🥜", ta:"Kadalai", en:"Groundnut", stages:[["Germination (Mulaipu)",15],["Vegetative (Valarchi)",30],["Flowering & pegging (Pookum)",30],["Pod filling (Kaai valarchi)",30],["Harvest (Aruvadai)",10]], npk:[10,20,15]},
-  maize:    {icon:"🌽", ta:"Makkacholam", en:"Maize", stages:[["Germination (Mulaipu)",12],["Vegetative (Valarchi)",35],["Tasseling & silking (Pookum)",20],["Grain filling (Kadhur valarchi)",30],["Harvest (Aruvadai)",10]], npk:[60,30,20]},
-  cotton:   {icon:"☁️", ta:"Paruthi", en:"Cotton", stages:[["Germination (Mulaipu)",15],["Vegetative (Valarchi)",45],["Flowering (Pookum)",40],["Boll development (Kaai)",45],["Picking (Paruthi edukalam)",35]], npk:[40,20,20]},
-  sugarcane:{icon:"🎋", ta:"Karumbu", en:"Sugarcane", stages:[["Germination (Mulaipu)",45],["Tillering (Valarchi)",75],["Grand growth (Periya valarchi)",150],["Maturity (Mudhirchi)",60],["Harvest (Vettum)",30]], npk:[100,40,40]},
-  onion:    {icon:"🧅", ta:"Vengayam", en:"Onion", stages:[["Nursery (Naatru)",40],["Vegetative (Valarchi)",35],["Bulb swelling (Kizhangu perusagum)",35],["Maturity (Mudhirchi)",15],["Harvest (Aruvadai)",7]], npk:[50,25,25]}
+  groundnut:{icon:"🥜", ta:"Kadalai", en:"Groundnut", stages:[["Germination",15],["Vegetative (Valarchi)",30],["Flowering & pegging (Pookum)",30],["Pod filling (Kaai valarchi)",30],["Harvest (Aruvadai)",10]], npk:[10,20,15]},
+  maize:    {icon:"🌽", ta:"Makkacholam", en:"Maize", stages:[["Germination",12],["Vegetative (Valarchi)",35],["Tasseling & silking (Pookum)",20],["Grain filling (Kadhur valarchi)",30],["Harvest (Aruvadai)",10]], npk:[60,30,20]},
+  cotton:   {icon:"☁️", ta:"Paruthi", en:"Cotton", stages:[["Germination",15],["Vegetative (Valarchi)",45],["Flowering (Pookum)",40],["Boll development (Kaai)",45],["Picking (Paruthi edukalam)",35]], npk:[40,20,20]},
+  sugarcane:{icon:"🎋", ta:"Karumbu", en:"Sugarcane", stages:[["Germination",45],["Tillering",75],["Grand growth",150],["Maturity",60],["Harvest",30]], npk:[100,40,40]},
+  onion:    {icon:"🧅", ta:"Vengayam", en:"Onion", stages:[["Nursery (Naatru)",40],["Vegetative (Valarchi)",35],["Bulb swelling (Kizhangu perusagum)",35],["Maturity",15],["Harvest (Aruvadai)",7]], npk:[50,25,25]}
 };
 var selectedCrop = "paddy";
 function renderCropPick(){
@@ -1347,7 +1347,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
-<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">Payment verify aana access code email-la varum. Registered email + code paste pannunga.</p>
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
 <input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
