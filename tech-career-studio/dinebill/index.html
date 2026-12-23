@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DineBill — Tables, Orders, Kitchen & Billing | Tech Career Studio</title>
+<meta name="description" content="DineBill by Tech Career Studio: table management, menu, order taking, kitchen queue, GST billing and day sales for restaurants, hotels and mess.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#4a1420;--maroon2:#631c2c;--saffron:#f2a03d;--saffron-d:#d97f16;--cream:#fff6ea;--paper:#fffdf8;--ink:#2b1a14;--mut:#8a7264;--ok:#2e7d5b;--red:#c0392b;--line:#f0ddc8;--r:18px;--sh:0 18px 44px rgba(74,20,32,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Fraunces',serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem;width:100%;padding:.72rem .9rem;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--saffron-d)}
+label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin:.7rem 0 .3rem;font-weight:700}
+.top{background:linear-gradient(120deg,var(--maroon),var(--maroon2) 60%,#7a2436);color:#ffeedd;position:sticky;top:0;z-index:40;box-shadow:0 10px 30px rgba(74,20,32,.35)}
+.top-in{max-width:1220px;margin:0 auto;padding:.85rem clamp(1rem,3vw,2rem);display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.logo{display:flex;gap:.7rem;align-items:center}
+.logo .mark{width:48px;height:48px;border-radius:16px;background:radial-gradient(circle at 32% 28%,#ffd9a0,var(--saffron) 60%,var(--saffron-d));display:grid;place-items:center;font-size:1.5rem;box-shadow:0 8px 22px rgba(242,160,61,.45)}
+.logo b{font-family:'Fraunces',serif;font-size:1.4rem;line-height:1}
+.logo small{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin-top:.25rem}
+.top nav{display:flex;gap:.35rem;flex-wrap:wrap;margin-left:auto}
+.top nav button{background:transparent;border:0;color:#f3d9c8;padding:.55rem .95rem;border-radius:999px;font-weight:600;font-size:.95rem}
+.top nav button:hover{background:rgba(255,255,255,.1)}
+.top nav button.on{background:var(--saffron);color:var(--maroon)}
+main{max-width:1220px;margin:0 auto;padding:1.8rem clamp(1rem,3vw,2rem) 6.5rem}
+.hero{background:linear-gradient(115deg,var(--maroon) 0%,var(--maroon2) 55%,#8a2c3f 100%);color:#ffeedd;border-radius:30px;padding:clamp(1.5rem,4vw,2.8rem);position:relative;overflow:hidden;box-shadow:var(--sh)}
+.hero:after{content:"🍛";position:absolute;right:6px;bottom:-38px;font-size:10rem;opacity:.16;transform:rotate(-10deg)}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--saffron);font-weight:800}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.04;margin:.5rem 0}
+.hero h1 em{color:var(--saffron)}
+.hero p{max-width:640px;color:#f3d9c8;line-height:1.65;font-size:1.05rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.42rem .9rem;font-size:.88rem;font-weight:600}
+.pill b{color:var(--saffron)}
+section.view{display:none;margin-top:2rem;animation:fade .35s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.8rem;margin-bottom:1.1rem}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);color:var(--maroon)}
+.sec-head p{color:var(--mut);max-width:580px;line-height:1.55}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;box-shadow:0 8px 26px rgba(74,20,32,.07)}
+.card h3{font-size:1.3rem;margin-bottom:.35rem;color:var(--maroon)}
+.card p{color:var(--mut);line-height:1.55;font-size:.95rem}
+.stat b{font-family:'Fraunces',serif;font-size:2.1rem;display:block;color:var(--maroon)}
+.stat span{letter-spacing:.13em;text-transform:uppercase;font-size:.72rem;color:var(--mut);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:linear-gradient(120deg,var(--saffron),var(--saffron-d));color:#3a1c05;border:0;border-radius:999px;padding:.78rem 1.5rem;font-weight:800;font-size:1rem;box-shadow:0 10px 24px rgba(242,160,61,.4);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.maroon{background:linear-gradient(120deg,var(--maroon2),var(--maroon));color:#ffeedd;box-shadow:0 10px 24px rgba(74,20,32,.35)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:.5rem 1rem;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mt{margin-top:1rem}.mb{margin-bottom:1rem}
+/* tables */
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem;font-weight:600;color:var(--mut)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:-1px}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:.9rem}
+.table{border-radius:20px;padding:1rem .8rem;text-align:center;border:2px solid var(--line);background:#fff;cursor:pointer;transition:.18s;position:relative}
+.table:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.table .tno{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:900;color:var(--maroon)}
+.table .tst{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-top:.2rem}
+.table .tamt{font-size:.9rem;color:var(--mut);margin-top:.25rem;font-weight:700}
+.table.free{border-color:#bfe3d2;background:#f2fbf6}.table.free .tst{color:var(--ok)}
+.table.busy{border-color:var(--saffron);background:#fff7ea}.table.busy .tst{color:var(--saffron-d)}
+.table.bill{border-color:var(--maroon2);background:#fdeef1}.table.bill .tst{color:var(--maroon2)}
+.table.sel{outline:3px solid var(--maroon);outline-offset:2px}
+/* menu */
+.cats{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}
+.cat{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1.05rem;font-weight:700}
+.cat.on{background:var(--maroon);color:#ffeedd;border-color:var(--maroon)}
+.dish{display:flex;justify-content:space-between;gap:.8rem;align-items:start}
+.dish .price{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--saffron-d);white-space:nowrap}
+.veg{display:inline-block;width:14px;height:14px;border:2px solid var(--ok);border-radius:3px;position:relative;vertical-align:-2px;margin-right:.35rem}
+.veg:after{content:"";position:absolute;inset:2px;background:var(--ok);border-radius:50%}
+.veg.non{border-color:var(--red)}.veg.non:after{background:var(--red)}
+.qty{display:inline-flex;align-items:center;gap:.55rem}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.05rem;font-weight:800}
+.badge{display:inline-block;border-radius:999px;padding:.18rem .65rem;font-size:.78rem;font-weight:800}
+.badge.new{background:#fff0d6;color:var(--saffron-d)}
+.badge.prep{background:#fde3c8;color:#a85a08}
+.badge.ready{background:#e2f2ea;color:var(--ok)}
+.badge.served{background:#efe4da;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:2rem 1rem;line-height:1.6}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:.4rem}
+.note{background:#fff0d6;border-radius:14px;padding:.85rem 1rem;font-size:.92rem;line-height:1.55;color:#7a4d12}
+.demo-tag{display:inline-block;background:#fff0d6;color:var(--saffron-d);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem}
+/* plans */
+.plan{position:relative;display:flex;flex-direction:column}
+.plan .amt{font-family:'Fraunces',serif;font-size:2.5rem;color:var(--maroon)}
+.plan .amt small{font-size:.95rem;font-family:'Public Sans';color:var(--mut)}
+.plan ul{list-style:none;margin:1rem 0 1.3rem;display:grid;gap:.5rem;color:#6b5245}
+.plan ul li:before{content:"✦ ";color:var(--saffron-d)}
+.plan.pop{border:2px solid var(--saffron-d);transform:translateY(-8px);box-shadow:var(--sh)}
+.plan .flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--maroon2),var(--saffron-d));color:#fff;font-weight:800;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;white-space:nowrap}
+.plan .btn{margin-top:auto}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(43,16,22,.64);backdrop-filter:blur(4px);display:none;place-items:center;z-index:60;padding:1rem}
+.modal.on{display:grid}
+.sheet{background:var(--cream);border-radius:26px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:1.7rem;box-shadow:var(--sh)}
+.sheet h3{font-size:1.7rem;margin-bottom:.3rem;color:var(--maroon)}
+.sheet .x{float:right;background:#fff0d6;border:0;width:38px;height:38px;border-radius:50%;font-size:1.05rem}
+.qrbox{text-align:center;background:#fff;border:1.5px dashed var(--saffron);border-radius:18px;padding:1rem;margin:1rem 0}
+.qrbox img{width:190px;height:190px;max-width:70vw}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--maroon);color:#ffeedd;padding:.8rem 1.4rem;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center;box-shadow:var(--sh)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color:var(--mut);font-size:.92rem;line-height:1.7}
+.bottomnav{display:none}
+@media(max-width:900px){
+  .top nav{display:none}
+  .plan.pop{transform:none}
+  .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(74,20,32,.97);border-radius:24px;z-index:50;padding:.45rem;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .bottomnav button{flex:1;background:transparent;border:0;color:#f3d9c8;font-size:.66rem;font-weight:700;padding:.5rem .1rem;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:.15rem}
+  .bottomnav button span{font-size:1.15rem}
+  .bottomnav button.on{background:linear-gradient(120deg,var(--saffron),var(--saffron-d));color:var(--maroon)}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#330d0d"></head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo"><div class="mark">🍽️</div><div><b>DineBill</b><small>Product of Tech Career Studio</small></div></div>
+    <nav id="topNav"></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Restaurant · Hotel · Mess · Cafe</div>
+    <h1>Table-la irundhu bill varaikkum, <em>ore app.</em></h1>
+    <p>Table management, menu, order taking, kitchen queue, GST billing, day sales — ellame Tanglish-la easy. Sample menu demo-ku labelled; unga orders &amp; bills indha device-la save aagum.</p>
+    <div class="pills">
+      <span class="pill">🪑 <b id="pillFree">0</b> tables free</span>
+      <span class="pill">🔥 <b id="pillKitchen">0</b> kitchen-la</span>
+      <span class="pill">🧾 GST bill ready</span>
+      <span class="pill">₹10 trial start</span>
+    </div>
+    <div class="row mt">
+      <button class="btn" onclick="go('tables')">View tables →</button>
+      <button class="btn ghost" onclick="go('plans')">View plans</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <div class="sec-head"><div><h2>Today at your restaurant</h2><p>Numbers ellame indha device-la save aana real orders &amp; bills-la irundhu. Fake sales illa.</p></div></div>
+    <div class="grid g4">
+      <div class="card stat"><b id="stSales">₹0</b><span>Sales today</span></div>
+      <div class="card stat"><b id="stBills">0</b><span>Bills today</span></div>
+      <div class="card stat"><b id="stBusy">0</b><span>Tables busy</span></div>
+      <div class="card stat"><b id="stKitchen">0</b><span>Kitchen queue</span></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>Kitchen ippo</h3>
+        <div id="homeKitchen"></div>
+        <button class="btn sm mt" onclick="go('kitchen')">Kitchen queue →</button>
+      </div>
+      <div class="card">
+        <h3>Quick actions</h3>
+        <p class="mb">Rush hour-la kooda one tap work.</p>
+        <div class="row">
+          <button class="btn ghost sm" onclick="go('tables')">🪑 Tables</button>
+          <button class="btn ghost sm" onclick="go('menu')">🍛 Menu &amp; Order</button>
+          <button class="btn ghost sm" onclick="go('billing')">🧾 Billing</button>
+          <button class="btn ghost sm" onclick="go('plans')">💎 Plans</button>
+        </div>
+        <div class="note mt">💡 <b>Demo note:</b> Menu sample demo-ku. Unga dishes add pannikalam; data local-only (indha browser mattum).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLES -->
+  <section class="view" id="v-tables">
+    <div class="sec-head"><div><h2>Table management</h2><p>Table-a click panna order edukalam. Colour-la status theriyum.</p></div>
+      <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Free</span><span><i class="dot" style="background:var(--saffron-d)"></i>Occupied</span><span><i class="dot" style="background:var(--maroon2)"></i>Bill ready</span></div>
+    </div>
+    <div class="tables" id="tableGrid"></div>
+    <div class="card mt">
+      <h3>Tables count maathunga</h3>
+      <div class="row"><input id="tableCount" type="number" min="1" max="60" style="max-width:140px"><button class="btn maroon sm" onclick="setTableCount()">Update tables</button>
+      <span style="color:var(--mut)">Busy tables data pogadhu — count kammi panna free tables dhaan koraiyum.</span></div>
+    </div>
+  </section>
+
+  <!-- MENU / ORDER -->
+  <section class="view" id="v-menu">
+    <div class="sec-head"><div><h2>Menu &amp; order</h2><p id="orderFor">Table select pannunga, dish add pannunga.</p></div>
+      <button class="btn maroon sm" onclick="go('tables')">🪑 Table maathunga</button></div>
+    <div class="cats" id="catRow"></div>
+    <div class="grid g2">
+      <div class="grid" id="dishGrid" style="align-content:start"></div>
+      <div class="card" style="align-self:start;position:sticky;top:96px">
+        <h3 id="cartTitle">Current order</h3>
+        <div id="cartList"></div>
+        <div class="note mt" id="cartTotal">Total: ₹0</div>
+        <label>Order note (kitchen-ku)</label><input id="orderNote" placeholder="e.g. Less spicy, onion vendaam">
+        <div class="row mt">
+          <button class="btn" onclick="sendToKitchen()">Kitchen-ku anupunga 🔥</button>
+          <button class="btn ghost" onclick="go('billing')">Make bill</button>
+        </div>
+      </div>
+    </div>
+    <div class="card mt">
+      <h3>Add your dish</h3>
+      <div class="grid g3">
+        <div><label>Dish name</label><input id="ndName" placeholder="e.g. Chicken 65"></div>
+        <div><label>Price ₹</label><input id="ndPrice" type="number" min="1" placeholder="220"></div>
+        <div><label>Category</label><select id="ndCat"><option>Starters</option><option>Main Course</option><option>Biryani &amp; Rice</option><option>Breads</option><option>Chinese</option><option>Desserts &amp; Drinks</option></select></div>
+      </div>
+      <label>Type</label><select id="ndVeg"><option value="veg">Veg</option><option value="non">Non-veg</option></select>
+      <button class="btn maroon mt" onclick="addDish()">Add dish</button>
+    </div>
+  </section>
+
+  <!-- KITCHEN -->
+  <section class="view" id="v-kitchen">
+    <div class="sec-head"><div><h2>Kitchen queue</h2><p>New → Preparing → Ready → Served. Chef-ku clear order list.</p></div></div>
+    <div class="grid g3" id="kitchenGrid"></div>
+  </section>
+
+  <!-- BILLING -->
+  <section class="view" id="v-billing">
+    <div class="sec-head"><div><h2>Billing &amp; day sales</h2><p>GST automatic calculate aagum. Bill print panni table close pannunga.</p></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Table bill</h3>
+        <label>Table</label><select id="billTable" onchange="renderBill()"></select>
+        <div id="billItems" class="mt"></div>
+        <label>GST %</label>
+        <select id="billGst" onchange="renderBill()"><option value="0">0% (no GST)</option><option value="5" selected>5% GST</option><option value="12">12% GST</option><option value="18">18% GST</option></select>
+        <label>Discount ₹</label><input id="billDisc" type="number" min="0" value="0" oninput="renderBill()">
+        <label>Payment</label><select id="billPay"><option>UPI</option><option>Cash</option><option>Card</option></select>
+        <div class="note mt" id="billTotal">Total: ₹0</div>
+        <div class="row mt">
+          <button class="btn" onclick="closeBill(true)">Bill print + table close 🧾</button>
+          <button class="btn ghost" onclick="markBillReady()">Bill ready mark</button>
+        </div>
+      </div>
+      <div>
+        <div class="grid g2 mb">
+          <div class="card stat"><b id="daySales">₹0</b><span>Sales today</span></div>
+          <div class="card stat"><b id="dayAvg">₹0</b><span>Avg bill</span></div>
+        </div>
+        <div class="card"><h3>Recent bills</h3><div id="billList"></div></div>
+        <div class="card mt">
+          <h3>QR menu</h3>
+          <p>Table-la QR ottunga — customer scan panni menu paapanga. Indha QR indha page-oda link dhaan (live aana apram unga menu link aagum).</p>
+          <div class="qrbox"><img id="menuQr" alt="QR menu code"><div style="font-weight:700;margin-top:.4rem">Scan panni menu paarunga 🍛</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="view" id="v-plans">
+    <div class="sec-head"><div><h2>DineBill plans</h2><p>Past apps maariye simple pricing — ₹10 trial-la start panni, unga restaurant size-ku plan choose pannunga.</p></div></div>
+    <div class="grid g4" id="planGrid" style="padding-top:1rem"></div>
+    <div class="note mt">Payment FamPay UPI-la. Exact amount + exact UTR rendu-me match aana dhaan access unlock aagum — screenshot-la unlock aagadhu. Access code email-la varum.</div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="view" id="v-account">
+    <div class="sec-head"><div><h2>Account</h2><p>Email + password login. OTP illa. Indha demo-la account indha device-la mattum save aagum (local-only).</p></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Signup / Login</h3>
+        <div id="authForm">
+          <label>Full name (signup-ku)</label><input id="auName" placeholder="Your name">
+          <label>Mobile</label><input id="auPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+          <label>Email</label><input id="auEmail" type="email" placeholder="you@example.com">
+          <label>Password</label><input id="auPass" type="password" placeholder="Minimum 6 characters">
+          <div class="row mt">
+            <button class="btn" onclick="signup()">Create account</button>
+            <button class="btn maroon" onclick="login()">Login</button>
+            <button class="btn ghost" onclick="guest()">Guest demo</button>
+          </div>
+        </div>
+        <div id="authDone" style="display:none">
+          <p id="authWho" style="line-height:1.7"></p>
+          <button class="btn ghost mt" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Privacy note</h3>
+        <p>Tables, orders, bills, account — ellame indha browser-oda local storage-la mattum irukum. Server-ku edhuvum pogadhu, indha demo-la. Password plain text-a save aagadhu (hash mattum). Payment panna, order details verification-ku email aagum.</p>
+        <p class="mt"><a href="../" style="color:var(--maroon2);font-weight:800">← Tech Career Studio home</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>DineBill</b> — tables, orders, kitchen &amp; GST billing, Tanglish-la easy.<br>
+    © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
+    Demo labels: sample menu demo-ku; unga data local-only. Payment unlock exact amount + exact UTR match-la mattum.
+  </footer>
+</main>
+
+<nav class="bottomnav" id="bottomNav"></nav>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="sheet">
+    <button class="x" onclick="closeModal('checkoutModal')">✕</button>
+    <h3 id="coTitle">Checkout</h3>
+    <p style="color:var(--mut)" id="coSub"></p>
+    <div class="qrbox">
+      <img id="coQr" alt="FamPay UPI QR code">
+      <div style="font-weight:800;margin-top:.5rem" id="coAmount"></div>
+      <div style="color:var(--mut);font-size:.9rem">UPI ID: 9047070597@fam</div>
+      <a class="btn sm mt" id="coUpi" href="#">UPI app-la pay pannunga</a>
+    </div>
+    <label>Unga email (access code inga varum)</label><input id="coEmail" type="email" placeholder="you@example.com">
+    <label>UTR / Transaction ID (12 digits)</label><input id="coUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR">
+    <button class="btn mt" style="width:100%" onclick="submitPayment()">Paid ✓ — Verify</button>
+    <div class="note mt" id="coStatus" style="display:none"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("dinebill_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem("dinebill_"+k,JSON.stringify(v))}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3400)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+
+/* ---------- data ---------- */
+const CATS=["All","Starters","Main Course","Biryani & Rice","Breads","Chinese","Desserts & Drinks"];
+const DEFAULT_MENU=[
+ {name:"Paneer Tikka",cat:"Starters",price:240,veg:"veg",desc:"Smoky charred paneer, mint chutney"},
+ {name:"Chicken 65",cat:"Starters",price:260,veg:"non",desc:"Spicy curry-leaf fry"},
+ {name:"Gobi Manchurian",cat:"Starters",price:180,veg:"veg",desc:"Crispy gobi, manchurian sauce"},
+ {name:"Butter Chicken",cat:"Main Course",price:320,veg:"non",desc:"Creamy tomato makhani"},
+ {name:"Paneer Butter Masala",cat:"Main Course",price:260,veg:"veg",desc:"Rich cashew-tomato gravy"},
+ {name:"Dal Tadka",cat:"Main Course",price:190,veg:"veg",desc:"Ghee tadka dal"},
+ {name:"Chicken Biryani",cat:"Biryani & Rice",price:280,veg:"non",desc:"Seeraga samba, raita + salna"},
+ {name:"Mutton Biryani",cat:"Biryani & Rice",price:380,veg:"non",desc:"Dum style, mirchi salna"},
+ {name:"Veg Biryani",cat:"Biryani & Rice",price:200,veg:"veg",desc:"Garden veg dum biryani"},
+ {name:"Curd Rice",cat:"Biryani & Rice",price:120,veg:"veg",desc:"Tempered curd rice, pickle"},
+ {name:"Butter Naan",cat:"Breads",price:60,veg:"veg",desc:"Tandoor fresh"},
+ {name:"Parotta (2 pc)",cat:"Breads",price:70,veg:"veg",desc:"Flaky layered parotta"},
+ {name:"Hakka Noodles",cat:"Chinese",price:210,veg:"veg",desc:"Wok tossed, crunchy veg"},
+ {name:"Chicken Fried Rice",cat:"Chinese",price:240,veg:"non",desc:"Smoky wok rice"},
+ {name:"Gulab Jamun (2 pc)",cat:"Desserts & Drinks",price:90,veg:"veg",desc:"Warm jamun, rose syrup"},
+ {name:"Filter Coffee",cat:"Desserts & Drinks",price:50,veg:"veg",desc:"Degree coffee, davara set"},
+ {name:"Fresh Lime Soda",cat:"Desserts & Drinks",price:80,veg:"veg",desc:"Sweet / salt / mixed"}
+];
+const PLANS=[
+ {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Full app try pannunga","Tables + orders + billing","Up to 6 tables"]},
+ {id:"pilot",name:"Pilot",base:499,per:"/month",feats:["Up to 12 tables","Menu + order taking","GST billing + print","Day sales summary"]},
+ {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Ellame Pilot-la","Unlimited tables","Kitchen queue","QR menu","Staff roles ready"]},
+ {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Ellame Popular-la","Multi-outlet ready","Inventory add-on ready","Priority support","Custom menu design"]}
+];
+let menu=store.get("menu",null)||DEFAULT_MENU.slice();
+let tableCount=store.get("tableCount",12);
+let tables=store.get("tables",{});       /* {1:{status,items:[{name,price,qty}]}} */
+let kitchen=store.get("kitchen",[]);     /* {id,table,items,note,status,time} */
+let bills=store.get("bills",[]);
+let selTable=1, selCat="All";
+function tbl(n){if(!tables[n])tables[n]={status:"free",items:[]};return tables[n]}
+function saveAll(){store.set("tables",tables);store.set("kitchen",kitchen);store.set("bills",bills);store.set("tableCount",tableCount)}
+function tableTotal(n){return tbl(n).items.reduce((a,i)=>a+i.price*i.qty,0)}
+
+/* ---------- nav ---------- */
+const NAV=[["home","🏠","Home"],["tables","🪑","Tables"],["menu","🍛","Menu"],["kitchen","🔥","Kitchen"],["billing","🧾","Billing"],["plans","💎","Plans"],["account","👤","Account"]];
+function buildNav(){
+  $("topNav").innerHTML=NAV.map(n=>'<button data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')">'+n[1]+" "+n[2]+"</button>").join("");
+  $("bottomNav").innerHTML=NAV.slice(0,6).map(n=>'<button data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span>'+n[1]+'</span>'+n[2]+"</button>").join("");
+}
+function go(view){
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===view));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(view==="billing")renderBill();
+}
+
+/* ---------- tables ---------- */
+function renderTables(){
+  let html="";
+  for(let n=1;n<=tableCount;n++){
+    const t=tbl(n),tot=tableTotal(n);
+    html+='<div class="table '+t.status+(n===selTable?" sel":"")+'" onclick="selectTable('+n+',true)"><div class="tno">T'+n+'</div><div class="tst">'+(t.status==="free"?"Free":t.status==="busy"?"Occupied":"Bill ready")+"</div>"+(tot?'<div class="tamt">'+inr(tot)+"</div>":'<div class="tamt">—</div>')+"</div>";
+  }
+  $("tableGrid").innerHTML=html;
+  $("tableCount").value=tableCount;
+  const busy=Object.keys(tables).filter(n=>Number(n)<=tableCount&&tables[n].status!=="free").length;
+  $("pillFree").textContent=tableCount-busy;
+  $("stBusy").textContent=busy;
+  $("billTable").innerHTML=Array.from({length:tableCount},(_,i)=>i+1).map(n=>'<option value="'+n+'"'+(n===selTable?" selected":"")+">Table "+n+(tableTotal(n)?" — "+inr(tableTotal(n)):" (free)")+"</option>").join("");
+}
+function selectTable(n,gotoMenu){selTable=n;renderTables();renderMenu();renderCart();if(gotoMenu)go("menu")}
+function setTableCount(){
+  const v=Math.max(1,Math.min(60,Number($("tableCount").value)||12));
+  tableCount=v;if(selTable>v)selTable=1;saveAll();renderTables();renderCart();
+  toast("Tables update aagiduchu: "+v+" 🪑");
+}
+
+/* ---------- menu / cart ---------- */
+function renderCats(){
+  $("catRow").innerHTML=CATS.map(c=>'<button class="cat'+(c===selCat?" on":"")+'" onclick="setCat(\''+c.replace(/'/g,"\\'")+'\')">'+esc(c)+"</button>").join("");
+}
+function setCat(c){selCat=c;renderCats();renderMenu()}
+function renderMenu(){
+  $("orderFor").innerHTML="Order for <b>Table "+selTable+"</b> · dish add panna cart-la serum. Sample menu <span class='demo-tag'>Demo</span>";
+  const list=menu.filter(d=>selCat==="All"||d.cat===selCat);
+  $("dishGrid").innerHTML=list.length?list.map(d=>{
+    const idx=menu.indexOf(d);
+    return '<div class="card"><div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button></div>";
+  }).join(""):'<div class="empty">Indha category-la dish illa.</div>';
+}
+function addToCart(idx){
+  const d=menu[idx],t=tbl(selTable);
+  const ex=t.items.find(i=>i.name===d.name);
+  if(ex)ex.qty++;else t.items.push({name:d.name,price:d.price,qty:1});
+  if(t.status==="free")t.status="busy";
+  saveAll();renderTables();renderCart();
+  toast(d.name+" add aagiduchu · Table "+selTable);
+}
+function changeQty(i,delta){
+  const t=tbl(selTable);if(!t.items[i])return;
+  t.items[i].qty+=delta;
+  if(t.items[i].qty<=0)t.items.splice(i,1);
+  if(!t.items.length&&t.status!=="bill")t.status="free";
+  saveAll();renderTables();renderCart();renderBill();
+}
+function renderCart(){
+  const t=tbl(selTable);
+  $("cartTitle").textContent="Table "+selTable+" order";
+  $("cartList").innerHTML=t.items.length?t.items.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.55rem 0"><span>'+esc(it.name)+"<br><small style='color:var(--mut)'>"+inr(it.price)+" each</small></span><span class='qty'><button onclick='changeQty("+i+",-1)'>−</button><b>"+it.qty+"</b><button onclick='changeQty("+i+",1)'>+</button></span><b>"+inr(it.price*it.qty)+"</b></div>").join(""):'<div class="empty"><span class="big">🍽️</span>Order empty.<br>Dish add pannunga!</div>';
+  $("cartTotal").innerHTML="<b style='font-size:1.1rem'>Table "+selTable+" total: "+inr(tableTotal(selTable))+"</b> (GST bill-la serum)";
+}
+function sendToKitchen(){
+  const t=tbl(selTable);
+  if(!t.items.length)return toast("Order empty da — dish add pannunga");
+  kitchen.unshift({id:"K"+Date.now().toString().slice(-6),table:selTable,items:t.items.map(i=>({name:i.name,qty:i.qty})),note:$("orderNote").value.trim(),status:"new",time:new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})});
+  $("orderNote").value="";
+  saveAll();renderKitchen();renderStats();
+  toast("Kitchen-ku poachu 🔥 Table "+selTable);
+  go("kitchen");
+}
+function addDish(){
+  const name=$("ndName").value.trim(),price=Number($("ndPrice").value);
+  if(!name||!(price>0))return toast("Dish name + price podunga");
+  menu.push({name,cat:$("ndCat").value,price,veg:$("ndVeg").value,desc:"Unga restaurant dish"});
+  store.set("menu",menu);renderMenu();
+  $("ndName").value=$("ndPrice").value="";
+  toast("Dish add aagiduchu 🍛");
+}
+
+/* ---------- kitchen ---------- */
+const KFLOW={new:["prep","Preparing start 🔥"],prep:["ready","Ready ✓"],ready:["served","Served 🍽️"]};
+function kitchenCard(k){
+  const next=KFLOW[k.status];
+  return '<div class="card"><div class="row" style="justify-content:space-between"><h3>Table '+k.table+'</h3><span class="badge '+(k.status==="new"?"new":k.status==="prep"?"prep":k.status==="ready"?"ready":"served")+'">'+k.status.toUpperCase()+'</span></div>'
+    +'<p>'+esc(k.id)+" · "+esc(k.time)+"</p><ul style='list-style:none;margin:.7rem 0;display:grid;gap:.35rem'>"
+    +k.items.map(i=>"<li><b>"+i.qty+" ×</b> "+esc(i.name)+"</li>").join("")+"</ul>"
+    +(k.note?'<div class="note">📝 '+esc(k.note)+"</div>":"")
+    +(next?'<button class="btn sm mt" onclick="advanceKitchen(\''+k.id+'\')">'+next[1]+"</button>":'<p class="mt">Done ✓</p>')
+    +"</div>";
+}
+function renderKitchen(){
+  const active=kitchen.filter(k=>k.status!=="served");
+  const done=kitchen.filter(k=>k.status==="served").slice(0,3);
+  $("kitchenGrid").innerHTML=(active.length||done.length)?active.concat(done).map(kitchenCard).join(""):'<div class="empty" style="grid-column:1/-1"><span class="big">🔥</span>Kitchen queue empty.<br>Menu-la order eduthu kitchen-ku anupunga!</div>';
+  $("homeKitchen").innerHTML=active.length?active.slice(0,3).map(k=>'<div style="border-bottom:1px solid var(--line);padding:.6rem 0"><b>Table '+k.table+'</b> · '+k.items.reduce((a,i)=>a+i.qty,0)+' items <span class="badge '+(k.status==="new"?"new":k.status==="prep"?"prep":"ready")+'">'+k.status.toUpperCase()+"</span></div>").join(""):'<div class="empty">Kitchen free ippo 👍</div>';
+  $("pillKitchen").textContent=active.length;
+  $("stKitchen").textContent=active.length;
+}
+function advanceKitchen(id){
+  const k=kitchen.find(x=>x.id===id);if(!k)return;
+  const next=KFLOW[k.status];if(next)k.status=next[0];
+  saveAll();renderKitchen();renderStats();
+  toast("Table "+k.table+" → "+k.status.toUpperCase());
+}
+
+/* ---------- billing ---------- */
+function billMath(){
+  const n=Number($("billTable").value||selTable);
+  const sub=tableTotal(n);
+  const gstPct=Number($("billGst").value||0);
+  const gst=Math.round(sub*gstPct/100);
+  const disc=Math.min(sub+gst,Math.max(0,Number($("billDisc").value)||0));
+  return{n,sub,gstPct,gst,disc,total:sub+gst-disc};
+}
+function renderBill(){
+  const m=billMath(),t=tbl(m.n);
+  $("billItems").innerHTML=t.items.length?t.items.map(it=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.5rem 0"><span>'+it.qty+" × "+esc(it.name)+"</span><b>"+inr(it.price*it.qty)+"</b></div>").join(""):'<div class="empty">Indha table-la items illa.</div>';
+  $("billTotal").innerHTML="Subtotal: "+inr(m.sub)+"<br>GST "+m.gstPct+"%: +"+inr(m.gst)+(m.disc?"<br>Discount: −"+inr(m.disc):"")+"<br><b style='font-size:1.15rem'>Total: "+inr(m.total)+"</b>";
+}
+function markBillReady(){
+  const n=Number($("billTable").value||selTable);
+  if(!tbl(n).items.length)return toast("Table empty da");
+  tbl(n).status="bill";saveAll();renderTables();toast("Table "+n+" bill ready 🧾");
+}
+function closeBill(print){
+  const m=billMath(),t=tbl(m.n);
+  if(!t.items.length)return toast("Bill panna items illa da");
+  const bill={id:"RB"+Date.now().toString().slice(-6),table:m.n,items:t.items.slice(),sub:m.sub,gstPct:m.gstPct,gst:m.gst,disc:m.disc,total:m.total,pay:$("billPay").value,date:todayStr(),time:new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})};
+  bills.unshift(bill);
+  tables[m.n]={status:"free",items:[]};
+  $("billDisc").value=0;
+  saveAll();renderTables();renderCart();renderBill();renderBills();renderStats();
+  toast("Bill done 🧾 "+inr(bill.total)+" · Table "+m.n+" free");
+  if(print)printBill(bill);
+}
+function printBill(b){
+  const w=window.open("","_blank","width=420,height=680");if(!w)return toast("Popup allow pannunga print-ku");
+  w.document.write("<html><head><title>DineBill Bill "+esc(b.id)+"</title><style>body{font-family:Georgia,serif;padding:24px;color:#2b1a14}h2{margin:0}table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:6px 0;border-bottom:1px dotted #ccc}.r{text-align:right}</style></head><body>"
+    +"<h2>DineBill</h2><div>Product of Tech Career Studio</div><hr>"
+    +"<div>Bill: <b>"+esc(b.id)+"</b> · Table "+b.table+"<br>"+esc(b.date)+" "+esc(b.time)+" · Payment: "+esc(b.pay)+"</div>"
+    +"<table>"+b.items.map(i=>"<tr><td>"+i.qty+" × "+esc(i.name)+"</td><td class='r'>"+inr(i.price*i.qty)+"</td></tr>").join("")
+    +"<tr><td>Subtotal</td><td class='r'>"+inr(b.sub)+"</td></tr>"
+    +"<tr><td>GST "+b.gstPct+"%</td><td class='r'>+"+inr(b.gst)+"</td></tr>"
+    +(b.disc?"<tr><td>Discount</td><td class='r'>−"+inr(b.disc)+"</td></tr>":"")
+    +"<tr><td><b>Total</b></td><td class='r'><b>"+inr(b.total)+"</b></td></tr></table>"
+    +"<p>Nandri! Marubadiyum vaanga 🍛<br>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>"
+    +"<script>window.print()<\/script></body></html>");
+  w.document.close();
+}
+function renderBills(){
+  $("billList").innerHTML=bills.length?bills.slice(0,8).map(b=>'<div style="border-bottom:1px solid var(--line);padding:.7rem 0"><b>'+esc(b.id)+"</b> · Table "+b.table+'<br><span style="color:var(--mut)">'+esc(b.date)+" "+esc(b.time)+" · "+esc(b.pay)+'</span> <b style="float:right">'+inr(b.total)+"</b></div>").join(""):'<div class="empty"><span class="big">🧾</span>Bills innum illa.</div>';
+}
+function renderStats(){
+  const t=todayStr(),today=bills.filter(b=>b.date===t);
+  const sales=today.reduce((a,b)=>a+b.total,0);
+  $("stSales").textContent=inr(sales);$("daySales").textContent=inr(sales);
+  $("stBills").textContent=today.length;
+  $("dayAvg").textContent=today.length?inr(Math.round(sales/today.length)):"₹0";
+}
+/* plans + checkout */
+function renderPlans(){
+  $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
+    +'<span class="demo-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
+    +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
+    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trialnga":"Choose "+p.name)+"</button></div>").join("");
+}
+let order=null;
+function openCheckout(planId){
+  const p=PLANS.find(x=>x.id===planId);if(!p)return;
+  const paise=p.base*100+Math.floor(Math.random()*90)+10;
+  const amount=(paise/100).toFixed(2);
+  order={app:"dinebill",id:"RM"+Date.now().toString().slice(-8),item:"DineBill "+p.name+" ("+p.per+")",paise,amount};
+  const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Tech Career Studio")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
+  $("coTitle").textContent="DineBill "+p.name+" plan";
+  $("coSub").textContent="Order "+order.id+" · Exact amount pay pannunga — paise unique, adha maathadhinga.";
+  $("coAmount").textContent="₹"+amount;
+  $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
+  $("coUpi").href=upi;
+  const user=store.get("user",null);if(user&&user.email)$("coEmail").value=user.email;
+  $("coStatus").style.display="none";$("coUtr").value="";
+  $("checkoutModal").classList.add("on");
+}
+function closeModal(id){$(id).classList.remove("on")}
+function submitPayment(){
+  if(!order)return;
+  const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Correct email podunga");
+  if(!/^\d{12}$/.test(utr))return toast("12-digit UTR podunga");
+  const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+  const st=$("coStatus");st.style.display="block";
+  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>Exact amount + exact UTR match aana, access code <b>"+esc(email)+"</b>-ku email-la varum. Screenshot-la unlock aagadhu."
+    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Verification email anupunga →</a>';
+  toast("Verifying… email anupunga da");
+}
+/* auth */
+function setUser(u){store.set("user",u);renderAuth()}
+function renderAuth(){
+  const u=store.get("user",null);
+  $("authForm").style.display=u?"none":"block";
+  $("authDone").style.display=u?"block":"none";
+  if(u)$("authWho").innerHTML="Vanakkam, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account indha device-la mattum (local-only demo).</span>";
+}
+function signup(){
+  const name=$("auName").value.trim(),phone=$("auPhone").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+  if(!name)return toast("Name podunga");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Correct 10-digit mobile podunga");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Correct email podunga");
+  if(pass.length<6)return toast("Password minimum 6 characters");
+  const users=store.get("users",{});
+  if(users[email])return toast("Indha email already iruku — login pannunga");
+  users[email]={name,phone,pass:hash(pass)};store.set("users",users);
+  setUser({name,phone,email});toast("Account create aagiduchu 🎉");go("home");
+}
+function login(){
+  const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+  const users=store.get("users",{});const u=users[email];
+  if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
+  setUser({name:u.name,phone:u.phone,email});toast("Login aagiduchu 👋");go("home");
+}
+function guest(){setUser({name:"Guest",email:"guest@demo",phone:""});toast("Guest demo mode");go("home")}
+function logout(){localStorage.removeItem("dinebill_user");renderAuth();toast("Logout aagiduchu")}
+/* init */
+buildNav();renderCats();renderTables();renderMenu();renderCart();renderKitchen();renderPlans();renderBills();renderStats();renderAuth();renderBill();
+$("menuQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(location.href.split("#")[0]);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")}));
+</script>
+</body>
+</html>

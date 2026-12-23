@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediStock — Medical Shop Manager | Tech Career Studio</title>
+<meta name="description" content="MediStock: medicine stock, expiry alerts, low-stock alerts, billing, refill reminders and supplier list for medical shops. English. Product of Tech Career Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'IBM Plex Sans',sans-serif;background:#eef6f5;color:#0b2e2b;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:50;background:#063f3a;color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;box-shadow:0 4px 24px rgba(6,63,58,.25)}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0ea5a4);display:grid;place-items:center;font-size:24px;font-weight:700}
+.top b{font-size:19px}.top small{display:block;opacity:.75;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.nav a{padding:8px 12px;border-radius:99px;font-size:14px;opacity:.9}.nav a:hover{background:rgba(255,255,255,.14)}
+.btn{border:0;cursor:pointer;border-radius:12px;padding:11px 18px;font-weight:600;background:#0d9488;color:#fff;transition:.2s}.btn:hover{background:#0f766e;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:#0f766e;border:1.5px solid #99d5cf}.btn.small{padding:7px 12px;font-size:13px;border-radius:9px}
+.hero{background:linear-gradient(120deg,#063f3a,#0d9488 60%,#2dd4bf);color:#fff;padding:52px 20px 64px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.05;max-width:720px}.hero p{margin:16px 0 24px;max-width:640px;opacity:.92;font-size:17px;line-height:1.55}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 8px;position:relative;z-index:2}
+.stat{background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(6,63,58,.12);border-top:4px solid #14b8a6}
+.stat b{font-size:30px;font-family:'IBM Plex Mono',monospace}.stat span{display:block;color:#5b7a76;font-size:13px;margin-top:2px}
+.stat.warn{border-top-color:#f59e0b}.stat.bad{border-top-color:#ef4444}
+section{padding:44px 0 8px}h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}.sub{color:#5b7a76;margin-bottom:20px;line-height:1.5}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(6,63,58,.08);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid #cfe5e1;border-radius:11px;background:#fbfefd;outline:none}input:focus,select:focus{border-color:#14b8a6}
+label{font-size:13px;font-weight:600;color:#38635d;display:block;margin:0 0 5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#5b7a76;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px;border-bottom:2px solid #e2efec}
+td{padding:11px 8px;border-bottom:1px solid #edf4f2;vertical-align:middle}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}.tag.ok{background:#ccfbf1;color:#0f766e}.tag.low{background:#fef3c7;color:#92400e}.tag.exp{background:#fee2e2;color:#b91c1c}.tag.soon{background:#ffedd5;color:#9a3412}
+.alert{padding:13px 16px;border-radius:13px;margin-bottom:10px;font-size:14px;line-height:1.45}.alert.bad{background:#fef2f2;border:1px solid #fecaca}.alert.warn{background:#fffbeb;border:1px solid #fde68a}.alert.good{background:#f0fdfa;border:1px solid #99f6e4}
+.mono{font-family:'IBM Plex Mono',monospace}.muted{color:#5b7a76;font-size:13px}
+.billline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #d7e8e4;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:700;padding-top:12px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 8px 28px rgba(6,63,58,.08);border:2px solid transparent;position:relative}
+.plan.pop{border-color:#0d9488;transform:translateY(-8px);box-shadow:0 18px 40px rgba(13,148,136,.22)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#0d9488;color:#fff;padding:4px 16px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.plan h3{font-size:17px}.price{font-size:36px;font-weight:700;margin:10px 0 2px}.price small{font-size:14px;color:#5b7a76;font-weight:500}
+.plan ul{list-style:none;margin:16px 0 20px;display:grid;gap:9px;font-size:14px;color:#38635d}.plan li:before{content:"✓ ";color:#0d9488;font-weight:700}
+.plan .btn{width:100%}
+footer{background:#063f3a;color:#c8e6e1;padding:36px 20px;margin-top:56px;font-size:14px;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(4,40,37,.62);display:none;place-items:center;z-index:99;padding:16px}.modal.open{display:grid}
+.sheet{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:28px;max-height:92vh;overflow:auto;position:relative}
+.sheet h3{font-size:22px;margin-bottom:4px}.x{position:absolute;right:16px;top:14px;background:#eef6f5;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+.tabs{display:flex;background:#eef6f5;border-radius:12px;padding:4px;margin:16px 0}.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;cursor:pointer;font-weight:600;color:#5b7a76}.tabs button.on{background:#fff;color:#0f766e;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.field{margin-bottom:13px}.err{color:#b91c1c;font-size:13px;min-height:18px}.okmsg{color:#0f766e;font-size:13px}
+.qr{display:block;margin:14px auto;width:190px;height:190px;border-radius:14px;border:1px solid #e2efec}
+.spin{width:44px;height:44px;border:5px solid #ccfbf1;border-top-color:#0d9488;border-radius:50%;margin:18px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#063f3a;color:#fff;padding:13px 22px;border-radius:99px;z-index:120;transition:.3s;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}.plan.pop{transform:none}.nav a:not(.keep){display:none}}
+@media(max-width:540px){.plans{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.tblwrap{overflow-x:auto}table{min-width:560px}}
+@media print{body>*{display:none}#printArea{display:block!important}}
+#printArea{display:none;font-family:'IBM Plex Sans',sans-serif;padding:24px}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#042f2e"></head><body>
+<header class="top"><div class="logo">✚</div><div><b>MediStock</b><small>Medical Shop Manager</small></div>
+<nav class="nav"><a href="#stock">Stock</a><a href="#billing">Billing</a><a href="#alerts">Alerts</a><a href="#suppliers">Suppliers</a><a href="#pricing">Pricing</a>
+<a class="keep" href="../">← Tech Career Studio</a><button class="btn small" id="authBtn" onclick="openAuth()">Login / Signup</button></nav></header>
+
+<div class="hero"><div class="wrap"><span class="pill">💊 Demo live — unga shop data unga phone-laye safe</span>
+<h1>Never miss expiry. Never run out of stock. Bill faster.</h1>
+<p>Medicine stock, expiry alerts, low-stock warning, fast billing, refill reminders — ellame oru app-la, Tanglish + English-la. Prescription medicines-ku doctor prescription kandippa check pannunga; indha app medical advice tharadhu.</p>
+<div class="row" style="max-width:460px"><button class="btn" style="background:#fff;color:#0f766e" onclick="document.getElementById('stock').scrollIntoView({behavior:'smooth'})">▶ Try demo</button>
+<button class="btn ghost" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View plans</button></div></div></div>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b id="stItems">0</b><span>Medicines in stock list</span></div>
+<div class="stat warn"><b id="stLow">0</b><span>Low stock (≤ 10 units)</span></div>
+<div class="stat bad"><b id="stExp">0</b><span>Expired / expiring ≤ 30 days</span></div>
+<div class="stat"><b id="stValue">₹0</b><span>Stock value (MRP)</span></div></div>
+
+<section id="alerts"><h2>🔔 Smart Alerts</h2><p class="sub">Expiry date + stock level vechu automatic-a alert varum. Demo stock load aagiruku — unga medicines add panna alerts update aagum.</p>
+<div id="alertBox"></div></section>
+
+<section id="stock"><h2>📦 Medicine Stock</h2><p class="sub">Add, search, edit quantity. Data indha device-la mattum save aagum (local-only demo).</p>
+<div class="card"><div class="row">
+<div style="flex:2"><label>Medicine name *</label><input id="mName" placeholder="e.g. Paracetamol 500mg"></div>
+<div><label>Batch</label><input id="mBatch" placeholder="B-1024"></div>
+<div><label>Qty (strips/units) *</label><input id="mQty" type="number" min="0" placeholder="50"></div>
+<div><label>MRP ₹ *</label><input id="mMrp" type="number" min="0" step="0.01" placeholder="32.50"></div>
+<div><label>Expiry date *</label><input id="mExp" type="date"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addMed()">+ Add Medicine</button></div></div>
+<div class="row" style="margin-top:16px"><div style="flex:3"><input id="mSearch" placeholder="🔍 Search medicine / batch…" oninput="renderStock()"></div>
+<div><select id="mFilter" onchange="renderStock()"><option value="all">All stock</option><option value="low">Low stock only</option><option value="exp">Expiry risk only</option></select></div></div>
+<div class="tblwrap"><table><thead><tr><th>Medicine</th><th>Batch</th><th>Qty</th><th>MRP</th><th>Expiry</th><th>Status</th><th></th></tr></thead><tbody id="stockBody"></tbody></table></div>
+<p class="muted" style="margin-top:10px">⚠️ Schedule H / prescription medicines: valid doctor prescription illama sell pannaadhinga. MediStock stock &amp; billing tool mattum dhaan — diagnosis / dosage advice tharadhu.</p></div></section>
+
+<section id="billing"><h2>🧾 Billing Counter</h2><p class="sub">Medicine select panni qty podunga — bill ready, print pannalam, stock automatic-a koraiyum.</p>
+<div class="grid2"><div class="card"><div class="row">
+<div style="flex:2"><label>Medicine</label><select id="bMed"></select></div>
+<div><label>Qty</label><input id="bQty" type="number" min="1" value="1"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addToBill()">Add to Bill</button></div></div>
+<div class="row" style="margin-top:14px"><div><label>Customer name</label><input id="bCust" placeholder="Walk-in customer"></div>
+<div><label>Customer mobile (refill reminder-ku)</label><input id="bPhone" placeholder="9876543210" maxlength="10"></div></div>
+<p class="muted" style="margin-top:10px">Prescription check panniyacha? <label style="display:inline"><input type="checkbox" id="bRx" style="width:auto"> Aama, prescription verified / OTC medicine</label></p></div>
+<div class="card"><h3 style="margin-bottom:8px">Bill <span class="mono muted" id="billNo"></span></h3><div id="billLines"><p class="muted">Innum items illa da. Left side-la add pannunga.</p></div>
+<div class="total"><span>Total</span><span id="billTotal">₹0.00</span></div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="checkoutBill()">✓ Complete &amp; Print Bill</button><button class="btn ghost" onclick="clearBill()">Clear</button></div>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="refillWA()">💬 WhatsApp Refill Reminder anupu</button></div></div></section>
+
+<section id="suppliers"><h2>🚚 Supplier List</h2><p class="sub">Distributor details save pannunga — low stock time-la seekiram order panna.</p>
+<div class="card"><div class="row">
+<div style="flex:2"><label>Supplier / distributor name</label><input id="sName" placeholder="e.g. Salem Pharma Distributors"></div>
+<div><label>Phone</label><input id="sPhone" placeholder="9876543210" maxlength="10"></div>
+<div><label>Area / note</label><input id="sNote" placeholder="Same-day delivery"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="addSupplier()">+ Add Supplier</button></div></div>
+<div id="supList" style="margin-top:16px"></div></div></section>
+
+<section id="pricing"><h2>💎 Pricing Plans</h2><p class="sub">Zero setup cost. Mudhal ₹10 trial-la full demo paarunga, pudicha plan upgrade pannunga. Payment FamPay UPI — exact amount + UTR verify aanadhum dhaan access unlock aagum.</p>
+<div class="plans" id="planBox"></div>
+<p class="muted" style="margin-top:14px">Demo note: indha page-la irukura stock/supplier data sample demo data. Real shop data neenga add pandradhu dhaan. Backend sync pilot-la varum.</p></section>
+</div>
+
+<footer><div class="wrap"><b style="color:#fff">MediStock</b> — Product of Tech Career Studio, Salem.<br>
+📧 techcareerstudio.salem@gmail.com &nbsp;·&nbsp; 📱 9047070597 &nbsp;·&nbsp; <a href="../" style="text-decoration:underline">Tech Career Studio home</a><br>
+Privacy: unga stock, customer, supplier data indha device browser-la mattum save aagum. Server-ku edhuvum pogadhu. Login details-um local-only, hashed-a save aagum.<br>
+© 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
+
+<div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
+<h3 id="authTitle">Welcome 👋</h3><p class="muted">Email + password login. OTP illa. Account indha device-la mattum (local-only demo).</p>
+<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
+<div id="signupFields" style="display:none"><div class="field"><label>Full name</label><input id="aName" placeholder="Unga peru"></div>
+<div class="field"><label>Mobile number</label><input id="aPhone" placeholder="9876543210" maxlength="10"></div></div>
+<div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input id="aPass" type="password" placeholder="••••••••"></div>
+<p class="err" id="authErr"></p><button class="btn" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestDemo()">Guest demo — try without login</button></div></div>
+
+<div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button><div id="payBody"></div></div></div>
+<div class="toast" id="toast"></div><div id="printArea"></div>
+
+<script>
+const APP='medistock',UPI='9047070597@fam';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(APP+'_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return 'h'+Math.abs(h)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- Auth ---------- */
+let authMode='login';
+function openAuth(){const u=store.get('user',null);if(u){if(confirm('Logged in as '+u.name+' ('+u.email+'). Logout pannava?')){store.set('user',null);paintAuth();toast('Logout aayachu da')}}else $('authModal').classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');$('signupFields').style.display=m==='signup'?'block':'none';$('authGo').textContent=m==='signup'?'Create Account':'Login';$('authErr').textContent=''}
+function doAuth(){const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;const err=$('authErr');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Correct email podunga da.';return}
+ if(pass.length<6){err.textContent='Password minimum 6 characters venum.';return}
+ let users=store.get('users',{});
+ if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.trim();
+  if(!name){err.textContent='Peru podunga.';return}
+  if(!/^[6-9]\d{9}$/.test(phone)){err.textContent='Correct 10-digit Indian mobile number podunga.';return}
+  if(users[email]){err.textContent='Indha email already signup aagiruku — login pannunga.';return}
+  users[email]={name,phone,pass:hash(pass)};store.set('users',users);store.set('user',{name,email});}
+ else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email / password wrong da. Signup panniyacha check pannunga.';return}
+  store.set('user',{name:u.name,email});}
+ closeModal('authModal');paintAuth();toast('Welcome! Login success ✅')}
+function guestDemo(){store.set('user',{name:'Guest',email:'guest@demo'});closeModal('authModal');paintAuth();toast('Guest demo mode — ellame try pannalam')}
+function paintAuth(){const u=store.get('user',null);$('authBtn').textContent=u?('👤 '+u.name.split(' ')[0]):'Login / Signup'}
+
+/* ---------- Stock ---------- */
+function seed(){if(store.get('stock',null))return;const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)};
+ store.set('stock',[
+ {name:'Paracetamol 500mg (demo)',batch:'PCM-221',qty:120,mrp:32.5,exp:d(240)},
+ {name:'Cetirizine 10mg (demo)',batch:'CTZ-118',qty:8,mrp:45,exp:d(90)},
+ {name:'ORS Sachet (demo)',batch:'ORS-077',qty:64,mrp:22,exp:d(18)},
+ {name:'Vitamin D3 (demo)',batch:'VD3-540',qty:5,mrp:180,exp:d(-6)},
+ {name:'Antacid Gel 170ml (demo)',batch:'ANT-309',qty:37,mrp:145,exp:d(150)}]);
+ store.set('suppliers',[{name:'Salem Pharma Distributors (demo)',phone:'9876543210',note:'Same-day delivery, Salem'}]);}
+function medStatus(m){const days=Math.ceil((new Date(m.exp)-new Date())/864e5);
+ if(days<0)return{t:'EXPIRED',c:'exp',days};if(days<=30)return{t:'Expiry '+days+'d',c:'soon',days};
+ if(m.qty<=10)return{t:'Low stock',c:'low',days};return{t:'OK',c:'ok',days}}
+function addMed(){const name=$('mName').value.trim(),qty=parseInt($('mQty').value),mrp=parseFloat($('mMrp').value),exp=$('mExp').value;
+ if(!name||isNaN(qty)||isNaN(mrp)||!exp){toast('Medicine name, qty, MRP, expiry ellame podunga da');return}
+ const s=store.get('stock',[]);s.unshift({name,batch:$('mBatch').value.trim()||'—',qty,mrp,exp});store.set('stock',s);
+ ['mName','mBatch','mQty','mMrp','mExp'].forEach(i=>$(i).value='');renderAll();toast('Medicine add aayachu ✅')}
+function delMed(i){const s=store.get('stock',[]);s.splice(i,1);store.set('stock',s);renderAll()}
+function chQty(i,d){const s=store.get('stock',[]);s[i].qty=Math.max(0,s[i].qty+d);store.set('stock',s);renderAll()}
+function renderStock(){const s=store.get('stock',[]),q=$('mSearch').value.toLowerCase(),f=$('mFilter').value;
+ $('stockBody').innerHTML=s.map((m,i)=>({m,i,st:medStatus(m)})).filter(({m,st})=>
+  (m.name+' '+m.batch).toLowerCase().includes(q)&&(f==='all'||(f==='low'&&m.qty<=10)||(f==='exp'&&st.days<=30)))
+ .map(({m,i,st})=>`<tr><td><b>${esc(m.name)}</b></td><td class="mono">${esc(m.batch)}</td>
+  <td><button class="btn ghost small" onclick="chQty(${i},-1)">−</button> <b>${m.qty}</b> <button class="btn ghost small" onclick="chQty(${i},1)">+</button></td>
+  <td>${inr(m.mrp)}</td><td>${esc(m.exp)}</td><td><span class="tag ${st.c}">${st.t}</span></td>
+  <td><button class="btn ghost small" onclick="addIdxToBill(${i})">Bill</button> <button class="btn ghost small" onclick="delMed(${i})">🗑</button></td></tr>`).join('')
+  ||'<tr><td colspan="7" class="muted">Stock illa da — mela add pannunga.</td></tr>';
+ $('bMed').innerHTML=s.map((m,i)=>`<option value="${i}">${esc(m.name)} — ${inr(m.mrp)} (qty ${m.qty})</option>`).join('');}
+function renderAlerts(){const s=store.get('stock',[]);let h='';
+ s.forEach(m=>{const st=medStatus(m);
+  if(st.days<0)h+=`<div class="alert bad">⛔ <b>${esc(m.name)}</b> (batch ${esc(m.batch)}) <b>EXPIRED</b> — shelf-la irundhu remove panni supplier return / safe disposal pannunga. Sell pannaadhinga!</div>`;
+  else if(st.days<=30)h+=`<div class="alert warn">⏰ <b>${esc(m.name)}</b> innum <b>${st.days} days</b>-la expire aagum (qty ${m.qty}). First sell / supplier exchange plan pannunga.</div>`;
+  else if(m.qty<=10)h+=`<div class="alert warn">📉 <b>${esc(m.name)}</b> low stock — <b>${m.qty}</b> mattum dhaan iruku. Supplier-ku order podunga.</div>`;});
+ $('alertBox').innerHTML=h||'<div class="alert good">✅ Ellame nalla iruku da — expiry / low-stock alert edhuvum illa.</div>';
+ $('stItems').textContent=s.length;$('stLow').textContent=s.filter(m=>m.qty<=10).length;
+ $('stExp').textContent=s.filter(m=>medStatus(m).days<=30).length;
+ $('stValue').textContent='₹'+s.reduce((a,m)=>a+m.qty*m.mrp,0).toLocaleString('en-IN',{maximumFractionDigits:0});}
+
+/* ---------- Billing ---------- */
+let bill=[];const billId='PM'+Date.now().toString().slice(-6);$('billNo').textContent='#'+billId;
+function addIdxToBill(i){$('bMed').value=i;$('billing').scrollIntoView({behavior:'smooth'});addToBill()}
+function addToBill(){const s=store.get('stock',[]),i=parseInt($('bMed').value),qty=Math.max(1,parseInt($('bQty').value)||1);
+ if(isNaN(i)||!s[i]){toast('Mudhal medicine add pannunga da');return}
+ const m=s[i],st=medStatus(m);
+ if(st.days<0){toast('⛔ Expired medicine bill panna mudiyadhu!');return}
+ if(qty>m.qty){toast('Stock-la '+m.qty+' mattum dhaan iruku da');return}
+ const ex=bill.find(b=>b.i===i);if(ex)ex.qty+=qty;else bill.push({i,name:m.name,mrp:m.mrp,qty});renderBill()}
+function renderBill(){$('billLines').innerHTML=bill.length?bill.map((b,j)=>`<div class="billline"><span>${esc(b.name)} × ${b.qty}</span><span>${inr(b.mrp*b.qty)} <button class="btn ghost small" onclick="bill.splice(${j},1);renderBill()">✕</button></span></div>`).join(''):'<p class="muted">Innum items illa da. Left side-la add pannunga.</p>';
+ $('billTotal').textContent=inr(bill.reduce((a,b)=>a+b.mrp*b.qty,0))}
+function clearBill(){bill=[];renderBill()}
+function checkoutBill(){if(!bill.length){toast('Bill-la items illa da');return}
+ if(!$('bRx').checked){toast('Prescription verified / OTC nu confirm pannunga da');return}
+ const s=store.get('stock',[]);bill.forEach(b=>{if(s[b.i])s[b.i].qty=Math.max(0,s[b.i].qty-b.qty)});store.set('stock',s);
+ const cust=$('bCust').value.trim()||'Walk-in customer',total=bill.reduce((a,b)=>a+b.mrp*b.qty,0);
+ $('printArea').innerHTML=`<h2>MediStock — Bill #${billId}</h2><p>Customer: ${esc(cust)}<br>Date: ${new Date().toLocaleString('en-IN')}</p><hr>`+
+  bill.map(b=>`<p>${esc(b.name)} × ${b.qty} — ${inr(b.mrp*b.qty)}</p>`).join('')+
+  `<hr><h3>Total: ${inr(total)}</h3><p>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>`;
+ window.print();bill=[];renderBill();renderAll();toast('Bill complete ✅ Stock update aayachu')}
+function refillWA(){const ph=$('bPhone').value.trim(),cust=$('bCust').value.trim()||'Customer';
+ if(!/^[6-9]\d{9}$/.test(ph)){toast('Customer mobile number correct-a podunga da');return}
+ const items=bill.length?bill.map(b=>b.name).join(', '):'unga regular medicine';
+ window.open('https://wa.me/91'+ph+'?text='+encodeURIComponent('Vanakkam '+cust+'! MediStock reminder: '+items+' refill time vandhuruchu. Shop-ku vandhu vaangikonga. Prescription irundha kondu vaanga. — Tech Career Studio'),'__blank')}
+
+/* ---------- Suppliers ---------- */
+function addSupplier(){const name=$('sName').value.trim(),phone=$('sPhone').value.trim();
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Supplier name + correct mobile podunga da');return}
+ const s=store.get('suppliers',[]);s.unshift({name,phone,note:$('sNote').value.trim()});store.set('suppliers',s);
+ ['sName','sPhone','sNote'].forEach(i=>$(i).value='');renderSup();toast('Supplier add aayachu ✅')}
+function renderSup(){const s=store.get('suppliers',[]);
+ $('supList').innerHTML=s.length?s.map((x,i)=>`<div class="billline"><span><b>${esc(x.name)}</b> <span class="muted">${esc(x.note||'')}</span></span>
+ <span><a class="btn ghost small" href="tel:+91${x.phone}">📞 ${x.phone}</a> <a class="btn ghost small" target="_blank" href="https://wa.me/91${x.phone}?text=${encodeURIComponent('Vanakkam, MediStock-la irundhu order: low-stock medicines list anupren.')}">WhatsApp</a>
+ <button class="btn ghost small" onclick="delSup(${i})">🗑</button></span></div>`).join(''):'<p class="muted">Supplier innum illa da.</p>'}
+function delSup(i){const s=store.get('suppliers',[]);s.splice(i,1);store.set('suppliers',s);renderSup()}
+
+/* ---------- Pricing + FamPay checkout ---------- */
+const PLANS=[
+ {id:'trial',name:'Trial',price:10,per:'1 day',feats:['Full app demo access','Stock + expiry alerts','Billing + print','1 device']},
+ {id:'pilot',name:'Pilot',price:499,per:'/month',feats:['Ellame Trial features','Refill WhatsApp reminders','Supplier list','1 shop, 1 device']},
+ {id:'popular',name:'Popular',price:999,per:'/month',pop:true,feats:['Ellame Pilot features','Low-stock order list','Expiry return report','Priority support']},
+ {id:'pro',name:'Pro',price:1499,per:'/month',feats:['Ellame Popular features','Multi-counter ready','Staff login (pilot)','First access new features']}];
+$('planBox').innerHTML=PLANS.map(p=>`<div class="plan ${p.pop?'pop':''}">${p.pop?'<span class="badge">⭐ POPULAR</span>':''}
+ <h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString('en-IN')}<small>${p.per}</small></div>
+ <ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
+ <button class="btn" onclick="startPay('${p.id}')">${p.id==='trial'?'Start ₹10 Trial':'Choose '+p.name}</button></div>`).join('');
+let order=null;
+function startPay(pid){const p=PLANS.find(x=>x.id===pid);const paise=p.price*100+Math.floor(Math.random()*90)+10;
+ order={id:'PM-'+Date.now().toString(36).toUpperCase(),plan:p,paise,amount:(paise/100).toFixed(2)};
+ const upi=`upi://pay?pa=${UPI}&pn=Tech%20Career%20Studio&am=${order.amount}&cu=INR&tn=${order.id}`;
+ $('payBody').innerHTML=`<h3>${p.name} Plan — ₹${order.amount}</h3>
+ <p class="muted">Order <span class="mono">${order.id}</span> · Exact amount <b>₹${order.amount}</b> pay pannunga (unique paise verification-ku).</p>
+ <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upi)}">
+ <a class="btn" style="display:block;text-align:center" href="${upi}">📱 UPI App-la Pay Pannu — ₹${order.amount}</a>
+ <p class="muted" style="text-align:center;margin:8px 0">UPI ID: <b class="mono">${UPI}</b></p>
+ <div class="field"><label>Unga email (access code varum)</label><input id="payEmail" type="email" placeholder="you@example.com" value="${esc((store.get('user',{})||{}).email||'')}"></div>
+ <div class="field"><label>Payment UTR (12-digit)</label><input id="payUtr" maxlength="12" placeholder="123456789012"></div>
+ <p class="err" id="payErr"></p>
+ <button class="btn" style="width:100%" onclick="submitPay()">✓ Paid — Verify</button>
+ <p class="muted" style="margin-top:10px">Screenshot vechu unlock aagadhu. Exact amount + exact UTR rendu-me FamApp alert-oda match aanadhum dhaan access code email varum.</p>`;
+ $('payModal').classList.add('open')}
+function submitPay(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('payErr').textContent='Correct email podunga da.';return}
+ if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR 12 digits irukanum da.';return}
+ const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.plan.name+' plan','AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
+ $('payBody').innerHTML=`<div style="text-align:center"><div class="spin"></div><h3>Wait few minutes…</h3>
+ <p class="muted">We are verifying your payment. Exact amount + UTR match aanadhum access code <b>${esc(email)}</b>-ku varum. Page close pannalum verification nadakum.</p>
+ <a class="btn" style="display:inline-block;margin-top:14px" href="mailto:rishijayapriya@gmail.com?subject=${encodeURIComponent('PAYVERIFY '+order.id)}&body=${encodeURIComponent(body)}">📧 Verification record anupu</a>
+ <p class="muted" style="margin-top:10px">Indha mail dhaan automatic verification-ku thevai — kandippa anupunga.</p></div>`}
+
+function renderAll(){renderStock();renderAlerts()}
+seed();paintAuth();renderAll();renderBill();renderSup();
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+</script></body></html>

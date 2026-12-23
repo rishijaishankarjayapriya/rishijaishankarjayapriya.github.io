@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReelForge — Poster, Reel Script & Caption Studio | Tech Career Studio</title>
+<meta name="description" content="ReelForge by Tech Career Studio: poster maker, reel script, caption, hashtags and 7-day content calendar for small shops and creators. Smart templates, zero setup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--coral:#ff4d6d;--violet:#7c3aed;--amber:#ffb703;--ink:#1d1029;--mut:#6f6480;--bg:#fff7f2;--card:#fff;--line:#f0e2ea;--rad:22px}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Inter,sans-serif}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,247,242,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0}
+.logo{font-size:25px;font-weight:800;letter-spacing:-.5px}.logo span{background:linear-gradient(90deg,var(--coral),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-badge{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--coral),var(--violet));display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 10px 24px rgba(255,77,109,.35)}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:14px;color:var(--mut)}
+.nav nav a:hover{color:var(--coral)}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;background:linear-gradient(90deg,var(--coral),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(124,58,237,.28);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 15px;font-size:13px}
+.hero{padding:52px 0 30px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(560px 320px at 88% 0%,rgba(255,183,3,.35),transparent 60%),radial-gradient(640px 380px at 0% 20%,rgba(255,77,109,.22),transparent 60%),radial-gradient(520px 340px at 55% 110%,rgba(124,58,237,.18),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--violet)}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-1.5px;margin:16px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--coral),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;line-height:1.65;max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ticks{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;font-weight:700;color:#4c3a63}
+.phone{width:min(300px,86vw);margin:auto;background:#160a24;border-radius:42px;padding:12px;box-shadow:0 34px 70px rgba(29,16,41,.35);transform:rotate(3deg)}
+.phone-in{border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#ff4d6d,#7c3aed 70%);aspect-ratio:9/16;position:relative;color:#fff;padding:22px;display:flex;flex-direction:column}
+.phone-in:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,183,3,.5);right:-90px;top:-70px}
+.phone-in .tag{position:relative;background:#fff;color:#d90452;font-weight:800;border-radius:999px;padding:6px 12px;font-size:12px;width:max-content}
+.phone-in h3{position:relative;font-size:34px;line-height:1.05;margin-top:auto}
+.phone-in p{position:relative;opacity:.92;font-weight:600;margin-top:8px}
+.phone-in .price{position:relative;font-family:"Bricolage Grotesque";font-size:44px;font-weight:800;color:#ffe45e;margin-top:10px}
+section{padding:44px 0}
+.sec-head{max-width:680px;margin-bottom:24px}.sec-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1px}
+.sec-head p{color:var(--mut);line-height:1.6;margin-top:8px}
+.studio{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px;box-shadow:0 14px 36px rgba(29,16,41,.06)}
+.card h3{font-size:21px;margin-bottom:4px}.card .sub{color:var(--mut);font-size:13.5px;margin-bottom:16px;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12.5px;font-weight:800;color:#55466e;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;font:inherit;font-size:14.5px;background:#fffdfb;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,77,109,.35);border-color:var(--coral)}
+.field{margin-bottom:12px}
+.themes{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 14px}
+.theme{width:42px;height:42px;border-radius:13px;border:3px solid transparent;cursor:pointer}
+.theme.on{border-color:var(--ink);transform:scale(1.06)}
+.poster-box{position:sticky;top:86px;text-align:center}
+#poster{width:min(360px,100%);height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(29,16,41,.25);background:#eee}
+.out{background:#1d1029;color:#ffeef4;border-radius:16px;padding:18px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-height:120px}
+.out b{color:#ffb703}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.day{background:linear-gradient(160deg,#fff,#fff3f6);border:1px solid var(--line);border-radius:18px;padding:16px}
+.day b{font-family:"Bricolage Grotesque";color:var(--coral)}
+.day h4{margin:6px 0;font-size:15px}.day p{color:var(--mut);font-size:13px;line-height:1.55}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.plan{border-radius:24px;padding:26px;background:#fff;border:1.5px solid var(--line)}
+.plan.hot{background:linear-gradient(160deg,#2a1145,#571c87);color:#fff;border:0;box-shadow:0 24px 50px rgba(87,28,135,.35)}
+.plan .amt{font-family:"Bricolage Grotesque";font-size:42px;font-weight:800;margin:10px 0}
+.plan ul{list-style:none;line-height:2;font-size:14px;margin:12px 0 18px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:12px}
+.plan.hot .note{color:#d9c8ff}
+footer{background:#1d1029;color:#cfc3e6;padding:36px 0 110px;margin-top:30px;font-size:14px;line-height:1.8}
+footer b{color:#fff}
+.bottom-nav{display:none}
+.modal{position:fixed;inset:0;background:rgba(20,8,32,.62);backdrop-filter:blur(6px);z-index:100;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:26px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:26px;position:relative}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.x{position:absolute;right:16px;top:14px;border:0;background:#fff1f4;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:800}
+.tabs{display:flex;background:#fff1f4;border-radius:999px;padding:4px;margin:14px 0}
+.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:999px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--coral);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.msg{font-size:13.5px;font-weight:700;margin-top:10px;line-height:1.55}.msg.ok{color:#0a7d42}.msg.err{color:#d90429}
+.qr{width:210px;height:210px;display:block;margin:14px auto;border-radius:16px;border:1px solid var(--line)}
+.amt-big{text-align:center;font-family:"Bricolage Grotesque";font-size:36px;font-weight:800;color:var(--violet)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#1d1029;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+ .nav nav{display:none}.hero .wrap{grid-template-columns:1fr}.studio{grid-template-columns:1fr}
+ .poster-box{position:static}.grid2{grid-template-columns:1fr}
+ .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(29,16,41,.94);backdrop-filter:blur(12px);border-radius:24px;padding:8px;justify-content:space-around;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+ .bottom-nav a{color:#e9defc;font-size:11px;font-weight:800;text-align:center;padding:7px 6px;border-radius:16px}
+ .bottom-nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+ .bottom-nav a:active{background:rgba(255,77,109,.35)}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"></head>
+<body>
+<header><div class="wrap nav">
+<a href="../" style="display:flex;align-items:center;gap:11px"><span class="logo-badge">🎬</span><span class="logo">Reel<span>Forge</span></span></a>
+<nav><a href="#poster-sec">Poster</a><a href="#script-sec">Reel Script</a><a href="#caption-sec">Caption</a><a href="#calendar-sec">Calendar</a><a href="#pricing">Pricing</a></nav>
+<button class="btn small ghost" id="authBtn" onclick="openAuth()">Login</button>
+<button class="btn small" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">Try free</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<span class="pill">✨ Smart templates • Tanglish + English • No designer needed</span>
+<h1>Shop poster, reel script, caption — <em>ready in 2 minutes!</em></h1>
+<p class="lead">ReelForge small shops and creators-kaga: offer poster design pannu, Tanglish reel script ezhudhu, caption + hashtags generate pannu, 7-day content calendar plan pannu. Ellame phone-laye.</p>
+<div class="hero-cta"><button class="btn" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Create poster</button><button class="btn ghost" onclick="openAuth()">Free account</button></div>
+<div class="ticks"><span>✓ Guest demo</span><span>✓ PNG download</span><span>✓ Tanglish scripts</span><span>✓ ₹299/month</span></div>
+<p class="note">Honest label: Honest label: this is a smart template studio — no live smart model — ready-made professional templates fill in your details. Adhanala zero cost, instant result.</p>
+</div>
+<div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Fresh Juice<br>Daily!</h3><p id="phoneSub">Fresh Juice Corner • Salem</p><div class="price" id="phonePrice">₹49 only</div><p>📞 Call / WhatsApp pannunga</p></div></div>
+</div></div>
+
+<section id="poster-sec"><div class="wrap">
+<div class="sec-head"><h2>🎨 Poster Studio</h2><p>Details type pannunga, poster live-a maarum. Pudichadhum PNG download panni WhatsApp status / Instagram-la podunga.</p></div>
+<div class="studio">
+<div class="card"><h3>Unga shop details</h3><p class="sub">Ellame unga phone-laye process aagum, server-ku pogadhu.</p>
+<div class="grid2">
+<div class="field"><label>Shop / Business name</label><input id="pShop" value="Fresh Juice Corner" oninput="drawPoster()"></div>
+<div class="field"><label>Category</label><select id="pCat" onchange="drawPoster()"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option></select></div>
+</div>
+<div class="field"><label>Headline (big text)</label><input id="pHead" value="Fresh Juice Daily!" oninput="drawPoster()"></div>
+<div class="grid2">
+<div class="field"><label>Offer</label><input id="pOffer" value="Buy 2 Get 1 FREE" oninput="drawPoster()"></div>
+<div class="field"><label>Price</label><input id="pPrice" value="₹49 only" oninput="drawPoster()"></div>
+</div>
+<div class="grid2">
+<div class="field"><label>Phone / WhatsApp</label><input id="pPhone" value="90470 70597" oninput="drawPoster()"></div>
+<div class="field"><label>Place</label><input id="pPlace" value="Salem" oninput="drawPoster()"></div>
+</div>
+<label>Colour theme</label><div class="themes" id="themes"></div>
+<div class="row"><button class="btn" onclick="downloadPoster()">⬇ Download PNG</button><button class="btn ghost" onclick="surprisePoster()">🎲 Surprise headline</button></div>
+</div>
+<div class="poster-box"><canvas id="poster" width="1080" height="1350"></canvas><p class="note">1080 × 1350 • Instagram / WhatsApp ready</p></div>
+</div></div></section>
+
+<section id="script-sec" style="background:#fff"><div class="wrap">
+<div class="sec-head"><h2>🎤 Reel Script Generator</h2><p>Camera munadi enna pesuradhunu theriyalaya? Hook, body, CTA — Tanglish-la ready script. Apdiye pesunga, reel ready.</p></div>
+<div class="studio">
+<div class="card"><h3>Reel details</h3><p class="sub">Smart Tanglish templates — unga topic-ku set aagura maari fill aagum.</p>
+<div class="field"><label>Topic / Product</label><input id="sTopic" value="fresh mosambi juice"></div>
+<div class="grid2">
+<div class="field"><label>Yaarukaga? (Audience)</label><select id="sAud"><option>shop customers</option><option>students</option><option>families</option><option>youngsters</option><option>small business owners</option></select></div>
+<div class="field"><label>Style</label><select id="sTone"><option value="mass">Mass / Energetic 🔥</option><option value="funny">Funny 😄</option><option value="trust">Trust / Friendly 🤝</option><option value="offer">Offer Special 🏷️</option></select></div>
+</div>
+<div class="field"><label>Price / Offer (optional)</label><input id="sPrice" value="₹49, Buy 2 Get 1 Free"></div>
+<button class="btn" onclick="genScript()">✨ Generate script</button>
+</div>
+<div><div class="out" id="scriptOut">Inga unga script varum da 👆 Generate button press pannunga.</div>
+<div class="row"><button class="btn ghost small" onclick="copyText('scriptOut')">📋 Copy script</button><button class="btn ghost small" onclick="genScript()">🔄 Innoru version</button></div></div>
+</div></div></section>
+
+<section id="caption-sec"><div class="wrap">
+<div class="sec-head"><h2>✍️ Caption + Hashtags</h2><p>Post potadhum caption ezhudha kashtama? Oru click-la Tanglish caption, emojis, hashtags ellame ready.</p></div>
+<div class="studio">
+<div class="card"><h3>Post details</h3><p class="sub">Instagram, Facebook, WhatsApp status — ellathukum use pannalam.</p>
+<div class="field"><label>Enna post?</label><input id="cWhat" value="Today special fresh juice offer"></div>
+<div class="grid2">
+<div class="field"><label>Shop name</label><input id="cShop" value="Fresh Juice Corner"></div>
+<div class="field"><label>Place</label><input id="cPlace" value="Salem"></div>
+</div>
+<button class="btn" onclick="genCaption()">✨ Generate caption</button>
+</div>
+<div><div class="out" id="captionOut">Caption inga varum…</div>
+<div class="row"><button class="btn ghost small" onclick="copyText('captionOut')">📋 Copy caption</button><button class="btn ghost small" onclick="genCaption()">🔄 Innoru version</button></div></div>
+</div></div></section>
+
+<section id="calendar-sec" style="background:#fff"><div class="wrap">
+<div class="sec-head"><h2>📅 7-Day Content Calendar</h2><p>Daily enna post pannuradhunu confusion-a? Unga business-ku 7 days plan ready — reel, poster, story, offer ellame.</p></div>
+<div class="card" style="margin-bottom:18px"><div class="grid2">
+<div class="field" style="margin:0"><label>Business type</label><select id="calType"><option>Juice & Snacks</option><option>Hotel / Food</option><option>Salon & Beauty</option><option>Fashion & Textiles</option><option>Mobile & Electronics</option><option>Gym & Fitness</option><option>Tuition & Courses</option><option>General Store</option></select></div>
+<div class="field" style="margin:0"><label>Shop name</label><input id="calShop" value="Fresh Juice Corner"></div>
+</div><div class="row"><button class="btn" onclick="genCalendar()">📅 Generate calendar</button><button class="btn ghost" onclick="copyCalendar()">📋 Copy plan</button></div></div>
+<div class="cal" id="calOut"></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="sec-head"><h2>💎 Pricing</h2><p>₹10 trial-la start pannunga — designer salary vida romba kammi. Guest demo free, account create panni ellame try pannalam.</p></div>
+<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generate pannalam</li><li>✓ PNG downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Tanglish scripts</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Pilot ellame</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">Payment verify aanadhum access code email varum. Exact amount + UTR rendu-me match aana dhaan unlock aagum.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Popular ellame</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
+
+<footer><div class="wrap">
+<b>ReelForge</b> — poster, reel script, caption & content calendar studio for small shops and creators.<br>
+<a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu • techcareerstudio.salem@gmail.com<br>
+Privacy: unga details unga device-laye irukum (local storage). Account-um local-only dhaan, server-la save aagadhu. Payment verify panna mattum email + UTR use aagum.<br>
+© 2026 Tech Career Studio. Product of Tech Career Studio.
+</div></footer>
+
+<nav class="bottom-nav">
+<a href="#poster-sec"><i>🎨</i>Poster</a><a href="#script-sec"><i>🎤</i>Script</a><a href="#caption-sec"><i>✍️</i>Caption</a><a href="#calendar-sec"><i>📅</i>Calendar</a><a href="#pricing"><i>💎</i>Price</a>
+</nav>
+
+<div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
+<h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password account. OTP illa. Account indha device-laye save aagum (local-only).</p>
+<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
+<div id="signupFields" style="display:none">
+<div class="field"><label>Full name</label><input id="aName" placeholder="Unga peru"></div>
+<div class="field"><label>Mobile number</label><input id="aPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
+</div>
+<div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@gmail.com"></div>
+<div class="field"><label>Password</label><input id="aPass" type="password" placeholder="Password"></div>
+<button class="btn" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="guestMode()">Continue as guest</button>
+<p class="msg" id="authMsg"></p>
+</div></div>
+
+<div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button>
+<h3 id="payTitle">Payment</h3><p class="note">Exact amount-a Pay with UPInga. Paise amount unga order-kaga unique — amount maathadhinga.</p>
+<div class="amt-big" id="payAmt">₹299.00</div>
+<img class="qr" id="payQr" alt="UPI QR code">
+<div class="row" style="justify-content:center"><a class="btn small" id="payLink" href="#">📱 UPI app-la pay pannu</a><button class="btn ghost small" onclick="copyUpi()">Copy UPI ID</button></div>
+<p class="note" style="text-align:center">UPI ID: <b>9047070597@fam</b> • Order: <b id="payOrder"></b></p>
+<div class="field" style="margin-top:14px"><label>Unga email (access code inga varum)</label><input id="payEmail" type="email" placeholder="you@gmail.com"></div>
+<div class="field"><label>UTR / Transaction ID (12 digits)</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR"></div>
+<button class="btn" style="width:100%" onclick="submitPay()">✅ Paid — verify</button>
+<p class="msg" id="payMsg"></p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const APP="reelforge";
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+
+/* ---------- Auth (local-only) ---------- */
+let authMode="login";
+function openAuth(){$("authModal").classList.add("open")}
+function authTab(m){authMode=m;$("tabLogin").classList.toggle("on",m==="login");$("tabSignup").classList.toggle("on",m==="signup");$("signupFields").style.display=m==="signup"?"block":"none";$("authGo").textContent=m==="signup"?"Create account":"Login";$("authMsg").textContent=""}
+function users(){try{return JSON.parse(localStorage.getItem(APP+"_users")||"{}")}catch(e){return{}}}
+function setSession(email,name){localStorage.setItem(APP+"_session",JSON.stringify({email,name}));refreshAuth()}
+function refreshAuth(){try{const s=JSON.parse(localStorage.getItem(APP+"_session")||"null");$("authBtn").textContent=s?("👋 "+(s.name||s.email).split(" ")[0]):"Login";if(s&&s.email)$("payEmail").value=s.email}catch(e){}}
+function doAuth(){
+ const email=$("aEmail").value.trim().toLowerCase(),pass=$("aPass").value,msg=$("authMsg");
+ msg.className="msg err";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Correct email podunga da.";return}
+ if(pass.length<6){msg.textContent="Password minimum 6 characters venum.";return}
+ const u=users();
+ if(authMode==="signup"){
+  const name=$("aName").value.trim(),phone=$("aPhone").value.trim();
+  if(name.length<2){msg.textContent="Unga peru podunga.";return}
+  if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent="Correct 10-digit mobile number podunga.";return}
+  if(u[email]){msg.textContent="Indha email already iruku — login pannunga.";return}
+  u[email]={name,phone,pass:hash(pass)};localStorage.setItem(APP+"_users",JSON.stringify(u));
+  setSession(email,name);closeModal("authModal");toast("Account ready da 🎉 Welcome "+name.split(" ")[0]+"!");
+ }else{
+  if(!u[email]||u[email].pass!==hash(pass)){msg.textContent="Email / password wrong da. Account illana sign up pannunga.";return}
+  setSession(email,u[email].name);closeModal("authModal");toast("Welcome back da 👋");
+ }
+}
+function guestMode(){closeModal("authModal");toast("Guest demo mode — ellame try pannalam da")}
+
+/* ---------- FamPay checkout ---------- */
+let order=null;
+function openCheckout(item,rupees){
+ const paise=rupees*100+Math.floor(Math.random()*89)+11;
+ order={id:"RM"+Date.now().toString(36).toUpperCase(),item,paise};
+ const amt=(paise/100).toFixed(2);
+ $("payTitle").textContent=item;$("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;$("payMsg").textContent="";$("payUtr").value="";
+ const upi="upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am="+amt+"&cu=INR&tn="+encodeURIComponent(order.id);
+ $("payLink").href=upi;
+ $("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data="+encodeURIComponent(upi);
+ refreshAuth();$("payModal").classList.add("open");
+}
+function copyUpi(){navigator.clipboard&&navigator.clipboard.writeText("9047070597@fam");toast("UPI ID copy aachu 📋")}
+function submitPay(){
+ const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.trim(),msg=$("payMsg");
+ msg.className="msg err";
+ if(!order){msg.textContent="Order illa da, pricing-la irundhu start pannunga.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Access code varavendiya correct email podunga.";return}
+ if(!/^\d{12}$/.test(utr)){msg.textContent="UTR correct-a 12 digits irukanum da.";return}
+ const body=["PAYVERIFY","APP: "+APP,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+ msg.className="msg ok";msg.textContent="Wait few minutes, we are verifying your payment ⏳ Exact amount + UTR match aanadhum access code "+email+"-ku email varum.";
+ setTimeout(()=>{window.location.href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)},700);
+}
+
+/* ---------- Poster studio ---------- */
+const THEMES=[["#ff4d6d","#7c3aed","#ffb703"],["#ff7b00","#d90429","#ffe45e"],["#06d6a0","#118ab2","#ffd166"],["#3a0ca3","#f72585","#4cc9f0"],["#111827","#b45309","#fbbf24"],["#ef476f","#ffd166","#06d6a0"]];
+let theme=0;
+THEMES.forEach((t,i)=>{const d=document.createElement("div");d.className="theme"+(i===0?" on":"");d.style.background="linear-gradient(135deg,"+t[0]+","+t[1]+")";d.title="Theme "+(i+1);d.onclick=()=>{theme=i;document.querySelectorAll(".theme").forEach((e,j)=>e.classList.toggle("on",j===i));drawPoster()};$("themes").appendChild(d)});
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line)ctx.fillText(line,x,yy);return yy}
+function drawPoster(){
+ const c=$("poster"),x=c.getContext("2d"),t=THEMES[theme];
+ const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.globalAlpha=.28;x.fillStyle=t[2];x.beginPath();x.arc(950,90,330,0,7);x.fill();
+ x.globalAlpha=.18;x.fillStyle="#ffffff";x.beginPath();x.arc(60,1240,300,0,7);x.fill();x.globalAlpha=1;
+ x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.strokeRect(42,42,996,1266);
+ x.textAlign="center";x.fillStyle="#fff";
+ x.font="800 44px Inter,sans-serif";
+ const offer=$("pOffer").value.trim()||"Special Offer";
+ const ow=Math.min(920,x.measureText("🔥 "+offer).width+90);
+ x.fillStyle="#ffffff";x.beginPath();x.roundRect(540-ow/2,96,ow,92,46);x.fill();
+ x.fillStyle=t[1];x.fillText("🔥 "+offer,540,158);
+ x.fillStyle="#fff";x.font="800 118px 'Bricolage Grotesque',Inter,sans-serif";
+ const headY=wrap(x,$("pHead").value.trim()||"Super Offer!",540,420,900,128);
+ x.font="700 52px Inter,sans-serif";x.globalAlpha=.95;
+ x.fillText($("pCat").value,540,headY+120);x.globalAlpha=1;
+ x.font="800 150px 'Bricolage Grotesque',Inter,sans-serif";x.fillStyle=t[2];
+ x.fillText($("pPrice").value.trim()||"₹99",540,headY+310);
+ x.fillStyle="#fff";x.font="800 64px 'Bricolage Grotesque',Inter,sans-serif";
+ wrap(x,$("pShop").value.trim()||"Unga Shop",540,1130,920,72);
+ x.font="700 46px Inter,sans-serif";
+ x.fillText("📍 "+($("pPlace").value.trim()||"Salem")+"   📞 "+($("pPhone").value.trim()||""),540,1248);
+ $("phoneHead").innerHTML=($("pHead").value.trim()||"Super Offer!").replace(/\s+/g,"<br>");
+ $("phoneSub").textContent=($("pShop").value.trim()||"Unga Shop")+" • "+($("pPlace").value.trim()||"Salem");
+ $("phonePrice").textContent=$("pPrice").value.trim()||"₹99";
+}
+function downloadPoster(){const a=document.createElement("a");a.download="reelforge-poster.png";a.href=$("poster").toDataURL("image/png");a.click();toast("Poster download aachu da 🎨")}
+const HEADLINES=["Innaiku Special Offer!","Vera Level Taste!","Weekend Dhamaka!","Fresh & Hot Daily!","Offer Mudiyuradhukulla Vaanga!","Quality-ku Guarantee!","New Arrival Vandhuruchu!","Family Pack Super Deal!"];
+function surprisePoster(){$("pHead").value=HEADLINES[Math.floor(Math.random()*HEADLINES.length)];theme=Math.floor(Math.random()*THEMES.length);document.querySelectorAll(".theme").forEach((e,j)=>e.classList.toggle("on",j===theme));drawPoster()}
+
+/* ---------- Script / caption / calendar (smart templates) ---------- */
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function genScript(){
+ const topic=$("sTopic").value.trim()||"namma product",aud=$("sAud").value,tone=$("sTone").value,price=$("sPrice").value.trim();
+ const hooks={
+  mass:["Vaa da vaa da! "+topic+" paathiya? Vera level da! 🔥","Stop da stop! "+topic+" miss pannidaadha!","Salem fulla pesuradhu indha "+topic+" pathi dhaan da!"],
+  funny:["En pocket azhudhu, aana manasu "+topic+" kekudhu da 😂","Amma kitta poi sollitu vandhen… "+topic+"-kaga dhaan!","Diet start pannalamnu nenachen, "+topic+" paathadhum plan cancel da!"],
+  trust:["Nambikkai dhaan mukkiyam — adhanala dhaan "+topic+" quality-la compromise illa.","Romba varushama "+aud+" namburadhu enga "+topic+" dhaan.","Neenga ketta quality, nanga kudutha "+topic+"."],
+  offer:["Offer offer offer! "+topic+" ippo dhaan best price da! 🏷️","Innaiku mattum dhaan indha deal — "+topic+" seekiram vaanga!","Price paathu shock aagaadhinga da, "+topic+" ivlo kammi!"]
+ };
+ const bodies=[
+  "Paarunga da, fresh-a ready pannirukom. Quality check panni dhaan kudukurom, adhanala "+aud+" ellarum thirumba thirumba varanga.",
+  "Oru vaati try panni paarunga, apram neengale solluvinga vera level-nu. Enga regular customers ellarum idha dhaan solranga.",
+  "Vilai kammi, quality adhigam — indha combination enga mattum dhaan da kidaikum. Stock limited, seekiram vaanga."
+ ];
+ const ctas=[
+  "Comment-la 'OFFER' nu podunga, details anupurom. Follow pannunga, daily offers varum! 👇",
+  "Shop-ku direct-a vaanga illa WhatsApp pannunga. Share panna marakadhinga da! 📲",
+  "Indha reel-a save pannunga, offer mudiyuradhukulla use pannunga. Follow for daily updates! 🔔"
+ ];
+ $("scriptOut").textContent="🎬 HOOK (first 3 seconds, camera paathu mass-a sollunga):\n"+pick(hooks[tone])+"\n\n🎤 BODY (product kaatitu pesunga):\n"+pick(bodies)+(price?"\nPrice: "+price+" — indha rate-la vera enga kidaikum sollunga!":"")+"\n\n📣 CTA (kadaisila):\n"+pick(ctas)+"\n\n💡 Tip: vertical video, nalla light, first line-la ye energy. Subtitle bottom-la small-a podunga.";
+}
+function genCaption(){
+ const what=$("cWhat").value.trim()||"Today special",shop=$("cShop").value.trim()||"Namma Shop",place=$("cPlace").value.trim()||"Salem";
+ const lines=[
+  "🔥 "+what+" 🔥\nVaa da vaa da, "+shop+"-la innaiku vera level scene! 😍",
+  "✨ "+what+" ✨\n"+place+" makkaley, idha miss pannidaadhinga da! 🙌",
+  "😍 "+what+"\nQuality + price rendu-me super-na, adhu "+shop+" dhaan da!"
+ ];
+ const tags=["#"+place.replace(/\s+/g,""),"#"+shop.replace(/[^a-zA-Z0-9]/g,""),"#TamilBusiness","#SmallBusinessIndia","#OfferAlert","#SupportLocal","#Tanglish","#ReelsIndia","#ShopLocal","#DailyOffer"];
+ $("captionOut").textContent=pick(lines)+"\n\n📍 "+shop+", "+place+"\n📞 Order / details-ku WhatsApp pannunga\n👉 Follow pannunga daily offers-kaga!\n\n"+tags.join(" ");
+}
+const CAL={
+ "Juice & Snacks":[["Reel","Fresh juice seiyura video — fruit cut to glass"],["Poster","Today offer poster"],["Story","Poll: Mosambi vs Orange?"],["Reel","Customer reaction / taste test"],["Poster","Weekend family pack"],["Reel","Behind the scenes — fresh fruits"],["Offer","Sunday special combo announce"]],
+ "Hotel / Food":[["Reel","Sizzling dish close-up"],["Poster","Today meals offer"],["Story","Menu of the day"],["Reel","Chef special making"],["Poster","Family pack deal"],["Reel","Customer review pesuradhu"],["Offer","Weekend biryani fest"]],
+ "Salon & Beauty":[["Reel","Before → After transformation"],["Poster","Haircut offer"],["Story","Slot availability poll"],["Reel","Bridal makeup timelapse"],["Poster","Facial combo pack"],["Reel","Tips: hair care home remedy"],["Offer","Sunday grooming package"]],
+ "Fashion & Textiles":[["Reel","New collection try-on"],["Poster","Festival sale poster"],["Story","Which colour? poll"],["Reel","Saree draping style"],["Poster","Combo offer"],["Reel","Customer happy moment"],["Offer","Clearance sale announce"]],
+ "Mobile & Electronics":[["Reel","New phone unboxing"],["Poster","EMI offer poster"],["Story","Price guess poll"],["Reel","Top 3 features explain"],["Poster","Exchange bonus"],["Reel","Service / repair trust video"],["Offer","Weekend gadget deal"]],
+ "Gym & Fitness":[["Reel","Morning workout energy"],["Poster","Admission offer"],["Story","Protein tip of the day"],["Reel","Member transformation"],["Poster","Personal training pack"],["Reel","Form correction tips"],["Offer","Free trial Sunday"]],
+ "Tuition & Courses":[["Reel","1-minute concept explain"],["Poster","New batch admission"],["Story","Quiz question poll"],["Reel","Student success pesuradhu"],["Poster","Free demo class"],["Reel","Exam tips series"],["Offer","Weekend workshop announce"]],
+ "General Store":[["Reel","Fresh stock vandhuruchu"],["Poster","Monthly offer list"],["Story","Today price update"],["Reel","Home delivery scene"],["Poster","Combo pack deal"],["Reel","Customer nambikkai video"],["Offer","Sunday mega offer"]]
+};
+let calText="";
+function genCalendar(){
+ const type=$("calType").value,shop=$("calShop").value.trim()||"Namma Shop",days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ calText="📅 "+shop+" — 7-Day Content Calendar\n";
+ $("calOut").innerHTML=CAL[type].map((d,i)=>{calText+=days[i]+": ["+d[0]+"] "+d[1]+"\n";return '<div class="day"><b>'+days[i]+'</b><h4>'+d[0]+'</h4><p>'+d[1]+'</p></div>'}).join("");
+ toast("7-day calendar ready da 📅");
+}
+function copyCalendar(){if(!calText)genCalendar();navigator.clipboard&&navigator.clipboard.writeText(calText);toast("Calendar copy aachu 📋")}
+function copyText(id){navigator.clipboard&&navigator.clipboard.writeText($(id).textContent);toast("Copy aachu da 📋")}
+
+refreshAuth();drawPoster();genScript();genCaption();genCalendar();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassBook — School & Tuition Manager | Tech Career Studio</title>
+<meta name="description" content="ClassBook: student register, attendance, fees, homework and parent WhatsApp updates for schools and tuition centres. Product of Tech Career Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Lexend,'Noto Sans Tamil',sans-serif;background:#eef0ff;color:#171a3d;overflow-x:hidden}
+:root{--ind:#3730a3;--ind2:#4f46e5;--yel:#facc15;--ink:#171a3d;--mut:#5b5f8a;--card:#fff;--line:#dfe2ff;--ok:#059669;--bad:#dc2626;--rad:20px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;font-size:15px;padding:11px 13px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ind2)}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(238,240,255,.92);backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.logo i{width:42px;height:42px;border-radius:12px;background:var(--ind);color:var(--yel);display:grid;place-items:center;font-style:normal;font-size:22px;box-shadow:4px 4px 0 var(--yel)}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:600;font-size:14px}.nav nav a:hover{color:var(--ind2)}
+.btn{border:none;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;background:var(--ind);color:#fff;box-shadow:0 6px 0 #23206b;transition:.15s}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #23206b}.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 6px 0 #ca8a04}.btn.ghost{background:#fff;color:var(--ind);border:2px solid var(--ind);box-shadow:none}.btn.sm{padding:8px 16px;font-size:13px}
+.hero{background:radial-gradient(700px 380px at 85% -10%,#c7d2fe,transparent),linear-gradient(160deg,#312e81,#4f46e5 60%,#6366f1);color:#fff;border-radius:0 0 36px 36px;padding:52px 0 44px;position:relative;overflow:hidden}
+.hero:after{content:"✏️ 📚 🎒";position:absolute;right:4%;bottom:8%;font-size:44px;opacity:.35;letter-spacing:14px}
+.badge{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;font-weight:900;margin:16px 0 12px;max-width:720px}.hero h1 em{color:var(--yel);font-style:normal}
+.hero p{font-size:17px;opacity:.92;max-width:640px;line-height:1.6}.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-30px auto 0;position:relative;z-index:2}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:0 10px 24px rgba(55,48,163,.12)}.stat b{font-size:30px;color:var(--ind);display:block}.stat small{color:var(--mut);font-weight:600}
+section{padding:44px 0 8px}h2{font-size:clamp(24px,4vw,34px);font-weight:900;margin-bottom:6px}.sub{color:var(--mut);margin-bottom:20px;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:2px solid var(--ind);background:#fff;color:var(--ind);font-weight:800;padding:10px 18px;border-radius:999px;font-size:14px}.tab.on{background:var(--ind);color:var(--yel)}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--rad);padding:20px;box-shadow:0 8px 20px rgba(55,48,163,.07)}
+.card h3{font-size:17px;margin-bottom:8px}.card p{color:var(--mut);font-size:14px;line-height:1.55}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);display:block;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mt{margin-top:16px}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}.pill.ok{background:#d1fae5;color:#065f46}.pill.due{background:#fee2e2;color:#991b1b}.pill.info{background:#e0e7ff;color:var(--ind)}.pill.demo{background:#fef9c3;color:#854d0e}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--rad);overflow:hidden}th,td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}th{background:var(--ind);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tblwrap{overflow-x:auto;border:2px solid var(--line);border-radius:var(--rad)}
+.bar{height:12px;background:#e0e7ff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ind2),#22c55e);border-radius:999px;transition:.4s}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}
+.plan{background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}.plan.pop{border:3px solid var(--ind);box-shadow:8px 8px 0 var(--yel);transform:translateY(-6px)}
+.plan .price{font-size:36px;font-weight:900;color:var(--ind)}.plan ul{list-style:none;display:grid;gap:8px;color:var(--mut);font-size:14px;flex:1}.plan li:before{content:"✓ ";color:var(--ok);font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(23,26,61,.62);display:none;place-items:center;z-index:100;padding:16px}.modal.on{display:grid}
+.sheet{background:#fff;border-radius:24px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:28px}.sheet h3{font-size:22px;font-weight:900;margin-bottom:6px}
+.qr{width:210px;height:210px;margin:14px auto;display:block;border:2px solid var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--mut);line-height:1.6}.err{color:var(--bad);font-weight:700;font-size:13px;min-height:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;z-index:200;transition:.3s;max-width:92vw;text-align:center}.toast.on{transform:translateX(-50%)}
+footer{margin-top:56px;background:var(--ink);color:#c7d2fe;padding:36px 0;border-radius:36px 36px 0 0}footer b{color:#fff}
+.spin{width:46px;height:46px;border:5px solid #e0e7ff;border-top-color:var(--ind2);border-radius:50%;margin:18px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.plan.pop{transform:none}.hero:after{display:none}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1e1b4b"></head><body>
+<header><div class="wrap nav"><a class="logo" href="#"><i>🎓</i>ClassBook</a>
+<nav><a href="#app">App</a><a href="#pricing">Pricing</a><a href="../">← Tech Career Studio</a></nav>
+<span id="authArea" style="margin-left:auto"></span></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="badge">Schools • Tuition Centres • Salem → India</span>
+<h1>School register, attendance &amp; fees — <em>all in one app!</em></h1>
+<p>Student register, daily attendance with %, fees collection + due list, homework &amp; notice board, parent WhatsApp updates. Paper register velai mudinjudhu da.</p>
+<div class="cta"><button class="btn yel" onclick="guest()">▶ Try Guest Demo</button><button class="btn ghost" onclick="openAuth('signup')">Free Signup</button><a class="btn" href="#pricing">Plans Paaru ₹10 Trial</a></div>
+<p class="note" style="color:#e0e7ff;margin-top:14px">Honest label: working demo — data indha device-la mattum save aagum (local-only). Cloud sync pilot step.</p>
+</div></div>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b id="stStudents">0</b><small>Total Students</small></div>
+<div class="stat"><b id="stPresent">–</b><small>Today Present %</small></div>
+<div class="stat"><b id="stCollected">₹0</b><small>Fees Collected</small></div>
+<div class="stat"><b id="stDue">₹0</b><small>Fees Due</small></div>
+</div></div>
+
+<section id="app"><div class="wrap">
+<h2>🏫 Class Manager</h2><p class="sub">Demo students labelled “Demo” — delete panni unga real students add pannunga. Ellame localStorage-la save aagum.</p>
+<div class="tabs" id="tabs">
+<button class="tab on" data-p="students">👩‍🎓 Students</button><button class="tab" data-p="attendance">✅ Attendance</button>
+<button class="tab" data-p="fees">💰 Fees</button><button class="tab" data-p="board">📌 Homework &amp; Notices</button></div>
+
+<div class="panel on" id="p-students">
+<div class="card"><h3>➕ New Student Add Pannu</h3><form class="form" id="stuForm">
+<div><label>Student Name</label><input required id="sName" placeholder="e.g. Anitha R"></div>
+<div><label>Class</label><select id="sClass"><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Tuition Batch</option></select></div>
+<div><label>Parent Phone (WhatsApp)</label><input id="sPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
+<div><label>Monthly Fee ₹</label><input id="sFee" type="number" min="0" value="1000"></div>
+<button class="btn" type="submit">Add Student</button></form></div>
+<div class="row mt"><input id="stuSearch" placeholder="🔍 Search student / class..." style="max-width:340px" oninput="renderStudents()"></div>
+<div class="grid mt" id="stuGrid"></div></div>
+
+<div class="panel" id="p-attendance">
+<div class="card"><h3>✅ Indhaiku Attendance — <span id="attDate"></span></h3>
+<p class="note">Present students-ku tick podunga, Savenga. % automatic.</p>
+<div id="attList" class="mt"></div>
+<div class="row mt"><button class="btn" onclick="saveAttendance()">Save Attendance</button>
+<button class="btn ghost" onclick="markAll(true)">Ellarum Present</button><button class="btn ghost" onclick="markAll(false)">Clear</button>
+<b id="attResult"></b></div></div></div>
+
+<div class="panel" id="p-fees">
+<div class="card"><h3>💰 Fee Collect Pannu</h3><form class="form" id="feeForm">
+<div><label>Student</label><select id="fStudent" required></select></div>
+<div><label>Amount Paid ₹</label><input id="fAmount" type="number" min="1" required placeholder="1000"></div>
+<div><label>Month</label><input id="fMonth" type="month" required></div>
+<button class="btn" type="submit">Collect + Receipt</button></form></div>
+<h3 class="mt" style="margin-bottom:12px">🔴 Due List</h3><div class="tblwrap"><table><thead><tr><th>Student</th><th>Class</th><th>Fee</th><th>Paid</th><th>Due</th><th>Parent</th></tr></thead><tbody id="dueBody"></tbody></table></div>
+<h3 class="mt" style="margin-bottom:12px">🧾 Recent Collections</h3><div class="tblwrap"><table><thead><tr><th>Date</th><th>Student</th><th>Month</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="feeBody"></tbody></table></div></div>
+
+<div class="panel" id="p-board">
+<div class="card"><h3>📌 Homework / Notice Podu</h3><form class="form" id="noticeForm">
+<div><label>Type</label><select id="nType"><option>Homework</option><option>Notice</option><option>Exam</option><option>Holiday</option></select></div>
+<div><label>Class</label><input id="nClass" placeholder="e.g. 10 / All"></div>
+<div style="grid-column:span 2"><label>Message</label><input id="nMsg" required placeholder="e.g. Maths Ex 5.1 mudichitu vaanga"></div>
+<button class="btn" type="submit">Post</button></form></div>
+<div class="grid mt" id="noticeGrid"></div></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>💎 Pricing Plans</h2><p class="sub">Zero-cost-la start pannunga. ₹10 trial-la full app test pannunga, pudicha mattum upgrade. Payment FamPay UPI — exact amount + UTR verify aanadhum dhaan access unlock.</p>
+<div class="pricing" id="plans"></div></div></section>
+
+<section><div class="wrap"><div class="card">
+<h3>🔒 Privacy</h3><p>Student data indha device/browser-la mattum (localStorage). Server-ku pogadhu. Account password hash panni dhaan save aagum, OTP kedayadhu. Payment verify panna mattum order details email aagum. Demo data “Demo” nu label pannirukom — fake users/ratings illa.</p>
+</div></div></section>
+
+<footer><div class="wrap"><b>ClassBook</b> — schools &amp; tuition centres-ku smart manager.<br>
+<a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu<br><br>
+© 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
+
+<div class="modal" id="authModal"><div class="sheet">
+<h3 id="authTitle">Signup</h3><p class="note">Email + password mattum. OTP illa. Account indha device-la local-only.</p>
+<form id="authForm" class="mt" style="display:grid;gap:12px">
+<div id="nameRow"><label>Your Name / School Name</label><input id="aName" placeholder="e.g. Sri Vidya Tuition Centre"></div>
+<div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
+<div><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
+<div><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="Min 6 characters"></div>
+<p class="err" id="authErr"></p><button class="btn" type="submit" id="authBtn">Create Account</button></form>
+<p class="note mt" id="authSwitch"></p>
+<button class="btn ghost sm mt" onclick="closeModal('authModal')">Close</button></div></div>
+
+<div class="modal" id="payModal"><div class="sheet" id="paySheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const APP='classbook',UPI='9047070597@fam';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
+function load(k,d){try{return JSON.parse(localStorage.getItem(APP+'_'+k))??d}catch(e){return d}}
+function save(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+
+/* ---------- data ---------- */
+let students=load('students',null);
+if(!students){students=[
+{id:1,name:'Anitha R (Demo)',cls:'10',phone:'',fee:1200,demo:1},
+{id:2,name:'Kavin M (Demo)',cls:'10',phone:'',fee:1200,demo:1},
+{id:3,name:'Priya S (Demo)',cls:'8',phone:'',fee:900,demo:1},
+{id:4,name:'Arun V (Demo)',cls:'Tuition Batch',phone:'',fee:800,demo:1}];save('students',students)}
+let fees=load('fees',[]),attendance=load('attendance',{}),notices=load('notices',[
+{id:1,type:'Homework',cls:'10',msg:'Maths Ex 5.1 + Science diagram mudichitu vaanga (Demo)',date:today(),demo:1}]);
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$('p-'+b.dataset.p).classList.add('on')});
+
+/* ---------- students ---------- */
+function paidOf(id){return fees.filter(f=>f.sid==id).reduce((a,f)=>a+ +f.amount,0)}
+function waLink(phone,msg){const p=String(phone||'').replace(/\D/g,'').slice(-10);return p.length===10?'https://wa.me/91'+p+'?text='+encodeURIComponent(msg):null}
+function renderStudents(){const q=($('stuSearch').value||'').toLowerCase();
+const list=students.filter(s=>(s.name+' '+s.cls).toLowerCase().includes(q));
+$('stuGrid').innerHTML=list.length?list.map(s=>{const due=Math.max(0,s.fee-paidOf(s.id));
+const wa=waLink(s.phone,'Vanakkam! '+s.name+' — ClassBook update: fees due '+inr(due)+'. — Tech Career Studio');
+return `<div class="card"><div class="row" style="justify-content:space-between"><h3>👩‍🎓 ${esc(s.name)}</h3>${s.demo?'<span class="pill demo">Demo</span>':''}</div>
+<p>Class <b>${esc(s.cls)}</b> • Fee ${inr(s.fee)}/month<br>Paid ${inr(paidOf(s.id))} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Fees Clear ✓</span>'}</p>
+<div class="row mt">${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Parent WhatsApp</a>`:'<span class="pill info">Phone add pannala</span>'}
+<button class="btn sm ghost" onclick="delStudent(${s.id})">Delete</button></div></div>`}).join('')
+:'<div class="card"><p>Students illa da. Mela form-la first student add pannunga.</p></div>';
+$('fStudent').innerHTML=students.map(s=>`<option value="${s.id}">${esc(s.name)} — Class ${esc(s.cls)}</option>`).join('');
+renderStats();renderAttendance();renderFees()}
+$('stuForm').onsubmit=e=>{e.preventDefault();
+students.push({id:Date.now(),name:$('sName').value.trim(),cls:$('sClass').value,phone:$('sPhone').value.trim(),fee:+$('sFee').value||0});
+save('students',students);e.target.reset();$('sFee').value=1000;renderStudents();toast('✅ Student added!')};
+function delStudent(id){if(!confirm('Indha student delete pannava?'))return;students=students.filter(s=>s.id!=id);save('students',students);renderStudents();toast('Deleted')}
+
+/* ---------- attendance ---------- */
+$('attDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function renderAttendance(){const saved=attendance[today()]||{};
+$('attList').innerHTML=students.length?students.map(s=>`<label style="display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);padding:10px 4px;border-bottom:1px solid var(--line)">
+<input type="checkbox" class="attChk" value="${s.id}" ${saved[s.id]?'checked':''} style="width:22px;height:22px;accent-color:var(--ind2)">
+<b>${esc(s.name)}</b><span class="pill info">Class ${esc(s.cls)}</span></label>`).join(''):'<p class="note">Students add pannunga first.</p>';
+updateAttResult()}
+function markAll(v){document.querySelectorAll('.attChk').forEach(c=>c.checked=v);updateAttResult()}
+function updateAttResult(){const all=document.querySelectorAll('.attChk'),on=[...all].filter(c=>c.checked).length;
+const pct=all.length?Math.round(on/all.length*100):0;
+$('attResult').textContent=all.length?on+'/'+all.length+' present ('+pct+'%)':'';
+$('stPresent').textContent=all.length?pct+'%':'–'}
+document.addEventListener('change',e=>{if(e.target.classList.contains('attChk'))updateAttResult()});
+function saveAttendance(){const rec={};document.querySelectorAll('.attChk').forEach(c=>rec[c.value]=c.checked);
+attendance[today()]=rec;save('attendance',attendance);toast('✅ Attendance saved — '+$('attResult').textContent)}
+
+/* ---------- fees ---------- */
+$('fMonth').value=today().slice(0,7);
+$('feeForm').onsubmit=e=>{e.preventDefault();const sid=+$('fStudent').value,amt=+$('fAmount').value;
+const rec={id:Date.now(),sid,amount:amt,month:$('fMonth').value,date:today()};
+fees.unshift(rec);save('fees',fees);renderStudents();toast('💰 '+inr(amt)+' collected!');printReceipt(rec)};
+function renderFees(){
+$('dueBody').innerHTML=students.map(s=>{const paid=paidOf(s.id),due=Math.max(0,s.fee-paid);
+const wa=waLink(s.phone,'Vanakkam! '+s.name+' fees due '+inr(due)+' — please pay. ClassBook / Tech Career Studio');
+return `<tr><td><b>${esc(s.name)}</b>${s.demo?' <span class="pill demo">Demo</span>':''}</td><td>${esc(s.cls)}</td><td>${inr(s.fee)}</td><td>${inr(paid)}</td>
+<td>${due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>'}</td>
+<td>${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6">Students illa</td></tr>';
+$('feeBody').innerHTML=fees.slice(0,15).map(f=>{const s=students.find(x=>x.id==f.sid);
+return `<tr><td>${f.date}</td><td>${esc(s?s.name:'(deleted)')}</td><td>${esc(f.month)}</td><td><b>${inr(f.amount)}</b></td>
+<td><button class="btn sm ghost" onclick="printReceiptById(${f.id})">🖨 Receipt</button></td></tr>`}).join('')||'<tr><td colspan="5">Innum collection illa</td></tr>'}
+function printReceiptById(id){const f=fees.find(x=>x.id==id);if(f)printReceipt(f)}
+function printReceipt(f){const s=students.find(x=>x.id==f.sid)||{name:'Student',cls:'-'};
+const w=window.open('','_blank','width=420,height=560');if(!w){toast('Popup allow pannunga receipt-ku');return}
+w.document.write(`<html><head><title>Fee Receipt</title><style>body{font-family:Arial;padding:28px;color:#171a3d}h2{color:#3730a3}.box{border:3px solid #3730a3;border-radius:16px;padding:24px}table{width:100%}td{padding:8px 0;border-bottom:1px dashed #ccc}</style></head><body><div class="box">
+<h2>🎓 ClassBook — Fee Receipt</h2><table>
+<tr><td>Receipt No</td><td><b>SM-${f.id}</b></td></tr><tr><td>Date</td><td>${f.date}</td></tr>
+<tr><td>Student</td><td><b>${esc(s.name)}</b> (Class ${esc(s.cls)})</td></tr>
+<tr><td>Month</td><td>${esc(f.month)}</td></tr><tr><td>Amount Paid</td><td><b>${inr(f.amount)}</b></td></tr></table>
+<p>© 2026 Tech Career Studio. Product of Tech Career Studio.</p></div><script>window.print()<\/script></body></html>`);w.document.close()}
+
+/* ---------- notices ---------- */
+function renderNotices(){$('noticeGrid').innerHTML=notices.length?notices.map(n=>`<div class="card">
+<div class="row" style="justify-content:space-between"><span class="pill info">${esc(n.type)}</span>${n.demo?'<span class="pill demo">Demo</span>':''}</div>
+<h3 class="mt">Class ${esc(n.cls||'All')}</h3><p>${esc(n.msg)}</p><p class="note mt">${n.date}</p>
+<button class="btn sm ghost mt" onclick="delNotice(${n.id})">Delete</button></div>`).join('')
+:'<div class="card"><p>Notices illa. First notice podunga.</p></div>'}
+$('noticeForm').onsubmit=e=>{e.preventDefault();
+notices.unshift({id:Date.now(),type:$('nType').value,cls:$('nClass').value.trim()||'All',msg:$('nMsg').value.trim(),date:today()});
+save('notices',notices);e.target.reset();renderNotices();toast('📌 Posted!')};
+function delNotice(id){notices=notices.filter(n=>n.id!=id);save('notices',notices);renderNotices()}
+
+function renderStats(){$('stStudents').textContent=students.length;
+const coll=fees.reduce((a,f)=>a+ +f.amount,0);
+$('stCollected').textContent=inr(coll);
+$('stDue').textContent=inr(students.reduce((a,s)=>a+Math.max(0,s.fee-paidOf(s.id)),0))}
+
+/* ---------- auth ---------- */
+let authMode='signup';
+function openAuth(m){authMode=m;$('authModal').classList.add('on');$('authErr').textContent='';
+$('authTitle').textContent=m==='signup'?'🎓 ClassBook Signup':'🔑 ClassBook Login';
+$('authBtn').textContent=m==='signup'?'Create Account':'Login';
+$('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.display=m==='signup'?'block':'none';
+$('authSwitch').innerHTML=m==='signup'?'Already account iruka? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
+:'Account illaya? <a href="#" onclick="openAuth(\'signup\');return false"><b>Signup pannu</b></a>'}
+function closeModal(id){$(id).classList.remove('on')}
+function guest(){save('session',{guest:1,name:'Guest'});renderAuth();toast('👋 Guest demo — ellame try pannalam!');document.getElementById('app').scrollIntoView({behavior:'smooth'})}
+$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
+let users=load('users',{});
+if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
+if(!name)return $('authErr').textContent='Name podunga';
+if(phone.length!==10)return $('authErr').textContent='Correct 10-digit Indian phone podunga';
+if(users[email])return $('authErr').textContent='Indha email already registered — login pannunga';
+users[email]={name,phone,pass:hash(pass)};save('users',users);save('session',{email,name});
+toast('🎉 Welcome '+name+'!')}
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email / password wrong da';
+save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
+closeModal('authModal');renderAuth()};
+function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
+function renderAuth(){const s=load('session',null);
+$('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
+:`<button class="btn sm ghost" onclick="openAuth('login')">Login</button> <button class="btn sm" onclick="openAuth('signup')">Signup</button>`}
+
+/* ---------- pricing + FamPay ---------- */
+const PLANS=[
+{name:'Trial',base:10,per:'1 day',feats:['Full app access 1 day','Students + attendance + fees','Parent WhatsApp links','Receipt print']},
+{name:'Pilot',base:499,per:'month',feats:['Up to 100 students','Attendance + % reports','Fees + due list + receipts','Homework / notice board']},
+{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 students','Ellame Pilot-la ulladhu','Class-wise summary','Priority support (WhatsApp)','Parent update templates']},
+{name:'Pro',base:1499,per:'month',feats:['Unlimited students','Multi-class / multi-branch ready','Ellame Popular-la ulladhu','Setup help from TCS team']}];
+$('plans').innerHTML=PLANS.map((p,i)=>`<div class="plan ${p.pop?'pop':''}">
+${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
+<div class="price">₹${p.base}<small style="font-size:15px;color:var(--mut)">/${p.per}</small></div>
+<ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
+<button class="btn ${p.pop?'yel':''}" onclick="checkout(${i})">${p.name==='Trial'?'₹10 Trial Start':'Choose '+p.name}</button></div>`).join('');
+
+let order=null;
+function checkout(i){const p=PLANS[i];const paise=p.base*100+(11+Math.floor(Math.random()*88));
+order={id:'SM'+Date.now().toString(36).toUpperCase(),item:p.name+' Plan',paise};
+const amt=(paise/100).toFixed(2);
+const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Tech Career Studio')+'&am='+amt+'&cu=INR&tn='+order.id;
+const s=load('session',null);
+$('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
+<p class="note">Exact amount <b>₹${amt}</b> (unique paise) FamPay Pay with UPInga. Order: <b>${order.id}</b></p>
+<img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(upi)}">
+<p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
+<a class="btn yel" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 UPI App-la Pay Pannu ₹${amt}</a>
+<form id="utrForm" style="display:grid;gap:12px">
+<div><label>Your Email (access code varum)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
+<div><label>12-Digit UTR (payment apram varum)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
+<p class="err" id="payErr"></p><button class="btn" type="submit">Paid ✓ Verify</button></form>
+<p class="note mt">Screenshot vachu unlock aagadhu — exact amount + exact UTR match aanadhum dhaan access. Adhu dhaan safe.</p>
+<button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button>`;
+$('payModal').classList.add('on');
+$('utrForm').onsubmit=e=>{e.preventDefault();submitPayment()}}
+function submitPayment(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='12-digit UTR correct-a podunga';return}
+const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.item,'AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
+const mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
+$('paySheet').innerHTML=`<div style="text-align:center"><div class="spin"></div>
+<h3>⏳ Wait few minutes, we are verifying your payment</h3>
+<p class="note mt">Order <b>${order.id}</b> • ₹${(order.paise/100).toFixed(2)}<br>
+Exact amount + UTR match aanadhum access code <b>${esc(email)}</b>-ku email aagum. Neenga wait panna vendam, automatic check nadakum.</p>
+<a class="btn yel mt" style="display:inline-block" href="${mail}">📧 Verification Email Anupu (1 tap)</a>
+<p class="note mt">Indha email dhaan verification start pannum — kandippa anupunga.</p>
+<button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button></div>`}
+
+renderAuth();renderStudents();renderNotices();
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+</script></body></html>

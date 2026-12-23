@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CashBook — Money Tracker | Tech Career Studio</title>
+<meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Tech Career Studio, Salem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04150e;--bg2:#07231a;--card:#0a2e22;--card2:#0d3a2b;--line:rgba(212,175,55,.22);--gold:#d4af37;--gold2:#f2d57e;--mint:#3ddc97;--txt:#eef7f1;--mut:#a7c4b5;--red:#ff7a7a;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(212,175,55,.16),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(61,220,151,.12),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt);overflow-x:hidden;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(4,21,14,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.25rem;letter-spacing:.2px}
+.coin{width:42px;height:42px;border-radius:50%;background:conic-gradient(from 210deg,#f2d57e,#b8860b,#f7e7a8,#d4af37);display:grid;place-items:center;color:#3a2a00;font-family:'Fraunces',serif;font-size:1.3rem;box-shadow:0 6px 20px rgba(212,175,55,.35);border:2px solid rgba(255,255,255,.35)}
+.logo small{display:block;font-size:.62rem;letter-spacing:.22em;color:var(--gold2);font-weight:700}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-weight:600;color:var(--mut)}
+.nav nav a:hover{color:var(--gold2)}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:999px;padding:12px 22px;font-size:.98rem;transition:.2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2e2200;box-shadow:0 8px 24px rgba(212,175,55,.3)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.btn-mint{background:linear-gradient(135deg,#5ff0b3,var(--mint));color:#04301e}
+.hero{padding:52px 0 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;color:var(--gold2);background:rgba(212,175,55,.08)}
+h1{font-family:'Fraunces',serif;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;margin:18px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:1.08rem;line-height:1.65;max-width:34rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.wallet{background:linear-gradient(150deg,#0e4a35,#072a1e 60%);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.wallet:before{content:"";position:absolute;inset:-40% -20% auto auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.35),transparent 70%)}
+.wallet .lbl{color:var(--mut);font-size:.82rem;letter-spacing:.14em;font-weight:700}
+.wallet .bal{font-family:'Fraunces',serif;font-size:2.7rem;margin:6px 0 2px}
+.wallet .sub{color:var(--mut);font-size:.92rem}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;position:relative}
+.wmini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}
+.wmini b{font-size:1.25rem;display:block}
+.up{color:var(--mint)}.down{color:var(--red)}
+section{padding:34px 0}
+.sec-h{font-family:'Fraunces',serif;font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:8px}
+.sec-p{color:var(--mut);max-width:42rem;line-height:1.6;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.card h3{font-size:1.18rem;margin-bottom:6px}
+.card .hint{color:var(--mut);font-size:.9rem;line-height:1.55;margin-bottom:16px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:.8rem;font-weight:700;color:var(--mut);display:block;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#051f16;border:1.5px solid rgba(255,255,255,.14);border-radius:12px;color:var(--txt);padding:12px 13px;font-family:inherit;font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.seg{display:flex;background:#051f16;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font-family:inherit;font-weight:800;padding:10px;border-radius:999px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2e2200}
+.mt{margin-top:14px}.full{width:100%}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.tx .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(212,175,55,.13);font-size:1.1rem;flex:none}
+.tx b{display:block}.tx small{color:var(--mut)}
+.tx .amt{margin-left:auto;font-weight:800;white-space:nowrap}
+.tx .del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem;padding:6px}
+.empty{color:var(--mut);text-align:center;padding:20px 0;line-height:1.6}
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:16px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;min-width:0}
+.bar-pair{display:flex;align-items:flex-end;gap:4px;height:130px}
+.bar{width:16px;border-radius:6px 6px 0 0;min-height:3px;transition:height .5s}
+.bar.inc{background:linear-gradient(180deg,#5ff0b3,#1d9e6c)}
+.bar.exp{background:linear-gradient(180deg,var(--gold2),#a87f14)}
+.bar-col small{color:var(--mut);font-weight:700;font-size:.72rem}
+.legend{display:flex;gap:18px;color:var(--mut);font-size:.85rem;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.result{background:#051f16;border:1px dashed var(--line);border-radius:16px;padding:16px;margin-top:16px;line-height:1.7}
+.result b.big{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--gold2)}
+.prog{height:12px;background:#051f16;border-radius:999px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold2));border-radius:999px;transition:width .5s}
+.goal,.ud{padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.goal-head,.ud{display:flex;align-items:center;gap:10px}
+.goal-head b,.ud b{flex:1}
+.pill{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(61,220,151,.15);color:var(--mint)}
+.pill.warn{background:rgba(255,122,122,.15);color:var(--red)}
+.tip{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.09);line-height:1.6;color:#d8ecdf}
+.tip span{font-size:1.25rem}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:1080px){.price-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.price-grid{grid-template-columns:1fr}}
+.plan{border-radius:24px;padding:28px;border:1px solid var(--line);background:var(--card)}
+.plan.hot{background:linear-gradient(160deg,#14532d,#072a1e);border-color:var(--gold);position:relative}
+.plan .amt{font-family:'Fraunces',serif;font-size:2.5rem;margin:8px 0}
+.plan ul{list-style:none;color:var(--mut);line-height:2;margin:12px 0 20px}
+.plan li:before{content:"✓ ";color:var(--mint);font-weight:900}
+.tag{position:absolute;top:-13px;right:20px;background:var(--gold);color:#2e2200;font-weight:900;font-size:.75rem;padding:5px 13px;border-radius:999px}
+footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);line-height:1.8;font-size:.92rem}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:rgba(6,32,23,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;display:flex;padding:7px;gap:2px;box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:96vw}
+.bottomnav a{padding:9px 15px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--mut);white-space:nowrap}
+.bottomnav a:hover{background:rgba(212,175,55,.16);color:var(--gold2)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(2,10,6,.78);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;overflow-y:auto}
+.modal.open{display:grid}
+.sheet{background:linear-gradient(165deg,#0e3d2c,#07231a);border:1px solid var(--line);border-radius:26px;padding:28px;width:100%;max-width:440px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.sheet h3{font-family:'Fraunces',serif;font-size:1.6rem;margin-bottom:6px}
+.sheet .hint{color:var(--mut);font-size:.9rem;line-height:1.6}
+.x{float:right;background:rgba(255,255,255,.08);border:0;color:var(--txt);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+.qr{width:210px;height:210px;background:#fff;border-radius:18px;padding:10px;display:block;margin:16px auto}
+.err{color:var(--red);font-size:.9rem;font-weight:600;min-height:1.2em;margin-top:8px}
+.ok{color:var(--mint);font-weight:700;line-height:1.6}
+.toast{position:fixed;left:50%;transform:translate(-50%,80px);bottom:92px;z-index:120;background:#0e4a35;border:1px solid var(--gold);color:var(--txt);padding:13px 22px;border-radius:999px;font-weight:700;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:34px}.grid{grid-template-columns:1fr}.nav nav{display:none}.bottomnav a{padding:8px 8px;font-size:.78rem}form .row{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){form .row{grid-template-columns:1fr}.wrow{grid-template-columns:1fr 1fr}.wallet .bal{font-size:2.2rem}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#052e22"></head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="coin">₹</span><span>CashBook<small>PRODUCT OF TECH CAREER STUDIO</small></span></a>
+<nav><a href="#tracker">Tracker</a><a href="#emi">EMI</a><a href="#goals">Goals</a><a href="#lending">Lending</a><a href="#pricing">Pricing</a></nav>
+<button class="btn btn-gold" id="authBtn" style="margin-left:auto">Login / Signup</button>
+</div></header>
+
+<main class="wrap" id="top">
+<div class="hero">
+<div>
+<span class="badge">💚 Tanglish money dosthu · Salem-la irundhu</span>
+<h1>See clearly <em>where your money goes.</em></h1>
+<p>Salary gone in 10 days? CashBook shows your expenses, savings, EMI and lending all in one place — simple, and safe on your phone. No bank login, no investment advice, just clear tracking.</p>
+<div class="hero-cta">
+<a class="btn btn-gold" href="#tracker">Expense add pannu →</a>
+<button class="btn btn-ghost" onclick="guestDemo()">View guest demo</button>
+</div>
+<p style="margin-top:16px;font-size:.88rem">Honest note: idhu working demo — data unga browser-laye dhaan save aagum (local-only). Sample data-vum label panni dhaan kaattum.</p>
+</div>
+<div class="wallet">
+<div class="lbl">INDHA MAASAM BALANCE</div>
+<div class="bal" id="wBal">₹0</div>
+<div class="sub" id="wSub">Income − expense, live-aa update aagum</div>
+<div class="wrow">
+<div class="wmini"><span class="lbl">VARAVU ↑</span><b class="up" id="wInc">₹0</b></div>
+<div class="wmini"><span class="lbl">SELAVU ↓</span><b class="down" id="wExp">₹0</b></div>
+</div>
+</div>
+</div>
+
+<section id="tracker">
+<h2 class="sec-h">📒 Expense &amp; Income Tracker</h2>
+<p class="sec-p">Ovvoru expensem 10 second-la add pannunga. Chart-um tips-um unga real data-la irundhu dhaan varum.</p>
+<div class="grid">
+<div class="card">
+<h3>Pudhu entry</h3><p class="hint">Category select panni amount podunga, avlodhaan.</p>
+<div class="seg" id="typeSeg"><button type="button" data-t="expense" class="on">Expense ↓</button><button type="button" data-t="income">Income ↑</button></div>
+<form id="txForm">
+<div class="row">
+<div><label>Amount (₹)</label><input id="txAmt" type="number" min="1" step="any" required placeholder="500"></div>
+<div><label>Category</label><select id="txCat"></select></div>
+</div>
+<div class="row">
+<div><label>Note</label><input id="txNote" placeholder="Hotel sapadu / Salary"></div>
+<div><label>Date</label><input id="txDate" type="date" required></div>
+</div>
+<button class="btn btn-mint full mt">Add ✓</button>
+</form>
+<div style="display:flex;gap:10px;flex-wrap:wrap" class="mt">
+<button class="btn btn-ghost" onclick="exportCSV()">⬇ CSV export</button>
+<button class="btn btn-ghost" onclick="loadSample()">Sample data load</button>
+<button class="btn btn-ghost" onclick="clearAll()">Clear all</button>
+</div>
+</div>
+<div class="card">
+<h3>Last 6 months chart</h3><p class="hint">Green = income, gold = expense. Unga entries base panni.</p>
+<div class="legend"><span><i class="dot" style="background:#3ddc97"></i>Income</span><span><i class="dot" style="background:#d4af37"></i>Expense</span></div>
+<div class="bars" id="chart"></div>
+</div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>Recent entries</h3><div id="txList"></div></div>
+<div class="card"><h3>🤖 CashBook tips</h3><p class="hint">Unga data paathu Tanglish-la sollum. Investment advice kedayadhu.</p><div id="tips"></div></div>
+</div>
+</section>
+
+<section id="emi">
+<h2 class="sec-h">🧮 EMI Calculator</h2>
+<p class="sec-p">Loan edukka munnadiye monthly EMI evlo-nu therijukonga. Surprise venaam.</p>
+<div class="card" style="max-width:640px">
+<form id="emiForm">
+<div class="row">
+<div><label>Loan amount (₹)</label><input id="emiP" type="number" min="1000" value="200000" required></div>
+<div><label>Interest rate (% / year)</label><input id="emiR" type="number" min="0" step="0.1" value="11" required></div>
+</div>
+<label>Tenure (months)</label><input id="emiN" type="number" min="1" max="360" value="36" required>
+<button class="btn btn-gold full mt">Calculate EMI</button>
+</form>
+<div class="result" id="emiOut">Details pottu calculate pannunga 👆</div>
+</div>
+</section>
+
+<section id="goals">
+<h2 class="sec-h">🎯 Savings Goals</h2>
+<p class="sec-p">Phone-aa, bike-aa, course fees-aa — goal vechu konjam konjama serunga.</p>
+<div class="grid">
+<div class="card"><h3>Pudhu goal</h3>
+<form id="goalForm">
+<label>Goal peru</label><input id="goalName" required placeholder="Pudhu phone">
+<div class="row"><div><label>Target (₹)</label><input id="goalTarget" type="number" min="100" required placeholder="20000"></div>
+<div><label>Ippo serthadhu (₹)</label><input id="goalSaved" type="number" min="0" value="0"></div></div>
+<button class="btn btn-mint full mt">Create goal</button>
+</form></div>
+<div class="card"><h3>En goals</h3><div id="goalList"></div></div>
+</div>
+</section>
+
+<section id="lending">
+<h2 class="sec-h">🤝 Lending Ledger</h2>
+<p class="sec-p">Yaaruku kadan kudutheenga, yaar kitta vaangineenga — marakkaama note pannunga.</p>
+<div class="grid">
+<div class="card"><h3>Lending add pannu</h3>
+<form id="udForm">
+<label>Person peru</label><input id="udName" required placeholder="Ravi">
+<div class="row"><div><label>Amount (₹)</label><input id="udAmt" type="number" min="1" required></div>
+<div><label>Type</label><select id="udDir"><option value="lent">Naan kuduthen (varanum)</option><option value="borrowed">Naan vaanginen (kudukkanum)</option></select></div></div>
+<button class="btn btn-gold full mt">Save</button>
+</form></div>
+<div class="card"><h3>Ledger</h3><div id="udList"></div></div>
+</div>
+</section>
+
+<section id="pricing">
+<h2 class="sec-h">💎 Pricing</h2>
+<p class="sec-p">₹10 Trial-la start pannunga, pudicha upgrade pannunga. Ella plan-um FamPay UPI checkout — amount + UTR verify aanadhum dhaan access unlock aagum.</p>
+<div class="price-grid">
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Pro features full-aa 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Pilot vaangu</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Tanglish money tips</li><li>Cloud sync (launch-la)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Popular vaangu →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Popular ellame</li><li>Family sharing (launch-la)</li><li>Multi-device sync (launch-la)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Pro vaangu</button></div>
+</div>
+<p class="hint mt">Free demo eppavum iruku — login/signup panni guest demo-vum paarkalam. Paid access verify aanadhum dhaan.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Tech Career Studio</a><br>
+Privacy: unga entries indha browser localStorage-laye dhaan irukum; server-ku pogadhu. Account-um local-only demo. Idhu tracking tool dhaan — investment/financial advice kedayadhu.<br>
+© 2026 Tech Career Studio. Product of Tech Career Studio.
+</div></footer>
+
+<nav class="bottomnav">
+<a href="#tracker">📒 Tracker</a><a href="#emi">🧮 EMI</a><a href="#goals">🎯 Goals</a><a href="#lending">🤝 Lending</a><a href="#pricing">💎 Pro</a>
+</nav>
+
+<div class="modal" id="authModal"><div class="sheet">
+<button class="x" onclick="closeModal('authModal')">✕</button>
+<h3 id="authTitle">Welcome 👋</h3>
+<p class="hint">Email + password dhaan, OTP kedayadhu. Account indha device-laye dhaan save aagum (local-only demo), password hash-aa dhaan store aagum.</p>
+<div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
+<form id="authForm">
+<div id="signupFields" style="display:none">
+<label>Peru (Name)</label><input id="auName" autocomplete="name" placeholder="Ungal peru">
+<label>Phone (Indian mobile)</label><input id="auPhone" inputmode="numeric" maxlength="10" placeholder="9876543210">
+</div>
+<label>Email</label><input id="auEmail" type="email" required autocomplete="email" placeholder="you@gmail.com">
+<label>Password</label><input id="auPass" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••">
+<div class="err" id="authErr"></div>
+<button class="btn btn-gold full" id="authSubmit">Login</button>
+</form>
+<button class="btn btn-ghost full mt" onclick="guestDemo()">Continue as guest</button>
+</div></div>
+
+<div class="modal" id="payModal"><div class="sheet">
+<button class="x" onclick="closeModal('payModal')">✕</button>
+<h3>FamPay UPI payment</h3>
+<p class="hint" id="payItem"></p>
+<div class="result" style="text-align:center">Exact-aa indha amount pay pannunga:<br><b class="big" id="payAmt"></b><br><small>UPI ID: 9047070597@fam · Order: <span id="payOrder"></span></small></div>
+<img class="qr" id="payQr" alt="UPI QR code">
+<a class="btn btn-mint full" id="payLink" style="display:block;text-align:center" href="#">📱 UPI app-la pay pannu</a>
+<form id="utrForm">
+<label>Unga email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
+<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="12" required placeholder="123456789012">
+<div class="err" id="payErr"></div>
+<button class="btn btn-gold full">Paid, verify</button>
+</form>
+<div id="payWait" style="display:none" class="mt">
+<p class="ok">⏳ Wait few minutes, we are verifying your payment.</p>
+<p class="hint mt">Amount + UTR rendu-me FamApp record-oda exact-aa match aanadhum dhaan access unlock aagum. Screenshot-la unlock kedayadhu. Verify request anuppa keezha button click pannunga:</p>
+<a class="btn btn-ghost full mt" id="payMail" style="display:block;text-align:center" href="#">✉️ Verification request anupu</a>
+</div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(16)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS={expense:[["Sapadu","🍛"],["Travel","🚌"],["Veedu/Rent","🏠"],["Shopping","🛍️"],["Mobile/Recharge","📱"],["Health","💊"],["Padippu","📚"],["Vera expense","🧾"]],income:[["Salary","💼"],["Business","🏪"],["Freelance","💻"],["Vera income","💰"]]};
+let txType="expense";
+let tx=store.get("mm_tx",null),goals=store.get("mm_goals",[]),lending=store.get("mm_lending",[]);
+if(tx===null){tx=[];store.set("mm_tx",tx)}
+function sampleData(){const now=new Date(),d=o=>{const x=new Date(now);x.setDate(x.getDate()-o);return x.toISOString().slice(0,10)};
+return[{type:"income",cat:"Salary",amt:28000,note:"Sample: Salary",date:d(4)},{type:"expense",cat:"Veedu/Rent",amt:7000,note:"Sample: Rent",date:d(3)},{type:"expense",cat:"Sapadu",amt:2400,note:"Sample: Hotel + groceries",date:d(2)},{type:"expense",cat:"Travel",amt:900,note:"Sample: Petrol",date:d(1)},{type:"expense",cat:"Mobile/Recharge",amt:349,note:"Sample: Recharge",date:d(0)}]}
+function fillCats(){$("txCat").innerHTML=CATS[txType].map(c=>`<option>${c[0]}</option>`).join("")}
+$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.classList.toggle("on",x===b));fillCats()});
+$("txDate").value=new Date().toISOString().slice(0,10);fillCats();
+$("txForm").addEventListener("submit",e=>{e.preventDefault();tx.unshift({type:txType,cat:$("txCat").value,amt:+$("txAmt").value,note:$("txNote").value.trim(),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=new Date().toISOString().slice(0,10);render();toast("Entry save aachu ✓")});
+function delTx(i){tx.splice(i,1);store.set("mm_tx",tx);render()}
+function iconFor(cat){for(const k in CATS){const f=CATS[k].find(c=>c[0]===cat);if(f)return f[1]}return "🧾"}
+function render(){
+const now=new Date(),mk=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+let inc=0,exp=0;tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else exp+=t.amt}});
+$("wBal").textContent=inr(inc-exp);$("wInc").textContent=inr(inc);$("wExp").textContent=inr(exp);
+$("wSub").textContent=inc?`Incomela ${Math.round(exp/inc*100)}% expense aagiruku indha maasam`:"Income add panna balance theriyum";
+const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),lbl:d.toLocaleString("en-IN",{month:"short"}),inc:0,exp:0})}
+tx.forEach(t=>{const m=months.find(x=>t.date.startsWith(x.k));if(m){if(t.type==="income")m.inc+=t.amt;else m.exp+=t.amt}});
+const max=Math.max(1,...months.map(m=>Math.max(m.inc,m.exp)));
+$("chart").innerHTML=months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar inc" style="height:${Math.max(3,m.inc/max*130)}px" title="Income ${inr(m.inc)}"></div><div class="bar exp" style="height:${Math.max(3,m.exp/max*130)}px" title="Expense ${inr(m.exp)}"></div></div><small>${m.lbl}</small></div>`).join("");
+$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">Innum entry illa da.<br>First expense add pannunga, illa sample data load pannunga.</div>';
+const tips=[];
+if(!tx.length)tips.push(["👋","First unga salary/income add pannunga, apram expense track panna start pannalam."]);
+else{
+if(inc&&exp>inc)tips.push(["⚠️",`Indha maasam expense (${inr(exp)}) varava vida adhigam. Periya category-la konjam cut panna paarkalam.`]);
+else if(inc)tips.push(["✅",`Super — incomela ${Math.round((inc-exp)/inc*100)}% micham iruku. Adha goal-ku move pannunga.`]);
+const byCat={};tx.filter(t=>t.type==="expense"&&t.date.startsWith(mk)).forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amt);
+const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
+if(top)tips.push(["🔍",`Indha maasam periya expense: ${top[0]} — ${inr(top[1])}. Inga dhaan first focus pannunga.`]);
+const lent=lending.filter(u=>u.dir==="lent"&&!u.done).reduce((s,u)=>s+u.amt,0);
+if(lent)tips.push(["🤝",`Lending-la ${inr(lent)} varavendiyadhu iruku. Gentle-aa remind pannunga.`]);
+if(!goals.length)tips.push(["🎯","Oru chinna savings goal set pannunga — goal irundha dhaan serka thonum."]);
+tips.push(["💡","50-30-20 try pannunga: 50% thevai, 30% aasai, 20% savings. Unga style-ku adjust pannikonga."]);
+}
+$("tips").innerHTML=tips.map(t=>`<div class="tip"><span>${t[0]}</span><div>${t[1]}</div></div>`).join("");
+$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · innum ${inr(Math.max(0,g.target-g.saved))} venum</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="1" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">Goal illa. Left side-la first goal create pannunga 🎯</div>';
+$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"Enakku varanum":"Naan kudukkanum"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button></div>`).join(""):'<div class="empty">Lending entry illa. Nalladhu! 😄</div>';
+}
+$("goalForm").addEventListener("submit",e=>{e.preventDefault();goals.unshift({name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:+$("goalSaved").value||0});store.set("mm_goals",goals);e.target.reset();render();toast("Goal ready 🎯")});
+function addGoal(i){const v=+$("ga"+i).value;if(!v)return;goals[i].saved+=v;store.set("mm_goals",goals);render();toast("Goal-ku serthachu 💚")}
+function delGoal(i){goals.splice(i,1);store.set("mm_goals",goals);render()}
+$("udForm").addEventListener("submit",e=>{e.preventDefault();lending.unshift({name:$("udName").value.trim(),amt:+$("udAmt").value,dir:$("udDir").value,date:new Date().toISOString().slice(0,10),done:false});store.set("mm_lending",lending);e.target.reset();render();toast("Lending note aachu 🤝")});
+function toggleUd(i){lending[i].done=!lending[i].done;store.set("mm_lending",lending);render()}
+$("emiForm").addEventListener("submit",e=>{e.preventDefault();const P=+$("emiP").value,r=+$("emiR").value/1200,n=+$("emiN").value;
+const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const tot=emi*n;
+$("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pay: <b>${inr(tot)}</b> · Interest mattum: <b>${inr(tot-P)}</b><br><small style="color:var(--mut)">Idhu estimate dhaan; bank charges extra varalam.</small>`});
+function exportCSV(){if(!tx.length)return toast("Export panna entry illa da");
+const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,t.cat,t.amt,'"'+(t.note||"").replace(/"/g,'""')+'"'].join(",")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV download aachu ⬇")}
+function loadSample(){tx=sampleData();store.set("mm_tx",tx);render();toast("Sample data load aachu (demo)")}
+function clearAll(){if(!confirm("Ellam entries-um delete pannava?"))return;tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render();toast("Clear aachu")}
+/* auth */
+let authMode="login";
+function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+$("authSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;authMode=b.dataset.m;
+document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x===b));
+$("signupFields").style.display=authMode==="signup"?"block":"none";
+$("authSubmit").textContent=authMode==="signup"?"Create account":"Login";$("authErr").textContent=""});
+function setAuthBtn(){const u=store.get("mm_session",null);$("authBtn").textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Login / Signup"}
+$("authBtn").addEventListener("click",()=>{if(store.get("mm_session",null)){localStorage.removeItem("mm_session");setAuthBtn();toast("Logout aachu. Paakalaam da 👋")}else openModal("authModal")});
+$("authForm").addEventListener("submit",e=>{e.preventDefault();const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;let users=store.get("mm_users",{});
+if(authMode==="signup"){const name=$("auName").value.trim(),phone=$("auPhone").value.trim();
+if(!name)return $("authErr").textContent="Peru podunga da.";
+if(!/^[6-9]\d{9}$/.test(phone))return $("authErr").textContent="Correct-aa 10-digit Indian mobile podunga.";
+if(users[email])return $("authErr").textContent="Indha email already iruku — login pannunga.";
+users[email]={name,phone,pass:hash(pass)};store.set("mm_users",users);store.set("mm_session",{name,email});}
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password match aagala. Signup pannirukeengala?";
+store.set("mm_session",{name:u.name,email});}
+closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook ready!")});
+function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document.querySelector("#tracker").scrollIntoView({behavior:"smooth"});toast("Guest demo — sample data label panni kaattum")}
+/* checkout */
+let order=null;
+function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);
+order={id:"MM"+Date.now().toString(36).toUpperCase(),item,paise,amt};
+$("payItem").textContent=item+" · FamPay UPI vazhiya pay pannunga. Verify aanadhum dhaan Pro unlock aagum.";
+$("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;
+const upi=`upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am=${amt}&cu=INR&tn=${order.id}`;
+$("payLink").href=upi;$("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(upi);
+$("payWait").style.display="none";$("utrForm").style.display="block";$("payErr").textContent="";
+const s=store.get("mm_session",null);if(s)$("payEmail").value=s.email;
+openModal("payModal")}
+$("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim(),utr=$("payUtr").value.trim();
+if(!/^\d{12}$/.test(utr))return $("payErr").textContent="12-digit UTR correct-aa podunga da.";
+const body=`PAYVERIFY\nAPP: cashbook\nORDER_ID: ${order.id}\nITEM: ${order.item}\nAMOUNT_PAISE: ${order.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
+$("payMail").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body);
+$("utrForm").style.display="none";$("payWait").style.display="block"});
+render();setAuthBtn();
+</script>
+</body>
+</html>

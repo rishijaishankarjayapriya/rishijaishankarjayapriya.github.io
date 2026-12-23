@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymTrack — Gym Manager, Workout & Diet | Tech Career Studio</title>
+<meta name="description" content="GymTrack: member register, expiry alerts, check-in, workout plans, BMI and calorie calculator for gyms. Product of Tech Career Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:#0a0a0b;color:#f4f4f5;overflow-x:hidden}
+:root{--volt:#c8f31d;--volt2:#a3d60a;--panel:#141416;--panel2:#1c1c1f;--line:#2a2a2e;--mut:#a1a1aa;--bad:#f87171;--ok:#4ade80}
+h1,h2,h3,.logo,.stat b,.price{font-family:Archivo,sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;width:100%;background:#0f0f10;color:#fff}
+input:focus,select:focus{outline:2px solid var(--volt);border-color:transparent}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0}.logo{font-weight:900;font-size:22px;text-transform:uppercase}.logo span{color:var(--volt)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:14px;color:var(--mut)}.nav nav a:hover{color:var(--volt)}
+.btn{border:none;border-radius:10px;padding:13px 24px;font-weight:800;font-size:15px;background:var(--volt);color:#0a0a0b;text-transform:uppercase;letter-spacing:.03em;transition:.15s}.btn:hover{background:#dcff4d;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}.btn.sm{padding:8px 15px;font-size:12px}
+.hero{padding:64px 0 48px;background:radial-gradient(800px 400px at 90% -20%,rgba(200,243,29,.22),transparent),repeating-linear-gradient(-45deg,transparent 0 46px,rgba(255,255,255,.02) 46px 47px)}
+.badge{display:inline-block;border:1px solid var(--volt);color:var(--volt);font-weight:800;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:900;line-height:.98;text-transform:uppercase;margin:18px 0 14px}.hero h1 em{color:var(--volt);font-style:normal}
+.hero p{color:var(--mut);font-size:17px;max-width:640px;line-height:1.65}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--volt);border-radius:14px;padding:20px}.stat b{font-size:34px;display:block}.stat small{color:var(--mut);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+section{padding:48px 0 6px}h2{font-size:clamp(26px,4vw,38px);font-weight:900;text-transform:uppercase}h2 em{color:var(--volt);font-style:normal}
+.sub{color:var(--mut);margin:8px 0 22px;line-height:1.65}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--mut);font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px;text-transform:uppercase}.tab.on{background:var(--volt);color:#0a0a0b;border-color:var(--volt)}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{font-size:18px;margin-bottom:8px;text-transform:uppercase}.card p{color:var(--mut);font-size:14px;line-height:1.6}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;align-items:end}
+label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);display:block;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mt{margin-top:16px}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}.pill.ok{background:rgba(74,222,128,.15);color:var(--ok)}.pill.due{background:rgba(248,113,113,.15);color:var(--bad)}.pill.info{background:rgba(200,243,29,.14);color:var(--volt)}.pill.demo{background:#3f3f12;color:#fde68a}
+table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}th{color:var(--volt);font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--panel2)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}.plan.pop{border:2px solid var(--volt);box-shadow:0 0 40px rgba(200,243,29,.15);transform:translateY(-6px)}
+.price{font-size:38px;font-weight:900}.price small{font-size:14px;color:var(--mut)}
+.plan ul{list-style:none;display:grid;gap:8px;color:var(--mut);font-size:14px;flex:1}.plan li:before{content:"▸ ";color:var(--volt);font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;place-items:center;z-index:100;padding:16px}.modal.on{display:grid}
+.sheet{background:var(--panel2);border:1px solid var(--line);border-radius:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:28px}.sheet h3{font-size:22px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
+.qr{width:210px;height:210px;margin:14px auto;display:block;border-radius:14px;background:#fff;padding:8px}
+.note{font-size:13px;color:var(--mut);line-height:1.65}.err{color:var(--bad);font-weight:700;font-size:13px;min-height:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--volt);color:#0a0a0b;padding:14px 24px;border-radius:999px;font-weight:800;z-index:200;transition:.3s;max-width:92vw;text-align:center}.toast.on{transform:translateX(-50%)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var(--mut)}footer b{color:#fff}
+.spin{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--volt);border-radius:50%;margin:18px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.day{background:var(--panel2);border-left:4px solid var(--volt);border-radius:10px;padding:14px 16px;margin-bottom:10px}.day b{color:var(--volt);text-transform:uppercase;font-size:13px;letter-spacing:.05em}.day p{color:#e4e4e7;font-size:14px;margin-top:5px;line-height:1.65}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.plan.pop{transform:none}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#111111"></head><body>
+<header><div class="wrap nav"><a class="logo" href="#">🏋️ Gym<span>Track</span></a>
+<nav><a href="#app">App</a><a href="#pricing">Pricing</a><a href="../">← Tech Career Studio</a></nav>
+<span id="authArea" style="margin-left:auto"></span></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="badge">Gyms • Fitness Studios • Salem → India</span>
+<h1>Members. Expiry.<br>Workout. <em>All in one app.</em></h1>
+<p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Register notebook-ku bye sollunga.</p>
+<div class="cta"><button class="btn" onclick="guest()">▶ Guest Demo</button><button class="btn ghost" onclick="openAuth('signup')">Free Signup</button><a class="btn ghost" href="#pricing">₹10 Trial Plans</a></div>
+<p class="note" style="margin-top:14px">Honest label: working demo — data indha device-la mattum (local-only). Workout/diet general fitness guidance, medical advice illa.</p>
+<div class="stats">
+<div class="stat"><b id="stMembers">0</b><small>Total Members</small></div>
+<div class="stat"><b id="stActive">0</b><small>Active Memberships</small></div>
+<div class="stat"><b id="stCheckin">0</b><small>Today Check-ins</small></div>
+<div class="stat"><b id="stDue">₹0</b><small>Fee Due</small></div>
+</div></div></div>
+
+<section id="app"><div class="wrap">
+<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Demo members “Demo” label oda — delete panni unga real members add pannunga.</p>
+<div class="tabs" id="tabs">
+<button class="tab on" data-p="members">👥 Members</button><button class="tab" data-p="checkin">✅ Check-in</button>
+<button class="tab" data-p="workout">🏋️ Workout Plan</button><button class="tab" data-p="health">🥗 BMI &amp; Diet</button>
+<button class="tab" data-p="fees">💰 Fee Due</button></div>
+
+<div class="panel on" id="p-members">
+<div class="card"><h3>➕ New Member</h3><form class="form" id="memForm">
+<div><label>Member Name</label><input required id="mName" placeholder="e.g. Karthik S"></div>
+<div><label>Phone (WhatsApp)</label><input id="mPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
+<div><label>Plan</label><select id="mPlan"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select></div>
+<div><label>Fee ₹</label><input id="mFee" type="number" min="0" value="1000"></div>
+<div><label>Paid ₹</label><input id="mPaid" type="number" min="0" value="1000"></div>
+<button class="btn" type="submit">Add Member</button></form></div>
+<div class="row mt"><input id="memSearch" placeholder="🔍 Search member..." style="max-width:340px" oninput="renderMembers()"></div>
+<div class="grid mt" id="memGrid"></div></div>
+
+<div class="panel" id="p-checkin">
+<div class="card"><h3>✅ Indhaiku Check-in — <span id="chkDate"></span></h3>
+<p class="note">Vandha members-ku tick podunga, Savenga.</p><div id="chkList" class="mt"></div>
+<div class="row mt"><button class="btn" onclick="saveCheckin()">Save Check-in</button><b id="chkResult"></b></div></div></div>
+
+<div class="panel" id="p-workout">
+<div class="card"><h3>🏋️ Workout Plan Generator</h3><form class="form" id="woForm">
+<div><label>Goal</label><select id="wGoal"><option value="muscle">Muscle Gain</option><option value="fat">Fat Loss</option><option value="strength">Strength</option><option value="fitness">General Fitness</option></select></div>
+<div><label>Level</label><select id="wLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
+<div><label>Days / Week</label><select id="wDays"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+<div><label>Equipment</label><select id="wEquip"><option value="gym">Full Gym</option><option value="home">Home / Dumbbell</option><option value="body">Bodyweight Only</option></select></div>
+<button class="btn" type="submit">Generate plan</button></form>
+<div id="woOut" class="mt"></div></div></div>
+
+<div class="panel" id="p-health">
+<div class="card"><h3>🥗 BMI + Diet Calorie Calculator</h3><form class="form" id="bmiForm">
+<div><label>Age</label><input id="bAge" type="number" min="10" max="100" value="25" required></div>
+<div><label>Gender</label><select id="bGender"><option value="m">Male</option><option value="f">Female</option></select></div>
+<div><label>Height (cm)</label><input id="bHeight" type="number" min="100" max="230" value="170" required></div>
+<div><label>Weight (kg)</label><input id="bWeight" type="number" min="30" max="250" value="70" required></div>
+<div><label>Activity</label><select id="bAct"><option value="1.2">Sedentary</option><option value="1.375">Light (1-3 days)</option><option value="1.55" selected>Moderate (3-5 days)</option><option value="1.725">Heavy (6-7 days)</option></select></div>
+<div><label>Goal</label><select id="bGoal"><option value="-500">Fat Loss</option><option value="0" selected>Maintain</option><option value="300">Muscle Gain</option></select></div>
+<button class="btn" type="submit">Calculate</button></form>
+<div id="bmiOut" class="mt"></div>
+<p class="note mt">General fitness estimate dhaan — medical / dietitian advice illa. Health condition irundha doctor-a paarunga.</p></div></div>
+
+<div class="panel" id="p-fees">
+<h3 style="margin-bottom:12px">🔴 Fee Due &amp; Expiry List</h3>
+<div class="tblwrap"><table><thead><tr><th>Member</th><th>Expiry</th><th>Fee</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead><tbody id="dueBody"></tbody></table></div>
+<div class="card mt"><h3>💰 Payment Record Pannu</h3><form class="form" id="payForm">
+<div><label>Member</label><select id="payMember" required></select></div>
+<div><label>Amount ₹</label><input id="payAmt" type="number" min="1" required placeholder="1000"></div>
+<div><label>Renew (months)</label><select id="payRenew"><option value="0">No renewal</option><option value="1">+1 Month</option><option value="3">+3 Months</option><option value="6">+6 Months</option><option value="12">+12 Months</option></select></div>
+<button class="btn" type="submit">Record Payment</button></form></div></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>💎 Pricing <em>Plans</em></h2><p class="sub">₹10 trial-la full app test pannunga. FamPay UPI — exact amount + UTR verify aanadhum dhaan access unlock.</p>
+<div class="pricing" id="plans"></div></div></section>
+
+<section><div class="wrap"><div class="card">
+<h3>🔒 Privacy</h3><p>Member data indha device/browser-la mattum (localStorage). Server-ku pogadhu. Password hash panni save aagum, OTP kedayadhu. Demo data “Demo” label oda iruku — fake members/ratings illa. Workout &amp; diet general guidance dhaan, medical claims illa.</p>
+</div></div></section>
+
+<footer><div class="wrap"><b>GymTrack</b> — gyms &amp; fitness studios-ku smart manager.<br>
+<a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu<br><br>
+© 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
+
+<div class="modal" id="authModal"><div class="sheet">
+<h3 id="authTitle">Signup</h3><p class="note">Email + password mattum. OTP illa. Account indha device-la local-only.</p>
+<form id="authForm" class="mt" style="display:grid;gap:12px">
+<div id="nameRow"><label>Your Name / Gym Name</label><input id="aName" placeholder="e.g. Iron Paradise Gym"></div>
+<div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
+<div><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
+<div><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="Min 6 characters"></div>
+<p class="err" id="authErr"></p><button class="btn" type="submit" id="authBtn">Create Account</button></form>
+<p class="note mt" id="authSwitch"></p>
+<button class="btn ghost sm mt" onclick="closeModal('authModal')">Close</button></div></div>
+
+<div class="modal" id="payModal"><div class="sheet" id="paySheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const APP='gymtrack',UPI='9047070597@fam';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+function addMonths(d,m){const x=new Date(d);x.setMonth(x.getMonth()+ +m);return x.toISOString().slice(0,10)}
+function daysLeft(d){return Math.ceil((new Date(d)-new Date(today()))/86400000)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
+function load(k,d){try{return JSON.parse(localStorage.getItem(APP+'_'+k))??d}catch(e){return d}}
+function save(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+function waLink(phone,msg){const p=String(phone||'').replace(/\D/g,'').slice(-10);return p.length===10?'https://wa.me/91'+p+'?text='+encodeURIComponent(msg):null}
+
+/* ---------- data ---------- */
+let members=load('members',null);
+if(!members){members=[
+{id:1,name:'Karthik S (Demo)',phone:'',fee:1000,paid:1000,expiry:addMonths(today(),1),demo:1},
+{id:2,name:'Divya R (Demo)',phone:'',fee:3000,paid:1500,expiry:addMonths(today(),2),demo:1},
+{id:3,name:'Mohamed A (Demo)',phone:'',fee:1000,paid:0,expiry:addMonths(today(),0),demo:1},
+{id:4,name:'Sneha P (Demo)',phone:'',fee:6000,paid:6000,expiry:addMonths(today(),6),demo:1}];save('members',members)}
+let checkins=load('checkins',{});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$('p-'+b.dataset.p).classList.add('on')});
+
+/* ---------- members ---------- */
+function expiryPill(m){const d=daysLeft(m.expiry);
+if(d<0)return '<span class="pill due">Expired '+Math.abs(d)+'d ago</span>';
+if(d<=7)return '<span class="pill due">⚠ '+d+' days left</span>';
+return '<span class="pill ok">Active • '+d+'d left</span>'}
+function renderMembers(){const q=($('memSearch').value||'').toLowerCase();
+const list=members.filter(m=>m.name.toLowerCase().includes(q));
+$('memGrid').innerHTML=list.length?list.map(m=>{const due=Math.max(0,m.fee-m.paid);
+const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: membership expiry '+m.expiry+(due?', fee due '+inr(due):'')+'. — Tech Career Studio');
+return `<div class="card"><div class="row" style="justify-content:space-between"><h3>💪 ${esc(m.name)}</h3>${m.demo?'<span class="pill demo">Demo</span>':''}</div>
+<p>Expiry <b>${m.expiry}</b> ${expiryPill(m)}<br>Fee ${inr(m.fee)} • Paid ${inr(m.paid)} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Paid ✓</span>'}</p>
+<div class="row mt">${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 WhatsApp</a>`:'<span class="pill info">Phone illa</span>'}
+<button class="btn sm ghost" onclick="delMember(${m.id})">Delete</button></div></div>`}).join('')
+:'<div class="card"><p>Members illa da. Mela form-la first member add pannunga.</p></div>';
+$('payMember').innerHTML=members.map(m=>`<option value="${m.id}">${esc(m.name)} — expiry ${m.expiry}</option>`).join('');
+renderStats();renderCheckin();renderDue()}
+$('memForm').onsubmit=e=>{e.preventDefault();
+members.push({id:Date.now(),name:$('mName').value.trim(),phone:$('mPhone').value.trim(),
+fee:+$('mFee').value||0,paid:+$('mPaid').value||0,expiry:addMonths(today(),$('mPlan').value)});
+save('members',members);e.target.reset();$('mFee').value=1000;$('mPaid').value=1000;renderMembers();toast('💪 Member added!')};
+function delMember(id){if(!confirm('Indha member delete pannava?'))return;members=members.filter(m=>m.id!=id);save('members',members);renderMembers();toast('Deleted')}
+
+/* ---------- check-in ---------- */
+$('chkDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function renderCheckin(){const saved=checkins[today()]||{};
+$('chkList').innerHTML=members.length?members.map(m=>`<label style="display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:#fff;padding:10px 4px;border-bottom:1px solid var(--line)">
+<input type="checkbox" class="chkBox" value="${m.id}" ${saved[m.id]?'checked':''} style="width:22px;height:22px;accent-color:var(--volt);flex:none">
+<b>${esc(m.name)}</b> ${expiryPill(m)}</label>`).join(''):'<p class="note">Members add pannunga first.</p>';
+updateChk()}
+function updateChk(){const on=document.querySelectorAll('.chkBox:checked').length;
+$('chkResult').textContent=on+' members vandhirukanga indhaiku';$('stCheckin').textContent=on}
+document.addEventListener('change',e=>{if(e.target.classList.contains('chkBox'))updateChk()});
+function saveCheckin(){const rec={};document.querySelectorAll('.chkBox').forEach(c=>rec[c.value]=c.checked);
+checkins[today()]=rec;save('checkins',checkins);toast('✅ Check-in saved — '+$('chkResult').textContent)}
+
+/* ---------- workout generator ---------- */
+const SPLITS={
+gym:{push:'Bench Press 4×8 • Incline DB Press 3×10 • Shoulder Press 3×10 • Lateral Raise 3×15 • Triceps Pushdown 3×12',
+pull:'Deadlift 4×6 • Lat Pulldown 4×10 • Barbell Row 3×10 • Face Pull 3×15 • Biceps Curl 3×12',
+legs:'Squat 4×8 • Leg Press 3×12 • Romanian Deadlift 3×10 • Leg Curl 3×12 • Calf Raise 4×15',
+upper:'Bench Press 4×8 • Barbell Row 4×10 • Shoulder Press 3×10 • Lat Pulldown 3×12 • Arms Superset 3×12',
+lower:'Squat 4×8 • Romanian Deadlift 3×10 • Walking Lunge 3×12 • Leg Curl 3×12 • Calf Raise 4×15',
+full:'Squat 3×8 • Bench Press 3×8 • Barbell Row 3×10 • Shoulder Press 3×10 • Plank 3×45s',
+arms:'Barbell Curl 4×10 • Triceps Pushdown 4×12 • Hammer Curl 3×12 • Overhead Extension 3×12 • Forearm Work 3×15',
+cardio:'Treadmill Incline Walk 25 min • Cycling 15 min • Core Circuit 3 rounds (Plank, Crunches, Leg Raise)'},
+home:{push:'DB Floor Press 4×12 • Pike Push-up 3×10 • DB Shoulder Press 3×12 • Lateral Raise 3×15 • Diamond Push-up 3×12',
+pull:'DB Bent Row 4×12 • DB Deadlift 4×10 • Reverse Fly 3×15 • DB Curl 3×12 • Hammer Curl 3×12',
+legs:'Goblet Squat 4×12 • DB Romanian Deadlift 3×12 • Bulgarian Split Squat 3×10 • Glute Bridge 3×15 • Calf Raise 4×15',
+upper:'DB Floor Press 4×12 • DB Row 4×12 • DB Shoulder Press 3×12 • Reverse Fly 3×15 • Arms 3×12',
+lower:'Goblet Squat 4×12 • DB RDL 3×12 • Lunge 3×12 • Glute Bridge 3×15 • Calf Raise 4×15',
+full:'Goblet Squat 3×12 • Push-up 3×15 • DB Row 3×12 • DB Shoulder Press 3×12 • Plank 3×45s',
+arms:'DB Curl 4×12 • Overhead Extension 4×12 • Hammer Curl 3×12 • Kickback 3×12',
+cardio:'Brisk Walk / Skipping 20 min • Mountain Climbers 4×40s • Core Circuit 3 rounds'},
+body:{push:'Push-up 4×15 • Pike Push-up 3×10 • Diamond Push-up 3×12 • Wall Handstand Hold 3×30s • Dips (chair) 3×12',
+pull:'Inverted Row (table) 4×12 • Superman Pull 3×15 • Towel Row 3×12 • Dead Hang 3×30s',
+legs:'Bodyweight Squat 4×20 • Bulgarian Split Squat 3×12 • Glute Bridge 3×20 • Wall Sit 3×45s • Calf Raise 4×20',
+upper:'Push-up 4×15 • Inverted Row 4×12 • Pike Push-up 3×10 • Superman 3×15 • Plank 3×45s',
+lower:'Squat 4×20 • Lunge 3×14 • Glute Bridge 3×20 • Wall Sit 3×45s • Calf Raise 4×20',
+full:'Squat 3×20 • Push-up 3×15 • Inverted Row 3×12 • Glute Bridge 3×20 • Plank 3×45s',
+arms:'Diamond Push-up 4×12 • Chair Dips 4×12 • Towel Curl Isometric 3×30s',
+cardio:'Skipping / Spot Jog 20 min • Burpees 4×12 • Core Circuit 3 rounds'}};
+const DAYPLANS={3:['full','cardio','full'],4:['upper','lower','push','pull'],5:['push','pull','legs','upper','arms'],6:['push','pull','legs','push','pull','legs']};
+const DAYNAMES={full:'Full Body',push:'Push — Chest/Shoulders/Triceps',pull:'Pull — Back/Biceps',legs:'Legs',upper:'Upper Body',lower:'Lower Body',arms:'Arms + Core',cardio:'Cardio + Core'};
+$('woForm').onsubmit=e=>{e.preventDefault();const goal=$('wGoal').value,level=$('wLevel').value,days=+$('wDays').value,eq=$('wEquip').value;
+const adj=level==='beginner'?'Beginner: sets 2-3, light weight, form first. Rest 90s.'
+:level==='advanced'?'Advanced: last set failure varaikum, rest 60s, progressive overload weekly.'
+:'Intermediate: last 2 reps kashtama irukanum, rest 60-90s.';
+const fin=goal==='fat'?'Finisher: 10 min incline walk / cycling ovvoru session apramum.'
+:goal==='muscle'?'Muscle tip: protein daily bodyweight × 1.6-2g, sleep 7-8 hrs.'
+:goal==='strength'?'Strength tip: main lift heavy 4-6 reps, full rest 2-3 min.'
+:'Fitness tip: consistency dhaan mukkiyam — week-ku '+days+' days miss pannadhinga.';
+$('woOut').innerHTML=DAYPLANS[days].map((d,i)=>`<div class="day"><b>Day ${i+1} — ${DAYNAMES[d]}</b><p>${SPLITS[eq][d]}</p></div>`).join('')
++`<p class="note mt">🎯 ${adj}<br>🔥 ${fin}<br>Warm-up 5 min + stretching kandippa. Pain vandha stop panni trainer/doctor-a paarunga — general guidance dhaan.</p>`;
+toast('🏋️ Plan ready!')};
+
+/* ---------- BMI / diet ---------- */
+$('bmiForm').onsubmit=e=>{e.preventDefault();
+const age=+$('bAge').value,h=+$('bHeight').value,w=+$('bWeight').value,g=$('bGender').value,act=+$('bAct').value,goal=+$('bGoal').value;
+const bmi=w/Math.pow(h/100,2);
+const cat=bmi<18.5?'Underweight':bmi<25?'Normal ✓':bmi<30?'Overweight':'Obese';
+const bmr=Math.round(10*w+6.25*h-5*age+(g==='m'?5:-161));
+const tdee=Math.round(bmr*act),target=tdee+goal;
+const protein=Math.round(w*1.8),water=(w*0.035).toFixed(1);
+$('bmiOut').innerHTML=`<div class="grid">
+<div class="card"><h3>BMI ${bmi.toFixed(1)}</h3><p>${cat} (healthy range 18.5–24.9)</p></div>
+<div class="card"><h3>${target} kcal/day</h3><p>Maintenance ${tdee} kcal • BMR ${bmr} kcal</p></div>
+<div class="card"><h3>Protein ${protein}g/day</h3><p>Egg, chicken, fish, paneer, soya, dal, milk — spread panni saapdunga</p></div>
+<div class="card"><h3>Water ${water} L/day</h3><p>Workout days-la konjam extra. Sugar drinks avoid pannunga</p></div></div>
+<p class="note mt">Sample day: Breakfast idli/dosa + egg • Lunch rice + dal + veg + curd • Snack banana + nuts • Dinner chapati + paneer/chicken + veg. Total ~${target} kcal aim pannunga.</p>`;
+toast('🥗 Calculation ready!')};
+
+/* ---------- fees due ---------- */
+function renderDue(){
+$('dueBody').innerHTML=members.length?members.map(m=>{const due=Math.max(0,m.fee-m.paid);
+const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: '+(due?'fee due '+inr(due)+'. ':'')+'Membership expiry '+m.expiry+'. Renew pannunga! — Tech Career Studio');
+return `<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="pill demo">Demo</span>':''}</td><td>${m.expiry}<br>${expiryPill(m)}</td>
+<td>${inr(m.fee)}</td><td>${inr(m.paid)}</td><td>${due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>'}</td>
+<td>${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')
+:'<tr><td colspan="6">Members illa</td></tr>'}
+$('payForm').onsubmit=e=>{e.preventDefault();const m=members.find(x=>x.id==$('payMember').value);if(!m)return;
+m.paid+=+$('payAmt').value;const r=+$('payRenew').value;
+if(r>0)m.expiry=addMonths(daysLeft(m.expiry)<0?today():m.expiry,r);
+save('members',members);e.target.reset();renderMembers();toast('💰 Payment recorded — '+m.name)};
+function renderStats(){$('stMembers').textContent=members.length;
+$('stActive').textContent=members.filter(m=>daysLeft(m.expiry)>=0).length;
+$('stDue').textContent=inr(members.reduce((a,m)=>a+Math.max(0,m.fee-m.paid),0))}
+
+/* ---------- auth ---------- */
+let authMode='signup';
+function openAuth(m){authMode=m;$('authModal').classList.add('on');$('authErr').textContent='';
+$('authTitle').textContent=m==='signup'?'🏋️ GymTrack Signup':'🔑 GymTrack Login';
+$('authBtn').textContent=m==='signup'?'Create Account':'Login';
+$('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.display=m==='signup'?'block':'none';
+$('authSwitch').innerHTML=m==='signup'?'Already account iruka? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
+:'Account illaya? <a href="#" onclick="openAuth(\'signup\');return false"><b>Signup pannu</b></a>'}
+function closeModal(id){$(id).classList.remove('on')}
+function guest(){save('session',{guest:1,name:'Guest'});renderAuth();toast('👋 Guest demo — ellame try pannalam!');document.getElementById('app').scrollIntoView({behavior:'smooth'})}
+$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
+let users=load('users',{});
+if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
+if(!name)return $('authErr').textContent='Name podunga';
+if(phone.length!==10)return $('authErr').textContent='Correct 10-digit Indian phone podunga';
+if(users[email])return $('authErr').textContent='Indha email already registered — login pannunga';
+users[email]={name,phone,pass:hash(pass)};save('users',users);save('session',{email,name});
+toast('🎉 Welcome '+name+'!')}
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email / password wrong da';
+save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
+closeModal('authModal');renderAuth()};
+function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
+function renderAuth(){const s=load('session',null);
+$('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
+:`<button class="btn sm ghost" onclick="openAuth('login')">Login</button> <button class="btn sm" onclick="openAuth('signup')">Signup</button>`}
+
+/* ---------- pricing + FamPay ---------- */
+const PLANS=[
+{name:'Trial',base:10,per:'1 day',feats:['Full app access 1 day','Members + check-in + expiry','Workout + BMI/diet tools','WhatsApp reminders']},
+{name:'Pilot',base:499,per:'month',feats:['Up to 100 members','Expiry + fee due alerts','Daily check-in','Workout plan generator']},
+{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 members','Ellame Pilot-la ulladhu','BMI + diet calculator','Priority support (WhatsApp)','Renewal reminder templates']},
+{name:'Pro',base:1499,per:'month',feats:['Unlimited members','Multi-branch ready','Ellame Popular-la ulladhu','Setup help from TCS team']}];
+$('plans').innerHTML=PLANS.map((p,i)=>`<div class="plan ${p.pop?'pop':''}">
+${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
+<div class="price">₹${p.base}<small>/${p.per}</small></div>
+<ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
+<button class="btn" onclick="checkout(${i})">${p.name==='Trial'?'₹10 Trial Start':'Choose '+p.name}</button></div>`).join('');
+
+let order=null;
+function checkout(i){const p=PLANS[i];const paise=p.base*100+(11+Math.floor(Math.random()*88));
+order={id:'GM'+Date.now().toString(36).toUpperCase(),item:p.name+' Plan',paise};
+const amt=(paise/100).toFixed(2);
+const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Tech Career Studio')+'&am='+amt+'&cu=INR&tn='+order.id;
+const s=load('session',null);
+$('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
+<p class="note">Exact amount <b>₹${amt}</b> (unique paise) FamPay Pay with UPInga. Order: <b>${order.id}</b></p>
+<img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(upi)}">
+<p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
+<a class="btn" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 UPI App-la Pay Pannu ₹${amt}</a>
+<form id="utrForm" style="display:grid;gap:12px">
+<div><label>Your Email (access code varum)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
+<div><label>12-Digit UTR (payment apram varum)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
+<p class="err" id="payErr"></p><button class="btn" type="submit">Paid ✓ Verify</button></form>
+<p class="note mt">Screenshot vachu unlock aagadhu — exact amount + exact UTR match aanadhum dhaan access. Adhu dhaan safe.</p>
+<button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button>`;
+$('payModal').classList.add('on');
+$('utrForm').onsubmit=e=>{e.preventDefault();submitPayment()}}
+function submitPayment(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='12-digit UTR correct-a podunga';return}
+const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.item,'AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
+const mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
+$('paySheet').innerHTML=`<div style="text-align:center"><div class="spin"></div>
+<h3>⏳ Wait few minutes, we are verifying your payment</h3>
+<p class="note mt">Order <b>${order.id}</b> • ₹${(order.paise/100).toFixed(2)}<br>
+Exact amount + UTR match aanadhum access code <b>${esc(email)}</b>-ku email aagum. Neenga wait panna vendam, automatic check nadakum.</p>
+<a class="btn mt" style="display:inline-block" href="${mail}">📧 Verification Email Anupu (1 tap)</a>
+<p class="note mt">Indha email dhaan verification start pannum — kandippa anupunga.</p>
+<button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button></div>`}
+
+renderAuth();renderMembers();
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+</script></body></html>

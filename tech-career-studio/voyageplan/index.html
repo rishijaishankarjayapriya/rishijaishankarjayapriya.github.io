@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoyagePlan — Trip Planner, Budget & Packing | Tech Career Studio</title>
+<meta name="description" content="VoyagePlan by Tech Career Studio: day-wise trip itinerary, budget estimator, cab/hotel enquiry, packing checklist and expense tracker in English.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:#fdf6e9;color:#173042;overflow-x:hidden}
+a{color:inherit}button,input,select,textarea{font:inherit}.wrap{max-width:1140px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(253,246,233,.94);backdrop-filter:blur(12px);border-bottom:2px dashed #e8d5ae}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 0}.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:19px;text-decoration:none}
+.mark{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#38b6d3,#147a9e);display:grid;place-items:center;font-size:23px;color:#fff;box-shadow:0 6px 16px rgba(20,122,158,.35)}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#b07d2b}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:14px}.nav nav a{text-decoration:none}.nav nav a:hover{color:#147a9e}
+.btn{border:0;background:linear-gradient(135deg,#ff9a3c,#f97316);color:#fff;font-weight:900;padding:12px 20px;border-radius:999px;cursor:pointer;box-shadow:0 8px 18px rgba(249,115,22,.3)}
+.btn.sky{background:linear-gradient(135deg,#38b6d3,#147a9e);box-shadow:0 8px 18px rgba(20,122,158,.3)}.btn.ghost{background:#fff;color:#147a9e;border:2px solid #bfe3ee;box-shadow:none}
+.hero{padding:58px 0 40px;background:radial-gradient(650px 320px at 90% -10%,#bfe9f5,transparent 60%),radial-gradient(520px 280px at 0 110%,#ffe3b3,transparent 60%)}
+.eyebrow{color:#147a9e;font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+h1,h2{font-family:"DM Serif Display",serif;font-weight:400;line-height:1.02;margin:10px 0}h1{font-size:clamp(44px,7vw,80px);max-width:800px}h2{font-size:clamp(34px,5vw,52px)}
+h1 em,h2 em{color:#f97316}.lead{font-size:18px;line-height:1.65;color:#40586a;max-width:700px}
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}.chip{background:#fff;border:2px solid #f0dfba;border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px;cursor:pointer}.chip:hover{border-color:#38b6d3}
+section{padding:50px 0}.secsub{color:#5b7183;line-height:1.65;max-width:720px}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+.card{background:#fff;border:2px solid #f0dfba;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(23,48,66,.07)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{font-size:13px;font-weight:800;color:#40586a;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #e5d9bd;border-radius:14px;background:#fffdf7;color:#173042;outline:none}input:focus,select:focus,textarea:focus{border-color:#38b6d3}
+.timeline{position:relative;margin-top:8px;padding-left:30px}.timeline:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;border-radius:3px;background:repeating-linear-gradient(#38b6d3 0 7px,transparent 7px 14px)}
+.day{position:relative;background:#fffdf7;border:2px solid #f0dfba;border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.day:before{content:"✈";position:absolute;left:-31px;top:14px;width:22px;height:22px;background:#ff9a3c;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.day h3{margin:0 0 6px;font-family:"DM Serif Display",serif;font-weight:400;font-size:24px}.day ul{margin:0;padding-left:18px;line-height:1.85;color:#40586a}
+.out{background:#173042;color:#eaf6fb;border-radius:18px;padding:18px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.big{font-family:"DM Serif Display",serif;font-size:44px;color:#ff9a3c}
+.check{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid #f0dfba;border-radius:14px;margin-bottom:9px;background:#fffdf7;font-weight:600}
+.check input{width:20px;height:20px;accent-color:#f97316}.check.done span{text-decoration:line-through;color:#93a5b1}
+.progress{height:12px;background:#f0dfba;border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#38b6d3,#f97316);width:0;transition:.3s}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px;border-bottom:2px dashed #f0dfba}th{color:#147a9e}.tablewrap{overflow-x:auto}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px;margin-top:24px}
+.plan{background:#fff;border:2px solid #f0dfba;border-radius:24px;padding:22px;position:relative}.plan.pop{border-color:#f97316;background:linear-gradient(180deg,#fff4e0,#fff);transform:translateY(-6px)}
+.plan h3{margin:0;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#5b7183}.plan .amt{font-family:"DM Serif Display",serif;font-size:48px;margin:6px 0}
+.plan ul{padding-left:18px;line-height:1.9;color:#40586a;font-size:14px}.popbadge{position:absolute;top:-13px;right:16px;background:#f97316;color:#fff;font-weight:900;font-size:11px;padding:6px 12px;border-radius:99px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;text-align:center;text-decoration:none}
+footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-height:1.7;font-size:14px}
+.dock{display:none}.modal{position:fixed;inset:0;background:rgba(23,48,66,.6);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
+.sheet{background:#fffdf7;border-radius:26px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.sheet h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:34px;margin:0 0 6px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:11px;border-radius:99px;border:2px solid #e5d9bd;background:#fff;font-weight:900;cursor:pointer}.tabs button.on{background:#147a9e;color:#fff;border-color:#147a9e}
+.qr{width:210px;height:210px;display:block;margin:14px auto;background:#fff;padding:8px;border:2px solid #f0dfba;border-radius:16px}
+.note{color:#5b7183;font-size:13px;line-height:1.6}.err{color:#dc2626}.ok{color:#15803d}
+@media(max-width:820px){.nav nav{display:none}.split,.form{grid-template-columns:1fr}.plan.pop{transform:none}
+.dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,247,.97);border-top:2px dashed #e8d5ae;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.dock a{text-align:center;text-decoration:none;font-size:11px;font-weight:800;color:#40586a}.dock b{display:block;font-size:19px}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#082f49"></head><body>
+<header><div class="wrap nav"><a class="logo" href="../"><span class="mark">✈</span><span>VoyagePlan<small>Tech Career Studio</small></span></a>
+<nav><a href="#planner">Trip Planner</a><a href="#budget">Budget</a><a href="#packing">Packing</a><a href="#expenses">Expenses</a><a href="#pricing">Pricing</a></nav>
+<button class="btn sky" id="authBtn" onclick="openAuth()">Login / Signup</button></div></header>
+
+<div class="hero"><div class="wrap"><div class="eyebrow">Tanglish Trip Planner • Family • Friends • Honeymoon</div>
+<h1>Plan your trip <em>without stress.</em></h1>
+<p class="lead">Destination, days, budget sollunga — VoyagePlan day-wise itinerary, budget estimate, packing checklist, expense tracker ellame ready pannidum. Itinerary template-based smart plan dhaan, live booking illa; cab/hotel enquiry WhatsApp-la anuppalam.</p>
+<div class="herocta"><a class="btn" href="#planner" style="text-decoration:none">🗺️ Plan your trip</a><button class="btn ghost" onclick="guestDemo()">Guest demo</button></div>
+<div class="chips" id="destChips"></div></div></div>
+
+<section id="planner"><div class="wrap"><div class="eyebrow">Trip planner</div><h2>Day-wise <em>itinerary</em></h2>
+<div class="split"><form class="card form" id="tripForm">
+<div class="full"><label>Destination</label><select id="tDest"></select></div>
+<div><label>Days</label><input id="tDays" type="number" min="1" max="14" value="3"></div>
+<div><label>Travellers</label><input id="tPeople" type="number" min="1" max="50" value="4"></div>
+<div><label>Trip type</label><select id="tType"><option>Family</option><option>Friends</option><option>Honeymoon</option><option>Solo</option><option>Devotional</option></select></div>
+<div><label>Style</label><select id="tStyle"><option>Budget</option><option selected>Comfort</option><option>Premium</option></select></div>
+<div><label>Start date</label><input id="tDate" type="date"></div>
+<div><label>From (city)</label><input id="tFrom" value="Salem"></div>
+<button class="btn full" type="submit">✨ Create itinerary</button>
+<p class="note full">Template-based smart itinerary (demo) — places/timings travel munnadi confirm pannikonga.</p></form>
+<div><div id="itinOut"><div class="card"><h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;margin-top:0">Your plan appears here 🧳</h3><p class="note">Left side form fill panni “Itinerary create” press pannunga. Ooty, Kodaikanal, Yercaud, Pondicherry, Madurai, Rameswaram, Munnar, Goa ready templates iruku.</p></div></div>
+<div class="row"><a class="btn sky" id="cabLink" target="_blank" href="https://wa.me/919047070597?text=Vanakkam%2C%20VoyagePlan-la%20trip%20plan%20pannen.%20Cab%20%2F%20hotel%20details%20venum.">🚖 Cab / hotel enquiry (WhatsApp)</a>
+<button class="btn ghost" onclick="downloadItin()">⬇ Itinerary download</button></div></div></div></div></section>
+
+<section id="budget" style="background:#fff8ea"><div class="wrap"><div class="eyebrow">Budget estimator</div><h2>How much <em>will it cost?</em></h2>
+<div class="split"><div class="card form">
+<div><label>Days</label><input id="bDays" type="number" value="3" min="1"></div>
+<div><label>Travellers</label><input id="bPeople" type="number" value="4" min="1"></div>
+<div><label>Hotel ₹ / room / night</label><input id="bHotel" type="number" value="2500"></div>
+<div><label>Rooms</label><input id="bRooms" type="number" value="2" min="1"></div>
+<div><label>Food ₹ / person / day</label><input id="bFood" type="number" value="700"></div>
+<div><label>Transport total ₹</label><input id="bTrans" type="number" value="9000"></div>
+<div><label>Activities total ₹</label><input id="bAct" type="number" value="4000"></div>
+<div style="align-self:end"><button class="btn" style="width:100%" onclick="calcBudget()">Calculate</button></div></div>
+<div class="out" id="budgetOut">Budget inga varum.</div></div></div></section>
+
+<section id="packing"><div class="wrap"><div class="eyebrow">Packing checklist</div><h2>Don't <em>forget</em></h2>
+<div class="split"><div class="card"><div class="progress"><i id="packBar"></i></div><p class="note" id="packMsg"></p><div id="packList"></div>
+<form class="row" id="packForm"><input id="packNew" placeholder="Add item… e.g. power bank" style="flex:2"><button class="btn sky" type="submit">Add</button></form></div>
+<div class="card"><h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;margin-top:0">💡 Travel tips</h3>
+<ul style="line-height:2;color:#40586a;padding-left:18px;margin:0"><li>Hill station na jacket + rain cover must.</li><li>ID proof original + phone-la photo rendu-me vechukonga.</li><li>Cash konjam, UPI konjam — rendu-me safe.</li><li>Hotel check-in time munnadiye confirm pannunga.</li><li>Return day buffer time vechukonga, rush vendaam.</li></ul></div></div></div></section>
+
+<section id="expenses" style="background:#fff8ea"><div class="wrap"><div class="eyebrow">Expense tracker</div><h2>Track trip <em>expenses</em></h2>
+<div class="split"><form class="card form" id="expForm">
+<div><label>Category</label><select id="xCat"><option>Food</option><option>Hotel</option><option>Transport</option><option>Shopping</option><option>Activities</option><option>Other</option></select></div>
+<div><label>Amount ₹</label><input id="xAmt" type="number" min="1" required placeholder="500"></div>
+<div class="full"><label>Note</label><input id="xNote" placeholder="e.g. Lunch at Ooty"></div>
+<button class="btn full" type="submit">Expense add</button></form>
+<div class="card"><div class="big" id="expTotal">₹0</div><p class="note">Total trip expense (indha device-la)</p>
+<div class="tablewrap"><table><thead><tr><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="expBody"></tbody></table></div></div></div></div></section>
+
+<section id="pricing"><div class="wrap"><div class="eyebrow">Pricing</div><h2>Travel plan-ku <em>correct</em> plan</h2>
+<p class="secsub">₹10 trial-la start pannunga. FamPay UPI payment exact amount + UTR match aanadhum dhaan access unlock — screenshot unlock kedayadhu.</p>
+<div class="plans" id="plans"></div></div></section>
+
+<footer><div class="wrap"><b style="color:#147a9e">VoyagePlan</b> — Tanglish trip planner.<br>
+Privacy: demo-la trips, checklist, expenses ellame indha device-laye save aagum. Itinerary template-based dhaan; live prices/booking confirm panna WhatsApp enquiry use pannunga.<br>
+<a href="../">← Tech Career Studio</a> • <a href="../#products">All products</a><br><br>© 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
+
+<nav class="dock"><a href="#planner"><b>🗺️</b>Plan</a><a href="#budget"><b>₹</b>Budget</a><a href="#packing"><b>🧳</b>Packing</a><a href="#pricing"><b>⭐</b>Pricing</a></nav>
+
+<div class="modal" id="authModal"><div class="sheet"><h3>Vanakkam traveller 👋</h3><p class="note">Email + password mattum, OTP illa. Account indha device-laye save aagum (demo).</p>
+<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
+<form id="authForm" class="form"><div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Ungal peyar"></div>
+<div id="phoneRow" style="display:none"><label>Indian mobile</label><input id="aPhone" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
+<div class="full"><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
+<div class="full"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="••••••••"></div>
+<button class="btn full" type="submit" id="authSubmit">Login</button></form>
+<p class="note" id="authMsg"></p><div class="row"><button class="btn ghost" onclick="guestDemo()">Guest demo</button><button class="btn sky" onclick="closeModal('authModal')">Close</button></div></div></div>
+
+<div class="modal" id="payModal"><div class="sheet"><h3 id="payTitle">Checkout</h3><p class="note" id="paySub"></p>
+<div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Exact amount-a FamPay Pay with UPInga. Paise unga order-ku mattum dhaan.</p>
+<img class="qr" id="payQr" alt="UPI QR code"><div class="row"><a class="btn" id="payLink" href="#" style="text-decoration:none">UPI app-la pay pannunga</a></div>
+<form id="utrForm" style="margin-top:16px"><label>Your email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
+<label style="margin-top:10px">12-digit UTR</label><input id="payUtr" required pattern="[0-9]{12}" inputmode="numeric" placeholder="123456789012">
+<button class="btn" style="width:100%;margin-top:14px" type="submit">Paid — verify</button></form><p class="note err" id="payErr"></p></div>
+<div id="payStep2" style="display:none;text-align:center;padding:16px 0"><div style="font-size:52px">⏳</div><h3>Wait few minutes</h3>
+<p class="note">We are verifying your payment. Exact amount + exact UTR match aanadhum access code email-ku varum.</p>
+<a class="btn" id="payMail" href="#" style="text-decoration:none;display:inline-block">Verification email anuppunga</a>
+<p class="note">Email app open aagum — apdiye Send press pannunga.</p></div>
+<div class="row"><button class="btn ghost" onclick="closeModal('payModal')">Close</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id),APP='voyageplan',UPI='9047070597@fam';
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const SPOTS={Ooty:['Botanical Garden + Ooty Lake boating','Doddabetta Peak sunrise','Tea factory + chocolate shopping','Pykara Lake & falls','Avalanche valley drive','Coonoor toy train + Sim’s Park','Rose Garden + local market'],
+Kodaikanal:['Kodai Lake cycling + Bryant Park','Coaker’s Walk + Pillar Rocks','Guna Caves + Pine Forest','Silver Cascade falls','Berijam Lake (permit check)','Dolphin’s Nose trek','Local chocolate & eucalyptus shopping'],
+Yercaud:['Yercaud Lake boating','Lady’s Seat sunset','Pagoda Point','Killiyur Falls','Botanical Garden','Coffee estate walk','Salem return shopping'],
+Pondicherry:['Promenade beach sunrise','French Quarter walk','Auroville visit','Paradise Beach boat','Café hopping + shopping','Arikamedu heritage','Serenity Beach sunset'],
+Madurai:['Meenakshi Temple darshan','Thirumalai Nayakkar Mahal','Gandhi Museum','Jigarthanda + local food','Alagar Kovil','Pazhamudircholai','Shopping near temple'],
+Rameswaram:['Ramanathaswamy Temple','Dhanushkodi drive','Pamban Bridge view','APJ Abdul Kalam memorial','Agnitheertham','Local seafood lunch','Sunset point'],
+Munnar:['Tea gardens + photo point','Mattupetty Dam boating','Echo Point','Eravikulam National Park','Top Station view','Spice garden','Local market shopping'],
+Goa:['Baga beach + water sports','Old Goa churches','Fort Aguada sunset','Dudhsagar plan (season check)','Panjim Latin Quarter','Anjuna flea market','Beach shack dinner']};
+Object.keys(SPOTS).forEach(d=>{$('tDest').innerHTML+='<option>'+d+'</option>';
+$('destChips').innerHTML+='<button class="chip" onclick="pickDest(\''+d+'\')">📍 '+d+'</button>';});
+function pickDest(d){$('tDest').value=d;location.hash='#planner';}
+let itinText='';
+$('tripForm').onsubmit=e=>{e.preventDefault();const dest=$('tDest').value,days=Math.min(14,Math.max(1,+$('tDays').value)),ppl=$('tPeople').value,type=$('tType').value,style=$('tStyle').value,from=$('tFrom').value||'Salem';
+const spots=SPOTS[dest];let html='<div class="timeline">';itinText='VoyagePlan Itinerary\n'+from+' → '+dest+' • '+days+' days • '+ppl+' travellers • '+type+' • '+style+'\n';
+for(let d=1;d<=days;d++){const s1=spots[(d-1)%spots.length],s2=spots[d%spots.length];
+const items=d===1?['Kaala '+from+'-la irundhu kelambunga, vazhila breakfast','Hotel check-in + konjam rest','Evening: '+s1]:d===days?['Morning: '+s1,'Shopping + packing','Return to '+from+', safe-a veedu serunga']:['Morning: '+s1,'Lunch + rest','Evening: '+s2,'Dinner + next day plan'];
+html+='<div class="day"><h3>Day '+d+' — '+dest+'</h3><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+itinText+='\nDay '+d+':\n'+items.map(i=>' - '+i).join('\n');}
+html+='</div><p class="note">Template-based smart itinerary (demo). '+type+' trip, '+style+' style-ku adjust panniruku.</p>';
+$('itinOut').innerHTML=html;
+$('bDays').value=days;$('bPeople').value=ppl;calcBudget();
+$('cabLink').href='https://wa.me/919047070597?text='+encodeURIComponent('Vanakkam, VoyagePlan-la '+from+' to '+dest+' '+days+' days ('+ppl+' per, '+type+', '+style+') plan pannen. Cab / hotel details venum.');
+localStorage.setItem('tm_trip',itinText);};
+function downloadItin(){const t=itinText||localStorage.getItem('tm_trip')||'Mudhal-la itinerary create pannunga da.';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t+'\n\n© 2026 Tech Career Studio. Product of Tech Career Studio.'],{type:'text/plain'}));a.download='voyageplan-itinerary.txt';a.click();}
+function calcBudget(){const d=+$('bDays').value||1,p=+$('bPeople').value||1,hotel=(+$('bHotel').value||0)*(+$('bRooms').value||1)*Math.max(1,d-1),
+food=(+$('bFood').value||0)*p*d,trans=+$('bTrans').value||0,act=+$('bAct').value||0,total=hotel+food+trans+act;
+$('budgetOut').innerHTML='Hotel: '+inr(hotel)+'\nFood: '+inr(food)+'\nTransport: '+inr(trans)+'\nActivities: '+inr(act)+'\n\nTotal estimate: <span class="big">'+inr(total)+'</span>\nPer person: '+inr(Math.round(total/p))+'\n(Estimate dhaan — season-la rates maarum)';}
+let pack=JSON.parse(localStorage.getItem('tm_pack')||'null')||['ID proof','Phone charger + power bank','Jacket / sweater','Medicines','Cash + UPI ready','Water bottle','Snacks','Camera / phone space'].map(t=>({t,done:false}));
+function renderPack(){localStorage.setItem('tm_pack',JSON.stringify(pack));
+$('packList').innerHTML=pack.map((x,i)=>'<label class="check'+(x.done?' done':'')+'"><input type="checkbox" '+(x.done?'checked':'')+' onchange="togglePack('+i+')"><span>'+esc(x.t)+'</span></label>').join('');
+const done=pack.filter(x=>x.done).length;$('packBar').style.width=(pack.length?done/pack.length*100:0)+'%';
+$('packMsg').textContent=done+' / '+pack.length+' packed'+(done===pack.length&&pack.length?' — ellame ready da 🎉':'');}
+function togglePack(i){pack[i].done=!pack[i].done;renderPack();}
+$('packForm').onsubmit=e=>{e.preventDefault();const v=$('packNew').value.trim();if(v){pack.push({t:v,done:false});$('packNew').value='';renderPack();}};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let expenses=JSON.parse(localStorage.getItem('tm_exp')||'[]');
+function renderExp(){localStorage.setItem('tm_exp',JSON.stringify(expenses));
+$('expBody').innerHTML=expenses.map((x,i)=>'<tr><td>'+esc(x.cat)+'</td><td>'+esc(x.note)+'</td><td>'+inr(x.amt)+'</td><td><button class="btn ghost" style="padding:4px 10px" onclick="delExp('+i+')">✕</button></td></tr>').join('')||'<tr><td colspan="4" class="note">Innum expense illa da</td></tr>';
+$('expTotal').textContent=inr(expenses.reduce((s,x)=>s+x.amt,0));}
+function delExp(i){expenses.splice(i,1);renderExp();}
+$('expForm').onsubmit=e=>{e.preventDefault();expenses.unshift({cat:$('xCat').value,amt:+$('xAmt').value,note:$('xNote').value});e.target.reset();renderExp();};
+const PLANS=[{name:'Trial',amt:10,per:'1 day',feats:['Ellaa tools-um try','Itinerary + budget','Packing checklist','Expense tracker']},
+{name:'Pilot',amt:299,per:'month',feats:['Unlimited itineraries','Budget estimator','Cab/hotel enquiry','Expense tracker']},
+{name:'Popular',amt:599,per:'month',pop:1,feats:['Ellame Pilot-la','Family trip sharing','Priority support','Custom destinations']},
+{name:'Pro',amt:999,per:'month',feats:['Ellame Popular-la','Travel-agent mode','Client trip plans','Custom branding']}];
+$('plans').innerHTML=PLANS.map((p,i)=>'<div class="plan'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="popbadge">POPULAR</span>':'')+'<h3>'+p.name+'</h3><div class="amt">₹'+p.amt.toLocaleString('en-IN')+'</div><div class="note">per '+p.per+'</div><ul>'+p.feats.map(f=>'<li>'+f+'</li>').join('')+'</ul><button class="btn" style="width:100%" onclick="checkout('+i+')">Choose '+p.name+'</button></div>').join('');
+let order=null;
+function checkout(i){const p=PLANS[i];const paise=p.amt*100+Math.floor(11+Math.random()*88);const amt=(paise/100).toFixed(2);
+order={id:'TM'+Date.now().toString(36).toUpperCase(),item:p.name+' plan',paise,amt};
+$('payTitle').textContent=p.name+' plan — VoyagePlan';$('paySub').textContent='Order '+order.id+' • FamPay UPI checkout';$('payAmt').textContent='₹'+amt;
+const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Tech Career Studio')+'&am='+amt+'&cu=INR&tn='+order.id;
+$('payLink').href=upi;$('payQr').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(upi);
+$('payStep1').style.display='block';$('payStep2').style.display='none';$('payErr').textContent='';
+const u=JSON.parse(localStorage.getItem('tm_user')||'null');if(u)$('payEmail').value=u.email;$('payModal').classList.add('open');}
+$('utrForm').onsubmit=e=>{e.preventDefault();const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR 12 digit dhaan da';return;}
+const body='PAYVERIFY\nAPP: '+APP+'\nORDER_ID: '+order.id+'\nITEM: '+order.item+'\nAMOUNT_PAISE: '+order.paise+'\nEMAIL: '+email+'\nUTR: '+utr;
+$('payMail').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
+$('payStep1').style.display='none';$('payStep2').style.display='block';};
+let authMode='login';
+function openAuth(){$('authModal').classList.add('open')}function closeModal(id){$(id).classList.remove('open')}
+function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
+$('nameRow').style.display=$('phoneRow').style.display=m==='signup'?'block':'none';$('authSubmit').textContent=m==='signup'?'Signup pannunga':'Login';}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'h'+h.toString(16)}
+$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=hash($('aPass').value);
+let users=JSON.parse(localStorage.getItem('tm_users')||'{}');
+if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="err">Email already iruku da, login pannunga.</span>';return;}
+users[email]={name:$('aName').value||'Traveller',phone:$('aPhone').value,pass};localStorage.setItem('tm_users',JSON.stringify(users));}
+else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password sari illa da.</span>';return;}
+localStorage.setItem('tm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Vanakkam '+users[email].name+' 👋');};
+function setAuthBtn(){const u=JSON.parse(localStorage.getItem('tm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Login / Signup';}
+function guestDemo(){closeModal('authModal');location.hash='#planner';}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+renderPack();renderExp();calcBudget();setAuthBtn();
+</script></body></html>

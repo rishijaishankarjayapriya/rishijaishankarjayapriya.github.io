@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>NeonSnake — Neon Snake Arena | Tech Career Studio</title>
+<meta name="description" content="NeonSnake: neon snake arena. Eat orbs, grow long, trap bot snakes, boost, unlock skins. English. Product of Tech Career Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070f;--panel:rgba(13,18,36,.92);--line:rgba(120,255,190,.18);--lime:#7CFF4F;--cyan:#22e6ff;--pink:#ff3df2;--gold:#ffd23f;--txt:#eef6ff;--mut:#93a7c4;--red:#ff4d6d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+body{min-height:100dvh;background:radial-gradient(900px 500px at 80% -10%,rgba(34,230,255,.16),transparent 60%),radial-gradient(800px 500px at 0% 110%,rgba(255,61,242,.14),transparent 60%),var(--bg)}
+a{color:var(--cyan)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:40;background:rgba(5,7,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:.5px}
+.logo .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 40deg,var(--lime),var(--cyan),var(--pink),var(--lime));box-shadow:0 0 18px rgba(124,255,79,.7);position:relative;flex:none}
+.logo .orb:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#06130a}
+.logo small{display:block;font-size:10px;color:var(--mut);letter-spacing:2px;font-weight:500}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.pill b{color:var(--gold);font-family:'JetBrains Mono',monospace}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;background:linear-gradient(135deg,var(--lime),#19d67c);color:#04140a;box-shadow:0 6px 22px rgba(124,255,79,.35);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.pink{background:linear-gradient(135deg,var(--pink),#8b5cff);color:#fff;box-shadow:0 6px 22px rgba(255,61,242,.35)}
+.btn.small{padding:8px 13px;font-size:13px;border-radius:10px}
+.stage{position:relative;margin:14px auto 0;max-width:1180px;padding:0 14px}
+.arena{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#070b18;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 80px rgba(34,230,255,.05)}
+canvas#game{display:block;width:100%;height:min(68dvh,640px);min-height:420px;touch-action:none}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:5}
+.hud .pill{background:rgba(5,10,20,.72);pointer-events:auto}
+.hud .pill b{color:var(--lime)}
+#feed{position:absolute;top:58px;right:10px;z-index:5;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:70%}
+.feeditem{background:rgba(5,10,20,.78);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;animation:fin .25s ease}
+@keyframes fin{from{opacity:0;transform:translateX(14px)}to{opacity:1}}
+#mini{position:absolute;right:10px;bottom:10px;width:110px;height:110px;border-radius:14px;border:1px solid var(--line);background:rgba(5,10,20,.72);z-index:5}
+.overlay{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(600px 340px at 50% 30%,rgba(124,255,79,.14),transparent 65%),rgba(4,6,13,.72);backdrop-filter:blur(3px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;max-width:560px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:92%;overflow:auto}
+.card h1{margin:0 0 4px;font-size:clamp(34px,7vw,54px);line-height:1;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h2{margin:0 0 8px;font-size:30px}
+.sub{color:var(--mut);margin:6px 0 16px;line-height:1.5}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);font-family:inherit;font-size:15px;outline:none}
+input:focus{border-color:var(--lime)}
+label{font-size:12px;color:var(--mut);display:block;text-align:left;margin:10px 0 5px;letter-spacing:.4px}
+.namein{max-width:320px;margin:0 auto 14px;text-align:center;font-weight:700}
+.daily{border:1px dashed rgba(255,210,63,.5);background:rgba(255,210,63,.07);border-radius:14px;padding:11px 14px;margin:14px 0;font-size:14px}
+.daily b{color:var(--gold)}
+.skins{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.skin{width:58px;text-align:center;font-size:10px;color:var(--mut);cursor:pointer}
+.skin .dot{width:44px;height:44px;margin:0 auto 4px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 14px rgba(255,255,255,.15)}
+.skin.sel .dot{border-color:#fff;transform:scale(1.1)}
+.skin.locked{opacity:.55}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:12px}
+.controls span{border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:rgba(255,255,255,.03)}
+#joy{position:absolute;left:16px;bottom:16px;width:118px;height:118px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);z-index:6;display:none;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9ffd0,var(--lime));transform:translate(-50%,-50%);box-shadow:0 0 18px rgba(124,255,79,.8)}
+#boostBtn{position:absolute;right:16px;bottom:136px;z-index:6;width:78px;height:78px;border-radius:50%;border:1px solid rgba(255,210,63,.6);background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold));color:#3a2a00;font-weight:700;font-size:13px;display:none;box-shadow:0 0 22px rgba(255,210,63,.55);touch-action:none;user-select:none}
+#boostBtn.on{transform:scale(.92)}
+@media(pointer:coarse){#joy{display:block}#boostBtn{display:block}#mini{bottom:16px;right:106px;width:84px;height:84px}}
+section{padding:34px 0 6px}
+h2.sec{font-size:clamp(24px,4vw,34px);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.plan.pop{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 18px 44px rgba(124,255,79,.16)}
+.tag{position:absolute;top:-11px;left:16px;background:var(--lime);color:#04140a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:1px}
+.plan h3{margin:4px 0 2px;font-size:18px}
+.price{font-size:30px;font-weight:700}.price small{font-size:13px;color:var(--mut);font-weight:500}
+.plan ul{margin:12px 0 16px;padding-left:18px;color:var(--mut);line-height:1.65;font-size:14px}
+.plan .btn{width:100%}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.feat b{display:block;margin-bottom:5px}
+.feat p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:13px;line-height:1.7}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,4,9,.78);backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.modal .card{text-align:left}
+.modal .card h2{text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:6px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-weight:700}
+.tabs button.on{background:var(--lime);color:#04140a}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+.ok{color:var(--lime);font-size:13px;min-height:18px;margin-top:8px}
+.qr{display:block;width:190px;height:190px;margin:12px auto;border-radius:14px;background:#fff;padding:8px}
+.amt{text-align:center;font-size:26px;font-weight:700}
+.amt small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.hidden{display:none!important}
+.bigscore{font-size:56px;font-weight:700;line-height:1;color:var(--lime);font-family:'JetBrains Mono',monospace}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}canvas#game{height:62dvh;min-height:380px}.logo{font-size:19px}.pill{font-size:12px;padding:6px 9px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#030712"></head>
+<body>
+<header><div class="wrap hbar">
+  <a href="../" style="text-decoration:none;color:inherit"><div class="logo"><span class="orb"></span><span>NeonSnake<small>NEON SNAKE ARENA</small></span></div></a>
+  <div class="sp"></div>
+  <span class="pill">🪙 <b id="coinsTop">0</b></span>
+  <span class="pill">🏆 Best <b id="bestTop">0</b></span>
+  <button class="btn ghost small" id="soundBtn" title="Sound">🔊</button>
+  <button class="btn ghost small" id="pauseBtn" title="Pause">⏸</button>
+  <button class="btn small" id="authBtn">Login</button>
+</div></header>
+
+<div class="stage"><div class="arena" id="arena">
+  <canvas id="game"></canvas>
+  <div class="hud">
+    <span class="pill">🐍 Length <b id="hudLen">0</b></span>
+    <span class="pill">⭐ Score <b id="hudScore">0</b></span>
+    <span class="pill">☠️ Kills <b id="hudKills">0</b></span>
+    <span class="pill" id="hudRank">Rank —</span>
+  </div>
+  <div id="feed"></div>
+  <canvas id="mini" width="220" height="220"></canvas>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <button id="boostBtn">⚡<br>BOOST</button>
+
+  <div class="overlay" id="startOv"><div class="card">
+    <h1>NeonSnake</h1>
+    <p class="sub">Neon arena-la periya snake aagu da! Orbs saapidu, grow aagu, bot snakes-a trap panni kill pannu. <b>Note:</b> opponents are computer bots — no fake multiplayer, honest game.</p>
+    <input class="namein" id="playerName" maxlength="14" placeholder="Un peru (your name)">
+    <div class="row"><button class="btn" id="playBtn" style="font-size:19px;padding:15px 42px">▶ PLAY</button>
+    <button class="btn pink" id="guestBtn">Guest Play</button></div>
+    <div class="daily" id="dailyBox"></div>
+    <div style="font-weight:700">🎨 Skin choose pannu <span style="color:var(--mut);font-weight:500;font-size:13px">(coins-la unlock)</span></div>
+    <div class="skins" id="skins"></div>
+    <div class="controls"><span>🖱 Mouse steer</span><span>⌨ Arrows / WASD</span><span>📱 Joystick / finger follow</span><span>⚡ Hold Space / Boost = speed, length cost</span></div>
+  </div></div>
+
+  <div class="overlay hidden" id="overOv"><div class="card">
+    <h2>💀 Game Over!</h2>
+    <div class="bigscore" id="finalScore">0</div>
+    <p class="sub" id="finalLine"></p>
+    <div class="row">
+      <button class="btn" id="againBtn" style="font-size:17px;padding:14px 34px">↻ Instant Restart</button>
+      <a class="btn pink" id="shareBtn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">💬 WhatsApp Score Share</a>
+    </div>
+    <div class="daily" id="overDaily"></div>
+    <button class="btn ghost small" id="menuBtn">Menu</button>
+  </div></div>
+
+  <div class="overlay hidden" id="pauseOv"><div class="card">
+    <h2>⏸ Paused</h2><p class="sub">Konjam rest edu da. Snake wait pannum.</p>
+    <div class="row"><button class="btn" id="resumeBtn">▶ Resume</button><button class="btn ghost" id="quitBtn">Quit to Menu</button></div>
+  </div></div>
+</div></div>
+
+<main class="wrap">
+<section>
+  <h2 class="sec">Epdi vilayadanum? 🐍</h2>
+  <p class="sub" style="max-width:720px">Simple dhaan — adhaan reach. Orbs saapta length perusaagum. Vera snake body-la modhina nee sethuruva; avanga un body-la modhina avanga sethu, orbs-a sitharuvanga — adha saapidu, king aagu!</p>
+  <div class="feat">
+    <div><b>⚡ Boost smart-a use pannu</b><p>Boost speed tharum, aana length koraiyum. Kill panna, escape panna mattum use pannu.</p></div>
+    <div><b>🎯 Daily Challenge</b><p>Daily target length reach panna bonus coins. Coins-la skins unlock pannalam.</p></div>
+    <div><b>📱 Ellam phone-layum</b><p>Low-end phone friendly canvas, portrait + landscape, touch joystick + finger follow.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2 class="sec">Premium Skins Pack 👑</h2>
+  <p class="sub">Game free dhaan. Premium skins + glow trails venumna plan choose pannu. Payment verify aanadhum dhaan unlock — fake unlock kedayadhu.</p>
+  <div class="grid" id="plans"></div>
+</section>
+
+<section id="privacy">
+  <h2 class="sec">Privacy</h2>
+  <p class="sub" style="max-width:760px">Account, score, coins, skins ellame indha device localStorage-la dhaan save aagum — server-ku pogadhu. Payment-ku nee kudukura email + UTR verification-kaga mattum use aagum. Data sell panna maatom. Contact: <a href="mailto:techcareerstudio.salem@gmail.com">techcareerstudio.salem@gmail.com</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a href="../">← Tech Career Studio</a> · NeonSnake — neon snake arena (computer bots, not online multiplayer)<br>
+  © 2026 Tech Career Studio. Product of Tech Career Studio.
+</div></footer>
+
+<div class="modal" id="authModal"><div class="card">
+  <h2 id="authTitle">Login</h2>
+  <div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabSignup">Sign Up</button></div>
+  <div id="signupFields" class="hidden">
+    <label>Peru (Name)</label><input id="auName" autocomplete="name" placeholder="Your name">
+    <label>Mobile (10-digit Indian)</label><input id="auPhone" inputmode="numeric" maxlength="10" placeholder="9876543210">
+  </div>
+  <label>Email</label><input id="auEmail" type="email" autocomplete="email" placeholder="you@gmail.com">
+  <label>Password</label><input id="auPass" type="password" autocomplete="current-password" placeholder="••••••••">
+  <div class="err" id="authErr"></div>
+  <button class="btn" id="authGo" style="width:100%">Login</button>
+  <p class="sub" style="font-size:12px;text-align:center">OTP illa. Account indha device-la mattum save aagum (local-only).</p>
+  <button class="btn ghost small" data-close style="width:100%">Close</button>
+</div></div>
+
+<div class="modal" id="payModal"><div class="card">
+  <h2 id="payTitle">Checkout</h2>
+  <div id="payStep1">
+    <div class="amt"><span id="payAmt">₹0</span><small>Exact amount pay pannu — paise-um correct-a irukanum</small></div>
+    <img class="qr" id="payQr" alt="UPI QR">
+    <div class="row"><a class="btn" id="payLink" href="#" style="text-decoration:none">📲 UPI App-la Pay Pannu</a></div>
+    <p class="sub" style="text-align:center;font-size:13px">UPI ID: <b>9047070597@fam</b> (FamPay)</p>
+    <label>Un Email</label><input id="payEmail" type="email" placeholder="you@gmail.com">
+    <label>12-digit UTR / Transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="123456789012">
+    <div class="err" id="payErr"></div>
+    <button class="btn" id="paySubmit" style="width:100%">✅ Paid, verify</button>
+  </div>
+  <div id="payStep2" class="hidden" style="text-align:center">
+    <div style="font-size:52px">⏳</div>
+    <h2>Verifying…</h2>
+    <p class="sub">Wait few minutes, we are verifying your payment. Exact amount + exact UTR match aanadhum dhaan premium unlock aagum. Screenshot-la unlock aagadhu.</p>
+    <a class="btn pink" id="payMail" href="#" style="text-decoration:none;display:inline-block">✉️ Order details anupu (PAYVERIFY)</a>
+    <p class="sub" style="font-size:12px">Indha button click panna order record engalukku varum, auto-verify start aagum.</p>
+  </div>
+  <button class="btn ghost small" data-close style="width:100%;margin-top:12px">Close</button>
+</div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("neonsnake_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("neonsnake_"+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+
+/* ---------- state ---------- */
+let coins=store.get("coins",0), best=store.get("best",0);
+let user=store.get("user",null);
+const SKINS=[
+ {id:"lime",name:"Neon Lime",c1:"#7CFF4F",c2:"#19d67c",cost:0},
+ {id:"cyan",name:"Cyber Cyan",c1:"#22e6ff",c2:"#2563eb",cost:50},
+ {id:"pink",name:"Laser Pink",c1:"#ff3df2",c2:"#8b5cff",cost:100},
+ {id:"gold",name:"Royal Gold",c1:"#ffd23f",c2:"#ff8a00",cost:200},
+ {id:"fire",name:"Fire Serpent",c1:"#ff7847",c2:"#e11d48",cost:350},
+ {id:"galaxy",name:"Galaxy 👑",c1:"#a78bfa",c2:"#22e6ff",cost:-1},
+ {id:"rainbow",name:"Rainbow 👑",c1:"#ff3df2",c2:"#7CFF4F",cost:-1}
+];
+let owned=store.get("skins",["lime"]), skinId=store.get("skin","lime");
+if(!owned.includes(skinId))skinId="lime";
+const skin=()=>SKINS.find(s=>s.id===skinId)||SKINS[0];
+
+/* daily challenge */
+const today=new Date().toISOString().slice(0,10);
+let seed=0;for(const ch of today)seed=(seed*31+ch.charCodeAt(0))>>>0;
+const dailyTarget=60+(seed%90), dailyReward=40+(seed%60);
+const dailyDone=()=>store.get("daily","")===today;
+function dailyHTML(){return dailyDone()?"🏆 <b>Daily Challenge mudinjiduchu!</b> Naalaikku pudhu target varum.":"🎯 <b>Daily Challenge:</b> Length <b>"+dailyTarget+"</b> reach pannu, <b>"+dailyReward+" coins</b> bonus!"}
+$("dailyBox").innerHTML=dailyHTML();
+
+function renderSkins(){
+ $("skins").innerHTML=SKINS.map(s=>{
+  const has=owned.includes(s.id);
+  const label=has?(s.id===skinId?"Selected":"Use"):s.cost<0?"👑 Premium":"🪙 "+s.cost;
+  return '<div class="skin '+(s.id===skinId?"sel":"")+(has?"":" locked")+'" data-skin="'+s.id+'"><div class="dot" style="background:radial-gradient(circle at 35% 30%,#fff8,'+s.c1+' 45%,'+s.c2+')"></div>'+esc(s.name)+"<br>"+label+"</div>";
+ }).join("");
+ document.querySelectorAll("[data-skin]").forEach(el=>el.onclick=()=>{
+  const s=SKINS.find(x=>x.id===el.dataset.skin);
+  if(owned.includes(s.id)){skinId=s.id;store.set("skin",skinId);beep(660,.06)}
+  else if(s.cost<0){document.getElementById("pricing").scrollIntoView({behavior:"smooth"})}
+  else if(coins>=s.cost){coins-=s.cost;owned.push(s.id);skinId=s.id;store.set("coins",coins);store.set("skins",owned);store.set("skin",skinId);beep(880,.12);feed("🎨 "+s.name+" unlock aayiduchu!")}
+  else{feed("🪙 Coins pathala da — innum "+(s.cost-coins)+" venum");beep(180,.15)}
+  syncTop();renderSkins();
+ });
+}
+function syncTop(){$("coinsTop").textContent=coins;$("bestTop").textContent=best;$("authBtn").textContent=user?("👤 "+user.name.split(" ")[0]):"Login"}
+renderSkins();syncTop();
+if(user)$("playerName").value=user.name;else $("playerName").value=store.get("pname","");
+
+/* ---------- sound ---------- */
+let AC=null,muted=store.get("muted",false);
+function beep(f,d,type){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.08));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.08))}catch(e){}}
+$("soundBtn").textContent=muted?"🔇":"🔊";
+$("soundBtn").onclick=()=>{muted=!muted;store.set("muted",muted);$("soundBtn").textContent=muted?"🔇":"🔊";if(!muted)beep(660,.07)};
+
+/* ---------- game ---------- */
+const cv=$("game"),ctx=cv.getContext("2d"),mini=$("mini"),mctx=mini.getContext("2d");
+const WORLD=2400, ORB_N=260, BOT_N=12;
+const BOT_NAMES=["ViperBot","KobraAI","NagaBot","PythonAI","MambaBot","RajaBot","SpeedyAI","GhostBot","TurboAI","SultanBot","EchoBot","BlazeAI"];
+const BOT_COLORS=[["#22e6ff","#2563eb"],["#ff3df2","#8b5cff"],["#ffd23f","#ff8a00"],["#ff7847","#e11d48"],["#a78bfa","#6d28d9"],["#34d399","#0d9488"],["#f472b6","#be185d"],["#facc15","#ca8a04"],["#60a5fa","#1d4ed8"],["#fb7185","#9f1239"],["#4ade80","#15803d"],["#e879f9","#a21caf"]];
+const ORB_COLORS=["#7CFF4F","#22e6ff","#ff3df2","#ffd23f","#ff7847","#a78bfa"];
+let W=0,H=0,DPR=1;
+function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,1.6);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+window.addEventListener("resize",resize);
+
+let playing=false,paused=false,player=null,bots=[],orbs=[],cam={x:WORLD/2,y:WORLD/2},kills=0,score=0,boost=false,keys={},mouse={x:null,y:null},joyVec=null,lastT=0,frame=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+function makeSnake(name,x,y,c1,c2,len,isBot){return{name,x,y,angle:rand(0,6.28),targetAngle:0,len:len||24,trail:[],c1,c2,isBot:!!isBot,dead:false,think:rand(0,.5),boostT:0,r:9}}
+function spawnOrbs(n,cx,cy){for(let i=0;i<n;i++){orbs.push({x:cx!==undefined?cx+rand(-90,90):rand(30,WORLD-30),y:cy!==undefined?cy+rand(-90,90):rand(30,WORLD-30),r:rand(3,6.5),c:ORB_COLORS[(Math.random()*ORB_COLORS.length)|0],v:Math.random()<.06?5:1})}}
+function startGame(){
+ const name=($("playerName").value||"Player").trim().slice(0,14)||"Player";
+ store.set("pname",name);
+ player=makeSnake(name,WORLD/2,WORLD/2,skin().c1,skin().c2,26,false);
+ player.targetAngle=player.angle;
+ bots=BOT_NAMES.map((n,i)=>{const b=makeSnake(n,rand(150,WORLD-150),rand(150,WORLD-150),BOT_COLORS[i][0],BOT_COLORS[i][1],rand(20,90),true);b.targetAngle=b.angle;return b});
+ orbs=[];spawnOrbs(ORB_N);
+ kills=0;score=0;playing=true;paused=false;cam={x:player.x,y:player.y};
+ $("startOv").classList.add("hidden");$("overOv").classList.add("hidden");$("pauseOv").classList.add("hidden");
+ $("feed").innerHTML="";feed("🐍 Arena open! Bot snakes "+BOT_N+" peru irukanga");beep(523,.1);setTimeout(()=>beep(784,.12),110);
+}
+function feed(msg){const d=document.createElement("div");d.className="feeditem";d.innerHTML=msg;$("feed").prepend(d);while($("feed").children.length>4)$("feed").lastChild.remove();setTimeout(()=>{if(d.parentNode)d.remove()},4200)}
+function angDiff(a,b){let d=a-b;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;return d}
+function moveSnake(s,dt,speed){
+ const turn=3.4*dt, d=angDiff(s.targetAngle,s.angle);
+ s.angle+=Math.max(-turn,Math.min(turn,d));
+ s.x+=Math.cos(s.angle)*speed*dt; s.y+=Math.sin(s.angle)*speed*dt;
+ if(s.x<24||s.x>WORLD-24||s.y<24||s.y>WORLD-24){s.x=Math.max(24,Math.min(WORLD-24,s.x));s.y=Math.max(24,Math.min(WORLD-24,s.y));s.targetAngle=Math.atan2(WORLD/2-s.y,WORLD/2-s.x)}
+ s.trail.unshift({x:s.x,y:s.y});
+ const maxPts=Math.floor(s.len*2.2);
+ while(s.trail.length>maxPts)s.trail.pop();
+ s.r=8+Math.min(10,s.len/28);
+}
+function bodyPoints(s){const pts=[],step=5;for(let i=14;i<s.trail.length;i+=step)pts.push(s.trail[i]);return pts}
+function hitsBody(s,other){const pts=bodyPoints(other);for(const p of pts){const dx=s.x-p.x,dy=s.y-p.y;if(dx*dx+dy*dy<(s.r+other.r-3)*(s.r+other.r-3))return true}return false}
+function killSnake(s,killer){
+ s.dead=true;
+ for(let i=0;i<s.trail.length;i+=7)orbs.push({x:s.trail[i].x+rand(-14,14),y:s.trail[i].y+rand(-14,14),r:rand(4,7),c:s.c1,v:2});
+ if(s.isBot){feed("☠️ <b>"+esc(s.name)+"</b> sethutan"+(killer?" — "+esc(killer.name)+" kill!":""));if(killer===player){kills++;coins+=5;store.set("coins",coins);syncTop();beep(980,.14,"triangle")}}
+ setTimeout(()=>{if(!playing)return;const i=bots.indexOf(s);if(i>=0){const nb=makeSnake(s.name,rand(150,WORLD-150),rand(150,WORLD-150),s.c1,s.c2,rand(20,50),true);nb.targetAngle=nb.angle;bots[i]=nb}},2600);
+}
+function gameOver(cause){
+ playing=false;beep(160,.4,"sawtooth");
+ const finalLen=Math.floor(player.len);
+ score=Math.max(score,finalLen*10+kills*150);
+ const earned=Math.floor(score/120)+kills*2;
+ coins+=earned;
+ let dailyMsg="";
+ if(finalLen>=dailyTarget&&!dailyDone()){store.set("daily",today);coins+=dailyReward;dailyMsg="🏆 Daily Challenge complete! +"+dailyReward+" coins bonus!"}
+ if(score>best){best=score;store.set("best",best)}
+ store.set("coins",coins);syncTop();renderSkins();
+ $("finalScore").textContent=score;
+ $("finalLine").innerHTML=esc(cause)+"<br>Length <b>"+finalLen+"</b> · Kills <b>"+kills+"</b> · Best <b>"+best+"</b> · +<b>"+earned+" coins</b> 🪙";
+ $("overDaily").innerHTML=dailyMsg||dailyHTML();
+ $("dailyBox").innerHTML=dailyHTML();
+ const text="🐍 NeonSnake-la naan "+score+" score, length "+finalLen+", "+kills+" kills! Enna beat panna mudiyuma da? Play: Tech Career Studio NeonSnake";
+ $("shareBtn").href="https://wa.me/?text="+encodeURIComponent(text);
+ $("overOv").classList.remove("hidden");
+}
+function update(dt){
+ if(!playing||paused)return;
+ frame++;
+ /* steering */
+ if(joyVec)player.targetAngle=Math.atan2(joyVec.y,joyVec.x);
+ else if(keys.left)player.targetAngle=Math.PI;
+ else if(keys.right)player.targetAngle=0;
+ else if(keys.up)player.targetAngle=-Math.PI/2;
+ else if(keys.down)player.targetAngle=Math.PI/2;
+ else if(mouse.x!==null){const r=cv.getBoundingClientRect();player.targetAngle=Math.atan2(mouse.y-r.height/2,mouse.x-r.width/2)}
+ const boosting=boost&&player.len>18;
+ if(boosting){player.len=Math.max(16,player.len-dt*7);if(frame%5===0)orbs.push({x:player.x-Math.cos(player.angle)*30,y:player.y-Math.sin(player.angle)*30,r:3.5,c:skin().c1,v:1})}
+ moveSnake(player,dt,boosting?330:185);
+ /* computer bots */
+ for(const b of bots){if(b.dead)continue;
+  b.think-=dt;
+  if(b.think<=0){b.think=rand(.25,.7);
+   let bestOrb=null,bd=1e12;
+   for(const o of orbs){const dx=o.x-b.x,dy=o.y-b.y,d=dx*dx+dy*dy;if(d<bd){bd=d;bestOrb=o}}
+   if(bestOrb&&bd<520*520)b.targetAngle=Math.atan2(bestOrb.y-b.y,bestOrb.x-b.x);
+   else b.targetAngle+=rand(-1.1,1.1);
+   /* avoid player body a bit */
+   if(hitsBody({x:b.x+Math.cos(b.angle)*70,y:b.y+Math.sin(b.angle)*70,r:b.r},player))b.targetAngle+=2.2;
+   b.boostT=Math.random()<.16?rand(.5,1.2):0;
+  }
+  if(b.boostT>0){b.boostT-=dt;b.len=Math.max(16,b.len-dt*6)}
+  moveSnake(b,dt,b.boostT>0?300:172);
+ }
+ /* eating */
+ const eaters=[player,...bots.filter(b=>!b.dead)];
+ for(let i=orbs.length-1;i>=0;i--){const o=orbs[i];
+  for(const s of eaters){const dx=o.x-s.x,dy=o.y-s.y;
+   if(dx*dx+dy*dy<(s.r+o.r+4)*(s.r+o.r+4)){s.len+=o.v*1.15;if(s===player){score+=o.v*10;if(frame%3===0)beep(720+Math.random()*240,.05)}orbs.splice(i,1);break}
+  }
+ }
+ while(orbs.length<ORB_N)spawnOrbs(1);
+ /* collisions */
+ for(const b of bots){if(b.dead)continue;
+  if(hitsBody(player,b)){gameOver("💥 "+esc(b.name)+" body-la modhitta da!");return}
+  if(hitsBody(b,player))killSnake(b,player);
+ }
+ for(const a of bots){if(a.dead)continue;for(const b of bots){if(a!==b&&!b.dead&&hitsBody(a,b)){killSnake(a,b);break}}}
+ cam.x+=(player.x-cam.x)*Math.min(1,dt*5);cam.y+=(player.y-cam.y)*Math.min(1,dt*5);
+ const rank=1+bots.filter(b=>!b.dead&&b.len>player.len).length;
+ $("hudLen").textContent=Math.floor(player.len);
+ $("hudScore").textContent=Math.max(score,Math.floor(player.len)*10+kills*150);
+ $("hudKills").textContent=kills;
+ $("hudRank").innerHTML="Rank <b>#"+rank+"</b> / "+(BOT_N+1);
+}
+function drawSnake(s,ox,oy){
+ if(s.dead||s.trail.length<2)return;
+ const pts=[];for(let i=0;i<s.trail.length;i+=3)pts.push(s.trail[i]);
+ ctx.lineCap="round";ctx.lineJoin="round";
+ for(let pass=0;pass<2;pass++){
+  for(let i=pts.length-1;i>0;i--){
+   const t=i/pts.length, w=s.r*2*(1-t*.55)*(pass?0.62:1.25);
+   ctx.strokeStyle=pass?s.c1:s.c2;ctx.globalAlpha=pass?.95:.28;ctx.lineWidth=w;
+   ctx.beginPath();ctx.moveTo(pts[i].x-ox,pts[i].y-oy);ctx.lineTo(pts[i-1].x-ox,pts[i-1].y-oy);ctx.stroke();
+  }
+ }
+ ctx.globalAlpha=1;
+ const hx=s.x-ox,hy=s.y-oy;
+ ctx.fillStyle=s.c1;ctx.shadowColor=s.c1;ctx.shadowBlur=18;
+ ctx.beginPath();ctx.arc(hx,hy,s.r,0,6.29);ctx.fill();ctx.shadowBlur=0;
+ const ex=Math.cos(s.angle),ey=Math.sin(s.angle),px=-ey,py=ex;
+ for(const side of[-1,1]){
+  const exx=hx+ex*s.r*.45+px*side*s.r*.45,eyy=hy+ey*s.r*.45+py*side*s.r*.45;
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(exx,eyy,s.r*.34,0,6.29);ctx.fill();
+  ctx.fillStyle="#0a0f1e";ctx.beginPath();ctx.arc(exx+ex*2,eyy+ey*2,s.r*.17,0,6.29);ctx.fill();
+ }
+ ctx.fillStyle="rgba(255,255,255,.92)";ctx.font="600 12px 'Space Grotesk'";ctx.textAlign="center";
+ ctx.fillText(s.name+(s.isBot?" ·BOT":""),hx,hy-s.r-9);
+}
+function draw(){
+ ctx.fillStyle="#070b18";ctx.fillRect(0,0,W,H);
+ const ox=cam.x-W/2,oy=cam.y-H/2;
+ ctx.strokeStyle="rgba(90,160,255,.09)";ctx.lineWidth=1;
+ const gs=64,sx=-(ox%gs),sy=-(oy%gs);
+ ctx.beginPath();for(let x=sx;x<W;x+=gs){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=sy;y<H;y+=gs){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+ ctx.strokeStyle="rgba(255,77,109,.75)";ctx.lineWidth=4;ctx.strokeRect(-ox,-oy,WORLD,WORLD);
+ for(const o of orbs){const x=o.x-ox,y=o.y-oy;if(x<-20||y<-20||x>W+20||y>H+20)continue;
+  ctx.fillStyle=o.c;ctx.shadowColor=o.c;ctx.shadowBlur=10;
+  ctx.beginPath();ctx.arc(x,y,o.r*(1+Math.sin(frame/9+o.x)*.12),0,6.29);ctx.fill()}
+ ctx.shadowBlur=0;
+ const all=[...bots].sort((a,b)=>a.len-b.len);
+ for(const b of all)drawSnake(b,ox,oy);
+ if(player)drawSnake(player,ox,oy);
+ /* minimap */
+ mctx.clearRect(0,0,220,220);mctx.fillStyle="rgba(10,16,32,.9)";mctx.fillRect(0,0,220,220);
+ const sc=220/WORLD;
+ for(const b of bots){if(b.dead)continue;mctx.fillStyle=b.c1;mctx.beginPath();mctx.arc(b.x*sc,b.y*sc,4,0,6.29);mctx.fill()}
+ if(player){mctx.fillStyle="#fff";mctx.strokeStyle=skin().c1;mctx.lineWidth=3;mctx.beginPath();mctx.arc(player.x*sc,player.y*sc,6,0,6.29);mctx.fill();mctx.stroke()}
+}
+function loop(t){const dt=Math.min(.033,(t-lastT)/1000||.016);lastT=t;update(dt);if(W)draw();requestAnimationFrame(loop)}
+resize();cam={x:WORLD/2,y:WORLD/2};
+player=makeSnake("You",WORLD/2,WORLD/2,skin().c1,skin().c2,60,false);
+bots=BOT_NAMES.map((n,i)=>makeSnake(n,rand(200,WORLD-200),rand(200,WORLD-200),BOT_COLORS[i][0],BOT_COLORS[i][1],rand(30,80),true));
+spawnOrbs(ORB_N);
+setInterval(()=>{if(!playing){for(const b of bots){b.targetAngle+=rand(-.4,.4);moveSnake(b,.05,150)}moveSnake(player,.05,120);player.targetAngle+=.012}},50);
+requestAnimationFrame(loop);
+
+/* controls */
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+window.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if(k==="arrowleft"||k==="a")keys.left=true;if(k==="arrowright"||k==="d")keys.right=true;
+ if(k==="arrowup"||k==="w")keys.up=true;if(k==="arrowdown"||k==="s")keys.down=true;
+ if(k===" "){boost=true;e.preventDefault()}
+ if(k==="p"||k==="escape")togglePause();
+});
+window.addEventListener("keyup",e=>{const k=e.key.toLowerCase();
+ if(k==="arrowleft"||k==="a")keys.left=false;if(k==="arrowright"||k==="d")keys.right=false;
+ if(k==="arrowup"||k==="w")keys.up=false;if(k==="arrowdown"||k==="s")keys.down=false;
+ if(k===" ")boost=false;
+});
+const joy=$("joy"),knob=$("joyKnob");let joyId=null;
+joy.addEventListener("pointerdown",e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e)});
+joy.addEventListener("pointermove",e=>{if(e.pointerId===joyId)joyMove(e)});
+function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy),max=42;if(m>max){dx=dx/m*max;dy=dy/m*max}knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";if(m>9)joyVec={x:dx,y:dy}}
+function joyEnd(){joyId=null;joyVec=null;knob.style.transform="translate(-50%,-50%)"}
+joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
+const bb=$("boostBtn");
+bb.addEventListener("pointerdown",e=>{e.preventDefault();boost=true;bb.classList.add("on")});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>bb.addEventListener(ev,()=>{boost=false;bb.classList.remove("on")}));
+function togglePause(){if(!playing)return;paused=!paused;$("pauseOv").classList.toggle("hidden",!paused);$("pauseBtn").textContent=paused?"▶":"⏸"}
+$("pauseBtn").onclick=togglePause;$("resumeBtn").onclick=togglePause;
+$("quitBtn").onclick=()=>{playing=false;paused=false;$("pauseOv").classList.add("hidden");$("startOv").classList.remove("hidden")};
+$("playBtn").onclick=startGame;$("guestBtn").onclick=startGame;$("againBtn").onclick=startGame;
+$("menuBtn").onclick=()=>{$("overOv").classList.add("hidden");$("startOv").classList.remove("hidden");renderSkins()};
+
+/* ---------- auth ---------- */
+let authMode="login";
+function openModal(id){$(id).classList.add("open")}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals()}));
+function setAuthMode(m){authMode=m;$("tabLogin").classList.toggle("on",m==="login");$("tabSignup").classList.toggle("on",m==="signup");$("signupFields").classList.toggle("hidden",m==="login");$("authTitle").textContent=m==="login"?"Login":"Sign Up";$("authGo").textContent=m==="login"?"Login":"Account Create Pannu";$("authErr").textContent=""}
+$("tabLogin").onclick=()=>setAuthMode("login");$("tabSignup").onclick=()=>setAuthMode("signup");
+$("authBtn").onclick=()=>{if(user){if(confirm(user.name+" — logout pannava?")){user=null;store.set("user",null);syncTop()}}else openModal("authModal")};
+$("authGo").onclick=()=>{
+ const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+ const users=store.get("users",{});
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $("authErr").textContent="Correct email podu da";
+ if(pass.length<6)return $("authErr").textContent="Password min 6 characters";
+ if(authMode==="signup"){
+  const name=$("auName").value.trim(),phone=$("auPhone").value.trim();
+  if(name.length<2)return $("authErr").textContent="Peru podu da";
+  if(!/^[6-9]\d{9}$/.test(phone))return $("authErr").textContent="10-digit Indian mobile podu";
+  if(users[email])return $("authErr").textContent="Indha email already iruku — Login";
+  users[email]={name,phone,pass:hash(pass)};store.set("users",users);
+  user={name,email};store.set("user",user);$("playerName").value=name;
+ }else{
+  const u=users[email];
+  if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email / password wrong da";
+  user={name:u.name,email};store.set("user",user);$("playerName").value=u.name;
+ }
+ syncTop();closeModals();beep(880,.12);feed("👋 Welcome "+esc(user.name)+"!");
+};
+
+/* ---------- pricing + FamPay ---------- */
+const PLANS=[
+ {id:"trial",name:"Trial",base:10,per:"/ 1 day",feats:["Premium skins 1 day try","Glow trail","Daily challenge bonus x2"]},
+ {id:"pilot",name:"Pilot",base:49,per:"/ month",feats:["Galaxy skin unlock","Glow trail","Ad-free arena"]},
+ {id:"popular",name:"Popular",base:99,per:"/ month",pop:true,feats:["Galaxy + Rainbow skins","Premium glow trails","Name badge 👑","Daily bonus x2"]},
+ {id:"pro",name:"Pro",base:199,per:"/ 3 months",feats:["Ellam premium skins","Ellam trails + badge","Tournament entry priority","Best value"]}
+];
+$("plans").innerHTML=PLANS.map(p=>'<div class="plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="tag">POPULAR</span>':"")+"<h3>"+p.name+'</h3><div class="price">₹'+p.base+"<small>.xx "+p.per+"</small></div><ul>"+p.feats.map(f=>"<li>"+f+"</li>").join("")+'</ul><button class="btn'+(p.pop?"":" ghost")+'" data-plan="'+p.id+'">Choose '+p.name+"</button></div>").join("");
+let curOrder=null;
+document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{
+ const p=PLANS.find(x=>x.id===b.dataset.plan);
+ const paise=p.base*100+(11+Math.floor(Math.random()*88));
+ curOrder={plan:p,paise,amount:(paise/100).toFixed(2),id:"SM"+Date.now().toString(36).toUpperCase()};
+ $("payTitle").textContent=p.name+" — Premium Skins Pack";
+ $("payAmt").textContent="₹"+curOrder.amount;
+ const upi="upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am="+curOrder.amount+"&cu=INR&tn="+curOrder.id;
+ $("payLink").href=upi;
+ $("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data="+encodeURIComponent(upi);
+ $("payEmail").value=user?user.email:"";$("payUtr").value="";$("payErr").textContent="";
+ $("payStep1").classList.remove("hidden");$("payStep2").classList.add("hidden");
+ openModal("payModal");
+});
+$("paySubmit").onclick=()=>{
+ const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $("payErr").textContent="Correct email podu da";
+ if(!/^\d{12}$/.test(utr))return $("payErr").textContent="12-digit UTR podu da";
+ const body=["PAYVERIFY","APP: neonsnake","ORDER_ID: "+curOrder.id,"ITEM: "+curOrder.plan.name+" Premium Skins Pack","AMOUNT_PAISE: "+curOrder.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+ $("payMail").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+curOrder.id)+"&body="+encodeURIComponent(body);
+ $("payStep1").classList.add("hidden");$("payStep2").classList.remove("hidden");
+ beep(660,.12);
+};
+</script>
+</body>
+</html>

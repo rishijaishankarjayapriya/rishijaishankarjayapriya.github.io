@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TowerStack — Tower Stacking Game | Tech Career Studio</title>
+<meta name="description" content="TowerStack: one-tap tower stacking game. Tap, stack, perfect-drop combo, daily challenge, skins. Product of Tech Career Studio, Salem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2b1035;--paper:#fff7ed;--pink:#ff4d7e;--orange:#ff8a3d;--gold:#ffc53d;--violet:#7c3aed;--card:rgba(255,255,255,.86);--line:rgba(43,16,53,.12)}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#2b1055 0%,#7597de 0,#ff7e5f 34%,#feb47b 62%,#fff1d6 100%);min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(43,16,53,.55);color:#fff}
+.hbar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black",sans-serif;font-size:22px;letter-spacing:.5px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(180deg,#ffd166,#ff4d7e);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:10px;font-weight:800;letter-spacing:2px;opacity:.85}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a,nav button{color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);cursor:pointer;font-family:inherit}
+nav .cta{background:linear-gradient(90deg,var(--pink),var(--orange));border:none}
+.hero{text-align:center;color:#fff;padding:34px 10px 8px;text-shadow:0 3px 24px rgba(43,16,53,.45)}
+.hero h1{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,8vw,78px);line-height:.95;text-transform:uppercase}
+.hero h1 span{background:linear-gradient(90deg,#ffe29a,#ff8a3d,#ff4d7e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero p{font-weight:700;font-size:clamp(15px,2.6vw,19px);margin-top:10px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.badges span{background:rgba(43,16,53,.45);border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.layout{display:grid;grid-template-columns:250px minmax(300px,460px) 250px;gap:18px;justify-content:center;align-items:start;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(43,16,53,.28);backdrop-filter:blur(10px)}
+.panel h3{font-family:"Archivo Black",sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+.stat{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-weight:800}
+.stat b{font-size:22px}
+.stat:last-child{border-bottom:none}
+.game-card{background:rgba(43,16,53,.35);border:1px solid rgba(255,255,255,.4);border-radius:30px;padding:12px;box-shadow:0 34px 90px rgba(43,16,53,.5)}
+.hud{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:4px 8px 10px;font-weight:900}
+.hud .score{font-family:"Archivo Black",sans-serif;font-size:40px;line-height:1}
+.hud small{display:block;font-size:10px;letter-spacing:2px;opacity:.85}
+.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
+canvas{display:block;width:100%;height:auto;border-radius:22px;touch-action:manipulation;cursor:pointer;background:#ffb37b}
+.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-top:12px}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:16px;padding:15px 18px;font-size:16px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-drop{background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font-family:"Archivo Black",sans-serif;letter-spacing:1px;box-shadow:0 14px 34px rgba(255,77,126,.45)}
+.btn-ghost{background:rgba(255,255,255,.9);color:var(--ink)}
+.hint{text-align:center;color:#fff;font-weight:700;font-size:13px;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.progress{height:12px;background:rgba(43,16,53,.12);border-radius:999px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:999px;transition:width .4s}
+.skin{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px;margin-bottom:9px;cursor:pointer;font-family:inherit;font-weight:800}
+.skin.active{border-color:var(--pink);box-shadow:0 8px 22px rgba(255,77,126,.25)}
+.sw{width:38px;height:38px;border-radius:12px;flex:none}
+.skin small{display:block;color:#7a5c86;font-weight:700}
+.skin .price{margin-left:auto;font-size:13px}
+.how li{margin:0 0 9px 18px;font-weight:600;line-height:1.45}
+section.block{margin-top:34px}
+.sec-head{text-align:center;color:#fff;text-shadow:0 3px 20px rgba(43,16,53,.5)}
+.sec-head h2{font-family:"Archivo Black",sans-serif;font-size:clamp(28px,5vw,44px);text-transform:uppercase}
+.sec-head p{font-weight:700;margin-top:6px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(43,16,53,.25);display:flex;flex-direction:column}
+.plan.pop{border-color:var(--pink);transform:translateY(-8px);background:#fff}
+.plan .tag{align-self:flex-start;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font-size:11px;font-weight:900;letter-spacing:1.5px;padding:5px 10px;border-radius:999px}
+.plan h3{font-family:"Archivo Black",sans-serif;margin:10px 0 4px}
+.plan .amt{font-size:34px;font-weight:900}
+.plan .amt small{font-size:13px;color:#7a5c86}
+.plan ul{list-style:none;margin:14px 0 18px;flex:1}
+.plan li{padding:6px 0 6px 24px;position:relative;font-weight:600}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--pink);font-weight:900}
+.plan button{width:100%}
+.note{text-align:center;font-weight:700;color:#5b3a6e;margin-top:14px;font-size:13px}
+footer{margin-top:40px;background:rgba(43,16,53,.85);color:#ffe9d6;border-radius:26px;padding:26px;text-align:center}
+footer a{font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(27,8,38,.72);backdrop-filter:blur(6px);z-index:80;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:28px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.sheet h2{font-family:"Archivo Black",sans-serif;font-size:24px;margin-bottom:6px}
+.sheet p.sub{color:#7a5c86;font-weight:600;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.tabs button{padding:12px;border-radius:14px;border:2px solid var(--line);background:#fff;font-family:inherit;font-weight:900;cursor:pointer}
+.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+label{display:block;font-weight:800;font-size:13px;margin:12px 0 6px}
+input{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:16px;font-weight:600}
+input:focus{outline:none;border-color:var(--pink)}
+.full{width:100%;margin-top:16px}
+.err{color:#c81e4e;font-weight:800;font-size:13px;min-height:18px;margin-top:8px}
+.close-x{float:right;border:none;background:#f6e8ff;width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;font-weight:900}
+.qr{display:block;margin:14px auto;width:220px;max-width:70vw;border-radius:18px;border:1px solid var(--line)}
+.pay-amt{text-align:center;font-family:"Archivo Black",sans-serif;font-size:32px}
+.center{text-align:center}
+.spinner{width:54px;height:54px;border-radius:50%;border:6px solid #ffe1ec;border-top-color:var(--pink);margin:18px auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--ink);color:#fff;font-weight:800;padding:14px 20px;border-radius:999px;z-index:100;transition:transform .35s;box-shadow:0 20px 50px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.big-final{font-family:"Archivo Black",sans-serif;font-size:64px;text-align:center;line-height:1}
+@media(max-width:980px){.layout{grid-template-columns:minmax(300px,460px)}.panel{order:2}.plans{grid-template-columns:1fr 1fr}.plan.pop{transform:none}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}.controls{grid-template-columns:1fr auto}.btn-ghost.fs{display:none}nav a.hide-m{display:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1e1b4b"></head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="logo" href="#"><span class="logo-mark">🧱</span><span>TOWERSTACK<small>TOWER STACKING</small></span></a>
+    <nav>
+      <a href="../">← Tech Career Studio</a>
+      <a class="hide-m" href="#plans">Premium</a>
+      <button id="authBtn" onclick="openAuth()">Login / Signup</button>
+      <button class="cta" onclick="startGame()">▶ Play</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Tap. Stack.<br><span>Touch the sky.</span></h1>
+    <p>Ore tap dhaan da — block-a correct-a drop pannu, tower-a vaanathukku kondu po! 🏗️</p>
+    <div class="badges"><span>⚡ 30-second rounds</span><span>🎯 Perfect-drop combo</span><span>📱 Low-end phone friendly</span><span>🏆 Daily challenge</span></div>
+  </div>
+
+  <div class="layout">
+    <aside class="panel">
+      <h3>📊 Un Score</h3>
+      <div class="stat"><span>Score</span><b id="sideScore">0</b></div>
+      <div class="stat"><span>Best 🏆</span><b id="sideBest">0</b></div>
+      <div class="stat"><span>Coins 🪙</span><b id="sideCoins">0</b></div>
+      <div class="stat"><span>Combo 🔥</span><b id="sideCombo">x0</b></div>
+      <h3 style="margin-top:20px">🎯 Daily Challenge</h3>
+      <p style="font-weight:700">Innaikku target: <b id="dailyTarget">20</b> floors</p>
+      <div class="progress"><i id="dailyBar"></i></div>
+      <p id="dailyText" style="font-weight:700;font-size:13px;color:#7a5c86">Best today: 0</p>
+      <h3 style="margin-top:20px">🎮 Eppadi vilayaduradhu?</h3>
+      <ul class="how">
+        <li>Block move aagum — <b>tap / click / space</b> panna drop aagum.</li>
+        <li>Overhang cut aayidum. Tower chinna aagite pogum!</li>
+        <li><b>Perfect drop</b> panna combo + block konjam perusaagum.</li>
+        <li>Speed increase aagum. Evlo height pooga mudiyum?</li>
+      </ul>
+    </aside>
+
+    <main class="game-card" id="gameCard">
+      <div class="hud">
+        <div><small>SCORE</small><span class="score" id="hudScore">0</span></div>
+        <div style="text-align:center"><small>COMBO</small><b id="hudCombo" style="font-size:22px">—</b></div>
+        <div style="display:flex;gap:8px">
+          <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Sound">🔊</button>
+          <button class="icon-btn" onclick="togglePause()" title="Pause">⏸️</button>
+          <button class="icon-btn" onclick="goFullscreen()" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+      <canvas id="game" width="420" height="600" aria-label="TowerStack game canvas"></canvas>
+      <div class="controls">
+        <button class="btn btn-drop" id="dropBtn" onclick="dropBlock()">⬇ DROP</button>
+        <button class="btn btn-ghost" onclick="startGame()">↻ Restart</button>
+        <button class="btn btn-ghost fs" onclick="shareScore()">Share</button>
+      </div>
+      <p class="hint">Tap screen / Space / DROP button — avlo dhaan! Guest-aave vilayadalam, login optional.</p>
+    </main>
+
+    <aside class="panel">
+      <h3>🎨 Skins / Themes</h3>
+      <div id="skinList"></div>
+      <p style="font-size:13px;font-weight:600;color:#7a5c86">Coins vilayadi earn pannu, skins unlock pannu. Premium pack-la exclusive skins varum.</p>
+      <h3 style="margin-top:20px">🪙 Coins eppadi?</h3>
+      <ul class="how">
+        <li>Ovvoru floor: +1 coin</li>
+        <li>Perfect drop: +5 coins, combo perusaana extra</li>
+        <li>Daily challenge mudicha: +50 coins bonus</li>
+      </ul>
+      <button class="btn btn-drop full" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">⭐ Premium Pack</button>
+    </aside>
+  </div>
+
+  <section class="block" id="plans">
+    <div class="sec-head">
+      <h2>Premium Pack</h2>
+      <p>Exclusive skins, golden tower, daily bonus coins — oru chinna amount dhaan da.</p>
+    </div>
+    <div class="plans" id="planGrid"></div>
+    <p class="note">Payment FamPay UPI vazhiya. Exact amount + exact UTR rendu-me match aana dhaan access unlock aagum — screenshot vechu unlock kedayadhu. Verifying screen-la konja neram wait pannunga.</p>
+  </section>
+
+  <footer>
+    <p style="font-family:'Archivo Black',sans-serif;font-size:20px">TOWERSTACK</p>
+    <p style="margin:8px 0">One-tap tower stacking — Salem-la irundhu, ellarukkum. 🏗️</p>
+    <p>Privacy: account, score, coins ellame unga device localStorage-la dhaan save aagum. Payment verification-kaga email + UTR mattum use pannuvom. Data sell panna maatom.</p>
+    <p style="margin-top:10px"><a href="../">Tech Career Studio</a> · <a href="mailto:techcareerstudio.salem@gmail.com">techcareerstudio.salem@gmail.com</a></p>
+    <p style="margin-top:12px;font-weight:800">© 2026 Tech Career Studio. Product of Tech Career Studio.</p>
+  </footer>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+  <div class="sheet">
+    <button class="close-x" onclick="closeModal('authModal')">✕</button>
+    <h2>Welcome! 👋</h2>
+    <p class="sub">Login panna score + skins save aagum. Guest-aavum vilayadalam.</p>
+    <div class="tabs">
+      <button id="tabLogin" class="active" onclick="authTab('login')">Login</button>
+      <button id="tabSignup" onclick="authTab('signup')">Signup</button>
+    </div>
+    <div id="signupFields" style="display:none">
+      <label>Peru (Name)</label><input id="authName" placeholder="Un peru" autocomplete="name">
+      <label>Mobile number</label><input id="authPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" autocomplete="tel">
+    </div>
+    <label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+    <label>Password</label><input id="authPass" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="err" id="authErr"></div>
+    <button class="btn btn-drop full" id="authSubmit" onclick="submitAuth()">Login</button>
+    <button class="btn btn-ghost full" onclick="closeModal('authModal');toast('Guest mode — vilayadu da! 🎮')">Guest-a vilayadu</button>
+    <p class="note">OTP kedayadhu. Account indha device-la mattum save aagum (local-only).</p>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="payModal">
+  <div class="sheet">
+    <button class="close-x" onclick="closeModal('payModal')">✕</button>
+    <div id="payStep1">
+      <h2 id="payTitle">Premium</h2>
+      <p class="sub">Exact amount-a FamPay Pay with UPI. Paise-oda exact-a pay pannanum da.</p>
+      <div class="pay-amt" id="payAmt">₹99.00</div>
+      <img class="qr" id="payQr" alt="UPI QR code">
+      <p class="center"><a id="payLink" href="#" style="font-weight:900">📱 UPI app-la open pannu</a></p>
+      <p class="center" style="font-weight:700;margin-top:6px">UPI ID: 9047070597@fam</p>
+      <label>Un email</label><input id="payEmail" type="email" placeholder="you@example.com">
+      <label>12-digit UTR number</label><input id="payUtr" placeholder="Payment mudinjadhum varum UTR" inputmode="numeric" maxlength="12">
+      <div class="err" id="payErr"></div>
+      <button class="btn btn-drop full" onclick="submitPayment()">✅ Paid — Verify</button>
+    </div>
+    <div id="payStep2" style="display:none" class="center">
+      <div class="spinner"></div>
+      <h2>Verifying…</h2>
+      <p class="sub">Wait few minutes, we are verifying your payment.<br>Exact amount + exact UTR match aana access automatic-a unlock aagum.</p>
+      <a id="payMailto" class="btn btn-ghost full" style="display:block;text-decoration:none" href="#">📧 Order details email anupu</a>
+      <button class="btn btn-drop full" onclick="closeModal('payModal')">Okay, vilayaduren 🎮</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME OVER MODAL -->
+<div class="modal" id="overModal">
+  <div class="sheet center">
+    <h2>🏗️ Tower vizhundhuduchu!</h2>
+    <p class="sub" id="overMsg">Super try da!</p>
+    <div class="big-final" id="finalScore">0</div>
+    <p style="font-weight:800;margin:8px 0" id="finalMeta">Best: 0 · Coins +0</p>
+    <button class="btn btn-drop full" onclick="closeModal('overModal');startGame()">↻ Marupadiyum vilayadu</button>
+    <button class="btn btn-ghost full" onclick="shareScore()">💬 Share score on WhatsApp</button>
+    <button class="btn btn-ghost full" onclick="closeModal('overModal')">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+
+/* ---------- AUDIO ---------- */
+let audioCtx=null,muted=store.get("towerstack_muted",false);
+function beep(freq,dur,type,vol,slideTo){
+  if(muted)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+    g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);
+  }catch(e){}
+}
+const sfx={
+  drop(){beep(220,.14,"triangle",.22,120)},
+  perfect(c){beep(660+c*60,.18,"sine",.22,990+c*80);setTimeout(()=>beep(990+c*80,.22,"sine",.18),70)},
+  over(){beep(320,.5,"sawtooth",.16,70)},
+  coin(){beep(1180,.12,"square",.08,1560)},
+  click(){beep(520,.07,"triangle",.12)}
+};
+function toggleMute(){muted=!muted;store.set("towerstack_muted",muted);$("muteBtn").textContent=muted?"🔇":"🔊";if(!muted)sfx.click()}
+$("muteBtn").textContent=muted?"🔇":"🔊";
+
+/* ---------- SKINS ---------- */
+const SKINS=[
+  {id:"sunset",name:"Sunset Glass",desc:"Default premium",price:0,hue:18,sw:"linear-gradient(135deg,#ffd166,#ff4d7e)"},
+  {id:"neon",name:"Neon Night",desc:"Cyber glow blocks",price:100,hue:265,sw:"linear-gradient(135deg,#22d3ee,#a855f7)"},
+  {id:"gold",name:"Royal Gold",desc:"Golden tower",price:250,hue:45,sw:"linear-gradient(135deg,#fff3b0,#d4a017)"},
+  {id:"ice",name:"Ice Crystal",desc:"Cool crystal glass",price:500,hue:195,sw:"linear-gradient(135deg,#e0f7ff,#38bdf8)"},
+  {id:"candy",name:"Candy Pop",desc:"Sweet rainbow",price:800,hue:320,sw:"linear-gradient(135deg,#f9a8d4,#818cf8)"}
+];
+let coins=store.get("towerstack_coins",0);
+let ownedSkins=store.get("towerstack_skins",["sunset"]);
+let activeSkin=store.get("towerstack_skin","sunset");
+function skinHue(){const s=SKINS.find(x=>x.id===activeSkin)||SKINS[0];return s.hue}
+function renderSkins(){
+  $("skinList").innerHTML=SKINS.map(s=>{
+    const owned=ownedSkins.includes(s.id),active=activeSkin===s.id;
+    return `<button class="skin ${active?"active":""}" onclick="pickSkin('${s.id}')">
+      <span class="sw" style="background:${s.sw}"></span>
+      <span>${s.name}<small>${s.desc}</small></span>
+      <span class="price">${active?"✅ Use":owned?"Use":"🪙 "+s.price}</span></button>`;
+  }).join("");
+}
+function pickSkin(id){
+  const s=SKINS.find(x=>x.id===id);
+  if(ownedSkins.includes(id)){activeSkin=id;store.set("towerstack_skin",id);sfx.click();toast(s.name+" skin active 🎨")}
+  else if(coins>=s.price){coins-=s.price;ownedSkins.push(id);activeSkin=id;store.set("towerstack_coins",coins);store.set("towerstack_skins",ownedSkins);store.set("towerstack_skin",id);sfx.coin();toast("🎉 "+s.name+" unlock aayiduchu!")}
+  else{toast("Coins podhadhu da — innum "+(s.price-coins)+" coins venum 🪙");return}
+  renderSkins();syncStats();
+}
+
+/* ---------- DAILY CHALLENGE ---------- */
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+const dailyTarget=15+(parseInt(todayKey().replace(/-/g,""),10)%16);
+let dailyBest=store.get("towerstack_daily_"+todayKey(),0);
+let dailyDone=store.get("towerstack_daily_done_"+todayKey(),false);
+$("dailyTarget").textContent=dailyTarget;
+
+/* ---------- GAME ---------- */
+const cv=$("game"),ctx=cv.getContext("2d");
+const W=420,H=600,BH=34,GROUND=548;
+let blocks=[],falling=[],particles=[],clouds=[];
+let cur=null,dir=1,speed=2.2,score=0,combo=0,bestCombo=0,playing=false,paused=false,over=false,cameraY=0,cameraTarget=0,shake=0,runCoins=0,lastTs=0;
+let best=store.get("towerstack_best",0);
+for(let i=0;i<7;i++)clouds.push({x:Math.random()*W,y:30+Math.random()*300,s:.6+Math.random(),v:.12+Math.random()*.25});
+
+function newBlock(){
+  const top=blocks[blocks.length-1];
+  const w=top?top.w:230;
+  cur={x:dir>0?-w-10:W+10,w:w,level:blocks.length,hue:(skinHue()+blocks.length*7)%360};
+}
+function startGame(){
+  blocks=[{x:(W-230)/2,w:230,level:0,hue:skinHue()}];
+  falling=[];particles=[];score=0;combo=0;bestCombo=0;runCoins=0;
+  speed=2.2;dir=1;cameraY=0;cameraTarget=0;shake=0;
+  playing=true;paused=false;over=false;
+  newBlock();syncStats();sfx.click();
+  $("dropBtn").textContent="⬇ DROP";
+}
+function syncStats(){
+  $("hudScore").textContent=score;$("sideScore").textContent=score;
+  $("sideBest").textContent=best;$("sideCoins").textContent=coins;
+  $("sideCombo").textContent="x"+combo;
+  $("hudCombo").textContent=combo>0?"🔥 x"+combo:"—";
+  const pct=Math.min(100,Math.round(dailyBest/dailyTarget*100));
+  $("dailyBar").style.width=pct+"%";
+  $("dailyText").textContent=dailyDone?"✅ Innaikku challenge mudinjiduchu! +50 coins":"Best today: "+dailyBest+" / "+dailyTarget+" floors";
+}
+function burst(x,y,hue,n){
+  for(let i=0;i<(n||16);i++)particles.push({x:x,y:y,vx:(Math.random()-.5)*6,vy:-Math.random()*5-1,life:1,hue:hue,r:2+Math.random()*4});
+}
+function dropBlock(){
+  if(!playing||over){startGame();return}
+  if(paused){togglePause();return}
+  if(!cur)return;
+  const top=blocks[blocks.length-1];
+  const left=Math.max(cur.x,top.x),right=Math.min(cur.x+cur.w,top.x+top.w);
+  const overlap=right-left;
+  const levelY=GROUND-(blocks.length)*BH+cameraY;
+  if(overlap<=0){
+    falling.push({x:cur.x,w:cur.w,y:levelY,vy:0,rot:0,vr:(cur.x<top.x?-1:1)*.04,hue:cur.hue});
+    cur=null;gameOver();return;
+  }
+  const diff=cur.x-top.x;
+  const perfect=Math.abs(diff)<=7;
+  if(perfect){
+    combo++;bestCombo=Math.max(bestCombo,combo);
+    const grow=Math.min(10,260-top.w);
+    const nw=Math.min(260,overlap+grow);
+    const nx=Math.max(6,Math.min(W-nw-6,top.x-grow/2));
+    blocks.push({x:nx,w:nw,level:blocks.length,hue:cur.hue});
+    score+=1+combo;runCoins+=5+combo;coins+=5+combo;
+    burst(nx+nw/2,levelY,cur.hue,26);sfx.perfect(combo);
+    if(combo>=3)toast("🔥 PERFECT x"+combo+"! Block perusaagudhu!");
+  }else{
+    combo=0;
+    const cutW=cur.w-overlap;
+    const cutX=diff>0?right:cur.x;
+    falling.push({x:cutX,w:cutW,y:levelY,vy:0,rot:0,vr:(diff>0?1:-1)*.05,hue:cur.hue});
+    blocks.push({x:left,w:overlap,level:blocks.length,hue:cur.hue});
+    score+=1;runCoins+=1;coins+=1;shake=5;sfx.drop();
+    burst(left+overlap/2,levelY+BH,cur.hue,8);
+  }
+  store.set("towerstack_coins",coins);
+  speed=Math.min(7.5,2.2+blocks.length*.14);
+  dir=blocks.length%2===0?1:-1;
+  cameraTarget=Math.max(0,(blocks.length-9)*BH);
+  newBlock();syncStats();
+}
+function gameOver(){
+  over=true;playing=false;shake=10;sfx.over();
+  if(score>best){best=score;store.set("towerstack_best",best)}
+  const floors=blocks.length-1;
+  if(floors>dailyBest){dailyBest=floors;store.set("towerstack_daily_"+todayKey(),dailyBest)}
+  let bonusMsg="";
+  if(!dailyDone&&floors>=dailyTarget){dailyDone=true;store.set("towerstack_daily_done_"+todayKey(),true);coins+=50;runCoins+=50;store.set("towerstack_coins",coins);bonusMsg=" 🎯 Daily challenge +50 coins!"}
+  syncStats();
+  $("finalScore").textContent=score;
+  $("finalMeta").textContent="Floors: "+floors+" · Best: "+best+" · Best combo x"+bestCombo+" · Coins +"+runCoins;
+  $("overMsg").textContent=(floors>=25?"Mass da! 🔥 Tower vaanatha thottuduchu!":floors>=15?"Super da! Innum konjam practice!":floors>=8?"Nalla try da! Marupadiyum vaa!":"Paravailla da, adutha round mass!")+bonusMsg;
+  setTimeout(()=>$("overModal").classList.add("open"),650);
+}
+function togglePause(){
+  if(!playing)return;
+  paused=!paused;sfx.click();
+  toast(paused?"⏸️ Paused — DROP press panna resume":"▶️ Resume!");
+}
+function goFullscreen(){
+  const el=$("gameCard");
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("Fullscreen indha browser-la illa da"));
+}
+function shareScore(){
+  const text="🏗️ TowerStack-la naan "+score+" score, "+(blocks.length-1)+" floors tower kattiten! Best: "+best+". Neeyum try pannu da! — Tech Career Studio";
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+
+/* ---------- DRAW ---------- */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawBlock(x,y,w,hue,alpha){
+  ctx.save();ctx.globalAlpha=alpha===undefined?1:alpha;
+  const g=ctx.createLinearGradient(x,y,x,y+BH);
+  g.addColorStop(0,"hsla("+hue+",95%,78%,.95)");
+  g.addColorStop(.45,"hsla("+hue+",90%,60%,.92)");
+  g.addColorStop(1,"hsla("+((hue+28)%360)+",88%,46%,.95)");
+  ctx.shadowColor="hsla("+hue+",90%,55%,.55)";ctx.shadowBlur=14;ctx.shadowOffsetY=4;
+  rr(x,y,w,BH-3,9);ctx.fillStyle=g;ctx.fill();
+  ctx.shadowBlur=0;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.5)";rr(x+6,y+4,Math.max(10,w-12),7,4);ctx.fill();
+  ctx.restore();
+}
+function draw(){
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#3b1d6e");sky.addColorStop(.38,"#b83a6e");sky.addColorStop(.68,"#ff7e5f");sky.addColorStop(1,"#ffd9a0");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  /* sun */
+  const sunY=430+cameraY*.12;
+  const sg=ctx.createRadialGradient(W/2,sunY,10,W/2,sunY,150);
+  sg.addColorStop(0,"rgba(255,236,170,.95)");sg.addColorStop(.35,"rgba(255,190,90,.75)");sg.addColorStop(1,"rgba(255,140,80,0)");
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,sunY,150,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffe9a8";ctx.beginPath();ctx.arc(W/2,sunY,52,0,Math.PI*2);ctx.fill();
+  /* clouds */
+  ctx.fillStyle="rgba(255,255,255,.75)";
+  clouds.forEach(c=>{
+    const cy=((c.y+cameraY*.25)%(H+80))-40;
+    ctx.beginPath();
+    ctx.ellipse(c.x,cy,34*c.s,13*c.s,0,0,Math.PI*2);
+    ctx.ellipse(c.x+24*c.s,cy+4,24*c.s,10*c.s,0,0,Math.PI*2);
+    ctx.ellipse(c.x-24*c.s,cy+5,22*c.s,9*c.s,0,0,Math.PI*2);
+    ctx.fill();
+  });
+  ctx.save();
+  if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
+  /* ground */
+  const gy=GROUND+BH+cameraY;
+  if(gy<H+60){ctx.fillStyle="rgba(43,16,53,.85)";ctx.fillRect(0,gy,W,H-gy+60);
+    ctx.fillStyle="rgba(255,197,61,.9)";ctx.fillRect(0,gy,W,4);}
+  /* tower */
+  blocks.forEach((b,i)=>{
+    const y=GROUND-i*BH+cameraY;
+    if(y>-BH-10&&y<H+10)drawBlock(b.x,y,b.w,b.hue);
+  });
+  /* guide line */
+  if(cur&&playing&&!paused){
+    const top=blocks[blocks.length-1];
+    ctx.save();ctx.setLineDash([5,7]);ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(top.x,GROUND-(blocks.length-1)*BH+cameraY);ctx.lineTo(top.x,GROUND-blocks.length*BH+cameraY-6);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(top.x+top.w,GROUND-(blocks.length-1)*BH+cameraY);ctx.lineTo(top.x+top.w,GROUND-blocks.length*BH+cameraY-6);ctx.stroke();
+    ctx.restore();
+    drawBlock(cur.x,GROUND-blocks.length*BH+cameraY,cur.w,cur.hue);
+  }
+  /* falling pieces */
+  falling.forEach(f=>{
+    ctx.save();ctx.translate(f.x+f.w/2,f.y+BH/2);ctx.rotate(f.rot);ctx.translate(-f.w/2,-BH/2);
+    drawBlock(0,0,f.w,f.hue,.95);ctx.restore();
+  });
+  /* particles */
+  particles.forEach(p=>{
+    ctx.fillStyle="hsla("+p.hue+",95%,72%,"+Math.max(0,p.life)+")";
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  });
+  ctx.restore();
+  if(paused){
+    ctx.fillStyle="rgba(27,8,38,.55)";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fff";ctx.font="900 40px Inter,sans-serif";ctx.textAlign="center";
+    ctx.fillText("⏸️ PAUSED",W/2,H/2);
+    ctx.font="700 16px Inter,sans-serif";ctx.fillText("DROP press panna resume aagum",W/2,H/2+34);
+  }
+  if(!playing&&!over){
+    ctx.fillStyle="rgba(27,8,38,.35)";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fff";ctx.textAlign="center";
+    ctx.font="900 34px Inter,sans-serif";ctx.fillText("🏗️ TOWERSTACK",W/2,H/2-16);
+    ctx.font="700 17px Inter,sans-serif";ctx.fillText("Tap panna start aagum da!",W/2,H/2+20);
+  }
+}
+function loop(ts){
+  const dt=Math.min(32,ts-(lastTs||ts));lastTs=ts;
+  if(playing&&!paused&&cur){
+    cur.x+=dir*speed*(dt/16.7);
+    if(cur.x+cur.w>W+30)dir=-1;
+    if(cur.x<-30)dir=1;
+  }
+  cameraY+=(cameraTarget-cameraY)*.08;
+  falling.forEach(f=>{f.vy+=.55;f.y+=f.vy;f.rot+=f.vr});
+  falling=falling.filter(f=>f.y<H+90);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.life-=.025});
+  particles=particles.filter(p=>p.life>0);
+  clouds.forEach(c=>{c.x+=c.v;if(c.x>W+70)c.x=-70});
+  draw();
+  requestAnimationFrame(loop);
+}
+/* input */
+cv.addEventListener("pointerdown",e=>{e.preventDefault();dropBlock()});
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"){e.preventDefault();if(!$("authModal").classList.contains("open")&&!$("payModal").classList.contains("open"))dropBlock()}
+  if(e.code==="KeyP")togglePause();
+});
+/* idle tower preview */
+blocks=[{x:95,w:230,level:0,hue:skinHue()}];
+for(let i=1;i<6;i++)blocks.push({x:95+i*4,w:230-i*8,level:i,hue:(skinHue()+i*7)%360});
+syncStats();renderSkins();requestAnimationFrame(loop);
+
+/* ---------- AUTH ---------- */
+let authMode="login",currentUser=store.get("towerstack_user",null);
+function openAuth(){
+  if(currentUser){
+    if(confirm("Hi "+currentUser.name+"! Logout pannava?")){currentUser=null;store.set("towerstack_user",null);syncAuthBtn();toast("Logout aayiduchu da 👋")}
+    return;
+  }
+  $("authModal").classList.add("open");
+}
+function syncAuthBtn(){$("authBtn").textContent=currentUser?("👋 "+currentUser.name.split(" ")[0]):"Login / Signup"}
+function authTab(mode){
+  authMode=mode;
+  $("tabLogin").classList.toggle("active",mode==="login");
+  $("tabSignup").classList.toggle("active",mode==="signup");
+  $("signupFields").style.display=mode==="signup"?"block":"none";
+  $("authSubmit").textContent=mode==="signup"?"Signup pannu":"Login";
+  $("authErr").textContent="";
+}
+function submitAuth(){
+  const email=$("authEmail").value.trim().toLowerCase(),pass=$("authPass").value;
+  const err=$("authErr");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Correct email podu da";return}
+  if(pass.length<6){err.textContent="Password minimum 6 characters";return}
+  let users=store.get("towerstack_users",{});
+  if(authMode==="signup"){
+    const name=$("authName").value.trim(),phone=$("authPhone").value.trim();
+    if(name.length<2){err.textContent="Un peru podu da";return}
+    if(!/^[6-9]\d{9}$/.test(phone)){err.textContent="Correct 10-digit mobile podu da";return}
+    if(users[email]){err.textContent="Indha email already iruku — login pannu";return}
+    users[email]={name:name,phone:phone,pass:hash(pass)};
+    store.set("towerstack_users",users);
+    currentUser={name:name,email:email};
+    toast("🎉 Welcome "+name+"! Account ready");
+  }else{
+    const u=users[email];
+    if(!u||u.pass!==hash(pass)){err.textContent="Email / password wrong da";return}
+    currentUser={name:u.name,email:email};
+    toast("👋 Welcome back "+u.name+"!");
+  }
+  store.set("towerstack_user",currentUser);
+  syncAuthBtn();closeModal("authModal");sfx.coin();
+}
+syncAuthBtn();
+
+/* ---------- PRICING + FAMPAY ---------- */
+const PLANS=[
+  {id:"trial",name:"Trial",base:10,per:"/ 1 day",feats:["Premium skins trial","Golden tower theme","Daily bonus coins x2","1 day full premium"]},
+  {id:"pilot",name:"Pilot",base:49,per:"/ month",feats:["Neon + Ice skins","Daily bonus coins x2","Combo shield (1/day)","Premium badge"]},
+  {id:"popular",name:"Popular",base:99,per:"/ month",pop:true,feats:["Ellaa premium skins","Golden + Candy tower","Daily bonus coins x3","Combo shield (3/day)","Exclusive sunset themes"]},
+  {id:"pro",name:"Pro",base:199,per:"/ 3 months",feats:["Popular ellame","Pro golden name badge","Daily bonus coins x5","Combo shield unlimited*","New skins first access"]}
+];
+$("planGrid").innerHTML=PLANS.map(p=>`
+  <div class="plan ${p.pop?"pop":""}">
+    ${p.pop?'<span class="tag">⭐ POPULAR</span>':""}
+    <h3>${p.name}</h3>
+    <div class="amt">₹${p.base}<small>.xx ${p.per}</small></div>
+    <ul>${p.feats.map(f=>"<li>"+f+"</li>").join("")}</ul>
+    <button class="btn ${p.pop?"btn-drop":"btn-ghost"}" onclick="openPay('${p.id}')">Buy ${p.name}</button>
+  </div>`).join("");
+
+let payOrder=null;
+function openPay(planId){
+  const p=PLANS.find(x=>x.id===planId);
+  const paise=p.base*100+(11+Math.floor(Math.random()*89));
+  const amount=(paise/100).toFixed(2);
+  const orderId="SM"+Date.now().toString(36).toUpperCase();
+  payOrder={plan:p,amount:amount,paise:paise,orderId:orderId};
+  $("payTitle").textContent="TowerStack "+p.name+" Premium";
+  $("payAmt").textContent="₹"+amount;
+  const upi="upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am="+amount+"&cu=INR&tn="+encodeURIComponent("TowerStack "+p.name+" "+orderId);
+  $("payLink").href=upi;
+  $("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&data="+encodeURIComponent(upi);
+  $("payEmail").value=currentUser?currentUser.email:"";
+  $("payUtr").value="";$("payErr").textContent="";
+  $("payStep1").style.display="block";$("payStep2").style.display="none";
+  $("payModal").classList.add("open");sfx.click();
+}
+function submitPayment(){
+  const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.trim();
+  const err=$("payErr");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Correct email podu da";return}
+  if(!/^\d{12}$/.test(utr)){err.textContent="12-digit UTR number podu da";return}
+  const body=["PAYVERIFY","APP: towerstack","ORDER_ID: "+payOrder.orderId,"ITEM: TowerStack "+payOrder.plan.name+" Premium","AMOUNT_PAISE: "+payOrder.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
+  $("payMailto").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+payOrder.orderId)+"&body="+encodeURIComponent(body);
+  $("payStep1").style.display="none";$("payStep2").style.display="block";
+  sfx.coin();
+}
+</script>
+</body>
+</html>

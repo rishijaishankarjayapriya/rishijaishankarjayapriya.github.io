@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HomeFix — Salem Home Services | Tech Career Studio</title>
+<meta name="description" content="HomeFix: plumber, electrician, AC service, cleaning, painter, carpenter booking in Salem with instant price estimate. Product of Tech Career Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2545;--blue:#0f4c9c;--sky:#e8f2fd;--org:#ff7a1a;--org2:#ffb347;--bg:#f6f9fd;--card:#fff;--mut:#5b718c;--line:#dce8f5;--green:#12805c;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:86px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.28rem;color:var(--ink)}
+.wrench{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--org2),var(--org));display:grid;place-items:center;font-size:1.35rem;box-shadow:0 8px 20px rgba(255,122,26,.35);transform:rotate(-6deg)}
+.logo small{display:block;font-family:'Plus Jakarta Sans';font-size:.6rem;letter-spacing:.2em;color:var(--blue);font-weight:800}
+.logo b{color:var(--org)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-weight:700;color:var(--mut)}
+.nav nav a:hover{color:var(--org)}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:14px;padding:13px 22px;font-size:.98rem;transition:.2s;display:inline-block;text-align:center}
+.btn-org{background:linear-gradient(135deg,var(--org2),var(--org));color:#fff;box-shadow:0 10px 24px rgba(255,122,26,.35)}
+.btn-org:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-wa{background:#1faa59;color:#fff}
+.hero{background:linear-gradient(125deg,#0b2545 0%,#0f4c9c 58%,#1470d6 100%);color:#fff;border-radius:0 0 36px 36px;padding:48px 0 40px;position:relative;overflow:hidden}
+.hero:after{content:"🔧";position:absolute;right:-10px;bottom:-46px;font-size:13rem;opacity:.13;transform:rotate(-18deg)}
+.badge{display:inline-flex;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:700}
+h1{font-family:'Sora',sans-serif;font-size:clamp(2.2rem,5.6vw,3.8rem);line-height:1.08;margin:18px 0 14px;max-width:44rem}
+h1 em{font-style:normal;color:var(--org2)}
+.hero p{color:#cfe4fa;font-size:1.07rem;line-height:1.65;max-width:36rem}
+.searchbar{margin-top:26px;background:#fff;border-radius:18px;padding:8px;display:flex;gap:8px;max-width:640px;box-shadow:0 24px 48px rgba(3,25,52,.4);position:relative;z-index:2}
+.searchbar select{flex:1;border:0;font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);padding:12px;background:transparent;min-width:0}
+.searchbar select:focus{outline:none}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;color:#cfe4fa;font-weight:600;font-size:.93rem;position:relative;z-index:2}
+section{padding:38px 0 8px}
+.sec-h{font-family:'Sora',sans-serif;font-size:clamp(1.6rem,4vw,2.3rem)}
+.sec-p{color:var(--mut);line-height:1.65;max-width:44rem;margin:8px 0 22px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px;cursor:pointer;transition:.2s;position:relative}
+.svc:hover{transform:translateY(-4px);border-color:var(--org);box-shadow:0 18px 36px rgba(11,37,69,.13)}
+.svc.sel{border-color:var(--org);background:linear-gradient(160deg,#fff7ef,#fff)}
+.svc .ic{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:1.8rem;margin-bottom:14px}
+.svc h3{font-size:1.16rem;margin-bottom:5px}
+.svc p{color:var(--mut);font-size:.92rem;line-height:1.55}
+.svc .from{margin-top:13px;font-weight:800;color:var(--blue)}
+.svc .from small{color:var(--mut);font-weight:600}
+.newtag{position:absolute;top:16px;right:16px;background:var(--sky);color:var(--blue);font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 30px rgba(11,37,69,.07)}
+.card h3{font-family:'Sora',sans-serif;font-size:1.25rem;margin-bottom:6px}
+.hint{color:var(--mut);font-size:.92rem;line-height:1.6;margin-bottom:14px}
+label{font-size:.82rem;font-weight:800;color:var(--mut);display:block;margin:13px 0 6px}
+input,select,textarea{width:100%;background:#fbfdff;border:1.5px solid var(--line);border-radius:13px;color:var(--ink);padding:13px;font-family:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--org);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt{margin-top:16px}.full{width:100%}
+.estimate{background:linear-gradient(140deg,#fff3e6,#ffe9d2);border:1.5px dashed var(--org);border-radius:18px;padding:20px;margin-top:18px;text-align:center}
+.estimate .amt{font-family:'Sora',sans-serif;font-size:2.3rem;color:#c25200}
+.estimate small{color:#8a5a33;line-height:1.6;display:block;margin-top:5px}
+.prov{display:flex;gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;color:#fff;font-size:1.15rem;flex:none}
+.prov b{display:block}.prov small{color:var(--mut);line-height:1.55}
+.pill{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff3e6;color:#c25200;white-space:nowrap}
+.pill.blue{background:var(--sky);color:var(--blue)}
+.pill.green{background:#e2f4ec;color:var(--green)}
+.booking{border:1.5px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px;background:#fbfdff}
+.booking-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.booking small{color:var(--mut);line-height:1.7;display:block;margin-top:5px}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;line-height:1.7}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:1080px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px;position:relative}
+.plan.hot{border-color:var(--org);background:linear-gradient(165deg,#fff7ef,#fff)}
+.plan .amt{font-family:'Sora',sans-serif;font-size:2.5rem;margin:8px 0;color:var(--blue)}
+.plan.hot .amt{color:#c25200}
+.plan ul{list-style:none;color:var(--mut);line-height:2.05;margin:12px 0 20px;font-weight:600}
+.plan li:before{content:"✓ ";color:var(--green);font-weight:800}
+.tag{position:absolute;top:-13px;right:20px;background:var(--org);color:#fff;font-weight:800;font-size:.74rem;padding:5px 13px;border-radius:999px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:32px 0 18px;color:var(--mut);line-height:1.85;font-size:.93rem;background:#fff}
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1.5px solid var(--line);padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+.stickybar .inner{max-width:1140px;margin:0 auto;display:flex;gap:11px;align-items:center}
+.stickybar .txt{flex:1;font-weight:800;line-height:1.35}
+.stickybar .txt small{display:block;color:var(--mut);font-weight:600}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(6,25,48,.66);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;overflow-y:auto}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:26px;padding:28px;width:100%;max-width:450px;box-shadow:0 40px 80px rgba(3,25,52,.45)}
+.sheet h3{font-family:'Sora',sans-serif;font-size:1.55rem;margin-bottom:6px}
+.x{float:right;background:var(--sky);border:0;color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer}
+.seg{display:flex;background:var(--sky);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;font-family:inherit;font-weight:800;padding:11px;border-radius:11px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 4px 12px rgba(11,37,69,.14)}
+.qr{width:210px;height:210px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px;display:block;margin:16px auto}
+.paybox{background:var(--sky);border:1.5px dashed var(--blue);border-radius:17px;padding:17px;text-align:center;line-height:1.7}
+.paybox b.big{font-family:'Sora',sans-serif;font-size:2rem;color:var(--blue)}
+.err{color:#c0392b;font-weight:700;font-size:.9rem;min-height:1.25em;margin-top:8px}
+.ok{color:var(--green);font-weight:800;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translate(-50%,80px);bottom:96px;z-index:120;background:var(--ink);color:#fff;padding:14px 23px;border-radius:999px;font-weight:700;transition:.35s;box-shadow:0 16px 40px rgba(3,25,52,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.nav nav{display:none}}
+@media(max-width:560px){.svc-grid,.price-grid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.searchbar{flex-direction:column}.stickybar .txt small{display:none}.hero{padding-top:34px}}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#172554"></head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="wrench">🔧</span><span>Home<b>Fix</b><small>PRODUCT OF TECH CAREER STUDIO</small></span></a>
+<nav><a href="#services">Services</a><a href="#estimate">Price estimate</a><a href="#book">Book</a><a href="#mybookings">My bookings</a><a href="#pricing">Partner</a></nav>
+<button class="btn btn-org" id="authBtn" style="margin-left:auto;padding:11px 19px">Login / Signup</button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+<span class="badge">📍 Salem home services · Tanglish-la book pannunga</span>
+<h1>Veetla prachanaiya? <em>HomeFix</em> aal anuppum.</h1>
+<p>Plumber, electrician, AC, cleaning, painter, carpenter — price munnadiye theriyum, booking 1 minute-la mudiyum. No hidden charge surprise.</p>
+<div class="searchbar">
+<select id="heroSvc" aria-label="Service select pannunga"></select>
+<button class="btn btn-org" onclick="pickService(document.getElementById('heroSvc').value,true)">View price →</button>
+</div>
+<div class="trust"><span>✓ Munnadiye price estimate</span><span>✓ Booking free</span><span>✓ WhatsApp confirm</span><span>✓ Salem full coverage*</span></div>
+<p style="font-size:.82rem;margin-top:12px;color:#a9c8ea">*Demo launch phase: providers demo partners-aa label panni irukom; real partner onboarding nadandhutu iruku. Fake rating poda maatom — ellame “New” dhaan.</p>
+</div></div>
+
+<main class="wrap">
+<section id="services">
+<h2 class="sec-h">What service do you need?</h2>
+<p class="sec-p">Card click pannunga — keezha price estimate-um booking-um adhe service-ku ready aagidum.</p>
+<div class="svc-grid" id="svcGrid"></div>
+</section>
+
+<section id="estimate">
+<h2 class="sec-h">💰 Price estimate</h2>
+<p class="sec-p">Job type-um size-um select pannunga. Idhu estimate dhaan — final price velai paathadhum dhaan confirm aagum, munnadiye solliduvaanga.</p>
+<div class="split">
+<div class="card">
+<h3>Estimate calculate pannu</h3>
+<label>Service</label><select id="estSvc"></select>
+<label>Job type</label><select id="estJob"></select>
+<div class="row">
+<div><label>Size / quantity</label><select id="estSize"><option value="0.8">Chinnadhu (small)</option><option value="1" selected>Normal</option><option value="1.6">Perusu (large)</option><option value="2.4">Romba perusu (XL)</option></select></div>
+<div><label>Urgent-aa?</label><select id="estUrgent"><option value="1">Normal (naalaikku ok)</option><option value="1.3">Urgent (indhaike venum)</option></select></div>
+</div>
+<div class="estimate"><small style="font-weight:800;letter-spacing:.1em">ESTIMATE PRICE</small><div class="amt" id="estAmt">—</div><small id="estNote"></small></div>
+</div>
+<div class="card">
+<h3>👷 Demo partners</h3>
+<p class="hint">Ivanga demo partner profiles — real onboarding-la verified aana apram dhaan live aavanga. Rating illa, “New” dhaan kaattum. Poi solla maatom.</p>
+<div id="provList"></div>
+</div>
+</div>
+</section>
+
+<section id="book">
+<h2 class="sec-h">📅 Book a service</h2>
+<p class="sec-p">Details kudunga, booking ID varum. WhatsApp-la-yum direct-aa anuppalam — unga ishtam.</p>
+<div class="split">
+<div class="card">
+<h3>Booking form</h3>
+<form id="bookForm">
+<label>Service</label><select id="bkSvc"></select>
+<div class="row">
+<div><label>Date</label><input id="bkDate" type="date" required></div>
+<div><label>Time</label><select id="bkTime"><option>9–11 AM</option><option>11 AM–1 PM</option><option>2–4 PM</option><option>4–6 PM</option><option>6–8 PM</option></select></div>
+</div>
+<div class="row">
+<div><label>Unga peru</label><input id="bkName" required placeholder="Peru"></div>
+<div><label>Phone</label><input id="bkPhone" inputmode="numeric" maxlength="10" required placeholder="9876543210"></div>
+</div>
+<label>Salem area</label><select id="bkArea"></select>
+<label>Prachanai enna? (short-aa)</label><textarea id="bkNote" rows="2" placeholder="Kitchen tap leak aagudhu"></textarea>
+<div class="err" id="bkErr"></div>
+<button class="btn btn-org full">Confirm booking ✓</button>
+</form>
+<a class="btn btn-wa full mt" id="waBtn" target="_blank" rel="noopener" href="#">💬 WhatsApp-la booking anupu</a>
+</div>
+<div class="card" id="mybookings">
+<h3>🧾 En bookings</h3>
+<p class="hint">Indha device-la save aana bookings. Cancel panna mudiyum.</p>
+<div id="bkList"></div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<h2 class="sec-h">🤝 Pricing</h2>
+<p class="sec-p">Customers-ku booking eppavum free. Service partners-ku plans — ₹10 Trial-la start pannunga. Ella plan-um FamPay UPI checkout, verify aanadhum dhaan access.</p>
+<div class="price-grid">
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile 1 day</li><li>Booking leads paarunga</li><li>WhatsApp lead alert</li><li>Demo partner badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Partner profile live</li><li>Salem booking leads</li><li>WhatsApp lead alerts</li><li>1 service category</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pilot — 1 month',199)">Pilot vaangu</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Pilot ellame</li><li>3 service categories</li><li>Profile mela varum</li><li>Monthly earnings report</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Popular vaangu →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Popular ellame</li><li>Unlimited categories</li><li>Team members add</li><li>Priority leads + support</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Pro vaangu</button></div>
+</div>
+<p class="hint mt">Customer booking free dhaan — plan partners-ku mattum. Login/signup mandatory account-ku; guest demo-vum paarkalam.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<b style="color:var(--ink)">HomeFix</b> · <a href="../" style="color:var(--blue);font-weight:800">← Tech Career Studio</a> · Salem<br>
+Privacy: booking details indha browser-laye dhaan save aagum (local-only demo); WhatsApp button click panna mattum dhaan details WhatsApp-ku pogum. Account-um local-only, password hash-aa dhaan store aagum. Price estimates indicative dhaan, final quote velai paathadhum.<br>
+© 2026 Tech Career Studio. Product of Tech Career Studio.
+</div></footer>
+
+<div class="stickybar"><div class="inner">
+<div class="txt">Veedu service venuma?<small>Price munnadiye paarunga, booking free</small></div>
+<a class="btn btn-line" href="#estimate">💰 Estimate</a>
+<a class="btn btn-org" href="#book">Book pannu →</a>
+</div></div>
+
+<div class="modal" id="authModal"><div class="sheet">
+<button class="x" onclick="closeModal('authModal')">✕</button>
+<h3>Welcome 👋</h3>
+<p class="hint">Email + password dhaan, OTP kedayadhu. Account indha device-laye dhaan save aagum (local-only demo).</p>
+<div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
+<form id="authForm">
+<div id="signupFields" style="display:none">
+<label>Peru (Name)</label><input id="auName" autocomplete="name" placeholder="Ungal peru">
+<label>Phone (Indian mobile)</label><input id="auPhone" inputmode="numeric" maxlength="10" placeholder="9876543210">
+</div>
+<label>Email</label><input id="auEmail" type="email" required autocomplete="email" placeholder="you@gmail.com">
+<label>Password</label><input id="auPass" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••">
+<div class="err" id="authErr"></div>
+<button class="btn btn-org full" id="authSubmit">Login</button>
+</form>
+<button class="btn btn-line full mt" onclick="guestDemo()">Continue as guest</button>
+</div></div>
+
+<div class="modal" id="payModal"><div class="sheet">
+<button class="x" onclick="closeModal('payModal')">✕</button>
+<h3>FamPay UPI payment</h3>
+<p class="hint" id="payItem"></p>
+<div class="paybox">Exact-aa indha amount pay pannunga:<br><b class="big" id="payAmt"></b><br><small>UPI ID: 9047070597@fam · Order: <span id="payOrder"></span></small></div>
+<img class="qr" id="payQr" alt="UPI QR code">
+<a class="btn btn-blue full" id="payLink" href="#">📱 UPI app-la pay pannu</a>
+<form id="utrForm">
+<label>Unga email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
+<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="12" required placeholder="123456789012">
+<div class="err" id="payErr"></div>
+<button class="btn btn-org full">Paid, verify</button>
+</form>
+<div id="payWait" style="display:none" class="mt">
+<p class="ok">⏳ Wait few minutes, we are verifying your payment.</p>
+<p class="hint mt">Amount + UTR rendu-me FamApp record-oda exact-aa match aanadhum dhaan Partner Pro unlock aagum. Screenshot-la unlock kedayadhu.</p>
+<a class="btn btn-line full" id="payMail" href="#">✉️ Verification request anupu</a>
+</div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3400)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(16)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SERVICES=[
+{id:"plumber",name:"Plumber",ic:"🚿",bg:"#e3f0ff",desc:"Tap leak, pipe block, motor, bathroom fitting ellame.",from:299,jobs:[["Tap / leak repair",299],["Pipe block clear",449],["Motor service",699],["Bathroom fitting (full)",2499]]},
+{id:"electrician",name:"Electrician",ic:"⚡",bg:"#fff3d6",desc:"Switch, fan, light, MCB, wiring prachanai ellame.",from:249,jobs:[["Switch / socket repair",249],["Fan install / repair",399],["Light fitting",349],["MCB / fuse work",499],["Full wiring (per room)",2999]]},
+{id:"ac",name:"AC Service",ic:"❄️",bg:"#e0f7fa",desc:"AC cleaning, gas refill, cooling prachanai.",from:499,jobs:[["AC general service",499],["Deep jet cleaning",899],["Gas refill",2499],["AC install",1499]]},
+{id:"cleaning",name:"Home Cleaning",ic:"🧹",bg:"#e6f6ec",desc:"Veedu deep clean, kitchen, bathroom, sofa.",from:999,jobs:[["1BHK deep clean",1499],["2BHK deep clean",2199],["Kitchen deep clean",999],["Bathroom deep clean",699],["Sofa cleaning",899]]},
+{id:"painter",name:"Painter",ic:"🎨",bg:"#ffe9f3",desc:"Oru room-la irundhu full veedu varaikkum paint.",from:1499,jobs:[["Oru room paint",3499],["Touch-up work",1499],["Full veedu (2BHK)",14999],["Waterproofing",4999]]},
+{id:"carpenter",name:"Carpenter",ic:"🪚",bg:"#f3e8dc",desc:"Door, cupboard, bed repair & pudhu velai.",from:399,jobs:[["Door repair",499],["Lock / handle change",399],["Cupboard repair",899],["Pudhu furniture (estimate)",4999]]}
+];
+const AREAS=["Salem Town","Fairlands","Hasthampatti","Alagapuram","Suramangalam","Kondalampatty","Omalur","Attur side","Vera area (Salem district)"];
+const PROVIDERS=[
+{name:"Demo Partner — Plumber",svc:"Plumber · Salem Town",color:"#0f4c9c"},
+{name:"Demo Partner — Electrician",svc:"Electrician · Fairlands",color:"#ff7a1a"},
+{name:"Demo Partner — AC Tech",svc:"AC Service · Hasthampatti",color:"#12805c"},
+{name:"Demo Partner — Cleaning Team",svc:"Home Cleaning · Alagapuram",color:"#7b3fa0"}
+];
+let bookings=store.get("sm_bookings",[]);
+function svcOptions(sel){sel.innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.ic} ${s.name}</option>`).join("")}
+["heroSvc","estSvc","bkSvc"].forEach(id=>svcOptions($(id)));
+$("bkArea").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
+$("svcGrid").innerHTML=SERVICES.map(s=>`<div class="svc" id="card-${s.id}" onclick="pickService('${s.id}',true)"><span class="newtag">NEW</span><div class="ic" style="background:${s.bg}">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="from">${inr(s.from)} <small>la irundhu start</small></div></div>`).join("");
+$("provList").innerHTML=PROVIDERS.map(p=>`<div class="prov"><span class="avatar" style="background:${p.color}">${p.name.replace("Demo Partner — ","")[0]}</span><div style="flex:1"><b>${p.name}</b><small>${p.svc}</small></div><span class="pill">DEMO</span><span class="pill blue">New</span></div>`).join("");
+function fillJobs(){const s=SERVICES.find(x=>x.id===$("estSvc").value);$("estJob").innerHTML=s.jobs.map((j,i)=>`<option value="${i}">${j[0]}</option>`).join("");estimate()}
+function estimate(){const s=SERVICES.find(x=>x.id===$("estSvc").value);const j=s.jobs[+$("estJob").value]||s.jobs[0];
+const mid=j[1]*+$("estSize").value*+$("estUrgent").value;const lo=Math.round(mid*0.85/10)*10,hi=Math.round(mid*1.2/10)*10;
+$("estAmt").textContent=inr(lo)+" – "+inr(hi);
+$("estNote").textContent=`${s.name} · ${j[0]}. Material charge extra varalam; velai start panna munnadi final price confirm panniduvaanga.`}
+function pickService(id,scroll){$("estSvc").value=id;$("bkSvc").value=id;$("heroSvc").value=id;
+document.querySelectorAll(".svc").forEach(c=>c.classList.toggle("sel",c.id==="card-"+id));fillJobs();updateWa();
+if(scroll)document.querySelector("#estimate").scrollIntoView({behavior:"smooth"})}
+$("estSvc").addEventListener("change",()=>pickService($("estSvc").value,false));
+$("bkSvc").addEventListener("change",()=>pickService($("bkSvc").value,false));
+["estJob","estSize","estUrgent"].forEach(id=>$(id).addEventListener("change",estimate));
+$("bkDate").min=new Date().toISOString().slice(0,10);$("bkDate").value=new Date().toISOString().slice(0,10);
+function updateWa(){const s=SERVICES.find(x=>x.id===$("bkSvc").value);
+const msg=`Vanakkam HomeFix! Enakku ${s.name} service venum. Date: ${$("bkDate").value} ${$("bkTime").value}, Area: ${$("bkArea").value}. Peru: ${$("bkName").value||"-"}, Phone: ${$("bkPhone").value||"-"}. Prachanai: ${$("bkNote").value||"-"}`;
+$("waBtn").href="https://wa.me/919047070597?text="+encodeURIComponent(msg)}
+["bkDate","bkTime","bkArea","bkName","bkPhone","bkNote"].forEach(id=>$(id).addEventListener("input",updateWa));
+$("bookForm").addEventListener("submit",e=>{e.preventDefault();
+const phone=$("bkPhone").value.trim();
+if(!/^[6-9]\d{9}$/.test(phone))return $("bkErr").textContent="Correct-aa 10-digit Indian mobile podunga da.";
+$("bkErr").textContent="";
+const s=SERVICES.find(x=>x.id===$("bkSvc").value);
+const bk={id:"SM-"+Date.now().toString(36).toUpperCase(),svc:s.name,ic:s.ic,date:$("bkDate").value,time:$("bkTime").value,name:$("bkName").value.trim(),phone,area:$("bkArea").value,note:$("bkNote").value.trim(),status:"Booked"};
+bookings.unshift(bk);store.set("sm_bookings",bookings);renderBookings();updateWa();
+toast(`Booking ready ✓ ID: ${bk.id} — WhatsApp-la-yum anuppunga confirm aaga`);
+document.querySelector("#mybookings").scrollIntoView({behavior:"smooth"})});
+function renderBookings(){
+$("bkList").innerHTML=bookings.length?bookings.map((b,i)=>`<div class="booking"><div class="booking-head"><b>${b.ic} ${b.svc}</b><span class="pill ${b.status==="Booked"?"green":""}">${b.status}</span><span class="pill blue">${b.id}</span></div>
+<small>📅 ${b.date} · ${b.time} · 📍 ${b.area}<br>👤 ${esc(b.name)} · 📱 ${b.phone}${b.note?("<br>📝 "+esc(b.note)):""}</small>
+${b.status==="Booked"?`<button class="btn btn-line mt" style="padding:10px 18px" onclick="cancelBk(${i})">Cancel booking</button>`:""}</div>`).join("")
+:'<div class="empty">Innum booking illa da.<br>Left side-la first booking pannunga 📅</div>'}
+function cancelBk(i){bookings[i].status="Cancelled";store.set("sm_bookings",bookings);renderBookings();toast("Booking cancel aachu")}
+/* auth */
+let authMode="login";
+function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+$("authSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;authMode=b.dataset.m;
+document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x===b));
+$("signupFields").style.display=authMode==="signup"?"block":"none";
+$("authSubmit").textContent=authMode==="signup"?"Create account":"Login";$("authErr").textContent=""});
+function setAuthBtn(){const u=store.get("sm_session",null);$("authBtn").textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Login / Signup";
+if(u){$("bkName").value=u.name;if(u.phone)$("bkPhone").value=u.phone;updateWa()}}
+$("authBtn").addEventListener("click",()=>{if(store.get("sm_session",null)){localStorage.removeItem("sm_session");setAuthBtn();toast("Logout aachu. Paakalaam da 👋")}else openModal("authModal")});
+$("authForm").addEventListener("submit",e=>{e.preventDefault();const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;let users=store.get("sm_users",{});
+if(authMode==="signup"){const name=$("auName").value.trim(),phone=$("auPhone").value.trim();
+if(!name)return $("authErr").textContent="Peru podunga da.";
+if(!/^[6-9]\d{9}$/.test(phone))return $("authErr").textContent="Correct-aa 10-digit Indian mobile podunga.";
+if(users[email])return $("authErr").textContent="Indha email already iruku — login pannunga.";
+users[email]={name,phone,pass:hash(pass)};store.set("sm_users",users);store.set("sm_session",{name,email,phone});}
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password match aagala. Signup pannirukeengala?";
+store.set("sm_session",{name:u.name,email,phone:u.phone});}
+closeModal("authModal");setAuthBtn();toast("Welcome 👋 Service book pannalam!")});
+function guestDemo(){closeModal("authModal");document.querySelector("#services").scrollIntoView({behavior:"smooth"});toast("Guest mode — booking free dhaan")}
+/* checkout */
+let order=null;
+function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);
+order={id:"SM"+Date.now().toString(36).toUpperCase(),item,paise,amt};
+$("payItem").textContent=item+" · FamPay UPI vazhiya pay pannunga. Verify aanadhum dhaan Partner Pro unlock aagum.";
+$("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;
+const upi=`upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am=${amt}&cu=INR&tn=${order.id}`;
+$("payLink").href=upi;$("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(upi);
+$("payWait").style.display="none";$("utrForm").style.display="block";$("payErr").textContent="";
+const s=store.get("sm_session",null);if(s)$("payEmail").value=s.email;
+openModal("payModal")}
+$("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim(),utr=$("payUtr").value.trim();
+if(!/^\d{12}$/.test(utr))return $("payErr").textContent="12-digit UTR correct-aa podunga da.";
+const body=`PAYVERIFY\nAPP: homefix\nORDER_ID: ${order.id}\nITEM: ${order.item}\nAMOUNT_PAISE: ${order.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
+$("payMail").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body);
+$("utrForm").style.display="none";$("payWait").style.display="block"});
+pickService("plumber",false);renderBookings();setAuthBtn();updateWa();
+</script>
+</body>
+</html>
