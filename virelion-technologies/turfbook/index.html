@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- virelion3 -->
+<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- virelion4-group5 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TurfBook — All Turfs. One App. | Virelion Technologies</title>
@@ -225,19 +225,19 @@ try{
  <div class="pitch"></div>
  <span class="eyebrow">🏟️ Salem · Night Floodlight Booking</span>
  <h1>All turfs.<br><em>One app.</em><br>Slots ready!</h1>
- <p class="lead">Football 5s, 7s and box cricket — every turf in Salem in one app. Compare prices, book a slot, split the team cost, find players or an opponent. No login needed to browse.</p>
+ <p class="lead">Football 5s, 7s and box cricket — every turf in Salem in one app. Compare prices, book a slot, split the team cost, find players or an opponent. Login once — your bookings sync to your account.</p>
  <div class="hero-cta">
   <a class="btn btn-lime" href="#book">⚡ Book a Slot</a>
   <a class="btn btn-ghost" href="#owner">🏟️ I Own a Turf</a>
   <a class="btn btn-ghost" href="https://wa.me/919047070597?text=Hi%20TurfBook%2C%20I%20want%20to%20book%20a%20turf%20slot" target="_blank" rel="noopener">💬 WhatsApp Booking</a>
  </div>
  <div class="stats">
-  <div class="stat"><b id="statTurfs">6</b><span>Turfs listed (sample + local)</span></div>
+  <div class="stat"><b id="statTurfs">6</b><span>Turfs listed</span></div>
   <div class="stat"><b>6AM–11PM</b><span>Hourly slots daily</span></div>
   <div class="stat"><b>30%</b><span>Advance only, balance at turf</span></div>
   <div class="stat"><b>₹0</b><span>Booking fee for players*</span></div>
  </div>
- <p style="color:var(--mut);font-size:12px;margin-top:10px">*Free for players during the pilot. Listings marked <b>Sample listing</b> are examples until real owners onboard — clear them below and add your own turf in under 2 minutes.</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:10px">*Free for players during the pilot. Turf owners: add your own turf below in under 2 minutes.</p>
 </div>
 
 <section id="turfs"><div class="wrap">
@@ -249,7 +249,7 @@ try{
   <select id="fPrice" onchange="renderTurfs()"><option value="99999">Any price</option><option value="700">Under ₹700/hr</option><option value="900">Under ₹900/hr</option><option value="1200">Under ₹1,200/hr</option></select>
   <label class="check"><input type="checkbox" id="fFlood" onchange="renderTurfs()"> 💡 Floodlight</label>
  </div>
- <div id="sampleBar" class="panel" style="display:none;border:2px dashed var(--lime);margin-bottom:16px"><b>🏟️ Your turfs</b> — add your turf to start bookings. <button class="btn btn-lime btn-sm" style="margin-left:8px" onclick="toggleSampleTurfs()">Load sample turfs (example only)</button></div>
+ 
  <div class="grid" id="turfGrid"></div>
  <div class="empty" id="turfEmpty" style="display:none">No turf matches this filter yet. Change the filter — or add your own turf below (name, area, price; photo optional).</div>
 </div></section>
@@ -288,10 +288,10 @@ try{
  <div class="sec-head"><h2>Team cost <em>splitter</em></h2><p>No more “who pays how much?” arguments. Enter the total and player count, get the per-head share, and send it to your team on WhatsApp.</p></div>
  <div class="two">
   <div class="panel"><div class="form-grid">
-   <div><label>Total turf cost ₹</label><input id="sTotal" type="number" value="900" min="0" oninput="calcSplit()"></div>
-   <div><label>Players count</label><input id="sPlayers" type="number" value="10" min="1" oninput="calcSplit()"></div>
+   <div><label>Total turf cost ₹</label><input id="sTotal" type="number" placeholder="e.g. 900" min="0" oninput="calcSplit()"></div>
+   <div><label>Players count</label><input id="sPlayers" type="number" placeholder="e.g. 10" min="1" oninput="calcSplit()"></div>
    <div><label>Extra (ball / water) ₹</label><input id="sExtra" type="number" value="0" min="0" oninput="calcSplit()"></div>
-   <div><label>Match label</label><input id="sLabel" value="Sunday 7PM Football" oninput="calcSplit()"></div>
+   <div><label>Match label</label><input id="sLabel" placeholder="e.g. Sunday 7PM Football" oninput="calcSplit()"></div>
   </div></div>
   <div class="panel">
    <div class="summary" id="splitOut"></div>
@@ -469,7 +469,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
 </svg></span></div>
  <p><a href="../">← Virelion Technologies</a> · TurfBook — All turfs, one app.</p>
- <p>Privacy: account, bookings &amp; posts save only on this device/browser. Payment access/confirmation only after exact amount + exact UTR verification. Sample listings are examples until real owners onboard; no fake ratings or income claims.</p>
+ <p>Privacy: your account, bookings &amp; posts sync to your account and save on this device for offline use. Payment access/confirmation only after exact amount + exact UTR verification. Listings are added by turf owners; no fake ratings or income claims.</p>
  <p><b>© 2026 Virelion Technologies. Product of Virelion Technologies.</b></p>
 </div></footer>
 
@@ -498,17 +498,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTi
 function money(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
-var SEED=[
- {id:'demo1',name:'Green Arena Turf',area:'Fairlands',sport:'Football 5s',price:800,flood:true,size:'90 x 50 ft',amen:['Floodlight','Parking','Drinking water','Changing room'],demo:true},
- {id:'demo2',name:'Floodlight Football Hub',area:'Alagapuram',sport:'Football 7s',price:1200,flood:true,size:'130 x 70 ft',amen:['Floodlight','Gallery','Parking','Washroom'],demo:true},
- {id:'demo3',name:'Box Cricket Kings',area:'Hasthampatti',sport:'Box Cricket',price:700,flood:true,size:'100 x 45 ft',amen:['Floodlight','Net covered','Scoreboard','Parking'],demo:true},
- {id:'demo4',name:'Morning Kick Turf',area:'Suramangalam',sport:'Football 5s',price:600,flood:false,size:'85 x 48 ft',amen:['Parking','Drinking water'],demo:true},
- {id:'demo5',name:'Night Strikers Arena',area:'Kondalampatti',sport:'Football 7s',price:1000,flood:true,size:'125 x 68 ft',amen:['Floodlight','Changing room','Cafeteria','Parking'],demo:true},
- {id:'demo6',name:'Sixer Box Turf',area:'Ammapet',sport:'Box Cricket',price:650,flood:true,size:'95 x 42 ft',amen:['Floodlight','Net covered','Parking'],demo:true}
-];
-function allTurfs(){return (load('tm_show_sample',false)?SEED:[]).concat(load('tm_turfs',[]))}
-function toggleSampleTurfs(){save('tm_show_sample',!load('tm_show_sample',false));renderTurfs();renderSlots();}
-function clearSampleTurfs(){save('tm_show_sample',false);renderTurfs();renderSlots();if(window.tcsUndo)tcsUndo('Sample turfs cleared — add your own turf',function(){save('tm_hide_sample',false);renderTurfs();renderSlots()});else toast('Sample turfs cleared — add your own turf');document.getElementById('owner').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('oName').focus()},450)}
+function allTurfs(){return load('tm_turfs',[])}
 var selSlot=null;
 
 function renderAreas(){
@@ -518,19 +508,19 @@ function renderAreas(){
  $('statTurfs').textContent=allTurfs().length;
 }
 function renderTurfs(){
- renderAreas();$('sampleBar').style.display='block';
+ renderAreas();
  var q=$('fSearch').value.toLowerCase(),sp=$('fSport').value,ar=$('fArea').value,pr=Number($('fPrice').value),fl=$('fFlood').checked;
  var list=allTurfs().filter(function(t){
   return (!q||(t.name+' '+t.area+' '+t.sport+' '+(t.amen||[]).join(' ')).toLowerCase().indexOf(q)>-1)&&(!sp||t.sport===sp)&&(!ar||t.area===ar)&&(t.price<=pr)&&(!fl||t.flood);
  });
  $('turfGrid').innerHTML=list.map(function(t){
-  return '<article class="turf">'+(t.photo?'<img src="'+t.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;display:block">':'')+'<div class="turf-top"><span class="badge">'+(t.demo?'Sample listing':'New partner · local')+'</span><span class="spot">'+(t.flood?'💡':'☀️')+'</span></div>'
+  return '<article class="turf">'+(t.photo?'<img src="'+t.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;display:block">':'')+'<div class="turf-top"><span class="badge">'+'Listed by owner'+'</span><span class="spot">'+(t.flood?'💡':'☀️')+'</span></div>'
   +'<div class="turf-body"><h3>'+esc(t.name)+'</h3>'
   +'<p class="meta">📍 '+esc(t.area)+', Salem · '+esc(t.sport)+' · '+esc(t.size)+(t.flood?' · 💡 Floodlight':' · Day only')+'</p>'
   +'<div class="chips">'+t.amen.map(function(a){return '<span class="chip">'+esc(a)+'</span>'}).join('')+'</div>'
   +'<div class="price-row"><div class="price"><b>'+money(t.price)+'</b> <span>/ hour</span></div>'
   +'<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lime btn-sm" onclick="pickTurf(\''+t.id+'\')">Book slot →</button>'
-  +(t.demo?'':'<button class="btn btn-ghost btn-sm" onclick="delTurf(\''+t.id+'\')">Delete</button>')+'</span></div></div></article>';
+  +(t.demo?'':'<button class="btn btn-ghost btn-sm" onclick="editTurf(\''+t.id+'\')">Edit</button><button class="btn btn-ghost btn-sm" onclick="delTurf(\''+t.id+'\')">Delete</button>')+'</span></div></div></article>';
  }).join('');
  $('turfEmpty').style.display=list.length?'none':'block';
  var cur=$('bTurf').value;
@@ -568,8 +558,8 @@ function bookSlot(){
  var name=$('bName').value.trim(),phone=$('bPhone').value.trim(),team=$('bTeam').value.trim();
  if(selSlot===null){toast('Please select a slot first ⚽');return}
  if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Enter your name and a valid 10-digit mobile number');return}
- var sess=load('tm_session',null);
- if(!sess||sess.guest){toast('Login to confirm your booking — browsing stays open');openAuth();return}
+ var sess=load('tcs_profile_turfbook',null);
+ if(!sess||!sess.email){toast('Login to confirm your booking');openAuth();return}
  var adv=Math.round(t.price*0.3);
  var bid='TM'+Date.now().toString(36).toUpperCase();
  var bookings=load('tm_bookings',[]);
@@ -643,6 +633,7 @@ function delTurf(id){
 }
 function calcSplit(){
  var total=Number($('sTotal').value)||0,players=Math.max(1,Number($('sPlayers').value)||1),extra=Number($('sExtra').value)||0,label=$('sLabel').value||'Turf match';
+ if(!total){$('splitOut').innerHTML='Enter the total turf cost and player count — per-head share will show here.';return}
  var grand=total+extra,per=Math.ceil(grand/players);
  $('splitOut').innerHTML='<b>'+esc(label)+'</b><br>Turf '+money(total)+' + Extra '+money(extra)+' = <b>'+money(grand)+'</b><br>'+players+' players · Per head: <span class="big">'+money(per)+'</span>';
  $('splitWa').href='https://wa.me/?text='+encodeURIComponent('⚽ '+label+'\nTotal: '+money(grand)+' ('+players+' players)\nPer head: '+money(per)+'\nPlease send your advance share. — TurfBook');
@@ -682,12 +673,19 @@ function tournamentEnquiry(){
  var msg='Hi TurfBook 🏆 Tournament enquiry\nSport: '+$('tSport').value+'\nTeams: '+$('tTeams').value+'\nDate: '+($('tDate').value||'flexible')+'\nMy mobile: '+phone;
  window.open('https://wa.me/919047070597?text='+encodeURIComponent(msg),'_blank');
 }
+var editingTurfId=null;
+function editTurf(id){var t=load('tm_turfs',[]).filter(function(x){return x.id===id})[0];if(!t)return;
+ editingTurfId=id;$('oName').value=t.name;$('oArea').value=t.area;$('oSport').value=t.sport;$('oPrice').value=t.price;
+ $('oSize').value=t.size||'';$('oAmen').value=(t.amen||[]).join(', ');$('oFlood').checked=!!t.flood;
+ document.getElementById('owner').scrollIntoView({behavior:'smooth'});toast('Editing '+t.name+' — change details and tap List my turf to save');}
 function addTurf(){
  var name=$('oName').value.trim(),area=$('oArea').value.trim(),phone=$('oPhone').value.trim();
  if(!name||!area||!/^[6-9]\d{9}$/.test(phone)){toast('Enter turf name, area and a valid 10-digit owner mobile');return}
  var amen=$('oAmen').value.split(',').map(function(s){return s.trim()}).filter(Boolean);
  var finish=function(photo){var turfs=load('tm_turfs',[]);
- turfs.unshift({id:'own'+Date.now().toString(36),name:name,area:area,sport:$('oSport').value,price:Math.max(100,Number($('oPrice').value)||800),flood:$('oFlood').checked,size:$('oSize').value.trim()||'Standard',amen:amen.length?amen:['Parking'],demo:false,photo:photo||''});
+ var rec={id:editingTurfId||('own'+Date.now().toString(36)),name:name,area:area,sport:$('oSport').value,price:Math.max(100,Number($('oPrice').value)||800),flood:$('oFlood').checked,size:$('oSize').value.trim()||'Standard',amen:amen.length?amen:['Parking'],demo:false,photo:photo||''};
+ if(editingTurfId){turfs=turfs.map(function(x){return x.id===editingTurfId?Object.assign({},x,rec,{photo:photo||x.photo||''}):x});editingTurfId=null;}
+ else turfs.unshift(rec);
  save('tm_turfs',turfs);renderTurfs();renderSlots();
  toast('Your turf is listed 🏟️ See it in the listings above');
  document.getElementById('turfs').scrollIntoView({behavior:'smooth'});};
@@ -717,8 +715,8 @@ function renderPlans(){
  }).join('');
 }
 function buyPlan(i){
- var sess=load('tm_session',null);
- if(!sess||sess.guest){toast('Login to choose a plan — browsing stays open');openAuth();return}
+ var sess=load('tcs_profile_turfbook',null);
+ if(!sess||!sess.email){toast('Login to choose a plan');openAuth();return}
  openCheckout('TurfBook Owner '+PLANS[i].name+' plan',PLANS[i].amt,'turfbook-plan-'+PLANS[i].name.toLowerCase());
 }
 
@@ -740,7 +738,7 @@ function openCheckout(item,baseRupees,appItem){
  +'<div><label>12-digit UTR (from your payment)</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="123456789012"></div>'
  +'<div class="err" id="payErr"></div>'
  +'<button class="btn btn-lime" onclick="submitPay()">✅ Paid — Verify</button></div>';
- var sess=load('tm_session',null);
+ var sess=load('tcs_profile_turfbook',null);
  if(sess&&sess.email)$('payEmail').value=sess.email;
  $('payModal').classList.add('open');
 }
@@ -759,7 +757,7 @@ function submitPay(){
 
 /* Auth */
 var authMode='login';
-function openAuth(){(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('open')}
+function openAuth(){var g=$('tcs-auth-gate');if(g)g.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 function closeModal(id){$(id).classList.remove('open')}
 function authTab(m){
  authMode=m;
@@ -940,25 +938,27 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
  <div class="tcs-auth-card">
+  <img src="../assets/virelion-logo.svg" alt="Virelion Technologies logo" width="64" height="64" style="display:block;margin:0 auto 10px;border-radius:16px">
   <h1>TurfBook</h1>
+  <p style="text-align:center;color:#6b7280;font-weight:700;margin:0 0 8px">Product of Virelion Technologies</p>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
-   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">6-digit code from your email</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-verify">Verify code &amp; login</button>
    </div>
-   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp">Email me a login code</button>
    <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
    <div id="tcs-pw-row" hidden>
     <label for="tcs-pw">Password</label>
     <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
-    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
-    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login">Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup">New here? Create account</button>
    </div>
   </div>
   <form id="tcs-profile-form" hidden></form>
@@ -1010,11 +1010,9 @@ function loadSdk(){if(client())return Promise.resolve(true);
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
- if(authReady)return authReady;
- setLoading(true);
- authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
-  window.__tcsRestMode=restMode;return true;});
- return authReady;}
+ if(!authReady){authReady=loadSdk().then(function(ok){restMode=!ok;
+  window.__tcsRestMode=restMode;return true;});}
+ return Promise.resolve(true);}
 /* ---- direct REST fallback (no SDK needed) ---- */
 function restToken(){return restSession&&restSession.access_token;}
 function saveRestSession(sess){restSession=sess;
@@ -1123,7 +1121,12 @@ function init(){
  document.querySelectorAll("button,a").forEach(function(el){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
- gate.hidden=false;setLoading(true);
+ gate.hidden=false;setLoading(false);
+ if(location.hash&&(location.hash.indexOf("error=")>-1||location.hash.indexOf("error_description=")>-1)){
+  try{var ep=new URLSearchParams(location.hash.slice(1));
+   say(decodeURIComponent((ep.get("error_description")||"Login link expired. Please login again.").replace(/\+/g," ")));
+   history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+  ensureAuth();return;}
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");
@@ -1150,11 +1153,7 @@ function init(){
 }
 document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
- ensureAuth().then(function(){var c=client();
-  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
-  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
-  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
-  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
+ window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();};
 document.getElementById("tcs-send-otp").onclick=function(){
  var email=document.getElementById("tcs-email").value.trim();
  if(!validEmail(email))return say("Please enter a valid email address.");
@@ -1163,7 +1162,7 @@ document.getElementById("tcs-send-otp").onclick=function(){
   var done=function(err){if(err)return say(err);
    document.getElementById("tcs-otp-row").hidden=false;
    say("Code sent to "+email+". Check inbox (and spam).",1);};
-  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true,emailRedirectTo:AUTH_REDIRECT}})
    .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
    .catch(function(){done("Could not send code. Check internet and try again.");});
   else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
@@ -1192,13 +1191,13 @@ function pwAuth(signup){
  if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
  say(signup?"Creating account…":"Logging in…",1);
  ensureAuth().then(function(){var c=client();
-  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw,options:{emailRedirectTo:AUTH_REDIRECT}}):c.auth.signInWithPassword({email:email,password:pw});
    p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
     if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
     else say("Account created. Confirm your email, then login.",1);})
    .catch(function(){say("Login failed. Check internet and try again.");});return;}
   var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
-  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
+  restFetch(path,{method:"POST",body:signup?{email:email,password:pw,options:{email_redirect_to:AUTH_REDIRECT}}:{email:email,password:pw}}).then(function(r){
    if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
    if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
    else say("Account created. Confirm your email, then login.",1);})
@@ -1206,7 +1205,11 @@ function pwAuth(signup){
 document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
 document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
 function doLogout(){var c=client();pushSync();
- function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ function done(){user=null;saveRestSession(null);
+   try{localStorage.removeItem("tcs_profile_"+SLUG);
+    for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+     if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k);}}catch(e){}
+   location.reload();}
  if(c)c.auth.signOut().then(done).catch(done);
  else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
  else{saveRestSession(null);done();}}
@@ -1310,7 +1313,7 @@ function build(){
  document.querySelectorAll(sels).forEach(function(el){
   if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
   var t=(el.textContent||"").trim().replace(/\s+/g," ");
-  if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
+  var dk=t.toLowerCase().replace(/[^a-z0-9]+/g,"");if(!t||t.length>42||seen[dk]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[dk]=1;items.push({t:t,el:el});});
  if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
  items.slice(0,18).forEach(function(it){
   var b=document.createElement("button");b.type="button";b.textContent=it.t;
@@ -1415,5 +1418,59 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 })();
 </script>
 <!-- /tcs-chatbot-ai -->
+<!--tcs-login-visible-->
+<script id="tcs-login-visible-js">
+(function(){
+var KEY="tcs_login_seen_"+location.pathname;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+function email(){
+ var em=document.getElementById("tcs-pm-email");
+ if(em&&em.textContent.trim())return em.textContent.trim();
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
+  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
+   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
+ return "";}
+function show(){
+ var gate=document.getElementById("tcs-auth-gate");
+ var name="this app";
+ if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
+ var ov=document.createElement("div");ov.id="tcs-login-visible";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
+ ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ var em=email();
+ ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
+ +'<div style="font-size:40px;line-height:1">🔐</div>'
+ +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
+ +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
+ +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
+ +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
+ ov.querySelector("h1").textContent=name;
+ if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
+ ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
+ document.body.appendChild(ov);
+ document.getElementById("tcs-lv-continue").onclick=function(){
+  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
+ document.getElementById("tcs-lv-switch").onclick=function(){
+  try{sessionStorage.removeItem(KEY);}catch(e){}
+  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
+  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
+  location.reload();};}
+var tries=0;
+function check(){
+ tries++;
+ var gate=document.getElementById("tcs-auth-gate");
+ var btn=document.getElementById("tcs-profile-btn");
+ if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
+ if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
+ if(tries<60)setTimeout(check,500);}
+setTimeout(check,1800);
+})();
+</script>
+<!--/tcs-login-visible-->
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=2").catch(function(){});});}</script>
 </body>
 </html>
