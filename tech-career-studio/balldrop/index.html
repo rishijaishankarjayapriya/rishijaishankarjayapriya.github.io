@@ -176,7 +176,23 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
     </div>
   </div>
 
-  <footer>
+  
+<!-- tcs-perm-center --><style id="tcs-perm-css">
+.tcs-perm{max-width:1060px;margin:28px auto;padding:22px;border-radius:22px;background:linear-gradient(145deg,rgba(16,24,40,.96),rgba(10,16,28,.96));color:#f4f7ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.tcs-perm h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.02em}
+.tcs-perm .sub{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.55}
+.tcs-perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tcs-perm-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:15px}
+.tcs-perm-card b{display:block;font-size:15px;margin-bottom:5px}
+.tcs-perm-card p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85;min-height:39px}
+.tcs-perm-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;background:#22c55e;color:#04120a}
+.tcs-perm-btn[disabled]{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+.tcs-perm-status{display:block;margin-top:9px;font-size:12px;opacity:.9;word-break:break-word}
+.tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+@media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
+</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Daily challenge and new-level alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep score and skins safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div><div class="tcs-perm-card"><b>☀️ Keep screen on</b><p>Screen stays on while you play.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="wake">Enable</button><span class="tcs-perm-status" data-tcs-status="wake"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer>
     © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
     BallDrop is an original game by Tech Career Studio, Salem.
   </footer>
@@ -619,6 +635,67 @@ resize();buildLevel(level,level*7919+13);
 ballY=-70;cameraY=ballY;
 renderSkins();refreshAuthBtn();updateHud();
 requestAnimationFrame(loop);
+</script>
+
+<script id="tcs-perm-js">
+(function(){
+var slug=document.title.split(/[—|]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+function key(t){return 'tcs_perm_'+slug+'_'+t}
+function setStatus(t,msg,ok){var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent=msg;
+ var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b&&ok){b.textContent='Enabled ✓';b.disabled=true}
+ try{localStorage.setItem(key(t),ok?'granted':msg)}catch(e){}}
+document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
+ var t=btn.getAttribute('data-tcs-perm');
+ try{if(localStorage.getItem(key(t))==='granted'&&t!=='camera'&&t!=='mic'){btn.textContent='Enabled ✓';btn.disabled=true;
+  var s=document.querySelector('[data-tcs-status="'+t+'"]');if(s)s.textContent='Already enabled on this device.'}}catch(e){}
+ btn.addEventListener('click',function(){
+  if(t==='notif'){
+   if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   Notification.requestPermission().then(function(p){
+    if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
+     try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
+    else setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   }).catch(function(){setStatus(t,'Could not enable. Check browser site settings.',false)});
+  }
+  else if(t==='location'){
+   if(!navigator.geolocation)return setStatus(t,'Location not supported in this browser.',false);
+   setStatus(t,'Finding your location…',false);
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude.toFixed(3),lng=pos.coords.longitude.toFixed(3);
+    setStatus(t,'Location on ('+lat+', '+lng+'). Nearby results will be better.',true);
+    try{localStorage.setItem(key('coords'),lat+','+lng)}catch(e){}
+   },function(){setStatus(t,'Location denied. Allow it in browser site settings for nearby results.',false)},{timeout:10000});
+  }
+  else if(t==='camera'||t==='mic'){
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
+    if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
+      setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
+    else setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()})},2500);
+    setStatus(t,(t==='camera'?'Camera':'Microphone')+' works ✓ Preview stops automatically.',true);
+    var b=document.querySelector('[data-tcs-perm="'+t+'"]');if(b){b.textContent='Test again';b.disabled=false}
+   }).catch(function(){setStatus(t,'Denied. Allow it in browser site settings to use this feature.',false)});
+  }
+  else if(t==='files'){
+   var inp=document.createElement('input');inp.type='file';inp.accept='image/*,.pdf';
+   inp.onchange=function(){if(inp.files&&inp.files[0])setStatus(t,'Selected: '+inp.files[0].name+' ✓',true)};
+   inp.click();
+  }
+  else if(t==='storage'){
+   if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){
+    setStatus(t,ok?'Offline storage protected. Your data stays safe.':'Storage allowed; browser may clear it if space is low.',true);
+   }).catch(function(){setStatus(t,'Storage permission not available here.',false)})}
+   else setStatus(t,'Offline storage not supported in this browser.',false);
+  }
+  else if(t==='wake'){
+   if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){
+    setStatus(t,'Screen will stay on while this page is open.',true);
+   }).catch(function(){setStatus(t,'Could not keep screen on. Check battery saver settings.',false)})}
+   else setStatus(t,'Keep-screen-on not supported in this browser.',false);
+  }
+ });
+});
+})();
 </script>
 </body>
 </html>
