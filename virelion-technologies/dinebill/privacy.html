@@ -1,4 +1,29 @@
-<!DOCTYPE html><html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 --><meta charset="UTF-8">
+<!DOCTYPE html><html lang="en"><head><script>/*virelion-english4*/(function(){try{
+var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
+var GREET="Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤";
+var PAIRS=[['PHONE THIRUPPU DA!','ROTATE YOUR PHONE!'],['Phone thiruppu da!','Rotate your phone!'],['THIRUPPU','ROTATE'],['Vanakkam anna','Welcome'],['Welcome anna','Welcome'],['Vanakkam','Welcome'],['vanakkam','welcome'],['Naan KadaiMate AI','I am KadaiMate AI'],['Innaiki sales evlo?','How much did we sell today?'],['Stock low edhu?','What stock is low?'],['Udhaar yaar evlo?','Who owes credit?'],['Naalaikku forecast','Tomorrow forecast'],['Naalaiku forecast','Tomorrow forecast'],['Tanglish / Tamil / English-la kelunga','Ask in English'],['English-la kelunga','Ask in English'],['Voice-um pesalam','Voice works too'],['voice reply-um varum','voice replies are available'],['En location','My location'],['en location','my location'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance'],['kelunga','please ask'],['pesalam','we can talk']];
+function scrub(v,blankOld){if(typeof v!=='string'||!v)return v;var o=v;
+ o=o.replace(/(?:Vanakkam|Welcome) anna[\s\S]{0,260}?Voice-um pesalam\s*🎤/g,GREET);
+ o=o.replace(/(?:Vanakkam|Welcome) anna[^"\\]{0,260}?kelunga[^"\\]{0,80}/g,GREET);
+ PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});
+ o=o.split(OLD).join(blankOld?'':NEW);
+ return o}
+window.__virelionScrubString=function(v){return scrub(v,/kadaimate/.test(location.pathname))};
+window.__virelionOldEmail=OLD;
+[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v,/kadaimate-v1/.test(k));if(n!==v)st.setItem(k,n)}}catch(e){}});
+var busy=false;
+function fixDom(){if(busy||!document.body)return;busy=true;try{
+ document.querySelectorAll('input,textarea').forEach(function(el){
+  if(el.value&&el.value.indexOf(OLD)>-1)el.value='';
+  if(el.placeholder){var p=scrub(el.placeholder,false);if(p!==el.placeholder)el.placeholder=p}});
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){if(!n.nodeValue)continue;var t=scrub(n.nodeValue,false);if(t!==n.nodeValue)n.nodeValue=t}
+}catch(e){}busy=false}
+function start(){fixDom();
+ try{var t=null;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(fixDom,120)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value','placeholder']})}catch(e){}
+ var c=0,iv=setInterval(function(){fixDom();if(++c>30)clearInterval(iv)},1000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DineBill Privacy Policy | Virelion Technologies</title>
 <style>body{font-family:system-ui,sans-serif;background:#330d0d;color:#f8fafc;margin:0;padding:32px 18px;line-height:1.65}
@@ -19,12 +44,4 @@ h1{color:#f59e0b}a{color:#f59e0b}footer{opacity:.85;margin-top:28px}</style></he
 <circle cx="256" cy="128" r="26"/>
 </g>
 <text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
-</svg></span></div></footer></main><script>/*virelion-english3*/(function(){try{
-var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
-var PAIRS=[[OLD,NEW],['Vanakkam','Welcome'],['vanakkam','welcome'],['En location','My location'],['en location','my location'],['voice reply-um varum','voice replies are available'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance']];
-function scrub(v){if(!v)return v;var o=v;PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});return o}
-[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v);if(n!==v)st.setItem(k,n)}}catch(e){}});
-function fixDom(){try{document.querySelectorAll('input,textarea').forEach(function(el){if(el.value&&el.value.indexOf(OLD)>-1)el.value=el.value.split(OLD).join('');if(el.placeholder)el.placeholder=scrub(el.placeholder)});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=scrub(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}catch(e){}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixDom);else fixDom();
-var _n=0,_iv=setInterval(function(){fixDom();if(++_n>20)clearInterval(_iv)},1500);
-}catch(e){}})();</script></body></html>
+</svg></span></div></footer></main></body></html>

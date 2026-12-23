@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<head><script>/*virelion-english4*/(function(){try{
+var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
+var GREET="Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤";
+var PAIRS=[['PHONE THIRUPPU DA!','ROTATE YOUR PHONE!'],['Phone thiruppu da!','Rotate your phone!'],['THIRUPPU','ROTATE'],['Vanakkam anna','Welcome'],['Welcome anna','Welcome'],['Vanakkam','Welcome'],['vanakkam','welcome'],['Naan KadaiMate AI','I am KadaiMate AI'],['Innaiki sales evlo?','How much did we sell today?'],['Stock low edhu?','What stock is low?'],['Udhaar yaar evlo?','Who owes credit?'],['Naalaikku forecast','Tomorrow forecast'],['Naalaiku forecast','Tomorrow forecast'],['Tanglish / Tamil / English-la kelunga','Ask in English'],['English-la kelunga','Ask in English'],['Voice-um pesalam','Voice works too'],['voice reply-um varum','voice replies are available'],['En location','My location'],['en location','my location'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance'],['kelunga','please ask'],['pesalam','we can talk']];
+function scrub(v,blankOld){if(typeof v!=='string'||!v)return v;var o=v;
+ o=o.replace(/(?:Vanakkam|Welcome) anna[\s\S]{0,260}?Voice-um pesalam\s*🎤/g,GREET);
+ o=o.replace(/(?:Vanakkam|Welcome) anna[^"\\]{0,260}?kelunga[^"\\]{0,80}/g,GREET);
+ PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});
+ o=o.split(OLD).join(blankOld?'':NEW);
+ return o}
+window.__virelionScrubString=function(v){return scrub(v,/kadaimate/.test(location.pathname))};
+window.__virelionOldEmail=OLD;
+[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v,/kadaimate-v1/.test(k));if(n!==v)st.setItem(k,n)}}catch(e){}});
+var busy=false;
+function fixDom(){if(busy||!document.body)return;busy=true;try{
+ document.querySelectorAll('input,textarea').forEach(function(el){
+  if(el.value&&el.value.indexOf(OLD)>-1)el.value='';
+  if(el.placeholder){var p=scrub(el.placeholder,false);if(p!==el.placeholder)el.placeholder=p}});
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){if(!n.nodeValue)continue;var t=scrub(n.nodeValue,false);if(t!==n.nodeValue)n.nodeValue=t}
+}catch(e){}busy=false}
+function start(){fixDom();
+ try{var t=null;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(fixDom,120)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value','placeholder']})}catch(e){}
+ var c=0,iv=setInterval(function(){fixDom();if(++c>30)clearInterval(iv)},1000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KadaiMate AI — Smart Shop App</title>
@@ -296,15 +321,15 @@ body{background:#eef4ee}
 .more-grid button{border:1px solid var(--line);background:#f7fbf7;border-radius:16px;padding:15px 8px;font-weight:800;color:var(--ink);cursor:pointer}
 @media(max-width:1023px){
  .nav{display:none!important}
- .wrap{padding:12px 12px 132px}
+ .wrap{padding:12px 12px 32px}
  .needs{grid-template-columns:1fr 1fr}
- .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:180;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(16,60,38,.28);padding:8px}
+ .bottomnav{display:none!important}
  .bottomnav button{border:none;background:transparent;border-radius:17px;padding:8px 2px;color:#5b7264;font-weight:800;font-size:.72rem;cursor:pointer}
  .bottomnav button i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
  .bottomnav button.on{background:#0b7a4b;color:#fff}
- .fab{bottom:calc(92px + env(safe-area-inset-bottom));right:14px;padding:13px 16px}
- .chat-panel{bottom:calc(158px + env(safe-area-inset-bottom))}
- footer{padding-bottom:120px}
+ .fab{bottom:calc(16px + env(safe-area-inset-bottom));right:14px;padding:13px 16px}
+ .chat-panel{bottom:calc(82px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:96px}
 }
 @media(max-width:520px){.today-strip{grid-template-columns:1fr 1fr 1fr;gap:8px}.today-strip b{font-size:1rem}.need{padding:15px 12px}.greet{padding:20px}}
 
@@ -636,16 +661,9 @@ try{
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" width="30" height="30" style="border-radius:8px;vertical-align:middle;margin-right:8px"><b style="color:var(--ink)">KadaiMate AI</b> — an original product by <a href="../">Virelion Technologies</a>, Salem · Call / WhatsApp <a href="tel:+919047070597">90470 70597</a><br>
 Your shop data syncs to your account. © 2026 Virelion Technologies. Product of Virelion Technologies. · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a><br>
 Want KadaiMate for your shop? <a target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Virelion%20Technologies%2C%20I%20want%20KadaiMate%20AI%20for%20my%20shop.%20Please%20share%20details.">Chat on WhatsApp →</a>
-</footer>
+<div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
-<nav class="bottomnav" id="bottomNav" aria-label="App menu">
-<button data-view="dashboard" class="on"><i>🏠</i>Home</button>
-<button data-view="orders"><i>💬</i>Orders</button>
-<button data-view="pos"><i>🧾</i>Bill</button>
-<button data-view="udhaar"><i>📒</i>Credit</button>
-<button id="moreBtn"><i>☰</i>More</button>
-</nav>
 <div class="more-sheet" id="moreSheet"><h3 style="margin:0 0 12px">All features</h3><div class="more-grid" id="moreGrid"></div></div>
 <button class="fab" id="fabChat" aria-label="Open KadaiMate AI chatbot">🤖 AI Chatbot</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="KadaiMate AI chatbot">
@@ -1170,7 +1188,10 @@ function migrateAI(){
     if(c.visits==null)c.visits=[26,18,14,31,7][i]??8;
   });
   if(!S.reminders)S.reminders=[];
-  if(!S.aiChat)S.aiChat=[{from:"out",text:"Welcome 🙏 I am KadaiMate AI. Ask “How much did we sell today?”, “What stock is low?”, “Who owes credit?”, “Tomorrow forecast” — in English. Voice works too 🎙️"}];
+  if(!Array.isArray(S.aiChat)||!S.aiChat.length)S.aiChat=[{from:"out",text:"Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤"}];
+  /* english4: stored Tanglish greeting must never survive a reload/cloud restore */
+  S.aiChat=S.aiChat.map(m=>{if(m&&typeof m.text==="string"&&/(Vanakkam|anna 🙏 Naan|Naan KadaiMate|Innaiki sales evlo|Stock low edhu|Udhaar yaar evlo|Naalaik+u forecast|kelunga|Voice-um pesalam)/.test(m.text))return{...m,text:"Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤"};return m});
+  if(Array.isArray(S.chat))S.chat=S.chat.map(m=>{if(m&&typeof m.text==="string"&&window.__virelionScrubString)return{...m,text:window.__virelionScrubString(m.text)};return m});
 }
 migrateAI();
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -2025,7 +2046,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=auth17").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=english4").catch(()=>{});
 }
 
 
@@ -2035,7 +2056,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   const chips=["How much did we sell today?","What stock is low?","Who owes credit?","Tomorrow forecast","What offer can we run?","What is the delivery status?"];
   $("#fabChips").innerHTML=chips.map(q=>`<button class="chip" data-fabq="${esc(q)}">${esc(q)}</button>`).join("");
   function draw(){
-    body.innerHTML=(S.aiChat.length?S.aiChat:[{from:"out",text:"Welcome 🙏 I am KadaiMate AI. Ask about sales, stock, credit and forecast — you can place orders too!"}])
+    body.innerHTML=(S.aiChat.length?S.aiChat:[{from:"out",text:"Welcome 🙏 I am KadaiMate AI. Ask me: 'Today's sales?', 'Which stock is low?', 'Who owes credit?', 'Tomorrow's forecast'. You can also use voice 🎤"}])
       .map(m=>`<div class="msg ${m.from}">${esc(m.text)}</div>`).join("");
     body.scrollTop=body.scrollHeight;
   }
@@ -2071,6 +2092,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   const A=S.access;
   if(!Array.isArray(A.requests))A.requests=[];
   if(!Array.isArray(A.licenses))A.licenses=[];
+  /* english4: old support email must never prefill Admin/customer fields */
+  const OLD_EMAIL=window.__virelionOldEmail||('techcareerstudio'+'.salem@'+'gmail.com');
+  [A.requests,A.licenses,A.payments].forEach(list=>{if(Array.isArray(list))list.forEach(r=>{if(r&&r.email===OLD_EMAIL)r.email=""})});
+  if(A.email===OLD_EMAIL)A.email="";
   const normEmail=e=>String(e||"").trim().toLowerCase();
   const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normEmail(e));
   const normPhone10=p=>{let d=String(p||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("91"))d=d.slice(2);if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d};
@@ -2105,6 +2130,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   });
   function drawAccess(){
     checkExpiry();
+    const _af=$("#adminForm");const _ae=_af&&_af.querySelector('[name="email"]');if(_ae&&_ae.value===OLD_EMAIL)_ae.value="";
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
       ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ••••${esc(String(A.key||"").slice(-4))}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · All live features are open.</div>`
@@ -2118,7 +2144,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const b=e.target.closest&&e.target.closest("[data-reqfill]");if(!b)return;
     const r=A.requests[+b.getAttribute("data-reqfill")];if(!r)return;
     const f=$("#adminForm");if(!f)return;
-    f.req.value=reqCode(r);f.email.value=r.email||"";f.phone.value="91"+r.phone;f.shop.value=r.shop;
+    const setF=(n,v)=>{const el=f.querySelector('[name="'+n+'"]');if(el)el.value=v};
+    setF("req",reqCode(r));setF("email",(r.email&&r.email!==OLD_EMAIL)?r.email:"");setF("phone","91"+r.phone);setF("shop",r.shop);
     toast("👑 Admin form auto-filled — enter PIN and tap Approve");
   });
   /* Auto-generate request code preview as customer types */
@@ -2233,7 +2260,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       toast(trial?("⏱️ ₹10 trial Live Mode unlocked — "+leftText(trial.expiresAt)):"🔓 Live mode unlocked — welcome "+A.shop+"!");}
   });
   /* Demo unlimited: no feature blocking. ₹10 trial auto-expires after 24 hours. */
-  document.addEventListener("kadaimate-login",e=>{if(e.detail&&e.detail.email){document.querySelectorAll('input[name="email"]').forEach(i=>i.value=e.detail.email)}});if(window.kadaimateUser&&window.kadaimateUser.email)document.querySelectorAll('input[name="email"]').forEach(i=>{if(!i.value)i.value=window.kadaimateUser.email});drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
+  const fillLoginEmail=em=>{if(!em||em===OLD_EMAIL)return;document.querySelectorAll('input[name="email"]').forEach(i=>{if(i.closest("#adminForm"))return;i.value=em})};
+  document.addEventListener("kadaimate-login",e=>{if(e.detail)fillLoginEmail(e.detail.email)});if(window.kadaimateUser)fillLoginEmail(window.kadaimateUser.email);drawAccess();setInterval(()=>{if(checkExpiry())renderAll();else if(A.approved&&A.expiresAt)drawAccess()},60000);
 })();
 
 /* ---- hook into renderAll + first run ---- */
@@ -2389,8 +2417,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
    document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
    window.scrollTo({top:0,behavior:"smooth"});
  }
- document.querySelector("#bottomNav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(b)go(b.dataset.view)});
- document.querySelector("#moreBtn").onclick=()=>document.querySelector("#moreSheet").classList.toggle("open");
+ const _mb=document.querySelector("#moreBtn");if(_mb)_mb.onclick=()=>document.querySelector("#moreSheet").classList.toggle("open");
  document.addEventListener("click",e=>{
    const g=e.target.closest("[data-goto]");if(g){e.preventDefault();go(g.dataset.goto)}
    const n=e.target.closest("#mainNav button");if(n){e.preventDefault();go(n.dataset.view)}
@@ -2712,7 +2739,7 @@ function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileB
  pullSync();startSyncWatch();}
 function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
  if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/^tcs_dp_/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_sync_ts_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
- d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
+ var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
 function pushRow(app,data){if(!user)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
@@ -2736,7 +2763,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -2938,7 +2965,7 @@ function build(){
  var nav=document.createElement("div");nav.id="tcs-drawer-nav";
  nav.innerHTML='<div class="tcs-dn-title">Menu</div>';
  var seen={},items=[];
- var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
+ var sels="#moreGrid button,.bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
  document.querySelectorAll(sels).forEach(function(el){
   if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
   var t=(el.textContent||"").trim().replace(/\s+/g," ");
@@ -3029,13 +3056,5 @@ setTimeout(check,1800);
 </script>
 <!--/tcs-login-visible-->
 
-<script>/*virelion-english3*/(function(){try{
-var OLD='techcareerstudio'+'.salem@'+'gmail.com',NEW='vireliontechnologies@gmail.com';
-var PAIRS=[[OLD,NEW],['Vanakkam','Welcome'],['vanakkam','welcome'],['En location','My location'],['en location','my location'],['voice reply-um varum','voice replies are available'],['Order edukka','Take orders'],['Bill podu','Create bills'],['Ledger paaru','View ledger'],['Stock paaru','View stock'],['Report paaru','View reports'],['Yaaru kadan, reminder anupu','See who owes credit and send reminders'],['Innaiki enna nadakkudhu','What is happening today'],['oru paarvaiyilae','at a glance']];
-function scrub(v){if(!v)return v;var o=v;PAIRS.forEach(function(p){o=o.split(p[0]).join(p[1])});return o}
-[localStorage,sessionStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);if(!k||/password|token/i.test(k))continue;var v=st.getItem(k),n=scrub(v);if(n!==v)st.setItem(k,n)}}catch(e){}});
-function fixDom(){try{document.querySelectorAll('input,textarea').forEach(function(el){if(el.value&&el.value.indexOf(OLD)>-1)el.value=el.value.split(OLD).join('');if(el.placeholder)el.placeholder=scrub(el.placeholder)});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=scrub(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}catch(e){}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixDom);else fixDom();
-var _n=0,_iv=setInterval(function(){fixDom();if(++_n>20)clearInterval(_iv)},1500);
-}catch(e){}})();</script></body>
+</body>
 </html>
