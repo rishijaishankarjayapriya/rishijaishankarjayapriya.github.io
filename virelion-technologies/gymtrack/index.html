@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- virelion3 --><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GymTrack — Gym Manager, Workout & Diet | Virelion Technologies</title>
 <meta name="description" content="GymTrack: member register, expiry alerts, check-in, workout plans, BMI and calorie calculator for gyms. Product of Virelion Technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ try{
 #tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
 #tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
 #tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
-#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#facc15,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#facc15,#fff);border-radius:99px;animation:tcsLoad .75s ease forwards}
 #tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
 @keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -128,7 +128,7 @@ try{
 <circle cx="256" cy="128" r="26"/>
 </g>
 <text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
-</svg></span></div><small style="margin-top:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- VIRELION-SPLASH-END -->
+</svg></span></div><small style="margin-top:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,800);s.addEventListener('click',h)})();</script><!-- VIRELION-SPLASH-END -->
 <header><div class="wrap nav"><a class="logo" href="#">🏋️ Gym<span>Track</span></a>
 <nav><a href="#app">App</a><a href="#pricing">Pricing</a><a href="../">← Virelion Technologies</a></nav>
 </div></header>
@@ -138,7 +138,7 @@ try{
 <h1>Members. Expiry.<br>Workout. <em>All in one app.</em></h1>
 <p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Say goodbye to the register notebook.</p>
 <div class="cta"><a class="btn" href="#app" style="text-decoration:none">▶ Start with my members</a><a class="btn ghost" href="#pricing">See plans · ₹10 trial</a></div>
-<p class="note" style="margin-top:14px">Login to start. Add your own members; your data syncs to your account.</p>
+<p class="note" style="margin-top:14px">Add your own members; your data syncs to your account.</p>
 <div class="stats">
 <div class="stat"><b id="stMembers">0</b><small>Total Members</small></div>
 <div class="stat"><b id="stActive">0</b><small>Active Memberships</small></div>
@@ -159,8 +159,8 @@ try{
 <div><label>Member Name</label><input required id="mName" placeholder="e.g. Karthik S"></div>
 <div><label>Phone (WhatsApp)</label><input id="mPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
 <div><label>Plan</label><select id="mPlan"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select></div>
-<div><label>Fee ₹</label><input id="mFee" type="number" min="0" value="1000"></div>
-<div><label>Paid ₹</label><input id="mPaid" type="number" min="0" value="1000"></div>
+<div><label>Fee ₹</label><input id="mFee" type="number" min="0" placeholder="Monthly fee"></div>
+<div><label>Paid ₹</label><input id="mPaid" type="number" min="0" placeholder="Amount paid"></div>
 <div><label>Photo (optional)</label><input id="mPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
 <button class="btn" type="submit">Add Member</button></form></div>
 <div class="row mt"><input id="memSearch" placeholder="🔍 Search member name or phone..." style="max-width:340px" oninput="renderMembers()"><select id="memFilter" style="max-width:220px" onchange="renderMembers()"><option value="all">All members</option><option value="active">Active</option><option value="expiring">Expiring in 7 days</option><option value="expired">Expired</option><option value="due">Fee due</option></select><span class="note" id="memCount"></span></div>
@@ -182,10 +182,10 @@ try{
 
 <div class="panel" id="p-health">
 <div class="card"><h3>🥗 BMI + Diet Calorie Calculator</h3><form class="form" id="bmiForm">
-<div><label>Age</label><input id="bAge" type="number" min="10" max="100" value="25" required></div>
+<div><label>Age</label><input id="bAge" type="number" min="10" max="100" placeholder="Your age" required></div>
 <div><label>Gender</label><select id="bGender"><option value="m">Male</option><option value="f">Female</option></select></div>
-<div><label>Height (cm)</label><input id="bHeight" type="number" min="100" max="230" value="170" required></div>
-<div><label>Weight (kg)</label><input id="bWeight" type="number" min="30" max="250" value="70" required></div>
+<div><label>Height (cm)</label><input id="bHeight" type="number" min="100" max="230" placeholder="Height in cm" required></div>
+<div><label>Weight (kg)</label><input id="bWeight" type="number" min="30" max="250" placeholder="Weight in kg" required></div>
 <div><label>Activity</label><select id="bAct"><option value="1.2">Sedentary</option><option value="1.375">Light (1-3 days)</option><option value="1.55" selected>Moderate (3-5 days)</option><option value="1.725">Heavy (6-7 days)</option></select></div>
 <div><label>Goal</label><select id="bGoal"><option value="-500">Fat Loss</option><option value="0" selected>Maintain</option><option value="300">Muscle Gain</option></select></div>
 <button class="btn" type="submit">Calculate</button></form>
@@ -207,7 +207,7 @@ try{
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Member data stays only in this device and syncs to your account. Login is by email code / Google. Sample data is labelled SAMPLE — no fake members or ratings. Workout &amp; diet content is general guidance only, with no medical claims.</p>
+<h3>🔒 Privacy</h3><p>Member data syncs to your account and is saved on this phone for offline use. Login is by Google or email + password. Workout &amp; diet content is general guidance only, with no medical claims.</p>
 </div></div></section>
 
 
@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Expiry, fee and workout reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Members find your gym easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep member records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Expiry, fee and workout reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep member records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><div style="margin:0 0 10px;line-height:0"><span class="virelion-logo" data-virelion-logo="footer"><svg width="34" height="34" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:5px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs><linearGradient id="virelionGradfooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
 <rect width="512" height="512" rx="110" fill="#0b0e1a"/>
@@ -355,14 +355,22 @@ const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: membership expiry '+m
 return `<div class="card">${m.photo?`<img src="${m.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`:''}<div class="row" style="justify-content:space-between"><h3>💪 ${esc(m.name)}</h3>${m.sample?'<span class="pill sample">Sample</span>':''}</div>
 <p>Expiry <b>${m.expiry}</b> ${expiryPill(m)}<br>Fee ${inr(m.fee)} • Paid ${inr(m.paid)} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Paid ✓</span>'}</p>
 <div class="row mt">${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 WhatsApp</a>`:'<span class="pill info">No phone</span>'}
-<button class="btn sm ghost" onclick="w2ShareMember(${m.id})">Share receipt</button><button class="btn sm ghost" onclick="delMember(${m.id})">Delete</button></div></div>`}).join('')
+<button class="btn sm ghost" onclick="w2ShareMember(${m.id})">Share receipt</button><button class="btn sm ghost" onclick="editMember(${m.id})">Edit</button><button class="btn sm ghost" onclick="delMember(${m.id})">Delete</button></div></div>`}).join('')
 :(members.length?'<div class="card"><p>No members match your search/filter. <button class="btn sm ghost" onclick="document.getElementById(\'memSearch\').value=\'\';document.getElementById(\'memFilter\').value=\'all\';renderMembers()">Clear search</button></p></div>':'<div class="card"><p>No members yet. Add your first member with the form above.</p></div>');
 $('payMember').innerHTML=members.map(m=>`<option value="${m.id}">${esc(m.name)} — expiry ${m.expiry}</option>`).join('');
 renderStats();renderCheckin();renderDue()}
+let editingMemberId=null;
+function editMember(id){const m=members.find(x=>x.id==id);if(!m)return;editingMemberId=id;
+$('mName').value=m.name;$('mPhone').value=m.phone||'';$('mFee').value=m.fee;$('mPaid').value=m.paid;
+const btn=document.querySelector('#memForm button[type="submit"],#memForm button');if(btn)btn.textContent='Save changes';
+$('memForm').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('mName').focus(),350);toast('Editing '+m.name+' — change and save')}
 $('memForm').onsubmit=e=>{e.preventDefault();
-members.push({id:Date.now(),name:$('mName').value.trim(),phone:$('mPhone').value.trim(),
-fee:+$('mFee').value||0,paid:+$('mPaid').value||0,expiry:addMonths(today(),$('mPlan').value),photo:photoData});photoData='';
-save('members',members);e.target.reset();$('mFee').value=1000;$('mPaid').value=1000;renderMembers();toast('💪 Member added!')};
+const data={name:$('mName').value.trim(),phone:$('mPhone').value.trim(),fee:+$('mFee').value||0,paid:+$('mPaid').value||0};
+if(!data.name){toast('Please enter the member name');return}
+if(editingMemberId){const m=members.find(x=>x.id==editingMemberId);if(m){Object.assign(m,data);if(photoData)m.photo=photoData}editingMemberId=null;
+const btn=document.querySelector('#memForm button[type="submit"],#memForm button');if(btn)btn.textContent='Add Member';toast('✅ Member updated!')}
+else{members.push({id:Date.now(),...data,expiry:addMonths(today(),$('mPlan').value),photo:photoData});toast('💪 Member added!')}
+photoData='';save('members',members);e.target.reset();renderMembers()};
 function delMember(id){const idx=members.findIndex(m=>m.id==id);if(idx<0)return;const removed=members[idx];
 const doDel=()=>{members.splice(idx,1);save('members',members);renderMembers();
 if(window.tcsUndo)tcsUndo('Deleted '+removed.name,()=>{members.splice(Math.min(idx,members.length),0,removed);save('members',members);renderMembers()});else toast('Deleted')};
@@ -596,10 +604,10 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 @media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
 </style>
 <section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
-<div class="w2steps" id="w2stepLabel">Step 1 of 3 · No login needed</div>
-<h2>🏋️ Welcome to GymTrack</h2><p>Set up in under a minute. Every step is skippable, and your data stays on this device.</p>
+<div class="w2steps" id="w2stepLabel">Step 1 of 3 · Quick setup</div>
+<h2>🏋️ Welcome to GymTrack</h2><p>Set up in under a minute. Every step is skippable, and your data syncs to your account.</p>
 <div id="w2s1"><label>Your gym name</label><input id="w2name" placeholder="e.g. Iron Paradise Gym"></div>
-<div id="w2s2" style="display:none"><label>First member name</label><input id="w2item" placeholder="e.g. Karthik S"><label>Monthly fee ₹</label><input id="w2price" type="number" min="0" value="1000"><label>Member phone (optional, for WhatsApp reminders)</label><input id="w2phone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"><p>Adding your first member replaces the sample members.</p></div>
+<div id="w2s2" style="display:none"><label>First member name</label><input id="w2item" placeholder="e.g. Karthik S"><label>Monthly fee ₹</label><input id="w2price" type="number" min="0" placeholder="Monthly fee"><label>Member phone (optional, for WhatsApp reminders)</label><input id="w2phone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"><p>Your members sync to your account.</p></div>
 <div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
 <p class="w2err" id="w2err"></p>
 <div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
@@ -610,7 +618,7 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 <script id="tcs-wave2d-js">
 var w2step=1;
 function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
-document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · No login needed';
+document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · Quick setup';
 document.getElementById('w2back').style.display=w2step>1?'':'none';
 document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
 document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
@@ -681,7 +689,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 #tcs-profile-btn{overflow:hidden}
 #tcs-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147482000;opacity:0;pointer-events:none;transition:opacity .25s}
 #tcs-drawer-backdrop.open{opacity:1;pointer-events:auto}
-#tcs-profile-menu{position:fixed;top:0;right:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:-16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(105%);transition:transform .28s ease;touch-action:pan-y}
+#tcs-profile-menu{position:fixed;top:0;left:0;height:100dvh;width:280px;max-width:84vw;z-index:2147482001;background:#fff;color:#111827;box-shadow:16px 0 44px rgba(0,0,0,.32);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box;transform:translateX(-105%);transition:transform .28s ease;touch-action:pan-y;overflow-y:auto}
 #tcs-profile-menu.open{transform:translateX(0)}
 #tcs-pm-dp{width:76px;height:76px;border-radius:50%;background:#65a30d;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
 #tcs-pm-dp img{width:100%;height:100%;object-fit:cover;display:block}
@@ -696,25 +704,19 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
  <div class="tcs-auth-card">
+  <img src="virelion-logo.svg" alt="Virelion Technologies logo" width="56" height="56" style="display:block;margin:0 auto 10px;border-radius:14px">
   <h1>GymTrack</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
-   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
-   <div id="tcs-otp-row" hidden>
-    <label for="tcs-otp">6-digit code from your email</label>
-    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
-   </div>
-   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
-   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
-   <div id="tcs-pw-row" hidden>
+   <div id="tcs-pw-row">
     <label for="tcs-pw">Password</label>
     <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
-    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
-    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login">Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup">New here? Create account</button>
    </div>
   </div>
   <form id="tcs-profile-form" hidden></form>
@@ -750,10 +752,9 @@ var CDNS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabas
 window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
-function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
+function authBtns(){return ["tcs-google","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
 function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
- var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
- if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+ }
 function loadScript(src,ms){return new Promise(function(res){var done=false;
  var sc=document.createElement("script");sc.src=src;sc.async=true;
  var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
@@ -761,14 +762,13 @@ function loadScript(src,ms){return new Promise(function(res){var done=false;
  sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
  document.head.appendChild(sc);});}
 function loadSdk(){if(client())return Promise.resolve(true);
- var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
- CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+ var ms=window.__tcsCdnTimeoutMs||2500;var chain=Promise.resolve(false);
+ CDNS.forEach(function(src){chain=chain.then(function(ok){
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
  if(authReady)return authReady;
- setLoading(true);
- authReady=loadSdk().then(function(ok){restMode=!ok;setLoading(false);
+ authReady=loadSdk().then(function(ok){restMode=!ok;
   window.__tcsRestMode=restMode;return true;});
  return authReady;}
 /* ---- direct REST fallback (no SDK needed) ---- */
@@ -879,7 +879,7 @@ function init(){
  document.querySelectorAll("button,a").forEach(function(el){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
- gate.hidden=false;setLoading(true);
+ gate.hidden=false;setLoading(false);
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");
@@ -904,61 +904,21 @@ function init(){
    if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
   .catch(function(){gate.hidden=false;});});
 }
-document.getElementById("tcs-google").onclick=function(){
- say("Opening Google…",1);
- ensureAuth().then(function(){var c=client();
-  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
-  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
-  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
-  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
-document.getElementById("tcs-send-otp").onclick=function(){
- var email=document.getElementById("tcs-email").value.trim();
- if(!validEmail(email))return say("Please enter a valid email address.");
- say("Sending code…",1);
- ensureAuth().then(function(){var c=client();
-  var done=function(err){if(err)return say(err);
-   document.getElementById("tcs-otp-row").hidden=false;
-   say("Code sent to "+email+". Check inbox (and spam).",1);};
-  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
-   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
-   .catch(function(){done("Could not send code. Check internet and try again.");});
-  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
-   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
-   .catch(function(){done("Could not send code. Check internet and try again.");});});};
-document.getElementById("tcs-verify").onclick=function(){
- var email=document.getElementById("tcs-email").value.trim();
- var code=document.getElementById("tcs-otp").value.trim();
- if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
- say("Verifying…",1);
- ensureAuth().then(function(){var c=client();
-  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
-   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
-    if(r.data&&r.data.user)afterLogin(r.data.user);})
-   .catch(function(){say("Verification failed. Try again.");});
-  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
-   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
-    saveRestSession(r.json);afterLogin(r.json.user);})
-   .catch(function(){say("Verification failed. Try again.");});});};
-document.getElementById("tcs-toggle-pw").onclick=function(){
- var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
+document.getElementById("tcs-google").onclick=function(){say("Opening Google…",1);window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();};
 function pwAuth(signup){
  var email=document.getElementById("tcs-email").value.trim();
  var pw=document.getElementById("tcs-pw").value;
  if(!validEmail(email))return say("Please enter a valid email address.");
  if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
- say(signup?"Creating account…":"Logging in…",1);
- ensureAuth().then(function(){var c=client();
-  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
-   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
-    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
-    else say("Account created. Confirm your email, then login.",1);})
-   .catch(function(){say("Login failed. Check internet and try again.");});return;}
-  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
-  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
-   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
-   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
-   else say("Account created. Confirm your email, then login.",1);})
-  .catch(function(){say("Login failed. Check internet and try again.");});});}
+ say(signup?"Creating account…":"Logging in…",1);setLoading(true);
+ var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+ restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){setLoading(false);
+  if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed. Check email and password.");
+  if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);restMode=true;afterLogin(r.json.user);}
+  else if(signup&&r.json&&r.json.id&&Array.isArray(r.json.identities)&&r.json.identities.length===0)say("This email already has an account. Login with your password, or use Google.");
+  else if(signup)say("Account created. Now login with your password.",1);
+  else say("Login failed. Check email and password.");})
+ .catch(function(){setLoading(false);say("Login failed. Check internet and try again.");});}
 document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
 document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
 function doLogout(){var c=client();pushSync();
@@ -987,11 +947,11 @@ document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&thi
 /* drag drawer closed + edge swipe open */
 (function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
  dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
- dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&sx-e.clientX>70){closeDrawer();sx=null;}});
  dr.addEventListener("pointerup",function(){sx=null;});
  document.addEventListener("touchstart",function(e){var t=e.touches[0];
-  edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
- document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&sx-e.touches[0].clientX>60){openDrawer();edge=false;sx=null;}},{passive:true});
+  edge=t.clientX<24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
+ document.addEventListener("touchmove",function(e){if(edge&&sx!==null&&e.touches[0].clientX-sx>60){openDrawer();edge=false;sx=null;}},{passive:true});
 })();
 /* easy quick add: tap the app's own primary add action */
 document.getElementById("tcs-quick-add").onclick=function(){
@@ -1073,7 +1033,7 @@ function build(){
   b.onclick=function(){menu.classList.remove("open");
    var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
    try{it.el.click();}catch(e){}
-   window.scrollTo({top:0,behavior:"smooth"});};
+   };
   nav.appendChild(b);});
  var edit=document.getElementById("tcs-pm-edit");
  if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
@@ -1160,7 +1120,7 @@ function reply(q){q=(' '+q.toLowerCase()+' ');
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
  return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
-function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},60)}
 document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
 document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
 document.getElementById('tcsChatSend').onclick=function(){send()};
