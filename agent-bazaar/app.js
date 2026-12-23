@@ -242,7 +242,7 @@ function viewFavorites(){
   const favs = state.favorites.map(agentById).filter(Boolean);
   return `<div class="view"><section class="hero"><h1 style="font-size:clamp(28px,7vw,42px)">♥ ${t('favorites')}</h1>
     <p>Your saved agents, ready in one tap.</p></section>
-    <section class="section">${favs.length?`<div class="grid">${favs.map(cardHTML).join('')}</div>`
+    <section class="section">${favs.length?`<input class="tcs-search" type="search" placeholder="🔍 Search favorites…" aria-label="Search favorites" oninput="var n=window.tcsFilter?tcsFilter(this,'.fav-grid .card'):1;var e=document.getElementById('favEmpty');if(e)e.style.display=n?'none':'block'"><p class="note" id="favEmpty" style="display:none">🔍 No favorite matches that search. Try another word.</p><div class="grid fav-grid">${favs.map(cardHTML).join('')}</div>`
       :`<div class="empty"><div class="big">♡</div><h3>No favorites yet</h3><p>Tap the heart on any agent to save it here.</p><div class="mt"><button class="btn btn-primary" data-nav="home">${t('ctaBrowse')}</button></div></div>`}
     </section>${footerHTML()}</div>`;
 }
@@ -281,6 +281,7 @@ function openAgent(id){
     <div style="display:flex;gap:10px;margin-top:18px">
       <button class="btn btn-primary" style="flex:1" data-chat="${a.id}">${a.priceUSD ? `💬 Use now · ${C.fmtAgent(a.priceUSD,state.country)}` : '▶ Try demo FREE'}</button>
       <button class="btn btn-ghost" data-fav="${a.id}" aria-label="Favorite">${fav?'♥':'♡'}</button>
+      <button class="btn btn-ghost" id="shareAgent" aria-label="Share agent">📤 Share</button>
     </div>
     <h3 style="margin-top:24px;font-size:16px">Reviews</h3>
     <div>${a.reviews.map(r=>`<div class="review"><div class="who">${esc(r.who)} ${starsHTML(r.stars)}</div><p>${esc(r.text)}</p></div>`).join('')}</div>
@@ -296,6 +297,7 @@ function openAgent(id){
   const paint = ()=>document.querySelectorAll('#starPick button').forEach(b=>b.classList.toggle('on', +b.dataset.star<=picked));
   paint();
   document.querySelectorAll('#starPick button').forEach(b=>b.onclick=()=>{picked=+b.dataset.star;paint();});
+  const sh=$('#shareAgent'); if(sh)sh.onclick=()=>{const txt=a.name+' — '+a.tagline+'\nTry it on Agent Bazaar: '+location.href;if(window.tcsShare)tcsShare(a.name,txt);else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('Copied — paste anywhere to share ✅')}};
   $('#submitReview').onclick = ()=>{
     const text = $('#reviewText').value.trim();
     if(!text){ toast('Write a few words first'); return; }
@@ -556,7 +558,7 @@ function viewPricing(){
     </div>
     <div class="panel"><h3>Payment requests</h3>
       ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ${C.fmtPaise(r.amountPaise||r.amountINR*100)} · Order ${esc(r.orderId||r.id)} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='pending'?'⏳ Pending Verification — no access yet':r.status==='approved'?'✅ Approved — access unlocked':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a></div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a><button class="btn btn-ghost btn-small" data-receipt="${state.paymentRequests.indexOf(r)}">📤 Share receipt</button><button class="btn btn-ghost btn-small" data-print-receipt="${state.paymentRequests.indexOf(r)}">🖨️ Print receipt</button></div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
       <p style="color:var(--faint);font-size:12.5px">Pending Verification: no credits/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
     </div>
     <div class="panel"><h3>Access code</h3><p>After FamApp email verification, access code un email-ku varum. Inga paste pannu.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
@@ -668,9 +670,10 @@ function bindDynamic(root){
   root.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{
     e.stopPropagation();
     const id=b.dataset.fav, i=state.favorites.indexOf(id);
-    if(i>=0){ state.favorites.splice(i,1); toast('Removed from favorites'); }
-    else { state.favorites.push(id); toast('♥ Saved to favorites'); }
-    save(); render();
+    if(i>=0){ state.favorites.splice(i,1); save(); render();
+      if(window.tcsUndo)tcsUndo('Removed from favorites',()=>{if(!state.favorites.includes(id))state.favorites.splice(Math.min(i,state.favorites.length),0,id);save();render()});
+      else toast('Removed from favorites'); }
+    else { state.favorites.push(id); toast('♥ Saved to favorites'); save(); render(); }
     if($('#modalRoot').innerHTML) openAgent(id);
   });
   root.querySelectorAll('[data-open]').forEach(el=>{
@@ -680,6 +683,8 @@ function bindDynamic(root){
   root.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
   root.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>openChat(b.dataset.demo));
   const rb=root.querySelector('#redeemAccessBtn'); if(rb)rb.onclick=()=>redeemAccessCode(root.querySelector('#accessCodeIn').value);
+  root.querySelectorAll('[data-receipt]').forEach(b=>b.onclick=()=>{const r=state.paymentRequests[+b.dataset.receipt];if(!r)return;const txt='Agent Bazaar receipt\n'+pendingOrderText(r);if(window.tcsShare)tcsShare('Agent Bazaar receipt',txt);else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('Receipt copied ✅')}});
+  root.querySelectorAll('[data-print-receipt]').forEach(b=>b.onclick=()=>{const r=state.paymentRequests[+b.dataset.printReceipt];if(!r)return;const w=open('','_blank');if(!w){toast('Allow popups to print the receipt');return}w.document.write('<title>Agent Bazaar receipt</title><pre style="font-family:monospace;font-size:15px;white-space:pre-wrap">'+esc('Agent Bazaar receipt\n'+pendingOrderText(r))+'</pre><script>print()<\/script>');w.document.close()});
   root.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     const p=C.plan(b.dataset.plan);
     if(!p.priceUSD){ state.plan='starter'; save(); toast('Free plan active'); render(); return; }
