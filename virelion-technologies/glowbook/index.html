@@ -28,6 +28,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="glowbook-version" content="azfix1">
 <title>GlowBook — Salon Booking, Billing & Memberships | Virelion Technologies</title>
 <meta name="description" content="GlowBook by Virelion Technologies: appointment slots, services & packages, stylists, customer register, billing, memberships and WhatsApp reminders for salons and spas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,7 +261,7 @@ try{
         <div class="card stat"><b id="stToday">0</b><span>Bookings today</span></div>
         <div class="card stat"><b id="stUpcoming">0</b><span>Upcoming</span></div>
         <div class="card stat"><b id="stCustomers">0</b><span>Customers</span></div>
-        <div class="card stat"><b id="stRevenue">₹0</b><span>Billed (this device)</span></div>
+        <div class="card stat"><b id="stRevenue">₹0</b><span>Billed today</span></div>
       </div>
       <div class="grid g2 mt">
         <div class="card">
@@ -288,11 +289,11 @@ try{
       <div class="grid g2">
         <div class="card">
           <h3>New booking</h3>
-          <label>Customer name</label><input id="bkName" placeholder="e.g. Priya Sharma">
-          <label>Mobile (WhatsApp)</label><input id="bkPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
-          <label>Service</label><select id="bkService"></select>
-          <label>Stylist</label><select id="bkStylist"></select>
-          <label>Date</label><input type="date" id="bkDate">
+          <label for="bkName">Customer name</label><input id="bkName" autocomplete="name" maxlength="80" placeholder="e.g. Priya Sharma">
+          <label for="bkPhone">Mobile (WhatsApp)</label><input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile (or +91 …)">
+          <label for="bkService">Service</label><select id="bkService"></select>
+          <label for="bkStylist">Stylist</label><select id="bkStylist"></select>
+          <label for="bkDate">Date</label><input type="date" id="bkDate">
           <label>Time slot</label>
           <div class="slots" id="bkSlots"></div>
           <div class="note mt" id="bkSummary">Select a service to see its price &amp; duration here.</div>
@@ -300,8 +301,8 @@ try{
         </div>
         <div class="card">
           <h3>Bookings list</h3>
-          <label>Filter by date</label><input type="date" id="bkFilter">
-          <label>Search bookings</label><input type="search" id="bkSearch" placeholder="🔍 Name, service or mobile…" oninput="renderBookings()">
+          <label for="bkFilter">Filter by date</label><input type="date" id="bkFilter">
+          <label for="bkSearch">Search bookings</label><input type="search" id="bkSearch" autocomplete="off" placeholder="🔍 Name, service or mobile…" oninput="renderBookings()">
           <div id="bookingList" class="mt"></div>
         </div>
       </div>
@@ -311,21 +312,22 @@ try{
     <section class="view" id="v-services">
       <div class="sec-head"><div><h2>Services &amp; packages</h2><p>Add your own services and rates. Prices stay transparent.</p></div>
       <button class="btn sm" onclick="document.getElementById('addSvc').scrollIntoView({behavior:'smooth'})">+ Add service</button></div>
-      <input class="tcs-search" type="search" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid>.card','svcNoResult')" aria-label="Search services">
+      <input class="tcs-search" id="svcSearch" type="search" autocomplete="off" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid>.card','svcNoResult')" aria-label="Search services"><p class="note" id="svcCount" role="status" aria-live="polite" style="display:none"></p>
       <div class="grid g3" id="svcGrid"></div><div class="tcs-noresult" id="svcNoResult">No service matches your search.</div>
       <h3 class="serif mt" style="font-size:1.6rem;margin-top:2rem">Stylists</h3>
       <p style="color:var(--mut);margin:.3rem 0 1rem">Add your own team members.</p>
       <div class="grid g4" id="stylistGrid"></div>
+      <div class="card mt" id="addStylist"><h3>Add stylist</h3><div class="grid g2"><div><label for="stName">Stylist name</label><input id="stName" autocomplete="off" maxlength="60" placeholder="e.g. Asha"></div><div><label for="stRole">Role / speciality</label><input id="stRole" autocomplete="off" maxlength="60" placeholder="e.g. Senior stylist, bridal expert"></div></div><button class="btn mt" onclick="addStylist()">Add stylist</button></div>
       <div class="card mt" id="addSvc">
         <h3>Add your service</h3>
         <div class="grid g3">
-          <div><label>Service name</label><input id="nsName" placeholder="e.g. Balayage Colour"></div>
-          <div><label>Price ₹</label><input id="nsPrice" type="number" min="1" placeholder="1499"></div>
-          <div><label>Duration (mins)</label><input id="nsDur" type="number" min="5" step="5" placeholder="60"></div>
+          <div><label for="nsName">Service name</label><input id="nsName" autocomplete="off" maxlength="80" placeholder="e.g. Balayage Colour"></div>
+          <div><label for="nsPrice">Price ₹</label><input id="nsPrice" type="number" inputmode="decimal" min="1" max="1000000" step="any" placeholder="1499"></div>
+          <div><label for="nsDur">Duration (mins)</label><input id="nsDur" type="number" inputmode="numeric" min="5" max="720" step="5" placeholder="60"></div>
         </div>
-        <label>Category</label>
+        <label for="nsCat">Category</label>
         <select id="nsCat"><option>Hair</option><option>Skin</option><option>Bridal</option><option>Nails</option><option>Spa</option><option>Package</option></select>
-        <label>Photo (optional)</label><input id="nsPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
+        <label for="nsPhoto">Photo (optional)</label><input id="nsPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
         <button class="btn mt" onclick="addService()">Add service</button>
       </div>
     </section>
@@ -336,16 +338,16 @@ try{
       <div class="grid g2">
         <div class="card">
           <h3>Add customer</h3>
-          <label>Name</label><input id="cuName" placeholder="Customer name">
-          <label>Mobile</label><input id="cuPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
-          <label>Note (preference / allergy)</label><input id="cuNote" placeholder="e.g. Sensitive skin, likes layer cut">
-          <label>Membership</label>
+          <label for="cuName">Name</label><input id="cuName" autocomplete="name" maxlength="80" placeholder="Customer name">
+          <label for="cuPhone">Mobile</label><input id="cuPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile (or +91 …)">
+          <label for="cuNote">Note (preference / allergy)</label><input id="cuNote" autocomplete="off" maxlength="160" placeholder="e.g. Sensitive skin, likes layer cut">
+          <label for="cuMember">Membership</label>
           <select id="cuMember"><option>None</option><option>Silver</option><option>Gold</option><option>Platinum</option></select>
           <button class="btn mt" onclick="addCustomer()">Save customer</button>
         </div>
         <div class="card">
           <h3>Customers</h3>
-          <label>Search</label><input id="cuSearch" placeholder="Name or mobile search…" oninput="renderCustomers()">
+          <label for="cuSearch">Search</label><input type="search" id="cuSearch" autocomplete="off" placeholder="Name or mobile search…" oninput="renderCustomers()">
           <div id="customerList" class="mt"></div>
         </div>
       </div>
@@ -357,16 +359,16 @@ try{
       <div class="grid g2">
         <div class="card">
           <h3>New bill</h3>
-          <label>Customer name</label><input id="blName" placeholder="Customer name">
-          <label>Add service</label>
+          <label for="blName">Customer name</label><input id="blName" autocomplete="name" maxlength="80" placeholder="Customer name">
+          <label for="blService">Add service</label>
           <div class="row"><select id="blService" style="flex:1"></select><button class="btn sm" onclick="addBillItem()">+ Add</button></div>
           <div id="billItems" class="mt"></div>
-          <label>Membership discount</label>
+          <label for="blMember">Membership discount</label>
           <select id="blMember" onchange="renderBill()">
             <option value="0">None — 0%</option><option value="10">Silver — 10%</option>
             <option value="15">Gold — 15%</option><option value="20">Platinum — 20%</option>
           </select>
-          <label>Payment</label>
+          <label for="blPay">Payment</label>
           <select id="blPay"><option>UPI</option><option>Cash</option><option>Card</option></select>
           <div class="note mt" id="billTotal">Total: ₹0</div>
           <div class="row mt">
@@ -389,13 +391,13 @@ try{
       <div class="grid g3 mb">
         <div class="card plan"><span class="plan-tag">Silver</span><div class="amt">₹999<small> / 6 months</small></div>
           <ul><li>10% off every visit</li><li>Free haircut on birthday</li><li>Priority slots</li></ul>
-          <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
+          <button class="btn ghost" onclick="pickMembership('Silver')">Add Silver customer</button></div>
         <div class="card plan"><span class="plan-tag">Gold</span><div class="amt">₹1,999<small> / 6 months</small></div>
           <ul><li>15% off every visit</li><li>1 free facial</li><li>Priority slots + free head massage</li></ul>
-          <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
+          <button class="btn ghost" onclick="pickMembership('Gold')">Add Gold customer</button></div>
         <div class="card plan"><span class="plan-tag">Platinum</span><div class="amt">₹3,499<small> / 6 months</small></div>
           <ul><li>20% off every visit</li><li>2 free facials + bridal trial</li><li>VIP slots, companion pass</li></ul>
-          <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
+          <button class="btn ghost" onclick="pickMembership('Platinum')">Add Platinum customer</button></div>
       </div>
       <h3 class="serif" style="font-size:1.5rem;margin:1.6rem 0 1rem">GlowBook subscription — for your salon</h3>
       <div class="grid g4" id="planGrid" style="padding-top:1rem"></div>
@@ -404,7 +406,7 @@ try{
 
     <!-- ACCOUNT -->
     <section class="view" id="v-account">
-      <div class="sec-head"><div><h2>Account</h2><p>Your account for your profile and purchases — the  Email OTP / Google login; data syncs to your account.</p></div></div>
+      <div class="sec-head"><div><h2>Account</h2><p>Your account for your profile and purchases — Continue with Google, or email + password; data syncs to your account.</p></div></div>
       <div class="grid g2">
         
         <div class="card">
@@ -455,7 +457,7 @@ try{
 </div>
 <p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
 </section>
-<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is synced to your account.</div>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works. Data is saved on this device and syncs when you are back online.</div>
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
@@ -507,11 +509,10 @@ document.addEventListener("DOMContentLoaded",function(){
       <b>GlowBook</b> — salon booking, billing &amp; memberships — easy in English.<br>
       <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.<br>
       Your services, stylists and customers are your own data. Payment unlocks only on an exact amount + exact UTR match.
-    <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
+    <div style="margin:10px 0"><a href="privacy.html" style="color:var(--rose-d);font-weight:700">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--rose-d);font-weight:700">vireliontechnologies@gmail.com</a></div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
   </main>
 </div>
 
-<nav class="bottomnav" id="bottomNav"></nav>
 
 <!-- CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal">
@@ -525,8 +526,8 @@ document.addEventListener("DOMContentLoaded",function(){
       <div style="color:var(--mut);font-size:.9rem">UPI ID: 9047070597@fam</div>
       <a class="btn sm mt" id="coUpi" href="#">Pay in UPI app</a>
     </div>
-    <label>Your email (access code will come here)</label><input id="coEmail" type="email" placeholder="you@example.com">
-    <label>UTR / Transaction ID (12 digits)</label><input id="coUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR">
+    <label for="coEmail">Your email (access code will come here)</label><input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="coUtr">UTR / Transaction ID (12 digits)</label><input id="coUtr" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="12-digit UTR">
     <button class="btn mt" style="width:100%" onclick="submitPayment()">Paid ✓ — Verify</button>
     <div class="note mt" id="coStatus" style="display:none"></div>
   </div>
@@ -537,17 +538,23 @@ document.addEventListener("DOMContentLoaded",function(){
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem("glowbook_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem("glowbook_"+k,JSON.stringify(v))}};
+const store={get(k,d){try{const v=localStorage.getItem("glowbook_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("glowbook_"+k,JSON.stringify(v))}catch(e){toast("Storage is full on this device — export a backup and remove large photos")}}} ;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
-const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const inr=n=>{const v=Number(n);return "₹"+(isFinite(v)?v:0).toLocaleString("en-IN",{maximumFractionDigits:2})};
+const todayStr=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+const nowISTMins=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value;return h*60+m};
+const fmtDate=ds=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(ds||""))return esc(ds||"");return new Date(ds+"T12:00:00Z").toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"})};
+const slotMins=t=>{const[a,b]=String(t||"").split(":").map(Number);return isFinite(a)?a*60+(b||0):0};
+const fmtSlot=t=>{const m=slotMins(t),h=Math.floor(m/60),mm=m%60;return ((h+11)%12+1)+":"+String(mm).padStart(2,"0")+" "+(h<12?"AM":"PM")+" IST"};
+const normPhone=v=>{let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("91"))d=d.slice(2);if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3400)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
 
 /* ---------- data ---------- */
-let stylists=(store.get("stylists",[])||[]).filter(x=>!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name||""));
+let stylists=(Array.isArray(store.get("stylists",[]))?store.get("stylists",[]):[]).filter(x=>x&&typeof x==="object"&&String(x.name||"").trim()&&!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name)).map((x,i)=>({name:String(x.name).trim().slice(0,60),role:String(x.role||"Stylist").trim().slice(0,60)||"Stylist",color:/^#[0-9a-f]{6}$/i.test(x.color||"")?x.color:["#c96f5a","#a94f3b","#c9a24b","#7d6f6c"][i%4]}));
 let photoData="";
-function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — service will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
+function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(!/^image\//.test(f.type||"")){toast("Please choose an image file");i.value="";return}if(f.size>600000){toast("Photo is large — service will be added without it");i.value="";return}const r=new FileReader();r.onload=()=>{photoData=/^data:image\//.test(r.result)?r.result:""};r.onerror=()=>toast("Could not read that photo");r.readAsDataURL(f)}
 const SLOTS=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
 const PLANS=[
  {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Bookings + billing","1 stylist"]},
@@ -555,10 +562,10 @@ const PLANS=[
  {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Memberships + discounts","WhatsApp reminders","5 stylists","Day summary reports"]},
  {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Unlimited stylists","Multi-branch ready","Priority support","Custom packages"]}
 ];
-let services=(store.get("services",[])||[]).filter(x=>!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name||""));
-let bookings=store.get("bookings",[]);
-let customers=store.get("customers",[]);
-let bills=store.get("bills",[]);
+let services=(Array.isArray(store.get("services",[]))?store.get("services",[]):[]).filter(x=>x&&typeof x==="object"&&String(x.name||"").trim()&&+x.price>0&&+x.dur>0&&!x.sample&&!/\(Sample\)|\(Demo\)/i.test(x.name)).map(x=>({name:String(x.name).trim().slice(0,80),cat:String(x.cat||"Hair").trim().slice(0,30)||"Hair",price:Math.round(+x.price*100)/100,dur:Math.min(720,Math.max(5,Math.round(+x.dur))),desc:String(x.desc||"").slice(0,160),photo:/^data:image\//.test(x.photo||"")?x.photo:""}));
+let bookings=(Array.isArray(store.get("bookings",[]))?store.get("bookings",[]):[]).filter(x=>x&&typeof x==="object"&&String(x.name||"").trim()).map(x=>({id:String(x.id||uid("bk")),name:String(x.name).trim().slice(0,80),phone:normPhone(x.phone),service:String(x.service||"Service").slice(0,80),price:isFinite(+x.price)?+x.price:0,stylist:String(x.stylist||"Any stylist").slice(0,60),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:todayStr(),slot:/^\d{2}:\d{2}$/.test(x.slot||"")?x.slot:"09:00",status:["booked","done","cancelled"].includes(x.status)?x.status:"booked"}));
+let customers=(Array.isArray(store.get("customers",[]))?store.get("customers",[]):[]).filter(x=>x&&typeof x==="object"&&String(x.name||"").trim()).map(x=>({id:String(x.id||uid("cu")),name:String(x.name).trim().slice(0,80),phone:normPhone(x.phone),note:String(x.note||"").slice(0,160),member:["None","Silver","Gold","Platinum"].includes(x.member)?x.member:"None"}));
+let bills=(Array.isArray(store.get("bills",[]))?store.get("bills",[]):[]).filter(x=>x&&typeof x==="object").map(x=>{const items=(Array.isArray(x.items)?x.items:[]).filter(i=>i&&String(i.name||"").trim()).map(i=>({name:String(i.name).slice(0,80),price:isFinite(+i.price)?+i.price:0}));const sub=items.reduce((a,i)=>a+i.price,0),disc=Math.min(sub,Math.max(0,isFinite(+x.disc)?+x.disc:0));return{id:String(x.id||uid("BL")),name:String(x.name||"Walk-in customer").slice(0,80),items,sub,disc,total:sub-disc,pay:String(x.pay||"UPI").slice(0,20),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:todayStr()}});
 let billItems=[];
 let pickedSlot="";
 
@@ -566,9 +573,8 @@ let pickedSlot="";
 const NAV=[["home","🏠","Home"],["book","📅","Book"],["services","✂️","Services"],["customers","👥","Customers"],["billing","🧾","Billing"],["plans","💎","Plans"],["account","👤","Account"]];
 function buildNav(){
   $("sideNav").innerHTML=NAV.map(n=>'<button class="navbtn" data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span>'+n[1]+'</span>'+n[2]+'</button>').join("");
-  $("bottomNav").innerHTML=NAV.slice(0,6).map(n=>'<button data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span>'+n[1]+'</span>'+n[2]+'</button>').join("");
 }
-function go(view){
+function go(view){if(!NAV.some(n=>n[0]===view))view="home";
   document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
   document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===view));
   window.scrollTo({top:0,behavior:"smooth"});
@@ -577,31 +583,65 @@ function go(view){
 /* ---------- renderers ---------- */
 function svcOptions(sel){sel.innerHTML=services.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+" — "+inr(s.price)+" ("+s.dur+" min)</option>").join("")}
 function renderServices(){
-  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(s.photo?'<img src="'+s.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+s.dur+' min</span>'+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button>'+' <button class="btn ghost sm mt" onclick="tcsEditService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Edit</button> <button class="btn ghost sm mt" onclick="tcsDelService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Delete</button>'+'</div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br><b>＋ Add your first service</b> below — name, price, photo optional.</div>';
-  $("stylistGrid").innerHTML=stylists.length?stylists.map(s=>'<div class="card stylist"><div class="avatar" style="background:'+s.color+'">'+esc(s.name[0])+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.role)+'</p>'+'</div>').join(""):'<div class="card empty">No stylists yet — bookings will use “Any stylist”.</div>';
+  const keepBk=$("bkService").value,keepBl=$("blService").value,keepSt=$("bkStylist").value;
+  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(/^data:image\//.test(s.photo||"")?'<img src="'+esc(s.photo)+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+esc(s.dur)+' min</span>'+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button>'+' <button class="btn ghost sm mt" onclick="tcsEditService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Edit</button> <button class="btn ghost sm mt" onclick="tcsDelService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Delete</button>'+'</div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br><b>＋ Add your first service</b> below — name, price, photo optional.</div>';
+  $("stylistGrid").innerHTML=stylists.length?stylists.map(s=>'<div class="card stylist"><div class="avatar" style="background:'+esc(s.color)+'">'+esc((s.name.trim()[0]||"?").toUpperCase())+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.role)+'</p><button class="btn ghost sm mt" onclick="delStylist(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Remove</button></div>').join(""):'<div class="card empty">No stylists yet — bookings will use “Any stylist”. Add your team below.</div>';
   svcOptions($("bkService"));svcOptions($("blService"));
+  if(services[Number(keepBk)])$("bkService").value=keepBk;
+  if(services[Number(keepBl)])$("blService").value=keepBl;
   $("bkStylist").innerHTML=stylists.length?stylists.map(s=>'<option>'+esc(s.name)+"</option>").join(""):'<option>Any stylist</option>';
+  if([...$("bkStylist").options].some(o=>o.value===keepSt))$("bkStylist").value=keepSt;
   $("pillSvc").textContent=services.length;
+  if(window.__gbSvcSearch)window.__gbSvcSearch();
+}
+function addStylist(){
+  const name=$("stName").value.trim().slice(0,60),role=$("stRole").value.trim().slice(0,60)||"Stylist";
+  if(!name)return toast("Enter the stylist name");
+  if(stylists.some(x=>x.name.toLowerCase()===name.toLowerCase()))return toast("This stylist is already added");
+  stylists.push({name,role,color:["#c96f5a","#a94f3b","#c9a24b","#7d6f6c"][stylists.length%4]});
+  store.set("stylists",stylists);renderServices();renderSlots();
+  $("stName").value=$("stRole").value="";toast("Stylist added ✂️");
+}
+function delStylist(name){
+  const idx=stylists.findIndex(x=>x.name===name);if(idx<0)return;const gone=stylists[idx];
+  const del=()=>{stylists.splice(idx,1);store.set("stylists",stylists);renderServices();renderSlots();
+    if(window.tcsUndo)tcsUndo("Stylist removed",()=>{stylists.splice(Math.min(idx,stylists.length),0,gone);store.set("stylists",stylists);renderServices();renderSlots()})};
+  if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Remove "+name+"?"))del();
 }
 function bookService(name){go("book");const i=services.findIndex(s=>s.name===name);if(i>=0)$("bkService").value=i;updateBkSummary()}
-function takenSlots(date){return bookings.filter(b=>b.date===date&&b.status!=="cancelled").map(b=>b.slot)}
-function renderSlots(){
-  const date=$("bkDate").value||todayStr();const taken=takenSlots(date);
-  if(taken.includes(pickedSlot))pickedSlot="";
-  $("bkSlots").innerHTML=SLOTS.map(s=>'<button type="button" class="slot'+(s===pickedSlot?" on":"")+(taken.includes(s)?" taken":"")+'" onclick="pickSlot(\''+s+'\')">'+s+"</button>").join("");
+function svcDur(name){const x=services.find(v=>v.name===name);return x?x.dur:60}
+function slotTaken(date,slot,stylist,dur){
+  const a=slotMins(slot),b=a+(dur||60);
+  return bookings.some(x=>x.date===date&&x.status!=="cancelled"&&
+    (stylist==="Any stylist"||x.stylist==="Any stylist"||x.stylist===stylist)&&
+    a<slotMins(x.slot)+svcDur(x.service)&&slotMins(x.slot)<b);
 }
-function pickSlot(s){pickedSlot=s;renderSlots();updateBkSummary()}
+function takenSlots(date,stylist,dur){return SLOTS.filter(t=>slotTaken(date,t,stylist||"Any stylist",dur||60))}
+function slotPast(date,slot){return date<todayStr()||(date===todayStr()&&slotMins(slot)<=nowISTMins())}
+function renderSlots(){
+  const date=$("bkDate").value||todayStr(),stylist=$("bkStylist").value||"Any stylist";
+  const svc=services[Number($("bkService").value||0)],dur=svc?svc.dur:60;
+  if(pickedSlot&&(slotTaken(date,pickedSlot,stylist,dur)||slotPast(date,pickedSlot)))pickedSlot="";
+  $("bkSlots").innerHTML=SLOTS.map(t=>{const off=slotTaken(date,t,stylist,dur)||slotPast(date,t);
+    return '<button type="button" data-slot="'+t+'" '+(off?"disabled ":"")+'aria-label="'+fmtSlot(t)+(off?" unavailable":"")+'" class="slot'+(t===pickedSlot?" on":"")+(off?" taken":"")+'" onclick="pickSlot(\''+t+'\')">'+fmtSlot(t).replace(" IST","")+"</button>"}).join("");
+}
+function pickSlot(t){const date=$("bkDate").value||todayStr(),stylist=$("bkStylist").value||"Any stylist";
+  const svc=services[Number($("bkService").value||0)];
+  if(slotTaken(date,t,stylist,svc?svc.dur:60))return toast("This slot is already booked for "+stylist);
+  if(slotPast(date,t))return toast("That time has already passed (IST) — pick a later slot");
+  pickedSlot=t;renderSlots();updateBkSummary()}
 function updateBkSummary(){
-  const s=services[Number($("bkService").value||0)];if(!s)return;
-  $("bkSummary").innerHTML="<b>"+esc(s.name)+"</b> · "+inr(s.price)+" · "+s.dur+" mins"+(pickedSlot?" · Slot <b>"+pickedSlot+"</b>":" · Please select a time slot");
+  const s=services[Number($("bkService").value||0)];
+  if(!s){$("bkSummary").textContent="Add a service first (Services tab), then book here.";return}
+  $("bkSummary").innerHTML="<b>"+esc(s.name)+"</b> · "+inr(s.price)+" · "+s.dur+" mins"+(pickedSlot?" · "+fmtDate($("bkDate").value||todayStr())+" · <b>"+fmtSlot(pickedSlot)+"</b>":" · Please select a time slot");
 }
 function bookingRow(b,showActions){
-  const wa=b.phone?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(b.phone)+"?text="+encodeURIComponent("Hello "+b.name+"! Your salon appointment on "+b.date+" at "+b.slot+" ("+b.service+") is confirmed. GlowBook — Virelion Technologies")+'">WhatsApp reminder</a>':"";
+  const wa=b.phone?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(normPhone(b.phone))+"?text="+encodeURIComponent("Hello "+b.name+"! Your salon appointment on "+b.date+" at "+b.slot+" ("+b.service+") is confirmed. GlowBook — Virelion Technologies")+'">WhatsApp reminder</a>':"";
   const acts=showActions&&b.status==="booked"?'<div class="row mt"><button class="btn sm" onclick="setBooking(\''+b.id+'\',\'done\')">Done ✓</button><button class="btn ghost sm" onclick="setBooking(\''+b.id+'\',\'cancelled\')">Cancel</button>'+wa+"</div>":(wa?'<div class="row mt">'+wa+"</div>":"");
-  return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(b.name)+"</b> · "+esc(b.service)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.slot)+" · "+esc(b.stylist)+" · "+inr(b.price)+'</span> <span class="badge '+(b.status==="done"?"done":b.status==="cancelled"?"cancel":"booked")+'">'+esc(b.status)+"</span>"+acts+"</div>";
+  return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(b.name)+"</b> · "+esc(b.service)+'<br><span style="color:var(--mut)">'+fmtDate(b.date)+" · "+fmtSlot(b.slot)+" · "+esc(b.stylist)+" · "+inr(b.price)+'</span> <span class="badge '+(b.status==="done"?"done":b.status==="cancelled"?"cancel":"booked")+'">'+esc(b.status)+"</span>"+acts+"</div>";
 }
 function renderBookings(){
-  const f=$("bkFilter").value;const q=(($("bkSearch")||{}).value||"").toLowerCase();
+  const f=$("bkFilter").value;const q=(($("bkSearch")||{}).value||"").trim().toLowerCase();
   const list=bookings.filter(b=>(!f||b.date===f)&&(!q||(b.name+" "+b.service+" "+b.phone+" "+b.stylist).toLowerCase().includes(q))).slice().sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
   $("bookingList").innerHTML=list.length?list.map(b=>bookingRow(b,true)).join(""):(bookings.length?'<div class="empty"><span class="big">🔍</span>No booking matches your search / date filter.</div>':'<div class="empty"><span class="big">📅</span>No bookings yet.<br>Create your first booking!</div>');
   const upcoming=bookings.filter(b=>b.status==="booked"&&b.date>=todayStr()).sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot)).slice(0,4);
@@ -614,56 +654,73 @@ function renderStats(){
   $("pillToday").textContent=$("stToday").textContent;
   $("stUpcoming").textContent=bookings.filter(b=>b.status==="booked"&&b.date>=t).length;
   $("stCustomers").textContent=customers.length;
-  $("stRevenue").textContent=inr(bills.reduce((a,b)=>a+b.total,0));
+  $("stRevenue").textContent=inr(bills.filter(b=>b.date===t).reduce((a,b)=>a+(isFinite(+b.total)?+b.total:0),0));
 }
 function saveBooking(){
-  const name=$("bkName").value.trim(),phone=$("bkPhone").value.trim(),date=$("bkDate").value;
-  const s=services[Number($("bkService").value||0)];
+  const name=$("bkName").value.trim().slice(0,80),phone=normPhone($("bkPhone").value),date=$("bkDate").value;
+  const s=services[Number($("bkService").value||0)],stylist=$("bkStylist").value||"Any stylist";
   if(!s)return toast("Add your first service first (Services tab)");
   if(!name)return toast("Enter the customer name");
   if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
   if(!date)return toast("Select a date");
+  if(date<todayStr())return toast("That date has passed — pick today or a future date (IST)");
   if(!pickedSlot)return toast("Select a time slot");
-  if(takenSlots(date).includes(pickedSlot))return toast("This slot is already booked!");
-  bookings.push({id:"bk"+Date.now(),name,phone,service:s.name,price:s.price,stylist:$("bkStylist").value,date,slot:pickedSlot,status:"booked"});
+  if(slotPast(date,pickedSlot))return toast("That time has already passed (IST) — pick a later slot");
+  if(slotTaken(date,pickedSlot,stylist,s.dur))return toast("This slot is already booked for "+stylist);
+  bookings.push({id:uid("bk"),name,phone,service:s.name,price:s.price,stylist,date,slot:pickedSlot,status:"booked"});
   store.set("bookings",bookings);
-  if(!customers.some(c=>c.phone===phone)){customers.push({id:"cu"+Date.now(),name,phone,note:"",member:"None"});store.set("customers",customers)}
+  if(!customers.some(c=>c.phone===phone)){customers.push({id:uid("cu"),name,phone,note:"",member:"None"});store.set("customers",customers)}
   pickedSlot="";$("bkName").value="";$("bkPhone").value="";
   renderBookings();renderCustomers();updateBkSummary();
-  toast("Booking confirmed ✓ "+date);
+  toast("Booking confirmed ✓ "+fmtDate(date));
 }
-function setBooking(id,status){const b=bookings.find(x=>x.id===id);if(!b)return;const prev=b.status;const apply=()=>{b.status=status;store.set("bookings",bookings);renderBookings();toast(status==="done"?"Appointment done ✓":"Booking cancelled");if(status==="cancelled"&&window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("bookings",bookings);renderBookings()})};if(status==="cancelled"&&window.tcsConfirmDelete)tcsConfirmDelete("the booking for "+b.name,apply);else apply()}
+function setBooking(id,status){const b=bookings.find(x=>x.id===id);if(!b)return;const prev=b.status;const apply=()=>{b.status=status;store.set("bookings",bookings);renderBookings();toast(status==="done"?"Appointment done ✓":"Booking cancelled");if(window.tcsUndo)tcsUndo(status==="done"?"Appointment done":"Booking cancelled",()=>{b.status=prev;store.set("bookings",bookings);renderBookings()})};if(status==="cancelled"&&window.tcsConfirmDelete)tcsConfirmDelete("the booking for "+b.name,apply);else apply()}
 function addService(){
-  const name=$("nsName").value.trim(),price=Number($("nsPrice").value),dur=Number($("nsDur").value);
-  if(!name||!(price>0)||!(dur>0))return toast("Enter the name, price and duration");
+  const name=$("nsName").value.trim().slice(0,80),price=Math.round(Number($("nsPrice").value)*100)/100,dur=Math.round(Number($("nsDur").value));
+  if(!name)return toast("Enter the service name");
+  if(!(price>0)||price>1000000)return toast("Enter a price between ₹1 and ₹10,00,000");
+  if(!(dur>=5)||dur>720)return toast("Enter a duration between 5 and 720 minutes");
+  if(services.some(x=>x.name.toLowerCase()===name.toLowerCase()))return toast("This service already exists — edit it instead");
   services.push({name,cat:$("nsCat").value,price,dur,desc:"Your salon service",photo:photoData});photoData="";
-  store.set("services",services);renderServices();updateBkSummary();
+  store.set("services",services);renderServices();renderSlots();updateBkSummary();
   $("nsName").value=$("nsPrice").value=$("nsDur").value="";$("nsPhoto").value="";
   toast("Service added ✂️");
 }
 function renderCustomers(){
-  const q=($("cuSearch").value||"").toLowerCase();
+  const q=($("cuSearch").value||"").trim().toLowerCase();
   const list=customers.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q));
   $("customerList").innerHTML=list.length?list.map(c=>{
     const visits=bookings.filter(b=>b.phone===c.phone&&b.status==="done").length;
-    return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(c.name)+'</b> <span class="badge booked">'+esc(c.member)+'</span><br><span style="color:var(--mut)">'+esc(c.phone)+" · "+visits+" completed visits"+(c.note?" · "+esc(c.note):"")+'</span><div class="row mt"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(c.phone)+"?text="+encodeURIComponent("Hello "+c.name+"! We have new offers at the salon — book your appointment. — GlowBook")+'">WhatsApp</a><button class="btn ghost sm" onclick="editCustomer(\''+c.id+'\')">Edit</button><button class="btn ghost sm" onclick="delCustomer(\''+c.id+'\')">Remove</button></div></div>';
+    return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(c.name)+'</b> <span class="badge booked">'+esc(c.member)+'</span><br><span style="color:var(--mut)">'+esc(c.phone)+" · "+visits+" completed visits"+(c.note?" · "+esc(c.note):"")+'</span><div class="row mt"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(normPhone(c.phone))+"?text="+encodeURIComponent("Hello "+c.name+"! We have new offers at the salon — book your appointment. — GlowBook")+'">WhatsApp</a><button class="btn ghost sm" onclick="editCustomer(\''+c.id+'\')">Edit</button><button class="btn ghost sm" onclick="delCustomer(\''+c.id+'\')">Remove</button></div></div>';
   }).join(""):(customers.length?'<div class="empty"><span class="big">🔍</span>No customer matches your search.</div>':'<div class="empty"><span class="big">👥</span>No customers yet.<br>Add your first customer with the form.</div>');
   renderStats();
 }
 function addCustomer(){
-  const name=$("cuName").value.trim(),phone=$("cuPhone").value.trim();
+  const name=$("cuName").value.trim().slice(0,80),phone=normPhone($("cuPhone").value);
   if(!name)return toast("Enter the customer name");
   if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
   if(customers.some(c=>c.phone===phone))return toast("This number is already registered");
-  customers.push({id:"cu"+Date.now(),name,phone,note:$("cuNote").value.trim(),member:$("cuMember").value});
+  customers.push({id:uid("cu"),name,phone,note:$("cuNote").value.trim().slice(0,160),member:$("cuMember").value});
   store.set("customers",customers);renderCustomers();
   $("cuName").value=$("cuPhone").value=$("cuNote").value="";
   toast("Customer saved ✓");
 }
-function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;const n=prompt("Customer name",c.name);if(n===null||!n.trim())return;const ph=prompt("Mobile number",c.phone);if(ph===null)return;if(!/^[6-9]\d{9}$/.test(ph.trim()))return toast("Enter a correct 10-digit mobile number");c.name=n.trim();c.phone=ph.trim();store.set("customers",customers);renderCustomers();toast("Customer updated ✓")} function delCustomer(id){const idx=customers.findIndex(c=>c.id===id);if(idx<0)return;const gone=customers[idx];const del=()=>{customers=customers.filter(c=>c.id!==id);store.set("customers",customers);renderCustomers();if(window.tcsUndo)tcsUndo("Customer deleted",()=>{customers.splice(Math.min(idx,customers.length),0,gone);store.set("customers",customers);renderCustomers()})};if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}
+function pickMembership(tier){go("customers");$("cuMember").value=tier;$("cuName").focus();toast(tier+" membership selected — add the customer")}
+function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;
+  const n=prompt("Customer name",c.name);if(n===null||!n.trim())return;
+  const ph=prompt("Mobile number",c.phone);if(ph===null)return;const phone=normPhone(ph);
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(customers.some(x=>x.id!==id&&x.phone===phone))return toast("This number is already registered to another customer");
+  const note=prompt("Note (preference / allergy)",c.note||"");if(note===null)return;
+  const mem=prompt("Membership: None, Silver, Gold or Platinum",c.member);if(mem===null)return;
+  const tier=["None","Silver","Gold","Platinum"].find(t=>t.toLowerCase()===mem.trim().toLowerCase());
+  if(!tier)return toast("Membership must be None, Silver, Gold or Platinum");
+  c.name=n.trim().slice(0,80);c.phone=phone;c.note=note.trim().slice(0,160);c.member=tier;
+  store.set("customers",customers);renderCustomers();toast("Customer updated ✓")}
+function delCustomer(id){const idx=customers.findIndex(c=>c.id===id);if(idx<0)return;const gone=customers[idx];const del=()=>{customers=customers.filter(c=>c.id!==id);store.set("customers",customers);renderCustomers();if(window.tcsUndo)tcsUndo("Customer deleted",()=>{customers.splice(Math.min(idx,customers.length),0,gone);store.set("customers",customers);renderCustomers()})};if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}
 /* billing */
-function addBillItem(){const s=services[Number($("blService").value||0)];if(!s)return;billItems.push({name:s.name,price:s.price});renderBill()}
-function removeBillItem(i){billItems.splice(i,1);renderBill()}
+function addBillItem(){const s=services[Number($("blService").value||0)];if(!s)return toast("Add a service first (Services tab)");billItems.push({name:s.name,price:s.price});renderBill()}
+function removeBillItem(i){const gone=billItems[i];if(!gone)return;billItems.splice(i,1);renderBill();if(window.tcsUndo)tcsUndo("Item removed from bill",()=>{billItems.splice(Math.min(i,billItems.length),0,gone);renderBill()})}
 function billMath(){const sub=billItems.reduce((a,i)=>a+i.price,0);const disc=Math.round(sub*Number($("blMember").value||0)/100);return{sub,disc,total:sub-disc}}
 function renderBill(){
   $("billItems").innerHTML=billItems.length?billItems.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid #f4e6df;padding:.5rem 0"><span>'+esc(it.name)+'</span><span><b>'+inr(it.price)+'</b> <button class="btn ghost sm" onclick="removeBillItem('+i+')">✕</button></span></div>').join(""):'<p style="color:var(--mut)">Add a service to the bill.</p>';
@@ -673,7 +730,7 @@ function renderBill(){
 function saveBill(print){
   if(!billItems.length)return toast("Add a service to the bill");
   const m=billMath();
-  const bill={id:"BL"+Date.now().toString().slice(-6),name:$("blName").value.trim()||"Walk-in customer",items:billItems.slice(),sub:m.sub,disc:m.disc,total:m.total,pay:$("blPay").value,date:todayStr()};
+  const bill={id:"BL"+uid("").slice(-6).toUpperCase(),name:$("blName").value.trim().slice(0,80)||"Walk-in customer",items:billItems.slice(),sub:m.sub,disc:m.disc,total:m.total,pay:$("blPay").value,date:todayStr()};
   bills.unshift(bill);store.set("bills",bills);
   billItems=[];$("blName").value="";renderBill();renderBills();renderStats();
   toast("Bill saved 🧾 "+inr(bill.total));
@@ -683,7 +740,7 @@ function printBill(b){
   const w=window.open("","_blank","width=420,height=640");if(!w)return toast("Allow popups to print");
   w.document.write("<html><head><title>GlowBook Bill "+esc(b.id)+"</title><style>body{font-family:Georgia,serif;padding:24px;color:#211d1e}h2{margin:0}table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:6px 0;border-bottom:1px dotted #ccc}.r{text-align:right}</style></head><body>"
     +"<h2>GlowBook</h2><div>Product of Virelion Technologies</div><hr>"
-    +"<div>Bill: <b>"+esc(b.id)+"</b> · "+esc(b.date)+"<br>Customer: "+esc(b.name)+" · Payment: "+esc(b.pay)+"</div>"
+    +"<div>Bill: <b>"+esc(b.id)+"</b> · "+fmtDate(b.date)+"<br>Customer: "+esc(b.name)+" · Payment: "+esc(b.pay)+"</div>"
     +"<table>"+b.items.map(i=>"<tr><td>"+esc(i.name)+"</td><td class='r'>"+inr(i.price)+"</td></tr>").join("")
     +"<tr><td>Subtotal</td><td class='r'>"+inr(b.sub)+"</td></tr>"
     +(b.disc?"<tr><td>Membership discount</td><td class='r'>−"+inr(b.disc)+"</td></tr>":"")
@@ -693,7 +750,7 @@ function printBill(b){
   w.document.close();
 }
 function renderBills(){
-  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div style="border-bottom:1px solid #f4e6df;padding:.7rem 0"><b>'+esc(b.id)+"</b> · "+esc(b.name)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.pay)+" · "+b.items.length+(b.items.length===1?' item':' items')+'</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
+  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div style="border-bottom:1px solid #f4e6df;padding:.7rem 0"><b>'+esc(b.id)+"</b> · "+esc(b.name)+'<br><span style="color:var(--mut)">'+fmtDate(b.date)+" · "+esc(b.pay)+" · "+b.items.length+(b.items.length===1?' item':' items')+'</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
 }
 /* plans + checkout */
 function renderPlans(){
@@ -704,7 +761,7 @@ function renderPlans(){
 }
 let order=null;
 function openCheckout(planId){
-  const p=PLANS.find(x=>x.id===planId);if(!p)return;
+  const p=PLANS.find(x=>x.id===planId);if(!p)return toast("That plan is not available");
   const paise=p.base*100+Math.floor(Math.random()*90)+10; /* unique paise */
   const amount=(paise/100).toFixed(2);
   order={app:"glowbook",id:"SM"+Date.now().toString().slice(-8),item:"GlowBook "+p.name+" ("+p.per+")",paise,amount};
@@ -714,57 +771,37 @@ function openCheckout(planId){
   $("coAmount").textContent="₹"+amount;
   $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
   $("coUpi").href=upi;
-  const user=store.get("user",null);if(user&&user.email)$("coEmail").value=user.email;
+  try{const prof=JSON.parse(localStorage.getItem("tcs_profile_glowbook")||"null");if(prof&&prof.email)$("coEmail").value=prof.email}catch(e){}
   $("coStatus").style.display="none";$("coUtr").value="";
   $("checkoutModal").classList.add("on");
 }
 function closeModal(id){$(id).classList.remove("on")}
 function submitPayment(){
   if(!order)return;
-  const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
+  const email=$("coEmail").value.trim().toLowerCase(),utr=$("coUtr").value.replace(/[\s-]/g,"");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
   if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
   const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
   const st=$("coStatus");st.style.display="block";
-  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code <b>"+esc(email)+"</b> will be emailed to you. A screenshot cannot unlock access."
+  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code will be emailed to <b>"+esc(email)+"</b>. A screenshot cannot unlock access."
     +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Send verification email →</a>';
   toast("Verifying… please send the email");
 }
-/* auth */
-function setUser(u){store.set("user",u);renderAuth()}
+/* auth (real login is the Google / email+password gate below) */
 function renderAuth(){
-  const u=store.get("user",null);
-  (($("authForm")||document.createElement("div"))||document.createElement("div")).style.display=u?"none":"block";
-  (($("authDone")||document.createElement("div"))||document.createElement("div")).style.display=u?"block":"none";
-  if(u)(($("authWho")||document.createElement("div"))||document.createElement("div")).innerHTML="Hello, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account synced to your account only.</span>";
-  $("whoBox").innerHTML=(u?esc(u.name)+"<br>"+esc(u.email):"Your salon, ready to use")+'<br><a href="../">← Virelion Technologies</a>';
+  let u=null;try{u=JSON.parse(localStorage.getItem("tcs_profile_glowbook")||"null")}catch(e){}
+  $("whoBox").innerHTML=(u&&u.name?esc(u.name)+"<br>"+esc(u.email||""):"Your salon, ready to use")+'<br><a href="../">← Virelion Technologies</a>';
 }
-function signup(){
-  const name=(($("auName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("auPhone")||document.createElement("div"))||document.createElement("div")).value.trim(),email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;
-  if(!name)return toast("Enter your name");
-  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
-  if(pass.length<6)return toast("Password minimum 6 characters");
-  const users=store.get("users",{});
-  if(users[email])return toast("This email is already registered — please log in");
-  users[email]={name,phone,pass:hash(pass)};store.set("users",users);
-  setUser({name,phone,email});toast("Account created 🎉");go("home");
-}
-function login(){
-  const email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;
-  const users=store.get("users",{});const u=users[email];
-  if(!u||u.pass!==hash(pass))return toast("Incorrect email or password");
-  setUser({name:u.name,phone:u.phone,email});toast("Logged in 👋");go("home");
-}
-function logout(){localStorage.removeItem("glowbook_user");renderAuth();toast("Logged out")}
 /* init */
 buildNav();renderServices();renderPlans();renderBookings();renderCustomers();renderBill();renderBills();renderAuth();
 $("bkDate").value=todayStr();$("bkDate").min=todayStr();$("bkFilter").value="";
-$("bkDate").addEventListener("change",renderSlots);
-$("bkService").addEventListener("change",updateBkSummary);
+$("bkDate").addEventListener("change",()=>{renderSlots();updateBkSummary()});
+$("bkStylist").addEventListener("change",renderSlots);
+$("bkService").addEventListener("change",()=>{renderSlots();updateBkSummary()});
 $("bkFilter").addEventListener("change",renderBookings);
 renderSlots();updateBkSummary();
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on"))});
 </script>
 <script id="tcs-perm-js">
 (function(){
@@ -829,9 +866,22 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 <script>
 (function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("glowbook_setup")||"{}")).salon}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
 var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
-window.tcsEditService=function(name){try{var x=services.find(function(v){return v.name===name&&!v.sample});if(!x)return;var pr=prompt("Price ₹ for "+x.name,x.price);if(pr===null)return;if(!( +pr>0)){alert("Enter a price above ₹0");return}var du=prompt("Duration (mins)",x.dur);if(du===null)return;if(!( +du>0)){alert("Enter duration above 0");return}x.price=+pr;x.dur=+du;store.set("services",services);renderServices();if(window.updateBkSummary)updateBkSummary()}catch(e){}}; window.tcsDelService=function(name){try{var idx=services.findIndex(function(x){return x.name===name&&!x.sample});if(idx<0)return;var gone=services[idx];
- var del=function(){services.splice(idx,1);store.set("services",services);renderServices();updateBkSummary();
-  if(window.tcsUndo)tcsUndo("Service deleted",function(){services.splice(Math.min(idx,services.length),0,gone);store.set("services",services);renderServices();updateBkSummary()})};
+window.tcsEditService=function(name){try{var x=services.find(function(v){return v.name===name&&!v.sample});if(!x)return;
+ var nm=prompt("Service name",x.name);if(nm===null||!nm.trim())return;nm=nm.trim().slice(0,80);
+ if(services.some(function(v){return v!==x&&v.name.toLowerCase()===nm.toLowerCase()})){alert("Another service already has that name");return}
+ var pr=prompt("Price ₹ for "+nm,x.price);if(pr===null)return;pr=Math.round(+pr*100)/100;
+ if(!(pr>0)||pr>1000000){alert("Enter a price between ₹1 and ₹10,00,000");return}
+ var du=prompt("Duration (mins)",x.dur);if(du===null)return;du=Math.round(+du);
+ if(!(du>=5)||du>720){alert("Enter duration between 5 and 720 minutes");return}
+ var cat=prompt("Category: Hair, Skin, Bridal, Nails, Spa or Package",x.cat);if(cat===null)return;
+ var cats=["Hair","Skin","Bridal","Nails","Spa","Package"];
+ var found=cats.filter(function(c){return c.toLowerCase()===cat.trim().toLowerCase()})[0];
+ if(!found){alert("Category must be Hair, Skin, Bridal, Nails, Spa or Package");return}
+ x.name=nm;x.price=pr;x.dur=du;x.cat=found;store.set("services",services);renderServices();renderSlots();
+ if(window.updateBkSummary)updateBkSummary()}catch(e){}};
+window.tcsDelService=function(name){try{var idx=services.findIndex(function(x){return x.name===name&&!x.sample});if(idx<0)return;var gone=services[idx];
+ var del=function(){services.splice(idx,1);store.set("services",services);renderServices();renderSlots();updateBkSummary();
+  if(window.tcsUndo)tcsUndo("Service deleted",function(){services.splice(Math.min(idx,services.length),0,gone);store.set("services",services);renderServices();renderSlots();updateBkSummary()})};
  if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
 window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var cfg={};try{cfg=JSON.parse(localStorage.getItem("glowbook_setup")||"{}")}catch(e){}
  var txt=(cfg.salon?cfg.salon+" — ":"")+"GlowBook bill "+b.id+" for "+b.name+": "+b.items.map(function(x){return x.name+" ₹"+x.price}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
@@ -842,9 +892,9 @@ window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
  if(window.tcsConfirmDelete)tcsConfirmDelete("bill "+gone.id,del);else if(confirm("Delete bill "+gone.id+"?"))del()}catch(e){}};
 window.tcsDayReport=function(){try{var t=todayStr();var todays=bills.filter(function(b){return b.date===t});
  var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
- var lines=todays.length?todays.map(function(b){return b.id+" — "+b.name+" — ₹"+b.total}):["No bills today yet."];
- lines.push("<b>Total today: ₹"+total+" ("+todays.length+" bills)</b>");
- if(window.tcsPrintReport)tcsPrintReport("GlowBook — Day Report ("+t+")",lines)}catch(e){}};
+ var lines=todays.length?todays.map(function(b){return b.id+" — "+b.name+" — "+inr(b.total)+" ("+b.pay+")"}):["No bills today yet."];
+ lines.push("Total today: "+inr(total)+" ("+todays.length+(todays.length===1?" bill)":" bills)"));
+ if(window.tcsPrintReport)tcsPrintReport("GlowBook — Day Report ("+fmtDate(t)+" IST)",lines)}catch(e){}};
 </script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
@@ -991,7 +1041,9 @@ function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
-  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];i.maxLength=80;
+   i.autocomplete=fd[0]==="name"?"name":fd[0]==="phone"?"tel":fd[0]==="business"?"organization":"address-level2";
+   if(fd[0]==="phone")i.inputMode="tel";
   if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
   if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
   f.appendChild(l);f.appendChild(i);});
@@ -1001,7 +1053,8 @@ function showProfile(prefill,editing){setLoading(false);
  f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
   FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
   for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
-  if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
+   var _pd=p.phone.replace(/\D/g,"");if(_pd.length===12&&_pd.indexOf("91")===0)_pd=_pd.slice(2);
+   if(!/^[6-9]\d{9}$/.test(_pd)){say("Please enter a valid 10-digit phone number.");return;}p.phone=_pd;
   localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
   pushRow(profileKey(),p).then(function(){openApp();});};
  gate.hidden=false;}
@@ -1025,9 +1078,9 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
 function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
-function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
- var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
+var SYNC_ALLOW=["glowbook_services","glowbook_bookings","glowbook_customers","glowbook_bills","glowbook_stylists","glowbook_setup"];
+function collect(){var d={};SYNC_ALLOW.forEach(function(k){var _v=localStorage.getItem(k);if(_v==null)return;
+ if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;});return d;}
 function pushRow(app,data){if(!user)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
@@ -1051,7 +1104,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(SYNC_ALLOW.indexOf(k)>-1&&typeof cloud.keys[k]==="string"){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -1102,7 +1155,7 @@ document.getElementById("tcs-google").onclick=function(){
   .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
   .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
 document.getElementById("tcs-send-otp").onclick=function(){
- var email=document.getElementById("tcs-email").value.trim();
+ var email=document.getElementById("tcs-email").value.trim().toLowerCase();
  if(!validEmail(email))return say("Please enter a valid email address.");
  say("Sending code…",1);
  ensureAuth().then(function(){var c=client();
@@ -1116,7 +1169,7 @@ document.getElementById("tcs-send-otp").onclick=function(){
    .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
    .catch(function(){done("Could not send code. Check internet and try again.");});});};
 document.getElementById("tcs-verify").onclick=function(){
- var email=document.getElementById("tcs-email").value.trim();
+ var email=document.getElementById("tcs-email").value.trim().toLowerCase();
  var code=document.getElementById("tcs-otp").value.trim();
  if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
  say("Verifying…",1);
@@ -1132,7 +1185,7 @@ document.getElementById("tcs-verify").onclick=function(){
 document.getElementById("tcs-toggle-pw").onclick=function(){
  var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
 function pwAuth(signup){
- var email=document.getElementById("tcs-email").value.trim();
+ var email=document.getElementById("tcs-email").value.trim().toLowerCase();
  var pw=document.getElementById("tcs-pw").value;
  if(!validEmail(email))return say("Please enter a valid email address.");
  if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
@@ -1152,7 +1205,7 @@ function pwAuth(signup){
 document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
 document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
 function doLogout(){var c=client();pushSync();
- function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
+ function done(){user=null;saveRestSession(null);try{localStorage.removeItem("tcs_profile_"+SLUG);sessionStorage.clear();}catch(e){}location.reload();}
  if(c)c.auth.signOut().then(done).catch(done);
  else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
  else{saveRestSession(null);done();}}
@@ -1165,6 +1218,7 @@ document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawe
 document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
 document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
 document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ if(!/^image\//.test(f.type||"")||f.size>8000000){say("Please choose an image under 8 MB.");this.value="";return;}
  var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
   var c=document.createElement("canvas");var sz=256;c.width=sz;c.height=sz;
   var x=c.getContext("2d");var m=Math.min(img.width,img.height);
@@ -1185,15 +1239,9 @@ document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&thi
 })();
 /* easy quick add: tap the app's own primary add action */
 document.getElementById("tcs-quick-add").onclick=function(){
- var els=document.querySelectorAll("button,a");var best=null;
- for(var i=0;i<ADDPAT.length&&!best;i++){for(var j=0;j<els.length;j++){var el=els[j];
-  if(el.id==="tcs-quick-add"||el.closest("#tcs-auth-gate,#tcs-profile-menu"))continue;
-  var t=(el.textContent||"").trim().toLowerCase();
-  if(t.indexOf(ADDPAT[i])>-1&&el.offsetParent!==null){best=el;break;}}}
- if(best){best.scrollIntoView({behavior:"smooth",block:"center"});
-  setTimeout(function(){best.click();},350);return;}
- var inp=document.querySelector("input:not([type=hidden]):not(#tcs-email):not(#tcs-otp):not(#tcs-pw):not(#tcs-dp-file),textarea,select");
- if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus();},350);}};
+ if(window.go)go("book");
+ var inp=document.getElementById("bkName");
+ if(inp)setTimeout(function(){inp.focus();},350);};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
@@ -1316,29 +1364,29 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "glowbook", "name": "GlowBook", "tag": "Salon booking, billing & memberships", "topics": [["appointment", "Add appointments by service and staff — today list stays clear."], ["membership", "Memberships track packages and remaining sessions per customer."], ["bill", "Billing creates the bill with services and offers applied."], ["staff", "Staff section manages beauticians and their daily work."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "glowbook", "name": "GlowBook", "tag": "Salon booking, billing & memberships", "topics": [["appointment", "Add appointments by service and staff — today list stays clear."], ["membership", "Memberships: Silver ₹999, Gold ₹1,999, Platinum ₹3,499 for 6 months with 10%, 15% and 20% off visits. Add the customer with their tier in Customers, then apply the same tier discount in Billing."], ["bill", "Billing creates the bill with services and offers applied."], ["staff", "Add stylists in Services (name + role). Bookings then block that stylist\u2019s time slot, including longer services overlapping the next slot."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'GlowBook plans: Trial ₹10.xx for 1 day, Pilot ₹499/month, Popular ₹999/month, Pro ₹1,499/month. Customer memberships: Silver ₹999, Gold ₹1,999, Platinum ₹3,499 for 6 months. See Plans for features.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
- if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. Your data syncs to your account, and you stay logged in on this device.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|english/.test(q))return CFG.name+' is in English for users everywhere. Please ask me in English.';
  if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
- if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
- var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'full',timeStyle:'short'})+' IST.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'cannot divide by zero'):a*b);return a+' '+m[2]+' '+b+' = '+r}
  return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
 function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
 document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
 document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
 document.getElementById('tcsChatSend').onclick=function(){send()};
 input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
-var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
-document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0].charAt(0).toUpperCase()+t[0].slice(1);b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onerror=function(){add('Voice input did not work. Please type your question.','ai')};r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
 window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 })();
 </script>
@@ -1347,8 +1395,8 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
 <b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
-<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
-<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<input id="tcsRedeemEmail" type="email" autocomplete="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" autocomplete="off" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
 <div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
 <script>
@@ -1358,60 +1406,122 @@ try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>D
 open.onclick=function(){card.hidden=!card.hidden;};
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.replace(/\s+/g,""),parts=code.split(".");if(parts.length!==2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
-<!--tcs-login-visible-->
-<script id="tcs-login-visible-js">
+
+<!--glowbook-azfix1-->
+<style id="glowbook-azfix1-css">
+/* azfix1: service search, stylists, slot overlap/past, backup allowlist, day report, version+SW. */
+#tcs-backup-status{min-height:22px}
+#gb-version{text-align:center;color:var(--mut,#7d6f6c);font-size:12.5px;font-weight:700;padding:6px 0 18px}
+#bookingList,#customerList,#billList,#svcGrid .card,#stylistGrid .card{overflow-wrap:anywhere}
+.slot:disabled{cursor:not-allowed}
+#tcsSplash .lg{object-fit:cover;background:#fff}
+@media(max-width:640px){.grid.g2,.grid.g3,.grid.g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script id="glowbook-azfix1-js">
 (function(){
-var KEY="tcs_login_seen_"+location.pathname;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
-function email(){
- var em=document.getElementById("tcs-pm-email");
- if(em&&em.textContent.trim())return em.textContent.trim();
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
-  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
-   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
- return "";}
-function show(){
- var gate=document.getElementById("tcs-auth-gate");
- var name="this app";
- if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
- var ov=document.createElement("div");ov.id="tcs-login-visible";
- ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
- ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
- var em=email();
- ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
- +'<div style="font-size:40px;line-height:1">🔐</div>'
- +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
- +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
- +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
- +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
- +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
- +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
- ov.querySelector("h1").textContent=name;
- if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
- ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
- document.body.appendChild(ov);
- document.getElementById("tcs-lv-continue").onclick=function(){
-  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
- document.getElementById("tcs-lv-switch").onclick=function(){
-  try{sessionStorage.removeItem(KEY);}catch(e){}
-  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
-  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
-   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
-  location.reload();};}
-var tries=0;
-function check(){
- tries++;
- var gate=document.getElementById("tcs-auth-gate");
- var btn=document.getElementById("tcs-profile-btn");
- if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
- if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,150);}
-setTimeout(check,350);
+window.__GLOWBOOK_VERSION='azfix1';
+function $(id){return document.getElementById(id)}
+/* splash fallback + guaranteed removal */
+var sp=$('tcsSplash');
+if(sp){var img=sp.querySelector('img.lg');
+ if(img){img.onerror=function(){img.onerror=null;img.src='virelion-logo.svg';};}
+ setTimeout(function(){if(sp.parentNode){sp.classList.add('hide');
+  setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
+/* version badge */
+if(!$('gb-version')){var v=document.createElement('div');v.id='gb-version';
+ v.textContent='GlowBook · Version azfix1 · Product of Virelion Technologies';
+ document.body.appendChild(v);}
+/* ---- backup: allowlist only, never credentials/session/access/profile ---- */
+var ALLOW=['glowbook_services','glowbook_bookings','glowbook_customers',
+ 'glowbook_bills','glowbook_stylists','glowbook_setup'];
+function collectSafe(){var d={};ALLOW.forEach(function(k){
+ var val=null;try{val=localStorage.getItem(k)}catch(e){}
+ if(val!=null)d[k]=val;});return d;}
+function recordCount(){var n=0,d=collectSafe();Object.keys(d).forEach(function(k){
+ try{var v=JSON.parse(d[k]);n+=Array.isArray(v)?v.length:1;}catch(e){n+=1;}});return n;}
+function download(blob,fn){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function istDate(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});}
+function toastSafe(m){if(window.tcsToast)window.tcsToast(m);}
+function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
+ el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+ var n=recordCount(),last=null;
+ try{last=localStorage.getItem('glowbook_last_backup')}catch(e){}
+ if(!last){el.innerHTML=n?('⚠️ <span class="warn">No backup yet.</span> '+n+
+   ' salon record'+(n===1?'':'s')+' saved on this phone — export a backup to keep them safe. '+
+   'Passwords, sign-in sessions and access codes are never included.')
+  :'No salon data saved yet — add services or bookings, then export a backup. Passwords, sign-in sessions and access codes are never included.';}
+ else{var d=new Date(+last),days=Math.floor((Date.now()-+last)/86400000);
+  var when=d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  el.innerHTML='Last backup: '+when+' IST · '+n+' salon record'+(n===1?'':'s')+' on this phone'+
+   (days>=7?' — <span class="warn">over a week ago, export a fresh backup.</span>':' ✅')+
+   ' Passwords, sign-in sessions and access codes are never included.';}}
+window.tcsExportBackup=function(){var payload={app:'glowbook',name:'GlowBook',version:3,
+ exportedAt:new Date().toISOString(),data:collectSafe()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
+  'glowbook-backup-'+istDate()+'.json');
+ try{localStorage.setItem('glowbook_last_backup',String(Date.now()))}catch(e){}
+ backupStatus();toastSafe('Backup downloaded ✅');return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);
+ if(!p||typeof p.data!=='object'||p.data===null)throw new Error('Invalid backup file');
+ if(p.app&&p.app!=='glowbook')throw new Error('Wrong app backup');
+ var n=0;Object.keys(p.data).forEach(function(k){
+  if(ALLOW.indexOf(k)<0||typeof p.data[k]!=='string')return;
+  var v;try{v=JSON.parse(p.data[k]);}catch(e){return;}
+  if(k==='glowbook_setup'){if(!v||typeof v!=='object'||Array.isArray(v))return;}
+  else if(!Array.isArray(v))return;
+  localStorage.setItem(k,p.data[k]);n++;});
+ if(!n)throw new Error('No GlowBook salon data in file');return n;};
+window.tcsExportCSV=function(){var rows=[['key','value']],d=collectSafe();
+ Object.keys(d).forEach(function(k){rows.push([k,d[k]]);});
+ var csv=rows.map(function(r){return r.map(function(c){
+  var v=String(c);if(/^[=+\-@]/.test(v))v="'"+v;
+  return '"'+v.replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+ download(new Blob([csv],{type:'text/csv'}),'glowbook-export-'+istDate()+'.csv');
+ toastSafe('CSV downloaded ✅');};
+function bindBackup(){var ex=$('tcs-export'),cv=$('tcs-csv');
+ if(ex)ex.onclick=window.tcsExportBackup;
+ if(cv)cv.onclick=window.tcsExportCSV;backupStatus();}
+bindBackup();
+document.addEventListener('DOMContentLoaded',bindBackup);
+setInterval(backupStatus,4000);
+/* ---- service search (tcsSearch was called but never defined) ---- */
+window.tcsSearch=function(input,selector,noResultId){
+ var q=((input&&input.value)||'').trim().toLowerCase(),shown=0,total=0;
+ document.querySelectorAll(selector).forEach(function(el){total++;
+  var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
+  if(hit){el.style.display='';el.removeAttribute('hidden');shown++;}
+  else el.style.display='none';});
+ var nm=noResultId?$(noResultId):null;
+ if(nm)nm.style.display=(q&&total&&!shown)?'block':'none';
+ var cnt=$('svcCount');
+ if(cnt){cnt.style.display=q?'block':'none';
+  if(q)cnt.textContent=shown+' of '+total+' services match your search.';}
+ return shown;};
+var svcInput=$('svcSearch');
+if(svcInput){window.__gbSvcSearch=function(){
+  window.tcsSearch(svcInput,'#svcGrid>.card','svcNoResult');};
+ svcInput.addEventListener('input',window.__gbSvcSearch);}
+/* ---- day report print (tcsPrintReport was called but never defined) ---- */
+window.tcsPrintReport=function(title,lines){
+ var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ var w=window.open('','_blank','width=460,height=640');
+ if(!w){if(window.tcsToast)window.tcsToast('Allow popups to print the day report');return;}
+ w.document.write('<html><head><title>'+esc(title)+'</title><style>body{font-family:Georgia,serif;padding:24px;color:#211d1e}h2{margin:0 0 4px}p{margin:6px 0;border-bottom:1px dotted #ccc;padding-bottom:6px}</style></head><body>'
+  +'<h2>'+esc(title)+'</h2><div>Product of Virelion Technologies</div><hr>'
+  +lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')
+  +'<p>© 2026 Virelion Technologies. Product of Virelion Technologies.</p>'
+  +'<scr'+'ipt>window.print()<\/scr'+'ipt><\/body><\/html>');
+ w.document.close();};
+/* ---- service worker (cache-bust for installed app) ---- */
+if('serviceWorker' in navigator){try{
+ navigator.serviceWorker.register('sw.js?v=azfix1').then(function(r){
+  if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
 })();
 </script>
-<!--/tcs-login-visible-->
 </body>
 </html>
