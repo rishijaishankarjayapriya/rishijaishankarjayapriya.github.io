@@ -27,7 +27,7 @@ function start(){fixDom();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix1">
 <title>CropWise — Farm Helper | Virelion Technologies</title>
 <meta name="description" content="CropWise: crop calendar, fertilizer guidance, mandi price calculator, farm accounts ledger and Salem weather — English, for farmers. Product of Virelion Technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,14 +332,14 @@ try{
           <button class="btn" data-goto="crop">🌾 View crop calendar</button>
           
         </div>
-        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">your entries sync to your account. </p>
+        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix1</p>
       </div>
 
       <div class="grid c2">
         <article class="card" aria-label="Salem weather">
           <span class="tag live">● LIVE · Open-Meteo</span>
           <h2>Salem Rain / Sun 🌦️</h2>
-          <p class="sub">Salem weather — live free data. Check for rain before planning fertilizer or spraying.</p>
+          <p class="sub">Salem weather only — live free data from Open-Meteo. Check for rain before planning fertilizer or spraying.</p>
           <div id="weatherBox"><p class="sub">Loading weather… please wait a moment.</p></div>
         </article>
 
@@ -357,7 +357,7 @@ try{
       <div class="page-head" style="margin-top:38px">
         <span class="tag">Plans &amp; payment</span>
         <h2>Choose the plan that fits you</h2>
-        <p>An account is needed only to buy a plan (Email OTP / Google login). Your entries sync to your account. Pay by FamPay UPI; access unlocks only after the exact amount and UTR are verified.</p>
+        <p>An account is needed only to buy a plan (Continue with Google, or email + password). Your entries sync to your account. Pay by FamPay UPI; access unlocks only after the exact amount and UTR are verified.</p>
       </div>
       <div class="plans" id="pricing">
         <article class="plan">
@@ -382,11 +382,11 @@ try{
         <article class="plan">
           <span class="tag">Pro · Farm-Plus</span>
           <div class="amt">₹499<small style="font-size:1rem;color:var(--muted)">.xx / month</small></div>
-          <ul><li>Everything in Popular</li><li>Large farm / multi-farm accounts</li><li>First access when the live mandi feed arrives*</li><li>First access when crop reminders arrive*</li><li>Top priority support</li></ul>
+          <ul><li>Everything in Popular</li><li>Large farm / multi-farm accounts</li><li>First access when the live mandi feed arrives*</li><li>Farm reminders on this device (no push alerts yet)</li><li>Top priority support</li></ul>
           <button class="btn green buyBtn" data-plan="Pro Farm-Plus Plan" data-amount="499" type="button">Get Pro ₹499</button>
         </article>
       </div>
-      <p class="sub" style="margin-top:12px">* Honest note: enter your own mandi rate in the calculator; reminders are coming soon. Account data syncs to your account across phones. Please pay the exact ₹ amount shown at checkout (including paise).</p>
+      <p class="sub" style="margin-top:12px">* Honest note: there is no live mandi feed yet — enter your own mandi rate in the calculator. Reminders work inside the app on this device; push alerts are not available yet. Account data syncs to your account across phones. Please pay the exact ₹ amount shown at checkout (including paise).</p>
 
       <article class="card hidden" id="checkoutCard" style="margin-top:20px">
         <span class="tag">FamPay UPI Checkout</span>
@@ -406,9 +406,9 @@ try{
             <p style="margin:14px 0"><a class="btn green" id="upiLink" href="#">📱 Pay in UPI app</a></p>
             <form id="utrForm">
               <label for="payEmail">Your email (access will be sent to this email)</label>
-              <input id="payEmail" type="email" required placeholder="you@example.com">
+              <input id="payEmail" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
               <label for="payUtr">Payment UTR number (12 digits)</label>
-              <input id="payUtr" type="text" required inputmode="numeric" maxlength="12" placeholder="e.g. 512345678901">
+              <input id="payUtr" type="text" required inputmode="numeric" autocomplete="off" maxlength="17" placeholder="e.g. 512345678901">
               <p class="err" id="utrErr"></p>
               <button class="btn" type="submit" style="width:100%">Paid — verify</button>
             </form>
@@ -504,7 +504,7 @@ try{
         <h3>🌱 My Fields</h3>
         <p class="sub">Add each field once. CropWise shows today's stage, days left for harvest and progress for every field.</p>
         <div class="form-2">
-          <div><label for="fldName">Field name</label><input id="fldName" type="text" placeholder="e.g. North field"></div>
+          <div><label for="fldName">Field name</label><input id="fldName" type="text" maxlength="80" autocomplete="off" placeholder="e.g. North field"></div>
           <div><label for="fldCrop">Crop</label><select id="fldCrop"></select></div>
         </div>
         <div class="form-2">
@@ -584,7 +584,7 @@ try{
         <h3>⏰ Farm Reminders</h3>
         <p class="sub">Spraying, fertilizer split, irrigation, harvest — add tasks with dates. Due and overdue tasks are highlighted.</p>
         <div class="form-2">
-          <div><label for="remText">Task</label><input id="remText" type="text" placeholder="e.g. Second urea split — paddy field"></div>
+          <div><label for="remText">Task</label><input id="remText" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Second urea split — paddy field"></div>
           <div><label for="remDate">Date</label><input id="remDate" type="date"></div>
         </div>
         <p class="err" id="remErr"></p>
@@ -614,28 +614,29 @@ try{
             <div class="form-2">
               <div><label for="leDate">Date</label><input id="leDate" type="date" required></div>
               <div><label for="leType">Expense or income?</label>
-                <select id="leType"><option value="expense">Expense (Expense)</option><option value="income">Income (Income)</option></select></div>
+                <select id="leType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
             </div>
             <div class="form-2">
               <div><label for="leCat">Category</label>
                 <select id="leCat">
-                  <option>Fertilizer (Uram)</option><option>Seed (Vidha)</option><option>Labour (Kooli)</option>
+                  <option>Fertilizer</option><option>Seed</option><option>Labour</option>
                   <option>Pesticide</option><option>Diesel / Machine</option><option>Transport</option>
                   <option>Harvest sale income</option><option>Mandi income</option><option>Other</option>
                 </select></div>
               <div><label for="leAmt">Amount ₹</label><input id="leAmt" type="number" min="1" step="1" required placeholder="e.g. 2500"></div>
             </div>
             <label for="leNote">Note (optional)</label>
-            <input id="leNote" type="text" placeholder="e.g. 2 bags urea, paddy field">
+            <input id="leNote" type="text" maxlength="200" autocomplete="off" placeholder="e.g. 2 bags urea, paddy field">
             <p class="err" id="ledgerErr"></p>
             <button class="btn green" type="submit" style="width:100%">Save entry →</button>
           </form>
         </article>
         <article class="card">
           <h3>Your accounts list</h3>
-          <p class="sub" id="ledgerEmpty">No entries yet. Add your first expense or income above, or load the labelled sample entries below.</p>
+          <p class="sub" id="ledgerEmpty">No entries yet. Add your first expense or income above — nothing is pre-filled.</p>
             <p><button class="btn ghost-dark small" type="button" onclick="shareLedger()">📤 Share ledger summary</button> <button class="btn ghost-dark small" type="button" onclick="window.print()">🖨 Print</button></p>
-          <input class="tcs-search" type="search" placeholder="🔍 Search entries by category, note or amount…" aria-label="Search ledger entries" oninput="var n=tcsFilter(this,'#ledgerBody tr');document.getElementById('ledger-nomatch').style.display=(this.value&&!n)?'block':'none'">
+          <input class="tcs-search" id="ledger-search" type="search" placeholder="🔍 Search entries by category, note or amount…" aria-label="Search ledger entries" autocomplete="off">
+            <p id="ledger-count" class="sub" role="status" aria-live="polite"></p>
             <p id="ledger-nomatch" style="display:none" class="sub">No entries match your search.</p>
             <div class="table-wrap hidden" id="ledgerWrap">
             <table>
@@ -691,8 +692,8 @@ try{
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
-var SLUG="cropwise",NAME="CropWise",PREFIXES="cropwise_".split(",").filter(Boolean);
-function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+var SLUG="cropwise",NAME="CropWise",ALLOW=["cropwise_ledger","cropwise_fields","cropwise_reminders","cropwise_myprice"];
+function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!=null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
 function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
 function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
@@ -701,8 +702,13 @@ function status(){var el=document.getElementById("tcs-backup-status");if(!el)ret
 window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
  localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
-window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
- Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object"||Array.isArray(p.data))throw new Error("Invalid backup file");
+ if(p.app&&p.app!==SLUG)throw new Error("Backup is for a different app");
+ var n=0;ALLOW.forEach(function(k){var v=p.data[k];if(typeof v!=="string")return;
+  try{var parsed=JSON.parse(v);if(k!=="cropwise_myprice"&&!Array.isArray(parsed))return;
+   if(k==="cropwise_myprice"&&(typeof parsed!=="object"||!parsed||Array.isArray(parsed)))return;}catch(e){return;}
+  localStorage.setItem(k,v);n++;});
+ if(!n)throw new Error("No CropWise data in backup");return n;};
 window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
  Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
   if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
@@ -736,7 +742,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
       <div><b><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</b></div>
-      <div>Privacy: your account and accounts all stay <b>on this device</b>. Your data syncs to your account.</div>
+      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix1</div>
       <div>Please note: mandi rates are the ones you enter; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
       <div><a href="../">← Back to the Virelion Technologies website</a></div>
     <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
@@ -747,8 +753,8 @@ document.addEventListener("DOMContentLoaded",function(){
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function inr(n){ return "₹" + Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:0}); }
-function fmtDate(d){ return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
+function inr(n){ n=Number(n); if(!isFinite(n))n=0; return "₹" + n.toLocaleString("en-IN",{maximumFractionDigits:0}); }
+function fmtDate(d){ if(!d||isNaN(d.getTime()))return "—"; return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}); }
 function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
 /* ---------- navigation ---------- */
@@ -776,7 +782,7 @@ function renderAuth(){
   } else {
     (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
     ($("authForms")||document.createElement("div")).classList.remove("hidden"); (($("authDone")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
-    $("heroUserLine").textContent = "your entries sync to your account. ";
+    $("heroUserLine").textContent = "Your entries sync to your account.";
   }
 }
 (($("tabLogin")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){ (($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden"); (($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden"); });
@@ -875,7 +881,9 @@ renderCropPick();
 $("sowDate").value = todayISO();
 $("cropBtn").addEventListener("click",function(){
   var val=$("sowDate").value;
-  if(!val){ $("cropErr").textContent="Please select your sowing date."; return; }
+  if(!validISODate(val)){ $("cropErr").textContent="Please select a valid sowing date."; $("cropResult").innerHTML=""; return; }
+  var acresCheck=parseFloat($("acresCal").value);
+  if($("acresCal").value.trim()!==""&&(!isFinite(acresCheck)||acresCheck<=0||acresCheck>100000)){ $("cropErr").textContent="Acres must be between 0.1 and 100000, or leave it empty."; $("cropResult").innerHTML=""; return; }
   $("cropErr").textContent="";
   var crop=CROPS[selectedCrop], start=new Date(val+"T00:00:00"), now=new Date(); now.setHours(0,0,0,0);
   var total=crop.stages.reduce(function(a,s){return a+s[1];},0);
@@ -893,7 +901,7 @@ $("cropBtn").addEventListener("click",function(){
   var pct = Math.max(0,Math.min(100,Math.round(elapsed/total*100)));
   var acres=$("acresCal").value;
   $("cropResult").innerHTML =
-    '<div class="note green"><b>'+crop.icon+' '+esc(crop.en)+' ('+esc(crop.ta)+')</b>'+(acres?' · '+esc(acres)+' acre':"")
+    '<div class="note green"><b>'+crop.icon+' '+esc(crop.en)+'</b>'+(acres?' · '+esc(acres)+' acre':"")
     + ' · Total duration approx <b>'+total+' days</b> · Harvest approx <b>'+fmtDate(new Date(start.getTime()+total*86400000))+'</b><br>'
     + (elapsed<0 ? 'Sowing is in <b>'+Math.abs(elapsed)+' days</b>.' : 'It has been <b>'+elapsed+' days</b> since sowing.')
     + (nextStage ? ' Next stage: <b>'+esc(nextStage.name)+'</b> ('+fmtDate(nextStage.from)+').' : ' All stages are complete — harvest time!')
@@ -905,15 +913,15 @@ $("cropBtn").addEventListener("click",function(){
 $("fertCrop").innerHTML = Object.keys(CROPS).map(function(k){ var c=CROPS[k]; return '<option value="'+k+'">'+c.icon+" "+esc(c.en)+"</option>"; }).join("");
 $("fertBtn").addEventListener("click",function(){
   var crop=CROPS[$("fertCrop").value], acres=parseFloat($("fertAcres").value);
-  if(!acres || acres<=0){ $("fertErr").textContent="Please enter acres correctly (e.g. 1, 2.5)."; return; }
+  if(!isFinite(acres) || acres<=0 || acres>100000){ $("fertErr").textContent="Please enter acres correctly (e.g. 1, 2.5; maximum 100000)."; $("fertResult").innerHTML=""; return; }
   $("fertErr").textContent="";
   var N=crop.npk[0]*acres, P=crop.npk[1]*acres, K=crop.npk[2]*acres;
   var dap=P/0.46, nFromDap=dap*0.18, urea=Math.max(0,N-nFromDap)/0.46, mop=K/0.60;
   function bags(kg){ return kg.toFixed(1)+" kg · <b>"+Math.ceil(kg/50)+" bags</b> (50 kg bag) to buy, exactly "+(kg/50).toFixed(2)+" bag"; }
   $("fertResult").innerHTML =
-    '<p class="sub" style="margin-top:18px">'+crop.icon+' <b>'+esc(crop.en)+' ('+esc(crop.ta)+')</b> · '+acres+' acre · per-acre guidance NPK '+crop.npk.join(":")+' kg</p>'
+    '<p class="sub" style="margin-top:18px">'+crop.icon+' <b>'+esc(crop.en)+'</b> · '+acres+' acre · per-acre guidance NPK '+crop.npk.join(":")+' kg</p>'
     + '<div class="npk"><div class="n">N · Nitrogen<b>'+N.toFixed(0)+' kg</b></div><div class="p">P · Phosphorus<b>'+P.toFixed(0)+' kg</b></div><div class="k">K · Potash<b>'+K.toFixed(0)+' kg</b></div></div>'
-    + '<div class="table-wrap"><table><thead><tr><th>Fertilizer (Uram)</th><th>How much you need</th></tr></thead><tbody>'
+    + '<div class="table-wrap"><table><thead><tr><th>Fertilizer</th><th>How much you need</th></tr></thead><tbody>'
     + '<tr><td><b>Urea</b> (46% N)</td><td>'+bags(urea)+'</td></tr>'
     + '<tr><td><b>DAP</b> (18% N, 46% P)</td><td>'+bags(dap)+'</td></tr>'
     + '<tr><td><b>MOP / Potash</b> (60% K)</td><td>'+bags(mop)+'</td></tr>'
@@ -924,7 +932,11 @@ $("fertBtn").addEventListener("click",function(){
 /* ---------- mandi price calculator ---------- */
 
 /* ---------- ledger ---------- */
-function getLedger(){ try{ return JSON.parse(localStorage.getItem("cropwise_ledger")||"[]"); }catch(e){ return []; } }
+function validISODate(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v+"T00:00:00").getTime());}
+function getLedger(){ try{ var v=JSON.parse(localStorage.getItem("cropwise_ledger")||"[]"); if(!Array.isArray(v))return [];
+ return v.filter(function(e){return e&&typeof e==="object"&&validISODate(e.date)&&isFinite(Number(e.amount))&&Number(e.amount)>0;})
+  .map(function(e){return {id:e.id!=null?e.id:e.date+"-"+e.amount,date:e.date,type:e.type==="income"?"income":"expense",
+   category:String(e.category||"Other").slice(0,60),amount:Number(e.amount),note:String(e.note||"").slice(0,200)};}); }catch(e){ return []; } }
 function saveLedger(list){ localStorage.setItem("cropwise_ledger",JSON.stringify(list)); }
 function renderLedger(){
   var list=getLedger().slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
@@ -949,10 +961,12 @@ $("ledgerForm").addEventListener("submit",function(e){
   e.preventDefault();
   /* Login to continue to save entries on this device. */
   var amt=parseFloat($("leAmt").value);
-  if(!$("leDate").value || !amt || amt<=0){ $("ledgerErr").textContent="Please enter a date and a correct amount."; return; }
+  if(!validISODate($("leDate").value)){ $("ledgerErr").textContent="Please select a valid date."; return; }
+  if($("leDate").value>todayISO()){ $("ledgerErr").textContent="Entry date cannot be in the future."; return; }
+  if(!isFinite(amt) || amt<=0 || amt>1000000000){ $("ledgerErr").textContent="Please enter a correct amount (maximum ₹100 crore)."; return; }
   $("ledgerErr").textContent="";
   var list=getLedger();
-  list.push({id:Date.now(),date:$("leDate").value,type:$("leType").value,category:$("leCat").value,amount:amt,note:$("leNote").value.trim()});
+  list.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),date:$("leDate").value,type:$("leType").value,category:$("leCat").value,amount:amt,note:$("leNote").value.trim().replace(/\s+/g," ").slice(0,200)});
   saveLedger(list); $("leAmt").value=""; $("leNote").value=""; renderLedger();
 });
 renderLedger();
@@ -983,7 +997,9 @@ function cropStageOn(k,sowISO){
           harvest:new Date(start.getTime()+total*86400000),left:total-elapsed};
 }
 /* My Fields */
-function getFields(){ try{ return JSON.parse(localStorage.getItem("cropwise_fields")||"[]"); }catch(e){ return []; } }
+function getFields(){ try{ var v=JSON.parse(localStorage.getItem("cropwise_fields")||"[]"); if(!Array.isArray(v))return [];
+ return v.filter(function(f){return f&&typeof f==="object"&&String(f.name||"").trim()&&validISODate(f.sow)&&isFinite(Number(f.acres))&&Number(f.acres)>0;})
+  .map(function(f){return {id:f.id!=null?f.id:f.name+"-"+f.sow,name:String(f.name).slice(0,80),crop:CROPS[f.crop]?f.crop:"paddy",acres:Number(f.acres),sow:f.sow};}); }catch(e){ return []; } }
 function saveFields(l){ localStorage.setItem("cropwise_fields",JSON.stringify(l)); }
 function renderFields(){
   var list=getFields();
@@ -1006,11 +1022,12 @@ function renderFields(){
 $("fldSow").value=todayISO();
 $("fldAdd").addEventListener("click",function(){
   var name=$("fldName").value.trim(), acres=parseFloat($("fldAcres").value), sow=$("fldSow").value;
+  name=name.replace(/\s+/g," ").slice(0,80);
   if(!name){ $("fldErr").textContent="Please enter a field name (e.g. North field)."; return; }
-  if(!acres||acres<=0){ $("fldErr").textContent="Please enter acres correctly (e.g. 1, 2.5)."; return; }
-  if(!sow){ $("fldErr").textContent="Please select the sowing / planting date."; return; }
+  if(!isFinite(acres)||acres<=0||acres>100000){ $("fldErr").textContent="Please enter acres correctly (e.g. 1, 2.5; maximum 100000)."; return; }
+  if(!validISODate(sow)){ $("fldErr").textContent="Please select a valid sowing / planting date."; return; }
   $("fldErr").textContent="";
-  var list=getFields(); list.push({id:Date.now(),name:name,crop:$("fldCrop").value,acres:acres,sow:sow});
+  var list=getFields(); list.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),name:name,crop:$("fldCrop").value,acres:acres,sow:sow});
   saveFields(list); $("fldName").value=""; $("fldAcres").value=""; renderFields();
   if(window.tcsToast) tcsToast("Field added ✅");
 });
@@ -1029,7 +1046,7 @@ $("seasonBtn").addEventListener("click",function(){
 /* Irrigation */
 $("irrBtn").addEventListener("click",function(){
   var k=$("irrCrop").value, acres=parseFloat($("irrAcres").value), stageF=parseFloat($("irrStage").value), method=$("irrMethod").value;
-  if(!acres||acres<=0){ $("irrErr").textContent="Please enter acres correctly."; return; }
+  if(!isFinite(acres)||acres<=0||acres>100000){ $("irrErr").textContent="Please enter acres correctly (maximum 100000)."; $("irrResult").innerHTML=""; return; }
   $("irrErr").textContent="";
   var mm=CROP_EXTRA[k].water*stageF; /* mm/day guidance */
   var eff={drip:0.9,sprinkler:0.75,flood:0.55}[method];
@@ -1048,9 +1065,10 @@ $("yldCrop").addEventListener("change",function(){ var y=CROP_EXTRA[$("yldCrop")
 $("yldBtn").addEventListener("click",function(){
   var k=$("yldCrop").value, acres=parseFloat($("yldAcres").value), per=parseFloat($("yldPerAcre").value),
       price=parseFloat($("yldPrice").value), cost=parseFloat($("yldCost").value)||0;
-  if(!acres||acres<=0){ $("yldErr").textContent="Please enter acres correctly."; return; }
-  if(!per||per<=0){ $("yldErr").textContent="Please enter expected yield in quintal per acre. Typical for "+CROPS[k].en+": "+CROP_EXTRA[k].yield[0]+"–"+CROP_EXTRA[k].yield[1]+" q/acre."; return; }
-  if(!price||price<=0){ $("yldErr").textContent="Please enter expected price ₹ per quintal (your mandi / buyer rate)."; return; }
+  if(!isFinite(acres)||acres<=0||acres>100000){ $("yldErr").textContent="Please enter acres correctly (maximum 100000)."; $("yldResult").innerHTML=""; return; }
+  if(!isFinite(cost)||cost<0||cost>1000000000){ $("yldErr").textContent="Total cost cannot be negative."; $("yldResult").innerHTML=""; return; }
+  if(!isFinite(per)||per<=0||per>100000){ $("yldResult").innerHTML=""; $("yldErr").textContent="Please enter expected yield in quintal per acre. Typical for "+CROPS[k].en+": "+CROP_EXTRA[k].yield[0]+"–"+CROP_EXTRA[k].yield[1]+" q/acre."; return; }
+  if(!isFinite(price)||price<=0||price>10000000){ $("yldErr").textContent="Please enter expected price ₹ per quintal (your mandi / buyer rate)."; $("yldResult").innerHTML=""; return; }
   $("yldErr").textContent="";
   var qty=acres*per, gross=qty*price, net=gross-cost, be=cost>0?cost/qty:0;
   $("yldResult").innerHTML='<div class="note green"><b>'+esc(CROPS[k].en)+'</b> · '+acres+' acre<br>'
@@ -1076,7 +1094,9 @@ $("pestBtn").addEventListener("click",function(){
     +'<p class="sub">⚠️ Guidance only, not a diagnosis. Never spray without confirming the problem, dose and safety period with your agriculture officer / KVK. Wear gloves and mask for any spray.</p>';
 });
 /* Reminders */
-function getRems(){ try{ return JSON.parse(localStorage.getItem("cropwise_reminders")||"[]"); }catch(e){ return []; } }
+function getRems(){ try{ var v=JSON.parse(localStorage.getItem("cropwise_reminders")||"[]"); if(!Array.isArray(v))return [];
+ return v.filter(function(r){return r&&typeof r==="object"&&String(r.text||"").trim()&&validISODate(r.date);})
+  .map(function(r){return {id:r.id!=null?r.id:r.text+"-"+r.date,text:String(r.text).slice(0,140),date:r.date,done:!!r.done};}); }catch(e){ return []; } }
 function saveRems(l){ localStorage.setItem("cropwise_reminders",JSON.stringify(l)); }
 function renderRems(){
   var list=getRems().slice().sort(function(a,b){ return a.date.localeCompare(b.date); }), today=todayISO();
@@ -1097,21 +1117,23 @@ function renderRems(){
 $("remDate").value=todayISO();
 $("remAdd").addEventListener("click",function(){
   var text=$("remText").value.trim(), date=$("remDate").value;
+  text=text.replace(/\s+/g," ").slice(0,140);
   if(!text){ $("remErr").textContent="Please enter the task (e.g. Second urea split)."; return; }
-  if(!date){ $("remErr").textContent="Please select a date."; return; }
+  if(!validISODate(date)){ $("remErr").textContent="Please select a valid date."; return; }
   $("remErr").textContent="";
-  var l=getRems(); l.push({id:Date.now(),text:text,date:date,done:false}); saveRems(l);
+  var l=getRems(); l.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),text:text,date:date,done:false}); saveRems(l);
   $("remText").value=""; renderRems(); if(window.tcsToast) tcsToast("Reminder added ✅");
 });
 renderRems();
 /* Sell calculator */
 try{ var savedPrice=JSON.parse(localStorage.getItem("cropwise_myprice")||"{}");
-  if(savedPrice.price) $("sellPrice").value=savedPrice.price;
-  if(savedPrice.crop) $("sellCrop").value=savedPrice.crop; }catch(e){}
+  if(isFinite(Number(savedPrice.price))&&Number(savedPrice.price)>0) $("sellPrice").value=Number(savedPrice.price);
+  if(savedPrice.crop&&CROPS[savedPrice.crop]) $("sellCrop").value=savedPrice.crop; }catch(e){}
 $("sellBtn").addEventListener("click",function(){
   var qty=parseFloat($("sellQty").value), price=parseFloat($("sellPrice").value), tr=parseFloat($("sellTransport").value)||0;
-  if(!qty||qty<=0){ $("sellErr").textContent="Please enter quantity in quintal."; return; }
-  if(!price||price<=0){ $("sellErr").textContent="Please enter your offered price ₹ per quintal."; return; }
+  if(!isFinite(qty)||qty<=0||qty>1000000){ $("sellErr").textContent="Please enter quantity in quintal (maximum 1000000)."; $("sellResult").innerHTML=""; return; }
+  if(!isFinite(price)||price<=0||price>10000000){ $("sellErr").textContent="Please enter your offered price ₹ per quintal."; $("sellResult").innerHTML=""; return; }
+  if(!isFinite(tr)||tr<0||tr>100000000){ $("sellErr").textContent="Transport + commission cannot be negative."; $("sellResult").innerHTML=""; return; }
   $("sellErr").textContent="";
   localStorage.setItem("cropwise_myprice",JSON.stringify({crop:$("sellCrop").value,price:price,at:todayISO()}));
   var gross=qty*price, net=gross-tr;
@@ -1187,14 +1209,14 @@ document.querySelectorAll(".buyBtn").forEach(function(b){
     $("orderLine").textContent="Order ID: "+order.id+" · Exact amount ₹"+amount+" (the paise matter).";
     $("upiLink").href=upi;
     $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(upi);
-    var user=getUser(); var ce=(user&&user.email)||cloudEmail(); if(ce&&ce.indexOf("@")>-1) $("payEmail").value=ce;
+    var user=getUser(); var ce=(user&&user.email)||cloudEmail(); if(ce&&ce.indexOf("@")>-1&&!$("payEmail").value.trim()) $("payEmail").value=ce;
     $("checkoutCard").scrollIntoView({behavior:"smooth",block:"start"});
   });
 });
 $("utrForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!order){ $("utrErr").textContent="Please select a plan first."; return; }
-  var email=$("payEmail").value.trim().toLowerCase(), utr=$("payUtr").value.trim();
+  var email=$("payEmail").value.trim().toLowerCase(), utr=$("payUtr").value.replace(/[\s-]/g,"");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("utrErr").textContent="Please enter a correct email address."; return; }
   if(!/^\d{12}$/.test(utr)){ $("utrErr").textContent="UTR must be 12 digits. You can find it in your UPI app transaction details."; return; }
   $("utrErr").textContent="";
@@ -1316,15 +1338,15 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
-   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <input id="tcs-email" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">6-digit code from your email</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
     <button type="button" class="tcs-auth-btn" id="tcs-verify">Verify code &amp; login</button>
    </div>
-   <button type="button" class="tcs-auth-btn" id="tcs-send-otp">Email me a login code</button>
-   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
-   <div id="tcs-pw-row" hidden>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" hidden>Email me a login code</button>
+   <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw" hidden>Use email + password instead</button>
+   <div id="tcs-pw-row">
     <label for="tcs-pw">Password</label>
     <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
     <button type="button" class="tcs-auth-btn" id="tcs-pw-login">Login</button>
@@ -1366,7 +1388,7 @@ function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createCl
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
 function setLoading(on){/* buttons stay usable; REST fallback */
- var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
+ var so=document.getElementById("tcs-send-otp");if(so&&!so.hidden)so.textContent=on?"Loading login…":"Email me a login code";
  if(!on&&msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
  var sc=document.createElement("script");sc.src=src;sc.async=true;
@@ -1450,9 +1472,8 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
 function openApp(){setLoading(false);say("");gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
-function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
- var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
+function collect(){var d={};["cropwise_ledger","cropwise_fields","cropwise_reminders","cropwise_myprice"].forEach(function(k){
+ var _v=localStorage.getItem(k);if(_v==null)return;if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;});return d;}
 function pushRow(app,data){if(!user||syncOff)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
@@ -1476,7 +1497,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(["cropwise_ledger","cropwise_fields","cropwise_reminders","cropwise_myprice"].indexOf(k)>-1&&typeof cloud.keys[k]==="string"){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
@@ -1722,7 +1743,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
 <b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
-<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<input id="tcsRedeemEmail" type="email" name="email" autocomplete="email" autocapitalize="none" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
 <div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
@@ -1733,7 +1754,7 @@ try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>D
 open.onclick=function(){card.hidden=!card.hidden;};
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.replace(/\s+/g,""),parts=code.split(".");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="❌ Enter your registered email correctly.";return;}if(parts.length!==2)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
 
 <!-- tcs-chatbot-ai v1 -->
@@ -1760,23 +1781,23 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 <div class="tc-head"><div>🤖</div><div><b>CropWise AI</b><small>Farm helper — crop, fertilizer & mandi · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off" maxlength="500"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "cropwise", "name": "CropWise", "tag": "Farm helper — crop, fertilizer & mandi", "topics": [["crop calendar", "Add your crop and sowing date — the calendar shows each stage and what to do."], ["fertilizer", "Fertilizer guide shows dose by crop stage. Always confirm with your local agriculture office."], ["mandi price", "Mandi section helps you record and compare prices before selling."], ["ledger", "Ledger tracks farm income and expenses so profit is clear."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "cropwise", "name": "CropWise", "tag": "Farm helper — crop, fertilizer & mandi", "topics": [["crop calendar", "Add your crop and sowing date — the calendar shows each stage and what to do."], ["fertilizer", "Fertilizer guide shows dose by crop stage. Always confirm with your local agriculture office."], ["mandi price", "Mandi calculator uses the rate you enter — there is no live mandi feed yet — and shows your take-home after transport."], ["ledger", "Ledger tracks farm income and expenses so profit is clear."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
  if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
- if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. Ask me in simple English — I understand.';
- if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/\b(hi|hello|hey)\b/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
  if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
- if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST'+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
  return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
 function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
@@ -1799,5 +1820,54 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
+<script>window.__CROPWISE_VERSION='azfix1';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});});}</script>
+
+<style id="cropwise-azfix1-css">
+/* azfix1: duplicate hamburger overlapped rail toggle on phone */
+#tcs-hamburger{display:none!important}
+#tcs-toast{z-index:2147482100!important;max-width:calc(100vw - 24px);box-sizing:border-box}
+.field-card,.rem-row{overflow-wrap:anywhere}
+@media(max-width:640px){.cat-bar{grid-template-columns:96px 1fr 72px;font-size:.85rem}
+ #tcs-pay-redeem{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
+ .rem-row{flex-wrap:wrap}}
+</style>
+<script id="cropwise-azfix1-js">
+(function(){
+function $(id){return document.getElementById(id);}
+var input=$("ledger-search");
+function ledgerSearch(){
+ if(!input)return;
+ var q=(input.value||"").trim().toLowerCase(),shown=0,rows=document.querySelectorAll("#ledgerBody tr");
+ rows.forEach(function(el){var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
+  if(hit){el.style.display="";el.removeAttribute("hidden");shown++;}
+  else el.style.display="none";});
+ var nm=$("ledger-nomatch");if(nm)nm.style.display=(q&&rows.length&&!shown)?"block":"none";
+ var c=$("ledger-count");
+ if(c)c.textContent=rows.length?(q?shown+" of "+rows.length+" entries match.":rows.length+(rows.length===1?" entry.":" entries.")):"";
+}
+if(input){
+ var clear=document.createElement("button");
+ clear.type="button";clear.id="cw-ledger-clear";clear.className="btn ghost-dark small";
+ clear.textContent="Clear search";clear.style.display="none";
+ input.parentNode.insertBefore(clear,input.nextSibling);
+ var syncClear=function(){clear.style.display=input.value?"":"none";};
+ input.addEventListener("input",function(){ledgerSearch();syncClear();});
+ clear.onclick=function(){input.value="";ledgerSearch();syncClear();input.focus();};
+ window.__cwLedgerSearch=ledgerSearch;
+ var body=$("ledgerBody");
+ if(body&&window.MutationObserver)new MutationObserver(function(){ledgerSearch();}).observe(body,{childList:true});
+ ledgerSearch();
+}
+/* profile form autofill hints (form is built dynamically) */
+var pf=$("tcs-profile-form");
+if(pf&&window.MutationObserver)new MutationObserver(function(){
+ pf.querySelectorAll("input").forEach(function(i){
+  if(i.name==="name")i.autocomplete="name";
+  if(i.name==="phone"){i.autocomplete="tel";i.inputMode="tel";}
+  if(i.name==="village"||i.name==="crop")i.autocomplete="off";
+  i.maxLength=80;});
+}).observe(pf,{childList:true});
+})();
+</script>
 </body>
 </html>
