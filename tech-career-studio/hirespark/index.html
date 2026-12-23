@@ -536,10 +536,14 @@ function openAuth(){(($('auth-overlay')||document.createElement("div"))||documen
 function closeModal(id){$(id).classList.remove('on')}
 function authTab(m){authMode=m;($('tab-login')||document.createElement("div")).classList.toggle('on',m==='login');($('tab-signup')||document.createElement("div")).classList.toggle('on',m==='signup');($('signup-fields')||document.createElement("div")).style.display=m==='signup'?'block':'none';($('auth-go')||document.createElement("div")).textContent=m==='signup'?'Create account':'Login';($('auth-err')||document.createElement("div")).style.display='none'}
 function authErr(m){const e=($('auth-err')||document.createElement("div"));e.textContent=m;e.style.display='block'}
-function currentUser(){try{return JSON.parse(localStorage.getItem('jm_session')||'null')}catch(e){return null}}
+function currentUser(){try{const s=JSON.parse(localStorage.getItem('jm_session')||'null');if(s&&s.email)return s;
+ const prof=JSON.parse(localStorage.getItem('tcs_profile_hirespark')||'null');if(prof&&prof.email)return{name:prof.name||'',email:prof.email};
+ const rest=JSON.parse(localStorage.getItem('tcs_rest_session_hirespark')||'null');if(rest&&rest.user&&rest.user.email)return{name:(rest.user.user_metadata&&rest.user.user_metadata.full_name)||'',email:rest.user.email};
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const t=JSON.parse(localStorage.getItem(k)||'null');const u=t&&(t.user||(t.currentSession&&t.currentSession.user));if(u&&u.email)return{name:(u.user_metadata&&u.user_metadata.full_name)||'',email:u.email}}}
+ return null}catch(e){return null}}
 function renderUser(){
  const u=currentUser(),box=$('userbox');
- if(u){box.innerHTML=`<b>${esc(u.name||u.email)}</b><span style="color:#8fb3cc">Local account</span><br><button onclick="logout()">Logout</button>`}
+ if(u){box.innerHTML=`<b>${esc(u.name||u.email)}</b><span style="color:#8fb3cc">${esc(u.email)}</span>`}
  else box.innerHTML=`<b>Login to continue</b><span style="color:#8fb3cc">Your data syncs to your account.</span><br><button onclick="openAuth()">Profile</button>`;
 }
 function doAuth(){
@@ -564,7 +568,6 @@ function doAuth(){
  }
  closeModal('auth-overlay');renderUser();
 }
-function guestLogin(){closeModal('auth-overlay');renderUser();toast('Login to continue — start using HireSpark')}
 function logout(){localStorage.removeItem('jm_session');renderUser();toast('You have been logged out')}
 const RF=['name','role','email','phone','city','link','summary','skills','exp','proj','edu'];
 function resumeData(){const d={};RF.forEach(f=>d[f]=$('r-'+f).value.trim());return d}
@@ -718,7 +721,7 @@ function copyEmail(){
 }
 let pay={};
 function openCheckout(item,base){
- const cu=currentUser();if(!cu||cu.guest){openAuth();toast('Login panni plan vaangunga');return}
+ const cu=currentUser();if(!cu){const g=$('tcs-auth-gate');if(g)g.hidden=false;toast('Please log in first, then choose your plan');return}
  const paise=base*100+Math.floor(Math.random()*90)+10;
  const amt=(paise/100).toFixed(2);
  const order='JM'+Date.now().toString(36).toUpperCase();
