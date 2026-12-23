@@ -556,7 +556,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am Virelion AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix6').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix7').catch(()=>{});
 
 /* Virelion AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -1927,4 +1927,63 @@ setInterval(enforce,700);setTimeout(enforce,200);setTimeout(enforce,1200);enforc
 })();
 </script>
 <!-- /virelion-azfix6 -->
+
+<!-- virelion-azfix7 -->
+<style id="virelion-azfix7-css">
+/* Orphan X root cause: azfix6 gave #tcs-pm-close visibility:visible!important,
+   which overrides the closed drawer's visibility:hidden, leaving a floating X
+   on the page with no drawer. X exists only while the drawer is open. */
+#tcs-profile-menu:not(.open)>#tcs-pm-close{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#tcs-profile-menu.open>#tcs-pm-close{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+/* Name truncation: drawer name/email were nowrap+ellipsis (and squeezed by
+   56px close-button padding). Full name wraps, never cut with … */
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{
+ white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;line-height:1.3!important}
+#dashName,#idName,.idCard h3{white-space:normal!important;overflow:visible!important;
+ text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+</style>
+<script id="virelion-azfix7-js">
+(function(){
+function $(id){return document.getElementById(id)}
+var DEFAULT_COURSE='Generative AI';
+/* Remove any orphan/duplicate close buttons: exactly one X, inside the drawer. */
+function dedupeClose(){
+ var menu=$('tcs-profile-menu');if(!menu)return;
+ var all=document.querySelectorAll('#tcs-pm-close'),kept=null;
+ all.forEach(function(b){
+  if(!kept&&menu.contains(b)){kept=b;return}
+  if(b.parentNode)b.parentNode.removeChild(b)});
+ if(kept){kept.textContent='✕';kept.setAttribute('aria-label','Close menu');
+  if(!kept.__az7){kept.__az7=1;
+   kept.onclick=function(e){e.stopPropagation();menu.classList.remove('open');
+    var bd=$('tcs-drawer-backdrop');if(bd)bd.classList.remove('open');
+    var pb=$('tcs-profile-btn');if(pb)pb.setAttribute('aria-expanded','false')}}}}
+/* ID course default: select, saved data, preview and card all agree on
+   Generative AI until the student picks another course. */
+function defaultIdCourse(){
+ var sel=$('myIdCourse'),course='';
+ try{if(typeof S!=='undefined'&&S.myId&&S.myId.course)course=String(S.myId.course)}catch(e){}
+ if(sel){
+  var has=false;
+  for(var i=0;i<sel.options.length;i++)
+   if(sel.options[i].value===DEFAULT_COURSE||sel.options[i].text===DEFAULT_COURSE)has=true;
+  if(!has){var o=document.createElement('option');o.value=DEFAULT_COURSE;o.textContent=DEFAULT_COURSE;sel.appendChild(o)}
+  if(!course)course=sel.value||DEFAULT_COURSE;
+  if(sel.value!==course)sel.value=course;
+  if(!sel.value){course=DEFAULT_COURSE;sel.value=course}}
+ if(!course)course=DEFAULT_COURSE;
+ try{if(typeof S!=='undefined'){if(!S.myId||typeof S.myId!=='object')S.myId={};
+  if(S.myId.course!==course){S.myId.course=course;
+   try{localStorage.setItem('tcsApp',JSON.stringify(S))}catch(e){}}}}catch(e){}
+ var idc=$('idCourse');if(idc)idc.textContent=course;
+ var wrap=$('studentIdWrap');
+ if(wrap&&wrap.textContent&&wrap.textContent.indexOf(course)<0&&window.saveMyId){
+  /* re-render card once so its course line matches the select */
+  if(!wrap.__az7){wrap.__az7=1;try{window.saveMyId()}catch(e){}}}}
+function tick7(){dedupeClose();defaultIdCourse()}
+setInterval(tick7,700);setTimeout(tick7,200);setTimeout(tick7,1200);tick7();
+})();
+</script>
+<!-- /virelion-azfix7 -->
 </body></html>
