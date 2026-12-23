@@ -598,29 +598,20 @@ try{
 <label>Plan<select name="plan"><option value="Trial ₹10 / 1 day" selected>⏱️ Trial ₹10 — 1 day (24 hours full Live Mode)</option><option value="Pilot ₹499/mo">Pilot ₹499/mo (first month ₹299)</option><option value="Popular ₹999/mo">Popular ₹999/mo</option><option value="Pro ₹1,499/mo">Pro ₹1,499/mo</option></select></label>
 <button class="btn gold" type="submit">💳 Exact amount QR kaattu →</button></form>
 <div id="payResult" style="margin-top:14px"></div>
-<p class="note">⏳ UTR submit panna <b>Pending Verification</b> only — access will not unlock otherwise. The automatic check runs only when the email order record is sent (WhatsApp is backup only). Screenshots are not accepted as proof. Wrong amount / wrong UTR means no code.</p>
+<p class="note">⏳ Submitting the UTR sets <b>Pending Verification</b> only — access will not unlock otherwise. The automatic check runs only when the email order record is sent (WhatsApp is backup only). Screenshots are not accepted as proof. Wrong amount / wrong UTR means no code.</p>
 </div>
 <p class="note" style="margin-top:14px">⚠️ Honest note: this is account access — it opens only after login, and data syncs.</p>
 </section>
 <section class="section" id="download">
 <h2>KadaiMate — Play Store app</h2>
-<p class="sub">You can install the web app right now. Android APK & desktop app are honestly coming soon — no fake downloads; they will appear here when ready.</p>
-<div class="dl-grid">
-<div class="dl"><div class="ic">📲</div><h3>Install Web App (PWA)</h3><p>Opens like an app on phone / tablet, works offline, adds a home screen icon.</p>
-<ul><li>Android Chrome: tap the Install button</li><li>iPhone Safari: Share → Add to Home Screen</li></ul>
-<button class="btn wa" id="installBtn3">📲 Install KadaiMate</button></div>
-<div class="dl"><div class="ic">🤖</div><h3>Android APK</h3><p><span class="tag amber">COMING SOON</span></p><p>Play Store / APK builds are being prepared for pilot shops. The PWA is the best experience right now — same features, no download wait.</p>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%2C%20please%20tell%20me%20when%20the%20KadaiMate%20Android%20APK%20is%20ready.">Tell me when the APK is ready →</a></div>
-<div class="dl"><div class="ic">💻</div><h3>Desktop App</h3><p><span class="tag amber">COMING SOON</span> Windows · Mac · Linux</p>
-<ul><li>Open this page in Chrome / Edge</li><li>Address bar install icon / ⋮ menu → Install KadaiMate</li><li>Opens in a separate window like a desktop app</li></ul>
-<button class="btn gold" id="installBtn4">💻 Install on Desktop</button></div>
-</div></section>
+<p class="sub">KadaiMate is coming to the Google Play Store. Use it right here in your browser today — your data syncs to your account.</p>
+</section>
 <section class="section faq" id="faq">
-<h2>Shop owners kekura kelvigal</h2>
+<h2>Questions shop owners ask</h2>
 <details><summary>Does the customer need to download a new app?</summary><p>No. Customers order on WhatsApp itself. You see bills, credit and stock in KadaiMate.</p></details>
-<details><summary>Computer thevaiya?</summary><p>No. The full app works on the phone itself, and you can install the PWA.</p></details>
+<details><summary>Do I need a computer?</summary><p>No. The full app works on the phone itself.</p></details>
 <details><summary>Is this a real product or a demo?</summary><p>Set up your shop products, UPI ID and WhatsApp number and use it.</p></details>
-<details><summary>Support yaaru?</summary><p>Virelion Technologies, Salem — call / WhatsApp 90470 70597. Setup + training nammale pannuvom.</p></details>
+<details><summary>Who provides support?</summary><p>Virelion Technologies, Salem — call / WhatsApp 90470 70597. We handle onboarding + training.</p></details>
 </section>
 <nav class="nav" id="mainNav" aria-label="KadaiMate menu">
 <button data-view="dashboard" class="on">📊 Dashboard</button>
@@ -1601,7 +1592,7 @@ const riders=()=>M().staff.filter(s=>s.role==="Rider");
 function deliveryOf(o){if(!M().deliveries[o.id])M().deliveries[o.id]={rider:"",eta:null,stage:o.status==="Delivered"?3:o.status==="Packed"?1:0};const d=M().deliveries[o.id];if(d.rider&&!riders().some(r=>r.name===d.rider))d.rider="";return d}
 
 /* ---- inject nav + views + header controls ---- */
-const NAV=[["pos","🧾 POS Billing"],["delivery","🚴 Delivery"],["suppliers","🏭 Suppliers"],["team","🧑‍🤝‍🧑 Team & Roles"],["loyalty","⭐ Loyalty"],["campaigns","📣 Campaigns"],["analytics","📊 Analytics Pro"],["setup","⚙️ Setup & PWA"]];
+const NAV=[["pos","🧾 POS Billing"],["delivery","🚴 Delivery"],["suppliers","🏭 Suppliers"],["team","🧑‍🤝‍🧑 Team & Roles"],["loyalty","⭐ Loyalty"],["campaigns","📣 Campaigns"],["analytics","📊 Analytics Pro"],["setup","⚙️ Settings"]];
 const navEl=$("#mainNav");
 NAV.forEach(([v,l])=>{const b=document.createElement("button");b.dataset.view=v;b.textContent=l;navEl.appendChild(b);
   const s=document.createElement("section");s.className="view";s.id="view-"+v;s.setAttribute("aria-label",l);
@@ -1836,7 +1827,7 @@ function renderAnalytics(){
 }
 function renderSetup(){
   const m=M();
-  $("#view-setup").innerHTML=`<h2 class="sec">⚙️ Setup, Onboarding & PWA <small>shop profile · theme · install · accessibility</small></h2>
+  $("#view-setup").innerHTML=`<h2 class="sec">⚙️ Settings <small>shop profile · theme · accessibility</small></h2>
   <div class="grid cols2">
    <div class="card"><h3>🏪 Shop profile</h3>
     <form id="shopForm" style="display:grid;gap:12px">
@@ -1846,11 +1837,10 @@ function renderSetup(){
      <label>UPI ID (pilot collection)<input name="upi" value="${esc(S.shop.upi)}"></label>
      <button class="btn gold" type="submit">💾 Save shop profile</button></form>
     <div class="actions"><button class="btn" id="rerunOnboard">🧭 Re-run onboarding wizard</button></div></div>
-   <div class="card"><h3>📲 App & display</h3>
+   <div class="card"><h3>🎨 Display</h3>
     <div class="shop-row"><span>Theme</span><b>${m.theme==="light"?"☀️ Light":"🌙 Dark"}</b></div>
     <div class="actions"><button class="btn" id="themeBtn2">Toggle dark / light</button>
-    <button class="btn gold" id="installBtn2">📲 Install KadaiMate app</button></div>
-    <p class="note">Install from the Play Store. Data syncs to your account and opens offline too.</p>
+    </div>
     <h3 style="margin-top:18px">♿ Accessibility & performance</h3>
     <p class="note">✅ Keyboard focus ring · skip-to-menu link · ARIA labels · reduced-motion respect · 44px tap targets · lazy view rendering (content-visibility) · single-file fast load.</p>
     <div class="shop-row"><span>Onboarding</span><b>${m.onboarded?"Completed ✓":"Pending"}</b></div>
@@ -1933,7 +1923,7 @@ if(typeof aiAnswer==="function"){
     if(/install|app download|pwa|offline/.test(t))
       return `KadaiMate Play Store app is ready. Data syncs to your account.`;
     if(/help|enna panna|features|a-z|ellame/.test(t))
-      return `🧠 KadaiMate A–Z: Dashboard, WhatsApp Orders, Udhaar, Stock, Customers, Sales, AI Brain, POS Billing, Delivery, Suppliers, Team & Roles, Loyalty, Campaigns, Analytics Pro, Setup/PWA.\nAsk: sales, stock, credit, forecast, delivery, supplier, loyalty, campaign, analytics — Tanglish/Tamil/English.`;
+      return `🧠 KadaiMate A–Z: Dashboard, WhatsApp Orders, Udhaar, Stock, Customers, Sales, AI Brain, POS Billing, Delivery, Suppliers, Team & Roles, Loyalty, Campaigns, Analytics Pro, Settings.\nAsk: sales, stock, credit, forecast, delivery, supplier, loyalty, campaign, analytics — Tanglish/Tamil/English.`;
     return _ai(q);
   };
   aiAnswer=function(q){const r=_wrapped(q);return typeof r==="string"?{text:r}:r};
@@ -2007,7 +1997,6 @@ document.addEventListener("click",e=>{
     m.theme=m.theme==="light"?"dark":"light";save();applyTheme();renderSetup();
     toast(m.theme==="light"?"☀️ Light theme":"🌙 Dark theme");return}
   if(e.target.id==="rerunOnboard")return openOnboarding();
-  if(["installBtn","installBtn2","installBtn3","installBtn4"].includes(e.target.id))return installPWA();
 });
 document.addEventListener("change",e=>{
   const dr=e.target.closest?.("[data-del-rider]");
@@ -2034,14 +2023,7 @@ document.addEventListener("submit",e=>{
     save();renderAll();showView("setup");toast("🏪 Shop profile saved ✓")}
 });
 
-/* ---- PWA install + service worker ---- */
-let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();deferredInstall=ev;
-  const b=$("#installBtn");if(b)b.hidden=false;});
-function installPWA(){
-  if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(()=>deferredInstall=null)}
-  else toast("Install KadaiMate from the Play Store");
-}
+/* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js?v=auth17").catch(()=>{});
 }
@@ -2335,15 +2317,15 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
     ${market.map(m=>`<div class="row"><div class="grow"><b>${m[0]}</b><small>${m[1]} · ${m[2]} · ${m[3]}</small></div>
     <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/${m[4]}?text=${encodeURIComponent("Hello, I want price details for "+m[0]+" on the KadaiMate marketplace.")}">Enquiry →</a></div>`).join("")}
     <p class="note">Live marketplace only after real supplier onboarding + price verification. Demo listings for now, no fake orders.</p></div>
-   <div class="card" style="grid-column:span 2"><h3>🛠️ Live Setup Guides <small>honest — connects in the pilot</small></h3>
+   <div class="card" style="grid-column:span 2"><h3>🛠️ Live Guides <small>honest — connects in the pilot</small></h3>
     ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer order direct KadaiMate-ku. Cost: Meta conversation charges, pilot-la confirm."],
        ["💳 Real UPI","Exact unique-paise UPI (9047070597@fam) + UTR + PAYVERIFY email → FamApp alert match aana signed access code is emailed. No payment gateway."],
        ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → supplier bill photo-la irundhu items, qty, expiry auto entry."],
-       ["📱 Android APK","Capacitor wrap → signed AAB/APK → Play Store closed testing. PWA install is ready now."],
-       ["🖥️ Desktop App","Tauri/Electron wrap Windows/Mac/Linux + printer support. You can install the desktop PWA now."],
+       ["📱 Android App","Play Store closed testing is in progress."],
+       ["🖥️ Desktop App","Windows/Mac/Linux + printer support, coming soon."],
        ["☁️ Backend + License","API + database + Rishi admin approve → server license verify, cloud sync, multi-device, audit log."]]
       .map(g=>`<details class="guide"><summary>${g[0]}</summary><p class="note">${g[1]}</p></details>`).join("")}
-    <p class="note">Full docs: <a href="docs/SETUP_GUIDES.md">SETUP_GUIDES.md</a> · <a href="docs/BACKEND_LICENSE.md">BACKEND_LICENSE.md</a></p></div>
+    <p class="note">Full docs: <a href="docs/SETUP_GUIDES.md">Guides</a> · <a href="docs/BACKEND_LICENSE.md">Backend & license</a></p></div>
   </div>`;
   document.querySelector("#printGST").onclick=()=>printDoc(false);
   document.querySelector("#printThermal").onclick=()=>printDoc(true);
