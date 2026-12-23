@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CropWise — Farm Helper | Virelion Technologies</title>
-<meta name="description" content="CropWise: crop calendar, fertilizer guidance, sample mandi prices, farm accounts ledger and Salem weather — English, for farmers. Product of Virelion Technologies.">
+<meta name="description" content="CropWise: crop calendar, fertilizer guidance, mandi price calculator, farm accounts ledger and Salem weather — English, for farmers. Product of Virelion Technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -267,13 +267,13 @@ try{
 #tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
 #tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
 #tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
-#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a3e635,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a3e635,#fff);border-radius:99px;animation:tcsLoad .8s ease forwards}
 #tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
 @keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CropWise logo"><h1>CropWise</h1><p>Farm Helper for every season</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CropWise logo"><h1>CropWise</h1><p>Farm Helper for every season</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,850);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <button id="railToggle" type="button" aria-label="Open menu">☰</button><div id="railScrim"></div>
 <div class="shell">
 
@@ -283,12 +283,13 @@ try{
       <div class="logo-mark" aria-hidden="true">🌱</div>
       <div><b>CropWise</b><span>Your Farm Friend</span></div>
     </div>
-    <button class="nav-btn active" data-page="vayal"><span class="ic">🏡</span><span>Home<small>Weather · Plans</small></span></button>
-    <button class="nav-btn" data-page="payir"><span class="ic">🌾</span><span>Crop<small>Crop calendar</small></span></button>
-    <button class="nav-btn" data-page="uram"><span class="ic">🧪</span><span>Fertilizer<small>Fertilizer calculator</small></span></button>
-    <button class="nav-btn" data-page="mandi"><span class="ic">⚖️</span><span>Mandi Prices<small>Sample rates</small></span></button>
+    <button class="nav-btn active" data-page="home"><span class="ic">🏡</span><span>Home<small>Weather · Plans</small></span></button>
+    <button class="nav-btn" data-page="crop"><span class="ic">🌾</span><span>Crop<small>Crop calendar</small></span></button>
+    <button class="nav-btn" data-page="fertilizer"><span class="ic">🧪</span><span>Fertilizer<small>Fertilizer calculator</small></span></button>
+    <button class="nav-btn" data-page="mandi"><span class="ic">⚖️</span><span>Mandi Prices<small>Your rate calculator</small></span></button>
     <button class="nav-btn" data-page="tools"><span class="ic">🛠️</span><span>Farm Tools<small>Fields · Water · Profit</small></span></button>
     <button class="nav-btn" data-page="accounts"><span class="ic">📒</span><span>Accounts<small>Expense · Income</small></span></button>
+    <button class="nav-btn" data-page="home" data-scroll="pricing"><span class="ic">💸</span><span>Pricing<small>Plans · Trial ₹10</small></span></button>
     <div class="rail-foot">
       <p>Product of<br><b>Virelion Technologies</b>, Salem</p>
       <p><a href="../">← Back to Virelion Technologies website</a></p>
@@ -297,16 +298,16 @@ try{
 
   <main>
     <!-- ============ VAYAL (HOME) ============ -->
-    <section class="page show" id="page-vayal">
+    <section class="page show" id="page-home">
       <div class="hero">
-        <div class="eyebrow">CropWise · For farmers · Login to continue</div>
+        <div class="eyebrow">CropWise · For farmers · Virelion Technologies</div>
         <h1>Farm work, <em>easy accounts.</em></h1>
-        <p>Know when to harvest, how much fertilizer to use, sample mandi prices, and your farm income and expenses — all in one place, made for farmers.</p>
+        <p>Know when to harvest, how much fertilizer to use, mandi price calculator, and your farm income and expenses — all in one place, made for farmers.</p>
         <div class="row">
-          <button class="btn" data-goto="payir">🌾 View crop calendar</button>
+          <button class="btn" data-goto="crop">🌾 View crop calendar</button>
           
         </div>
-        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Login to continue: your entries sync to your account. </p>
+        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">your entries sync to your account. </p>
       </div>
 
       <div class="grid c2">
@@ -321,8 +322,8 @@ try{
       </div>
 
       <div class="grid c3">
-        <article class="card"><span style="font-size:2rem">🌾</span><h3>Crop Calendar</h3><p class="sub">Enter your sowing date to see nursery, flowering and harvest dates on a timeline.</p><button class="btn green small" data-goto="payir">Open</button></article>
-        <article class="card"><span style="font-size:2rem">🧪</span><h3>Fertilizer Calculator</h3><p class="sub">Enter crop and acres to see NPK in kg and urea/DAP/MOP in bags.</p><button class="btn green small" data-goto="uram">Open</button></article>
+        <article class="card"><span style="font-size:2rem">🌾</span><h3>Crop Calendar</h3><p class="sub">Enter your sowing date to see nursery, flowering and harvest dates on a timeline.</p><button class="btn green small" data-goto="crop">Open</button></article>
+        <article class="card"><span style="font-size:2rem">🧪</span><h3>Fertilizer Calculator</h3><p class="sub">Enter crop and acres to see NPK in kg and urea/DAP/MOP in bags.</p><button class="btn green small" data-goto="fertilizer">Open</button></article>
         <article class="card"><span style="font-size:2rem">🛠️</span><h3>Advanced Farm Tools</h3><p class="sub">My Fields, sowing season planner, irrigation water, yield &amp; profit estimator, pest watch and reminders.</p><button class="btn green small" data-goto="tools">Open</button></article>
         <article class="card"><span style="font-size:2rem">📒</span><h3>Expense–Income</h3><p class="sub">Record expenses and income; your profit is calculated automatically. Login to continue to save.</p><button class="btn green small" data-goto="accounts">Open</button></article>
       </div>
@@ -333,17 +334,17 @@ try{
         <h2>Choose the plan that fits you</h2>
         <p>An account is needed only to buy a plan (Email OTP / Google login). Your entries sync to your account. Pay by FamPay UPI; access unlocks only after the exact amount and UTR are verified.</p>
       </div>
-      <div class="plans">
+      <div class="plans" id="pricing">
         <article class="plan">
           <span class="tag">Trial</span>
           <div class="amt">₹10<small style="font-size:1rem;color:var(--muted)">.xx / 1 day</small></div>
-          <ul><li>Full try for 1 day — every tool</li><li>Crop calendar (8 crops)</li><li>Fertilizer calculator</li><li>Salem live weather</li><li>Sample mandi prices (labelled)</li><li>Account needed (login required)</li></ul>
+          <ul><li>Full try for 1 day — every tool</li><li>Crop calendar (8 crops)</li><li>Fertilizer calculator</li><li>Salem live weather</li><li>Mandi price calculator (your own rate)</li><li>Account needed (login required)</li></ul>
           <button class="btn ghost-dark buyBtn" data-plan="Trial 1-Day Plan" data-amount="10" type="button">Start ₹10 Trial</button>
         </article>
         <article class="plan">
           <span class="tag">Pilot</span>
           <div class="amt">₹99<small style="font-size:1rem;color:var(--muted)">.xx / month</small></div>
-          <ul><li>Everything in Trial</li><li>Save expense–income accounts (in this browser)</li><li>Automatic profit calculation</li><li>1 farm accounts</li><li>Friendly support</li></ul>
+          <ul><li>Everything in Trial</li><li>Save expense–income accounts (in this browser)</li><li>Automatic profit calculation</li><li>1 farm account</li><li>Friendly support</li></ul>
           <button class="btn green buyBtn" data-plan="Pilot Plan" data-amount="99" type="button">Get Pilot ₹99</button>
         </article>
         <article class="plan best">
@@ -360,7 +361,7 @@ try{
           <button class="btn green buyBtn" data-plan="Pro Farm-Plus Plan" data-amount="499" type="button">Get Pro ₹499</button>
         </article>
       </div>
-      <p class="sub" style="margin-top:12px">* Honest note: mandi prices are demo/sample for now, the live feed is not connected yet; reminders are coming soon. Account data syncs to your account across phones. Please pay the exact ₹ amount shown at checkout (including paise).</p>
+      <p class="sub" style="margin-top:12px">* Honest note: enter your own mandi rate in the calculator; reminders are coming soon. Account data syncs to your account across phones. Please pay the exact ₹ amount shown at checkout (including paise).</p>
 
       <article class="card hidden" id="checkoutCard" style="margin-top:20px">
         <span class="tag">FamPay UPI Checkout</span>
@@ -400,7 +401,7 @@ try{
     </section>
 
     <!-- ============ PAYIR (CROP CALENDAR) ============ -->
-    <section class="page" id="page-payir">
+    <section class="page" id="page-crop">
       <div class="page-head">
         <span class="tag">Crop Calendar</span>
         <h2>When does it flower, when is harvest? 🌾</h2>
@@ -423,7 +424,7 @@ try{
     </section>
 
     <!-- ============ URAM (FERTILIZER) ============ -->
-    <section class="page" id="page-uram">
+    <section class="page" id="page-fertilizer">
       <div class="page-head">
         <span class="tag">Fertilizer Calculator</span>
         <h2>How much fertilizer? 🧪</h2>
@@ -444,26 +445,10 @@ try{
     <!-- ============ MANDI ============ -->
     <section class="page" id="page-mandi">
       <div class="page-head">
-        <span class="tag demo">Sample prices — not live</span>
-        <h2>Mandi Prices ⚖️</h2>
-        <p><b>Sample prices only — live mandi feed is not connected yet.</b> These are not today's real rates. Confirm today's rate at your local mandi before selling.</p>
+        <span class="tag live">Your own rate</span>
+        <h2>Mandi Price Calculator ⚖️</h2>
+        <p>Enter the rate your mandi or buyer offered today and calculate your take-home amount. No made-up prices — only your real rate.</p>
       </div>
-      <article class="card" style="margin-top:18px">
-        <div class="row" style="justify-content:space-between">
-          <h3>Sample rate list</h3>
-          <input class="tcs-search" type="search" placeholder="🔍 Search crops…" aria-label="Search mandi sample prices" oninput="var n=tcsFilter(this,'#mandiBody tr');document.getElementById('mandi-nomatch').style.display=(this.value&&!n)?'block':'none'">
-          <p id="mandi-nomatch" style="display:none" class="sub">No crops match your search.</p>
-          <span class="tag demo" id="mandiDate">Sample date</span>
-        </div>
-        <p class="sub">₹ per quintal (100 kg). ▲▼ sample change (demo).</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Crop</th><th>Sample price ₹/quintal</th><th>Sample change</th><th>Note</th></tr></thead>
-            <tbody id="mandiBody"></tbody>
-          </table>
-        </div>
-        <div class="note">📌 A live mandi feed is not connected yet. Until then these are <b>sample prices</b> — do not use them for selling decisions.</div>
-      </article>
       <article class="card" style="margin-top:18px">
         <h3>🧮 Sell Calculator — your own rate</h3>
         <p class="sub">Enter the rate your mandi / buyer actually offered today. CropWise calculates what you will take home after transport. Your rate is saved on this device.</p>
@@ -624,7 +609,6 @@ try{
         <article class="card">
           <h3>Your accounts list</h3>
           <p class="sub" id="ledgerEmpty">No entries yet. Add your first expense or income above, or load the labelled sample entries below.</p>
-          <p id="sampleRow"><button class="btn ghost-dark small" id="sampleBtn" type="button">Load sample entries (labelled SAMPLE)</button></p>
             <p><button class="btn ghost-dark small" type="button" onclick="shareLedger()">📤 Share ledger summary</button> <button class="btn ghost-dark small" type="button" onclick="window.print()">🖨 Print</button></p>
           <input class="tcs-search" type="search" placeholder="🔍 Search entries by category, note or amount…" aria-label="Search ledger entries" oninput="var n=tcsFilter(this,'#ledgerBody tr');document.getElementById('ledger-nomatch').style.display=(this.value&&!n)?'block':'none'">
             <p id="ledger-nomatch" style="display:none" class="sub">No entries match your search.</p>
@@ -725,11 +709,10 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Weather, sowing and harvest alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Weather and mandi prices for your exact farm.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice entry for farm records.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep crop records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
       <div><b><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</b></div>
       <div>Privacy: your account and accounts all stay <b>on this device</b>. Your data syncs to your account.</div>
-      <div>Please note: mandi prices are sample data; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
+      <div>Please note: mandi rates are the ones you enter; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
       <div><a href="../">← Back to the Virelion Technologies website</a></div>
     </footer>
   </main>
@@ -749,7 +732,7 @@ function showPage(name){
   document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.page===name); });
   window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".nav-btn").forEach(function(b){ b.addEventListener("click",function(){ showPage(b.dataset.page); }); });
+document.querySelectorAll(".nav-btn").forEach(function(b){ b.addEventListener("click",function(){ showPage(b.dataset.page); if(b.dataset.scroll){var el=document.getElementById(b.dataset.scroll); if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth"})},80);} }); });
 document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click",function(){ showPage(b.dataset.goto); }); });
 
 /* ---------- auth (cloud sync, simple hash, email OTP) ---------- */
@@ -768,7 +751,7 @@ function renderAuth(){
   } else {
     (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
     ($("authForms")||document.createElement("div")).classList.remove("hidden"); (($("authDone")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
-    $("heroUserLine").textContent = "Login to continue: your entries sync to your account. ";
+    $("heroUserLine").textContent = "your entries sync to your account. ";
   }
 }
 (($("tabLogin")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){ (($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden"); (($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden"); });
@@ -790,7 +773,7 @@ function renderAuth(){
   if(user.email!==email || user.passHash!==simpleHash(email+":"+pass)){ (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent="Email / password is incorrect. Please check and try again."; return; }
   (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent=""; setSession(email);
 });
-function guest(){ showPage("payir"); }
+function guest(){ showPage("crop"); }
 (($("guestBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guest);
 (($("guestBtnHero")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guest);
 (($("logoutBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){ localStorage.removeItem("cropwise_session"); renderAuth(); });
@@ -807,7 +790,7 @@ function cloudEmail(){
 function isRealUser(){ var ses=localStorage.getItem("cropwise_session"); return (!!ses && ses!=="guest" && !!getUser()) || !!cloudEmail(); }
 function requireAccount(msg){
   if(isRealUser()) return true;
-  showPage("vayal");
+  showPage("home");
   (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");
   (($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden"); (($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
   (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent = msg || "Please sign up or log in to buy a plan. Using the tools syncs to your account.";
@@ -846,20 +829,20 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=11.6643&longitude=78.1460
 
 /* ---------- crop data ---------- */
 var CROPS = {
-  paddy:    {icon:"🌾", ta:"Nel", en:"Paddy", stages:[["Nursery (Naatru)",25],["Vegetative (tillering) (Valarchi)",35],["Flowering (panicle) (Pookum)",30],["Grain filling (Nel pidikum)",25],["Harvest (Aruvadai)",15]], npk:[50,25,25]},
-  banana:   {icon:"🍌", ta:"Vazhai", en:"Banana", stages:[["Planting & establishment (Nadavu)",60],["Vegetative growth (Valarchi)",150],["Bunch emergence (Poo)",60],["Fruit filling (Kaai valarchi)",60],["Harvest (Aruvadai)",30]], npk:[80,40,80]},
-  turmeric: {icon:"🟡", ta:"Manjal", en:"Turmeric", stages:[["Sprouting (Mulaipu)",45],["Vegetative (Valarchi)",90],["Rhizome bulking (Kizhangu valarchi)",75],["Leaf drying (Ilai kaayum)",30],["Harvest (Aruvadai)",15]], npk:[60,30,60]},
-  groundnut:{icon:"🥜", ta:"Kadalai", en:"Groundnut", stages:[["Germination",15],["Vegetative (Valarchi)",30],["Flowering & pegging (Pookum)",30],["Pod filling (Kaai valarchi)",30],["Harvest (Aruvadai)",10]], npk:[10,20,15]},
-  maize:    {icon:"🌽", ta:"Makkacholam", en:"Maize", stages:[["Germination",12],["Vegetative (Valarchi)",35],["Tasseling & silking (Pookum)",20],["Grain filling (Kadhur valarchi)",30],["Harvest (Aruvadai)",10]], npk:[60,30,20]},
-  cotton:   {icon:"☁️", ta:"Paruthi", en:"Cotton", stages:[["Germination",15],["Vegetative (Valarchi)",45],["Flowering (Pookum)",40],["Boll development (Kaai)",45],["Picking (Paruthi edukalam)",35]], npk:[40,20,20]},
-  sugarcane:{icon:"🎋", ta:"Karumbu", en:"Sugarcane", stages:[["Germination",45],["Tillering",75],["Grand growth",150],["Maturity",60],["Harvest",30]], npk:[100,40,40]},
-  onion:    {icon:"🧅", ta:"Vengayam", en:"Onion", stages:[["Nursery (Naatru)",40],["Vegetative (Valarchi)",35],["Bulb swelling (Kizhangu perusagum)",35],["Maturity",15],["Harvest (Aruvadai)",7]], npk:[50,25,25]}
+  paddy:    {icon:"🌾", en:"Paddy", stages:[["Nursery",25],["Vegetative (tillering)",35],["Flowering (panicle)",30],["Grain filling",25],["Harvest",15]], npk:[50,25,25]},
+  banana:   {icon:"🍌", en:"Banana", stages:[["Planting & establishment",60],["Vegetative growth",150],["Bunch emergence",60],["Fruit filling",60],["Harvest",30]], npk:[80,40,80]},
+  turmeric: {icon:"🟡", en:"Turmeric", stages:[["Sprouting",45],["Vegetative",90],["Rhizome bulking",75],["Leaf drying",30],["Harvest",15]], npk:[60,30,60]},
+  groundnut:{icon:"🥜", en:"Groundnut", stages:[["Germination",15],["Vegetative",30],["Flowering & pegging",30],["Pod filling",30],["Harvest",10]], npk:[10,20,15]},
+  maize:    {icon:"🌽", en:"Maize", stages:[["Germination",12],["Vegetative",35],["Tasseling & silking",20],["Grain filling",30],["Harvest",10]], npk:[60,30,20]},
+  cotton:   {icon:"☁️", en:"Cotton", stages:[["Germination",15],["Vegetative",45],["Flowering",40],["Boll development",45],["Picking",35]], npk:[40,20,20]},
+  sugarcane:{icon:"🎋", en:"Sugarcane", stages:[["Germination",45],["Tillering",75],["Grand growth",150],["Maturity",60],["Harvest",30]], npk:[100,40,40]},
+  onion:    {icon:"🧅", en:"Onion", stages:[["Nursery",40],["Vegetative",35],["Bulb swelling",35],["Maturity",15],["Harvest",7]], npk:[50,25,25]}
 };
 var selectedCrop = "paddy";
 function renderCropPick(){
   $("cropPick").innerHTML = Object.keys(CROPS).map(function(k){
     var c=CROPS[k];
-    return '<button type="button" class="crop-opt'+(k===selectedCrop?" sel":"")+'" data-crop="'+k+'"><span>'+c.icon+'</span>'+esc(c.en)+'<small>'+esc(c.ta)+'</small></button>';
+    return '<button type="button" class="crop-opt'+(k===selectedCrop?" sel":"")+'" data-crop="'+k+'"><span>'+c.icon+'</span>'+esc(c.en)+'</button>';
   }).join("");
   document.querySelectorAll(".crop-opt").forEach(function(b){ b.addEventListener("click",function(){ selectedCrop=b.dataset.crop; renderCropPick(); }); });
 }
@@ -894,7 +877,7 @@ $("cropBtn").addEventListener("click",function(){
 });
 
 /* ---------- fertilizer calculator ---------- */
-$("fertCrop").innerHTML = Object.keys(CROPS).map(function(k){ var c=CROPS[k]; return '<option value="'+k+'">'+c.icon+" "+esc(c.en)+" ("+esc(c.ta)+")</option>"; }).join("");
+$("fertCrop").innerHTML = Object.keys(CROPS).map(function(k){ var c=CROPS[k]; return '<option value="'+k+'">'+c.icon+" "+esc(c.en)+"</option>"; }).join("");
 $("fertBtn").addEventListener("click",function(){
   var crop=CROPS[$("fertCrop").value], acres=parseFloat($("fertAcres").value);
   if(!acres || acres<=0){ $("fertErr").textContent="Please enter acres correctly (e.g. 1, 2.5)."; return; }
@@ -913,24 +896,7 @@ $("fertBtn").addEventListener("click",function(){
     + '<p class="sub" style="margin-top:12px">Note: after subtracting the N that comes from DAP ('+nFromDap.toFixed(1)+' kg), urea covers the remaining N. Do not apply all fertilizer at once — split it stage by stage.</p>';
 });
 
-/* ---------- sample mandi prices ---------- */
-var MANDI = [
-  ["Paddy (Nel)","₹2,200","▲ 1.2%","Common variety (sample)"],
-  ["Banana (Vazhai)","₹1,450","▼ 0.8%","Per quintal (sample)"],
-  ["Turmeric (Manjal)","₹11,500","▲ 2.1%","Dry fingers (sample)"],
-  ["Groundnut (Kadalai)","₹6,300","▲ 0.5%","With shell (sample)"],
-  ["Maize (Makkacholam)","₹2,250","— 0%","Sample rate"],
-  ["Cotton (Paruthi)","₹7,100","▼ 1.0%","Medium staple (sample)"],
-  ["Sugarcane (Karumbu)","₹3,400","— 0%","Per tonne approx (sample)"],
-  ["Onion (Vengayam)","₹2,800","▲ 3.4%","Sample rate"],
-  ["Tomato (Thakkali)","₹1,900","▼ 4.2%","Sample rate"],
-  ["Chilli (dry) (Milagai)","₹18,500","▲ 1.7%","Sample rate"]
-];
-$("mandiDate").textContent = "Sample date: " + fmtDate(new Date()) + " (demo)";
-$("mandiBody").innerHTML = MANDI.map(function(r){
-  var cls = r[2].indexOf("▲")===0 ? "up" : (r[2].indexOf("▼")===0 ? "down" : "");
-  return "<tr><td><b>"+esc(r[0])+"</b></td><td class='price'>"+esc(r[1])+"</td><td class='"+cls+"'>"+esc(r[2])+"</td><td>"+esc(r[3])+"</td></tr>";
-}).join("");
+/* ---------- mandi price calculator ---------- */
 
 /* ---------- ledger ---------- */
 function getLedger(){ try{ return JSON.parse(localStorage.getItem("cropwise_ledger")||"[]"); }catch(e){ return []; } }
@@ -942,7 +908,6 @@ function renderLedger(){
   $("totExp").textContent=inr(exp); $("totInc").textContent=inr(inc);
   $("totProfit").textContent=(inc-exp<0?"−":"")+inr(Math.abs(inc-exp));
   $("ledgerEmpty").classList.toggle("hidden",list.length>0);
-  $("sampleRow").classList.toggle("hidden",list.length>0);
   $("ledgerWrap").classList.toggle("hidden",list.length===0);
   $("ledgerBody").innerHTML=list.map(function(e){
     return "<tr><td>"+esc(fmtDate(new Date(e.date+"T00:00:00")))+"<br><span class='pill "+(e.type==="income"?"inc":"exp")+"'>"+(e.type==="income"?"Income":"Expense")+"</span></td>"
@@ -965,23 +930,13 @@ $("ledgerForm").addEventListener("submit",function(e){
   list.push({id:Date.now(),date:$("leDate").value,type:$("leType").value,category:$("leCat").value,amount:amt,note:$("leNote").value.trim()});
   saveLedger(list); $("leAmt").value=""; $("leNote").value=""; renderLedger();
 });
-$("sampleBtn").addEventListener("click",function(){
-  /* Sample entries are labelled SAMPLE and can be deleted. */
-  var t=todayISO();
-  saveLedger([
-    {id:1,date:t,type:"expense",category:"Fertilizer (Uram)",amount:2800,note:"SAMPLE entry — 2 bags urea"},
-    {id:2,date:t,type:"expense",category:"Labour (Kooli)",amount:1500,note:"SAMPLE entry — transplanting labour"},
-    {id:3,date:t,type:"income",category:"Harvest sale income",amount:9500,note:"SAMPLE entry — paddy sale"}
-  ]);
-  renderLedger();
-});
 renderLedger();
 function shareLedger(){ var list=getLedger(); if(!list.length){ tcsToast('No entries yet — add one first, then share'); return; } var exp=0,inc=0; list.forEach(function(e){ if(e.type==='income')inc+=Number(e.amount); else exp+=Number(e.amount); }); var lines=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,20).map(function(e){ return e.date+' · '+e.category+' · '+(e.type==='income'?'+':'-')+inr(e.amount)+(e.note?' · '+e.note:''); }); tcsShare('CropWise ledger','CropWise farm ledger\nIncome: '+inr(inc)+' · Expense: '+inr(exp)+' · Profit: '+inr(inc-exp)+'\n\n'+lines.join('\n')); }
 
 
 /* ---------- advanced farm tools ---------- */
 var CROP_EXTRA = {
-  paddy:{sow:[6,7,11,12],season:"Kuruvai (Jun–Jul) · Samba (Nov–Dec)",water:8,yield:[20,25]},
+  paddy:{sow:[6,7,11,12],season:"Jun–Jul · Nov–Dec",water:8,yield:[20,25]},
   banana:{sow:[2,3,4,8,9,10],season:"Feb–Apr · Aug–Oct (planting)",water:6,yield:[220,280]},
   turmeric:{sow:[5,6],season:"May–Jun",water:5,yield:[8,10]},
   groundnut:{sow:[6,7,12,1],season:"Jun–Jul · Dec–Jan",water:4.5,yield:[8,10]},
@@ -1330,25 +1285,25 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
  <div class="tcs-auth-card">
-  <h1>CropWise</h1>
+  <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px;display:block;margin-bottom:10px"><div style="font-weight:800;letter-spacing:.04em;font-size:.8rem;color:#6b7280;margin-bottom:2px">VIRELION TECHNOLOGIES</div><h1>CropWise</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
-   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">6-digit code from your email</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-verify">Verify code &amp; login</button>
    </div>
-   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp">Email me a login code</button>
    <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
    <div id="tcs-pw-row" hidden>
     <label for="tcs-pw">Password</label>
     <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
-    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
-    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login">Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup">New here? Create account</button>
    </div>
   </div>
   <form id="tcs-profile-form" hidden></form>
@@ -1373,7 +1328,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 (function(){
 var SLUG="cropwise",NAME="CropWise",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone number", "tel", 1], ["village", "Village / area", "text", 0], ["crop", "Main crop", "text", 0]],ADDPAT=["add", "ledger", "expense"];
 var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
-var sb=null,user=null,syncTimer=null,lastHash="";
+var sb=null,user=null,syncTimer=null,lastHash="",syncOff=false;
 function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
 window.__tcsAuthValidEmail=validEmail;
@@ -1385,9 +1340,9 @@ window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
-function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+function setLoading(on){/* buttons stay usable; REST fallback */
  var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
- if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+ if(!on&&msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
  var sc=document.createElement("script");sc.src=src;sc.async=true;
  var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
@@ -1395,8 +1350,8 @@ function loadScript(src,ms){return new Promise(function(res){var done=false;
  sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
  document.head.appendChild(sc);});}
 function loadSdk(){if(client())return Promise.resolve(true);
- var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
- CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+ var ms=window.__tcsCdnTimeoutMs||2500;var chain=Promise.resolve(false);
+ CDNS.forEach(function(src){chain=chain.then(function(ok){
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
@@ -1431,7 +1386,7 @@ function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_
 window.__tcsGoogleUrl=googleUrl;
 function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
-function showProfile(prefill,editing){setLoading(false);
+function showProfile(prefill,editing){if(!editing){var _lp=localProfile();if(_lp&&_lp.name&&_lp.email){openApp();return;}}setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
  document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
@@ -1468,23 +1423,23 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-menu").classList.add("open");
  document.getElementById("tcs-drawer-backdrop").classList.add("open");
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
-function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+function openApp(){setLoading(false);say("");gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
 function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
  if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
  d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
-function pushRow(app,data){if(!user)return Promise.resolve(false);
+function pushRow(app,data){if(!user||syncOff)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
  if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
-  .then(function(r){return !r.error;}).catch(function(){return false;});
+  .then(function(r){if(r.error&&(r.error.code==="42501"||r.status===403))syncOff=true;return !r.error;}).catch(function(){return false;});
  if(!restToken())return Promise.resolve(false);
  return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
   headers:{"Prefer":"resolution=merge-duplicates"}})
-  .then(function(r){return r.ok;}).catch(function(){return false;});}
-function fetchRow(app){var c=client();
+  .then(function(r){if(r.status===403)syncOff=true;return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){if(syncOff)return Promise.resolve(null);var c=client();
  if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
-  .then(function(r){return (r.data&&r.data.data)||null;});
+  .then(function(r){if(r.error&&(r.error.code==="42501"||r.status===403))syncOff=true;return (r.data&&r.data.data)||null;});
  if(!restToken())return Promise.resolve(null);
  return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
   "&app=eq."+encodeURIComponent(app)).then(function(r){
@@ -1513,7 +1468,7 @@ function init(){
  document.querySelectorAll("button,a").forEach(function(el){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
- gate.hidden=false;setLoading(true);
+ gate.hidden=false;
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");
@@ -1621,7 +1576,7 @@ document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&thi
 /* drag drawer closed + edge swipe open */
 (function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
  dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
- dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&sx-e.clientX>70){closeDrawer();sx=null;}});
  dr.addEventListener("pointerup",function(){sx=null;});
  document.addEventListener("touchstart",function(e){var t=e.touches[0];
   edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
@@ -1674,7 +1629,7 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-are
 
 <!--tcs-drawer-nav-->
 <style id="tcs-drawer-nav-css">
-/* bottom menu venda — side drawer dhaan */
+/* side drawer navigation */
 .bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
 body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
@@ -1699,7 +1654,12 @@ function build(){
  var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
  document.querySelectorAll(sels).forEach(function(el){
   if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
-  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  var t=(el.innerText||el.textContent||"").trim().replace(/\s+/g," ");
+  var href=el.getAttribute&&el.getAttribute("href")||"";
+  if(href==="../"||href==="/"||/^back to/i.test(t))return;
+  var key=(href&&href.charAt(0)==="#"?href:"")||el.getAttribute("data-scroll")||el.getAttribute("data-page")||el.getAttribute("data-view")||el.getAttribute("data-tab")||t.toLowerCase().replace(/[^a-z]/g,"");
+  if(key==="price")key="pricing";if(key==="reel"||key==="createreel")key="createreel";
+  if(seen["k:"+key])return;seen["k:"+key]=1;
   if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
  if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
  items.slice(0,18).forEach(function(it){
@@ -1775,21 +1735,21 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 <div class="tc-head"><div>🤖</div><div><b>CropWise AI</b><small>Farm helper — crop, fertilizer & mandi · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
 (function(){var CFG={"slug": "cropwise", "name": "CropWise", "tag": "Farm helper — crop, fertilizer & mandi", "topics": [["crop calendar", "Add your crop and sowing date — the calendar shows each stage and what to do."], ["fertilizer", "Fertilizer guide shows dose by crop stage. Always confirm with your local agriculture office."], ["mandi price", "Mandi section helps you record and compare prices before selling."], ["ledger", "Ledger tracks farm income and expenses so profit is clear."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
- if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
- if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
- if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. Ask me in simple English — I understand.';
+ if(/hi|hello|hey|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
@@ -1805,58 +1765,14 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 })();
 </script>
 <!-- /tcs-chatbot-ai -->
-<!--tcs-login-visible-->
-<script id="tcs-login-visible-js">
-(function(){
-var KEY="tcs_login_seen_"+location.pathname;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
-function email(){
- var em=document.getElementById("tcs-pm-email");
- if(em&&em.textContent.trim())return em.textContent.trim();
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
-  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
-   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
- return "";}
-function show(){
- var gate=document.getElementById("tcs-auth-gate");
- var name="this app";
- if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
- var ov=document.createElement("div");ov.id="tcs-login-visible";
- ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
- ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
- var em=email();
- ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
- +'<div style="font-size:40px;line-height:1">🔐</div>'
- +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
- +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
- +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
- +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
- +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
- +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
- ov.querySelector("h1").textContent=name;
- if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
- ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
- document.body.appendChild(ov);
- document.getElementById("tcs-lv-continue").onclick=function(){
-  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
- document.getElementById("tcs-lv-switch").onclick=function(){
-  try{sessionStorage.removeItem(KEY);}catch(e){}
-  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
-  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
-   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
-  location.reload();};}
-var tries=0;
-function check(){
- tries++;
- var gate=document.getElementById("tcs-auth-gate");
- var btn=document.getElementById("tcs-profile-btn");
- if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
- if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,500);}
-setTimeout(check,1800);
-})();
-</script>
-<!--/tcs-login-visible-->
+
+<style id="audit2-polish">
+#tcs-quick-add{display:none!important}
+#tcs-pay-redeem{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
+#tcsRedeemOpen{padding:9px 13px!important;font-size:13px!important}
+#tcsChatFab{padding:10px 14px!important;font-size:13px!important;left:12px!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.tabsbar{display:none!important}
+</style>
 </body>
 </html>

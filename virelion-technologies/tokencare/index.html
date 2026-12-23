@@ -206,13 +206,13 @@ try{
 #tcsSplash h1{margin:20px 0 6px;font-size:2.3rem;font-weight:800;letter-spacing:-.02em;animation:tcsUp .6s .15s ease both}
 #tcsSplash p{margin:0;color:#ffffffc9;font-size:.98rem;animation:tcsUp .6s .25s ease both}
 #tcsSplash .bar{width:168px;height:6px;background:#ffffff2b;border-radius:99px;margin:26px auto 0;overflow:hidden}
-#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#fff);border-radius:99px;animation:tcsLoad 1.35s ease forwards}
+#tcsSplash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#fff);border-radius:99px;animation:tcsLoad .8s ease forwards}
 #tcsSplash small{display:block;margin-top:16px;color:#ffffff8c;font-size:.78rem;letter-spacing:.06em}
 @keyframes tcsPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="TokenCare logo"><h1>TokenCare</h1><p>Clinic Queue · Appointments · Billing</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="TokenCare logo"><h1>TokenCare</h1><p>Clinic Queue · Appointments · Billing</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,850);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -245,9 +245,9 @@ try{
   <section class="view active" id="view-home">
     <div class="hero">
       <div class="hero-card">
-        <span class="eyebrow">Smart admin for small clinics · Login to continue</span>
+        <span class="eyebrow">Smart admin for small clinics · Virelion Technologies</span>
         <h2>Token queue, appointments, billing — all in one place.</h2>
-        <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Login to continue — your data syncs to your account.</p>
+        <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Your data syncs to your account.</p>
         <div class="hero-actions">
           <button class="btn" type="button" data-goto="queue">+ New Token</button>
           <button class="btn secondary" type="button" data-goto="appts">Book Appointment</button>
@@ -660,7 +660,6 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Patient token and appointment alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Patients find your clinic easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice notes for patient visits.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep patient records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
   <div class="wrap">
     <p><a href="../">← Back to Virelion Technologies</a></p>
@@ -688,7 +687,7 @@ var $=function(id){return document.getElementById(id)};
 function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
 function isRealUser(){if(typeof session!=="undefined"&&session&&!session.guest&&session.email)return true;try{if(localStorage.getItem("tcs_rest_session_tokencare"))return true;var pr=JSON.parse(localStorage.getItem("tcs_profile_tokencare")||"null");if(pr&&(pr.email||pr.name))return true;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}}catch(e){}return false}
-function persistData(key,val){save(key,val)} /* Login to continue: data persists in this browser. */
+function persistData(key,val){save(key,val)} /* data persists in this browser. */
 function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("authCard")||document.createElement("div"))||document.createElement("div")).scrollIntoView({behavior:"smooth"});return false}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function todayStr(d){d=d||new Date();var m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day}
@@ -726,7 +725,7 @@ function renderSession(){
 (($("authToggleBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){showView("home");(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.toggle("hidden")});
 (($("tabSignup")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.add("active");(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.remove("active");(($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden")});
 (($("tabLogin")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.add("active");(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.remove("active");(($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden")});
-function guestLogin(){(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");renderSession();toast("Login to continue — your data saves in this browser")}
+function guestLogin(){(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");renderSession();toast("Your data saves in this browser")}
 (($("guestBtn1")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guestLogin);
 (($("guestBtn2")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guestLogin);
 (($("signupForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",function(e){
@@ -1093,76 +1092,7 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
-<!--tcs-wave2-wizard-->
-<style id="tcs-wiz-css">
-#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
-#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
-.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
-.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
-.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
-.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
-.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
-#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
-#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
-.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
-@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
-</style>
-<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
- <div class="tcs-wiz-card">
-  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
-  <div id="wz-s1"><h2>👋 Welcome to TokenCare</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-clinic">Clinic name</label><input id="wz-clinic" placeholder="e.g. Priya Clinic, Salem" autocomplete="organization"></div>
-  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-doctor">Doctor name *</label><input id="wz-doctor" placeholder="e.g. Dr. Priya"><label for="wz-fee">Consultation fee (₹) *</label><input id="wz-fee" type="number" min="1" placeholder="e.g. 300"><label for="wz-service">Main service (optional)</label><input id="wz-service" placeholder="e.g. General consultation"></div>
-  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
-  <p id="tcs-wiz-err" role="alert"></p>
-  <div class="tcs-wiz-row">
-   <button type="button" class="alt" id="wz-skip">Skip setup</button>
-   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
-   <button type="button" id="wz-next">Next →</button>
-  </div>
- </div>
-</div>
-<script id="tcs-wiz-js">
-(function(){
-var FLAG="tokencare_wizard_done",step=1,summary=[];
-function $(id){return document.getElementById(id)}
-function val(id){var e=$(id);return e?e.value.trim():""}
-function err(m){$("tcs-wiz-err").textContent=m||""}
-window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
-window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Virelion Technologies</p><scr"+"ipt>window.print()<\/scr"+"ipt><\/body><\/html>");w.document.close()};//TCS-CODELEAK-FIX
 
-function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
- $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
- $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
- var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
-function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var q=document.querySelector("[data-goto=\"queue\"]");if(q)q.click();}
-function saveStep1(){ var c=val("wz-clinic");if(!c){err("Please enter your clinic name, or tap Skip setup.");return false}
-   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
-   st.clinic=c;localStorage.setItem("tokencare_setup",JSON.stringify(st));summary.push(c);
-   var sc=document.getElementById("setupClinic");if(sc)sc.value=c;var wc=document.getElementById("waClinic");if(wc)wc.value=c;return true; }
-function saveStep2(){ var d=val("wz-doctor"),f=parseFloat(val("wz-fee")),sv=val("wz-service");
-   if(!d||!(f>0)){err("Please enter the doctor name and a fee above ₹0.");return false}
-   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
-   st.doctor=d;st.fee=f;if(sv)st.service=sv;localStorage.setItem("tokencare_setup",JSON.stringify(st));
-   summary.push(d+" · ₹"+f+(sv?" · "+sv:""));
-   [["setupDoctor",d],["setupFee",f],["setupService",sv],["aDoctor",d],["bFee",f]].forEach(function(p){var e=document.getElementById(p[0]);if(e&&p[1]!==""){e.value=p[1];e.dispatchEvent(new Event("input",{bubbles:true}))}});
-   var ss=document.getElementById("setupStatus");if(ss)ss.textContent="Saved ✓ "+[st.clinic,d,sv,"₹"+f].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";
-   return true; }
-document.addEventListener("DOMContentLoaded",function(){
- try{if(localStorage.getItem(FLAG))return}catch(e){return}
- $("tcs-wiz").classList.add("on");show(1);
- $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
- $("wz-back").onclick=function(){show(step-1)};
- $("wz-next").onclick=function(){
-   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
-   else if(step===2){var r2=saveStep2();if(r2===false)return;
-     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
-   else finish();
- };
-});
-})();
-</script>
-<!--/tcs-wave2-wizard-->
 <div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
@@ -1310,25 +1240,25 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
  <div class="tcs-auth-card">
-  <h1>TokenCare</h1>
+  <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px;display:block;margin-bottom:10px"><div style="font-weight:800;letter-spacing:.04em;font-size:.8rem;color:#6b7280;margin-bottom:2px">VIRELION TECHNOLOGIES</div><h1>TokenCare</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
-   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">6-digit code from your email</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-verify">Verify code &amp; login</button>
    </div>
-   <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
+   <button type="button" class="tcs-auth-btn" id="tcs-send-otp">Email me a login code</button>
    <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
    <div id="tcs-pw-row" hidden>
     <label for="tcs-pw">Password</label>
     <input id="tcs-pw" type="password" autocomplete="current-password" placeholder="Your password">
-    <button type="button" class="tcs-auth-btn" id="tcs-pw-login" disabled>Login</button>
-    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup" disabled>New here? Create account</button>
+    <button type="button" class="tcs-auth-btn" id="tcs-pw-login">Login</button>
+    <button type="button" class="tcs-auth-alt" id="tcs-pw-signup">New here? Create account</button>
    </div>
   </div>
   <form id="tcs-profile-form" hidden></form>
@@ -1353,7 +1283,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 (function(){
 var SLUG="tokencare",NAME="TokenCare",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone / WhatsApp number", "tel", 1], ["business", "Clinic name", "text", 1], ["area", "Clinic area / city", "text", 0]],ADDPAT=["new token"];
 var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
-var sb=null,user=null,syncTimer=null,lastHash="";
+var sb=null,user=null,syncTimer=null,lastHash="",syncOff=false;
 function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||"");}
 window.__tcsAuthValidEmail=validEmail;
@@ -1365,9 +1295,9 @@ window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
-function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+function setLoading(on){/* buttons stay usable; REST fallback */
  var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
- if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+ if(!on&&msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
  var sc=document.createElement("script");sc.src=src;sc.async=true;
  var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
@@ -1375,8 +1305,8 @@ function loadScript(src,ms){return new Promise(function(res){var done=false;
  sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
  document.head.appendChild(sc);});}
 function loadSdk(){if(client())return Promise.resolve(true);
- var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
- CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+ var ms=window.__tcsCdnTimeoutMs||2500;var chain=Promise.resolve(false);
+ CDNS.forEach(function(src){chain=chain.then(function(ok){
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
@@ -1411,7 +1341,7 @@ function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_
 window.__tcsGoogleUrl=googleUrl;
 function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
-function showProfile(prefill,editing){setLoading(false);
+function showProfile(prefill,editing){if(!editing){var _lp=localProfile();if(_lp&&_lp.name&&_lp.email){openApp();return;}}setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
  document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
@@ -1448,23 +1378,23 @@ function openDrawer(){showProfileBtn();
  document.getElementById("tcs-profile-menu").classList.add("open");
  document.getElementById("tcs-drawer-backdrop").classList.add("open");
  document.getElementById("tcs-profile-btn").setAttribute("aria-expanded","true");}
-function openApp(){setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
+function openApp(){setLoading(false);say("");gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
 function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
  if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
  d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
-function pushRow(app,data){if(!user)return Promise.resolve(false);
+function pushRow(app,data){if(!user||syncOff)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
  var c=client();
  if(c)return c.from("app_data").upsert(row,{onConflict:"user_id,app"})
-  .then(function(r){return !r.error;}).catch(function(){return false;});
+  .then(function(r){if(r.error&&(r.error.code==="42501"||r.status===403))syncOff=true;return !r.error;}).catch(function(){return false;});
  if(!restToken())return Promise.resolve(false);
  return restFetch("/rest/v1/app_data?on_conflict=user_id,app",{method:"POST",body:row,
   headers:{"Prefer":"resolution=merge-duplicates"}})
-  .then(function(r){return r.ok;}).catch(function(){return false;});}
-function fetchRow(app){var c=client();
+  .then(function(r){if(r.status===403)syncOff=true;return r.ok;}).catch(function(){return false;});}
+function fetchRow(app){if(syncOff)return Promise.resolve(null);var c=client();
  if(c)return c.from("app_data").select("data,updated_at").eq("user_id",user.id).eq("app",app).maybeSingle()
-  .then(function(r){return (r.data&&r.data.data)||null;});
+  .then(function(r){if(r.error&&(r.error.code==="42501"||r.status===403))syncOff=true;return (r.data&&r.data.data)||null;});
  if(!restToken())return Promise.resolve(null);
  return restFetch("/rest/v1/app_data?select=data,updated_at&user_id=eq."+encodeURIComponent(user.id)+
   "&app=eq."+encodeURIComponent(app)).then(function(r){
@@ -1493,7 +1423,7 @@ function init(){
  document.querySelectorAll("button,a").forEach(function(el){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
- gate.hidden=false;setLoading(true);
+ gate.hidden=false;
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");
@@ -1601,7 +1531,7 @@ document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&thi
 /* drag drawer closed + edge swipe open */
 (function(){var dr=document.getElementById("tcs-profile-menu"),sx=null,edge=false;
  dr.addEventListener("pointerdown",function(e){sx=e.clientX;});
- dr.addEventListener("pointermove",function(e){if(sx!==null&&e.clientX-sx>70){closeDrawer();sx=null;}});
+ dr.addEventListener("pointermove",function(e){if(sx!==null&&sx-e.clientX>70){closeDrawer();sx=null;}});
  dr.addEventListener("pointerup",function(){sx=null;});
  document.addEventListener("touchstart",function(e){var t=e.touches[0];
   edge=t.clientX>window.innerWidth-24&&!document.getElementById("tcs-profile-btn").hidden;sx=t.clientX;},{passive:true});
@@ -1654,7 +1584,7 @@ body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(240px + env(safe-are
 
 <!--tcs-drawer-nav-->
 <style id="tcs-drawer-nav-css">
-/* bottom menu venda — side drawer dhaan */
+/* side drawer navigation */
 .bottomnav,.bottom-nav,.dock,#bottomNav,.tabbar,.bottom-bar{display:none!important}
 body:has(>#tcs-quick-add:not([hidden])){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #tcs-hamburger{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;z-index:2147482000;background:rgba(17,24,39,.92);color:#fff;border:2px solid rgba(255,255,255,.9);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}
@@ -1679,7 +1609,12 @@ function build(){
  var sels=".bottomnav button,.bottomnav a,.bottom-nav button,.bottom-nav a,.dock button,.dock a,#bottomNav button,#bottomNav a,.tabbar button,.bottom-bar button,#mainNav button,.nav button,.nav a,nav a,.nav-btn,[data-view],[data-page],[data-tab],[data-go],[data-nav],.navbtn,.tabs button,.tabs a";
  document.querySelectorAll(sels).forEach(function(el){
   if(el.closest("#tcs-auth-gate,#tcs-profile-menu,#tcs-drawer-nav"))return;
-  var t=(el.textContent||"").trim().replace(/\s+/g," ");
+  var t=(el.innerText||el.textContent||"").trim().replace(/\s+/g," ");
+  var href=el.getAttribute&&el.getAttribute("href")||"";
+  if(href==="../"||href==="/"||/^back to/i.test(t))return;
+  var key=(href&&href.charAt(0)==="#"?href:"")||el.getAttribute("data-scroll")||el.getAttribute("data-page")||el.getAttribute("data-view")||el.getAttribute("data-tab")||t.toLowerCase().replace(/[^a-z]/g,"");
+  if(key==="price")key="pricing";if(key==="reel"||key==="createreel")key="createreel";
+  if(seen["k:"+key])return;seen["k:"+key]=1;
   if(!t||t.length>42||seen[t]||/^(login|sign ?up|upgrade)$/i.test(t))return;seen[t]=1;items.push({t:t,el:el});});
  if(items.length<3){items.push({t:"🏠 Home",el:document.body});var pr=document.querySelector("[href='#pricing'],#pricing");if(pr&&pr.tagName==="A")items.push({t:"💎 Pricing",el:pr});}
  items.slice(0,18).forEach(function(it){
@@ -1737,21 +1672,21 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="tc-head"><div>🤖</div><div><b>TokenCare AI</b><small>Clinic queue, appointments & billing · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
-<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
 (function(){var CFG={"slug": "tokencare", "name": "TokenCare", "tag": "Clinic queue, appointments & billing", "topics": [["token", "Add a patient to get the next token. Call next announces the token with voice."], ["priority", "Priority patients (emergency, senior, child) can be called first from the Command Center."], ["display board", "Waiting-room display shows the current token in big size for patients."], ["bill", "Billing tab creates the bill and keeps the day summary. This app manages queue and billing only — no medical advice."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
- if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
- if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
- if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
- if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. Ask me in simple English — I understand.';
+ if(/hi|hello|hey|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
  if(/who|owner|company|virelion/.test(q))return CFG.name+' is a Product of Virelion Technologies, Salem.';
  if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
  var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
@@ -1767,58 +1702,14 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 })();
 </script>
 <!-- /tcs-chatbot-ai -->
-<!--tcs-login-visible-->
-<script id="tcs-login-visible-js">
-(function(){
-var KEY="tcs_login_seen_"+location.pathname;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
-function email(){
- var em=document.getElementById("tcs-pm-email");
- if(em&&em.textContent.trim())return em.textContent.trim();
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
-  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
-   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
- return "";}
-function show(){
- var gate=document.getElementById("tcs-auth-gate");
- var name="this app";
- if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
- var ov=document.createElement("div");ov.id="tcs-login-visible";
- ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
- ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
- var em=email();
- ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
- +'<div style="font-size:40px;line-height:1">🔐</div>'
- +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
- +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
- +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
- +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
- +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
- +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
- ov.querySelector("h1").textContent=name;
- if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
- ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
- document.body.appendChild(ov);
- document.getElementById("tcs-lv-continue").onclick=function(){
-  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
- document.getElementById("tcs-lv-switch").onclick=function(){
-  try{sessionStorage.removeItem(KEY);}catch(e){}
-  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
-  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
-   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
-  location.reload();};}
-var tries=0;
-function check(){
- tries++;
- var gate=document.getElementById("tcs-auth-gate");
- var btn=document.getElementById("tcs-profile-btn");
- if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
- if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,500);}
-setTimeout(check,1800);
-})();
-</script>
-<!--/tcs-login-visible-->
+
+<style id="audit2-polish">
+#tcs-quick-add{display:none!important}
+#tcs-pay-redeem{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
+#tcsRedeemOpen{padding:9px 13px!important;font-size:13px!important}
+#tcsChatFab{padding:10px 14px!important;font-size:13px!important;left:12px!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.tabsbar{display:none!important}
+</style>
 </body>
 </html>
