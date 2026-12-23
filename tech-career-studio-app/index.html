@@ -343,7 +343,7 @@ $('updatePost').classList.toggle('hidden',portal.mode==='student')}
 function renderPortal(){guardPortal();['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
 let f=$('portalForm'),d=$('portalDash');
 if(portal.mode==='student'){let u=stuUser();f.innerHTML='<p class="muted">🎓 Student entry — home-la login/signup pannunga, ID card automatic-aa create aagum. Ippo: <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p>';d.innerHTML='';setRoleUI();renderStudentId();return}
-if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 Staff aaga epdi?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First normal-aa login/signup pannunga (unga staff email-oda).</li><li>Inga Staff select panni, unga <b>staff email</b> + CEO kudutha <b>entry code</b> podunga.</li><li><b>Staff Entry</b> click pannunga — staff mode open aagum.</li><li>Student account-la staff login panna mudiyadhu. Entry code staff-ku mattum, yarukum share pannaadhinga.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: staff email + entry code.</p><label>Staff select pannunga</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Entry code</label><input class="field" id="staffCode" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit entry code"><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">Login panna email-um staff email-um same-aa irukanum. Code theriyalana CEO Rishi kitta kelunga.</p>';d.innerHTML='';setRoleUI();return}
+if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 Staff aaga epdi?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First normal-aa login/signup pannunga (unga staff email-oda).</li><li>Inga Staff select panni, unga <b>staff email</b> + CEO kudutha <b>entry code</b> podunga.</li><li><b>Staff Entry</b> click pannunga — staff mode open aagum.</li><li>Student account-la staff login panna mudiyadhu. Entry code staff-ku mattum, yarukum share pannaadhinga.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: staff email + entry code.</p><label>Staff select pannunga</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff entry code (CEO kuduthadhu — email OTP illa)</label><input class="field" id="staffCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6-digit staff entry code"><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">Login panna email-um staff email-um same-aa irukanum. Code theriyalana CEO Rishi kitta kelunga.</p>';d.innerHTML='';setRoleUI();return}
 if(portal.mode==='ceo'&&!portal.who){if(!isCeoAccount()){f.innerHTML='<p>🔒 <b>CEO entry locked.</b> Rishi oda CEO email-la login panna dhaan open aagum. Student/Staff account-la CEO login panna mudiyadhu.</p>';d.innerHTML='';setRoleUI();return}portal.who='Rishi';portal.email=curEmail();savePortal()}
 /* logged in staff/ceo dashboard */
 let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
@@ -517,7 +517,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Vanakkam da 👋 Naan TCS AI. Course, fees, certificate, placement — Tanglish-laye kelu.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal13').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal14').catch(()=>{});
 
 /* TCS AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -673,15 +673,16 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
  <div class="tcs-auth-card">
   <h1>Tech Career Studio</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
+  <div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;font-size:.92rem;line-height:1.5;margin-bottom:6px">🧑‍🏫 <b>Staff?</b> Staff entry code inga podadhinga — idhu login page mattum. First Google / email-la login pannunga, apram drawer (☰) → <b>🧑‍🏫 Staff Entry</b> click panni entry code podunga.</div>
   <div id="tcs-auth-login">
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
-    <label for="tcs-otp">6-digit code from your email</label>
-    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
+    <label for="tcs-otp">Email login code (staff entry code illa)</label>
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Email-la vandha 6-digit code">
+    <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify email code &amp; login</button>
    </div>
    <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
    <button type="button" class="tcs-auth-alt" id="tcs-toggle-pw">Use email + password instead</button>
@@ -707,6 +708,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
  <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
  <input type="file" id="tcs-dp-file" accept="image/*" hidden>
  <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
+ <button type="button" id="tcs-pm-staff" role="menuitem">🧑‍🏫 Staff Entry</button>
  <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
 </aside>
 <button type="button" id="tcs-quick-add" hidden>＋ Admission</button>
@@ -902,15 +904,15 @@ document.getElementById("tcs-send-otp").onclick=function(){
 document.getElementById("tcs-verify").onclick=function(){
  var email=document.getElementById("tcs-email").value.trim();
  var code=document.getElementById("tcs-otp").value.trim();
- if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
+ if(!/^\d{6}$/.test(code))return say("Email-la vandha 6-digit login code podunga (staff entry code illa).");
  say("Verifying…",1);
  ensureAuth().then(function(){var c=client();
   if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
-   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
+   .then(function(r){if(r.error)return say("Wrong/expired email code. Staff entry code inga work aagadhu — first login pannunga, apram drawer → 🧑‍🏫 Staff Entry.");
     if(r.data&&r.data.user)afterLogin(r.data.user);})
    .catch(function(){say("Verification failed. Try again.");});
   else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
-   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong/expired email code. Staff entry code inga work aagadhu — first login pannunga, apram drawer → 🧑‍🏫 Staff Entry.");
     saveRestSession(r.json);afterLogin(r.json.user);})
    .catch(function(){say("Verification failed. Try again.");});});};
 document.getElementById("tcs-toggle-pw").onclick=function(){
@@ -947,6 +949,7 @@ document.getElementById("tcs-pm-close").onclick=closeDrawer;
 document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
 document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
+document.getElementById("tcs-pm-staff").onclick=function(){closeDrawer();if(window.go)go("idcards");if(window.portalMode)portalMode("staff");setTimeout(function(){var c=document.getElementById("staffCode");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.focus();}},400);};
 document.getElementById("tcs-pm-dp-btn").onclick=function(){document.getElementById("tcs-dp-file").click();};
 document.getElementById("tcs-dp-file").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
  var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){
