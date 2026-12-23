@@ -1,5 +1,5 @@
-const CACHE = 'agent-bazaar-v17';
-const ASSETS = ['./?v=16','index.html?v=16','styles.css?v=16','core.js?v=16','app.js?v=16','manifest.webmanifest?v=16','icon.svg?v=16'];
+const CACHE = 'agent-bazaar-v18';
+const ASSETS = ['./?v=18','index.html?v=18','styles.css?v=18','core.js?v=18','app.js?v=18','manifest.webmanifest?v=18','icon.svg?v=18'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=16'))));
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=18'))));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {

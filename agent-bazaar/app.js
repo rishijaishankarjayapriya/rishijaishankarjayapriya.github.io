@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const SEED = [
  {id:'resume-pro',icon:'📄',grad:'linear-gradient(135deg,#f59e0b,#ef4444)',name:'Resume Pro',category:'Jobs',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0.49,uses:48210,tags:['resume','cv','ats','job'],tagline:'ATS-ready resume from your experience — in your language, in 2 minutes.',desc:'Paste your experience or old resume. Resume Pro rewrites it with strong action verbs, ATS keywords for your target role, and a clean one-page structure. Works for freshers and experienced professionals.',prompts:['Make my resume for a Python developer job','I am a fresher, B.Com graduate. Help me','Enakku resume ready pannu da, sales job-ku'],kind:'resume'},
  {id:'interview-coach',icon:'🎤',grad:'linear-gradient(135deg,#8b5cf6,#ec4899)',name:'Interview Coach',category:'Jobs',creator:'Agent Bazaar',country:'🇺🇸 USA',priceUSD:0.79,uses:31980,tags:['interview','mock','hr'],tagline:'Mock interviews with real questions, instant feedback, zero judgement.',desc:'Tell it your role. It asks real interview questions one by one, scores your answers, and shows exactly how to improve each one.',prompts:['Mock interview for data analyst','HR questions practice pannalam','Ask me tough questions'],kind:'interview'},
- {id:'kadai-bill',icon:'🧾',grad:'linear-gradient(135deg,#059669,#2dd4bf)',name:'Kadai Bill AI',category:'Business',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0.29,uses:96400,tags:['shop','bill','udhaar','stock','tamil'],tagline:'Voice-la order sollu, bill ready. Udhaar, stock, daily sales — ellame.',desc:'Built for small shops. Speak or type the order in Tamil, Tanglish or English — bill, udhaar ledger, stock alerts and daily profit are handled automatically.',prompts:['2 kg rice, 1 litre oil, total sollu','Ramesh udhaar evlo irukku?','Today sales summary'],kind:'shop'},
+ {id:'kadai-bill',icon:'🧾',grad:'linear-gradient(135deg,#059669,#2dd4bf)',name:'Kadai Bill AI',category:'Business',creator:'Agent Bazaar',country:'🇮🇳 India',priceUSD:0.29,uses:96400,tags:['shop','bill','udhaar','stock','tamil'],tagline:'Speak the order, the bill is ready. Credit, stock and daily sales — all handled.',desc:'Built for small shops. Speak or type the order in Tamil, Tanglish or English — bill, udhaar ledger, stock alerts and daily profit are handled automatically.',prompts:['2 kg rice, 1 litre oil, total sollu','Ramesh udhaar evlo irukku?','Today sales summary'],kind:'shop'},
  {id:'maths-tutor',icon:'∑',grad:'linear-gradient(135deg,#2563eb,#06b6d4)',name:'Maths Tutor',category:'Education',creator:'Agent Bazaar',country:'🇰🇪 Kenya',priceUSD:0.39,uses:73150,tags:['maths','school','homework','exam'],tagline:'Step-by-step maths help that teaches, not just answers.',desc:'From fractions to calculus. Maths Tutor explains every step in simple words, then gives you a practice question to lock it in.',prompts:['Solve 3x + 7 = 22 step by step','Explain percentages with a shop example','Class 10 trigonometry help'],kind:'tutor'},
  {id:'reel-script',icon:'🎬',grad:'linear-gradient(135deg,#ec4899,#f43f5e)',name:'Reel Script AI',category:'Creator',creator:'Agent Bazaar',country:'🇧🇷 Brazil',priceUSD:0.59,uses:58820,tags:['reels','shorts','script','viral'],tagline:'30-second hooks, scripts and captions that stop the scroll.',desc:'Give a topic. Get a hook, full script with timing, on-screen text and caption + hashtags — in your language and style.',prompts:['Reel script about AI jobs in Tanglish','Hook ideas for a cooking page','Caption for my travel reel'],kind:'reel'},
  {id:'english-speak',icon:'🗣️',grad:'linear-gradient(135deg,#0ea5e9,#6366f1)',name:'Speak English',category:'Education',creator:'Agent Bazaar',country:'🇲🇽 Mexico',priceUSD:0.45,uses:66430,tags:['english','speaking','language'],tagline:'Daily speaking practice with gentle correction. Any mother tongue.',desc:'Chat in English, get corrected kindly, learn the phrase you actually needed. Built for Tamil, Hindi, Spanish, Arabic and 40+ mother tongues.',prompts:['Practice job interview English','Correct my sentence: I goed to market','Daily 5 phrases for office'],kind:'language'},
@@ -124,7 +124,7 @@ function load(){
     if (s && (s.v === 1 || s.v === 2)) { s.v = 2; s.sessions = s.sessions || {}; s.paymentRequests = s.paymentRequests || []; if (!s.trialGranted) { s.credits = Math.max(s.credits||0, 49); s.trialGranted = true; } return s; }
   }catch(e){}
   const navLang = (navigator.language || 'en').slice(0,2);
-  return { v:2, sessions:{}, view:'home', lang: I18N[navLang] ? navLang : 'en', country:'IN',
+  return { v:2, sessions:{}, view:'home', lang: 'en', country:'IN',
     credits:49, trialGranted:true, plan:'starter', paymentRequests:[], favorites:[], ideas:[], purchases:[],
     reviews:{}, chats:{}, query:'', category:'All' };
 }
@@ -286,7 +286,7 @@ function openAgent(id){
     </div>
     <div class="detail-art" style="background:${a.grad}"><span>${a.icon}</span><b>${esc(a.name)}</b><small>Preview free · pay only when you run it</small></div>
     <p class="sub" style="margin-top:16px">${esc(a.desc)}</p>
-    <div class="outcome-box"><h3>What you get in one session</h3><ul>${outcomesFor(a).map(x=>`<li>✓ ${esc(x)}</li>`).join('')}<li>✓ Up to 10 messages with this agent</li><li>✓ Reply in your language — Tanglish welcome</li></ul></div>
+    <div class="outcome-box"><h3>What you get in one session</h3><ul>${outcomesFor(a).map(x=>`<li>✓ ${esc(x)}</li>`).join('')}<li>✓ Up to 10 messages with this agent</li><li>✓ Reply in your language</li></ul></div>
     <div class="example-box"><b>Try asking:</b>${(a.prompts||[]).map(x=>`<span>“${esc(x)}”</span>`).join('')}</div>
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px">${(a.tags||[]).map(x=>`<span class="badge">#${esc(x)}</span>`).join('')}</div>
     <div class="mt">
@@ -388,7 +388,7 @@ function openChat(id){
       <div class="quick-row">${(a.prompts||[]).map(p=>`<button class="chip" data-quick="${esc(p)}">${esc(p)}</button>`).join('')}</div>
       <div class="chat-input">
         <button class="mic-btn" id="chatMic" aria-label="Voice input" title="Speak">🎙️</button>
-        <textarea id="chatText" rows="1" placeholder="Type or speak — any language, Tanglish-um okay da" aria-label="Message"></textarea>
+        <textarea id="chatText" rows="1" placeholder="Type or speak — any language" aria-label="Message"></textarea>
         <button class="send-btn" id="chatSend" aria-label="Send">➤</button>
       </div>
       <label class="speak-toggle"><input type="checkbox" id="speakToggle"> 🔊 Read replies aloud</label>
@@ -415,7 +415,7 @@ function openChat(id){
     const ta = $('#chatText');
     const text = (preset ?? ta.value).trim(); if(!text) return;
     if (!(state.sessions[id]>0) && state.credits < cost){
-      toast('Credits mudinjudhu da — top up pannu ◉'); closeModal(); nav('pricing'); return;
+      toast('Credits finished — please top up ◉'); closeModal(); nav('pricing'); return;
     }
     ta.value='';
     const lang = C.detectLanguage(text);
@@ -501,12 +501,12 @@ function bindCreate(){
   const btn = $('#ideaBtn'); if(!btn) return;
   btn.onclick = ()=>{
     const idea = $('#fIdea').value.trim();
-    if(!idea){ toast('Idea sollu da 💡'); return; }
-    if(!$('#fAgree').checked){ toast('Agreement accept pannu da 📜'); return; }
+    if(!idea){ toast('Please enter your idea 💡'); return; }
+    if(!$('#fAgree').checked){ toast('Please accept the agreement 📜'); return; }
     state.ideas = state.ideas || [];
     state.ideas.unshift({idea, category:$('#fCat').value, why:$('#fWhy').value.trim(),
       name:$('#fName2').value.trim(), at:Date.now()});
-    save(); toast('💡 Idea submitted da! Team review pannum.');
+    save(); toast('💡 Idea submitted! Our team will review it.');
     render();
   };
 }
@@ -579,7 +579,7 @@ function viewPricing(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a><button class="btn btn-ghost btn-small" data-receipt="${state.paymentRequests.indexOf(r)}">📤 Share receipt</button><button class="btn btn-ghost btn-small" data-print-receipt="${state.paymentRequests.indexOf(r)}">🖨️ Print receipt</button></div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
       <p style="color:var(--faint);font-size:12.5px">Pending Verification: no credits/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
     </div>
-    <div class="panel"><h3>Access code</h3><p>After FamApp email verification, access code un email-ku varum. Inga paste pannu.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
+    <div class="panel"><h3>Access code</h3><p>After FamApp email verification, your access code will arrive by email. Paste it here.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
       <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
       <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Premium session</th><th>Plus plan</th><th>Pro plan</th></tr></thead>
       <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
@@ -624,19 +624,19 @@ function openCheckout(title, amountUSD, onDone, meta){
     <button class="btn btn-ghost btn-block mt" id="copyUpiBtn" type="button">Copy UPI ID</button>
     <label style="display:block;margin-top:14px">Your email<input class="field" id="payEmail" type="email" placeholder="you@example.com" value="${(window.agentbazaarUser&&window.agentbazaarUser.email)||''}" style="width:100%"></label>
     <label style="display:block;margin-top:10px">UTR / transaction ID<input class="field" id="payUtr" placeholder="12-digit UTR" style="width:100%"></label>
-    <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">✅ Paid — UTR submit, verify pannunga</button>
-    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">UTR submission does NOT unlock access. Send the email order record next; FamApp alert exact amount + UTR match aana access code email varum.</p>
+    <button class="btn btn-primary btn-block mt" id="submitUtrBtn" type="button">✅ Paid — submit UTR for verification</button>
+    <p class="center" style="color:var(--faint);font-size:12.5px;margin-top:12px">UTR submission does NOT unlock access. Send the email order record next; When the FamApp alert matches the exact amount + UTR, your access code will arrive by email.</p>
   `);
   try{ const qr=qrcode(0,'M'); qr.addData(intent); qr.make(); $('#upiQr').innerHTML=qr.createSvgTag({cellSize:5,margin:12,scalable:true}); const svg=$('#upiQr svg'); if(svg){svg.style.width='220px';svg.style.height='220px';svg.style.background='#fff';svg.style.borderRadius='16px';} }catch(e){ $('#upiQr').innerHTML='<img alt="UPI QR" width="220" height="220" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(intent)+'">'; }
   $('#copyUpiBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText(C.PAYMENT.manualUpiId); toast('UPI ID copied'); }catch(e){ toast(C.PAYMENT.manualUpiId); } };
   $('#submitUtrBtn').onclick=()=>{
     const email=$('#payEmail').value.trim(), utr=$('#payUtr').value.trim();
-    if(!C.validEmail(email)) return toast('Correct email enter pannu da');
-    if(!C.validUTR(utr)) return toast('Correct UTR enter pannu da');
+    if(!C.validEmail(email)) return toast('Please enter a correct email');
+    if(!C.validUTR(utr)) return toast('Please enter a correct UTR');
     if(state.paymentRequests.some(r=>r.utr.toLowerCase()===utr.toLowerCase() && (r.status==='approved'||r.status==='pending'))) return toast('This UTR was already used');
     const req={id:'pay-'+Date.now(),orderId,title,amountINR,amountPaise,local,email,utr,status:'pending',meta:meta||null,at:new Date().toISOString(),verification:'Pending FamApp email auto-verification — exact unique amount + UTR'};
     state.paymentRequests.unshift(req); save();
-    openModal(`<div class="panel" style="text-align:center"><style>@keyframes pvspin{to{transform:rotate(360deg)}}.pv-spin{width:44px;height:44px;margin:6px auto;border-radius:50%;border:5px solid #0003;border-top-color:#0b7a4b;animation:pvspin .9s linear infinite}</style><div class="pv-spin" aria-hidden="true"></div><h3>Wait few minutes, we are verifying your payment</h3><p>⏳ <b>Pending Verification</b> — access innum unlock aagala.<br>1) <b>Email order record (required)</b> tap panni send pannu.<br>2) FamApp alert-la ${C.fmtPaise(amountPaise)} + UTR exact match aana access code email varum (2 min-ku oru check, inbox/spam paaru).<br>3) Code vandha Access code box-la paste pannu — appove unlock.</p><p>${esc(email)}</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+orderId)}&body=${encodeURIComponent(pendingOrderText(req))}">Email order record (required)</a><a class="btn btn-ghost btn-block mt" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(req))}">WhatsApp backup record</a><button class="btn btn-ghost btn-block mt" onclick="document.querySelector('#modalRoot').innerHTML=''">Close</button></div>`);
+    openModal(`<div class="panel" style="text-align:center"><style>@keyframes pvspin{to{transform:rotate(360deg)}}.pv-spin{width:44px;height:44px;margin:6px auto;border-radius:50%;border:5px solid #0003;border-top-color:#0b7a4b;animation:pvspin .9s linear infinite}</style><div class="pv-spin" aria-hidden="true"></div><h3>Wait few minutes, we are verifying your payment</h3><p>⏳ <b>Pending Verification</b> — access is not unlocked yet.<br>1) <b>Email order record (required)</b> tap and send it.<br>2) FamApp alert-la ${C.fmtPaise(amountPaise)} + UTR exact match aana your access code will arrive by email (checked every 2 minutes — check inbox/spam).<br>3) When the code arrives, paste it in the Access code box to unlock.</p><p>${esc(email)}</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+orderId)}&body=${encodeURIComponent(pendingOrderText(req))}">Email order record (required)</a><a class="btn btn-ghost btn-block mt" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(req))}">WhatsApp backup record</a><button class="btn btn-ghost btn-block mt" onclick="document.querySelector('#modalRoot').innerHTML=''">Close</button></div>`);
     toast('⏳ Verifying payment — email record anuppu');
   };
 }
@@ -761,7 +761,7 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   };
   document.querySelectorAll('.topbar [data-nav], .bottomnav [data-nav], .railnav [data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
   $('#walletChip').onclick=()=>nav('pricing');
-  const tick = '42 platform-owned agents ✦ Sessions ₹49 India · $4.99 USA ✦ 49 free trial credits ✦ All languages ✦ Tanglish welcome ✦ ';
+  const tick = '42 platform-owned agents ✦ Sessions ₹49 India · $4.99 USA ✦ 49 free trial credits ✦ All languages ✦ English default ✦ ';
   const tt = document.getElementById('tickerTrack');
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
