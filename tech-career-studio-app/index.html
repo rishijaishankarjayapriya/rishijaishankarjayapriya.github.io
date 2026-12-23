@@ -511,7 +511,7 @@ currentCert=S.certs[id];currentCert.id=id;save();
 $('certName').value=user.name;go('certify');loadCert(id);
 let rec='CERTSEND\nAPP: tech-career-studio\nCERT_ID: '+id+'\nSTUDENT: '+user.name+'\nEMAIL: '+user.email+'\nPHONE: '+(user.phone||'')+'\nCOURSE: '+curCourse.t+'\nDATE: '+date;
 $('certStatus').innerHTML+='<br><b>📧 Send the certificate to your registered email ('+esc(user.email)+'):</b><br><a class="btn" href="mailto:'+VERIFY_EMAIL+'?subject='+encodeURIComponent('CERTSEND '+id)+'&body='+encodeURIComponent(rec)+'">Email certificate record (required)</a> <span class="muted small">After sending the record, the certificate will arrive by email (sending approval may be needed). You can also download it here in the app.</span>';
-toast('🏅 Certificate ready — registered email-ku record anuppunga')}
+toast('🏅 Certificate ready — please send the record to your registered email')}
 renderRecorded();renderPayAdmin();
 
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
