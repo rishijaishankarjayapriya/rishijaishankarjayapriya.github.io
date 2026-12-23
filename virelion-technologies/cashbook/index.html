@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook — Money Tracker | Virelion Technologies</title>
 <meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04150e;--bg2:#07231a;--card:#0a2e22;--card2:#0d3a2b;--line:rgba(212,175,55,.22);--gold:#d4af37;--gold2:#f2d57e;--mint:#3ddc97;--txt:#eef7f1;--mut:#a7c4b5;--red:#ff7a7a;--r:20px}
@@ -180,7 +180,7 @@ try{
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CashBook logo"><h1>CashBook</h1><p>Income · Expense · Goals</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CashBook logo"><h1>CashBook</h1><p>Income · Expense · Goals</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,900);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="coin">₹</span><span>CashBook<small>PRODUCT OF VIRELION TECHNOLOGIES</small></span></a>
 <nav><a href="#tracker">Tracker</a><a href="#emi">EMI</a><a href="#goals">Goals</a><a href="#lending">Lending</a><a href="#command">Command</a><a href="#pricing">Pricing</a></nav>
@@ -197,7 +197,7 @@ try{
 <a class="btn btn-gold" href="#tracker">Add an expense →</a>
 <a class="btn btn-ghost" href="#command">💰 Money Command</a>
 </div>
-<p style="margin-top:16px;font-size:.88rem">Login to start. Your own entries sync to your account — no sample data, ever.</p>
+<p style="margin-top:16px;font-size:.88rem">Login to start. Your own entries sync to your account.</p>
 </div>
 <div class="wallet">
 <div class="lbl">THIS MONTH'S BALANCE</div>
@@ -297,8 +297,8 @@ try{
 <div class="price-grid">
 <div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>All Pro features for 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
 <div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Get Pilot</button></div>
-<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync (at launch)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
-<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Family sharing (at launch)</li><li>Multi-device sync (at launch)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync to your account</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Lending + goals reports</li><li>Works on phone + laptop</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
 </div>
 <p class="hint mt">Paid access starts only after exact amount + UTR verification.</p>
 </section>
@@ -540,8 +540,8 @@ if(tx===null){tx=[];store.set("mm_tx",tx)}
 function fillCats(){$("txCat").innerHTML=CATS[txType].map(c=>`<option>${c[0]}</option>`).join("")}
 $("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.classList.toggle("on",x===b));fillCats()});
 $("txDate").value=new Date().toISOString().slice(0,10);fillCats();
-$("txForm").addEventListener("submit",e=>{e.preventDefault();tx.unshift({type:txType,cat:$("txCat").value,amt:+$("txAmt").value,note:$("txNote").value.trim(),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=new Date().toISOString().slice(0,10);render();toast("Entry saved ✓")});
-function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
+$("txForm").addEventListener("submit",e=>{e.preventDefault();if(!(+$("txAmt").value>0))return toast("Enter an amount above ₹0");tx.unshift({type:txType,cat:$("txCat").value,amt:+$("txAmt").value,note:$("txNote").value.trim(),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=new Date().toISOString().slice(0,10);render();toast("Entry saved ✓")});
+function editTx(i){const e=tx[i];if(!e)return;const a=prompt("Amount ₹",e.amt);if(a===null)return;if(!( +a>0))return toast("Enter an amount above ₹0");const n=prompt("Note",e.note||"");if(n===null)return;e.amt=+a;e.note=n.trim();store.set("mm_tx",tx);render();toast("Entry updated ✓")} function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
 function iconFor(cat){for(const k in CATS){const f=CATS[k].find(c=>c[0]===cat);if(f)return f[1]}return "🧾"}
 function render(){
 const now=new Date(),mk=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
@@ -552,7 +552,7 @@ const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.get
 tx.forEach(t=>{const m=months.find(x=>t.date.startsWith(x.k));if(m){if(t.type==="income")m.inc+=t.amt;else m.exp+=t.amt}});
 const max=Math.max(1,...months.map(m=>Math.max(m.inc,m.exp)));
 $("chart").innerHTML=months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar inc" style="height:${Math.max(3,m.inc/max*130)}px" title="Income ${inr(m.inc)}"></div><div class="bar exp" style="height:${Math.max(3,m.exp/max*130)}px" title="Expense ${inr(m.exp)}"></div></div><small>${m.lbl}</small></div>`).join("");
-$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above — your own data only.</div>';
+$("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="editTx(${i})" aria-label="Edit">✏️</button><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above — your own data only.</div>';
 const tips=[];
 if(!tx.length)tips.push(["👋","First add your salary/income, then start tracking expenses."]);
 else{
@@ -727,7 +727,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 #tcs-quick-add:active{transform:scale(.96)}
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
- <div class="tcs-auth-card">
+ <div class="tcs-auth-card"><div style="text-align:center;margin-bottom:10px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px"><div style="font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#6b7280;margin-top:6px">PRODUCT OF VIRELION TECHNOLOGIES</div></div>
   <h1>CashBook</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
@@ -783,7 +783,7 @@ window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
-function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on&&b.id!=="tcs-google";});
  var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
  if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
@@ -793,8 +793,8 @@ function loadScript(src,ms){return new Promise(function(res){var done=false;
  sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
  document.head.appendChild(sc);});}
 function loadSdk(){if(client())return Promise.resolve(true);
- var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
- CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+ var ms=window.__tcsCdnTimeoutMs||2500;var chain=Promise.resolve(false);
+ CDNS.slice(0,1).forEach(function(src){chain=chain.then(function(ok){
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
@@ -938,6 +938,7 @@ function init(){
 }
 document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
+ if(!client()){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
  ensureAuth().then(function(){var c=client();
   if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
   c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
@@ -951,10 +952,10 @@ document.getElementById("tcs-send-otp").onclick=function(){
   var done=function(err){if(err)return say(err);
    document.getElementById("tcs-otp-row").hidden=false;
    say("Code sent to "+email+". Check inbox (and spam).",1);};
-  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true,emailRedirectTo:AUTH_REDIRECT}})
    .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
    .catch(function(){done("Could not send code. Check internet and try again.");});
-  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+  else restFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(AUTH_REDIRECT),{method:"POST",body:{email:email,create_user:true}})
    .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
    .catch(function(){done("Could not send code. Check internet and try again.");});});};
 document.getElementById("tcs-verify").onclick=function(){
@@ -980,12 +981,12 @@ function pwAuth(signup){
  if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
  say(signup?"Creating account…":"Logging in…",1);
  ensureAuth().then(function(){var c=client();
-  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw,options:{emailRedirectTo:AUTH_REDIRECT}}):c.auth.signInWithPassword({email:email,password:pw});
    p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
     if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
     else say("Account created. Confirm your email, then login.",1);})
    .catch(function(){say("Login failed. Check internet and try again.");});return;}
-  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  var path=signup?"/auth/v1/signup?redirect_to="+encodeURIComponent(AUTH_REDIRECT):"/auth/v1/token?grant_type=password";
   restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
    if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
    if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
@@ -1251,8 +1252,8 @@ function check(){
  var btn=document.getElementById("tcs-profile-btn");
  if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
  if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,500);}
-setTimeout(check,1800);
+ if(tries<60)setTimeout(check,150);}
+setTimeout(check,350);
 })();
 </script>
 <!--/tcs-login-visible-->

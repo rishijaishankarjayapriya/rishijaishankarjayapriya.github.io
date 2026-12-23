@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DineBill — Tables, Orders, Kitchen & Billing | Virelion Technologies</title>
 <meta name="description" content="DineBill by Virelion Technologies: table management, menu, order taking, kitchen queue, GST billing and day sales for restaurants, hotels and mess.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#4a1420;--maroon2:#631c2c;--saffron:#f2a03d;--saffron-d:#d97f16;--cream:#fff6ea;--paper:#fffdf8;--ink:#2b1a14;--mut:#8a7264;--ok:#2e7d5b;--red:#c0392b;--line:#f0ddc8;--r:18px;--sh:0 18px 44px rgba(74,20,32,.16)}
@@ -205,7 +205,7 @@ try{
 <circle cx="256" cy="128" r="26"/>
 </g>
 <text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#f6d365">VIRELION</text>
-</svg></span></div><small style="margin-top:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- VIRELION-SPLASH-END -->
+</svg></span></div><small style="margin-top:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,900);s.addEventListener('click',h)})();</script><!-- VIRELION-SPLASH-END -->
 <header class="top">
   <div class="top-in">
     <div class="logo"><div class="mark">🍽️</div><div><b>DineBill</b><small>Product of Virelion Technologies</small></div></div>
@@ -353,28 +353,15 @@ try{
 
   <!-- ACCOUNT -->
   <section class="view" id="v-account">
-    <div class="sec-head"><div><h2>Account</h2><p>Your account for your profile and purchases — the  Email OTP / Google login; data syncs to your account.</p></div></div>
+    <div class="sec-head"><div><h2>Account</h2><p>Your account for your profile and purchases — your email code / Google login; data syncs to your account.</p></div></div>
     <div class="grid g2">
       <div class="card">
         <h3>Profile</h3>
-        <div id="authForm">
-          <label>Full name (for signup)</label><input id="auName" placeholder="Your name">
-          <label>Mobile</label><input id="auPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
-          <label>Email</label><input id="auEmail" type="email" placeholder="you@example.com">
-          <label>Password</label><input id="auPass" type="password" placeholder="Minimum 6 characters">
-          <div class="row mt">
-            <button class="btn" onclick="signup()">Create account</button>
-            <button class="btn maroon" onclick="login()">Login</button>
-                      </div>
-        </div>
-        <div id="authDone" style="display:none">
-          <p id="authWho" style="line-height:1.7"></p>
-          <button class="btn ghost mt" onclick="logout()">Logout</button>
-        </div>
+        <p>Your Virelion Technologies login protects this app. Use the menu (☰) to edit your profile or logout.</p>
       </div>
       <div class="card">
         <h3>Privacy note</h3>
-        <p>Tables, orders, bills and account — everything stays only in this browser's local storage. Nothing is sent to a server. Passwords are never saved as plain text (hash only). When you pay, order details are emailed for verification.</p>
+        <p>Your tables, orders and bills sync to your Virelion Technologies account and stay on this device for offline use. When you pay, order details are emailed only for payment verification.</p>
         <p class="mt"><a href="../" style="color:var(--maroon2);font-weight:800">← Virelion Technologies home</a></p>
       </div>
     </div>
@@ -467,7 +454,7 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Kitchen order and bill alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your restaurant easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan menu and table QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Take orders by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bills safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Kitchen order and bill alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Take orders by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bills safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div style="margin:0 0 10px;line-height:0"><span class="virelion-logo" data-virelion-logo="footer"><svg width="34" height="34" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:5px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs><linearGradient id="virelionGradfooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
 <rect width="512" height="512" rx="110" fill="#0b0e1a"/>
@@ -480,7 +467,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </svg></span></div>
     <b>DineBill</b> — tables, orders, kitchen &amp; GST billing — easy in English.<br>
     © 2026 Virelion Technologies. Product of Virelion Technologies.<br>
-    Sample labels: dishes marked SAMPLE are examples; your data stays on this device. Payment unlocks only on an exact amount + exact UTR match.
+    Only dishes you add appear here; your orders and bills sync to your account. Payment unlocks only on an exact amount + exact UTR match.
   </footer>
 </main>
 
@@ -541,8 +528,8 @@ const DEFAULT_MENU=[
 const PLANS=[
  {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Tables + orders + billing","Up to 6 tables"]},
  {id:"pilot",name:"Pilot",base:499,per:"/month",feats:["Up to 12 tables","Menu + order taking","GST billing + print","Day sales summary"]},
- {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Unlimited tables","Kitchen queue","QR menu","Staff roles ready"]},
- {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Multi-outlet ready","Inventory add-on ready","Priority support","Custom menu design"]}
+ {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Unlimited tables","Kitchen queue","QR menu","Staff-friendly billing"]},
+ {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Day sales reports","Menu + kitchen queue","Priority support","Custom menu design"]}
 ];
 DEFAULT_MENU.forEach(x=>x.sample=1);
 let menu=(store.get("menu",[])||[]).filter(x=>!x.sample&&!DEFAULT_MENU.some(d=>d.name===x.name));
@@ -602,7 +589,7 @@ function renderMenu(){
   const q=(($("menuSearch")||{}).value||"").toLowerCase();const list=menu.filter(d=>(selCat==="All"||d.cat===selCat)&&(!q||(d.name+" "+d.cat).toLowerCase().includes(q)));
   $("dishGrid").innerHTML=list.length?list.map(d=>{
     const idx=menu.indexOf(d);
-    return '<div class="card">'+(d.photo?'<img src="'+d.photo+'" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px;margin-bottom:.6rem">':'')+'<div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+(d.sample?' <span class="sample-tag">Sample</span>':'')+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button>"+(d.sample?"":' <button class="btn ghost sm mt" onclick="tcsDelDish('+idx+')">Delete</button>')+"</div>";
+    return '<div class="card">'+(d.photo?'<img src="'+d.photo+'" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px;margin-bottom:.6rem">':'')+'<div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+(d.sample?' <span class="sample-tag">Sample</span>':'')+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button>"+(d.sample?"":' <button class="btn ghost sm mt" onclick="tcsEditDish('+idx+')">Edit</button> <button class="btn ghost sm mt" onclick="tcsDelDish('+idx+')">Delete</button>')+"</div>";
   }).join(""):(menu.length?'<div class="empty"><span class="big">🔍</span>No dish matches your search / category.</div>':'<div class="empty">No dishes here yet.<br>Add your first dish below — name, price, photo optional.</div>');
 }
 function addToCart(idx){
@@ -916,7 +903,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-wizard--><script>
 (function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("dinebill_setup")||"{}")).restaurant}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
 var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
-window.tcsDelDish=function(idx){try{var gone=menu[idx];if(!gone||gone.sample)return;
+window.tcsEditDish=function(idx){try{var d=menu[idx];if(!d||d.sample)return;var pr=prompt("Price ₹ for "+d.name,d.price);if(pr===null)return;if(!( +pr>0)){alert("Enter a price above ₹0");return}d.price=+pr;store.set("menu",menu);renderMenu()}catch(e){}}; window.tcsDelDish=function(idx){try{var gone=menu[idx];if(!gone||gone.sample)return;
  var del=function(){menu.splice(idx,1);store.set("menu",menu);renderMenu();
   if(window.tcsUndo)tcsUndo("Dish deleted",function(){menu.splice(Math.min(idx,menu.length),0,gone);store.set("menu",menu);renderMenu()})};
  if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}catch(e){}};
@@ -975,7 +962,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 #tcs-quick-add:active{transform:scale(.96)}
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
- <div class="tcs-auth-card">
+ <div class="tcs-auth-card"><div style="text-align:center;margin-bottom:10px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px"><div style="font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#6b7280;margin-top:6px">PRODUCT OF VIRELION TECHNOLOGIES</div></div>
   <h1>DineBill</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
@@ -1031,7 +1018,7 @@ window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
-function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on&&b.id!=="tcs-google";});
  var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
  if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
@@ -1041,8 +1028,8 @@ function loadScript(src,ms){return new Promise(function(res){var done=false;
  sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
  document.head.appendChild(sc);});}
 function loadSdk(){if(client())return Promise.resolve(true);
- var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
- CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+ var ms=window.__tcsCdnTimeoutMs||2500;var chain=Promise.resolve(false);
+ CDNS.slice(0,1).forEach(function(src){chain=chain.then(function(ok){
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
@@ -1186,6 +1173,7 @@ function init(){
 }
 document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
+ if(!client()){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
  ensureAuth().then(function(){var c=client();
   if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
   c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
@@ -1199,10 +1187,10 @@ document.getElementById("tcs-send-otp").onclick=function(){
   var done=function(err){if(err)return say(err);
    document.getElementById("tcs-otp-row").hidden=false;
    say("Code sent to "+email+". Check inbox (and spam).",1);};
-  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true,emailRedirectTo:AUTH_REDIRECT}})
    .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
    .catch(function(){done("Could not send code. Check internet and try again.");});
-  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+  else restFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(AUTH_REDIRECT),{method:"POST",body:{email:email,create_user:true}})
    .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
    .catch(function(){done("Could not send code. Check internet and try again.");});});};
 document.getElementById("tcs-verify").onclick=function(){
@@ -1228,12 +1216,12 @@ function pwAuth(signup){
  if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
  say(signup?"Creating account…":"Logging in…",1);
  ensureAuth().then(function(){var c=client();
-  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw,options:{emailRedirectTo:AUTH_REDIRECT}}):c.auth.signInWithPassword({email:email,password:pw});
    p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
     if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
     else say("Account created. Confirm your email, then login.",1);})
    .catch(function(){say("Login failed. Check internet and try again.");});return;}
-  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  var path=signup?"/auth/v1/signup?redirect_to="+encodeURIComponent(AUTH_REDIRECT):"/auth/v1/token?grant_type=password";
   restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
    if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
    if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
@@ -1449,6 +1437,58 @@ open.onclick=function(){card.hidden=!card.hidden;};
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
 document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+<!--tcs-login-visible-->
+<script id="tcs-login-visible-js">
+(function(){
+var KEY="tcs_login_seen_"+location.pathname;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+function email(){
+ var em=document.getElementById("tcs-pm-email");
+ if(em&&em.textContent.trim())return em.textContent.trim();
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
+  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
+   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
+ return "";}
+function show(){
+ var gate=document.getElementById("tcs-auth-gate");
+ var name="this app";
+ if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
+ var ov=document.createElement("div");ov.id="tcs-login-visible";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
+ ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ var em=email();
+ ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
+ +'<div style="font-size:40px;line-height:1">🔐</div>'
+ +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
+ +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
+ +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
+ +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
+ ov.querySelector("h1").textContent=name;
+ if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
+ ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
+ document.body.appendChild(ov);
+ document.getElementById("tcs-lv-continue").onclick=function(){
+  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
+ document.getElementById("tcs-lv-switch").onclick=function(){
+  try{sessionStorage.removeItem(KEY);}catch(e){}
+  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
+  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
+  location.reload();};}
+var tries=0;
+function check(){
+ tries++;
+ var gate=document.getElementById("tcs-auth-gate");
+ var btn=document.getElementById("tcs-profile-btn");
+ if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
+ if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
+ if(tries<60)setTimeout(check,150);}
+setTimeout(check,350);
+})();
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HomeFix — Salem Home Services | Virelion Technologies</title>
 <meta name="description" content="HomeFix: plumber, electrician, AC service, cleaning, painter, carpenter booking in Salem with instant price estimate. Product of Virelion Technologies.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b2545;--blue:#0f4c9c;--sky:#e8f2fd;--org:#ff7a1a;--org2:#ffb347;--bg:#f6f9fd;--card:#fff;--mut:#5b718c;--line:#dce8f5;--green:#12805c;--r:18px}
@@ -178,7 +178,7 @@ try{
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="HomeFix logo"><h1>HomeFix</h1><p>Home Services, booked easy</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,1500);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="HomeFix logo"><h1>HomeFix</h1><p>Home Services, booked easy</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,900);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="wrench">🔧</span><span>Home<b>Fix</b><small>PRODUCT OF VIRELION TECHNOLOGIES</small></span></a>
 <nav><a href="#services">Services</a><a href="#estimate">Price estimate</a><a href="#book">Book</a><a href="#mybookings">My bookings</a><a href="#command">Command</a><a href="#pricing">Partner</a></nav>
@@ -272,8 +272,8 @@ try{
 <h2 class="sec-h">🤝 Pricing</h2>
 <p class="sec-p">Booking is always free for customers. Plans are for service partners — start with the ₹10 Trial. All plans use FamPay UPI checkout; access opens after verification.</p>
 <div class="price-grid">
-<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile 1 day</li><li>See booking leads</li><li>WhatsApp lead alert</li><li>Partner profile badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
-<div class="plan"><h3>Pilot</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Partner profile live</li><li>Salem booking leads</li><li>WhatsApp lead alerts</li><li>1 service category</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pilot — 1 month',199)">Choose Pilot</button></div>
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Partner profile 1 day</li><li>See booking leads</li><li>WhatsApp booking button</li><li>Partner profile badge</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Partner profile live</li><li>Salem booking leads</li><li>WhatsApp booking button</li><li>1 service category</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pilot — 1 month',199)">Choose Pilot</button></div>
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Pilot</li><li>3 service categories</li><li>Profile shown higher</li><li>Monthly earnings report</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Choose Popular →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Unlimited categories</li><li>Add team members</li><li>Priority leads + support</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Choose Pro</button></div>
 </div>
@@ -499,7 +499,7 @@ const AREAS=["Salem Town","Fairlands","Hasthampatti","Alagapuram","Suramangalam"
 let providers=(store.get("sm_providers",[])||[]).filter(p=>p&&p.name&&!/sample/i.test(p.name));
 let photoData="";
 function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600000){toast("Photo is large — your service will be added without it");return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
-function renderProviders(){$("provList").innerHTML=providers.length?providers.map(p=>`<div class="prov">${p.photo?`<img class="avatar" style="object-fit:cover" src="${p.photo}" alt="">`:`<span class="avatar" style="background:${p.color||"#0f4c9c"}">${esc(p.name)[0]||"P"}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><small>${esc(p.svc)}${p.price?" · from "+inr(p.price):""}</small></div><span class="pill blue">Your service</span><span class="pill blue">New</span><button class="btn btn-line" style="padding:7px 12px" onclick="tcsDelProvider('${esc(p.name).replace(/'/g,"\\'")}')">Delete</button></div>`).join(""):'<div class="empty">No partners yet.<br><b>＋ Add your service</b> below — it takes under 2 minutes.</div>'}
+function renderProviders(){$("provList").innerHTML=providers.length?providers.map(p=>`<div class="prov">${p.photo?`<img class="avatar" style="object-fit:cover" src="${p.photo}" alt="">`:`<span class="avatar" style="background:${p.color||"#0f4c9c"}">${esc(p.name)[0]||"P"}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><small>${esc(p.svc)}${p.price?" · from "+inr(p.price):""}</small></div><span class="pill blue">Your service</span><span class="pill blue">New</span><button class="btn btn-line" style="padding:7px 12px" onclick="tcsEditProvider('${esc(p.name).replace(/'/g,"\\'")}')">Edit</button><button class="btn btn-line" style="padding:7px 12px" onclick="tcsDelProvider('${esc(p.name).replace(/'/g,"\\'")}')">Delete</button></div>`).join(""):'<div class="empty">No partners yet.<br><b>＋ Add your service</b> below — it takes under 2 minutes.</div>'}
 let bookings=store.get("sm_bookings",[]);
 function svcOptions(sel){sel.innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.ic} ${s.name}</option>`).join("")}
 ["heroSvc","estSvc","bkSvc","pSvc"].forEach(id=>svcOptions($(id)));
@@ -725,7 +725,7 @@ async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder
 document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
 <script>
-window.tcsDelProvider=function(name){try{var idx=providers.findIndex(function(p){return p.name===name});if(idx<0)return;var gone=providers[idx];
+window.tcsEditProvider=function(name){try{var p=providers.find(function(x){return x.name===name});if(!p)return;var pr=prompt("Starting price ₹ for "+p.name,p.price||"");if(pr===null)return;if(!( +pr>0)){alert("Enter a price above ₹0");return}p.price=+pr;store.set("sm_providers",providers);renderProviders()}catch(e){}}; window.tcsDelProvider=function(name){try{var idx=providers.findIndex(function(p){return p.name===name});if(idx<0)return;var gone=providers[idx];
  var del=function(){providers.splice(idx,1);store.set("sm_providers",providers);renderProviders();
   if(window.tcsUndo)tcsUndo("Service deleted",function(){providers.splice(Math.min(idx,providers.length),0,gone);store.set("sm_providers",providers);renderProviders()})};
  if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
@@ -777,7 +777,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 #tcs-quick-add:active{transform:scale(.96)}
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
- <div class="tcs-auth-card">
+ <div class="tcs-auth-card"><div style="text-align:center;margin-bottom:10px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px"><div style="font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#6b7280;margin-top:6px">PRODUCT OF VIRELION TECHNOLOGIES</div></div>
   <h1>HomeFix</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
@@ -833,7 +833,7 @@ window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
-function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on;});
+function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on&&b.id!=="tcs-google";});
  var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Email me a login code";
  if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
@@ -843,8 +843,8 @@ function loadScript(src,ms){return new Promise(function(res){var done=false;
  sc.onerror=function(){if(!done){done=true;clearTimeout(t);res(false);}};
  document.head.appendChild(sc);});}
 function loadSdk(){if(client())return Promise.resolve(true);
- var ms=window.__tcsCdnTimeoutMs||4000;var chain=Promise.resolve(false);
- CDNS.concat(CDNS).forEach(function(src){chain=chain.then(function(ok){
+ var ms=window.__tcsCdnTimeoutMs||2500;var chain=Promise.resolve(false);
+ CDNS.slice(0,1).forEach(function(src){chain=chain.then(function(ok){
   return ok?true:loadScript(src,ms);});});
  return chain.then(function(ok){return ok&&!!client();});}
 function ensureAuth(){if(client()||restMode)return Promise.resolve(true);
@@ -988,6 +988,7 @@ function init(){
 }
 document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
+ if(!client()){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
  ensureAuth().then(function(){var c=client();
   if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
   c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
@@ -1001,10 +1002,10 @@ document.getElementById("tcs-send-otp").onclick=function(){
   var done=function(err){if(err)return say(err);
    document.getElementById("tcs-otp-row").hidden=false;
    say("Code sent to "+email+". Check inbox (and spam).",1);};
-  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})
+  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true,emailRedirectTo:AUTH_REDIRECT}})
    .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
    .catch(function(){done("Could not send code. Check internet and try again.");});
-  else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
+  else restFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(AUTH_REDIRECT),{method:"POST",body:{email:email,create_user:true}})
    .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
    .catch(function(){done("Could not send code. Check internet and try again.");});});};
 document.getElementById("tcs-verify").onclick=function(){
@@ -1030,12 +1031,12 @@ function pwAuth(signup){
  if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
  say(signup?"Creating account…":"Logging in…",1);
  ensureAuth().then(function(){var c=client();
-  if(c){var p=signup?c.auth.signUp({email:email,password:pw}):c.auth.signInWithPassword({email:email,password:pw});
+  if(c){var p=signup?c.auth.signUp({email:email,password:pw,options:{emailRedirectTo:AUTH_REDIRECT}}):c.auth.signInWithPassword({email:email,password:pw});
    p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
     if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
     else say("Account created. Confirm your email, then login.",1);})
    .catch(function(){say("Login failed. Check internet and try again.");});return;}
-  var path=signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+  var path=signup?"/auth/v1/signup?redirect_to="+encodeURIComponent(AUTH_REDIRECT):"/auth/v1/token?grant_type=password";
   restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
    if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
    if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
@@ -1283,8 +1284,8 @@ function check(){
  var btn=document.getElementById("tcs-profile-btn");
  if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
  if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,500);}
-setTimeout(check,1800);
+ if(tries<60)setTimeout(check,150);}
+setTimeout(check,350);
 })();
 </script>
 <!--/tcs-login-visible-->
