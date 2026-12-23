@@ -218,7 +218,7 @@ try{
 <span class="badge">UPI Soundbox · 48 Languages</span>
 <h1>Every payment, <span>announced out loud.</span></h1>
 <p>Enter your shop UPI ID once. Show the QR, customer pays, and PayVoice shouts the amount in your language — English by default, changeable anytime. No costly soundbox device needed. Free trial — login once and start now.</p>
-<p style="margin-top:16px"><a class="btn btn-green" href="#soundbox" style="display:inline-block;text-decoration:none">▶ Start free — set up my shop</a> <button class="btn btn-ghost" onclick="testSound()">🔊 Hear a test announcement</button></p>
+<p style="margin-top:16px"><a class="btn btn-green" href="#soundbox" style="display:inline-block;text-decoration:none">▶ Start free — add my shop</a> <button class="btn btn-ghost" onclick="testSound()">🔊 Hear a test announcement</button></p>
 </div>
 
 <div class="wrap grid" id="soundbox">
@@ -227,15 +227,15 @@ try{
 <div class="grille"></div>
 <div class="ring" id="ring"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#7dffb0"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#7dffb0" stroke-width="2" stroke-linecap="round"/></svg></div>
 <div class="amount-display"><small>₹</small><span id="dispAmt">0</span></div>
-<div class="shop-line" id="dispShop">Set up your shop</div>
+<div class="shop-line" id="dispShop">Add your shop</div>
 <div class="upi-line" id="dispUpi">Add your UPI ID</div>
 <div><span class="status" id="status">Ready</span></div>
 </div>
-<div class="note" style="margin-top:18px"><b>Automatic sound:</b> install the PayVoice Android app and allow <b>notification access</b> once — when Google Pay / PhonePe / Paytm / FamPay / your bank app shows the payment-received notification on the same phone, PayVoice announces the amount aloud automatically. Notification text is processed on-device only. On this web page, PayVoice announces the moment you tap <b>“Payment Received”</b>. PayVoice never fake-detects a payment.</div>
+<div class="note" style="margin-top:18px"><b>Automatic sound:</b> open the PayVoice Android app and allow <b>notification access</b> once — when Google Pay / PhonePe / Paytm / FamPay / your bank app shows the payment-received notification on the same phone, PayVoice announces the amount aloud automatically. Notification text is processed on-device only. On this web page, PayVoice announces the moment you tap <b>“Payment Received”</b>. PayVoice never fake-detects a payment.</div>
 </div>
 
 <div class="card">
-<h2>1 · Shop setup</h2>
+<h2>1 · Your shop</h2>
 <p class="sub">Just your UPI ID is enough. synced to your account only.</p>
 <div class="row">
 <div><label>Shop name</label><input id="shopName" placeholder="e.g. Rishi Stores" autocomplete="organization"></div>
@@ -301,7 +301,7 @@ try{
 <div class="sec-head"><h2>Static QR poster</h2><p>Print and stick it at your counter. Customer scans and enters the amount themselves.</p></div>
 <div class="poster" id="posterCard">
 <div class="pbrand">PAYVOICE · SCAN &amp; PAY</div>
-<h3 id="posterShop">Set up your shop</h3>
+<h3 id="posterShop">Add your shop</h3>
 <img id="posterQr" alt="Static UPI QR poster">
 <div class="scan">Scan &amp; Pay</div>
 <div class="pupi" id="posterUpi">Add your UPI ID</div>
@@ -312,7 +312,7 @@ try{
 <button class="btn btn-ghost" onclick="sharePoster()">📤 Share poster details</button>
 <a class="btn btn-ghost" id="posterDownload" href="#" target="_blank" rel="noopener">Download QR image</a>
 </div>
-<p class="sub hidden" id="posterEmpty" style="text-align:center;margin-top:12px">No shop set up yet — add your shop name and UPI ID in Step 1 above and your poster QR will appear here.</p>
+<p class="sub hidden" id="posterEmpty" style="text-align:center;margin-top:12px">No shop added yet — add your shop name and UPI ID in Step 1 above and your poster QR will appear here.</p>
 </div></section>
 
 <section id="history"><div class="wrap">
@@ -428,7 +428,7 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <!--/tcs-wave2-->
-<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment received alerts on this device.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Shop location on your QR poster.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan customer QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice amount entry at the counter.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep payment history safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div><div class="tcs-perm-card"><b>☀️ Keep screen on</b><p>Counter screen stays on all day.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="wake">Enable</button><span class="tcs-perm-status" data-tcs-status="wake"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">Automatic payment sound: install the PayVoice Android app and allow <b>Notification Access</b> there — payment notifications then announce automatically. Web permissions above are for this browser version.</p><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment received alerts on this device.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Shop location on your QR poster.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan customer QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice amount entry at the counter.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep payment history safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div><div class="tcs-perm-card"><b>☀️ Keep screen on</b><p>Counter screen stays on all day.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="wake">Enable</button><span class="tcs-perm-status" data-tcs-status="wake"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">Automatic payment sound: open the PayVoice Android app and allow <b>Notification Access</b> there — payment notifications then announce automatically. Web permissions above are for this browser version.</p><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><div style="margin:0 0 10px;line-height:0"><span class="virelion-logo" data-virelion-logo="footer"><svg width="34" height="34" role="img" aria-label="Virelion Technologies logo" style="display:inline-block;vertical-align:middle;border-radius:5px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs><linearGradient id="virelionGradfooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
 <rect width="512" height="512" rx="110" fill="#0b0e1a"/>
@@ -537,9 +537,9 @@ function saveShop(){
 }
 function renderShop(){
   $('shopName').value=shop.name;$('upiId').value=shop.upi;
-  $('dispShop').textContent=shop.name||'Set up your shop';
+  $('dispShop').textContent=shop.name||'Add your shop';
   $('dispUpi').textContent=shop.upi||'Add your UPI ID below';
-  $('posterShop').textContent=shop.name||'Set up your shop';
+  $('posterShop').textContent=shop.name||'Add your shop';
   $('posterUpi').textContent=shop.upi||'Add your UPI ID';
   const hasShop=!!(shop.upi&&validUpi(shop.upi));
   if(hasShop){const u=qrUrl(upiString(0),360);$('posterQr').src=u;$('posterDownload').href=u}
@@ -619,7 +619,7 @@ function shareReceipt(i){
   if(window.tcsShare)tcsShare('PayVoice payment receipt',receiptText(history[i]));
 }
 function sharePoster(){
-  if(!shop.upi||!validUpi(shop.upi)){setStatus('Set up your shop name + UPI ID first, then share your poster','warn');$('shopName').focus();return}
+  if(!shop.upi||!validUpi(shop.upi)){setStatus('Add your shop name + UPI ID first, then share your poster','warn');$('shopName').focus();return}
   const text='Scan & Pay at '+(shop.name||'our shop')+'\nUPI ID: '+shop.upi+'\nPay with any UPI app — GPay, PhonePe, Paytm or BHIM.\nPoster by PayVoice · Product of Virelion Technologies';
   if(window.tcsShare)tcsShare('PayVoice QR poster',text);
 }
@@ -924,7 +924,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

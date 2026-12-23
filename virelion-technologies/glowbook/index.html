@@ -252,7 +252,7 @@ try{
             <button class="btn ghost sm" onclick="go('billing')">🧾 Billing</button>
             <button class="btn ghost sm" onclick="go('plans')">💎 Membership &amp; Plans</button>
           </div>
-          <div class="note mt">💡 <b>Start:</b> add your services (name, price, photo optional) — setup takes under 2 minutes and syncs to your account.</div>
+          <div class="note mt">💡 <b>Start:</b> add your services (name, price, photo optional) — ready in under 2 minutes and syncs to your account.</div>
         </div>
       </div>
     </section>
@@ -801,78 +801,15 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
-<!--tcs-wave2-wizard-->
-<style id="tcs-wiz-css">
-#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
-#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
-.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
-.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
-.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
-.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
-.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
-#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
-#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
-.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
-@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
-</style>
-<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
- <div class="tcs-wiz-card">
-  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
-  <div id="wz-s1"><h2>👋 Welcome to GlowBook</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-salon">Salon name</label><input id="wz-salon" placeholder="e.g. Priya Beauty Salon" autocomplete="organization"></div>
-  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-svc">Your first service *</label><input id="wz-svc" placeholder="e.g. Signature Haircut"><label for="wz-price">Price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 399"><label for="wz-dur">Duration (minutes)</label><input id="wz-dur" type="number" min="5" step="5" value="60"></div>
-  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
-  <p id="tcs-wiz-err" role="alert"></p>
-  <div class="tcs-wiz-row">
-   <button type="button" class="alt" id="wz-skip">Skip setup</button>
-   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
-   <button type="button" id="wz-next">Next →</button>
-  </div>
- </div>
-</div>
-<script id="tcs-wiz-js">
-(function(){
-var FLAG="glowbook_wizard_done",step=1,summary=[];
-function $(id){return document.getElementById(id)}
-function val(id){var e=$(id);return e?e.value.trim():""}
-function err(m){$("tcs-wiz-err").textContent=m||""}
-window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
-window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Virelion Technologies</p><scr"+"ipt>window.print()<\/scr"+"ipt><\/body><\/html>");w.document.close()};
-function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
- $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
- $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
- var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
-function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");try{go("services")}catch(e){}}
-function saveStep1(){ var n=val("wz-salon");if(!n){err("Please enter your salon name, or tap Skip setup.");return false}
-   localStorage.setItem("glowbook_setup",JSON.stringify({salon:n}));summary.push(n);return true; }
-function saveStep2(){ var name=val("wz-svc"),price=parseFloat(val("wz-price")),dur=parseInt(val("wz-dur"),10)||60;
-   if(!name||!(price>0)){err("Please enter a service name and a price above ₹0.");return false}
-   try{services.unshift({name:name,cat:"General",price:price,dur:dur,desc:"Your salon service"});
-       store.set("services",services);renderServices();updateBkSummary()}catch(e){err("Could not save — please add it from the Services tab.");return false}
-   summary.push(name+" · ₹"+price+" · "+dur+" mins");return true; }
-document.addEventListener("DOMContentLoaded",function(){
- try{if(localStorage.getItem(FLAG))return}catch(e){return}
- $("tcs-wiz").classList.add("on");show(1);
- $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
- $("wz-back").onclick=function(){show(step-1)};
- $("wz-next").onclick=function(){
-   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
-   else if(step===2){var r2=saveStep2();if(r2===false)return;
-     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
-   else finish();
- };
-});
-})();
-</script>
-<!--/tcs-wave2-wizard--><script>
+<script>
 (function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("glowbook_setup")||"{}")).salon}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
 var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
 window.tcsEditService=function(name){try{var x=services.find(function(v){return v.name===name&&!v.sample});if(!x)return;var pr=prompt("Price ₹ for "+x.name,x.price);if(pr===null)return;if(!( +pr>0)){alert("Enter a price above ₹0");return}var du=prompt("Duration (mins)",x.dur);if(du===null)return;if(!( +du>0)){alert("Enter duration above 0");return}x.price=+pr;x.dur=+du;store.set("services",services);renderServices();if(window.updateBkSummary)updateBkSummary()}catch(e){}}; window.tcsDelService=function(name){try{var idx=services.findIndex(function(x){return x.name===name&&!x.sample});if(idx<0)return;var gone=services[idx];
  var del=function(){services.splice(idx,1);store.set("services",services);renderServices();updateBkSummary();
   if(window.tcsUndo)tcsUndo("Service deleted",function(){services.splice(Math.min(idx,services.length),0,gone);store.set("services",services);renderServices();updateBkSummary()})};
  if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
-window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var setup={};try{setup=JSON.parse(localStorage.getItem("glowbook_setup")||"{}")}catch(e){}
- var txt=(setup.salon?setup.salon+" — ":"")+"GlowBook bill "+b.id+" for "+b.name+": "+b.items.map(function(x){return x.name+" ₹"+x.price}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
+window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var cfg={};try{cfg=JSON.parse(localStorage.getItem("glowbook_setup")||"{}")}catch(e){}
+ var txt=(cfg.salon?cfg.salon+" — ":"")+"GlowBook bill "+b.id+" for "+b.name+": "+b.items.map(function(x){return x.name+" ₹"+x.price}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
  if(window.tcsShare)tcsShare("GlowBook Bill "+b.id,txt)}catch(e){}};
 window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
  var del=function(){bills.splice(i,1);store.set("bills",bills);renderBills();renderStats();
@@ -1026,7 +963,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

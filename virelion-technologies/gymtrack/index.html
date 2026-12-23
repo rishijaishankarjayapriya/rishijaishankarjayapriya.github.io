@@ -148,7 +148,7 @@ try{
 </div></div></div>
 
 <section id="app"><div class="wrap">
-<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Add your own members (name, fee, photo optional) — setup under 2 minutes, synced to your account.</p>
+<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Add your own members (name, fee, photo optional) — ready in under 2 minutes, synced to your account.</p>
 <p class="row"></p>
 <div class="tabs" id="tabs">
 <button class="tab on" data-p="members">👥 Members</button><button class="tab" data-p="checkin">✅ Check-in</button>
@@ -492,7 +492,7 @@ const PLANS=[
 {name:'Trial',base:10,per:'1 day',feats:['Full app access 1 day','Members + check-in + expiry','Workout + BMI/diet tools','WhatsApp reminders']},
 {name:'Pilot',base:499,per:'month',feats:['Up to 100 members','Expiry + fee due alerts','Daily check-in','Workout plan generator']},
 {name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 members','Everything in Pilot','BMI + diet calculator','Priority support (WhatsApp)','Renewal reminder templates']},
-{name:'Pro',base:1499,per:'month',feats:['Unlimited members','Multi-branch ready','Everything in Popular','Setup help from Virelion Technologies team']}];
+{name:'Pro',base:1499,per:'month',feats:['Unlimited members','Multi-branch ready','Everything in Popular','Priority help from Virelion Technologies team']}];
 $('plans').innerHTML=PLANS.map((p,i)=>`<div class="plan ${p.pop?'pop':''}">
 ${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
 <div class="price">₹${p.base}<small>/${p.per}</small></div>
@@ -604,43 +604,10 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 #w2print{display:none}
 @media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
 </style>
-<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
-<div class="w2steps" id="w2stepLabel">Step 1 of 3 · Quick setup</div>
-<h2>🏋️ Welcome to GymTrack</h2><p>Set up in under a minute. Every step is skippable, and your data syncs to your account.</p>
-<div id="w2s1"><label>Your gym name</label><input id="w2name" placeholder="e.g. Iron Paradise Gym"></div>
-<div id="w2s2" style="display:none"><label>First member name</label><input id="w2item" placeholder="e.g. Karthik S"><label>Monthly fee ₹</label><input id="w2price" type="number" min="0" placeholder="Monthly fee"><label>Member phone (optional, for WhatsApp reminders)</label><input id="w2phone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"><p>Your members sync to your account.</p></div>
-<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
-<p class="w2err" id="w2err"></p>
-<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
-<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
-<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
-<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
 <div id="w2print"></div>
 <script id="tcs-wave2d-js">
-var w2step=1;
-function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
-document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · Quick setup';
-document.getElementById('w2back').style.display=w2step>1?'':'none';
-document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
-document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
-document.getElementById('w2err').textContent='';}
-function w2Finish(skipped){try{localStorage.setItem('gymtrack_setup_done','1')}catch(e){}
-var c=document.getElementById('w2setup');if(c)c.style.display='none';
-if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
 function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Virelion Technologies. Product of Virelion Technologies.';window.print();}
 
-function w2Go(dir,skip){var err=document.getElementById('w2err');
- if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
- if(w2step===3){w2Finish(false);return}
- if(w2step===1){var name=document.getElementById('w2name').value.trim();
-  if(!skip&&!name){err.textContent='Please enter your gym name, or skip this step.';return}
-  if(name)save('profile',{gymName:name});}
- if(w2step===2){var mn=document.getElementById('w2item').value.trim(),fee=+document.getElementById('w2price').value||0,ph=document.getElementById('w2phone').value.trim();
-  if(!skip&&!mn){err.textContent='Please enter the member name, or skip this step.';return}
-  if(mn){members=members.filter(function(m){return !m.sample&&!m.demo});
-   members.push({id:Date.now(),name:mn,phone:ph,fee:fee,paid:fee,expiry:addMonths(today(),1)});save('members',members);renderMembers();}
-  var prof=load('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.gymName?prof.gymName+' is':'Your gym is')+' ready'+(mn?' — '+mn+' added as your first member.':' — add your first member whenever you are ready.');}
- w2step=Math.min(3,w2step+1);w2Show();}
 function w2FeeText(){if(!members.length)return 'No members yet.';
  var lines=members.map(function(m){var due=Math.max(0,m.fee-m.paid);return m.name+' — expiry '+m.expiry+', fee '+inr(m.fee)+', paid '+inr(m.paid)+', due '+inr(due)});
  lines.push('Total due: '+inr(members.reduce(function(a,m){return a+Math.max(0,m.fee-m.paid)},0)));return lines.join('\n');}
@@ -651,13 +618,7 @@ function w2ShareMember(id){var m=members.find(function(x){return x.id==id});if(!
  var text=(prof.gymName||'GymTrack')+' receipt\nMember: '+m.name+'\nFee: '+inr(m.fee)+'\nPaid: '+inr(m.paid)+'\nDue: '+inr(due)+'\nExpiry: '+m.expiry+'\nThank you!';
  if(window.tcsShare)tcsShare('Membership receipt',text);}
 
-document.addEventListener('DOMContentLoaded',function(){
-var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
-if(hero&&card)hero.after(card);
-var done=false;try{done=!!localStorage.getItem('gymtrack_setup_done')}catch(e){}
-if(card&&!done){card.style.display='block';w2Show();}
-if(window.w2Init)w2Init();
-});
+document.addEventListener('DOMContentLoaded',function(){if(window.w2Init)w2Init();});
 </script><!--/tcs-wave2d-->
 
 
@@ -800,7 +761,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

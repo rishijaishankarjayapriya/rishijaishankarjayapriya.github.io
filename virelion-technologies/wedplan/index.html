@@ -564,47 +564,10 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 #w2print{display:none}
 @media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
 </style>
-<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
-<div class="w2steps" id="w2stepLabel">Step 1 of 3 · Quick setup</div>
-<h2>💍 Welcome to WedPlan</h2><p>Set up in under a minute. Every step is skippable, and your data syncs to your account.</p>
-<div id="w2s1"><label>Event name (e.g. Priya & Arun Wedding)</label><input id="w2name" placeholder="e.g. Priya & Arun Wedding"></div>
-<div id="w2s2" style="display:none"><label>Wedding date (optional)</label><input id="w2date" type="date"><label>First vendor name</label><input id="w2item" placeholder="e.g. Sri Balaji Catering"><label>Vendor price / advance paid ₹</label><input id="w2price" type="number" min="0" placeholder="10000"><label>Vendor phone (optional)</label><input id="w2phone" inputmode="tel" placeholder="9876543210" maxlength="10"><p>Your vendors sync to your account.</p></div>
-<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
-<p class="w2err" id="w2err"></p>
-<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
-<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
-<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
-<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
 <div id="w2print"></div>
 <script id="tcs-wave2d-js">
-var w2step=1;
-function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
-document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · Quick setup';
-document.getElementById('w2back').style.display=w2step>1?'':'none';
-document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
-document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
-document.getElementById('w2err').textContent='';}
-function w2Finish(skipped){try{localStorage.setItem('wedplan_setup_done','1')}catch(e){}
-var c=document.getElementById('w2setup');if(c)c.style.display='none';
-if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
 function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Virelion Technologies. Product of Virelion Technologies.';window.print();}
 
-function w2Go(dir,skip){var err=document.getElementById('w2err');
- if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
- if(w2step===3){w2Finish(false);return}
- if(w2step===1){var name=document.getElementById('w2name').value.trim();
-  if(!skip&&!name){err.textContent='Please enter the event name, or skip this step.';return}
-  if(name)store.set('profile',{eventName:name});}
- if(w2step===2){var vn=document.getElementById('w2item').value.trim(),adv=parseFloat(document.getElementById('w2price').value)||0,ph=document.getElementById('w2phone').value.trim();
-  if(!skip&&!vn){err.textContent='Please enter the vendor name, or skip this step.';return}
-  if(ph&&!/^[6-9]\d{9}$/.test(ph)){err.textContent='Please enter a correct 10-digit vendor mobile, or leave it blank.';return}
-  var date=document.getElementById('w2date').value;
-  if(date){store.set('wdate',date);var wd=document.getElementById('wDate');if(wd)wd.value=date;
-   var idd=document.getElementById('iDate');if(idd)idd.value=date;renderInvite();tick();}
-  if(vn){var v=store.get('vendors',[]).filter(function(x){return !/\(sample\)|\(demo\)/.test(x.name)});
-   v.unshift({name:vn,cat:'Other',phone:ph,adv:adv,status:'todo',done:false});store.set('vendors',v);renderVendors();}
-  var prof=store.get('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.eventName?prof.eventName+' is':'Your wedding plan is')+' ready'+(vn?' — '+vn+' added as your first vendor.':' — add your first vendor whenever you are ready.');}
- w2step=Math.min(3,w2step+1);w2Show();}
 function w2InviteText(){var bride=document.getElementById('iBride').value.trim()||'Priya',groom=document.getElementById('iGroom').value.trim()||'Arun';
  var d=document.getElementById('iDate').value?new Date(document.getElementById('iDate').value+'T06:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
  return 'With the blessings of our families, we joyfully invite you to the wedding of '+bride+' & '+groom+(d?'\n📅 '+d:'')+(document.getElementById('iTime').value.trim()?' · '+document.getElementById('iTime').value.trim():'')+'\n📍 '+(document.getElementById('iVenue').value.trim()||'Sri Mahal, Salem')+'\n'+(document.getElementById('iFam').value.trim()||'With blessings of both families');}
@@ -620,13 +583,7 @@ function w2ReportText(){var b=store.get('budget',[]),v=store.get('vendors',[]),g
 function w2PrintReport(){w2Print('WedPlan — Budget, Vendor & Guest Report',w2ReportText());}
 function w2ShareReport(){if(window.tcsShare)tcsShare('WedPlan report',w2ReportText());}
 
-document.addEventListener('DOMContentLoaded',function(){
-var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
-if(hero&&card)hero.after(card);
-var done=false;try{done=!!localStorage.getItem('wedplan_setup_done')}catch(e){}
-if(card&&!done){card.style.display='block';w2Show();}
-if(window.w2Init)w2Init();
-});
+document.addEventListener('DOMContentLoaded',function(){if(window.w2Init)w2Init();});
 </script><!--/tcs-wave2d-->
 
 
@@ -769,7 +726,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

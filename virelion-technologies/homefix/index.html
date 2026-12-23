@@ -490,8 +490,8 @@ function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SERVICES=[
 {id:"plumber",name:"Plumber",ic:"🚿",bg:"#e3f0ff",desc:"Tap leaks, pipe blocks, motors, bathroom fittings and more.",from:299,jobs:[["Tap / leak repair",299],["Pipe block clear",449],["Motor service",699],["Bathroom fitting (full)",2499]]},
-{id:"electrician",name:"Electrician",ic:"⚡",bg:"#fff3d6",desc:"Switches, fans, lights, MCB and wiring problems.",from:249,jobs:[["Switch / socket repair",249],["Fan install / repair",399],["Light fitting",349],["MCB / fuse work",499],["Full wiring (per room)",2999]]},
-{id:"ac",name:"AC Service",ic:"❄️",bg:"#e0f7fa",desc:"AC cleaning, gas refill and cooling problems.",from:499,jobs:[["AC general service",499],["Deep jet cleaning",899],["Gas refill",2499],["AC install",1499]]},
+{id:"electrician",name:"Electrician",ic:"⚡",bg:"#fff3d6",desc:"Switches, fans, lights, MCB and wiring problems.",from:249,jobs:[["Switch / socket repair",249],["Fan fitting / repair",399],["Light fitting",349],["MCB / fuse work",499],["Full wiring (per room)",2999]]},
+{id:"ac",name:"AC Service",ic:"❄️",bg:"#e0f7fa",desc:"AC cleaning, gas refill and cooling problems.",from:499,jobs:[["AC general service",499],["Deep jet cleaning",899],["Gas refill",2499],["AC fitting",1499]]},
 {id:"cleaning",name:"Home Cleaning",ic:"🧹",bg:"#e6f6ec",desc:"Home deep cleaning, kitchen, bathroom and sofa.",from:999,jobs:[["1BHK deep clean",1499],["2BHK deep clean",2199],["Kitchen deep clean",999],["Bathroom deep clean",699],["Sofa cleaning",899]]},
 {id:"painter",name:"Painter",ic:"🎨",bg:"#ffe9f3",desc:"Painting from one room to the full home.",from:1499,jobs:[["One room painting",3499],["Touch-up work",1499],["Full home (2BHK)",14999],["Waterproofing",4999]]},
 {id:"carpenter",name:"Carpenter",ic:"🪚",bg:"#f3e8dc",desc:"Door, cupboard and bed repair & new work.",from:399,jobs:[["Door repair",499],["Lock / handle change",399],["Cupboard repair",899],["New furniture (estimate)",4999]]}
@@ -640,74 +640,7 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
-<!--tcs-wave2-wizard-->
-<style id="tcs-wiz-css">
-#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
-#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
-.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
-.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
-.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
-.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
-.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
-#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
-#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
-.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
-@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
-</style>
-<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
- <div class="tcs-wiz-card">
-  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
-  <div id="wz-s1"><h2>👋 Welcome to HomeFix</h2><p>quick setup — 3 small steps. Your data syncs to your account.</p><label for="wz-area">Your area</label><select id="wz-area"><option>Salem Town</option><option>Fairlands</option><option>Hasthampatti</option><option>Alagapuram</option><option>Suramangalam</option><option>Kondalampatty</option><option>Omalur</option><option>Attur side</option><option>Other area (Salem district)</option></select><label for="wz-svc">Your service</label><select id="wz-svc"><option value="plumber">Plumber</option><option value="electrician">Electrician</option><option value="ac">AC Service</option><option value="cleaning">Home Cleaning</option><option value="painter">Painter</option><option value="carpenter">Carpenter</option></select></div>
-  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-name">Your name / shop name *</label><input id="wz-name" placeholder="e.g. Kumar Plumbing Works"><label for="wz-price">Starting price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 299"></div>
-  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved and synced to your account.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
-  <p id="tcs-wiz-err" role="alert"></p>
-  <div class="tcs-wiz-row">
-   <button type="button" class="alt" id="wz-skip">Skip setup</button>
-   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
-   <button type="button" id="wz-next">Next →</button>
-  </div>
- </div>
-</div>
-<script id="tcs-wiz-js">
-(function(){
-var FLAG="sm_wizard_done",step=1,summary=[];
-function $(id){return document.getElementById(id)}
-function val(id){var e=$(id);return e?e.value.trim():""}
-function err(m){$("tcs-wiz-err").textContent=m||""}
-window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
-window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Virelion Technologies</p><scr"+"ipt>window.print()<\/scr"+"ipt><\/body><\/html>");w.document.close()};
-function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
- $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
- $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
- var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
-function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var el=document.getElementById("estimate");if(el)el.scrollIntoView({behavior:"smooth"});}
-function saveStep1(){ var area=val("wz-area"),svc=val("wz-svc");if(!area||!svc){err("Please choose your area and service.");return false}
-   localStorage.setItem("sm_setup",JSON.stringify({area:area,service:svc}));summary.push(area);
-   try{var ba=document.getElementById("bkArea");if(ba)ba.value=area;pickService(svc,false)}catch(e){}
-   return true; }
-function saveStep2(){ var name=val("wz-name"),price=parseFloat(val("wz-price"));
-   if(!name||!(price>0)){err("Please enter your name / shop name and a starting price above ₹0.");return false}
-   var setup={};try{setup=JSON.parse(localStorage.getItem("sm_setup")||"{}")}catch(e){}
-   var svcName=setup.service||"Service";try{var f=SERVICES.find(function(x){return x.id===setup.service});if(f)svcName=f.name}catch(e){}
-   try{providers.unshift({name:name,svc:svcName+" · "+(setup.area||"Salem"),price:price,color:"#0f4c9c"});
-       store.set("sm_providers",providers);renderProviders()}catch(e){err("Could not save — please add it from the Service partners form.");return false}
-   summary.push(name+" · "+svcName+" · from ₹"+price);return true; }
-document.addEventListener("DOMContentLoaded",function(){
- try{if(localStorage.getItem(FLAG))return}catch(e){return}
- $("tcs-wiz").classList.add("on");show(1);
- $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
- $("wz-back").onclick=function(){show(step-1)};
- $("wz-next").onclick=function(){
-   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
-   else if(step===2){var r2=saveStep2();if(r2===false)return;
-     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved and synced to your account.";show(3)}
-   else finish();
- };
-});
-})();
-</script>
-<!--/tcs-wave2-wizard-->
+
 <div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
 <button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
 <div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
@@ -882,7 +815,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

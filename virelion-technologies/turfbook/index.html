@@ -329,19 +329,7 @@ try{
 </div></section>
 
 <section id="owner"><div class="wrap">
- <div class="sec-head"><h2>Turf owners, <em>join here</em></h2><p>List your turf, fill empty slots and collect advance online. Setup takes under 2 minutes — name, area and price is enough, photo optional.</p></div>
- <div class="panel" id="setupWizard" style="margin-bottom:16px" aria-label="Turf setup wizard">
-  <h3>🚀 Quick setup <span style="color:var(--mut);font-size:13px" id="wizStepLabel">Step 1 of 3</span></h3>
-  <div id="wizStep1" style="margin-top:12px"><label>Step 1 · Your turf name</label><input id="wizName" placeholder="e.g. Green Arena Turf"></div>
-  <div id="wizStep2" style="margin-top:12px;display:none"><label>Step 2 · First slot price (₹ per hour)</label><input id="wizPrice" type="number" value="800" min="100"></div>
-  <div id="wizStep3" style="margin-top:12px;display:none"><div class="summary" id="wizSummary"></div><p style="color:var(--mut);font-size:13px;margin-top:10px">Almost done — add your area and owner mobile in the form below to publish your listing.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-   <button class="btn btn-ghost btn-sm" id="wizBack" onclick="wizGo(-1)" style="display:none">← Back</button>
-   <button class="btn btn-lime btn-sm" id="wizNext" onclick="wizGo(1)">Next →</button>
-   <button class="btn btn-ghost btn-sm" onclick="wizSkip()">Skip setup</button>
-  </div>
- </div>
- <p id="wizReopen" style="display:none;margin-bottom:16px"><button class="btn btn-ghost btn-sm" onclick="wizShow()">🚀 Run quick setup wizard</button></p>
+ <div class="sec-head"><h2>Turf owners, <em>join here</em></h2><p>List your turf, fill empty slots and collect advance online. Ready in under 2 minutes — name, area and price is enough, photo optional.</p></div>
  <div class="two">
   <div class="panel"><h3 style="margin-bottom:14px">Add your turf</h3><div class="form-grid">
    <div><label>Turf name</label><input id="oName" placeholder="e.g. Green Arena Turf"></div>
@@ -791,44 +779,9 @@ function renderAuth(){
  }else{(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent='Profile';(($('authBtn')||document.createElement("div"))||document.createElement("div")).onclick=openAuth}
 }
 
-/* Quick setup wizard (3 steps, skippable) */
-var wizStep=1;
-function wizRender(){
- [1,2,3].forEach(function(n){$('wizStep'+n).style.display=n===wizStep?'block':'none'});
- $('wizStepLabel').textContent='Step '+wizStep+' of 3';
- $('wizBack').style.display=wizStep>1?'':'none';
- $('wizNext').textContent=wizStep===3?'Finish — complete my listing':'Next →';
- if(wizStep===3)$('wizSummary').innerHTML='<b>'+esc($('wizName').value.trim())+'</b><br>First slot price: <span class="big">'+money(Math.max(100,Number($('wizPrice').value)||800))+'</span> / hour';
-}
-function wizGo(dir){
- if(dir>0&&wizStep===1&&!$('wizName').value.trim()){toast('Enter your turf name to continue, or skip setup');$('wizName').focus();return}
- if(dir>0&&wizStep===2&&(Number($('wizPrice').value)||0)<100){toast('Enter a slot price of at least ₹100 per hour');$('wizPrice').focus();return}
- if(dir>0&&wizStep===3){wizFinish();return}
- wizStep=Math.min(3,Math.max(1,wizStep+dir));wizRender();
- var f=wizStep===1?$('wizName'):wizStep===2?$('wizPrice'):null;if(f)f.focus();
-}
-function wizFinish(){
- $('oName').value=$('wizName').value.trim();
- $('oPrice').value=Math.max(100,Number($('wizPrice').value)||800);
- save('tm_wizard_done',true);
- $('setupWizard').style.display='none';$('wizReopen').style.display='block';
- toast('Setup saved — add area and owner mobile to publish');
- $('oArea').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('oArea').focus()},450);
-}
-function wizSkip(){
- save('tm_wizard_done',true);
- $('setupWizard').style.display='none';$('wizReopen').style.display='block';
- toast('Setup skipped — you can list your turf in the form below');
-}
-function wizShow(){
- wizStep=1;$('setupWizard').style.display='block';$('wizReopen').style.display='none';wizRender();
- document.getElementById('owner').scrollIntoView({behavior:'smooth'});
-}
-
 /* Init */
 $('bDate').value=todayStr();$('bDate').min=todayStr();
 renderTurfs();renderSlots();renderBookings();calcSplit();renderPosts();renderOwner();renderPlans();renderAuth();
-if(load('tm_wizard_done',false)||load('tm_turfs',[]).length){$('setupWizard').style.display='none';$('wizReopen').style.display='block'}else wizRender();
 document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')})});
 </script>
 
@@ -1041,7 +994,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

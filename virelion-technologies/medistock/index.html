@@ -190,7 +190,7 @@ try{
 <div style="align-self:end"><button class="btn" style="width:100%" onclick="addSupplier()">+ Add Supplier</button></div></div>
 <input id="supSearch" placeholder="🔍 Search suppliers by name or area..." oninput="renderSup()" style="margin-top:16px"><div id="supList" style="margin-top:16px"></div></div></section>
 
-<section id="pricing"><h2>💎 Pricing Plans</h2><p class="sub">Zero setup cost. Start with the ₹10 one-day trial, upgrade only if you like it. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
+<section id="pricing"><h2>💎 Pricing Plans</h2><p class="sub">No extra cost. Start with the ₹10 one-day trial, upgrade only if you like it. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
 <div class="plans" id="planBox"></div>
 <p class="muted" style="margin-top:14px">Your stock and supplier data syncs to your account.</p></section>
 </div>
@@ -540,43 +540,10 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 #w2print{display:none}
 @media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
 </style>
-<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
-<div class="w2steps" id="w2stepLabel">Step 1 of 3 · Quick setup</div>
-<h2>💊 Welcome to MediStock</h2><p>Set up in under a minute. Every step is skippable, and your data syncs to your account.</p>
-<div id="w2s1"><label>Your medical shop name</label><input id="w2name" placeholder="e.g. Sri Sai Medicals"></div>
-<div id="w2s2" style="display:none"><label>First medicine name</label><input id="w2item" placeholder="e.g. Paracetamol 500mg"><label>MRP ₹</label><input id="w2price" type="number" min="0" step="0.01" placeholder="32.50"><label>Quantity in stock</label><input id="w2qty" type="number" min="0" placeholder="Quantity"><p>Your medicines sync to your account. Always check a valid prescription for prescription medicines.</p></div>
-<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
-<p class="w2err" id="w2err"></p>
-<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
-<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
-<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
-<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
 <div id="w2print"></div>
 <script id="tcs-wave2d-js">
-var w2step=1;
-function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
-document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · Quick setup';
-document.getElementById('w2back').style.display=w2step>1?'':'none';
-document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
-document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
-document.getElementById('w2err').textContent='';}
-function w2Finish(skipped){try{localStorage.setItem('medistock_setup_done','1')}catch(e){}
-var c=document.getElementById('w2setup');if(c)c.style.display='none';
-if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
 function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Virelion Technologies. Product of Virelion Technologies.';window.print();}
 
-function w2Go(dir,skip){var err=document.getElementById('w2err');
- if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
- if(w2step===3){w2Finish(false);return}
- if(w2step===1){var name=document.getElementById('w2name').value.trim();
-  if(!skip&&!name){err.textContent='Please enter your shop name, or skip this step.';return}
-  if(name)store.set('profile',{shopName:name});}
- if(w2step===2){var mn=document.getElementById('w2item').value.trim(),mrp=parseFloat(document.getElementById('w2price').value),qty=parseInt(document.getElementById('w2qty').value)||0;
-  if(!skip&&(!mn||isNaN(mrp))){err.textContent='Please enter the medicine name and MRP, or skip this step.';return}
-  if(mn&&!isNaN(mrp)){var s=store.get('stock',[]).filter(function(m){return !/\(sample\)|\(demo\)/.test(m.name)});
-   s.unshift({name:mn,batch:'—',qty:qty,mrp:mrp,exp:'—',photo:''});store.set('stock',s);renderAll();}
-  var prof=store.get('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.shopName?prof.shopName+' is':'Your shop is')+' ready'+(mn?' — '+mn+' added to your stock.':' — add your first medicine whenever you are ready.');}
- w2step=Math.min(3,w2step+1);w2Show();}
 function w2StockText(){var s=store.get('stock',[]);if(!s.length)return 'No medicines in stock yet.';
  return s.map(function(m){var st=medStatus(m);return m.name+' — qty '+m.qty+', MRP '+inr(m.mrp)+', expiry '+m.exp+' ('+st.t+')'}).join('\n');}
 function w2PrintStock(){var prof=store.get('profile',{});w2Print((prof.shopName||'MediStock')+' — Stock & Expiry Report',w2StockText());}
@@ -586,13 +553,7 @@ function w2ShareBill(){if(!bill.length){toast('Add items to the bill first, then
  var text=(prof.shopName||'MediStock')+' — Bill #'+billId+'\nCustomer: '+cust+'\n'+bill.map(function(b){return b.name+' x '+b.qty+' — '+inr(b.mrp*b.qty)}).join('\n')+'\nTotal: '+inr(bill.reduce(function(a,b){return a+b.mrp*b.qty},0))+'\nThank you!';
  if(window.tcsShare)tcsShare('Bill #'+billId,text);}
 
-document.addEventListener('DOMContentLoaded',function(){
-var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
-if(hero&&card)hero.after(card);
-var done=false;try{done=!!localStorage.getItem('medistock_setup_done')}catch(e){}
-if(card&&!done){card.style.display='block';w2Show();}
-if(window.w2Init)w2Init();
-});
+document.addEventListener('DOMContentLoaded',function(){if(window.w2Init)w2Init();});
 </script><!--/tcs-wave2d-->
 
 
@@ -735,7 +696,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];

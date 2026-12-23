@@ -475,7 +475,7 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 </style>
 <section class="w2card" id="w2quick" style="display:none" aria-label="Quick start">
 <div class="w2steps">Quick start</div><h2>🗺️ Where to, and what budget?</h2>
-<p>Pick a destination area and your total budget — we will set up the planner for you. You can skip this and plan your own way.</p>
+<p>Pick a destination area and your total budget — we will prepare the planner for you. You can skip this and plan your own way.</p>
 <label>Destination</label><select id="qsDest"></select>
 <label>Total trip budget ₹</label><input id="qsBudget" type="number" min="0" placeholder="e.g. 25000">
 <div class="w2row"><button type="button" onclick="w2QuickApply()">Start planning</button>
@@ -652,7 +652,7 @@ function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
  document.getElementById("tcs-auth-login").hidden=true;
- document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is set up for you.";
+ document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
  FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
   var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
