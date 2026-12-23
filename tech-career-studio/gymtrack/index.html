@@ -50,14 +50,14 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#111111"></head><body>
 <header><div class="wrap nav"><a class="logo" href="#">🏋️ Gym<span>Track</span></a>
 <nav><a href="#app">App</a><a href="#pricing">Pricing</a><a href="../">← Tech Career Studio</a></nav>
-<span id="authArea" style="margin-left:auto"></span></div></header>
+</div></header>
 
 <div class="hero"><div class="wrap">
 <span class="badge">Gyms • Fitness Studios • Salem → India</span>
 <h1>Members. Expiry.<br>Workout. <em>All in one app.</em></h1>
 <p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Say goodbye to the register notebook.</p>
-<div class="cta"><a class="btn" href="#app" style="text-decoration:none">▶ Start with my members</a><button class="btn ghost" onclick="clearSample()">Clear sample data, start my own</button><a class="btn ghost" href="#pricing">See plans · ₹10 trial</a></div>
-<p class="note" style="margin-top:14px">Login to start. Members marked SAMPLE are examples; Your data syncs to your account only. Workout/diet is general fitness guidance, not medical advice.</p>
+<div class="cta"><a class="btn" href="#app" style="text-decoration:none">▶ Start with my members</a><a class="btn ghost" href="#pricing">See plans · ₹10 trial</a></div>
+<p class="note" style="margin-top:14px">Login to start. Add your own members; your data syncs to your account.</p>
 <div class="stats">
 <div class="stat"><b id="stMembers">0</b><small>Total Members</small></div>
 <div class="stat"><b id="stActive">0</b><small>Active Memberships</small></div>
@@ -66,8 +66,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </div></div></div>
 
 <section id="app"><div class="wrap">
-<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Sample members are labelled SAMPLE. One tap clears them, then add your own (name, fee, photo optional) — setup under 2 minutes, synced to your account.</p>
-<p class="row"><button class="btn" onclick="clearSample()">Clear sample data, start my own</button></p>
+<h2>⚡ Gym <em>Control Room</em></h2><p class="sub">Add your own members (name, fee, photo optional) — setup under 2 minutes, synced to your account.</p>
+<p class="row"></p>
 <div class="tabs" id="tabs">
 <button class="tab on" data-p="members">👥 Members</button><button class="tab" data-p="checkin">✅ Check-in</button>
 <button class="tab" data-p="workout">🏋️ Workout Plan</button><button class="tab" data-p="health">🥗 BMI &amp; Diet</button>
@@ -221,16 +221,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu<br><br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
-<div class="modal" id="authModal"><div class="sheet">
-<h3 id="authTitle">Signup</h3><p class="note">Email + password only. email OTP. Your account is local to this device.</p>
-<form id="authForm" class="mt" style="display:grid;gap:12px">
-<div id="nameRow"><label>Your Name / Gym Name</label><input id="aName" placeholder="e.g. Iron Paradise Gym"></div>
-<div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
-<div><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
-<div><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="Min 6 characters"></div>
-<p class="err" id="authErr"></p><button class="btn" type="submit" id="authBtn">Create Account</button></form>
-<p class="note mt" id="authSwitch"></p>
-<button class="btn ghost sm mt" onclick="closeModal('authModal')">Close</button></div></div>
+
 
 <div class="modal" id="payModal"><div class="sheet" id="paySheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -250,12 +241,7 @@ function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(
 function waLink(phone,msg){const p=String(phone||'').replace(/\D/g,'').slice(-10);return p.length===10?'https://wa.me/91'+p+'?text='+encodeURIComponent(msg):null}
 
 /* ---------- data ---------- */
-let members=load('members',null);
-if(!members){members=[
-{id:1,name:'Karthik S (Sample)',phone:'',fee:1000,paid:1000,expiry:addMonths(today(),1),sample:1},
-{id:2,name:'Divya R (Sample)',phone:'',fee:3000,paid:1500,expiry:addMonths(today(),2),sample:1},
-{id:3,name:'Mohamed A (Sample)',phone:'',fee:1000,paid:0,expiry:addMonths(today(),0),sample:1},
-{id:4,name:'Sneha P (Sample)',phone:'',fee:6000,paid:6000,expiry:addMonths(today(),6),sample:1}];save('members',members)}
+let members=(load('members',[])||[]).filter(x=>!x.sample&&!x.demo);save('members',members)
 let photoData='';
 function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){toast('Photo is large — will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
 function clearSample(){members=members.filter(x=>!x.sample&&!x.demo);save('members',members);renderMembers();toast('Sample data cleared — add your first member');document.getElementById('app').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('mName').focus(),350)}
@@ -379,27 +365,27 @@ $('stDue').textContent=inr(members.reduce((a,m)=>a+Math.max(0,m.fee-m.paid),0))}
 
 /* ---------- auth ---------- */
 let authMode='signup';
-function openAuth(m){authMode=m;$('authModal').classList.add('on');$('authErr').textContent='';
-$('authTitle').textContent=m==='signup'?'🏋️ GymTrack Signup':'🔑 GymTrack Login';
-$('authBtn').textContent=m==='signup'?'Create Account':'Login';
-$('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.display=m==='signup'?'block':'none';
-$('authSwitch').innerHTML=m==='signup'?'Already have an account? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
+function openAuth(m){authMode=m;(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('on');(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='';
+(($('authTitle')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'🏋️ GymTrack Signup':'🔑 GymTrack Login';
+(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Create Account':'Login';
+(($('nameRow')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('phoneRow')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';
+(($('authSwitch')||document.createElement("div"))||document.createElement("div")).innerHTML=m==='signup'?'Already have an account? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
  :'No account yet? <a href="#" onclick="openAuth(\'signup\');return false"><b>Sign up</b></a>'}
 function closeModal(id){$(id).classList.remove('on')}
-$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
+(($('authForm')||document.createElement("div"))||document.createElement("div")).onsubmit=e=>{e.preventDefault();const email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($('aPass')||document.createElement("div"))||document.createElement("div")).value;
 let users=load('users',{});
-if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
-if(!name)return $('authErr').textContent='Please enter your name';
-if(phone.length!==10)return $('authErr').textContent='Please enter a correct 10-digit Indian phone number';
-if(users[email])return $('authErr').textContent='This email is already registered — please log in';
+if(authMode==='signup'){const name=(($('aName')||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($('aPhone')||document.createElement("div"))||document.createElement("div")).value.replace(/\D/g,'').slice(-10);
+if(!name)return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Please enter your name';
+if(phone.length!==10)return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Please enter a correct 10-digit Indian phone number';
+if(users[email])return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='This email is already registered — please log in';
 users[email]={name,phone,pass:hash(pass)};save('users',users);save('session',{email,name});
 toast('🎉 Welcome '+name+'!')}
-else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email or password is incorrect';
+else{const u=users[email];if(!u||u.pass!==hash(pass))return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Email or password is incorrect';
 save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
 closeModal('authModal');renderAuth()};
 function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
 function renderAuth(){const s=load('session',null);
-$('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
+(($('authArea')||document.createElement("div"))||document.createElement("div")).innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
 :`<button class="btn sm ghost" onclick="openAuth('login')">Account</button>`}
 
 /* ---------- pricing + FamPay ---------- */
@@ -803,7 +789,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

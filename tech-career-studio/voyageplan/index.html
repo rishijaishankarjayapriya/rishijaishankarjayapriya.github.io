@@ -53,7 +53,7 @@ footer{border-top:2px dashed #e8d5ae;padding:28px 0 96px;color:#5b7183;line-heig
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#082f49"></head><body>
 <header><div class="wrap nav"><a class="logo" href="../"><span class="mark">✈</span><span>VoyagePlan<small>Tech Career Studio</small></span></a>
 <nav><a href="#planner">Trip Planner</a><a href="#budget">Budget</a><a href="#packing">Packing</a><a href="#expenses">Expenses</a><a href="#pricing">Pricing</a></nav>
-<button class="btn sky" id="authBtn" onclick="openAuth()">Account</button></div></header>
+</div></header>
 
 <div class="hero"><div class="wrap"><div class="eyebrow">Trip Planner • Family • Friends • Honeymoon</div>
 <h1>Plan your trip <em>without stress.</em></h1>
@@ -201,14 +201,7 @@ Privacy: trips, checklist and expenses sync to your account only. Itineraries ar
 
 <nav class="dock"><a href="#planner"><b>🗺️</b>Plan</a><a href="#budget"><b>₹</b>Budget</a><a href="#packing"><b>🧳</b>Packing</a><a href="#pricing"><b>⭐</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3>Welcome, traveller 👋</h3><p class="note">Email + password only, email OTP. Optional account for your profile and purchases; synced to your account only.</p>
-<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
-<form id="authForm" class="form"><div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
-<div id="phoneRow" style="display:none"><label>Indian mobile</label><input id="aPhone" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
-<div class="full"><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
-<div class="full"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="••••••••"></div>
-<button class="btn full" type="submit" id="authSubmit">Login</button></form>
-<p class="note" id="authMsg"></p><div class="row"></div></div></div>
+
 
 <div class="modal" id="payModal"><div class="sheet"><h3 id="payTitle">Checkout</h3><p class="note" id="paySub"></p>
 <div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Pay the exact amount with FamPay UPI. The paise amount is unique to your order.</p>
@@ -297,17 +290,17 @@ const body='PAYVERIFY\nAPP: '+APP+'\nORDER_ID: '+order.id+'\nITEM: '+order.item+
 $('payMail').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
 $('payStep1').style.display='none';$('payStep2').style.display='block';};
 let authMode='login';
-function openAuth(){$('authModal').classList.add('open')}function closeModal(id){$(id).classList.remove('open')}
-function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
-$('nameRow').style.display=$('phoneRow').style.display=m==='signup'?'block':'none';$('authSubmit').textContent=m==='signup'?'Sign up':'Login';}
+function openAuth(){(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('open')}function closeModal(id){$(id).classList.remove('open')}
+function authTab(m){authMode=m;(($('tabLogin')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='login');(($('tabSignup')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='signup');
+(($('nameRow')||document.createElement("div"))||document.createElement("div")).style.display=(($('phoneRow')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('authSubmit')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Sign up':'Login';}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'h'+h.toString(16)}
-$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=hash($('aPass').value);
+(($('authForm')||document.createElement("div"))||document.createElement("div")).onsubmit=e=>{e.preventDefault();const email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=hash((($('aPass')||document.createElement("div"))||document.createElement("div")).value);
 let users=JSON.parse(localStorage.getItem('tm_users')||'{}');
-if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="err">This email already exists — please log in.</span>';return;}
-users[email]={name:$('aName').value||'Traveller',phone:$('aPhone').value,pass};localStorage.setItem('tm_users',JSON.stringify(users));}
-else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password is incorrect.</span>';return;}
+if(authMode==='signup'){if(users[email]){(($('authMsg')||document.createElement("div"))||document.createElement("div")).innerHTML='<span class="err">This email already exists — please log in.</span>';return;}
+users[email]={name:(($('aName')||document.createElement("div"))||document.createElement("div")).value||'Traveller',phone:(($('aPhone')||document.createElement("div"))||document.createElement("div")).value,pass};localStorage.setItem('tm_users',JSON.stringify(users));}
+else if(!users[email]||users[email].pass!==pass){(($('authMsg')||document.createElement("div"))||document.createElement("div")).innerHTML='<span class="err">Email/password is incorrect.</span>';return;}
 localStorage.setItem('tm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Welcome '+users[email].name+' 👋');};
-function setAuthBtn(){const u=JSON.parse(localStorage.getItem('tm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
+function setAuthBtn(){const u=JSON.parse(localStorage.getItem('tm_user')||'null');(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderPack();renderExp();calcBudget();setAuthBtn();
 </script>
@@ -649,7 +642,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

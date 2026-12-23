@@ -105,7 +105,7 @@ input:focus{outline:none;border-color:var(--pink)}
     <nav>
       <a href="../">← Tech Career Studio</a>
       <a class="hide-m" href="#plans">Premium</a>
-      <button id="authBtn" onclick="openAuth()">Login / Signup</button>
+      
       <button class="cta" onclick="startGame()">▶ Play</button>
     </nav>
   </div>
@@ -281,27 +281,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </div>
 
 <!-- AUTH MODAL -->
-<div class="modal" id="authModal">
-  <div class="sheet">
-    <button class="close-x" onclick="closeModal('authModal')">✕</button>
-    <h2>Welcome! 👋</h2>
-    <p class="sub">Optional — play freely without login. Login only saves your profile on this device.</p>
-    <div class="tabs">
-      <button id="tabLogin" class="active" onclick="authTab('login')">Login</button>
-      <button id="tabSignup" onclick="authTab('signup')">Signup</button>
-    </div>
-    <div id="signupFields" style="display:none">
-      <label>Name</label><input id="authName" placeholder="Your name" autocomplete="name">
-      <label>Mobile number</label><input id="authPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" autocomplete="tel">
-    </div>
-    <label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
-    <label>Password</label><input id="authPass" type="password" placeholder="Password" autocomplete="current-password">
-    <div class="err" id="authErr"></div>
-    <button class="btn btn-drop full" id="authSubmit" onclick="submitAuth()">Login</button>
-    <button class="btn btn-ghost full" onclick="closeModal('authModal')">Continue playing</button>
-    <p class="note">email OTP. Your account syncs your data across phones.</p>
-  </div>
-</div>
+
 
 <!-- CHECKOUT MODAL -->
 <div class="modal" id="payModal">
@@ -630,7 +610,7 @@ function loop(ts){
 /* input */
 cv.addEventListener("pointerdown",e=>{e.preventDefault();dropBlock()});
 document.addEventListener("keydown",e=>{
-  if(e.code==="Space"){e.preventDefault();if(!$("authModal").classList.contains("open")&&!$("payModal").classList.contains("open"))dropBlock()}
+  if(e.code==="Space"){e.preventDefault();if(!(($("authModal")||document.createElement("div"))||document.createElement("div")).classList.contains("open")&&!$("payModal").classList.contains("open"))dropBlock()}
   if(e.code==="KeyP")togglePause();
 });
 /* open straight into play — no login, no account */
@@ -643,25 +623,25 @@ function openAuth(){
     if(confirm("Hi "+currentUser.name+"! Log out?")){currentUser=null;store.set("towerstack_user",null);syncAuthBtn();toast("Logged out 👋")}
     return;
   }
-  $("authModal").classList.add("open");
+  (($("authModal")||document.createElement("div"))||document.createElement("div")).classList.add("open");
 }
-function syncAuthBtn(){$("authBtn").textContent=currentUser?("👋 "+currentUser.name.split(" ")[0]):"Login / Signup"}
+function syncAuthBtn(){(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=currentUser?("👋 "+currentUser.name.split(" ")[0]):"Profile"}
 function authTab(mode){
   authMode=mode;
-  $("tabLogin").classList.toggle("active",mode==="login");
-  $("tabSignup").classList.toggle("active",mode==="signup");
-  $("signupFields").style.display=mode==="signup"?"block":"none";
-  $("authSubmit").textContent=mode==="signup"?"Sign up":"Login";
-  $("authErr").textContent="";
+  (($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.toggle("active",mode==="login");
+  (($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.toggle("active",mode==="signup");
+  (($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=mode==="signup"?"block":"none";
+  (($("authSubmit")||document.createElement("div"))||document.createElement("div")).textContent=mode==="signup"?"Sign up":"Login";
+  (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="";
 }
 function submitAuth(){
-  const email=$("authEmail").value.trim().toLowerCase(),pass=$("authPass").value;
-  const err=$("authErr");
+  const email=($("authEmail")||document.createElement("div")).value.trim().toLowerCase(),pass=($("authPass")||document.createElement("div")).value;
+  const err=(($("authErr")||document.createElement("div"))||document.createElement("div"));
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Enter a valid email address";return}
   if(pass.length<6){err.textContent="Password must be at least 6 characters";return}
   let users=store.get("towerstack_users",{});
   if(authMode==="signup"){
-    const name=$("authName").value.trim(),phone=$("authPhone").value.trim();
+    const name=($("authName")||document.createElement("div")).value.trim(),phone=($("authPhone")||document.createElement("div")).value.trim();
     if(name.length<2){err.textContent="Enter your name";return}
     if(!/^[6-9]\d{9}$/.test(phone)){err.textContent="Enter a valid 10-digit mobile number";return}
     if(users[email]){err.textContent="This email is already registered — please log in";return}
@@ -1014,7 +994,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

@@ -50,19 +50,19 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1e293b"></head><body>
 <header><div class="wrap nav"><a class="logo" href="../" style="text-decoration:none"><span class="mark">P</span><span>RentNest<small>Tech Career Studio</small></span></a>
 <nav><a href="#listings">Listings</a><a href="#add">Add Property</a><a href="#tools">EMI & Receipt</a><a href="#leads">Leads</a><a href="#pricing">Pricing</a></nav>
-<button class="btn ghost" id="authBtn" onclick="openAuth()">Account</button></div></header>
+</div></header>
 
 <div class="hero"><div class="wrap">
 <div class="eyebrow">Salem Real Estate • Brokers • Owners • Tenants</div>
 <h1>Sell or rent your home — <em>all in one place.</em></h1>
-<p class="lead">RentNest helps Salem brokers and owners list properties, book site visits, track every lead, calculate EMI and generate rent receipts — right from your phone. Login to start. Sample listings are labelled SAMPLE; your listings sync to your account.</p>
-<div class="herocta"><a class="btn" href="#listings" style="text-decoration:none">🏠 View listings</a><a class="btn ghost" href="#add" style="text-decoration:none">+ Add your property</a><button class="btn dark" onclick="clearSample()">Clear sample data, start my own</button></div>
+<p class="lead">RentNest helps Salem brokers and owners list properties, book site visits, track every lead, calculate EMI and generate rent receipts — right from your phone. Login to start. Add your own listings; they sync to your account.</p>
+<div class="herocta"><a class="btn" href="#listings" style="text-decoration:none">🏠 View listings</a><a class="btn ghost" href="#add" style="text-decoration:none">+ Add your property</a></div>
 <div class="stats"><div class="stat"><b id="stList">0</b><span>Listings on this device</span></div><div class="stat"><b id="stLead">0</b><span>Leads tracked</span></div><div class="stat"><b id="stVisit">0</b><span>Site visits booked</span></div><div class="stat"><b>₹10</b><span>1-day trial start</span></div></div>
 </div></div>
 
 <section id="listings"><div class="wrap"><div class="eyebrow">Listings</div><h2>Properties in <em>Salem</em></h2>
-<p class="secsub">Search, filter, and book a site visit for a home you like. Listings marked SAMPLE are examples, not real properties.</p>
-<p><button class="btn dark" onclick="clearSample()">Clear sample data, start my own</button></p>
+<p class="secsub">Search, filter, and book a site visit for a home you like. Add your property to list it here.</p>
+<p></p>
 <div class="filters"><input id="q" placeholder="Search area, title… e.g. Fairlands" oninput="renderListings()">
 <select id="fType" onchange="renderListings()"><option value="">Rent + Sale</option><option>Rent</option><option>Sale</option></select>
 <select id="fBhk" onchange="renderListings()"><option value="">Any BHK</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
@@ -212,15 +212,7 @@ Privacy: listings, leads and bookings save in this device’s browser only; noth
 
 <nav class="dock"><a href="#listings"><b>🏠</b>Listings</a><a href="#add"><b>＋</b>Add</a><a href="#leads"><b>👥</b>Leads</a><a href="#pricing"><b>₹</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password only, email OTP. Optional account for your profile and purchases; synced to your account only.</p>
-<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
-<form id="authForm" class="form">
-<div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
-<div id="phoneRow" style="display:none"><label>Indian mobile</label><input id="aPhone" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
-<div class="full"><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
-<div class="full"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="••••••••"></div>
-<button class="btn full" type="submit" id="authSubmit">Login</button></form>
-<p class="note" id="authMsg"></p><div class="row"></div></div></div>
+
 
 <div class="modal" id="payModal"><div class="sheet"><h3 id="payTitle">Checkout</h3><p class="note" id="paySub"></p>
 <div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Pay this exact amount with FamPay UPI. The paise amount is unique to your order — please do not change it.</p>
@@ -241,7 +233,7 @@ const AREAS=['Fairlands','Alagapuram','Hasthampatti','Suramangalam','Ammapet','G
 const SAMPLE=[{id:'d1',sample:1,title:'2BHK apartment near Fairlands',type:'Rent',area:'Fairlands',price:14000,bhk:2,furn:'Semi-furnished',phone:'9047070597',desc:'Sample listing — lift, parking, metro water. This is a sample.'},
 {id:'d2',sample:1,title:'3BHK independent house, Alagapuram',type:'Sale',area:'Alagapuram',price:8500000,bhk:3,furn:'Unfurnished',phone:'9047070597',desc:'Sample listing — 1800 sqft, bore + corporation water. This is a sample.'},
 {id:'d3',sample:1,title:'1BHK for bachelors, Suramangalam',type:'Rent',area:'Suramangalam',price:7000,bhk:1,furn:'Fully furnished',phone:'9047070597',desc:'Sample listing — cot, fan, kitchen ready. This is a sample.'}];
-let listings=JSON.parse(localStorage.getItem('pm_listings')||'null')||SAMPLE;
+let listings=(JSON.parse(localStorage.getItem('pm_listings')||'[]')||[]).filter(p=>!p.sample&&!p.demo);
 let photoData='';
 function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){alert('Photo is large — listing will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
 function clearSample(){listings=listings.filter(p=>!p.sample&&!p.demo);save();renderListings();location.hash='#add';setTimeout(()=>$('pTitle').focus(),350);alert('Sample data cleared — add your property (name, price, photo optional).')}
@@ -309,18 +301,18 @@ const body='PAYVERIFY\nAPP: '+APP+'\nORDER_ID: '+order.id+'\nITEM: '+order.item+
 $('payMail').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
 $('payStep1').style.display='none';$('payStep2').style.display='block';};
 let authMode='login';
-function openAuth(){$('authModal').classList.add('open')}
+function openAuth(){(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
-function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
-$('nameRow').style.display=$('phoneRow').style.display=m==='signup'?'block':'none';$('authSubmit').textContent=m==='signup'?'Sign up':'Login';}
+function authTab(m){authMode=m;(($('tabLogin')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='login');(($('tabSignup')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='signup');
+(($('nameRow')||document.createElement("div"))||document.createElement("div")).style.display=(($('phoneRow')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('authSubmit')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Sign up':'Login';}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'h'+h.toString(16)}
-$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=hash($('aPass').value);
+(($('authForm')||document.createElement("div"))||document.createElement("div")).onsubmit=e=>{e.preventDefault();const email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=hash((($('aPass')||document.createElement("div"))||document.createElement("div")).value);
 let users=JSON.parse(localStorage.getItem('pm_users')||'{}');
-if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="err">This email already exists — please log in.</span>';return;}
-users[email]={name:$('aName').value||'Broker',phone:$('aPhone').value,pass};localStorage.setItem('pm_users',JSON.stringify(users));}
-else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password is incorrect. Have you signed up yet?</span>';return;}
+if(authMode==='signup'){if(users[email]){(($('authMsg')||document.createElement("div"))||document.createElement("div")).innerHTML='<span class="err">This email already exists — please log in.</span>';return;}
+users[email]={name:(($('aName')||document.createElement("div"))||document.createElement("div")).value||'Broker',phone:(($('aPhone')||document.createElement("div"))||document.createElement("div")).value,pass};localStorage.setItem('pm_users',JSON.stringify(users));}
+else if(!users[email]||users[email].pass!==pass){(($('authMsg')||document.createElement("div"))||document.createElement("div")).innerHTML='<span class="err">Email/password is incorrect. Have you signed up yet?</span>';return;}
 localStorage.setItem('pm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Welcome '+users[email].name+' 👋');};
-function setAuthBtn(){const u=JSON.parse(localStorage.getItem('pm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
+function setAuthBtn(){const u=JSON.parse(localStorage.getItem('pm_user')||'null');(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderListings();renderLeads();setAuthBtn();calcEmi();
 </script>
@@ -663,7 +655,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

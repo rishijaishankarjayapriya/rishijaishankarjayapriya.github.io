@@ -137,7 +137,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 <header><div class="wrap nav">
  <a class="logo" href="#"><span class="ball">⚽</span><span>TurfBook<small>ALL TURFS · ONE APP</small></span></a>
  <nav class="links"><a href="#turfs">Turfs</a><a href="#book">Book Slot</a><a href="#split">Split</a><a href="#players">Players</a><a href="#owner">Owner</a><a href="#plans">Plans</a></nav>
- <button class="btn btn-lime btn-sm" id="authBtn" onclick="openAuth()">Login / Signup</button>
+ 
 </div></header>
 
 <div class="wrap hero">
@@ -168,7 +168,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
   <select id="fPrice" onchange="renderTurfs()"><option value="99999">Any price</option><option value="700">Under ₹700/hr</option><option value="900">Under ₹900/hr</option><option value="1200">Under ₹1,200/hr</option></select>
   <label class="check"><input type="checkbox" id="fFlood" onchange="renderTurfs()"> 💡 Floodlight</label>
  </div>
- <div id="sampleBar" class="panel" style="display:none;border:2px dashed var(--lime);margin-bottom:16px"><b>📌 Sample turfs shown</b> — examples, not real bookings. <button class="btn btn-lime btn-sm" style="margin-left:8px" onclick="clearSampleTurfs()">Clear sample, start my own</button></div>
+ <div id="sampleBar" class="panel" style="display:none;border:2px dashed var(--lime);margin-bottom:16px"><b>🏟️ Your turfs</b> — add your turf to start bookings. <button class="btn btn-lime btn-sm" style="margin-left:8px" onclick="toggleSampleTurfs()">Load sample turfs (example only)</button></div>
  <div class="grid" id="turfGrid"></div>
  <div class="empty" id="turfEmpty" style="display:none">No turf matches this filter yet. Change the filter — or add your own turf below (name, area, price; photo optional).</div>
 </div></section>
@@ -389,21 +389,7 @@ document.addEventListener("DOMContentLoaded",function(){
  <a href="#turfs"><span>🏟️</span>Turfs</a><a href="#book"><span>⚡</span>Book</a><a href="#split"><span>🧮</span>Split</a><a href="#players"><span>👥</span>Players</a><a href="#plans"><span>💸</span>Plans</a>
 </nav>
 
-<div class="modal" id="authModal"><div class="modal-box">
- <button class="x" onclick="closeModal('authModal')">✕</button>
- <h3 id="authTitle">Welcome ⚽</h3>
- <p class="sub"> Email OTP / Google login.</p>
- <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
- <div class="stack">
-  <div id="suNameWrap" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
-  <div id="suPhoneWrap" style="display:none"><label>Mobile (10 digit)</label><input id="aPhone" inputmode="numeric" maxlength="10" placeholder="9047070597"></div>
-  <div><label>Email</label><input id="aEmail" type="email" placeholder="you@gmail.com"></div>
-  <div><label>Password</label><input id="aPass" type="password" placeholder="Minimum 6 characters"></div>
-  <div class="err" id="authErr"></div>
-  <button class="btn btn-lime" id="authGo" onclick="doAuth()">Login</button>
-  <button class="btn btn-ghost" onclick="closeModal('authModal')">Continue without login</button>
- </div>
-</div></div>
+
 
 <div class="modal" id="payModal"><div class="modal-box">
  <button class="x" onclick="closeModal('payModal')">✕</button>
@@ -430,8 +416,9 @@ var SEED=[
  {id:'demo5',name:'Night Strikers Arena',area:'Kondalampatti',sport:'Football 7s',price:1000,flood:true,size:'125 x 68 ft',amen:['Floodlight','Changing room','Cafeteria','Parking'],demo:true},
  {id:'demo6',name:'Sixer Box Turf',area:'Ammapet',sport:'Box Cricket',price:650,flood:true,size:'95 x 42 ft',amen:['Floodlight','Net covered','Parking'],demo:true}
 ];
-function allTurfs(){return (load('tm_hide_sample',false)?[]:SEED).concat(load('tm_turfs',[]))}
-function clearSampleTurfs(){save('tm_hide_sample',true);renderTurfs();renderSlots();if(window.tcsUndo)tcsUndo('Sample turfs cleared — add your own turf',function(){save('tm_hide_sample',false);renderTurfs();renderSlots()});else toast('Sample turfs cleared — add your own turf');document.getElementById('owner').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('oName').focus()},450)}
+function allTurfs(){return (load('tm_show_sample',false)?SEED:[]).concat(load('tm_turfs',[]))}
+function toggleSampleTurfs(){save('tm_show_sample',!load('tm_show_sample',false));renderTurfs();renderSlots();}
+function clearSampleTurfs(){save('tm_show_sample',false);renderTurfs();renderSlots();if(window.tcsUndo)tcsUndo('Sample turfs cleared — add your own turf',function(){save('tm_hide_sample',false);renderTurfs();renderSlots()});else toast('Sample turfs cleared — add your own turf');document.getElementById('owner').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('oName').focus()},450)}
 var selSlot=null;
 
 function renderAreas(){
@@ -441,7 +428,7 @@ function renderAreas(){
  $('statTurfs').textContent=allTurfs().length;
 }
 function renderTurfs(){
- renderAreas();$('sampleBar').style.display=load('tm_hide_sample',false)?'none':'block';
+ renderAreas();$('sampleBar').style.display='block';
  var q=$('fSearch').value.toLowerCase(),sp=$('fSport').value,ar=$('fArea').value,pr=Number($('fPrice').value),fl=$('fFlood').checked;
  var list=allTurfs().filter(function(t){
   return (!q||(t.name+' '+t.area+' '+t.sport+' '+(t.amen||[]).join(' ')).toLowerCase().indexOf(q)>-1)&&(!sp||t.sport===sp)&&(!ar||t.area===ar)&&(t.price<=pr)&&(!fl||t.flood);
@@ -682,27 +669,27 @@ function submitPay(){
 
 /* Auth */
 var authMode='login';
-function openAuth(){$('authModal').classList.add('open')}
+function openAuth(){(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
 function authTab(m){
  authMode=m;
- $('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
- $('suNameWrap').style.display=m==='signup'?'block':'none';$('suPhoneWrap').style.display=m==='signup'?'block':'none';
- $('authGo').textContent=m==='signup'?'Sign up':'Login';
- $('authErr').textContent='';
+ (($('tabLogin')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='login');(($('tabSignup')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='signup');
+ (($('suNameWrap')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('suPhoneWrap')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';
+ (($('authGo')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Sign up':'Login';
+ (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='';
 }
 function doAuth(){
- var email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
+ var email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($('aPass')||document.createElement("div"))||document.createElement("div")).value;
  var users=load('tm_users',{});
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6){$('authErr').textContent='Enter a valid email and a password of at least 6 characters.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter a valid email and a password of at least 6 characters.';return}
  if(authMode==='signup'){
-  var name=$('aName').value.trim(),phone=$('aPhone').value.trim();
-  if(!name||!/^[6-9]\d{9}$/.test(phone)){$('authErr').textContent='Enter your name and a valid 10-digit mobile number.';return}
-  if(users[email]){$('authErr').textContent='This email is already registered. Please log in.';return}
+  var name=(($('aName')||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($('aPhone')||document.createElement("div"))||document.createElement("div")).value.trim();
+  if(!name||!/^[6-9]\d{9}$/.test(phone)){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter your name and a valid 10-digit mobile number.';return}
+  if(users[email]){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='This email is already registered. Please log in.';return}
   users[email]={name:name,phone:phone,pass:hash(pass)};save('tm_users',users);
   save('tm_session',{email:email,name:name});
  }else{
-  if(!users[email]||users[email].pass!==hash(pass)){$('authErr').textContent='Email or password is incorrect. New here? Please sign up.';return}
+  if(!users[email]||users[email].pass!==hash(pass)){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Email or password is incorrect. New here? Please sign up.';return}
   save('tm_session',{email:email,name:users[email].name});
  }
  closeModal('authModal');renderAuth();toast('Welcome ⚽ You are logged in');
@@ -711,9 +698,9 @@ function doAuth(){
 function logout(){localStorage.removeItem('tm_session');renderAuth();toast('You have been logged out')}
 function renderAuth(){
  var s=load('tm_session',null);
- if(s&&!s.guest){$('authBtn').textContent='👋 '+s.name.split(' ')[0]+' · Logout';$('authBtn').onclick=logout;
+ if(s&&!s.guest){(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent='👋 '+s.name.split(' ')[0]+' · Logout';(($('authBtn')||document.createElement("div"))||document.createElement("div")).onclick=logout;
   if(!$('bName').value)$('bName').value=s.name;
- }else{$('authBtn').textContent='Login / Signup';$('authBtn').onclick=openAuth}
+ }else{(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent='Profile';(($('authBtn')||document.createElement("div"))||document.createElement("div")).onclick=openAuth}
 }
 
 /* Quick setup wizard (3 steps, skippable) */
@@ -1046,7 +1033,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

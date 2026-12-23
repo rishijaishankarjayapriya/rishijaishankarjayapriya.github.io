@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="coin">₹</span><span>CashBook<small>PRODUCT OF TECH CAREER STUDIO</small></span></a>
 <nav><a href="#tracker">Tracker</a><a href="#emi">EMI</a><a href="#goals">Goals</a><a href="#lending">Lending</a><a href="#pricing">Pricing</a></nav>
-<button class="btn btn-gold" id="authBtn" style="margin-left:auto">Login / Signup</button>
+
 </div></header>
 
 <main class="wrap" id="top">
@@ -229,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync (at launch)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Family sharing (at launch)</li><li>Multi-device sync (at launch)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
 </div>
-<p class="hint mt">You can use CashBook without an account. An account is only needed to buy a plan; paid access starts after payment verification.</p>
+<p class="hint mt">You can use CashBook with your account. An account is only needed to buy a plan; paid access starts after payment verification.</p>
 </section>
 </main>
 
@@ -331,23 +331,7 @@ Privacy: your entries sync to your account and are not sent to a server. This is
 <a href="#tracker">📒 Tracker</a><a href="#emi">🧮 EMI</a><a href="#goals">🎯 Goals</a><a href="#lending">🤝 Lending</a><a href="#pricing">💎 Pro</a>
 </nav>
 
-<div class="modal" id="authModal"><div class="sheet">
-<button class="x" onclick="closeModal('authModal')">✕</button>
-<h3 id="authTitle">Welcome 👋</h3>
-<p class="hint">Email + password only, email OTP. Your account syncs your data across phones.</p>
-<div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
-<form id="authForm">
-<div id="signupFields" style="display:none">
-<label>Name</label><input id="auName" autocomplete="name" placeholder="Your name">
-<label>Phone (Indian mobile)</label><input id="auPhone" inputmode="numeric" maxlength="10" placeholder="9876543210">
-</div>
-<label>Email</label><input id="auEmail" type="email" required autocomplete="email" placeholder="you@gmail.com">
-<label>Password</label><input id="auPass" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••">
-<div class="err" id="authErr"></div>
-<button class="btn btn-gold full" id="authSubmit">Login</button>
-</form>
 
-</div></div>
 
 <div class="modal" id="payModal"><div class="sheet">
 <button class="x" onclick="closeModal('payModal')">✕</button>
@@ -437,19 +421,19 @@ function clearAll(){if(!tx.length&&!goals.length&&!lending.length){toast("Nothin
 let authMode="login";
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-$("authSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;authMode=b.dataset.m;
+(($("authSeg")||document.createElement("div"))||document.createElement("div")).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;authMode=b.dataset.m;
 document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x===b));
-$("signupFields").style.display=authMode==="signup"?"block":"none";
-$("authSubmit").textContent=authMode==="signup"?"Create account":"Login";$("authErr").textContent=""});
-function setAuthBtn(){const u=store.get("mm_session",null);$("authBtn").textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Login / Signup"}
-$("authBtn").addEventListener("click",()=>{if(store.get("mm_session",null)){localStorage.removeItem("mm_session");setAuthBtn();toast("Logged out. See you soon 👋")}else openModal("authModal")});
-$("authForm").addEventListener("submit",e=>{e.preventDefault();const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;let users=store.get("mm_users",{});
-if(authMode==="signup"){const name=$("auName").value.trim(),phone=$("auPhone").value.trim();
-if(!name)return $("authErr").textContent="Please enter your name.";
-if(!/^[6-9]\d{9}$/.test(phone))return $("authErr").textContent="Please enter a correct 10-digit Indian mobile number.";
-if(users[email])return $("authErr").textContent="This email is already registered — please log in.";
+(($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=authMode==="signup"?"block":"none";
+(($("authSubmit")||document.createElement("div"))||document.createElement("div")).textContent=authMode==="signup"?"Create account":"Login";(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent=""});
+function setAuthBtn(){const u=store.get("mm_session",null);(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Profile"}
+(($("authBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",()=>{if(store.get("mm_session",null)){localStorage.removeItem("mm_session");setAuthBtn();toast("Logged out. See you soon 👋")}else openModal("authModal")});
+(($("authForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",e=>{e.preventDefault();const email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;let users=store.get("mm_users",{});
+if(authMode==="signup"){const name=(($("auName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("auPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
+if(!name)return (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Please enter your name.";
+if(!/^[6-9]\d{9}$/.test(phone))return (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Please enter a correct 10-digit Indian mobile number.";
+if(users[email])return (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="This email is already registered — please log in.";
 users[email]={name,phone,pass:hash(pass)};store.set("mm_users",users);store.set("mm_session",{name,email});}
-else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password do not match. Have you signed up yet?";
+else{const u=users[email];if(!u||u.pass!==hash(pass))return (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Email/password do not match. Have you signed up yet?";
 store.set("mm_session",{name:u.name,email});}
 closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook ready!")});
 function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document.querySelector("#tracker").scrollIntoView({behavior:"smooth"});toast("Sample data shown — add your own expense to replace it")}
@@ -761,7 +745,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

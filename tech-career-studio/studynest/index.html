@@ -373,21 +373,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </main>
 
 <!-- AUTH MODAL -->
-<div class="overlay" id="auth-overlay"><div class="modal">
- <button class="x" onclick="closeModal('auth-overlay')">✕</button>
- <h3>📚 Welcome to StudyNest</h3>
- <p class="sub">Optional account — only needed to buy a plan. Email OTP / Google login. Saved only in this browser.</p>
- <div class="mtabs"><button id="tab-login" class="on" onclick="authTab('login')">Login</button><button id="tab-signup" onclick="authTab('signup')">Sign up</button></div>
- <div class="err" id="auth-err"></div>
- <div id="signup-fields" style="display:none">
-  <div class="field"><label>Full name</label><input id="a-name" placeholder="Your name"></div>
-  <div class="field"><label>Indian mobile number</label><input id="a-phone" inputmode="numeric" placeholder="98765 43210"></div>
- </div>
- <div class="field"><label>Email</label><input id="a-email" type="email" placeholder="you@gmail.com"></div>
- <div class="field"><label>Password</label><input id="a-pass" type="password" placeholder="Minimum 6 characters"></div>
- <button class="btn" style="width:100%" id="auth-go" onclick="doAuth()">Login</button>
- 
-</div></div>
+
 
 <!-- CHECKOUT MODAL -->
 <div class="overlay" id="pay-overlay"><div class="modal">
@@ -433,23 +419,23 @@ function go(v){
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 /* auth cloud sync */
 let authMode='login';
-function openAuth(){$('auth-overlay').classList.add('on')}
+function openAuth(){(($('auth-overlay')||document.createElement("div"))||document.createElement("div")).classList.add('on')}
 function closeModal(id){$(id).classList.remove('on')}
-function authTab(m){authMode=m;$('tab-login').classList.toggle('on',m==='login');$('tab-signup').classList.toggle('on',m==='signup');$('signup-fields').style.display=m==='signup'?'block':'none';$('auth-go').textContent=m==='signup'?'Create account':'Login';$('auth-err').style.display='none'}
-function authErr(m){const e=$('auth-err');e.textContent=m;e.style.display='block'}
+function authTab(m){authMode=m;($('tab-login')||document.createElement("div")).classList.toggle('on',m==='login');($('tab-signup')||document.createElement("div")).classList.toggle('on',m==='signup');($('signup-fields')||document.createElement("div")).style.display=m==='signup'?'block':'none';($('auth-go')||document.createElement("div")).textContent=m==='signup'?'Create account':'Login';($('auth-err')||document.createElement("div")).style.display='none'}
+function authErr(m){const e=($('auth-err')||document.createElement("div"));e.textContent=m;e.style.display='block'}
 function currentUser(){try{return JSON.parse(localStorage.getItem('sm_session')||'null')}catch(e){return null}}
 function renderUser(){
  const u=currentUser(),box=$('userbox');
  if(u)box.innerHTML=`${esc((u.name||u.email||'').split(' ')[0])}  · <a href="#" onclick="logout();return false" style="color:var(--terra)">Logout</a>`;
- else box.innerHTML=`<a href="#" onclick="openAuth();return false" style="color:var(--terra)">Login / Sign up</a>`;
+ else box.innerHTML=`<a href="#" onclick="openAuth();return false" style="color:var(--terra)">Profile</a>`;
 }
 function doAuth(){
- const email=$('a-email').value.trim().toLowerCase(),pass=$('a-pass').value;
+ const email=($('a-email')||document.createElement("div")).value.trim().toLowerCase(),pass=($('a-pass')||document.createElement("div")).value;
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Please enter a correct email address.');
  if(pass.length<6)return authErr('Password must be at least 6 characters.');
  let users={};try{users=JSON.parse(localStorage.getItem('sm_users')||'{}')}catch(e){}
  if(authMode==='signup'){
-  const name=$('a-name').value.trim(),phone=$('a-phone').value.replace(/\D/g,'').slice(-10);
+  const name=($('a-name')||document.createElement("div")).value.trim(),phone=($('a-phone')||document.createElement("div")).value.replace(/\D/g,'').slice(-10);
   if(!name)return authErr('Please enter your name.');
   if(!/^[6-9]\d{9}$/.test(phone))return authErr('Please enter a correct 10-digit Indian mobile number.');
   if(users[email])return authErr('This email is already registered. Please log in.');
@@ -660,7 +646,7 @@ try{const saved=JSON.parse(localStorage.getItem('sm_notes')||'null');if(saved&&s
 let pay={};
 function openCheckout(item,base){
  const cu=currentUser();
- if(!cu||cu.guest){openAuth();toast('Please log in or sign up to buy a plan');return}
+ if(!cu||cu.guest){openAuth();toast('Login panni plan vaangunga');return}
  const paise=base*100+Math.floor(Math.random()*90)+10;
  const amt=(paise/100).toFixed(2);
  const order='SM'+Date.now().toString(36).toUpperCase();
@@ -977,7 +963,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

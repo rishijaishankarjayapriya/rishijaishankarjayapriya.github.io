@@ -160,9 +160,9 @@ footer a{color:#6ee7b7;font-weight:800}
       <button data-nav="pricing">Pricing</button>
     </nav>
     <div class="user-chip">
-      <span class="chip" id="userChip">Login to continue</span>
-      <button class="btn small secondary" id="authToggleBtn" type="button">Login / Signup</button>
-      <button class="btn small danger hidden" id="logoutBtn" type="button">Logout</button>
+      
+      
+      
     </div>
   </div>
 </header>
@@ -175,7 +175,7 @@ footer a{color:#6ee7b7;font-weight:800}
       <div class="hero-card">
         <span class="eyebrow">Smart admin for small clinics · Login to continue</span>
         <h2>Token queue, appointments, billing — all in one place.</h2>
-        <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Start now without an account — your data is saved in this browser.</p>
+        <p>Make reception easy: patient tokens, doctor appointments, printed bills and WhatsApp reminders. Login to continue — your data syncs to your account.</p>
         <div class="hero-actions">
           <button class="btn" type="button" data-goto="queue">+ New Token</button>
           <button class="btn secondary" type="button" data-goto="appts">Book Appointment</button>
@@ -218,34 +218,7 @@ footer a{color:#6ee7b7;font-weight:800}
       <div class="actions" style="margin-top:8px"><button class="btn" type="button" id="clearDemoBtn">Clear demo, start my own →</button></div></div>
 
     <!-- AUTH -->
-    <div class="card hidden" id="authCard" style="margin-top:18px">
-      <div class="section-head"><div><h2>Optional account</h2><p>Login to use TokenCare — your data syncs to your account.</p></div></div>
-      <div class="tabs">
-        <button type="button" id="tabSignup" class="active">Sign Up</button>
-        <button type="button" id="tabLogin">Login</button>
-      </div>
-      <form id="signupForm">
-        <div class="form-row">
-          <div><label for="suName">Your Name / Clinic Name *</label><input id="suName" required placeholder="e.g. Dr. Priya Clinic" autocomplete="name"></div>
-          <div><label for="suPhone">Indian Mobile Number *</label><input id="suPhone" required inputmode="numeric" maxlength="13" placeholder="98765 43210" autocomplete="tel"></div>
-        </div>
-        <div class="form-row">
-          <div><label for="suEmail">Email *</label><input id="suEmail" type="email" required placeholder="clinic@example.com" autocomplete="email"></div>
-          <div><label for="suPass">Password * (min 6 characters)</label><input id="suPass" type="password" required minlength="6" placeholder="••••••••" autocomplete="new-password"></div>
-        </div>
-        <div class="actions"><button class="btn" type="submit">Create Local Account</button>
-        </div>
-        <div class="note">Your clinic data saves in this browser with or without an account. It does not sync to another device yet.</div>
-      </form>
-      <form id="loginForm" class="hidden">
-        <div class="form-row">
-          <div><label for="liEmail">Email *</label><input id="liEmail" type="email" required placeholder="clinic@example.com" autocomplete="email"></div>
-          <div><label for="liPass">Password *</label><input id="liPass" type="password" required placeholder="••••••••" autocomplete="current-password"></div>
-        </div>
-        <div class="actions"><button class="btn" type="submit">Login</button>
-        </div>
-      </form>
-    </div>
+    
 
     <div class="grid3" style="margin-top:18px">
       <div class="card"><h3>🎟️ Token Queue</h3><p class="muted" style="margin-top:8px">Give a token as soon as a patient arrives. Call Next, waiting list and Done — no reception confusion.</p><div class="actions"><button class="btn small soft" data-goto="queue" type="button">Open Queue →</button></div></div>
@@ -451,7 +424,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
     <div class="card hidden" id="checkoutCard" style="margin-top:20px">
       <h3>💳 FamPay UPI Checkout</h3>
-      <div class="note warn hidden" id="checkoutAuthWarn" style="margin-top:10px"><b>Account required to buy:</b> please sign up or log in first so your payment can be verified. <button class="btn small" type="button" id="checkoutLoginBtn">Signup / Login</button></div>
+      <div class="note warn hidden" id="checkoutAuthWarn" style="margin-top:10px"><b>Account required to buy:</b> please sign up or log in first so your payment can be verified. </div>
       <p class="muted" style="margin-top:6px">Pay the exact amount — the unique paise identify your payment. A screenshot cannot unlock access.</p>
       <div class="grid2" style="margin-top:16px">
         <div class="qr-box">
@@ -603,7 +576,7 @@ function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.pa
 function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
 function isRealUser(){return !!(typeof session!=="undefined"&&session&&!session.guest&&session.email)}
 function persistData(key,val){save(key,val)} /* Login to continue: data persists in this browser. */
-function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");$("authCard").classList.remove("hidden");$("authCard").scrollIntoView({behavior:"smooth"});return false}
+function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("authCard")||document.createElement("div"))||document.createElement("div")).scrollIntoView({behavior:"smooth"});return false}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function todayStr(d){d=d||new Date();var m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -634,18 +607,18 @@ document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener(
 
 /* Auth */
 function renderSession(){
-  if(session&&session.name&&!session.guest){$("userChip").textContent="👋 "+session.name;$("logoutBtn").classList.remove("hidden");$("authToggleBtn").classList.add("hidden")}
-  else{$("userChip").textContent="Login to continue";$("logoutBtn").classList.add("hidden");$("authToggleBtn").classList.remove("hidden")}
+  if(session&&session.name&&!session.guest){(($("userChip")||document.createElement("div"))||document.createElement("div")).textContent="👋 "+session.name;(($("logoutBtn")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("authToggleBtn")||document.createElement("div"))||document.createElement("div")).classList.add("hidden")}
+  else{(($("userChip")||document.createElement("div"))||document.createElement("div")).textContent="Login to continue";(($("logoutBtn")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");(($("authToggleBtn")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden")}
 }
-$("authToggleBtn").addEventListener("click",function(){showView("home");$("authCard").classList.toggle("hidden")});
-$("tabSignup").addEventListener("click",function(){$("tabSignup").classList.add("active");$("tabLogin").classList.remove("active");$("signupForm").classList.remove("hidden");$("loginForm").classList.add("hidden")});
-$("tabLogin").addEventListener("click",function(){$("tabLogin").classList.add("active");$("tabSignup").classList.remove("active");$("loginForm").classList.remove("hidden");$("signupForm").classList.add("hidden")});
-function guestLogin(){$("authCard").classList.add("hidden");renderSession();toast("Login to continue — your data saves in this browser")}
-$("guestBtn1").addEventListener("click",guestLogin);
-$("guestBtn2").addEventListener("click",guestLogin);
-$("signupForm").addEventListener("submit",function(e){
+(($("authToggleBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){showView("home");(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.toggle("hidden")});
+(($("tabSignup")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.add("active");(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.remove("active");(($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden")});
+(($("tabLogin")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.add("active");(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.remove("active");(($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden")});
+function guestLogin(){(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");renderSession();toast("Login to continue — your data saves in this browser")}
+(($("guestBtn1")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guestLogin);
+(($("guestBtn2")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guestLogin);
+(($("signupForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",function(e){
   e.preventDefault();
-  var name=$("suName").value.trim(),phone=$("suPhone").value.trim(),email=$("suEmail").value.trim().toLowerCase(),pass=$("suPass").value;
+  var name=(($("suName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("suPhone")||document.createElement("div"))||document.createElement("div")).value.trim(),email=(($("suEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("suPass")||document.createElement("div"))||document.createElement("div")).value;
   if(!validIndianPhone(phone)){toast("Enter a correct 10-digit Indian mobile number");return}
   if(pass.length<6){toast("Password must be at least 6 characters");return}
   var users=load("tokencare_users",{});
@@ -653,18 +626,18 @@ $("signupForm").addEventListener("submit",function(e){
   users[email]={name:name,phone:cleanPhone(phone),email:email,passHash:simpleHash(email+":"+pass),created:new Date().toISOString()};
   save("tokencare_users",users);
   session={name:name,email:email,guest:false};save("tokencare_session",session);
-  $("authCard").classList.add("hidden");renderSession();toast("Welcome "+name+"! Local account ready ✅");
+  (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");renderSession();toast("Welcome "+name+"! Local account ready ✅");
 });
-$("loginForm").addEventListener("submit",function(e){
+(($("loginForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",function(e){
   e.preventDefault();
-  var email=$("liEmail").value.trim().toLowerCase(),pass=$("liPass").value;
+  var email=(($("liEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("liPass")||document.createElement("div"))||document.createElement("div")).value;
   var users=load("tokencare_users",{});
   var u=users[email];
   if(!u||u.passHash!==simpleHash(email+":"+pass)){toast("Email / password is wrong. Check and try again");return}
   session={name:u.name,email:email,guest:false};save("tokencare_session",session);
-  $("authCard").classList.add("hidden");renderSession();toast("Welcome back, "+u.name+"! 👋");
+  (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");renderSession();toast("Welcome back, "+u.name+"! 👋");
 });
-$("logoutBtn").addEventListener("click",function(){session=null;localStorage.removeItem("tokencare_session");renderSession();toast("Logged out. Your data stays in this browser")});
+(($("logoutBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){session=null;localStorage.removeItem("tokencare_session");renderSession();toast("Logged out. Your data stays in this browser")});
 
 /* Queue */
 function todaysTokens(){var t=todayStr();return tokens.filter(function(x){return x.date===t})}
@@ -764,7 +737,7 @@ $("waSelect").addEventListener("change",updateWa);
 $("waClinic").addEventListener("input",updateWa);
 $("apptForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var phone=$("aPhone").value.trim();
+  var phone=($("aPhone")||document.createElement("div")).value.trim();
   if(phone&&!validIndianPhone(phone)){toast("Check the patient mobile number (10 digits)");return}
   appts.push({id:uid(),patient:$("aPatient").value.trim(),phone:cleanPhone(phone),doctor:$("aDoctor").value.trim(),date:$("aDate").value,time:$("aTime").value,reason:$("aReason").value.trim(),created:Date.now()});
   persistData("tokencare_appts",appts);e.target.reset();$("aDate").value=todayStr();renderAll();toast("Appointment booked ✅");
@@ -920,7 +893,7 @@ document.querySelectorAll(".plan-btn").forEach(function(b){
     toast("Checkout ready — pay the exact amount ₹"+amountStr);
   });
 });
-$("checkoutLoginBtn").addEventListener("click",function(){requireAccountForPlan()});
+(($("checkoutLoginBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){requireAccountForPlan()});
 $("copyUpiBtn").addEventListener("click",function(){
   var id="9047070597@fam";
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(function(){toast("UPI ID copied: "+id)},function(){toast("UPI ID: "+id)})}
@@ -963,7 +936,7 @@ $("clearDemoBtn").addEventListener("click",function(){var keep=function(x){retur
 applySetup();
 $("aDate").value=todayStr();
 renderSession();
-$("authCard").classList.add("hidden"); /* No login at start: shown only from Login button or when buying. */
+(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden"); /* No login at start: shown only from Login button or when buying. */
 renderAll();
 })();
 </script>
@@ -1064,14 +1037,7 @@ function val(id){var e=$(id);return e?e.value.trim():""}
 function err(m){$("tcs-wiz-err").textContent=m||""}
 window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
 window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt>
-
-
-
-
-
-
-</body></html>");w.document.close()};
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
 function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
  $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
  $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
@@ -1336,7 +1302,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

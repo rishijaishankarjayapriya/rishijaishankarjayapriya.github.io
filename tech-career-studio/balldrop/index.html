@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;line-he
     <div class="pills">
       <span class="pill">🪙 <span id="coinsTop">0</span></span>
       <span class="pill">🏆 Best <span id="bestTop">0</span></span>
-      <span class="pill"><button id="authBtn">Login / Signup</button></span>
+      <span class="pill"></span>
       <span class="pill"><a href="../">← Tech Career Studio</a></span>
     </div>
   </div>
@@ -277,23 +277,7 @@ document.addEventListener("DOMContentLoaded",function(){
   </footer>
 </div>
 
-<div class="modal" id="authModal" hidden>
-  <div class="msheet">
-    <h2 id="authTitle">Welcome 👋</h2>
-    <p>Log in to save your score, coins and skins. email OTP — just email + password. Your account syncs to your account.</p>
-    <div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabSignup">Signup</button></div>
-    <div id="signupFields" hidden>
-      <label>Name</label><input id="auName" autocomplete="name" placeholder="Your name">
-      <label>Mobile (10 digit)</label><input id="auPhone" inputmode="numeric" maxlength="10" placeholder="9876543210">
-    </div>
-    <label>Email</label><input id="auEmail" type="email" autocomplete="email" placeholder="you@gmail.com">
-    <label>Password</label><input id="auPass" type="password" autocomplete="current-password" placeholder="••••••••">
-    <div class="err" id="authErr"></div>
-    <button class="bigbtn" id="authSubmit">Login</button>
-    <button class="ghostbtn" id="authGuest">Continue playing</button>
-    <button class="ghostbtn" id="authClose">Close</button>
-  </div>
-</div>
+
 
 <div class="modal" id="payModal" hidden>
   <div class="msheet">
@@ -631,43 +615,43 @@ function renderSkins(){
 /* ---------- auth ---------- */
 let authMode="login",user=store.get("user",null);
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)};
-function refreshAuthBtn(){$("authBtn").textContent=user?("👋 "+user.name+" • Logout"):"Login / Signup"}
-$("authBtn").onclick=()=>{
+function refreshAuthBtn(){(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=user?("👋 "+user.name+" • Logout"):"Profile"}
+(($("authBtn")||document.createElement("div"))||document.createElement("div")).onclick=()=>{
  if(user){user=null;store.set("user",null);refreshAuthBtn();return}
- $("authModal").hidden=false;
+ (($("authModal")||document.createElement("div"))||document.createElement("div")).hidden=false;
 };
-$("authClose").onclick=()=>$("authModal").hidden=true;
-$("authGuest").onclick=()=>{$("authModal").hidden=true;startGame(level,false)};
-$("guestBtn").onclick=()=>document.getElementById("howto").scrollIntoView({behavior:"smooth"});
+(($("authClose")||document.createElement("div"))||document.createElement("div")).onclick=()=>(($("authModal")||document.createElement("div"))||document.createElement("div")).hidden=true;
+(($("authGuest")||document.createElement("div"))||document.createElement("div")).onclick=()=>{(($("authModal")||document.createElement("div"))||document.createElement("div")).hidden=true;startGame(level,false)};
+($("guestBtn")||document.createElement("div")).onclick=()=>document.getElementById("howto").scrollIntoView({behavior:"smooth"});
 function setAuthMode(m){
  authMode=m;
- $("tabLogin").classList.toggle("on",m==="login");
- $("tabSignup").classList.toggle("on",m==="signup");
- $("signupFields").hidden=m!=="signup";
- $("authSubmit").textContent=m==="signup"?"Sign up":"Login";
- $("authErr").textContent="";
+ (($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="login");
+ (($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="signup");
+ (($("signupFields")||document.createElement("div"))||document.createElement("div")).hidden=m!=="signup";
+ (($("authSubmit")||document.createElement("div"))||document.createElement("div")).textContent=m==="signup"?"Sign up":"Login";
+ (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="";
 }
-$("tabLogin").onclick=()=>setAuthMode("login");
-$("tabSignup").onclick=()=>setAuthMode("signup");
-$("authSubmit").onclick=()=>{
- const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+(($("tabLogin")||document.createElement("div"))||document.createElement("div")).onclick=()=>setAuthMode("login");
+(($("tabSignup")||document.createElement("div"))||document.createElement("div")).onclick=()=>setAuthMode("signup");
+(($("authSubmit")||document.createElement("div"))||document.createElement("div")).onclick=()=>{
+ const email=(($("auEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("auPass")||document.createElement("div"))||document.createElement("div")).value;
  const users=store.get("users",{});
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("authErr").textContent="Enter a valid email address.";return}
- if(pass.length<6){$("authErr").textContent="Password must be at least 6 characters.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Enter a valid email address.";return}
+ if(pass.length<6){(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Password must be at least 6 characters.";return}
  if(authMode==="signup"){
-  const name=$("auName").value.trim(),phone=$("auPhone").value.trim();
-  if(name.length<2){$("authErr").textContent="Enter your name.";return}
-  if(!/^[6-9]\d{9}$/.test(phone)){$("authErr").textContent="Enter a valid 10-digit mobile number.";return}
-  if(users[email]){$("authErr").textContent="This email is already registered — please log in.";return}
+  const name=(($("auName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("auPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
+  if(name.length<2){(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Enter your name.";return}
+  if(!/^[6-9]\d{9}$/.test(phone)){(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Enter a valid 10-digit mobile number.";return}
+  if(users[email]){(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="This email is already registered — please log in.";return}
   users[email]={name,phone,pass:hash(pass)};store.set("users",users);
   user={name,email};
  }else{
   const u=users[email];
-  if(!u||u.pass!==hash(pass)){$("authErr").textContent="Email or password is incorrect. New here? Please sign up.";return}
+  if(!u||u.pass!==hash(pass)){(($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Email or password is incorrect. New here? Please sign up.";return}
   user={name:u.name,email};
  }
  store.set("user",user);refreshAuthBtn();
- $("authModal").hidden=true;showCombo("Welcome "+user.name+"! 🎉");
+ (($("authModal")||document.createElement("div"))||document.createElement("div")).hidden=true;showCombo("Welcome "+user.name+"! 🎉");
 };
 /* ---------- pricing + FamPay ---------- */
 const PLANS=[
@@ -1014,7 +998,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

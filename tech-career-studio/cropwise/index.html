@@ -214,47 +214,7 @@ footer{margin:44px 0 0;padding-top:22px;border-top:1px dashed var(--soil);color:
           <div id="weatherBox"><p class="sub">Loading weather… please wait a moment.</p></div>
         </article>
 
-        <article class="card hidden" id="authCard">
-          <span class="tag">Optional account</span>
-          <h2 id="authTitle">Optional login</h2>
-          <p class="sub">Login to use CropWise — your entries sync to your account. Email OTP / Google login.</p>
-          <div id="authForms">
-            <div class="row" role="tablist" aria-label="Login or signup">
-              <button class="btn green small" id="tabLogin" type="button">Login</button>
-              <button class="btn ghost-dark small" id="tabSignup" type="button">New account (Signup)</button>
-            </div>
-            <form id="loginForm" autocomplete="on">
-              <label for="liEmail">Email</label>
-              <input id="liEmail" type="email" required placeholder="you@example.com">
-              <label for="liPass">Password</label>
-              <input id="liPass" type="password" required minlength="6" placeholder="Password">
-              <p class="err" id="loginErr"></p>
-              <button class="btn green" type="submit" style="width:100%">Login →</button>
-            </form>
-            <form id="signupForm" class="hidden" autocomplete="on">
-              <label for="suName">Your name</label>
-              <input id="suName" type="text" required placeholder="e.g. Murugan S">
-              <div class="form-2">
-                <div><label for="suPhone">Mobile number (India)</label>
-                <input id="suPhone" type="tel" required inputmode="numeric" placeholder="9876543210" maxlength="13"></div>
-                <div><label for="suEmail">Email</label>
-                <input id="suEmail" type="email" required placeholder="you@example.com"></div>
-              </div>
-              <label for="suPass">Password (minimum 6 letters)</label>
-              <input id="suPass" type="password" required minlength="6" placeholder="Enter a strong password">
-              <p class="err" id="signupErr"></p>
-              <button class="btn" type="submit" style="width:100%">Create account →</button>
-            </form>
-            <p style="text-align:center;margin:16px 0 0">
-              
-            </p>
-          </div>
-          <div id="authDone" class="hidden">
-            <p class="ok" id="welcomeLine"></p>
-            <p class="sub">Your entries sync to your account. They do not sync to another phone yet.</p>
-            <button class="btn ghost-dark small" id="logoutBtn" type="button">Logout</button>
-          </div>
-        </article>
+        
       </div>
 
       <div class="grid c3">
@@ -577,49 +537,49 @@ function renderAuth(){
   var session = localStorage.getItem("cropwise_session");
   var user = getUser();
   if(session && session!=="guest"){
-    $("authCard").classList.remove("hidden");
-    $("authForms").classList.add("hidden"); $("authDone").classList.remove("hidden");
+    (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");
+    ($("authForms")||document.createElement("div")).classList.add("hidden"); (($("authDone")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");
     var name = (user && user.name ? user.name : session);
-    $("welcomeLine").textContent = "Welcome, " + name + "! 👋";
+    (($("welcomeLine")||document.createElement("div"))||document.createElement("div")).textContent = "Welcome, " + name + "! 👋";
     $("heroUserLine").textContent = "Welcome " + name + " — your entries sync to your account.";
   } else {
-    $("authCard").classList.add("hidden");
-    $("authForms").classList.remove("hidden"); $("authDone").classList.add("hidden");
+    (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
+    ($("authForms")||document.createElement("div")).classList.remove("hidden"); (($("authDone")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
     $("heroUserLine").textContent = "Login to continue: your entries sync to your account. ";
   }
 }
-$("tabLogin").addEventListener("click",function(){ $("loginForm").classList.remove("hidden"); $("signupForm").classList.add("hidden"); });
-$("tabSignup").addEventListener("click",function(){ $("signupForm").classList.remove("hidden"); $("loginForm").classList.add("hidden"); });
-$("signupForm").addEventListener("submit",function(e){
+(($("tabLogin")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){ (($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden"); (($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden"); });
+(($("tabSignup")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){ (($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden"); (($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden"); });
+(($("signupForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",function(e){
   e.preventDefault();
-  var name=$("suName").value.trim(), phone=$("suPhone").value.replace(/[\s-]/g,""), email=$("suEmail").value.trim().toLowerCase(), pass=$("suPass").value;
-  if(!name){ $("signupErr").textContent="Please enter your name."; return; }
-  if(!/^(\+91)?[6-9]\d{9}$/.test(phone)){ $("signupErr").textContent="Please enter a correct 10-digit Indian mobile number."; return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("signupErr").textContent="Please enter a correct email address."; return; }
-  if(pass.length<6){ $("signupErr").textContent="Password must be at least 6 characters."; return; }
+  var name=(($("suName")||document.createElement("div"))||document.createElement("div")).value.trim(), phone=(($("suPhone")||document.createElement("div"))||document.createElement("div")).value.replace(/[\s-]/g,""), email=(($("suEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(), pass=(($("suPass")||document.createElement("div"))||document.createElement("div")).value;
+  if(!name){ (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent="Please enter your name."; return; }
+  if(!/^(\+91)?[6-9]\d{9}$/.test(phone)){ (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent="Please enter a correct 10-digit Indian mobile number."; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent="Please enter a correct email address."; return; }
+  if(pass.length<6){ (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent="Password must be at least 6 characters."; return; }
   localStorage.setItem("cropwise_user", JSON.stringify({name:name,phone:phone,email:email,passHash:simpleHash(email+":"+pass)}));
-  $("signupErr").textContent=""; setSession(email);
+  (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent=""; setSession(email);
 });
-$("loginForm").addEventListener("submit",function(e){
+(($("loginForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",function(e){
   e.preventDefault();
-  var email=$("liEmail").value.trim().toLowerCase(), pass=$("liPass").value, user=getUser();
-  if(!user){ $("loginErr").textContent="No account found in this browser. Sign up first, or continue without an account."; return; }
-  if(user.email!==email || user.passHash!==simpleHash(email+":"+pass)){ $("loginErr").textContent="Email / password is incorrect. Please check and try again."; return; }
-  $("loginErr").textContent=""; setSession(email);
+  var email=(($("liEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(), pass=(($("liPass")||document.createElement("div"))||document.createElement("div")).value, user=getUser();
+  if(!user){ (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent="No account found in this browser. Sign up first, or continue with your account."; return; }
+  if(user.email!==email || user.passHash!==simpleHash(email+":"+pass)){ (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent="Email / password is incorrect. Please check and try again."; return; }
+  (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent=""; setSession(email);
 });
 function guest(){ showPage("payir"); }
-$("guestBtn").addEventListener("click",guest);
-$("guestBtnHero").addEventListener("click",guest);
-$("logoutBtn").addEventListener("click",function(){ localStorage.removeItem("cropwise_session"); renderAuth(); });
+(($("guestBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guest);
+(($("guestBtnHero")||document.createElement("div"))||document.createElement("div")).addEventListener("click",guest);
+(($("logoutBtn")||document.createElement("div"))||document.createElement("div")).addEventListener("click",function(){ localStorage.removeItem("cropwise_session"); renderAuth(); });
 renderAuth();
 function isRealUser(){ var ses=localStorage.getItem("cropwise_session"); return !!ses && ses!=="guest" && !!getUser(); }
 function requireAccount(msg){
   if(isRealUser()) return true;
   showPage("vayal");
-  $("authCard").classList.remove("hidden");
-  $("signupForm").classList.remove("hidden"); $("loginForm").classList.add("hidden");
-  $("signupErr").textContent = msg || "Please sign up or log in to buy a plan. Using the tools syncs to your account.";
-  $("authCard").scrollIntoView({behavior:"smooth",block:"start"});
+  (($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");
+  (($("signupForm")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden"); (($("loginForm")||document.createElement("div"))||document.createElement("div")).classList.add("hidden");
+  (($("signupErr")||document.createElement("div"))||document.createElement("div")).textContent = msg || "Please sign up or log in to buy a plan. Using the tools syncs to your account.";
+  (($("authCard")||document.createElement("div"))||document.createElement("div")).scrollIntoView({behavior:"smooth",block:"start"});
   return false;
 }
 
@@ -1106,7 +1066,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

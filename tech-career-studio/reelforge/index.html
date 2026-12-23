@@ -99,7 +99,7 @@ footer b{color:#fff}
 <header><div class="wrap nav">
 <a href="../" style="display:flex;align-items:center;gap:11px"><span class="logo-badge">🎬</span><span class="logo">Reel<span>Forge</span></span></a>
 <nav><a href="#poster-sec">Poster</a><a href="#script-sec">Reel Script</a><a href="#caption-sec">Caption</a><a href="#calendar-sec">Calendar</a><a href="#pricing">Pricing</a></nav>
-<button class="btn small ghost" id="authBtn" onclick="openAuth()">Login</button>
+
 <button class="btn small" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">Try free</button>
 </div></header>
 
@@ -284,19 +284,7 @@ Privacy: your details stay on your device (local storage). Your account syncs yo
 <a href="#poster-sec"><i>🎨</i>Poster</a><a href="#script-sec"><i>🎤</i>Script</a><a href="#caption-sec"><i>✍️</i>Caption</a><a href="#calendar-sec"><i>📅</i>Calendar</a><a href="#pricing"><i>💎</i>Price</a>
 </nav>
 
-<div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
-<h3 id="authTitle">Welcome 👋</h3><p class="note">Email OTP / Google login. Your account syncs your data across phones.</p>
-<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
-<div id="signupFields" style="display:none">
-<div class="field"><label>Full name</label><input id="aName" placeholder="Your name"></div>
-<div class="field"><label>Mobile number</label><input id="aPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
-</div>
-<div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@gmail.com"></div>
-<div class="field"><label>Password</label><input id="aPass" type="password" placeholder="Password"></div>
-<button class="btn" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
 
-<p class="msg" id="authMsg"></p>
-</div></div>
 
 <div class="modal" id="payModal"><div class="sheet"><button class="x" onclick="closeModal('payModal')">✕</button>
 <h3 id="payTitle">Payment</h3><p class="note">Pay the exact amount with UPI. The paise amount is unique to your order — please do not change it.</p>
@@ -322,19 +310,19 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
 
 /* ---------- Auth (cloud sync) ---------- */
 let authMode="login";
-function openAuth(){$("authModal").classList.add("open")}
-function authTab(m){authMode=m;$("tabLogin").classList.toggle("on",m==="login");$("tabSignup").classList.toggle("on",m==="signup");$("signupFields").style.display=m==="signup"?"block":"none";$("authGo").textContent=m==="signup"?"Create account":"Login";$("authMsg").textContent=""}
+function openAuth(){(($("authModal")||document.createElement("div"))||document.createElement("div")).classList.add("open")}
+function authTab(m){authMode=m;(($("tabLogin")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="login");(($("tabSignup")||document.createElement("div"))||document.createElement("div")).classList.toggle("on",m==="signup");(($("signupFields")||document.createElement("div"))||document.createElement("div")).style.display=m==="signup"?"block":"none";(($("authGo")||document.createElement("div"))||document.createElement("div")).textContent=m==="signup"?"Create account":"Login";(($("authMsg")||document.createElement("div"))||document.createElement("div")).textContent=""}
 function users(){try{return JSON.parse(localStorage.getItem(APP+"_users")||"{}")}catch(e){return{}}}
 function setSession(email,name){localStorage.setItem(APP+"_session",JSON.stringify({email,name}));refreshAuth()}
-function refreshAuth(){try{const s=JSON.parse(localStorage.getItem(APP+"_session")||"null");$("authBtn").textContent=s?("👋 "+(s.name||s.email).split(" ")[0]):"Login";if(s&&s.email)$("payEmail").value=s.email}catch(e){}}
+function refreshAuth(){try{const s=JSON.parse(localStorage.getItem(APP+"_session")||"null");(($("authBtn")||document.createElement("div"))||document.createElement("div")).textContent=s?("👋 "+(s.name||s.email).split(" ")[0]):"Login";if(s&&s.email)$("payEmail").value=s.email}catch(e){}}
 function doAuth(){
- const email=$("aEmail").value.trim().toLowerCase(),pass=$("aPass").value,msg=$("authMsg");
+ const email=(($("aEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($("aPass")||document.createElement("div"))||document.createElement("div")).value,msg=(($("authMsg")||document.createElement("div"))||document.createElement("div"));
  msg.className="msg err";
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter a correct email address.";return}
  if(pass.length<6){msg.textContent="Password must be at least 6 characters.";return}
  const u=users();
  if(authMode==="signup"){
-  const name=$("aName").value.trim(),phone=$("aPhone").value.trim();
+  const name=(($("aName")||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($("aPhone")||document.createElement("div"))||document.createElement("div")).value.trim();
   if(name.length<2){msg.textContent="Please enter your name.";return}
   if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent="Please enter a correct 10-digit mobile number.";return}
   if(u[email]){msg.textContent="This email is already registered — please log in.";return}
@@ -757,7 +745,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

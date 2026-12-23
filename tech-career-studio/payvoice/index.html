@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#7dffb0"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#7dffb0" stroke-width="2" stroke-linecap="round"/></svg></span>PayVoice</a>
 <nav><a href="#soundbox">Soundbox</a><a href="#languages">Languages</a><a href="#poster">Poster</a><a href="#history">History</a><a href="#plans">Plans</a><a href="../">Tech Career Studio</a></nav>
-<button class="btn btn-ghost btn-sm" id="authBtn" onclick="openAuth()">Login</button>
+
 </div></header>
 
 <div class="wrap hero">
@@ -361,21 +361,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <a href="#plans"><span>⭐</span>Free Trial</a>
 </nav>
 
-<div class="modal hidden" id="authModal"><div class="box">
-<h2 id="authTitle">Welcome to PayVoice</h2>
-<p class="sub">Optional — PayVoice works fully without login, free trial for now. Login only saves your profile on this device.</p>
-<div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
-<div id="signupFields" class="hidden">
-<label>Your name</label><input id="authName" placeholder="Full name" autocomplete="name">
-<label>Mobile number</label><input id="authPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile">
-</div>
-<label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
-<label>Password</label><input id="authPass" type="password" placeholder="Your password" autocomplete="current-password">
-<div class="err" id="authErr"></div>
-<button class="btn btn-green" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
-<button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeAuth()">Continue without login</button>
-<p class="sub" style="margin-top:12px">email OTP. Account is stored only on this device in this web version.</p>
-</div></div>
+
 
 <div class="counter hidden" id="counter">
 <h2 id="counterShop"></h2>
@@ -610,25 +596,25 @@ $('planGrid').innerHTML='<div class="plan pop" style="grid-column:1/-1;max-width
 /* auth (local only) */
 let authMode='login';
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
-function openAuth(){$('authModal').classList.remove('hidden')}
-function closeAuth(){$('authModal').classList.add('hidden')}
-function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');$('signupFields').classList.toggle('hidden',m==='login');$('authGo').textContent=m==='login'?'Login':'Create account';$('authErr').textContent=''}
-function renderAuth(){const u=store.get('session',null);$('authBtn').textContent=u?('👤 '+u.name.split(' ')[0]+' · Logout'):'Login';$('authBtn').onclick=u?()=>{store.set('session',null);renderAuth()}:openAuth}
+function openAuth(){(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.remove('hidden')}
+function closeAuth(){(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('hidden')}
+function authTab(m){authMode=m;(($('tabLogin')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='login');(($('tabSignup')||document.createElement("div"))||document.createElement("div")).classList.toggle('on',m==='signup');(($('signupFields')||document.createElement("div"))||document.createElement("div")).classList.toggle('hidden',m==='login');(($('authGo')||document.createElement("div"))||document.createElement("div")).textContent=m==='login'?'Login':'Create account';(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent=''}
+function renderAuth(){const u=store.get('session',null);(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=u?('👤 '+u.name.split(' ')[0]+' · Logout'):'Login';(($('authBtn')||document.createElement("div"))||document.createElement("div")).onclick=u?()=>{store.set('session',null);renderAuth()}:openAuth}
 function doAuth(){
-  const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value;
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('authErr').textContent='Enter a valid email.';return}
-  if(pass.length<6){$('authErr').textContent='Password must be at least 6 characters.';return}
+  const email=($('authEmail')||document.createElement("div")).value.trim().toLowerCase(),pass=($('authPass')||document.createElement("div")).value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter a valid email.';return}
+  if(pass.length<6){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Password must be at least 6 characters.';return}
   const users=store.get('users',{});
   if(authMode==='signup'){
-    const name=$('authName').value.trim(),phone=$('authPhone').value.trim();
-    if(!name){$('authErr').textContent='Enter your name.';return}
-    if(!/^[6-9]\d{9}$/.test(phone)){$('authErr').textContent='Enter a valid 10-digit Indian mobile number.';return}
-    if(users[email]){$('authErr').textContent='Account already exists. Please login.';return}
+    const name=($('authName')||document.createElement("div")).value.trim(),phone=($('authPhone')||document.createElement("div")).value.trim();
+    if(!name){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter your name.';return}
+    if(!/^[6-9]\d{9}$/.test(phone)){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter a valid 10-digit Indian mobile number.';return}
+    if(users[email]){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Account already exists. Please login.';return}
     users[email]={name,phone,pass:hash(pass)};store.set('users',users);
     store.set('session',{name,email});
   }else{
     const u=users[email];
-    if(!u||u.pass!==hash(pass)){$('authErr').textContent='Email or password is incorrect.';return}
+    if(!u||u.pass!==hash(pass)){(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Email or password is incorrect.';return}
     store.set('session',{name:u.name,email});
   }
   closeAuth();renderAuth();
@@ -928,7 +914,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

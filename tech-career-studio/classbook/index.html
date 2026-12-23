@@ -46,14 +46,14 @@ footer{margin-top:56px;background:var(--ink);color:#c7d2fe;padding:36px 0;border
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1e1b4b"></head><body>
 <header><div class="wrap nav"><a class="logo" href="#"><i>🎓</i>ClassBook</a>
 <nav><a href="#app">App</a><a href="#pricing">Pricing</a><a href="../">← Tech Career Studio</a></nav>
-<span id="authArea" style="margin-left:auto"></span></div></header>
+</div></header>
 
 <div class="hero"><div class="wrap">
 <span class="badge">Schools • Tuition Centres • Salem → India</span>
 <h1>School register, attendance &amp; fees — <em>all in one app!</em></h1>
 <p>Student register, daily attendance with %, fees collection + due list, homework &amp; notice board, parent WhatsApp updates. Login to start.</p>
-<div class="cta"><a class="btn yel" href="#app" style="text-decoration:none">▶ Start with my students</a><button class="btn ghost" onclick="clearSample()">Clear sample data, start my own</button><a class="btn" href="#pricing">See plans · ₹10 trial</a></div>
-<p class="note" style="color:#e0e7ff;margin-top:14px">Students marked SAMPLE are examples. your data syncs to your account.</p>
+<div class="cta"><a class="btn yel" href="#app" style="text-decoration:none">▶ Start with my students</a><a class="btn" href="#pricing">See plans · ₹10 trial</a></div>
+<p class="note" style="color:#e0e7ff;margin-top:14px">Add your own students — data syncs to your account.</p>
 </div></div>
 
 <div class="wrap"><div class="stats">
@@ -64,8 +64,8 @@ footer{margin-top:56px;background:var(--ink);color:#c7d2fe;padding:36px 0;border
 </div></div>
 
 <section id="app"><div class="wrap">
-<h2>🏫 Class Manager</h2><p class="sub">Sample students are labelled SAMPLE. One tap clears them, then add your own (name, fee, photo optional) — setup under 2 minutes, synced to your account.</p>
-<p class="row"><button class="btn" onclick="clearSample()">Clear sample data, start my own</button></p>
+<h2>🏫 Class Manager</h2><p class="sub">Add your own students (name, fee, photo optional) — setup under 2 minutes, synced to your account.</p>
+<p class="row"></p>
 <div class="tabs" id="tabs">
 <button class="tab on" data-p="students">👩‍🎓 Students</button><button class="tab" data-p="attendance">✅ Attendance</button>
 <button class="tab" data-p="fees">💰 Fees</button><button class="tab" data-p="board">📌 Homework &amp; Notices</button></div>
@@ -208,16 +208,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu<br><br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
-<div class="modal" id="authModal"><div class="sheet">
-<h3 id="authTitle">Signup</h3><p class="note">Email + password only. email OTP. Account is local to this device only.</p>
-<form id="authForm" class="mt" style="display:grid;gap:12px">
-<div id="nameRow"><label>Your Name / School Name</label><input id="aName" placeholder="e.g. Sri Vidya Tuition Centre"></div>
-<div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
-<div><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
-<div><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="Min 6 characters"></div>
-<p class="err" id="authErr"></p><button class="btn" type="submit" id="authBtn">Create Account</button></form>
-<p class="note mt" id="authSwitch"></p>
-<button class="btn ghost sm mt" onclick="closeModal('authModal')">Close</button></div></div>
+
 
 <div class="modal" id="payModal"><div class="sheet" id="paySheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -234,17 +225,11 @@ function save(k,v){localStorage.setItem(APP+'_'+k,JSON.stringify(v))}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
 
 /* ---------- data ---------- */
-let students=load('students',null);
-if(!students){students=[
-{id:1,name:'Anitha R (Sample)',cls:'10',phone:'',fee:1200,sample:1},
-{id:2,name:'Kavin M (Sample)',cls:'10',phone:'',fee:1200,sample:1},
-{id:3,name:'Priya S (Sample)',cls:'8',phone:'',fee:900,sample:1},
-{id:4,name:'Arun V (Sample)',cls:'Tuition Batch',phone:'',fee:800,sample:1}];save('students',students)}
+let students=(load('students',[])||[]).filter(x=>!x.sample&&!x.demo);save('students',students)
 let photoData='';
 function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){toast('Photo is large — will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
 function clearSample(){students=students.filter(x=>!x.sample&&!x.demo);notices=notices.filter(x=>!x.sample&&!x.demo);save('students',students);save('notices',notices);renderStudents();renderNotices();toast('Sample data cleared — add your first student');document.getElementById('app').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('sName').focus(),350)}
-let fees=load('fees',[]),attendance=load('attendance',{}),notices=load('notices',[
-{id:1,type:'Homework',cls:'10',msg:'Complete Maths Ex 5.1 + Science diagram (Sample)',date:today(),sample:1}]);
+let fees=load('fees',[]),attendance=load('attendance',{}),notices=(load('notices',[])||[]).filter(x=>!x.sample&&!x.demo);
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
@@ -262,7 +247,7 @@ return `<div class="card">${s.photo?`<img src="${s.photo}" alt="" style="width:6
 <p>Class <b>${esc(s.cls)}</b> • Fee ${inr(s.fee)}/month<br>Paid ${inr(paidOf(s.id))} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Fees Clear ✓</span>'}</p>
 <div class="row mt">${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Parent WhatsApp</a>`:'<span class="pill info">No phone added</span>'}
 <button class="btn sm ghost" onclick="delStudent(${s.id})">Delete</button></div></div>`}).join('')
-:(students.length?'<div class="card"><p>🔍 No student matches your search.</p></div>':'<div class="card"><p>No students yet. Add your first student with the form above.</p></div>');
+:(students.length?'<div class="card"><p>🔍 No student matches your search.</p></div>':'<div class="card"><p>No students yet.<br><b>＋ Add your first student</b> with the form above.</p></div>');
 $('fStudent').innerHTML=students.map(s=>`<option value="${s.id}">${esc(s.name)} — Class ${esc(s.cls)}</option>`).join('');
 renderStats();renderAttendance();renderFees()}
 $('stuForm').onsubmit=e=>{e.preventDefault();
@@ -336,27 +321,27 @@ $('stDue').textContent=inr(students.reduce((a,s)=>a+Math.max(0,s.fee-paidOf(s.id
 
 /* ---------- auth ---------- */
 let authMode='signup';
-function openAuth(m){authMode=m;$('authModal').classList.add('on');$('authErr').textContent='';
-$('authTitle').textContent=m==='signup'?'🎓 ClassBook Signup':'🔑 ClassBook Login';
-$('authBtn').textContent=m==='signup'?'Create Account':'Login';
-$('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.display=m==='signup'?'block':'none';
-$('authSwitch').innerHTML=m==='signup'?'Already have an account? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
+function openAuth(m){authMode=m;(($('authModal')||document.createElement("div"))||document.createElement("div")).classList.add('on');(($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='';
+(($('authTitle')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'🎓 ClassBook Signup':'🔑 ClassBook Login';
+(($('authBtn')||document.createElement("div"))||document.createElement("div")).textContent=m==='signup'?'Create Account':'Login';
+(($('nameRow')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';(($('phoneRow')||document.createElement("div"))||document.createElement("div")).style.display=m==='signup'?'block':'none';
+(($('authSwitch')||document.createElement("div"))||document.createElement("div")).innerHTML=m==='signup'?'Already have an account? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
 :'No account yet? <a href="#" onclick="openAuth(\'signup\');return false"><b>Sign up</b></a>'}
 function closeModal(id){$(id).classList.remove('on')}
-$('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
+(($('authForm')||document.createElement("div"))||document.createElement("div")).onsubmit=e=>{e.preventDefault();const email=(($('aEmail')||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(),pass=(($('aPass')||document.createElement("div"))||document.createElement("div")).value;
 let users=load('users',{});
-if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
-if(!name)return $('authErr').textContent='Enter your name';
-if(phone.length!==10)return $('authErr').textContent='Enter a correct 10-digit Indian phone number';
-if(users[email])return $('authErr').textContent='This email is already registered — please log in';
+if(authMode==='signup'){const name=(($('aName')||document.createElement("div"))||document.createElement("div")).value.trim(),phone=(($('aPhone')||document.createElement("div"))||document.createElement("div")).value.replace(/\D/g,'').slice(-10);
+if(!name)return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter your name';
+if(phone.length!==10)return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Enter a correct 10-digit Indian phone number';
+if(users[email])return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='This email is already registered — please log in';
 users[email]={name,phone,pass:hash(pass)};save('users',users);save('session',{email,name});
 toast('🎉 Welcome '+name+'!')}
-else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email / password is wrong';
+else{const u=users[email];if(!u||u.pass!==hash(pass))return (($('authErr')||document.createElement("div"))||document.createElement("div")).textContent='Email / password is wrong';
 save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
 closeModal('authModal');renderAuth()};
 function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
 function renderAuth(){const s=load('session',null);
-$('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
+(($('authArea')||document.createElement("div"))||document.createElement("div")).innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
 :`<button class="btn sm ghost" onclick="openAuth('login')">Account</button>`}
 
 /* ---------- pricing + FamPay ---------- */
@@ -776,7 +761,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");

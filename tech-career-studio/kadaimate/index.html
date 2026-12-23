@@ -385,7 +385,7 @@ img{max-width:100%}
 <div class="logo">🛒</div>
 <div class="brand"><b>Kadai<span>Mate</span> AI</b><small>WhatsApp shop manager · by Tech Career Studio, Salem</small></div>
 <div class="top-right">
-<span class="pill live">● SAMPLE SHOP DATA</span>
+<span class="pill live">● MY SHOP</span>
 <span class="pill hideS" id="todayPill"></span>
 <a class="btn small ghost" href="../products.html">← TCS Products</a>
 </div></div></header>
@@ -396,11 +396,11 @@ img{max-width:100%}
 <section class="app-home" id="appHome">
  <div class="greet"><small>Vanakkam 👋 · KadaiMate App</small><h1>Innaiki unga kadaikku enna venum?</h1><p>Order, bill, udhaar, stock, profit — customer thevai first, ellame clear-aa inga irukku.</p></div>
  <div id="ownShopCard" style="background:#fff8ea;border:2px solid #e8a33d;border-radius:18px;padding:16px;margin:14px 0;color:#3a2a05">
-  <b id="ownShopTitle">🏪 Idhu SAMPLE shop — unga kadai illa</b>
-  <p id="ownShopText" style="margin:6px 0 12px">Ippo kaatradhu sample products/customers (Sri Murugan Stores). Unga own products vechu start panna 2 minute dhaan — unga data account-la sync aagum.</p>
+  <b id="ownShopTitle">🏪 Unga kadai — unga products add pannunga</b>
+  <p id="ownShopText" style="margin:6px 0 12px">Ungaloda own products dhaan inga varum. First product add pannunga — name + price podhum, data account-la sync aagum.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button type="button" id="clearSampleBtn" style="padding:13px 18px;border:0;border-radius:99px;background:#0b7a4b;color:#fff;font-weight:950;cursor:pointer">🧹 Clear sample, start my own shop</button>
-   <button type="button" id="addOwnBtn" style="padding:13px 18px;border-radius:99px;border:2px solid #0b7a4b;background:#fff;color:#0b7a4b;font-weight:950;cursor:pointer">➕ Add my product</button>
+   
+   <button type="button" id="addOwnBtn" style="padding:13px 18px;border-radius:99px;border:2px solid #0b7a4b;background:#fff;color:#0b7a4b;font-weight:950;cursor:pointer">➕ Add product</button>
   </div>
   <form id="ownProductForm" style="display:none;margin-top:14px;gap:10px;flex-wrap:wrap;align-items:end">
    <label style="font-weight:800">Product name *<input name="name" required placeholder="Groundnut Oil 1L" style="display:block;padding:11px;border-radius:10px;border:1px solid #c9a86a;margin-top:4px"></label>
@@ -423,7 +423,7 @@ img{max-width:100%}
   <button class="need" data-goto="landing"><span class="ic" style="background:#fff4d6">⏱️</span><b>₹10 Trial / Live</b><span>1 day Live Mode, UPI pay + access code</span><span class="go">Trial start →</span></button>
   <button class="need" data-goto="pro"><span class="ic" style="background:#ffe9f3">🚀</span><b>Pro Tools</b><span>GST, barcode, printer, Tally</span><span class="go">Tools open →</span></button>
  </div>
- <p class="muted small" style="margin:10px 2px 0">📊 Keezha numbers sample shop-oda — order/bill panna live update aagum. Own shop start panna unga numbers varum.</p><div class="today-strip"><div><small>Orders today</small><b id="homeOrders">–</b></div><div><small>Udhaar pending</small><b id="homeUdhaar">–</b></div><div><small>Low stock</small><b id="homeLow">–</b></div></div>
+ <p class="muted small" style="margin:10px 2px 0">📊 Unga shop numbers — order/bill panna live update aagum.</p><div class="today-strip"><div><small>Orders today</small><b id="homeOrders">–</b></div><div><small>Udhaar pending</small><b id="homeUdhaar">–</b></div><div><small>Low stock</small><b id="homeLow">–</b></div></div>
 </section>
 <div id="landingWrap" aria-label="About KadaiMate, pricing and download"></div>
 
@@ -437,7 +437,7 @@ img{max-width:100%}
 <button class="btn" data-goto="ai">🧠 AI Brain — forecast &amp; profit</button>
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20enakku%20kadai%20irukku.%20KadaiMate%20AI%20pilot-la%20join%20panna%20details%20venum.">Join Salem pilot →</a>
 </div>
-<p class="note" style="margin-top:16px">✅ This is a real working sample — orders, bills, udhaar, stock and profit all update live and sync to your account. Sample shop data only; no real payment is collected here. Real WhatsApp API pilot-la connect aagum — inga order demo try pannunga.</p>
+<p class="note" style="margin-top:16px">✅ Orders, bills, udhaar, stock and profit — ellame unga own data, account-la sync aagum.</p>
 </div>
 <aside class="shop-card">
 <h3>🏪 <span id="shopName"></span></h3>
@@ -446,7 +446,7 @@ img{max-width:100%}
 <div class="shop-row"><span>Udhaar outstanding</span><b id="shopUdhaar">–</b></div>
 <div class="shop-row"><span>Low-stock items</span><b id="shopLow">–</b></div>
 <div class="shop-row"><span>Data</span><b>Synced to account ✓</b></div>
-<div class="actions"><button class="btn small danger" id="resetDemo">↺ Reset sample data</button></div>
+<div class="actions"><button class="btn small danger" id="resetDemo">Load sample data (example only)</button></div>
 </aside>
 </section>
 
@@ -479,79 +479,6 @@ img{max-width:100%}
 <button class="tour-step" data-goto="pos"><b>Step 4 · POS</b><p>Counter bill + loyalty points try pannunga.</p></button>
 </div></section>
 
-
-<!-- ===== Login / Signup (kadaimate) ===== -->
-<div id="kadaimateAuth" style="background:linear-gradient(145deg,#063d28,#0b7a4b);color:#fff;border-radius:24px;padding:20px;margin:16px 0;border:2px solid #f2c66d">
-<h2 style="margin:0 0 4px">🛒 KadaiMate Owner Login</h2>
-<p style="margin:0 0 12px;opacity:.85;font-size:.92rem">Shop owner account — Live Mode, trial code ellame unga registered email-ku tied.<br>Account cloud-la sync aagum — endha phone-layum same login. Registered email/phone dhaan payment, access code, certificate-ku tied.</p>
-<div id="kadaimateAuthStatus" style="font-weight:800;margin-bottom:10px"></div>
-<div id="kadaimateAuthForms">
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-<button type="button" data-atab="login" style="padding:9px 16px;border-radius:99px;border:2px solid #f2c66d;background:#ffd98a;color:#2a1a02;font-weight:900;cursor:pointer">Login</button>
-<button type="button" data-atab="signup" style="padding:9px 16px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Signup</button>
-</div>
-<form data-aform="login">
-<label style="display:block;font-weight:800;margin:8px 0 4px">Email / Phone<input name="id" type="text" inputmode="email" autocomplete="username" required placeholder="you@example.com / 9876543210" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
-<label style="display:block;font-weight:800;margin:8px 0 4px">Password<input name="pw" type="password" required placeholder="Password" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
-<button style="margin-top:12px;padding:13px 22px;border:0;border-radius:99px;background:#ffd98a;color:#2a1a02;font-weight:950;cursor:pointer">Login →</button>
-</form>
-<form data-aform="signup" style="display:none">
-<label style="display:block;font-weight:800;margin:8px 0 4px">Name<input name="name" required placeholder="Unga peru" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
-<label style="display:block;font-weight:800;margin:8px 0 4px">Phone (Indian mobile)<input name="phone" required inputmode="tel" placeholder="9876543210" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
-<label style="display:block;font-weight:800;margin:8px 0 4px">Email<input name="email" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
-<label style="display:block;font-weight:800;margin:8px 0 4px">Password (min 6)<input name="pw" type="password" required minlength="6" placeholder="Password create pannunga" style="width:100%;padding:12px;border-radius:12px;border:1px solid #f2c66d;margin-top:4px"></label>
-<button style="margin-top:12px;padding:13px 22px;border:0;border-radius:99px;background:#ffd98a;color:#2a1a02;font-weight:950;cursor:pointer">Signup →</button>
-</form>
-<p id="kadaimateAuthMsg" style="font-weight:800;margin-top:12px"></p>
-</div></div>
-<script>
-(function(){
-var APP="kadaimate",UK=APP+"-users",SK=APP+"-session";
-var root=document.getElementById(APP+"Auth");if(!root)return;
-var $=function(id){return document.getElementById(id)};
-var msg=function(t){$ (APP+"AuthMsg").textContent=t};
-function users(){try{var u=JSON.parse(localStorage.getItem(UK)||"[]");return Array.isArray(u)?u:[]}catch(e){return[]}}
-function saveUsers(u){localStorage.setItem(UK,JSON.stringify(u))}
-function session(){try{var u=JSON.parse(localStorage.getItem(SK)||"null");return u&&typeof u==="object"?u:null}catch(e){return null}}
-function escH(x){return String(x??"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function setSession(u){localStorage.setItem(SK,JSON.stringify(u));window[APP+"User"]=u;draw();document.dispatchEvent(new CustomEvent(APP+"-login",{detail:u}))}
-async function sha(x){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(x)));return Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,"0")}).join("")}catch(e){var h1=5381,h2=52711,t=String(x);for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)+h2+c*31+i)>>>0}return "local"+h1.toString(16)+h2.toString(16)}}
-function normPhone(p){p=String(p||"").replace(/\D/g,"");if(p.length===12&&p.indexOf("91")===0)p=p.slice(2);if(p.length===11&&p.indexOf("0")===0)p=p.slice(1);return p}
-function validPhone(p){return /^[6-9][0-9]{9}$/.test(normPhone(p))}
-function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||"").trim())}
-function draw(){
- var s=session(),st=$(APP+"AuthStatus");
- if(s&&s.email){st.innerHTML="✅ Logged in: <b>"+escH(s.name)+"</b> · "+escH(s.email)+" · "+escH(s.phone)+' <button type="button" id="'+APP+'Logout" style="margin-left:8px;padding:7px 14px;border-radius:99px;border:2px solid #f2c66d;background:transparent;color:#fff;font-weight:900;cursor:pointer">Logout</button>';
-  $(APP+"AuthForms").style.display="none";
-  $(APP+"Logout").onclick=function(){localStorage.removeItem(SK);window[APP+"User"]=null;draw();msg("Logged out. Account illaamaye app use pannalam.")};
- }else{st.textContent=s&&s.guest?"Account optional — signup panna payment unga email-ku tied aagum.":"Account optional — buy/save panna mattum login/signup. App ippove use pannalam. Payment, access code, certificate unga registered email-ku dhaan pogum.";
-  $(APP+"AuthForms").style.display="";}
-}
-window[APP+"User"]=session();
-root.querySelectorAll("[data-atab]").forEach(function(b){b.onclick=function(){
- root.querySelectorAll("[data-aform]").forEach(function(f){f.style.display=f.getAttribute("data-aform")===b.getAttribute("data-atab")?"":"none"});
- root.querySelectorAll("[data-atab]").forEach(function(x){x.style.background="transparent";x.style.color="#fff"});
- b.style.background="#ffd98a";b.style.color="#2a1a02";}});
-var _gb=$(APP+"Guest");if(_gb)_gb.onclick=function(){setSession({guest:true,name:"Guest"});msg("Account illaamaye ellame try pannalam.")};
-root.querySelector('[data-aform="login"]').onsubmit=async function(e){e.preventDefault();
- var f=new FormData(e.target),id=String(f.get("id")).trim().toLowerCase(),pw=String(f.get("pw"));
- var u=users().find(function(x){return x.email===id||x.phone===normPhone(id)});
- if(!u)return msg("⚠️ Account kandupudikala — signup pannunga.");
- if(u.pwHash!==await sha(u.email+"|"+pw))return msg("⚠️ Password thappu.");
- setSession({name:u.name,phone:u.phone,email:u.email});msg("✅ Welcome "+u.name+"!")};
-root.querySelector('[data-aform="signup"]').onsubmit=async function(e){e.preventDefault();
- var f=new FormData(e.target),name=String(f.get("name")).trim(),phone=normPhone(f.get("phone")),email=String(f.get("email")).trim().toLowerCase(),pw=String(f.get("pw"));
- if(name.length<2)return msg("⚠️ Name correct-aa podunga.");
- if(!validPhone(phone))return msg("⚠️ Correct Indian mobile number podunga (10-digit, 6-9 start).");
- if(!validEmail(email))return msg("⚠️ Correct email podunga.");
- if(pw.length<6)return msg("⚠️ Password min 6 characters.");
- var us=users();
- if(us.some(function(x){return x.email===email||x.phone===phone}))return msg("⚠️ Indha email/phone already registered — login pannunga.");
- us.push({name:name,phone:phone,email:email,pwHash:await sha(email+"|"+pw),at:Date.now()});saveUsers(us);
- setSession({name:name,phone:phone,email:email});msg("✅ Signup done — welcome "+name+"!")};
-draw();
-})();
-</script>
 
 <section class="section" id="pricing">
 <h2>Simple pricing. Salem pilot open.</h2>
@@ -632,7 +559,7 @@ draw();
 <h2>Shop owners kekura kelvigal</h2>
 <details><summary>Customer-ku pudhu app download pannanuma?</summary><p>Illai. Customer WhatsApp-laye order pannuvanga. Neenga KadaiMate-la bill, udhaar, stock ellam paapeenga.</p></details>
 <details><summary>Computer thevaiya?</summary><p>Illai. Phone-laye full app work aagum, PWA install-um pannalam.</p></details>
-<details><summary>Idhu real product-a, demo-va?</summary><p>Idhu live working demo with sample shop data. Real pilot-la unga shop products, UPI ID, WhatsApp number connect panni setup pannuvom.</p></details>
+<details><summary>Idhu real product-a, demo-va?</summary><p>Unga shop products, UPI ID, WhatsApp number setup panni use pannunga.</p></details>
 <details><summary>Support yaaru?</summary><p>Tech Career Studio, Salem — call / WhatsApp 90470 70597. Setup + training nammale pannuvom.</p></details>
 </section>
 <nav class="nav" id="mainNav" aria-label="KadaiMate menu">
@@ -656,7 +583,7 @@ draw();
 
 <footer>
 <b style="color:var(--ink)">KadaiMate AI</b> — an original product by <a href="../">Tech Career Studio</a>, Salem · Call / WhatsApp <a href="tel:+919047070597">90470 70597</a><br>
-Live working demo with sample shop data saved only in your browser. UPI links shown are demo placeholders — no real money moves in this demo.<br>
+Your shop data syncs to your account. © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
 Want KadaiMate for your shop? <a target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Tech%20Career%20Studio%2C%20KadaiMate%20AI%20en%20kadaikku%20venum.%20Details%20sollunga.">Chat on WhatsApp →</a>
 </footer>
 
@@ -742,17 +669,26 @@ function seed(){
     seq:100};
 }
 const KEY="kadaimate-v1";
+function emptyState(){return{shop:{name:"My Shop",area:"",phone:"",upi:""},products:[],customers:[],orders:[],udhaar:[],history:["Mon","Tue","Wed","Thu","Fri","Sat"].map(day=>({day,sales:0,profit:0,orders:0})),chat:[],activity:[],seq:100,ownShop:true,emptyV1:true}}
 function sanitizeState(x){
-  const base=seed();
+  const base=emptyState();
   if(!x||typeof x!=="object"||Array.isArray(x))return base;
   const out={...base,...x};
   ["products","customers","orders","udhaar","history","chat","activity"].forEach(k=>{if(!Array.isArray(out[k]))out[k]=base[k]});
   out.shop={...base.shop,...(x.shop&&typeof x.shop==="object"?x.shop:{})};
   if(!Number.isFinite(out.seq))out.seq=base.seq;
+  if(!out.emptyV1){const sampleIds=["rice","milk","sugar","oil","dal","atta","egg","banana","tomato","onion","potato","tea","coffee","soap","biscuit","salt"];
+    out.products=out.products.filter(p=>p.own||!sampleIds.includes(p.id));
+    out.customers=out.customers.filter(c=>!["c1","c2","c3","c4","c5"].includes(c.id));
+    out.orders=out.orders.filter(o=>!["o1","o2","o3","o4"].includes(o.id));
+    out.udhaar=out.udhaar.filter(u=>!["u1","u2","u3","u4"].includes(u.id));
+    if(!out.products.length&&!out.orders.length){out.history=base.history;out.chat=[];out.activity=[]}
+    if(out.shop&&out.shop.name==="Sri Murugan Stores")out.shop.name="My Shop";
+    out.ownShop=true;out.emptyV1=true;}
   return out;
 }
 let S;
-try{S=sanitizeState(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=seed()}
+try{S=sanitizeState(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=emptyState()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 save();
 const prod=id=>S.products.find(p=>p.id===id)||{id,name:String(id||"Item"),ta:"",emoji:"🛍️",price:0,cost:0,stock:0,unit:"",low:0,aliases:[]};
@@ -1024,7 +960,7 @@ function renderStock(){
 }
 function stockRows(q){
   q=q.toLowerCase();
-  if(!S.products.length)return `<tr><td colspan="5" style="padding:22px;text-align:center"><b>📦 Innum products illa.</b><br>Home-la “➕ Add my product” tap panni unga first product add pannunga — name + price podhum, 1 minute dhaan.</td></tr>`;
+  if(!S.products.length)return `<tr><td colspan="5" style="padding:22px;text-align:center"><b>📦 Innum products illa.</b><br>Home-la “➕ Add product” tap panni unga first product add pannunga — name + price podhum, 1 minute dhaan.</td></tr>`;
   return S.products.filter(p=>!q||p.name.toLowerCase().includes(q)||p.aliases.join(" ").includes(q)).map(p=>{
     const pct=Math.min(100,p.stock/Math.max(p.low*4,1)*100);
     const cls=p.stock===0?"out":p.stock<=p.low?"low":"";
@@ -1532,7 +1468,7 @@ function exportReport(kind){
 function switchShop(key){
   save();shopKey=key;localStorage.setItem("kadaimate-shop",key);
   let loaded=null;try{loaded=JSON.parse(localStorage.getItem("kadaimate-v1-"+key))}catch(e){}
-  if(loaded){S=sanitizeState(loaded)}else{S=seed();const m=SHOPS[key].mult;
+  if(loaded){S=sanitizeState(loaded)}else{S=emptyState();const m=SHOPS[key].mult;
     S.shop={...S.shop,name:SHOPS[key].name,area:SHOPS[key].area};
     S.products.forEach(p=>p.stock=r2(p.stock*m));}
   migrateAI();currentBill=null;save();renderAll();showView("ai");
@@ -1877,11 +1813,11 @@ function drawWizard(){
   const steps=[
    {t:"🏪 Unga kadai peru enna? (Your shop name)",f:`<label>Shop name / Kadai peru<input id="wizName" value="${esc(S.shop.name)}"></label>
      <label>Area<input id="wizArea" value="${esc(S.shop.area)}"></label>
-     <p class="note">Login thevai illa (no login needed) — data indha phone-laye save aagum.</p>`},
+     <p class="note">login pannanum (no login needed) — data indha phone-laye save aagum.</p>`},
    {t:"➕ First product add pannunga (Add your first product)",f:`<label>Product name / Porul peru<input id="wizProdName" placeholder="Groundnut Oil 1L"></label>
      <label>Price ₹ / Vilai<input id="wizProdPrice" type="number" min="0" step="any" placeholder="180"></label>
      <p class="note">Name + price podhum. Ippo venaam-na Skip / Next pannalam — Stock tab-la eppo venum-naalum add pannalam.</p>`},
-   {t:"🚀 Ellame ready! (All set!)",f:`<p class="note" style="font-size:1rem">✅ WhatsApp orders (Tanglish voice/text)<br>✅ POS billing + loyalty<br>✅ Udhaar ledger + reminders<br>✅ AI forecast, reorder, offers<br>✅ Delivery, suppliers, campaigns<br><br>First order try pannunga: “rendu kg arisi, oru litre paal”<br><small>Sample data clear panna Home-la “Clear sample, start my own shop” irukku.</small></p>`}];
+   {t:"🚀 Ellame ready! (All set!)",f:`<p class="note" style="font-size:1rem">✅ WhatsApp orders (Tanglish voice/text)<br>✅ POS billing + loyalty<br>✅ Udhaar ledger + reminders<br>✅ AI forecast, reorder, offers<br>✅ Delivery, suppliers, campaigns<br><br>First order try pannunga: “rendu kg arisi, oru litre paal”<br><small>Unga own products add panni start pannunga.</small></p>`}];
   const s=steps[wizStep];
   const bg=document.createElement("div");bg.className="modal-bg";bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");
   bg.innerHTML=`<div class="modal"><span class="badge-ai">KADAIMATE ONBOARDING ${wizStep+1}/3</span>
@@ -2426,13 +2362,13 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
   if(typeof S!=="undefined"&&S.ownShop){
    document.getElementById("ownShopTitle").textContent="✅ Unga own shop — "+(S.shop&&S.shop.name||"En Kadai");
    document.getElementById("ownShopText").textContent="Unga products account-la sync aagum. Sample data clear aayiduchu. Innum products add pannunga — name + price podhum.";
-   document.getElementById("clearSampleBtn").style.display="none";
+   var _c=document.getElementById("clearSampleBtn");if(_c)_c.style.display="none";
    var pill=document.querySelector(".pill.live");if(pill)pill.textContent="● MY SHOP";
   }}catch(e){}}
  paint();
  var form=document.getElementById("ownProductForm");
  document.getElementById("addOwnBtn").onclick=function(){form.style.display="flex";form.querySelector('[name="name"]').focus();form.scrollIntoView({behavior:"smooth",block:"center"})};
- document.getElementById("clearSampleBtn").onclick=function(){
+ var _csb=document.getElementById("clearSampleBtn");if(_csb)_csb.onclick=function(){
   if(!confirm("Sample products, customers, orders, udhaar ellame clear aagum. Unga own shop start pannalama?"))return;
   var name=prompt("Unga kadai peru? (shop name)","En Kadai");if(name===null)return;
   try{
@@ -2537,7 +2473,7 @@ document.addEventListener("DOMContentLoaded",function(){
  if(!p||!p.business)return false;
  var t=document.getElementById("ownShopTitle"),x=document.getElementById("ownShopText"),b=document.getElementById("clearSampleBtn");
  if(t)t.textContent="✅ "+p.business+(p.area?" · "+p.area:"");
- if(x)x.textContent="Unga kadai ready. Sample products irundha clear panni unga own products add pannunga — data account-la sync aagum.";
+ if(x)x.textContent="Unga kadai ready. Unga own products add pannunga — data account-la sync aagum.";
  document.querySelectorAll(".pill.live").forEach(function(e){e.textContent="● "+p.business.toUpperCase()});
  if(typeof S!=="undefined"&&S.shop&&!S.ownShop){S.shop.name=p.business;if(p.area)S.shop.area=p.area;if(p.phone)S.shop.phone=p.phone;if(typeof save==="function")save();}
  return true}catch(e){return false}}
@@ -2765,7 +2701,6 @@ function init(){
   var t=(el.textContent||"").trim().toLowerCase();
   if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
  gate.hidden=false;setLoading(true);
- // Google OAuth return: #access_token=...&refresh_token=...
  if(location.hash&&location.hash.indexOf("access_token=")>-1){
   var hp=new URLSearchParams(location.hash.slice(1));
   var at=hp.get("access_token");
