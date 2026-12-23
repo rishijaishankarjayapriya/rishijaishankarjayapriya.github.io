@@ -272,7 +272,51 @@ try{
     </div>
     <p class="muted">Day summary is computed live from your real data saved in this browser — no fake numbers.</p>
 
-    <div class="card" id="setupCard" style="margin-top:18px">
+    
+<!-- TCS-ADVANCED-START -->
+<div class="card" id="clinicCommand" style="margin-top:18px;border:2px solid #0f766e">
+ <div class="section-head"><div><h2>🏥 Clinic Command Center</h2><p>Live queue control, wait estimate, priority patients, follow-ups and insights — English, no medical advice.</p></div></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0">
+  <div class="stat"><b id="ccWait">—</b><span>Est. wait for new patient</span><em id="ccWaitNote">Set avg. minutes below</em></div>
+  <div class="stat"><b id="ccWeek">₹0</b><span>Billed last 7 days</span><em id="ccAvgBill">Avg bill ₹0</em></div>
+  <div class="stat"><b id="ccDonePct">0%</b><span>Queue completed today</span><em id="ccBusy">Busiest hour —</em></div>
+  <div class="stat"><b id="ccFollowDue">0</b><span>Follow-ups due</span><em>Today or overdue</em></div>
+ </div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <div><label for="ccAvgMin">Avg. minutes / patient</label><input id="ccAvgMin" type="number" min="1" max="120" value="10" style="width:130px"></div>
+  <div><label for="ccDoctorStatus">Doctor status</label><select id="ccDoctorStatus"><option>🟢 Available</option><option>🟡 Busy</option><option>☕ On break</option><option>🔴 Closed</option></select></div>
+  <button class="btn" type="button" id="ccBoardBtn">📺 Waiting-room display</button>
+  <button class="btn secondary" type="button" id="ccVoiceBtn">🔊 Announce now token</button>
+  <button class="btn secondary" type="button" id="ccCsvBtn">⬇ Export CSV</button>
+ </div>
+ <h3 style="margin:18px 0 8px">🚨 Priority patient (emergency / senior / child)</h3>
+ <form id="ccPriorityForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <div style="flex:2;min-width:160px"><label for="ccPriName">Patient name *</label><input id="ccPriName" required placeholder="e.g. Meena"></div>
+  <div><label for="ccPriType">Type</label><select id="ccPriType"><option>Emergency</option><option>Senior citizen</option><option>Child</option><option>Disabled</option></select></div>
+  <button class="btn" type="submit">➕ Add priority</button>
+  <button class="btn secondary" type="button" id="ccCallPriBtn">📣 Call priority next</button>
+ </form>
+ <div id="ccPriorityList" style="margin-top:10px"></div>
+ <h3 style="margin:18px 0 8px">🔁 Follow-up reminders</h3>
+ <form id="ccFollowForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <div style="flex:2;min-width:150px"><label for="ccFolName">Patient name *</label><input id="ccFolName" required placeholder="e.g. Kumar"></div>
+  <div><label for="ccFolPhone">Mobile (WhatsApp)</label><input id="ccFolPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210"></div>
+  <div><label for="ccFolDate">Follow-up date *</label><input id="ccFolDate" type="date" required></div>
+  <button class="btn" type="submit">➕ Add follow-up</button>
+ </form>
+ <div id="ccFollowList" style="margin-top:10px"></div>
+</div>
+<div id="ccBoard" hidden style="position:fixed;inset:0;z-index:99999;background:#04211d;color:#fff;text-align:center;padding:5vh 20px;font-family:system-ui,sans-serif">
+ <div id="ccBoardClinic" style="font-size:clamp(22px,4vw,40px);font-weight:800">TokenCare</div>
+ <div id="ccBoardStatus" style="font-size:clamp(18px,3vw,30px);margin:10px 0"></div>
+ <div style="font-size:clamp(18px,3vw,28px);opacity:.85">NOW SERVING TOKEN</div>
+ <div id="ccBoardToken" style="font-size:clamp(110px,28vw,300px);font-weight:900;line-height:1;color:#2dd4bf">—</div>
+ <div id="ccBoardName" style="font-size:clamp(24px,5vw,48px);font-weight:700"></div>
+ <div id="ccBoardNext" style="font-size:clamp(18px,3.5vw,32px);margin-top:18px;opacity:.9"></div>
+ <button class="btn" type="button" id="ccBoardClose" style="margin-top:26px">✕ Close display</button>
+</div>
+<!-- TCS-ADVANCED-END -->
+<div class="card" id="setupCard" style="margin-top:18px">
       <div class="section-head"><div><h2>⚙️ Set up my clinic — under 2 minutes</h2><p>Add your doctor, main service and fee once. TokenCare saves them in this browser and uses them for appointments and bills. Login to continue.</p></div></div>
       <div class="form-row">
         <div><label for="setupClinic">Clinic name</label><input id="setupClinic" placeholder="e.g. Priya Clinic, Salem"></div>
@@ -646,7 +690,7 @@ document.addEventListener("DOMContentLoaded",function(){
 var $=function(id){return document.getElementById(id)};
 function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
-function isRealUser(){return !!(typeof session!=="undefined"&&session&&!session.guest&&session.email)}
+function isRealUser(){if(typeof session!=="undefined"&&session&&!session.guest&&session.email)return true;try{if(localStorage.getItem("tcs_rest_session_tokencare"))return true;var pr=JSON.parse(localStorage.getItem("tcs_profile_tokencare")||"null");if(pr&&(pr.email||pr.name))return true;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}}catch(e){}return false}
 function persistData(key,val){save(key,val)} /* Login to continue: data persists in this browser. */
 function requireAccountForPlan(){if(isRealUser())return true;toast("Please sign up or log in to buy a plan");showView("home");(($("authCard")||document.createElement("div"))||document.createElement("div")).classList.remove("hidden");(($("authCard")||document.createElement("div"))||document.createElement("div")).scrollIntoView({behavior:"smooth"});return false}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
@@ -959,7 +1003,7 @@ document.querySelectorAll(".plan-btn").forEach(function(b){
     $("orderInfo").textContent=checkout.plan+" • Order ID: "+orderId+" • Pay exactly ₹"+amountStr;
     $("verifyResult").classList.add("hidden");
     $("checkoutAuthWarn").classList.toggle("hidden",isRealUser());
-    if(isRealUser()&&session.email)$("vEmail").value=session.email;
+    if(isRealUser()&&session&&session.email)$("vEmail").value=session.email;
     $("checkoutCard").classList.remove("hidden");
     $("checkoutCard").scrollIntoView({behavior:"smooth",block:"start"});
     toast("Checkout ready — pay the exact amount ₹"+amountStr);
@@ -1109,25 +1153,8 @@ function val(id){var e=$(id);return e?e.value.trim():""}
 function err(m){$("tcs-wiz-err").textContent=m||""}
 window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
 window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
- w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt>
-<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
-<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
-<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
-<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
-<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
-<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
-<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
-<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
-<script>
-(function(){var slug="tokencare",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
-function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
-try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
-open.onclick=function(){card.hidden=!card.hidden;};
-function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
-async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
-</script>
-</body></html>");w.document.close()};
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};//TCS-CODELEAK-FIX
+
 function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
  $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
  $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
@@ -1159,7 +1186,25 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 })();
 </script>
-<!--/tcs-wave2-wizard--><script>
+<!--/tcs-wave2-wizard-->
+<div id="tcs-pay-redeem" style="position:fixed;right:14px;bottom:86px;z-index:99990;font-family:system-ui,sans-serif">
+<button id="tcsRedeemOpen" type="button" style="border:0;border-radius:999px;padding:11px 15px;background:#0b7a4b;color:#fff;font-weight:800;box-shadow:0 8px 24px #0004;cursor:pointer">🔑 Access code</button>
+<div id="tcsRedeemCard" hidden style="position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005">
+<b>Unlock with access code</b><p style="font-size:13px;line-height:1.45">After payment verification, your access code will arrive by email. Paste your registered email + code.</p>
+<input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
+<textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
+<button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
+<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<script>
+(function(){var slug="tokencare",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
+function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
+try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
+open.onclick=function(){card.hidden=!card.hidden;};
+function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+</script>
+<script>
 window.tcsShareBill=function(){var t=document.getElementById("billTotals");var p=document.getElementById("bPatient");
  var txt="TokenCare bill"+(p&&p.value?" for "+p.value:"")+": "+(t?t.textContent.replace(/\s+/g," ").trim():"");
  if(window.tcsShare)tcsShare("TokenCare Bill",txt);};
@@ -1169,6 +1214,86 @@ window.tcsDayReport=function(){var bills=[];try{bills=JSON.parse(localStorage.ge
  var lines=todays.length?todays.map(function(b){return (b.billNo||"Bill")+" — "+(b.patient||"Walk-in")+" — ₹"+b.total}):["No bills saved today yet."];
  lines.push("<b>Total billed today: ₹"+total+" ("+todays.length+" bills)</b>");
  if(window.tcsPrintReport)tcsPrintReport("TokenCare — Today's Report ("+today+")",lines);};
+</script>
+
+<script id="tcs-advanced-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:0})}
+function speak(t){try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-IN";speechSynthesis.speak(u)}}catch(e){}}
+function refresh(){
+ var tokens=load("tokencare_tokens",[]),bills=load("tokencare_bills",[]),fol=load("tokencare_followups",[]),pri=load("tokencare_priority",[]);
+ var t=today(),tod=tokens.filter(function(x){return x.date===t});
+ var waiting=tod.filter(function(x){return x.status==="waiting"}).length;
+ var done=tod.filter(function(x){return x.status==="done"}).length;
+ var avg=Math.max(1,parseFloat(($("ccAvgMin")||{}).value)||load("tokencare_avgmin",10));
+ if($("ccAvgMin")&&document.activeElement!==$("ccAvgMin"))$("ccAvgMin").value=avg;
+ $("ccWait").textContent=waiting?("~"+(waiting*avg)+" min"):"No wait";
+ $("ccWaitNote").textContent=waiting+" waiting × "+avg+" min";
+ var weekAgo=Date.now()-7*864e5;
+ var wb=bills.filter(function(b){return (b.created?b.created:new Date(b.date).getTime())>=weekAgo});
+ var wsum=wb.reduce(function(a,b){return a+(+b.total||0)},0);
+ $("ccWeek").textContent=money(wsum);
+ $("ccAvgBill").textContent="Avg bill "+money(wb.length?wsum/wb.length:0)+" · "+wb.length+" bills";
+ $("ccDonePct").textContent=(tod.length?Math.round(done/tod.length*100):0)+"%";
+ var hours={};tod.forEach(function(x){if(x.created){var h=new Date(x.created).getHours();hours[h]=(hours[h]||0)+1}});
+ var bh=Object.keys(hours).sort(function(a,b){return hours[b]-hours[a]})[0];
+ $("ccBusy").textContent=bh==null?"Busiest hour —":"Busiest hour "+bh+":00 ("+hours[bh]+" tokens)";
+ var due=fol.filter(function(f){return !f.done&&f.date<=t});
+ $("ccFollowDue").textContent=due.length;
+ var st=load("tokencare_doctor_status","🟢 Available");if($("ccDoctorStatus"))$("ccDoctorStatus").value=st;
+ $("ccPriorityList").innerHTML=pri.length?pri.map(function(p,i){
+   return '<div class="list-item"><div><b>'+esc(p.name)+'</b> <span class="pill wait">'+esc(p.type)+'</span> <span class="muted">'+esc(p.status)+'</span></div><button class="btn small danger" type="button" data-cc-pri-del="'+i+'">Delete</button></div>'}).join("")
+  :'<p class="muted">No priority patients waiting.</p>';
+ $("ccFollowList").innerHTML=fol.length?fol.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(f){
+   var idx=fol.indexOf(f),ph=String(f.phone||"").replace(/\D/g,"");if(ph.length===10)ph="91"+ph;
+   var wa=ph.length>=12?' <a class="btn small soft" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent("Hello "+f.name+", this is a follow-up reminder from your clinic. Please visit on "+f.date+".")+'">WhatsApp</a>':"";
+   return '<div class="list-item"><div><b>'+esc(f.name)+'</b> <span class="muted">'+esc(f.date)+(f.done?" · done":f.date<=t?" · DUE":"")+'</span></div><div>'+(f.done?"":'<button class="btn small soft" type="button" data-cc-fol-done="'+idx+'">✓ Done</button>'+wa)+' <button class="btn small danger" type="button" data-cc-fol-del="'+idx+'">Delete</button></div></div>'}).join("")
+  :'<p class="muted">No follow-ups yet. Add one above.</p>';
+ document.querySelectorAll("[data-cc-pri-del]").forEach(function(b){b.onclick=function(){var a=load("tokencare_priority",[]);a.splice(+b.getAttribute("data-cc-pri-del"),1);save("tokencare_priority",a);refresh()}});
+ document.querySelectorAll("[data-cc-fol-done]").forEach(function(b){b.onclick=function(){var a=load("tokencare_followups",[]);if(a[+b.getAttribute("data-cc-fol-done")])a[+b.getAttribute("data-cc-fol-done")].done=true;save("tokencare_followups",a);refresh()}});
+ document.querySelectorAll("[data-cc-fol-del]").forEach(function(b){b.onclick=function(){var a=load("tokencare_followups",[]);a.splice(+b.getAttribute("data-cc-fol-del"),1);save("tokencare_followups",a);refresh()}});
+ // display board
+ var called=tod.filter(function(x){return x.status==="called"}).sort(function(a,b){return (b.calledAt||0)-(a.calledAt||0)})[0];
+ var setup=load("tokencare_setup",{});
+ $("ccBoardClinic").textContent=setup.clinic||"TokenCare";
+ $("ccBoardStatus").textContent=st+(setup.doctor?" · "+setup.doctor:"");
+ $("ccBoardToken").textContent=called?called.token:"—";
+ $("ccBoardName").textContent=called?called.name:"Please wait";
+ var next=tod.filter(function(x){return x.status==="waiting"}).sort(function(a,b){return a.token-b.token}).slice(0,3);
+ $("ccBoardNext").textContent=next.length?("Next: "+next.map(function(x){return "Token "+x.token}).join(" · ")):"";
+ return {called:called};
+}
+document.addEventListener("DOMContentLoaded",function(){
+ if(!$("clinicCommand"))return;
+ $("ccAvgMin").addEventListener("change",function(){save("tokencare_avgmin",Math.max(1,parseFloat(this.value)||10));refresh()});
+ $("ccDoctorStatus").addEventListener("change",function(){save("tokencare_doctor_status",this.value);refresh()});
+ $("ccPriorityForm").addEventListener("submit",function(e){e.preventDefault();var a=load("tokencare_priority",[]);
+   a.push({name:$("ccPriName").value.trim(),type:$("ccPriType").value,status:"waiting",created:Date.now()});
+   save("tokencare_priority",a);e.target.reset();refresh();speak("Priority patient added")});
+ $("ccCallPriBtn").onclick=function(){var a=load("tokencare_priority",[]);var p=a.filter(function(x){return x.status==="waiting"})[0];
+   if(!p){alert("No priority patient waiting.");return}p.status="called";save("tokencare_priority",a);refresh();
+   speak("Priority patient "+p.name+", please come in")};
+ $("ccFollowForm").addEventListener("submit",function(e){e.preventDefault();var a=load("tokencare_followups",[]);
+   a.push({name:$("ccFolName").value.trim(),phone:$("ccFolPhone").value.trim(),date:$("ccFolDate").value,done:false});
+   save("tokencare_followups",a);e.target.reset();refresh()});
+ $("ccBoardBtn").onclick=function(){refresh();$("ccBoard").hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}};
+ $("ccBoardClose").onclick=function(){$("ccBoard").hidden=true;try{document.exitFullscreen&&document.exitFullscreen()}catch(e){}};
+ $("ccVoiceBtn").onclick=function(){var r=refresh();speak(r.called?("Token "+r.called.token+", "+r.called.name+", please come in"):"No token called yet")};
+ $("ccCsvBtn").onclick=function(){
+   var bills=load("tokencare_bills",[]),patients=load("tokencare_patients",[]);
+   function csv(rows){return rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")}
+   var out="BILLS\n"+csv([["Bill","Date","Patient","Total"]].concat(bills.map(function(b){return[b.billNo||"",b.date||"",b.patient||"",b.total||0]})))
+     +"\n\nPATIENTS\n"+csv([["Name","Phone","Age","Gender","Notes"]].concat(patients.map(function(p){return[p.name||"",p.phone||"",p.age||"",p.gender||"",p.notes||""]})));
+   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv"}));a.download="tokencare-export.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+ refresh();setInterval(refresh,5000);
+ document.addEventListener("click",function(){setTimeout(refresh,300)});
+});
+})();
 </script>
 <!--tcs-auth-->
 <style id="tcs-auth-css">
