@@ -175,10 +175,10 @@ function viewHome(){
       <div class="hero-grid"><div>
       <span class="kicker"><i></i>${t('heroK')}</span>
       <h1>${t('heroH')}</h1>
-      <p>${t('heroP')}</p><p class="hero-note"><strong>No login needed</strong> to browse &amp; try free agents — login only when you buy credits. · Login thevai illa, buy panna mattum.</p>
+      <p>${t('heroP')}</p><p class="hero-note">Login done — store full open. Pick any agent to preview.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0.19,state.country)} ↓</a>
-        <button class="btn btn-ghost" data-demo="story-maker">▶ Try FREE — no login</button>
+        <button class="btn btn-ghost" data-demo="story-maker">▶ Try FREE agent</button>
         <button class="btn btn-ghost" data-nav="pricing">Pricing · 49 ◉ free credits</button>
       </div></div>
       <div class="spotlight" aria-label="Featured agents">
@@ -710,6 +710,15 @@ function bindDynamic(root){
   });
 }
 
+/* AB-CLICK-FIX: delegated capture so Store/agent clicks work even if drawer clones/hidden nav intercept */
+document.addEventListener('click',function(e){
+ var fav=e.target.closest&&e.target.closest('[data-fav]'); if(fav)return;
+ var navEl=e.target.closest&&e.target.closest('[data-nav]');
+ if(navEl&&!navEl.closest('#tcs-drawer-nav')){e.preventDefault();closeModal();nav(navEl.dataset.nav);return;}
+ var openEl=e.target.closest&&e.target.closest('[data-open]');
+ if(openEl){e.preventDefault();openAgent(openEl.dataset.open);}
+},true);
+window.abNav=nav;window.abOpenAgent=openAgent;
 /* ---------- init ---------- */
 (function init(){
   const langSel = $('#langSelect'), countrySel = $('#countrySelect');
@@ -739,6 +748,6 @@ function bindDynamic(root){
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=14').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=15').catch(()=>{});
   }
 })();
