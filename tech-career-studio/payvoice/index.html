@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <div class="upi-line" id="dispUpi">yourshop@okbank</div>
 <div><span class="status" id="status">Ready</span></div>
 </div>
-<div class="note" style="margin-top:18px"><b>Honest note:</b> a plain UPI ID has no payment webhook, so no web app can auto-detect your payment by itself. PayVoice shows the amount QR and announces loudly the moment you tap <b>“Payment Received”</b> after seeing the credit. True automatic detection needs your bank/UPI provider API or Android notification access — that is the next app step. <b>Verified mode:</b> Tech Career Studio plan payments are verified by exact amount + UTR before access unlocks. PayVoice never fake-detects a payment.</div>
+<div class="note" style="margin-top:18px"><b>Honest note:</b> a plain UPI ID has no payment webhook, so no web app can auto-detect your payment by itself. PayVoice shows the amount QR and announces loudly the moment you tap <b>“Payment Received”</b> after seeing the credit. True automatic detection needs your bank/UPI provider API or Android notification access — that is the next app step. PayVoice never fake-detects a payment.</div>
 </div>
 
 <div class="card">
@@ -248,7 +248,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 </div></div></section>
 
 <section id="plans"><div class="wrap">
-<div class="sec-head"><h2>Shop plans</h2><p>Start with a ₹10 trial day. Pay by UPI — access unlocks only after exact amount + UTR verification.</p></div>
+<div class="sec-head"><h2>Free Trial</h2><p>All features are free for now. Paid plans are coming soon — no amount to pay today.</p></div>
 <div class="plans" id="planGrid"></div>
 </div></section>
 
@@ -262,12 +262,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <a href="#languages"><span>🌍</span>Language</a>
 <a href="#poster"><span>▦</span>Poster</a>
 <a href="#history"><span>🧾</span>History</a>
-<a href="#plans"><span>⭐</span>Plans</a>
+<a href="#plans"><span>⭐</span>Free Trial</a>
 </nav>
 
 <div class="modal hidden" id="authModal"><div class="box">
 <h2 id="authTitle">Welcome to PayVoice</h2>
-<p class="sub">Login to buy a plan, or continue as guest to use the soundbox free.</p>
+<p class="sub">Login to save your shop on this device, or continue as guest — PayVoice is free trial for now.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Sign up</button></div>
 <div id="signupFields" class="hidden">
 <label>Your name</label><input id="authName" placeholder="Full name" autocomplete="name">
@@ -279,30 +279,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <button class="btn btn-green" style="width:100%" id="authGo" onclick="doAuth()">Login</button>
 <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeAuth()">Continue as guest</button>
 <p class="sub" style="margin-top:12px">No OTP. Account is stored only on this device in this web version.</p>
-</div></div>
-
-<div class="modal hidden" id="payModal"><div class="box">
-<h2 id="payTitle">Complete payment</h2>
-<p class="sub" id="paySub"></p>
-<div class="qr-box" style="margin-top:0">
-<img id="payQr" alt="FamPay UPI QR">
-<div class="qamt" id="payAmt"></div>
-<div style="font-weight:700">Pay exact amount to 9047070597@fam</div>
-<a id="payLink" href="#" style="font-weight:800;color:#16a34a">Open UPI app to pay</a>
-</div>
-<div id="payForm">
-<label>Your email</label><input id="payEmail" type="email" placeholder="you@example.com">
-<label>12-digit UTR</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="UTR from your UPI app">
-<div class="err" id="payErr"></div>
-<button class="btn btn-green" style="width:100%" onclick="submitPay()">I have paid — verify</button>
-</div>
-<div id="payVerify" class="hidden" style="text-align:center;padding:14px 0">
-<div style="font-size:42px">⏳</div>
-<h3>Wait few minutes, we are verifying your payment</h3>
-<p class="sub">Access unlocks automatically only when the exact amount and exact UTR match. Tap below to send your verification record.</p>
-<a class="btn btn-gold" id="payMailto" href="#">Send verification record</a>
-</div>
-<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="closePay()">Close</button>
 </div></div>
 
 <div class="counter hidden" id="counter">
@@ -480,38 +456,8 @@ function printPoster(){
   $('posterPrint').innerHTML='<div style="text-align:center;font-family:sans-serif;padding:40px"><div style="font-weight:800;letter-spacing:.14em;color:#16a34a">PAYVOICE · SCAN &amp; PAY</div><h1>'+esc(shop.name||'Your Shop')+'</h1><img src="'+$('posterQr').src+'" style="width:320px"><h2>Scan &amp; Pay</h2><p style="font-family:monospace">'+esc(shop.upi)+'</p></div>';
   setTimeout(()=>window.print(),350);
 }
-/* plans + FamPay checkout */
-const PLANS=[
-{name:'Trial',price:10,per:'1 day',feats:['Full soundbox','48 languages','QR poster','History + CSV']},
-{name:'Pilot',price:199,per:'month',feats:['Everything in Trial','Counter mode','Repeat announcements','Priority support']},
-{name:'Popular',price:499,per:'month',pop:true,feats:['Everything in Pilot','Multi-counter setup help','Custom shop greeting','Sales reports']},
-{name:'Pro',price:999,per:'month',feats:['Everything in Popular','Verified-mode onboarding','Staff training','First access to Android auto-detect']}
-];
-$('planGrid').innerHTML=PLANS.map((p,i)=>'<div class="plan'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="tag">POPULAR</span>':'')+'<h3>'+p.name+'</h3><div class="price">₹'+p.price+'<span style="font-size:16px;color:var(--muted)">.xx</span></div><div class="per">per '+p.per+'</div><ul>'+p.feats.map(f=>'<li>'+f+'</li>').join('')+'</ul><button class="btn '+(p.pop?'btn-green':'btn-ghost')+'" onclick="buyPlan('+i+')">Choose '+p.name+'</button></div>').join('');
-let order=null;
-function buyPlan(i){
-  const user=store.get('session',null);
-  if(!user){openAuth();$('authErr').textContent='Login or sign up first to buy a plan. Guest soundbox stays free.';return}
-  const p=PLANS[i];const paise=p.price*100+Math.floor(Math.random()*99)+1;
-  order={id:'PV'+Date.now().toString(36).toUpperCase(),plan:p.name,paise};
-  const amt=(paise/100).toFixed(2);
-  const upi='upi://pay?'+new URLSearchParams({pa:'9047070597@fam',pn:'Tech Career Studio',am:amt,cu:'INR',tn:'PayVoice '+p.name+' '+order.id}).toString();
-  $('payTitle').textContent='PayVoice '+p.name+' plan';
-  $('paySub').textContent='Order '+order.id+' · Pay the exact amount — the paise identify your order.';
-  $('payQr').src=qrUrl(upi,320);$('payAmt').textContent='₹'+amt;$('payLink').href=upi;
-  $('payEmail').value=user.email||'';$('payUtr').value='';$('payErr').textContent='';
-  $('payForm').classList.remove('hidden');$('payVerify').classList.add('hidden');
-  $('payModal').classList.remove('hidden');
-}
-function submitPay(){
-  const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('payErr').textContent='Enter a valid email.';return}
-  if(!/^\d{12}$/.test(utr)){$('payErr').textContent='Enter the exact 12-digit UTR.';return}
-  const body=['PAYVERIFY','APP=PayVoice','ORDER_ID='+order.id,'ITEM='+order.plan,'AMOUNT_PAISE='+order.paise,'EMAIL='+email,'UTR='+utr].join('\n');
-  $('payMailto').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY PayVoice '+order.id)+'&body='+encodeURIComponent(body);
-  $('payForm').classList.add('hidden');$('payVerify').classList.remove('hidden');
-}
-function closePay(){$('payModal').classList.add('hidden')}
+/* free trial — paid plans coming soon, no amounts for now */
+$('planGrid').innerHTML='<div class="plan pop" style="grid-column:1/-1;max-width:560px;margin:0 auto;width:100%"><span class="tag">FREE TRIAL</span><h3>Everything free for now</h3><div class="price">Free</div><div class="per">paid plans coming soon</div><ul><li>Full soundbox with dynamic amount QR</li><li>Voice announcements in 48 languages</li><li>QR poster + counter mode</li><li>History + CSV export</li></ul><a class="btn btn-green" href="#soundbox" style="display:inline-block;text-decoration:none">Start free trial</a></div>';
 /* auth (local only) */
 let authMode='login';
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
