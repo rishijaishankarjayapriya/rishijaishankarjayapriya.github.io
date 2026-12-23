@@ -288,6 +288,9 @@ try{
 <script>
 /* ===== TCS ID cards + Staff/CEO portal (cloud sync) ===== */
 (function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('tcsApp',JSON.stringify(S))}catch(e){}}
 try{if(!Array.isArray(S.updates))S.updates=[{t:'Admissions open — online + offline Salem. Fees discussed personally.',by:'Tech Career Studio',at:Date.now()}];
 if(!S.myId||typeof S.myId!=='object')S.myId={};
 if(!S.staffAtt||typeof S.staffAtt!=='object')S.staffAtt={};}catch(e){}
@@ -332,7 +335,7 @@ const STAFF_PASSWORD_HASH='c6a2d65cd88b8bbaf668c7db90b390c97d4d1b82809e288b10ee5
 async function staffPasswordOk(password){try{let km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);let bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(STAFF_PASSWORD_SALT),iterations:120000,hash:'SHA-256'},km,256);let hex=[...new Uint8Array(bits)].map(v=>v.toString(16).padStart(2,'0')).join('');let diff=hex.length^STAFF_PASSWORD_HASH.length;for(let i=0;i<hex.length;i++)diff|=hex.charCodeAt(i)^STAFF_PASSWORD_HASH.charCodeAt(i);return diff===0}catch(e){return false}}
 function curUser(){return stuUser()} function curEmail(){return (curUser().email||'').toLowerCase()} function isCeoAccount(){return CEO_EMAILS.includes(curEmail())}
 function b64u(b){return btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')} function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
-function guardPortal(){let em=curEmail();if(portal.mode==='staff'&&portal.who&&(!em||(portal.account?portal.account!==em:portal.email!==em))){portal={mode:'student',who:'',email:''};savePortal()}if(portal.mode==='ceo'&&(!em||portal.email!==em||!isCeoAccount())){portal={mode:'student',who:'',email:''};savePortal()}}
+function guardPortal(){let em=curEmail();if(portal.mode==='staff'&&portal.who&&em&&portal.account&&em!==portal.account&&em!==portal.email){portal={mode:'student',who:'',email:''};savePortal()}if(portal.mode==='ceo'&&em&&(portal.email!==em||!isCeoAccount())){portal={mode:'student',who:'',email:''};savePortal()}}
 function savePortal(){localStorage.setItem('tcs-portal',JSON.stringify(portal))}
 async function shaT(x){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return 'h'+hashN(x)}}
 window.portalMode=function(m){guardPortal();if(m==='ceo'&&!isCeoAccount()){portal.mode='ceo';portal.who='';savePortal();renderPortal();return}if(m==='student'){portal.who='';portal.email=''}portal.mode=m;savePortal();renderPortal()};
@@ -340,10 +343,11 @@ function setRoleUI(){let lbl=portal.mode==='ceo'?'👑 CEO':portal.mode==='staff
 window.__tcsPortalRole=portal.mode==='ceo'&&portal.who?'CEO':portal.mode==='staff'&&portal.who?'Staff':'Student';S.role=window.__tcsPortalRole;save();
 let b=$('roleBtn');if(b)b.textContent=lbl;let ac=$('adminCard');if(ac)ac.style.display=(portal.who&&(portal.mode==='staff'||portal.mode==='ceo'))?'':'none';
 $('updatePost').classList.toggle('hidden',portal.mode==='student')}
-function renderPortal(){guardPortal();['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
+function ensureState(){try{if(!Array.isArray(S.updates))S.updates=[];if(!S.myId||typeof S.myId!=='object')S.myId={};if(!S.staffAtt||typeof S.staffAtt!=='object')S.staffAtt={};if(!Array.isArray(S.notices))S.notices=[]}catch(e){}}
+function renderPortal(){ensureState();guardPortal();['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
 let f=$('portalForm'),d=$('portalDash');
 if(portal.mode==='student'){let u=stuUser();f.innerHTML='<p class="muted">🎓 Student entry — log in / sign up on Home and your ID card is created automatically. Now: <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p>';d.innerHTML='';setRoleUI();renderStudentId();return}
-if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 How to enter as Staff?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First log in / sign up normally with any email.</li><li>Select Staff here and enter <b>any email</b> + the <b>staff password</b> given by the CEO.</li><li>Click <b>Staff Entry</b> — staff mode will open.</li><li>The staff password is for staff only — do not share it with anyone.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: any email + staff password.</p><label>Select staff</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email (any email)</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff password (given by CEO — not an email OTP)</label><input class="field" id="staffCode" type="password" autocomplete="current-password" placeholder="Staff password"><button class="btn btnTeal" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p class="muted small">You can use any email. If you do not know the staff password, ask CEO Rishi.</p>';d.innerHTML='';setRoleUI();return}
+if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 How to enter as Staff?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First log in / sign up normally with any email.</li><li>Select Staff here and enter <b>any email</b> + the <b>staff password</b> given by the CEO.</li><li>Click <b>Staff Entry</b> — staff mode will open.</li><li>The staff password is for staff only — do not share it with anyone.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: any email + staff password.</p><label>Select staff</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email (any email)</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff password (given by CEO — not an email OTP)</label><input class="field" id="staffCode" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Staff password" onkeydown="if(event.key===\'Enter\')staffEnter()"><button type="button" class="chip" onclick="let i=document.getElementById(\'staffCode\');i.type=i.type===\'password\'?\'text\':\'password\';this.textContent=i.type===\'password\'?\'👁 Show password\':\'🙈 Hide password\'">👁 Show password</button><button class="btn btnTeal" id="staffEnterBtn" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p id="staffMsg" class="muted" style="font-weight:700;min-height:1.4em"></p><p class="muted small">You can use any email. If you do not know the staff password, ask CEO Rishi.</p>';d.innerHTML='';setRoleUI();return}
 if(portal.mode==='ceo'&&!portal.who){if(!isCeoAccount()){f.innerHTML='<p>🔒 <b>CEO entry locked.</b> It opens only when logged in with the CEO email of Rishi. A Student/Staff account cannot log in as CEO.</p>';d.innerHTML='';setRoleUI();return}portal.who='Rishi';portal.email=curEmail();savePortal()}
 /* logged in staff/ceo dashboard */
 let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
@@ -358,28 +362,27 @@ d.innerHTML='<h3>📋 Today Attendance ('+today+')</h3>'+(students.length?'':'<p
 setRoleUI()}
 window.portalExit=function(){portal.who='';portal.email='';portal.mode='student';savePortal();renderPortal();toast('Switched to Student mode')};
 window.toggleAtt=function(n){let today=new Date().toISOString().slice(0,10);S.staffAtt[today][n]=!S.staffAtt[today][n];save();renderPortal()};
-window.staffEnter=async function(){let name=$('staffSel').value,code=$('staffCode').value,em=curEmail(),sem=($('staffEmail')?$('staffEmail').value:'').trim().toLowerCase();if(!em)return toast('🔐 First log in with any email account');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sem))return toast('🔒 Please enter a valid staff email');let lock=JSON.parse(localStorage.getItem('tcs-staff-lock')||'{"n":0,"until":0}');if(lock.until>Date.now())return toast('🔒 Too many tries — please wait a few minutes and try again');
-let ok=false;
-ok=await staffPasswordOk(code);if(!ok&&code.includes('.')){try{let parts=code.split('.');if(parts.length!==2)throw 0;let payload=JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));if(payload.app!=='tcs-staff'||payload.name!==name||payload.email!==sem||!payload.exp||payload.exp<Date.now())throw 0;let key=await crypto.subtle.importKey('jwk',STAFF_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(parts[1]),new TextEncoder().encode(parts[0]))}catch(e){ok=false}}
-if(!ok){lock.n=(lock.n||0)+1;if(lock.n>=5){lock.until=Date.now()+5*60e3;lock.n=0}localStorage.setItem('tcs-staff-lock',JSON.stringify(lock));return toast('🔒 Staff password is not correct — please check with the CEO')}
-localStorage.removeItem('tcs-staff-lock');portal={mode:'staff',who:name,email:sem,account:em};savePortal();renderPortal();toast('✅ Welcome '+name)};
+window.staffEnter=async function(){let msg=t=>{let m=$('staffMsg');if(m)m.textContent=t;toast(t)};let name=$('staffSel').value,code=($('staffCode').value||'').trim(),sem=(($('staffEmail')?$('staffEmail').value:'')||curEmail()).trim().toLowerCase(),em=curEmail()||sem;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sem))return msg('🔒 Please enter a valid staff email (any email)');if(!code)return msg('🔒 Please enter the staff password');let lock;try{lock=JSON.parse(localStorage.getItem('tcs-staff-lock-v2')||'{"n":0,"until":0}')}catch(e){lock={n:0,until:0}}if(lock.until>Date.now())return msg('🔒 Too many wrong tries — wait '+Math.ceil((lock.until-Date.now())/60000)+' minute(s), then try again');let btn=$('staffEnterBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Checking…'}let ok=false;try{ok=await staffPasswordOk(code);if(!ok&&code.includes('.')){try{let parts=code.split('.');if(parts.length!==2)throw 0;let payload=JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));if(payload.app!=='tcs-staff'||payload.name!==name||payload.email!==sem||!payload.exp||payload.exp<Date.now())throw 0;let key=await crypto.subtle.importKey('jwk',STAFF_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(parts[1]),new TextEncoder().encode(parts[0]))}catch(e){ok=false}}}catch(e){ok=false}if(btn){btn.disabled=false;btn.textContent='🧑‍🏫 Staff Entry →'}if(!ok){lock.n=(lock.n||0)+1;if(lock.n>=5){lock.until=Date.now()+5*60e3;lock.n=0;localStorage.setItem('tcs-staff-lock-v2',JSON.stringify(lock));return msg('🔒 Wrong password 5 times — wait 5 minutes, then try again')}localStorage.setItem('tcs-staff-lock-v2',JSON.stringify(lock));return msg('🔒 Staff password is not correct ('+(5-lock.n)+' tries left) — check capital/small letters, or tap 👁 Show password')}localStorage.removeItem('tcs-staff-lock-v2');localStorage.removeItem('tcs-staff-lock');portal={mode:'staff',who:name,email:sem,account:em};savePortal();renderPortal();toast('✅ Welcome '+name+' — Staff mode open');let d=$('portalDash');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})};
 window.makeStaffCode=async function(){if(!isCeoAccount()||portal.mode!=='ceo')return toast('🔒 Only the CEO can generate a code');let name=$('approveStaff').value,em=$('approveEmail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Please enter a correct staff email');try{let raw=$('ceoKey').value.trim()||localStorage.getItem('tcs-ceo-signing-key')||'';if(!raw)return toast('Please paste the CEO signing key');let parsed=JSON.parse(raw),jwk=parsed.privateKey||parsed;let key=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);localStorage.setItem('tcs-ceo-signing-key',raw);let body=b64u(new TextEncoder().encode(JSON.stringify({app:'tcs-staff',name:name,email:em,exp:Date.now()+30*864e5})));let sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(body));$('staffCodeOut').value=body+'.'+b64u(sig);toast('✅ Approval code ready — send it only to that staff member')}catch(e){toast('CEO key is not correct')}};
 window.ceoEnter=function(){if(!isCeoAccount())return toast('🔒 Please log in with the CEO email');portal={mode:'ceo',who:'Rishi',email:curEmail()};savePortal();renderPortal()};
 /* updates */
-function renderUpdates(){let html=S.updates.slice(0,10).map(u=>'<div class="updItem"><b>'+esc(u.t)+'</b><br><small class="muted">'+esc(u.by||'Tech Career Studio')+' · '+new Date(u.at).toLocaleDateString('en-IN')+'</small></div>').join('')||'<p class="muted">No updates yet.</p>';
+function renderUpdates(){ensureState();let html=S.updates.slice(0,10).map(u=>'<div class="updItem"><b>'+esc(u.t)+'</b><br><small class="muted">'+esc(u.by||'Tech Career Studio')+' · '+new Date(u.at).toLocaleDateString('en-IN')+'</small></div>').join('')||'<p class="muted">No updates yet.</p>';
 $('updatesList').innerHTML=html;let hu=$('homeUpdates');if(hu)hu.innerHTML=html}
 window.postUpdate=function(){if(portal.mode==='student')return toast('🔐 Only Staff/CEO entry can post updates');
 let t=$('updateText').value.trim();if(t.length<3)return toast('⚠️ Please type an update');
 S.updates.unshift({t:t,by:portal.mode==='ceo'?'👑 CEO Rishi':'🧑‍🏫 '+portal.who,at:Date.now()});
 S.notices.unshift(t);save();$('updateText').value='';renderUpdates();if(typeof renderNotices==='function')renderNotices();toast('📣 Update posted')};
-/* init */
+/* init — deferred: COURSES/TEAM/S come from the main script below this one */
+let portalInitDone=false;
+function initPortal(){try{if(!portalInitDone){portalInitDone=true;
 $('myIdCourse').innerHTML='<option value="">— Select a course ('+COURSES.length+' courses) —</option>'+COURSES.map(c=>'<option>'+esc(c[0])+'</option>').join('');
 if(S.myId.course)$('myIdCourse').value=S.myId.course;if(S.myId.batch)$('myIdBatch').value=S.myId.batch;
-let mg=$('moreGrid');if(mg){let b=document.createElement('button');b.className='tile';b.innerHTML='<span style="font-size:1.5rem">🪪</span><br><b>ID Cards & Entry</b>';b.onclick=()=>go('idcards');mg.appendChild(b)}
-let dr=document.querySelector('.drawer');if(dr){let b=document.createElement('button');b.className='mitem';b.textContent='🪪 ID Cards · Staff/CEO Entry';b.onclick=()=>menuGo('idcards');dr.insertBefore(b,dr.querySelector('a.btn'))}
-let nt=$('notices');if(nt&&!$('homeUpdates')){let h=document.createElement('div');h.innerHTML='<h2>📣 Studio Updates</h2><div class="card" id="homeUpdates"></div>';nt.parentNode.insertBefore(h,nt.nextSibling)}
-document.addEventListener('tcs-login',()=>{guardPortal();renderStudentId();renderPortal()});
-renderStudentId();renderPeople();renderPortal();renderUpdates();
+let mg=$('moreGrid');if(mg&&!mg.querySelector('[data-idcards-tile]')){let b=document.createElement('button');b.className='tile';b.setAttribute('data-idcards-tile','1');b.innerHTML='<span style="font-size:1.5rem">🪪</span><br><b>ID Cards & Entry</b>';b.onclick=()=>go('idcards');mg.appendChild(b)}
+let dr=document.querySelector('.drawer');if(dr&&!dr.querySelector('[data-idcards-item]')){let b=document.createElement('button');b.className='mitem';b.setAttribute('data-idcards-item','1');b.textContent='🪪 ID Cards · Staff/CEO Entry';b.onclick=()=>menuGo('idcards');dr.insertBefore(b,dr.querySelector('a.btn'))}
+let nt=$('notices');if(nt&&!$('homeUpdates')){let h=document.createElement('div');h.innerHTML='<h2>📣 Studio Updates</h2><div class="card" id="homeUpdates"></div>';nt.parentNode.insertBefore(h,nt.nextSibling)}}
+guardPortal();renderStudentId();renderPeople();renderPortal();renderUpdates()}catch(e){}}
+document.addEventListener('tcs-login',initPortal);
+if(document.readyState==='complete')setTimeout(initPortal,0);else window.addEventListener('load',initPortal);
 })();
 </script>
 </main>
@@ -516,7 +519,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am TCS AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal16').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=royal17').catch(()=>{});
 
 /* TCS AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -812,7 +815,7 @@ function openDrawer(){showProfileBtn();
 function openApp(){var _p=localProfile();if(_p&&_p.role!=="Student"&&_p.role!=="Parent"){_p.role="Student";localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(_p));}window.tcsUser=_p||null;document.dispatchEvent(new CustomEvent("tcs-login",{detail:window.tcsUser}));setLoading(false);gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
 function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||k==="tcs-portal"||/^tcs-staff-lock/.test(k)||/password|passwd|auth|session|token/i.test(k))continue;
  d[k]=window.__tcsPurgeString?window.__tcsPurgeString(localStorage.getItem(k)):localStorage.getItem(k);}return d;}
 function pushRow(app,data){if(!user)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
@@ -837,7 +840,7 @@ function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
-   if(!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
+   if(k!=="tcs-portal"&&!/^tcs-staff-lock/.test(k)&&!/password|auth|session|token/i.test(k))localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(cloud.keys[k]):cloud.keys[k]);});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
