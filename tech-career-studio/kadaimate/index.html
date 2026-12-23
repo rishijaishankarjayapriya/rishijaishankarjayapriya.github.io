@@ -983,7 +983,7 @@ function renderUdhaar(){
   </div>
   <div class="card"><h3>➕ Pudhu udhaar entry</h3>
     <form class="inline" id="udhaarForm" style="grid-template-columns:1fr">
-      <label>Customer<select name="customerId">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+      ${S.customers.length?`<label>Customer<select name="customerId">${S.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>`:`<p class="note">Mudhal-la Customers page-la customer add pannunga, apram udhaar entry podalam.</p>`}
       <label>Amount (₹)<input name="amount" type="number" min="1" step="any" required placeholder="500"></label>
       <label>Note<input name="note" placeholder="Monthly provisions"></label>
       <label>Due in (days)<input name="days" type="number" min="1" value="7"></label>
@@ -1037,12 +1037,12 @@ function renderCustomers(){
   <div class="card"><h3>Customer list</h3>
   <input class="search" type="search" placeholder="🔍 Customer search… (name, area)" aria-label="Search customers" oninput="var n=window.tcsFilter?tcsFilter(this,'.cust-row'):1;var e=document.getElementById('custEmpty');if(e)e.style.display=n?'none':'block'">
   <p class="note" id="custEmpty" style="display:none">🔍 Customer kidaikala (no customer matches). Vera peru try pannunga.</p>
-  ${S.customers.map(c=>{const os=S.orders.filter(o=>o.customerId===c.id);
+  ${S.customers.length?S.customers.map(c=>{const os=S.orders.filter(o=>o.customerId===c.id);
     const spent=os.reduce((s,o)=>s+o.total,0),bal=udhaarBalance(c.id);
     const offer=`Vanakkam ${c.name} 🎉 ${S.shop.name}-la indha vaaram unga regular items-ku special price! WhatsApp-la order pannunga, veetukke delivery. — KadaiMate AI`;
     return `<div class="row cust-row"><div class="avatar">${esc(c.name[0])}</div>
     <div class="grow"><b>${esc(c.name)}</b><small>${esc(c.area)} · ${esc(c.phone)} · ${os.length} orders · spent ${inr(spent)}${bal?` · udhaar <b style="color:var(--amber)">${inr(bal)}</b>`:""}</small></div>
-    <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(offer)}">🎁 Offer</a></div>`}).join("")}
+    <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(offer)}">🎁 Offer</a><button class="btn small ghost" data-del-customer="${c.id}" aria-label="Delete customer">🗑</button></div>`}).join(""):`<p class="note">Innum customers illa. Pakkathula unga first customer add pannunga.</p>`}
   </div>
   <div class="card"><h3>➕ Pudhu customer</h3>
     <form class="inline" id="customerForm" style="grid-template-columns:1fr">
@@ -1055,7 +1055,7 @@ function renderCustomers(){
   </div></div>`;
 }
 function renderReports(){
-  const week=[...S.history,{day:"Today",sales:todaySales(),profit:todayProfit(),orders:todayOrders().length}];
+  const week=[6,5,4,3,2,1,0].map(n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);const os=S.orders.filter(o=>{const x=new Date(o.time);x.setHours(0,0,0,0);return x.getTime()===d.getTime()});return{day:n===0?"Today":d.toLocaleDateString("en-IN",{weekday:"short"}),sales:os.reduce((s,o)=>s+o.total,0),profit:os.reduce((s,o)=>s+(o.profit||0),0),orders:os.length}});
   const max=Math.max(...week.map(d=>d.sales),1);
   const split={Cash:0,UPI:0,Udhaar:0};todayOrders().forEach(o=>split[o.pay]=(split[o.pay]||0)+o.total);
   const top={};S.orders.forEach(o=>o.items.forEach(i=>{top[i.pid]=(top[i.pid]||0)+i.qty*i.price}));
@@ -1072,11 +1072,11 @@ function renderReports(){
   <div class="grid cols2" style="margin-top:16px">
     <div class="card"><h3>📊 Last 7 days sales</h3>
       <div class="chart">${week.map(d=>`<div class="bar ${d.day==="Today"?"today":""}"><small>${inr(d.sales)}</small><i style="height:${Math.max(4,d.sales/max*130)}px"></i><small>${d.day}<br>${d.orders} orders</small></div>`).join("")}</div>
-      <p class="note">Past days demo history; “Today” unga demo orders-la irundhu live-aa update aagum.</p></div>
+      <p class="note">Unga own orders-la irundhu dhaan indha numbers. Order illana zero dhaan theriyum.</p></div>
     <div>
       <div class="card"><h3>💳 Today payment split</h3>
       ${Object.entries(split).map(([k,v])=>`<div class="row"><div class="grow"><b>${k}</b></div><b>${inr(v)}</b></div>`).join("")}
-      <h3 style="margin-top:20px">🏆 Top products (demo orders)</h3>
+      <h3 style="margin-top:20px">🏆 Top products</h3>
       ${topList.map(([pid,v])=>`<div class="row"><div class="grow"><b>${prod(pid).emoji} ${esc(prod(pid).name)}</b></div><b>${inr(v)}</b></div>`).join("")||'<p class="note">Innum orders illa.</p>'}
       </div>
       <div class="card" style="margin-top:16px"><h3>📲 Daily summary message</h3>
@@ -1596,8 +1596,8 @@ const PERMS={Owner:["POS","Discount","Udhaar","Reports","Staff","Settings"],Mana
 const can=p=>PERMS[M().role].includes(p)||M().role==="Owner";
 const loyaltyPts=cid=>Math.floor(S.orders.filter(o=>o.customerId===cid).reduce((s,o)=>s+o.total,0)/10)+(M().loyaltyBonus[cid]||0);
 const tierOf=pts=>pts>=1000?["🥇 Gold",15]:pts>=400?["🥈 Silver",10]:["🥉 Bronze",5];
-const riders=()=>M().staff.filter(s=>s.role==="Rider"||s.role==="Manager");
-function deliveryOf(o){if(!M().deliveries[o.id])M().deliveries[o.id]={rider:riders()[0]?.name||"—",eta:25+((o.id.charCodeAt(1)||0)%20),stage:o.status==="Delivered"?3:o.status==="Packed"?1:0};return M().deliveries[o.id]}
+const riders=()=>M().staff.filter(s=>s.role==="Rider");
+function deliveryOf(o){if(!M().deliveries[o.id])M().deliveries[o.id]={rider:"",eta:null,stage:o.status==="Delivered"?3:o.status==="Packed"?1:0};const d=M().deliveries[o.id];if(d.rider&&!riders().some(r=>r.name===d.rider))d.rider="";return d}
 
 /* ---- inject nav + views + header controls ---- */
 const NAV=[["pos","🧾 POS Billing"],["delivery","🚴 Delivery"],["suppliers","🏭 Suppliers"],["team","🧑‍🤝‍🧑 Team & Roles"],["loyalty","⭐ Loyalty"],["campaigns","📣 Campaigns"],["analytics","📊 Analytics Pro"],["setup","⚙️ Setup & PWA"]];
@@ -1685,22 +1685,30 @@ function renderDelivery(){
   const row=o=>{const d=deliveryOf(o),c=cust(o.customerId);const st=o.status==="Delivered"?3:d.stage;
    return `<div class="card tilt" style="margin-bottom:14px"><div class="row" style="border:none;padding-top:0">
     <div class="avatar">${esc(c.name[0]||"?")}</div><div class="grow"><b>${esc(c.name)} · ${inr(o.total)} · #${o.id}</b>
-    <small>${esc(c.area)} · ${esc(o.pay)} · rider: ${esc(d.rider)} · ETA ~${d.eta} mins (demo estimate)</small></div>
+    <small>${esc(c.area)} · ${esc(o.pay)} · rider: ${d.rider?esc(d.rider):"not assigned"}${d.eta?` · ETA ~${d.eta} mins`:""}</small></div>
     <span class="tag ${st===3?"green":st===2?"gold":"amber"}">${stages[st]}</span></div>
     <div class="progress" role="progressbar" aria-valuenow="${st*33}" aria-valuemin="0" aria-valuemax="100"><i style="width:${st===3?100:st*33+8}%"></i></div>
     <div class="actions">
      ${st<3?`<button class="btn small gold" data-del-stage="${o.id}">▶ Next: ${stages[st+1]}</button>`:""}
      <label style="display:inline-flex;align-items:center;gap:7px">Rider
-      <select data-del-rider="${o.id}" style="width:auto;padding:8px">${riders().map(r=>`<option ${r.name===d.rider?"selected":""}>${esc(r.name)}</option>`).join("")}</select></label>
-     <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/91${(c.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent("Vanakkam "+c.name+" 🙏 Unga KadaiMate order #"+o.id+" ippo '"+stages[st]+"' stage-la irukku. ETA ~"+d.eta+" mins. — "+S.shop.name)}">💬 WhatsApp tracking update</a>
+      <select data-del-rider="${o.id}" style="width:auto;padding:8px"><option value="">Assign rider</option>${riders().map(r=>`<option ${r.name===d.rider?"selected":""}>${esc(r.name)}${r.present?"":" (absent)"}</option>`).join("")}</select></label>
+     <label style="display:inline-flex;align-items:center;gap:7px">ETA mins<input type="number" min="1" max="600" value="${d.eta||""}" placeholder="—" data-del-eta="${o.id}" style="width:80px;padding:8px"></label>
+     <a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/91${(c.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent("Vanakkam "+c.name+" 🙏 Unga KadaiMate order #"+o.id+" ippo '"+stages[st]+"' stage-la irukku."+(d.eta?" ETA ~"+d.eta+" mins.":"")+" — "+S.shop.name)}">💬 WhatsApp tracking update</a>
     </div></div>`};
   $("#view-delivery").innerHTML=`<h2 class="sec">🚴 Delivery Tracking <small>live stage flow · rider assign · WhatsApp update</small></h2>
    <div class="grid kpis" style="margin-bottom:16px">${kpi("Active deliveries",active.length,"packed / out for delivery")}
-   ${kpi("Delivered (recent)",done.length,"completed orders")}${kpi("Avg ETA","~28 mins","demo estimate, area based")}
-   ${kpi("Riders ready",riders().filter(r=>r.present).length+" / "+riders().length,"present today")}</div>
-   ${active.length?active.map(row).join(""):`<div class="card"><p class="note">🎉 Active delivery illa — ellam delivered!</p></div>`}
-   <h2 class="sec">Recent delivered</h2>${done.map(row).join("")}
-   <p class="note">Real GPS tracking pilot-la rider app connect panna varum — ippo stage + ETA demo flow real order data-la work aagum.</p>`;
+   ${kpi("Delivered (recent)",done.length,"completed orders")}${kpi("Avg ETA",(()=>{const es=S.orders.map(o=>deliveryOf(o).eta).filter(Boolean);return es.length?"~"+Math.round(es.reduce((a,b)=>a+b,0)/es.length)+" mins":"—"})(),"neenga set panna ETA-la irundhu")}
+   ${kpi("Riders ready",riders().length?riders().filter(r=>r.present).length+" / "+riders().length:"0","present today")}</div>
+   <div class="card" style="margin-bottom:16px"><h3>🚴 Drivers / Riders</h3>
+   ${riders().length?riders().map(r=>`<div class="row"><div class="avatar">${esc((r.name||"?")[0])}</div><div class="grow"><b>${esc(r.name)}</b><small>${esc(r.phone||"")} ${r.vehicle?"· "+esc(r.vehicle):""}</small></div><button class="btn small ${r.present?"wa":"ghost"}" data-attend="${r.id}">${r.present?"✅ Present":"Absent"}</button><button class="btn small ghost" data-del-rider-person="${r.id}" aria-label="Remove rider">🗑</button></div>`).join(""):`<p class="note">Innum driver add pannala. Keela unga driver add pannunga — apram order-ku assign panna mudiyum.</p>`}
+   <form class="inline" id="driverForm"><label>Driver name<input name="name" required placeholder="Driver peru"></label>
+    <label>Phone<input name="phone" inputmode="tel" placeholder="98XXX XXXXX"></label>
+    <label>Vehicle<input name="vehicle" placeholder="Bike / Scooter / Cycle"></label>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="present" checked style="width:auto"> Present today</label>
+    <button class="btn gold" type="submit">➕ Add driver</button></form></div>
+   ${active.length?active.map(row).join(""):`<div class="card"><p class="note">Active delivery illa. Pudhu order vandha inga varum.</p></div>`}
+   <h2 class="sec">Recent delivered</h2>${done.length?done.map(row).join(""):`<div class="card"><p class="note">Innum delivered orders illa.</p></div>`}
+   <p class="note">ETA neenga ovvoru order-kum set pannunga. Real GPS tracking pilot-la rider app connect panna varum.</p>`;
 }
 function renderSuppliers(){
   const m=M();
@@ -1709,12 +1717,12 @@ function renderSuppliers(){
   <div class="grid kpis" style="margin-bottom:16px">${kpi("Suppliers",m.suppliers.length,"active vendors")}
   ${kpi("Total payable",inr(m.suppliers.reduce((s,x)=>s+x.payable,0)),"supplier credit balance")}
   ${kpi("Reorder items",poItems.length,"AI smart reorder-la irundhu")}
-  ${kpi("Purchase orders",m.purchaseOrders.length,"created in demo")}</div>
+  ${kpi("Purchase orders",m.purchaseOrders.length,"neenga create panninadhu")}</div>
   <div class="grid cols2"><div class="card"><h3>Suppliers</h3>
-   ${m.suppliers.map(s=>`<div class="row"><div class="avatar">🏭</div><div class="grow"><b>${esc(s.name)} ⭐${s.rating}</b>
-    <small>${esc(s.area)} · ${esc(s.phone)} · ${esc(s.terms)} · lead ${s.lead}d</small></div>
+   ${m.suppliers.length?m.suppliers.map(s=>`<div class="row"><div class="avatar">🏭</div><div class="grow"><b>${esc(s.name)}</b>
+    <small>${esc(s.area)} · ${esc(s.phone)} · ${esc(s.terms)}${s.lead?" · lead "+s.lead+"d":""}</small></div>
     <span class="tag ${s.payable?"amber":"green"}">${s.payable?inr(s.payable)+" payable":"settled ✓"}</span>
-    ${s.payable?`<button class="btn small" data-sup-pay="${s.id}">Pay</button>`:""}</div>`).join("")}
+    ${s.payable?`<button class="btn small" data-sup-pay="${s.id}">Pay</button>`:""}<button class="btn small ghost" data-del-supplier="${s.id}" aria-label="Remove supplier">🗑</button></div>`).join(""):`<p class="note">Innum suppliers illa. Keela unga supplier add pannunga.</p>`}
    <form class="inline" id="supplierForm">
     <label>Name<input name="name" required placeholder="New supplier"></label>
     <label>Phone<input name="phone" placeholder="98xxx xxxxx"></label>
@@ -1740,10 +1748,10 @@ function renderTeam(){
    <div class="chips">${Object.keys(PERMS).map(r=>`<button class="chip" data-role="${r}" style="${m.role===r?"border-color:var(--gold);background:linear-gradient(135deg,#f2c66d,#e08a3c);color:#241505;font-weight:800":""}">${r}</button>`).join("")}</div>
    <p class="note">Ippo neenga <b>${esc(m.role)}</b> — permissions: ${PERMS[m.role].join(", ")}. Cashier role-la discount + udhaar POS-la lock aagum.</p></div>
   <div class="grid cols2"><div class="card"><h3>Staff</h3>
-   ${m.staff.map(s=>`<div class="row"><div class="avatar">${esc(s.name[0])}</div>
+   ${m.staff.length?m.staff.map(s=>`<div class="row"><div class="avatar">${esc(s.name[0])}</div>
     <div class="grow"><b>${esc(s.name)}</b><small>${esc(s.role)} · PIN ${esc(s.pin)} · sales ${inr(s.sales)}</small></div>
-    <button class="btn small ${s.present?"wa":"ghost"}" data-attend="${s.id}">${s.present?"✅ Present":"Absent"}</button></div>`).join("")}
-   <form class="inline" id="staffForm"><label>Name<input name="name" required></label>
+    <button class="btn small ${s.present?"wa":"ghost"}" data-attend="${s.id}">${s.present?"✅ Present":"Absent"}</button><button class="btn small ghost" data-del-staff="${s.id}" aria-label="Remove staff">🗑</button></div>`).join(""):`<p class="note">Innum staff add pannala. Keela add pannunga.</p>`}
+   <form class="inline" id="staffForm"><label>Name<input name="name" required></label><label>Phone<input name="phone" inputmode="tel"></label><label>Vehicle (rider)<input name="vehicle"></label>
     <label>Role<select name="role">${Object.keys(PERMS).map(r=>`<option>${r}</option>`).join("")}</select></label>
     <button class="btn gold" type="submit">+ Add staff</button></form></div>
   <div class="card"><h3>Permission matrix</h3><div style="overflow:auto"><table class="perm">
@@ -1799,20 +1807,20 @@ function renderAnalytics(){
   const payMix=["Cash","UPI","Udhaar"].map(p=>[p,orders.filter(o=>o.pay===p).reduce((s,o)=>s+o.total,0)]);
   const payTot=Math.max(1,payMix.reduce((s,x)=>s+x[1],0));
   const hours=[7,8,9,10,11,12,13,14,15,16,17,18].map(h=>orders.filter(o=>new Date(o.time).getHours()===h).length);
-  const heatBase=[3,6,9,7,5,8,6,4,5,7,10,8].map((v,i)=>v+hours[i]*3);
-  const hMax=Math.max(...heatBase);
+  const heatBase=hours;
+  const hMax=Math.max(...heatBase,1);
   const ltv=S.customers.map(c=>({c,v:orders.filter(o=>o.customerId===c.id).reduce((s,o)=>s+o.total,0)})).sort((a,b)=>b.v-a.v);
-  $("#view-analytics").innerHTML=`<h2 class="sec">📊 Analytics Pro <small>real order data calculations · heatmap demo pattern + today orders</small></h2>
+  $("#view-analytics").innerHTML=`<h2 class="sec">📊 Analytics Pro <small>unga own order data-la irundhu dhaan</small></h2>
   <div class="grid kpis" style="margin-bottom:16px">
    ${kpi("Avg order value",inr(aov),orders.length+" orders analysed")}
    ${kpi("Today margin",margin.toFixed(1)+"%","profit / sales")}
    ${kpi("Repeat customers",repeat+" / "+S.customers.length,"2+ orders")}
-   ${kpi("Week sales",inr(S.history.reduce((s,h)=>s+h.sales,0)+todaySales()),"history + today live")}</div>
+   ${kpi("Week sales",inr(S.orders.filter(o=>o.time>Date.now()-7*86400e3).reduce((s,o)=>s+o.total,0)),"last 7 days, unga orders")}</div>
   <div class="grid cols2">
    <div class="card"><h3>🕐 Peak hours heatmap</h3>
     <div class="heat">${heatBase.map(v=>`<i title="${v} orders" style="background:rgba(242,198,109,${0.15+v/hMax*0.85})"></i>`).join("")}</div>
     <div class="heat-lbl">${[7,8,9,10,11,12,13,14,15,16,17,18].map(h=>`<span>${h>12?h-12+"p":h+"a"}</span>`).join("")}</div>
-    <p class="note">Peak: <b style="color:var(--gold)">${heatBase.indexOf(hMax)+7>12?(heatBase.indexOf(hMax)-5)+" PM":(heatBase.indexOf(hMax)+7)+" AM"}</b> — andha time-la staff ready-aa vechukonga.</p>
+    ${orders.length?`<p class="note">Peak: <b style="color:var(--gold)">${heatBase.indexOf(hMax)+7>12?(heatBase.indexOf(hMax)-5)+" PM":(heatBase.indexOf(hMax)+7)+" AM"}</b> — andha time-la staff ready-aa vechukonga.</p>`:`<p class="note">Orders vandha peak hours inga theriyum.</p>`}
     <h3 style="margin-top:20px">💳 Payment mix</h3>
     ${payMix.map(([p,v])=>`<div class="shop-row"><span>${p}</span><b>${inr(v)} · ${Math.round(v/payTot*100)}%</b></div>
      <div class="progress"><i style="width:${v/payTot*100}%"></i></div>`).join("")}</div>
@@ -1953,7 +1961,7 @@ document.addEventListener("click",e=>{
     toast("🚴 #"+o.id+" → "+o.status);return}
   const sp=e.target.closest("[data-sup-pay]");
   if(sp){const s=m.suppliers.find(x=>x.id===sp.dataset.supPay);
-    log(`🏭 Supplier paid ${inr(s.payable)} — ${s.name}`);toast("🏭 "+s.name+" payable settled ✓ (demo)");s.payable=0;save();renderAll();showView("suppliers");return}
+    log(`🏭 Supplier paid ${inr(s.payable)} — ${s.name}`);toast("🏭 "+s.name+" payable settled ✓");s.payable=0;save();renderAll();showView("suppliers");return}
   if(e.target.id==="createPO"||e.target.id==="poWhatsApp"){
     const items=S.products.map(p=>({p,r:reorderPlan(p)})).filter(x=>x.r.need>0);
     const total=items.reduce((s,x)=>s+x.r.need*x.p.cost,0);
@@ -1973,7 +1981,13 @@ document.addEventListener("click",e=>{
   const role=e.target.closest("[data-role]");
   if(role){m.role=role.dataset.role;save();renderAll();showView("team");toast("🧑‍🤝‍🧑 Role: "+m.role);return}
   const att=e.target.closest("[data-attend]");
-  if(att){const s=m.staff.find(x=>x.id===att.dataset.attend);s.present=!s.present;save();renderAll();showView("team");return}
+  if(att){const s=m.staff.find(x=>x.id===att.dataset.attend);s.present=!s.present;save();renderAll();showView(s.role==="Rider"?"delivery":"team");return}
+  const drp=e.target.closest("[data-del-rider-person],[data-del-staff]");
+  if(drp){const id=drp.dataset.delRiderPerson||drp.dataset.delStaff;m.staff=m.staff.filter(x=>x.id!==id);save();renderAll();showView("delivery");toast("Removed ✓");return}
+  const dcu=e.target.closest("[data-del-customer]");
+  if(dcu){S.customers=S.customers.filter(x=>x.id!==dcu.dataset.delCustomer);save();renderAll();showView("customers");toast("Customer removed ✓");return}
+  const dsu=e.target.closest("[data-del-supplier]");
+  if(dsu){m.suppliers=m.suppliers.filter(x=>x.id!==dsu.dataset.delSupplier);save();renderAll();showView("suppliers");toast("Supplier removed ✓");return}
   const lb=e.target.closest("[data-loyalty-bonus]");
   if(lb){const cid=lb.dataset.loyaltyBonus;m.loyaltyBonus[cid]=(m.loyaltyBonus[cid]||0)+100;
     save();renderAll();showView("loyalty");toast("⭐ "+cust(cid).name+" +100 bonus points");return}
@@ -1996,16 +2010,21 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   const dr=e.target.closest?.("[data-del-rider]");
-  if(dr){const o=S.orders.find(x=>x.id===dr.dataset.delRider);deliveryOf(o).rider=dr.value;save();toast("🚴 Rider: "+dr.value)}
+  if(dr){const o=S.orders.find(x=>x.id===dr.dataset.delRider);deliveryOf(o).rider=dr.value.replace(" (absent)","");save();toast(dr.value?"🚴 Rider: "+dr.value:"Rider unassigned")}
+  const de=e.target.closest?.("[data-del-eta]");
+  if(de){const o=S.orders.find(x=>x.id===de.dataset.delEta);const v=parseInt(de.value,10);deliveryOf(o).eta=v>0?v:null;save();renderAll();showView("delivery");toast(v>0?"ETA ~"+v+" mins set ✓":"ETA cleared")}
 });
 document.addEventListener("submit",e=>{
   const m=M(),f=new FormData(e.target);
   if(e.target.id==="supplierForm"){e.preventDefault();
-    m.suppliers.push({id:"sup"+(++S.seq),name:String(f.get("name")),phone:String(f.get("phone")||""),area:String(f.get("area")||"Salem"),terms:String(f.get("terms")||"—"),payable:0,rating:4.5,lead:1});
+    m.suppliers.push({id:"sup"+(++S.seq),name:String(f.get("name")),phone:String(f.get("phone")||""),area:String(f.get("area")||"Salem"),terms:String(f.get("terms")||"—"),payable:0,lead:0});
     save();renderAll();showView("suppliers");toast("🏭 Supplier added ✓")}
   if(e.target.id==="staffForm"){e.preventDefault();
-    m.staff.push({id:"s"+(++S.seq),name:String(f.get("name")),role:String(f.get("role")),pin:String(1000+Math.floor(Math.random()*9000)),present:true,sales:0});
+    m.staff.push({id:"s"+(++S.seq),name:String(f.get("name")),role:String(f.get("role")),phone:String(f.get("phone")||""),vehicle:String(f.get("vehicle")||""),pin:String(1000+Math.floor(Math.random()*9000)),present:true,sales:0});
     save();renderAll();showView("team");toast("🧑‍🤝‍🧑 Staff added ✓")}
+  if(e.target.id==="driverForm"){e.preventDefault();
+    m.staff.push({id:"s"+(++S.seq),name:String(f.get("name")),role:"Rider",phone:String(f.get("phone")||""),vehicle:String(f.get("vehicle")||""),pin:String(1000+Math.floor(Math.random()*9000)),present:!!f.get("present"),sales:0});
+    save();renderAll();showView("delivery");toast("🚴 Driver added ✓")}
   if(e.target.id==="campaignForm"){e.preventDefault();
     m.campaigns.unshift({id:"cp"+(++S.seq),name:String(f.get("name")),segment:String(f.get("segment")),channel:"WhatsApp",when:String(f.get("when")||"—"),status:"Scheduled",msg:String(f.get("msg"))});
     save();renderAll();showView("campaigns");toast("📣 Campaign scheduled ✓")}
