@@ -1097,4 +1097,59 @@ function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="="
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
 document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
+
+<!-- tcs-chatbot-ai v1 -->
+<style>
+#tcsChatFab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481500;border:0;border-radius:999px;padding:12px 16px;font:700 14px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6d28d9,#2563eb);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#tcsChatPanel{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2147481500;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 110px));background:#fff;color:#111;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif}
+#tcsChatPanel.open{display:flex}
+#tcsChatPanel .tc-head{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+#tcsChatPanel .tc-head b{font-size:16px}#tcsChatPanel .tc-head small{display:block;opacity:.85}
+#tcsChatPanel .tc-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+#tcsChatBody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6f7fb}
+#tcsChatBody .tc-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#tcsChatBody .tc-ai{background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#tcsChatBody .tc-me{background:#2563eb;color:#fff;align-self:flex-end}
+#tcsChatChips{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatChips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+#tcsChatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid #e5e7eb}
+#tcsChatFoot input{flex:1;min-width:0;border:1px solid #d1d5db;border-radius:12px;padding:11px;font-size:14px}
+#tcsChatFoot button{border:0;border-radius:12px;padding:0 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#tcsChatFoot .tc-mic{background:#eef2ff;color:#3730a3}
+</style>
+<button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
+<div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
+<div class="tc-head"><div>🤖</div><div><b>GymTrack AI</b><small>Gym members, workout & diet · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div id="tcsChatBody"></div>
+<div id="tcsChatChips"></div>
+<div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English / Tanglish…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
+</div>
+<script>
+(function(){var CFG={"slug": "gymtrack", "name": "GymTrack", "tag": "Gym members, workout & diet", "topics": [["members", "Members list shows plan, expiry and dues at a glance."], ["attendance", "Daily attendance marks who came today."], ["bmi workout", "BMI and workout calculators help trainers plan for each member."], ["dues", "Dues section lists pending payments to follow up."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
+function reply(q){q=(' '+q.toLowerCase()+' ');
+ for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
+ if(/price|plan|cost|charge|subscription|evlo|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
+ if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Tech Career Studio on WhatsApp: 9047070597 with your payment UTR.';
+ if(/contact|support|help|whatsapp|phone|problem|issue|error|work aagala|varala/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Tech Career Studio: 9047070597.';
+ if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world. You can ask me in Tanglish too — I understand.';
+ if(/hi|hello|hey|vanakkam|hai/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
+ if(/thank|nandri|super|good|nice/.test(q))return 'You are welcome! 😊 Anything else about '+CFG.name+'?';
+ if(/who|owner|company|tech career/.test(q))return CFG.name+' is a Product of Tech Career Studio, Salem.';
+ if(/time|date|today/.test(q))return 'Today is '+new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'short'})+'.';
+ var m=q.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);if(m){var a=+m[1],b=+m[3],r=m[2]==='+'?a+b:m[2]==='-'?a-b:(m[2]==='/'?(b?a/b:'∞'):a*b);return a+' '+m[2]+' '+b+' = '+r}
+ return 'Good question! In '+CFG.name+' I can explain: '+CFG.topics.map(function(t){return t[0]}).join(', ')+', price, payment and login. Tap a suggestion below or ask in simple words.'}
+function send(t){t=(t||input.value).trim();if(!t)return;input.value='';add(t,'me');var wait=add('Thinking…','ai');setTimeout(function(){wait.textContent=reply(t);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h[h.length-1]=['ai',wait.textContent];localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}},450)}
+document.getElementById('tcsChatFab').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!body.children.length){var h=[];try{h=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}if(h.length){h.forEach(function(x){var d=document.createElement('div');d.className='tc-msg '+(x[0]==='me'?'tc-me':'tc-ai');d.textContent=x[1];body.appendChild(d)})}else add('Hello! 👋 I am '+CFG.name+' AI assistant. Ask me anything about this app.','ai');setTimeout(function(){input.focus()},200)}};
+document.getElementById('tcsChatClose').onclick=function(){panel.classList.remove('open')};
+document.getElementById('tcsChatSend').onclick=function(){send()};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
+})();
+</script>
+<!-- /tcs-chatbot-ai -->
 </body></html>
