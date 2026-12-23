@@ -351,7 +351,7 @@ try{
 <!-- FLASHCARDS -->
 <section class="view" id="view-cards">
  <div class="sec" style="margin-top:0"><h2>🃏 Flashcards</h2><p class="sub">Tap a card to flip it — read the question, think of the answer, then flip to check. <span id="fc-count"></span></p>
- <input class="tcs-search" type="search" placeholder="🔍 Search flashcards…" aria-label="Search flashcards" oninput="var n=tcsFilter(this,'#fc-area .fc');document.getElementById('fc-nomatch').style.display=(this.value&&!n)?'block':'none'">
+ <input class="tcs-search" id="fc-search" type="search" placeholder="🔍 Search flashcards…" aria-label="Search flashcards" autocomplete="off">
   <p id="fc-nomatch" style="display:none;color:var(--mut)">No flashcards match your search.</p>
   <div id="fc-area"><div class="empty"><div class="big">🃏</div><b>Paste your notes first</b><p>Paste notes in the Notes tab and flashcards will be ready automatically.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
  </div>
@@ -694,6 +694,7 @@ function renderCards(){
    <div class="fc-face fc-front ${colors[i%5]}"><small>Card ${i+1} · Tap to flip</small><div>${esc(c.q)}</div><small>Think of the answer 🤔</small></div>
    <div class="fc-face fc-back"><small>Answer</small><p>${esc(c.a)}</p><small>Tap to flip back</small></div>
   </div></div>`).join('')+'</div>';
+ if(window.__snFcSearch)window.__snFcSearch();
 }
 function renderImportant(){
  if(!DATA.important.length)return;
@@ -713,7 +714,7 @@ function showQ(){
  const q=DATA.quiz[QZ.i];QZ.answered=false;
  $('quiz-card').innerHTML=`
   <span class="chip">Question ${QZ.i+1} / ${DATA.quiz.length}</span>
-  <span class="chip green">Score: ${QZ.score}</span>
+  <span class="chip green" id="q-score" role="status" aria-live="polite">Score: ${QZ.score}</span>
   <h3 style="font-size:20px;line-height:1.5;margin:18px 0">${esc(q.q)}</h3>
   ${q.opts.map(o=>`<button class="opt" onclick="answerQ(this,'${esc(o)}')">${esc(cap(o))}</button>`).join('')}
   <div id="q-feed"></div>`;
@@ -722,6 +723,8 @@ function answerQ(btn,choice){
  if(QZ.answered)return;QZ.answered=true;
  const q=DATA.quiz[QZ.i],right=String(choice).toLowerCase()===String(q.ans).toLowerCase();
  if(right)QZ.score++;
+ const scoreChip=document.getElementById('q-score');
+ if(scoreChip)scoreChip.textContent='Score: '+QZ.score;
  document.querySelectorAll('.opt').forEach(b=>{
   b.disabled=true;
   if(b.textContent.toLowerCase()===cap(q.ans).toLowerCase())b.classList.add('right');
@@ -1717,10 +1720,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
 
-<!--studynest-azfix1-->
-<meta name="studynest-version" content="azfix1">
-<style id="studynest-azfix1-css">
-/* azfix1: backup status live + privacy-safe backup, flashcard search clear/count,
+<!--studynest-azfix2-->
+<meta name="studynest-version" content="azfix2">
+<style id="studynest-azfix2-css">
+/* azfix2 (search re-apply + quiz score immediate; incl. azfix1): backup status live + privacy-safe backup, flashcard search clear/count,
    quiz best score, privacy link, caps display, splash icon fallback. */
 #sn-fc-clear{margin:0 0 10px;padding:9px 16px;border-radius:999px;border:2px solid var(--line,#ecdcc0);
  background:#fff;color:inherit;font-weight:800;cursor:pointer;min-height:44px}
@@ -1729,9 +1732,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #sn-version{text-align:center;color:var(--mut,#8a7761);font-size:12.5px;font-weight:700;padding:6px 0 18px}
 #tcsSplash .lg{object-fit:cover;background:#fff}
 </style>
-<script id="studynest-azfix1-js">
+<script id="studynest-azfix2-js">
 (function(){
-window.__STUDYNEST_VERSION='azfix1';
+window.__STUDYNEST_VERSION='azfix2';
 function $(id){return document.getElementById(id)}
 /* ---- splash: icon fallback + guaranteed removal ---- */
 var sp=$('tcsSplash');
@@ -1741,7 +1744,7 @@ if(sp){var img=sp.querySelector('img.lg');
   setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
 /* ---- version badge ---- */
 if(!$('sn-version')){var v=document.createElement('div');v.id='sn-version';
- v.textContent='StudyNest · Version azfix1 · Product of Virelion Technologies';
+ v.textContent='StudyNest · Version azfix2 · Product of Virelion Technologies';
  document.body.appendChild(v);}
 /* ---- backup: privacy-safe collect (never credentials/session/profile) ---- */
 var ALLOW=['sm_notes','sm_topics','sm_sessions','sm_class','sm_learn_done',
@@ -1798,7 +1801,8 @@ if(fcInput){fcInput.setAttribute('autocomplete','off');
  function fcSearch(){var q=(fcInput.value||'').trim().toLowerCase();
   var cards=document.querySelectorAll('#fc-area .fc'),shown=0;
   cards.forEach(function(el){var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
-   el.style.display=hit?'':'none';if(hit)shown++;else el.classList.remove('flipped');});
+   if(hit){el.style.display='';el.removeAttribute('hidden');shown++;}
+   else{el.style.display='none';el.classList.remove('flipped');}});
   var nm=$('fc-nomatch');if(nm)nm.style.display=(q&&cards.length&&!shown)?'block':'none';
   var cnt=$('fc-count');
   if(cnt&&cards.length)cnt.textContent=q?(shown+' of '+cards.length+' cards match your search.')
@@ -1806,7 +1810,12 @@ if(fcInput){fcInput.setAttribute('autocomplete','off');
   clear.style.display=q?'':'none';return shown;}
  fcInput.oninput=fcSearch;
  clear.onclick=function(){fcInput.value='';fcSearch();fcInput.focus();};
- window.__snFcSearch=fcSearch;}
+ window.__snFcSearch=fcSearch;
+ var fcArea=$('fc-area');
+ if(fcArea&&window.MutationObserver){
+  new MutationObserver(function(){fcSearch();})
+   .observe(fcArea,{childList:true});}
+ fcSearch();}
 /* ---- quiz best score on the start card ---- */
 function quizBest(){var card=$('quiz-card');if(!card)return;
  if(card.querySelector('.opt')||$('sn-quiz-best'))return;
@@ -1817,7 +1826,7 @@ function quizBest(){var card=$('quiz-card');if(!card)return;
 quizBest();setInterval(quizBest,3000);
 /* ---- service worker (cache-bust for installed app) ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=azfix1').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=azfix2').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
 })();
 </script>
