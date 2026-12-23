@@ -2217,7 +2217,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=azfix4").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=azfix5").catch(()=>{});
 }
 
 
@@ -2482,6 +2482,57 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
 
 
 
+<!--azfix5-overlap-->
+<style id="azfix5-css">
+main.wrap{padding-bottom:calc(248px + env(safe-area-inset-bottom,0px))!important}
+html{scroll-padding-bottom:248px}
+select{min-width:0!important;width:100%;max-width:100%;white-space:normal;text-overflow:ellipsis}
+label{min-width:0}
+.pos-form label{min-width:0}
+#posCust,#posGst{min-width:132px}
+@media(max-width:640px){
+ .pos-form{grid-template-columns:1fr 1fr!important}
+ .pos-form label:first-child{grid-column:1/-1}
+ #posCust{min-width:0}
+ form.inline{grid-template-columns:1fr 1fr}
+ form.inline label{min-width:0}
+}
+#tcs-pm-close{position:absolute!important;top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:auto!important;min-width:44px;height:44px!important;min-height:44px;padding:0 14px!important;border-radius:999px!important;border:2px solid #111827!important;background:#111827!important;color:#fff!important;font-size:15px!important;font-weight:800!important;z-index:5;display:flex!important;align-items:center;justify-content:center;cursor:pointer}
+</style>
+<script id="azfix5-js">
+(function(){
+ var close=document.getElementById("tcs-pm-close");
+ if(close&&close.textContent.indexOf("Close")<0)close.textContent="✕ Close";
+ var floats=[document.getElementById("tcs-quick-add"),document.getElementById("fabChat")].filter(Boolean);
+ function overlap(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
+ function check(){
+  var ae=document.activeElement;
+  var typing=ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&!ae.closest("#chatPanel");
+  var targets=document.querySelectorAll('input,select,textarea,label,p,h2,h3,.note,.row,form button,.btn,.need,.chip,td,.pos-total-hero,.bill-total-hero,.checkout-actions');
+  floats.forEach(function(f){
+   if(f.hidden||getComputedStyle(f).display==="none")return;
+   if(typing){f.classList.add("km-float-hide");return;}
+   var r=f.getBoundingClientRect();if(!r.width)return;
+   var ex={left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8};
+   var hit=false;
+   for(var i=0;i<targets.length;i++){var t=targets[i];
+    if(t===f||t.contains(f)||f.contains(t))continue;
+    if(t.closest&&t.closest("#chatPanel,#tcs-profile-menu,#tcs-auth-gate,#tcs-quick-add,#fabChat"))continue;
+    var tr=t.getBoundingClientRect();
+    if(tr.width&&tr.height&&tr.bottom>0&&tr.top<innerHeight&&overlap(ex,tr)){hit=true;break;}}
+   f.classList.toggle("km-float-hide",hit);
+  });
+ }
+ addEventListener("scroll",check,{passive:true});
+ addEventListener("resize",check);
+ document.addEventListener("focusin",check);
+ document.addEventListener("focusout",function(){setTimeout(check,50);});
+ if(window.MutationObserver){var mo=new MutationObserver(function(){check();});
+  mo.observe(document.body,{childList:true,subtree:true});}
+ setInterval(check,350);check();
+})();
+</script>
+<!--/azfix5-overlap-->
 </body></html>`);w.document.close();}
  function download(name,text,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
  function tallyCSV(){
