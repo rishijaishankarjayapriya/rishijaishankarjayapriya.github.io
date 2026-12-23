@@ -448,7 +448,7 @@ function renderCourses(){let q=($('search').value||'').toLowerCase();let list=CO
 function enquireCourse(c){$('enqCourse').value=c;go('admission')}function selectCourse(c){$('dashCourse').textContent=c;$('certCourse').value=c;$('idCourse').textContent=c;toast(c+' selected')}
 const ASSIGN=[['RAG chatbot mini-project','Due tomorrow'],['Python API practice','Due Friday'],['Resume + LinkedIn update','Placement task']];
 function renderAssign(){$('assignments').innerHTML=ASSIGN.map((a,i)=>`<div class="row between"><div><b>${a[0]}</b><br><small class="muted">${a[1]}</small></div><button class="chip ${S.done[i]?'on':''}" onclick="toggleAssign(${i})">${S.done[i]?'Submitted ✓':'Submit'}</button></div><hr style="border-color:#ffffff18">`).join('')}
-function toggleAssign(i){S.done[i]=!S.done[i];S.prog=Math.min(100,62+Object.values(S.done).filter(Boolean).length*8);save();renderAssign();renderDash();toast(S.done[i]?'Assignment submitted':'Submission removed')}
+function toggleAssign(i){S.done[i]=!S.done[i];S.prog=Math.round(Object.values(S.done).filter(Boolean).length/3*100);save();renderAssign();renderDash();toast(S.done[i]?'Assignment submitted':'Submission removed')}
 function renderDash(){$('progBar').style.width=S.prog+'%';$('progText').textContent=S.prog;$('attText').textContent=S.att+'%'}
 function markAttendance(){let d=new Date().toDateString();if(S.lastAtt===d){$('attMsg').textContent='Already marked today ✓';return}S.lastAtt=d;S.att=Math.min(100,S.att+1);save();renderDash();$('attMsg').textContent='Present marked ✓';toast('Attendance marked')}
 function feeReceipt(){let a=+$('feeAmt').value;if(!(a>0&&a<=10000000))return toast('Please enter a correct amount');let id='VIR-FEE-'+Date.now().toString().slice(-6);$('feeOut').innerHTML=`Receipt <b>${id}</b> · ₹${a.toLocaleString('en-IN')} · ${new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'})}<br>Real payment/receipt is confirmed personally by Virelion Technologies.`}
@@ -556,7 +556,7 @@ renderRecorded();renderPayAdmin();
 function applyUser(u){if(!u||!u.email)return;$('dashName').textContent='Welcome '+u.name+' 👋';$('certName').value=u.name;$('enqName').value=u.name;if(u.phone)$('enqPhone').value=u.phone;let pe=$('payEmail');if(pe)pe.value=u.email}
 document.addEventListener('tcs-login',e=>applyUser(e.detail));applyUser(window.tcsUser);
 renderRole();renderCertAccess();renderNotices();renderCats();renderCourses();renderAssign();renderDash();renderAnalytics();go('home');addMsg('Hello 👋 I am Virelion AI. Ask me about courses, fees, certificates or placement.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix4').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix5').catch(()=>{});
 
 /* Virelion AI v2 */
 const logoSVG='<svg viewBox="0 0 64 64" fill="none"><path d="M32 10 60 24 32 38 4 24Z" fill="#17233d"/><path d="M16 31v13c0 7 32 7 32 0V31L32 39Z" fill="#0f766e"/><path d="M56 27v16" stroke="#17233d" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="47" r="4" fill="#17233d"/></svg>';
@@ -1594,4 +1594,114 @@ setInterval(enforce,700);setTimeout(enforce,200);enforce();
 })();
 </script>
 <!-- /virelion-azfix4 -->
+
+<!-- virelion-azfix5 -->
+<style id="virelion-azfix5-css">
+#tcs-profile-menu{left:0!important;right:auto!important;width:min(320px,86vw)!important;pointer-events:none}
+#tcs-profile-menu.open{pointer-events:auto!important;visibility:visible!important;transform:translateX(0)!important}
+#tcs-pm-close{z-index:5!important;pointer-events:auto!important}
+#tcs-drawer-backdrop{pointer-events:none}
+#tcs-drawer-backdrop.open{pointer-events:auto!important}
+</style>
+<script id="virelion-azfix5-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function email(){try{if(window.tcsUser&&tcsUser.email)return String(tcsUser.email).toLowerCase()}catch(e){}
+ try{var pr=JSON.parse(localStorage.getItem('tcs_profile_tcsapp')||'null');if(pr&&pr.email)return String(pr.email).toLowerCase()}catch(e){}return ''}
+function profile(){try{return window.tcsUser||JSON.parse(localStorage.getItem('tcs_profile_tcsapp')||'null')||{}}catch(e){return{}}}
+function portal(){try{return JSON.parse(localStorage.getItem('tcs-portal')||'{}')}catch(e){return{}}}
+function loggedIn(){var g=$('tcs-auth-gate');return (!g||g.hidden)&&!!email()}
+/* 1 drawer never stuck: close X, backdrop, nav items all close both layers */
+function closeAll(){var m=$('tcs-profile-menu');if(m)m.classList.remove('open');
+ var b=$('tcs-drawer-backdrop');if(b)b.classList.remove('open');
+ var d=$('drawerWrap');if(d)d.classList.remove('open');
+ var pb=$('tcs-profile-btn');if(pb)pb.setAttribute('aria-expanded','false');}
+function wireDrawer(){
+ var c=$('tcs-pm-close');if(c&&!c.__az5){c.__az5=1;c.onclick=function(e){e.stopPropagation();closeAll()}}
+ var bd=$('tcs-drawer-backdrop');if(bd&&!bd.__az5){bd.__az5=1;bd.onclick=closeAll}
+ document.querySelectorAll('#tcs-drawer-nav button,#tcs-profile-menu .tcs-dn-item').forEach(function(b){
+  if(!b.__az5){b.__az5=1;b.addEventListener('click',function(){setTimeout(closeAll,30)})}});
+ var m=$('tcs-profile-menu'),b=$('tcs-drawer-backdrop');
+ if(b&&(!m||!m.classList.contains('open')))b.classList.remove('open');
+ if(!loggedIn())closeAll();}
+/* 2 Apply/Enquire: field actually filled (course select + message + name/phone) */
+function fillApply(item){var u=profile();
+ var sel=$('enqCourse');
+ if(sel&&item){var found=false;
+  for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===item||sel.options[i].text===item)found=true;
+  if(!found){var o=document.createElement('option');o.textContent=item;o.value=item;sel.appendChild(o)}
+  sel.value=item;}
+ var msg=$('enqMsg');if(msg&&item)msg.value='I need details about '+item+'.';
+ var nm=$('enqName');if(nm&&!nm.value&&u.name)nm.value=u.name;
+ var ph=$('enqPhone');if(ph&&!ph.value&&u.phone)ph.value=u.phone;
+ var cn=$('certName');if(cn&&!cn.value&&u.name)cn.value=u.name;}
+if(window.applyItem&&!window.applyItem.__az5){var oai=window.applyItem;
+ window.applyItem=function(x){var r=oai.apply(this,arguments);fillApply(x);
+  var ph=$('enqPhone');if(ph&&!ph.value)setTimeout(function(){ph.focus()},350);return r};
+ window.applyItem.__az5=1}
+if(window.enquireCourse&&!window.enquireCourse.__az5){var oec=window.enquireCourse;
+ window.enquireCourse=function(c){var r=oec.apply(this,arguments);fillApply(c);return r};
+ window.enquireCourse.__az5=1}
+/* 3 certificate undefined/sample purge (data + visible) */
+function purgeCerts(){try{
+ if(typeof S==='undefined'||!S.certs)return;
+ var changed=false;
+ Object.keys(S.certs).forEach(function(k){var c=S.certs[k];
+  if(!c||typeof c!=='object'||!c.name||!c.course||/undefined|demo|sample/i.test(String(c.name))||/undefined|sample/i.test(String(c.course))||/DEMO|undefined/i.test(k)){
+   delete S.certs[k];changed=true;return}
+  if(!c.id){c.id=k;changed=true}
+  if(!c.status){c.status='locked';changed=true}});
+ if(changed&&window.save)save();
+}catch(e){}
+ document.querySelectorAll('#certify *,#certStatus *,#myCerts *,#certBox *').forEach(function(n){
+  if(n.children.length===0&&/undefined|NaN|samplePurge/.test(n.textContent))
+   n.textContent=n.textContent.replace(/undefined/g,'—').replace(/NaN/g,'0').replace(/samplePurge\w*/g,'');});}
+/* 4 CEO/staff ID never for student */
+function fixCeoId(){var po=portal(),em=email();
+ var isCeo=po.mode==='ceo'&&!!po.who;
+ var staffName=(po.mode==='staff'&&po.who)||'';
+ var ceo=$('ceoIdWrap');
+ if(ceo){var cc=ceo.closest('.card')||ceo;cc.style.display=isCeo?'':'none';ceo.style.display=isCeo?'':'none'}
+ var st=$('staffIdWrap');
+ if(st){var sc=st.closest('.card')||st;sc.style.display=staffName?'':'none';st.style.display=staffName?'':'none';
+  if(staffName)st.querySelectorAll('.idCard').forEach(function(c){
+   var mine=c.textContent.indexOf(staffName)>-1;c.style.display=mine?'':'none';
+   var btn=c.nextElementSibling;if(btn&&btn.tagName==='BUTTON')btn.style.display=mine?'':'none'})}
+ var mine2=$('myStaffId');if(mine2&&!isCeo&&!staffName)mine2.remove();}
+/* 5 real progress % from lessons+quiz actually done */
+function realProgress(){try{
+ if(typeof S==='undefined')return 0;
+ var total=0,done=0;
+ if(typeof RECORDED!=='undefined')RECORDED.forEach(function(c){
+  total+=c.lessons.length*2;
+  c.lessons.forEach(function(x,i){
+   if(S.lessonDone&&S.lessonDone[c.id+':'+i])done++;
+   if(S.quizDone&&S.quizDone[c.id+':'+i])done++;});});
+ if(!total)return 0;
+ return Math.max(0,Math.min(100,Math.round(done/total*100)));}catch(e){return 0}}
+function fixProgress(){var pct=realProgress();
+ try{if(typeof S!=='undefined'){S.prog=pct}}catch(e){}
+ var bar=$('progBar');if(bar)bar.style.width=pct+'%';
+ var txt=$('progText');if(txt)txt.textContent=pct;
+ var att=$('attText');try{if(att&&typeof S!=='undefined')att.textContent=Math.max(0,Math.min(100,S.att||0))+'%'}catch(e){}
+ var cp=$('certProgress');
+ if(cp&&cp.textContent&&cp.textContent.indexOf('%')<0&&typeof curCourse!=='undefined'&&curCourse){
+  try{var pr=courseProgress(curCourse);
+   var p2=pr.total?Math.round((pr.done+pr.quiz)/(pr.total*2)*100):0;
+   cp.innerHTML=cp.innerHTML.replace('</p>',' · <b>'+p2+'%</b></p>');}catch(e){}}}
+if(window.renderDash&&!window.renderDash.__az5){var ord=window.renderDash;
+ window.renderDash=function(){var r=ord.apply(this,arguments);fixProgress();return r};
+ window.renderDash.__az5=1}
+/* 6 login banner gone once signed in */
+function fixBanner(){if(!loggedIn())return;
+ var g=$('tcs-auth-gate');if(g)g.hidden=true;
+ document.querySelectorAll('.hero p,.card p,main p').forEach(function(n){
+  if(n.children.length<=2&&/Login is required|Please log in|login.*required to use/i.test(n.textContent))
+   n.style.display='none';});}
+function tick(){wireDrawer();purgeCerts();fixCeoId();fixProgress();fixBanner();fillApply(null)}
+document.addEventListener('tcs-login',function(){setTimeout(tick,80);setTimeout(tick,500)});
+setInterval(tick,900);setTimeout(tick,250);tick();
+})();
+</script>
+<!-- /virelion-azfix5 -->
 </body></html>
