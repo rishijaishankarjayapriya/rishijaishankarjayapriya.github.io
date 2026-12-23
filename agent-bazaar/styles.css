@@ -386,3 +386,30 @@ img,svg,video{max-width:100%}
   .card h3{font-size:15.5px}
   .brand-text{font-size:19px}
 }
+/* v17 phone alignment polish */
+@media(max-width:700px){
+  .topbar{align-items:center;row-gap:8px}
+  .brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+  .top-actions{align-items:center;gap:7px}
+  .wallet-chip{display:inline-flex;align-items:center;justify-content:center;min-height:38px;white-space:nowrap}
+  .pill-select{display:flex;align-items:center;min-height:38px;border-radius:999px}
+  .grid{align-items:stretch}
+  .card{display:flex;flex-direction:column;height:100%}
+  .card-body{display:flex;flex-direction:column;flex:1}
+  .card .price-row{margin-top:auto;padding-top:8px}
+  .card-cta{min-height:44px;width:100%}
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;bottom:calc(8px + var(--safe-b))}
+  .bn-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;text-align:center}
+  .bn-plus{justify-self:center}
+  .tcs-auth-card{width:min(94vw,420px)!important;margin:auto!important;padding:22px 18px!important;box-sizing:border-box}
+  .tcs-auth-btn{min-height:48px;width:100%}
+  input,select,textarea{font-size:16px}
+  .modal{max-height:92dvh;overflow-y:auto}
+  .hero{text-align:left}
+  .stats{text-align:center}
+}
+@media(max-width:380px){
+  .brand-text small{display:none}
+  .top-actions{grid-template-columns:minmax(0,1fr) auto auto}
+  .card .tag{min-height:48px}
+}

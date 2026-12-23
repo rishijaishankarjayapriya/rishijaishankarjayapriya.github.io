@@ -1,4 +1,4 @@
-const CACHE = 'agent-bazaar-v16';
+const CACHE = 'agent-bazaar-v17';
 const ASSETS = ['./?v=16','index.html?v=16','styles.css?v=16','core.js?v=16','app.js?v=16','manifest.webmanifest?v=16','icon.svg?v=16'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

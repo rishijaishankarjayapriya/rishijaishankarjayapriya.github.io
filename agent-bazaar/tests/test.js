@@ -134,7 +134,7 @@ eq('checkout USD value IN Plus', C.fmtUSDValue(C.planUSD('plus','IN'),'IN'), 'â‚
 eq('checkout USD value US topup', C.fmtUSDValue(C.creditPackUSD(350,'US'),'US'), '$34.99');
 ok('cards use session pricing', app.includes('C.fmtAgent(a.priceUSD, state.country)'));
 ok('checkout country-adjusted', app.includes('C.fmtUSDValue(amountUSD, state.country)') && app.includes("C.planUSD(p.id, state.country)"));
-ok('v16 cache bust', html.includes('styles.css?v=16') && html.includes('app.js?v=16') && html.includes('core.js?v=16') && app.includes('sw.js?v=16'));
+ok('v17 cache bust', html.includes('styles.css?v=17') && html.includes('app.js?v=17') && html.includes('core.js?v=17') && app.includes('sw.js?v=17'));
 ok('mobile rail hidden critical', html.includes('.railnav{display:none!important}'));
 ok('session pricing copy', app.includes('up to 10 messages') && app.includes('49 trial credits'));
 ok('manual UPI id', C.PAYMENT.manualUpiId==='9047070597@fam' && app.includes('Copy UPI ID'));
