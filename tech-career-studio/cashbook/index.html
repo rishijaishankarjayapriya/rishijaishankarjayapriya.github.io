@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <p class="sec-p">Add each expense in about 10 seconds. Your chart and tips come from your real entries.</p>
 <div class="grid">
 <div class="card">
-<h3>Pudhu entry</h3><p class="hint">Category select panni amount podunga, avlodhaan.</p>
+<h3>New entry</h3><p class="hint">Select a category, enter the amount — that is it.</p>
 <div class="seg" id="typeSeg"><button type="button" data-t="expense" class="on">Expense ↓</button><button type="button" data-t="income">Income ↑</button></div>
 <form id="txForm">
 <div class="row">
@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <div><label>Category</label><select id="txCat"></select></div>
 </div>
 <div class="row">
-<div><label>Note</label><input id="txNote" placeholder="Hotel sapadu / Salary"></div>
+<div><label>Note</label><input id="txNote" placeholder="Hotel food / Salary"></div>
 <div><label>Date</label><input id="txDate" type="date" required></div>
 </div>
 <button class="btn btn-mint full mt">Add ✓</button>
@@ -163,20 +163,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 </div>
 </div>
 <div class="card">
-<h3>Last 6 months chart</h3><p class="hint">Green = income, gold = expense. Unga entries base panni.</p>
+<h3>Last 6 months chart</h3><p class="hint">Green = income, gold = expense, based on your entries.</p>
 <div class="legend"><span><i class="dot" style="background:#3ddc97"></i>Income</span><span><i class="dot" style="background:#d4af37"></i>Expense</span></div>
 <div class="bars" id="chart"></div>
 </div>
 </div>
 <div class="grid mt">
-<div class="card"><h3>Recent entries</h3><div id="txList"></div></div>
-<div class="card"><h3>🤖 CashBook tips</h3><p class="hint">Unga data paathu Tanglish-la sollum. Investment advice kedayadhu.</p><div id="tips"></div></div>
+<div class="card"><h3>Recent entries</h3><input class="tcs-search" type="search" placeholder="🔍 Search entries…" aria-label="Search entries" oninput="var n=tcsFilter(this,'#txList .tx');document.getElementById('tx-nomatch').style.display=(this.value&&!n)?'block':'none'"><p id="tx-nomatch" style="display:none;color:var(--mut)">No entries match your search.</p><div id="txList"></div><div class="row" style="margin-top:12px"><button class="btn btn-ghost" onclick="shareReport()">📤 Share monthly report</button><button class="btn btn-ghost" onclick="window.print()">🖨 Print report</button></div></div>
+<div class="card"><h3>🤖 CashBook tips</h3><p class="hint">Simple tips based on your data. This is not investment advice.</p><div id="tips"></div></div>
 </div>
 </section>
 
 <section id="emi">
 <h2 class="sec-h">🧮 EMI Calculator</h2>
-<p class="sec-p">Loan edukka munnadiye monthly EMI evlo-nu therijukonga. Surprise venaam.</p>
+<p class="sec-p">Know your monthly EMI before you take a loan. No surprises.</p>
 <div class="card" style="max-width:640px">
 <form id="emiForm">
 <div class="row">
@@ -186,48 +186,48 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 <label>Tenure (months)</label><input id="emiN" type="number" min="1" max="360" value="36" required>
 <button class="btn btn-gold full mt">Calculate EMI</button>
 </form>
-<div class="result" id="emiOut">Details pottu calculate pannunga 👆</div>
+<div class="result" id="emiOut">Enter the details and calculate 👆</div>
 </div>
 </section>
 
 <section id="goals">
 <h2 class="sec-h">🎯 Savings Goals</h2>
-<p class="sec-p">Phone-aa, bike-aa, course fees-aa — goal vechu konjam konjama serunga.</p>
+<p class="sec-p">Phone, bike or course fees — set a goal and save a little at a time.</p>
 <div class="grid">
-<div class="card"><h3>Pudhu goal</h3>
+<div class="card"><h3>New goal</h3>
 <form id="goalForm">
-<label>Goal peru</label><input id="goalName" required placeholder="Pudhu phone">
+<label>Goal name</label><input id="goalName" required placeholder="New phone">
 <div class="row"><div><label>Target (₹)</label><input id="goalTarget" type="number" min="100" required placeholder="20000"></div>
-<div><label>Ippo serthadhu (₹)</label><input id="goalSaved" type="number" min="0" value="0"></div></div>
+<div><label>Already saved (₹)</label><input id="goalSaved" type="number" min="0" value="0"></div></div>
 <button class="btn btn-mint full mt">Create goal</button>
 </form></div>
-<div class="card"><h3>En goals</h3><div id="goalList"></div></div>
+<div class="card"><h3>My goals</h3><div id="goalList"></div></div>
 </div>
 </section>
 
 <section id="lending">
 <h2 class="sec-h">🤝 Lending Ledger</h2>
-<p class="sec-p">Yaaruku kadan kudutheenga, yaar kitta vaangineenga — marakkaama note pannunga.</p>
+<p class="sec-p">Note down who you lent to and who you borrowed from, so you never forget.</p>
 <div class="grid">
-<div class="card"><h3>Lending add pannu</h3>
+<div class="card"><h3>Add lending</h3>
 <form id="udForm">
-<label>Person peru</label><input id="udName" required placeholder="Ravi">
+<label>Person name</label><input id="udName" required placeholder="Ravi">
 <div class="row"><div><label>Amount (₹)</label><input id="udAmt" type="number" min="1" required></div>
-<div><label>Type</label><select id="udDir"><option value="lent">Naan kuduthen (varanum)</option><option value="borrowed">Naan vaanginen (kudukkanum)</option></select></div></div>
+<div><label>Type</label><select id="udDir"><option value="lent">I lent (to receive)</option><option value="borrowed">I borrowed (to repay)</option></select></div></div>
 <button class="btn btn-gold full mt">Save</button>
 </form></div>
-<div class="card"><h3>Ledger</h3><div id="udList"></div></div>
+<div class="card"><h3>Ledger</h3><input class="tcs-search" type="search" placeholder="🔍 Search lending by person…" aria-label="Search lending" oninput="var n=tcsFilter(this,'#udList .ud');document.getElementById('ud-nomatch').style.display=(this.value&&!n)?'block':'none'"><p id="ud-nomatch" style="display:none;color:var(--mut)">No lending records match your search.</p><div id="udList"></div></div>
 </div>
 </section>
 
 <section id="pricing">
 <h2 class="sec-h">💎 Pricing</h2>
-<p class="sec-p">₹10 Trial-la start pannunga, pudicha upgrade pannunga. Ella plan-um FamPay UPI checkout — amount + UTR verify aanadhum dhaan access unlock aagum.</p>
+<p class="sec-p">Start with the ₹10 Trial and upgrade if you like it. Every plan uses FamPay UPI checkout — access unlocks only after amount + UTR verification.</p>
 <div class="price-grid">
-<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>Pro features full-aa 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
-<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Pilot vaangu</button></div>
-<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Tanglish money tips</li><li>Cloud sync (launch-la)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Popular vaangu →</button></div>
-<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Popular ellame</li><li>Family sharing (launch-la)</li><li>Multi-device sync (launch-la)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Pro vaangu</button></div>
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>All Pro features for 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Get Pilot</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync (at launch)</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Family sharing (at launch)</li><li>Multi-device sync (at launch)</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
 </div>
 <p class="hint mt">You can use CashBook without an account. An account is only needed to buy a plan; paid access starts after payment verification.</p>
 </section>
@@ -248,7 +248,79 @@ footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);lin
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="cashbook",NAME="CashBook",PREFIXES="mm_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Tech Career Studio</a><br>
 Privacy: your entries stay in this browser (localStorage) and are not sent to a server. This is a tracking tool only — not investment or financial advice.<br>
@@ -262,11 +334,11 @@ Privacy: your entries stay in this browser (localStorage) and are not sent to a 
 <div class="modal" id="authModal"><div class="sheet">
 <button class="x" onclick="closeModal('authModal')">✕</button>
 <h3 id="authTitle">Welcome 👋</h3>
-<p class="hint">Email + password dhaan, OTP kedayadhu. Optional account, only needed to buy a plan. It is saved on this device only; your password is stored as a hash.</p>
+<p class="hint">Email + password only, no OTP. Optional account, only needed to buy a plan. It is saved on this device only; your password is stored as a hash.</p>
 <div class="seg mt" id="authSeg"><button type="button" data-m="login" class="on">Login</button><button type="button" data-m="signup">Signup</button></div>
 <form id="authForm">
 <div id="signupFields" style="display:none">
-<label>Peru (Name)</label><input id="auName" autocomplete="name" placeholder="Ungal peru">
+<label>Name</label><input id="auName" autocomplete="name" placeholder="Your name">
 <label>Phone (Indian mobile)</label><input id="auPhone" inputmode="numeric" maxlength="10" placeholder="9876543210">
 </div>
 <label>Email</label><input id="auEmail" type="email" required autocomplete="email" placeholder="you@gmail.com">
@@ -281,19 +353,19 @@ Privacy: your entries stay in this browser (localStorage) and are not sent to a 
 <button class="x" onclick="closeModal('payModal')">✕</button>
 <h3>FamPay UPI payment</h3>
 <p class="hint" id="payItem"></p>
-<div class="result" style="text-align:center">Exact-aa indha amount pay pannunga:<br><b class="big" id="payAmt"></b><br><small>UPI ID: 9047070597@fam · Order: <span id="payOrder"></span></small></div>
+<div class="result" style="text-align:center">Please pay this exact amount:<br><b class="big" id="payAmt"></b><br><small>UPI ID: 9047070597@fam · Order: <span id="payOrder"></span></small></div>
 <img class="qr" id="payQr" alt="UPI QR code">
-<a class="btn btn-mint full" id="payLink" style="display:block;text-align:center" href="#">📱 UPI app-la pay pannu</a>
+<a class="btn btn-mint full" id="payLink" style="display:block;text-align:center" href="#">📱 Pay in UPI app</a>
 <form id="utrForm">
-<label>Unga email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
+<label>Your email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
 <label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="12" required placeholder="123456789012">
 <div class="err" id="payErr"></div>
 <button class="btn btn-gold full">Paid, verify</button>
 </form>
 <div id="payWait" style="display:none" class="mt">
 <p class="ok">⏳ Wait few minutes, we are verifying your payment.</p>
-<p class="hint mt">Amount + UTR rendu-me FamApp record-oda exact-aa match aanadhum dhaan access unlock aagum. Screenshot-la unlock kedayadhu. Verify request anuppa keezha button click pannunga:</p>
-<a class="btn btn-ghost full mt" id="payMail" style="display:block;text-align:center" href="#">✉️ Verification request anupu</a>
+<p class="hint mt">Access unlocks only when the amount + UTR exactly match the FamApp record. A screenshot alone cannot unlock it. Tap the button below to send your verification request:</p>
+<a class="btn btn-ghost full mt" id="payMail" style="display:block;text-align:center" href="#">✉️ Send verification request</a>
 </div>
 </div></div>
 
@@ -307,58 +379,60 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(16)}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CATS={expense:[["Sapadu","🍛"],["Travel","🚌"],["Veedu/Rent","🏠"],["Shopping","🛍️"],["Mobile/Recharge","📱"],["Health","💊"],["Padippu","📚"],["Vera expense","🧾"]],income:[["Salary","💼"],["Business","🏪"],["Freelance","💻"],["Vera income","💰"]]};
+const CATS={expense:[["Food","🍛"],["Travel","🚌"],["Home/Rent","🏠"],["Shopping","🛍️"],["Mobile/Recharge","📱"],["Health","💊"],["Education","📚"],["Other expense","🧾"]],income:[["Salary","💼"],["Business","🏪"],["Freelance","💻"],["Other income","💰"]]};
 let txType="expense";
 let tx=store.get("mm_tx",null),goals=store.get("mm_goals",[]),lending=store.get("mm_lending",[]);
 if(tx===null){tx=[];store.set("mm_tx",tx)}
 function sampleData(){const now=new Date(),d=o=>{const x=new Date(now);x.setDate(x.getDate()-o);return x.toISOString().slice(0,10)};
-return[{type:"income",cat:"Salary",amt:28000,note:"Sample: Salary",date:d(4)},{type:"expense",cat:"Veedu/Rent",amt:7000,note:"Sample: Rent",date:d(3)},{type:"expense",cat:"Sapadu",amt:2400,note:"Sample: Hotel + groceries",date:d(2)},{type:"expense",cat:"Travel",amt:900,note:"Sample: Petrol",date:d(1)},{type:"expense",cat:"Mobile/Recharge",amt:349,note:"Sample: Recharge",date:d(0)}]}
+return[{type:"income",cat:"Salary",amt:28000,note:"Sample: Salary",date:d(4)},{type:"expense",cat:"Home/Rent",amt:7000,note:"Sample: Rent",date:d(3)},{type:"expense",cat:"Food",amt:2400,note:"Sample: Hotel + groceries",date:d(2)},{type:"expense",cat:"Travel",amt:900,note:"Sample: Petrol",date:d(1)},{type:"expense",cat:"Mobile/Recharge",amt:349,note:"Sample: Recharge",date:d(0)}]}
 function fillCats(){$("txCat").innerHTML=CATS[txType].map(c=>`<option>${c[0]}</option>`).join("")}
 $("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.classList.toggle("on",x===b));fillCats()});
 $("txDate").value=new Date().toISOString().slice(0,10);fillCats();
-$("txForm").addEventListener("submit",e=>{e.preventDefault();tx.unshift({type:txType,cat:$("txCat").value,amt:+$("txAmt").value,note:$("txNote").value.trim(),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=new Date().toISOString().slice(0,10);render();toast("Entry save aachu ✓")});
-function delTx(i){tx.splice(i,1);store.set("mm_tx",tx);render()}
+$("txForm").addEventListener("submit",e=>{e.preventDefault();tx.unshift({type:txType,cat:$("txCat").value,amt:+$("txAmt").value,note:$("txNote").value.trim(),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=new Date().toISOString().slice(0,10);render();toast("Entry saved ✓")});
+function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
 function iconFor(cat){for(const k in CATS){const f=CATS[k].find(c=>c[0]===cat);if(f)return f[1]}return "🧾"}
 function render(){
 const now=new Date(),mk=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
 let inc=0,exp=0;tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else exp+=t.amt}});
 $("wBal").textContent=inr(inc-exp);$("wInc").textContent=inr(inc);$("wExp").textContent=inr(exp);
-$("wSub").textContent=inc?`Incomela ${Math.round(exp/inc*100)}% expense aagiruku indha maasam`:"Income add panna balance theriyum";
+$("wSub").textContent=inc?`${Math.round(exp/inc*100)}% of income spent this month`:"Add income to see your balance";
 const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),lbl:d.toLocaleString("en-IN",{month:"short"}),inc:0,exp:0})}
 tx.forEach(t=>{const m=months.find(x=>t.date.startsWith(x.k));if(m){if(t.type==="income")m.inc+=t.amt;else m.exp+=t.amt}});
 const max=Math.max(1,...months.map(m=>Math.max(m.inc,m.exp)));
 $("chart").innerHTML=months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar inc" style="height:${Math.max(3,m.inc/max*130)}px" title="Income ${inr(m.inc)}"></div><div class="bar exp" style="height:${Math.max(3,m.exp/max*130)}px" title="Expense ${inr(m.exp)}"></div></div><small>${m.lbl}</small></div>`).join("");
 $("txList").innerHTML=tx.length?tx.slice(0,12).map((t,i)=>`<div class="tx"><span class="ic">${iconFor(t.cat)}</span><div><b>${esc(t.cat)}</b><small>${esc(t.note||"")} ${t.date}</small></div><span class="amt ${t.type==="income"?"up":"down"}">${t.type==="income"?"+":"−"}${inr(t.amt)}</span><button class="del" onclick="delTx(${i})" aria-label="Delete">🗑</button></div>`).join(""):'<div class="empty">No entries yet.<br>Add your first expense above, or load the labelled sample data.</div>';
 const tips=[];
-if(!tx.length)tips.push(["👋","First unga salary/income add pannunga, apram expense track panna start pannalam."]);
+if(!tx.length)tips.push(["👋","First add your salary/income, then start tracking expenses."]);
 else{
-if(inc&&exp>inc)tips.push(["⚠️",`Indha maasam expense (${inr(exp)}) varava vida adhigam. Periya category-la konjam cut panna paarkalam.`]);
-else if(inc)tips.push(["✅",`Super — incomela ${Math.round((inc-exp)/inc*100)}% micham iruku. Adha goal-ku move pannunga.`]);
+if(inc&&exp>inc)tips.push(["⚠️",`This month expenses (${inr(exp)}) are higher than income. Try cutting a little in your biggest category.`]);
+else if(inc)tips.push(["✅",`Great — ${Math.round((inc-exp)/inc*100)}% of income is left. Move it to a goal.`]);
 const byCat={};tx.filter(t=>t.type==="expense"&&t.date.startsWith(mk)).forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amt);
 const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
-if(top)tips.push(["🔍",`Indha maasam periya expense: ${top[0]} — ${inr(top[1])}. Inga dhaan first focus pannunga.`]);
+if(top)tips.push(["🔍",`Biggest expense this month: ${top[0]} — ${inr(top[1])}. Focus here first.`]);
 const lent=lending.filter(u=>u.dir==="lent"&&!u.done).reduce((s,u)=>s+u.amt,0);
-if(lent)tips.push(["🤝",`Lending-la ${inr(lent)} varavendiyadhu iruku. Gentle-aa remind pannunga.`]);
-if(!goals.length)tips.push(["🎯","Oru chinna savings goal set pannunga — goal irundha dhaan serka thonum."]);
-tips.push(["💡","50-30-20 try pannunga: 50% thevai, 30% aasai, 20% savings. Unga style-ku adjust pannikonga."]);
+if(lent)tips.push(["🤝",`${inr(lent)} is still to be received from lending. Send a gentle reminder.`]);
+if(!goals.length)tips.push(["🎯","Set a small savings goal — having a goal makes saving easier."]);
+tips.push(["💡","Try 50-30-20: 50% needs, 30% wants, 20% savings. Adjust it to your style."]);
 }
 $("tips").innerHTML=tips.map(t=>`<div class="tip"><span>${t[0]}</span><div>${t[1]}</div></div>`).join("");
-$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · innum ${inr(Math.max(0,g.target-g.saved))} venum</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="1" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
-$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"Enakku varanum":"Naan kudukkanum"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
+$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${inr(Math.max(0,g.target-g.saved))} more to go</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="1" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
+$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"To receive":"To repay"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button><button class="btn btn-ghost" style="padding:6px 10px" onclick="delUd(${i})" aria-label="Delete lending record">🗑</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
 }
-$("goalForm").addEventListener("submit",e=>{e.preventDefault();goals.unshift({name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:+$("goalSaved").value||0});store.set("mm_goals",goals);e.target.reset();render();toast("Goal ready 🎯")});
-function addGoal(i){const v=+$("ga"+i).value;if(!v)return;goals[i].saved+=v;store.set("mm_goals",goals);render();toast("Goal-ku serthachu 💚")}
-function delGoal(i){goals.splice(i,1);store.set("mm_goals",goals);render()}
-$("udForm").addEventListener("submit",e=>{e.preventDefault();lending.unshift({name:$("udName").value.trim(),amt:+$("udAmt").value,dir:$("udDir").value,date:new Date().toISOString().slice(0,10),done:false});store.set("mm_lending",lending);e.target.reset();render();toast("Lending note aachu 🤝")});
+$("goalForm").addEventListener("submit",e=>{e.preventDefault();goals.unshift({name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:+$("goalSaved").value||0});store.set("mm_goals",goals);e.target.reset();render();toast("Goal created 🎯")});
+function addGoal(i){const v=+$("ga"+i).value;if(!v)return;goals[i].saved+=v;store.set("mm_goals",goals);render();toast("Added to your goal 💚")}
+function delGoal(i){const gone=goals[i];if(!gone)return;tcsConfirmDelete("goal \u201c"+gone.name+"\u201d",()=>{goals.splice(i,1);store.set("mm_goals",goals);render();tcsUndo("Goal deleted",()=>{goals.splice(Math.min(i,goals.length),0,gone);store.set("mm_goals",goals);render()})})}
+function delUd(i){const gone=lending[i];if(!gone)return;tcsConfirmDelete("lending record for "+gone.name,()=>{lending.splice(i,1);store.set("mm_lending",lending);render();tcsUndo("Lending record deleted",()=>{lending.splice(Math.min(i,lending.length),0,gone);store.set("mm_lending",lending);render()})})}
+function shareReport(){const now=new Date(),mk=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");let inc=0,exp=0;const byCat={};tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else{exp+=t.amt;byCat[t.cat]=(byCat[t.cat]||0)+t.amt}}});if(!tx.length){toast("No entries yet — add one first, then share");return}const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(c=>c[0]+": "+inr(c[1])).join("\n");tcsShare("CashBook monthly report","CashBook report — "+now.toLocaleString("en-IN",{month:"long",year:"numeric"})+"\nIncome: "+inr(inc)+"\nExpenses: "+inr(exp)+"\nBalance: "+inr(inc-exp)+(cats?"\n\nTop expenses:\n"+cats:""))}
+$("udForm").addEventListener("submit",e=>{e.preventDefault();lending.unshift({name:$("udName").value.trim(),amt:+$("udAmt").value,dir:$("udDir").value,date:new Date().toISOString().slice(0,10),done:false});store.set("mm_lending",lending);e.target.reset();render();toast("Lending noted 🤝")});
 function toggleUd(i){lending[i].done=!lending[i].done;store.set("mm_lending",lending);render()}
 $("emiForm").addEventListener("submit",e=>{e.preventDefault();const P=+$("emiP").value,r=+$("emiR").value/1200,n=+$("emiN").value;
 const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const tot=emi*n;
-$("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pay: <b>${inr(tot)}</b> · Interest mattum: <b>${inr(tot-P)}</b><br><small style="color:var(--mut)">Idhu estimate dhaan; bank charges extra varalam.</small>`});
-function exportCSV(){if(!tx.length)return toast("Export panna entry illa da");
+$("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pay: <b>${inr(tot)}</b> · Interest only: <b>${inr(tot-P)}</b><br><small style="color:var(--mut)">This is an estimate; bank charges may be extra.</small>`});
+function exportCSV(){if(!tx.length)return toast("No entries to export yet");
 const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,t.cat,t.amt,'"'+(t.note||"").replace(/"/g,'""')+'"'].join(",")).join("\n");
-const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV download aachu ⬇")}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV downloaded ⬇")}
 function loadSample(){if(tx.length&&!tx.every(t=>/^Sample:/.test(t.note||""))&&!confirm("Load sample data? This replaces your current entries. Sample entries are labelled \u201cSample\u201d."))return;tx=sampleData();store.set("mm_tx",tx);render();toast("Sample data loaded — every entry is labelled Sample")}
-function clearAll(){if(!confirm("Ellam entries-um delete pannava?"))return;tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render();toast("Clear aachu")}
+function clearAll(){if(!tx.length&&!goals.length&&!lending.length){toast("Nothing to clear yet");return}if(!confirm("Delete all entries, goals and lending records? You can undo for a few seconds."))return;const pTx=tx,pG=goals,pL=lending;tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render();tcsUndo("All data cleared",()=>{tx=pTx;goals=pG;lending=pL;store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);render()})}
 /* auth */
 let authMode="login";
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
@@ -368,14 +442,14 @@ document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",
 $("signupFields").style.display=authMode==="signup"?"block":"none";
 $("authSubmit").textContent=authMode==="signup"?"Create account":"Login";$("authErr").textContent=""});
 function setAuthBtn(){const u=store.get("mm_session",null);$("authBtn").textContent=u?("👋 "+u.name.split(" ")[0]+" · Logout"):"Login / Signup"}
-$("authBtn").addEventListener("click",()=>{if(store.get("mm_session",null)){localStorage.removeItem("mm_session");setAuthBtn();toast("Logout aachu. Paakalaam da 👋")}else openModal("authModal")});
+$("authBtn").addEventListener("click",()=>{if(store.get("mm_session",null)){localStorage.removeItem("mm_session");setAuthBtn();toast("Logged out. See you soon 👋")}else openModal("authModal")});
 $("authForm").addEventListener("submit",e=>{e.preventDefault();const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;let users=store.get("mm_users",{});
 if(authMode==="signup"){const name=$("auName").value.trim(),phone=$("auPhone").value.trim();
-if(!name)return $("authErr").textContent="Peru podunga da.";
-if(!/^[6-9]\d{9}$/.test(phone))return $("authErr").textContent="Correct-aa 10-digit Indian mobile podunga.";
-if(users[email])return $("authErr").textContent="Indha email already iruku — login pannunga.";
+if(!name)return $("authErr").textContent="Please enter your name.";
+if(!/^[6-9]\d{9}$/.test(phone))return $("authErr").textContent="Please enter a correct 10-digit Indian mobile number.";
+if(users[email])return $("authErr").textContent="This email is already registered — please log in.";
 users[email]={name,phone,pass:hash(pass)};store.set("mm_users",users);store.set("mm_session",{name,email});}
-else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password match aagala. Signup pannirukeengala?";
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $("authErr").textContent="Email/password do not match. Have you signed up yet?";
 store.set("mm_session",{name:u.name,email});}
 closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook ready!")});
 function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document.querySelector("#tracker").scrollIntoView({behavior:"smooth"});toast("Sample data shown — add your own expense to replace it")}
@@ -383,7 +457,7 @@ function guestDemo(){closeModal("authModal");if(!tx.length)loadSample();document
 let order=null;
 function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);
 order={id:"MM"+Date.now().toString(36).toUpperCase(),item,paise,amt};
-$("payItem").textContent=item+" · FamPay UPI vazhiya pay pannunga. Verify aanadhum dhaan Pro unlock aagum.";
+$("payItem").textContent=item+" · Pay via FamPay UPI. Pro unlocks only after verification.";
 $("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;
 const upi=`upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am=${amt}&cu=INR&tn=${order.id}`;
 $("payLink").href=upi;$("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(upi);
@@ -391,7 +465,7 @@ $("payWait").style.display="none";$("utrForm").style.display="block";$("payErr")
 const s=store.get("mm_session",null);if(s)$("payEmail").value=s.email;
 openModal("payModal")}
 $("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim(),utr=$("payUtr").value.trim();
-if(!/^\d{12}$/.test(utr))return $("payErr").textContent="12-digit UTR correct-aa podunga da.";
+if(!/^\d{12}$/.test(utr))return $("payErr").textContent="Please enter the correct 12-digit UTR.";
 const body=`PAYVERIFY\nAPP: cashbook\nORDER_ID: ${order.id}\nITEM: ${order.item}\nAMOUNT_PAISE: ${order.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
 $("payMail").href="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body);
 $("utrForm").style.display="none";$("payWait").style.display="block"});

@@ -265,7 +265,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
   <!-- QUEUE -->
   <section class="view" id="view-queue">
-    <div class="section-head"><div><h2>Token Queue</h2><p>Patient vandha token kudunga, order-la koopidunga.</p></div>
+    <div class="section-head"><div><h2>Token Queue</h2><p>Give a token when a patient arrives, and call them in order.</p></div>
     <button class="btn" type="button" id="callNextBtn">📣 Call Next Patient</button></div>
     <div class="grid2">
       <form class="card" id="tokenForm">
@@ -274,18 +274,19 @@ footer a{color:#6ee7b7;font-weight:800}
         <label for="tPhone">Mobile Number</label><input id="tPhone" inputmode="numeric" maxlength="13" placeholder="98765 43210">
         <label for="tReason">Reason for Visit</label><input id="tReason" placeholder="e.g. Fever check / Review visit">
         <div class="actions"><button class="btn" type="submit">🎟️ Give Token</button></div>
-        <div class="note">Token number auto-aa varum. Data indha browser-la save aagum.</div>
+        <div class="note">Token numbers are automatic. Data is saved in this browser.</div>
       </form>
       <div class="card">
-        <h3>Waiting List — Innaikku</h3>
-        <div id="queueList"></div>
+        <h3>Waiting List — Today</h3>
+        <input class="tcs-search" type="search" placeholder="🔍 Search queue by name / phone…" oninput="tcsSearch(this,'#queueList .list-item','queueNoResult')" aria-label="Search queue">
+        <div id="queueList"></div><div class="tcs-noresult" id="queueNoResult">No patient in today's queue matches your search.</div>
       </div>
     </div>
   </section>
 
   <!-- APPOINTMENTS -->
   <section class="view" id="view-appts">
-    <div class="section-head"><div><h2>Appointments</h2><p>Date & time fix pannunga, WhatsApp reminder anuppunga.</p></div></div>
+    <div class="section-head"><div><h2>Appointments</h2><p>Fix the date & time, then send a WhatsApp reminder.</p></div></div>
     <div class="grid2">
       <form class="card" id="apptForm">
         <h3>Book Appointment</h3>
@@ -302,11 +303,12 @@ footer a{color:#6ee7b7;font-weight:800}
       <div>
         <div class="card">
           <h3>Upcoming Appointments</h3>
-          <div id="apptList"></div>
+          <input class="tcs-search" type="search" placeholder="🔍 Search appointments…" oninput="tcsSearch(this,'#apptList tbody tr','apptNoResult')" aria-label="Search appointments">
+          <div id="apptList"></div><div class="tcs-noresult" id="apptNoResult">No appointment matches your search.</div>
         </div>
         <div class="card" style="margin-top:18px">
           <h3>💬 WhatsApp Reminder Generator</h3>
-          <p class="muted" style="margin-top:6px">Appointment select pannunga — Tanglish reminder ready. Click panna WhatsApp open aagum, neenga send press pannanum.</p>
+          <p class="muted" style="margin-top:6px">Select an appointment — a ready reminder is prepared. Tapping opens WhatsApp; you press send.</p>
           <label for="waSelect">Pick Appointment / Patient</label>
           <select id="waSelect"><option value="">— Select appointment —</option></select>
           <label for="waClinic">Clinic Name (for message)</label>
@@ -322,7 +324,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
   <!-- PATIENTS -->
   <section class="view" id="view-patients">
-    <div class="section-head"><div><h2>Patient Register</h2><p>Patients list maintain pannunga, search panni seekiram kandupidunga.</p></div></div>
+    <div class="section-head"><div><h2>Patient Register</h2><p>Maintain your patient list and search to find anyone quickly.</p></div></div>
     <div class="grid2">
       <form class="card" id="patientForm">
         <h3>Add Patient</h3>
@@ -336,7 +338,7 @@ footer a{color:#6ee7b7;font-weight:800}
         <label for="pNotes">Admin Notes (visit info only)</label>
         <textarea id="pNotes" rows="3" placeholder="e.g. Prefers evening appointments"></textarea>
         <div class="actions"><button class="btn" type="submit">➕ Add to Register</button></div>
-        <div class="note warn">⚠️ Admin notes mattum. Diagnosis / medical advice indha app-la poda koodadhu, app-um kudukkaadhu.</div>
+        <div class="note warn">⚠️ Admin notes only. Do not enter diagnosis / medical advice in this app; the app does not give medical advice.</div>
       </form>
       <div class="card">
         <h3>Patients</h3>
@@ -349,7 +351,7 @@ footer a{color:#6ee7b7;font-weight:800}
 
   <!-- BILLING -->
   <section class="view" id="view-bill">
-    <div class="section-head"><div><h2>Billing</h2><p>Fee + items add pannunga, total paarunga, bill print pannunga.</p></div></div>
+    <div class="section-head"><div><h2>Billing</h2><p>Add the fee + items, check the total, and print the bill.</p></div></div>
     <div class="grid2">
       <div class="card">
         <h3>Create Bill</h3>
@@ -374,8 +376,10 @@ footer a{color:#6ee7b7;font-weight:800}
         <div class="actions">
           <button class="btn" type="button" id="savePrintBtn">🖨️ Save & Print Bill</button>
           <button class="btn secondary" type="button" id="clearBillBtn">Clear Bill</button>
+          <button class="btn secondary" type="button" onclick="tcsShareBill()">📤 Share bill</button>
+          <button class="btn secondary" type="button" onclick="tcsDayReport()">🖨️ Print / share today's report</button>
         </div>
-        <div class="note">Save panna bill “Billed Today” total-la add aagum. Print-ku browser print dialog open aagum.</div>
+        <div class="note">Saved bills add to the “Billed Today” total. Printing opens the browser print dialog.</div>
         <h4 style="margin-top:20px">Today’s Saved Bills</h4>
         <div id="billHistory"></div>
       </div>
@@ -389,7 +393,7 @@ footer a{color:#6ee7b7;font-weight:800}
       <div class="price-card">
         <span class="chip">🧪 Trial</span>
         <div class="price">₹10<span style="font-size:16px">.xx / 1 day</span></div>
-        <p class="muted">Orey naal full-aa try panni paarunga.</p>
+        <p class="muted">Try the full app for one day.</p>
         <ul>
           <li>Token queue + Call Next</li>
           <li>Appointments + WhatsApp reminder links</li>
@@ -403,7 +407,7 @@ footer a{color:#6ee7b7;font-weight:800}
       <div class="price-card">
         <span class="chip">🌱 Pilot</span>
         <div class="price">₹499<span style="font-size:16px">.xx / month</span></div>
-        <p class="muted">Chinna clinic / single doctor-ku.</p>
+        <p class="muted">For a small clinic / single doctor.</p>
         <ul>
           <li>Everything in Trial</li>
           <li>Daily token queue &amp; waiting list</li>
@@ -448,7 +452,7 @@ footer a{color:#6ee7b7;font-weight:800}
     <div class="card hidden" id="checkoutCard" style="margin-top:20px">
       <h3>💳 FamPay UPI Checkout</h3>
       <div class="note warn hidden" id="checkoutAuthWarn" style="margin-top:10px"><b>Account required to buy:</b> please sign up or log in first so your payment can be verified. <button class="btn small" type="button" id="checkoutLoginBtn">Signup / Login</button></div>
-      <p class="muted" style="margin-top:6px">Exact amount pay pannunga — paise-la irukkura unique number dhaan unga payment-ai identify pannum. Screenshot vachu unlock aagaadhu.</p>
+      <p class="muted" style="margin-top:6px">Pay the exact amount — the unique paise identify your payment. A screenshot cannot unlock access.</p>
       <div class="grid2" style="margin-top:16px">
         <div class="qr-box">
           <p class="muted">Scan with any UPI app</p>
@@ -464,13 +468,13 @@ footer a{color:#6ee7b7;font-weight:800}
           <p class="muted" id="orderInfo" style="margin-top:10px"></p>
         </div>
         <form id="verifyForm">
-          <h4>Payment mudinjadhum details kudunga</h4>
+          <h4>Enter details after payment</h4>
           <label for="vEmail">Your Email *</label>
           <input id="vEmail" type="email" required placeholder="you@example.com">
           <label for="vUtr">12-digit UTR / Transaction ID *</label>
           <input id="vUtr" required inputmode="numeric" maxlength="12" placeholder="e.g. 612345678901">
           <div class="actions"><button class="btn" type="submit">Submit for Verification</button></div>
-          <div class="note">Access unlocks <b>only after exact amount + exact UTR verification</b> against the FamApp payment email. Indha page automatic-aa unlock pannaadhu.</div>
+          <div class="note">Access unlocks <b>only after exact amount + exact UTR verification</b> against the FamApp payment email. This page does not unlock automatically.</div>
           <div class="note hidden" id="verifyResult"></div>
         </form>
       </div>
@@ -498,7 +502,79 @@ footer a{color:#6ee7b7;font-weight:800}
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Patient token and appointment alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Patients find your clinic easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice notes for patient visits.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep patient records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="tokencare",NAME="TokenCare",PREFIXES="tokencare_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Patient token and appointment alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Patients find your clinic easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice notes for patient visits.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep patient records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
   <div class="wrap">
     <p><a href="../">← Back to Tech Career Studio</a></p>
@@ -570,10 +646,10 @@ $("guestBtn2").addEventListener("click",guestLogin);
 $("signupForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("suName").value.trim(),phone=$("suPhone").value.trim(),email=$("suEmail").value.trim().toLowerCase(),pass=$("suPass").value;
-  if(!validIndianPhone(phone)){toast("Correct 10-digit Indian mobile number kudunga");return}
-  if(pass.length<6){toast("Password minimum 6 characters venum");return}
+  if(!validIndianPhone(phone)){toast("Enter a correct 10-digit Indian mobile number");return}
+  if(pass.length<6){toast("Password must be at least 6 characters");return}
   var users=load("tokencare_users",{});
-  if(users[email]){toast("Indha email already register aayirukku — Loginnga");return}
+  if(users[email]){toast("This email is already registered — please log in");return}
   users[email]={name:name,phone:cleanPhone(phone),email:email,passHash:simpleHash(email+":"+pass),created:new Date().toISOString()};
   save("tokencare_users",users);
   session={name:name,email:email,guest:false};save("tokencare_session",session);
@@ -584,11 +660,11 @@ $("loginForm").addEventListener("submit",function(e){
   var email=$("liEmail").value.trim().toLowerCase(),pass=$("liPass").value;
   var users=load("tokencare_users",{});
   var u=users[email];
-  if(!u||u.passHash!==simpleHash(email+":"+pass)){toast("Email / password wrong. Check panni try pannunga");return}
+  if(!u||u.passHash!==simpleHash(email+":"+pass)){toast("Email / password is wrong. Check and try again");return}
   session={name:u.name,email:email,guest:false};save("tokencare_session",session);
   $("authCard").classList.add("hidden");renderSession();toast("Welcome back, "+u.name+"! 👋");
 });
-$("logoutBtn").addEventListener("click",function(){session=null;localStorage.removeItem("tokencare_session");renderSession();toast("Logout aayachu. Data indha browser-laye irukkum")});
+$("logoutBtn").addEventListener("click",function(){session=null;localStorage.removeItem("tokencare_session");renderSession();toast("Logged out. Your data stays in this browser")});
 
 /* Queue */
 function todaysTokens(){var t=todayStr();return tokens.filter(function(x){return x.date===t})}
@@ -612,22 +688,24 @@ function renderQueue(){
     persistData("tokencare_tokens",tokens);renderAll();toast("Patient done ✅ Next patient ready");
   })});
   box.querySelectorAll("[data-del-token]").forEach(function(b){b.addEventListener("click",function(){
-    tokens=tokens.filter(function(t){return t.id!==b.getAttribute("data-del-token")});
-    persistData("tokencare_tokens",tokens);renderAll();
+    var id=b.getAttribute("data-del-token"),idx=tokens.findIndex(function(t){return t.id===id});if(idx<0)return;var gone=tokens[idx];
+    var del=function(){tokens=tokens.filter(function(t){return t.id!==id});persistData("tokencare_tokens",tokens);renderAll();
+      if(window.tcsUndo)tcsUndo("Token deleted",function(){tokens.splice(Math.min(idx,tokens.length),0,gone);persistData("tokencare_tokens",tokens);renderAll()})};
+    if(window.tcsConfirmDelete)tcsConfirmDelete("token "+gone.token+" ("+gone.name+")",del);else if(confirm("Delete this token?"))del();
   })});
 }
 $("tokenForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("tName").value.trim(),phone=$("tPhone").value.trim(),reason=$("tReason").value.trim();
-  if(phone&&!validIndianPhone(phone)){toast("Mobile number check pannunga (10 digits)");return}
+  if(phone&&!validIndianPhone(phone)){toast("Check the mobile number (10 digits)");return}
   var max=todaysTokens().reduce(function(m,t){return Math.max(m,t.token)},0);
   var t={id:uid(),token:max+1,name:name,phone:cleanPhone(phone),reason:reason,status:"waiting",date:todayStr(),created:Date.now()};
   tokens.push(t);persistData("tokencare_tokens",tokens);
-  e.target.reset();renderAll();toast("Token "+t.token+" — "+name+" queue-la add aayachu 🎟️");
+  e.target.reset();renderAll();toast("Token "+t.token+" — "+name+" added to the queue 🎟️");
 });
 function callNext(){
   var waiting=todaysTokens().filter(function(t){return t.status==="waiting"}).sort(function(a,b){return a.token-b.token});
-  if(!waiting.length){toast("Queue empty — waiting patient yaarum illa");showView("queue");return}
+  if(!waiting.length){toast("Queue is empty — no patient is waiting");showView("queue");return}
   var next=waiting[0];
   tokens=tokens.map(function(t){
     if(t.date===todayStr()&&t.status==="called")t.status="done";
@@ -635,7 +713,7 @@ function callNext(){
     return t;
   });
   persistData("tokencare_tokens",tokens);renderAll();
-  toast("📣 Token "+next.token+" — "+next.name+", ulla vaanga!");
+  toast("📣 Token "+next.token+" — "+next.name+", please come in!");
 }
 $("callNextBtn").addEventListener("click",callNext);
 $("callNextHero").addEventListener("click",callNext);
@@ -646,16 +724,17 @@ function fmtTime(t){if(!t)return"";var p=t.split(":"),h=parseInt(p[0],10),m=p[1]
 function renderAppts(){
   var sorted=appts.slice().sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1});
   var box=$("apptList");
-  if(!sorted.length){box.innerHTML='<div class="empty"><span class="big">📅</span><b>No appointments yet</b><br>First appointment book pannunga.</div>'}
+  if(!sorted.length){box.innerHTML='<div class="empty"><span class="big">📅</span><b>No appointments yet</b><br>Book your first appointment.</div>'}
   else{
     box.innerHTML='<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>When</th><th>Action</th></tr></thead><tbody>'+
       sorted.map(function(a){return "<tr><td><b>"+esc(a.patient)+"</b><br><span class='muted'>"+esc(a.phone||"")+(a.reason?" • "+esc(a.reason):"")+"</span></td><td>"+esc(a.doctor)+"</td><td>"+esc(fmtDate(a.date))+"<br>"+esc(fmtTime(a.time))+'</td><td><button class="btn small danger" data-cancel="'+a.id+'" type="button">Cancel</button></td></tr>'}).join("")+
       "</tbody></table></div>";
   }
   box.querySelectorAll("[data-cancel]").forEach(function(b){b.addEventListener("click",function(){
-    if(!confirm("Indha appointment cancel pannalama?"))return;
-    appts=appts.filter(function(a){return a.id!==b.getAttribute("data-cancel")});
-    persistData("tokencare_appts",appts);renderAll();toast("Appointment cancelled");
+    var id=b.getAttribute("data-cancel"),idx=appts.findIndex(function(a){return a.id===id});if(idx<0)return;var gone=appts[idx];
+    var del=function(){appts=appts.filter(function(a){return a.id!==id});persistData("tokencare_appts",appts);renderAll();
+      if(window.tcsUndo)tcsUndo("Appointment cancelled",function(){appts.splice(Math.min(idx,appts.length),0,gone);persistData("tokencare_appts",appts);renderAll()})};
+    if(window.tcsConfirmDelete)tcsConfirmDelete("the appointment for "+gone.patient,del);else if(confirm("Cancel this appointment?"))del();
   })});
   var sel=$("waSelect"),prev=sel.value;
   sel.innerHTML='<option value="">— Select appointment —</option>'+sorted.map(function(a){
@@ -670,11 +749,11 @@ function updateWa(){
   var link=$("waLink"),prev=$("waPreview");
   if(!a){link.classList.add("hidden");prev.classList.add("hidden");return}
   var clinic=$("waClinic").value.trim()||(session&&!session.guest?session.name:"our clinic");
-  var msg="Vanakkam "+a.patient+" 🙏 "+clinic+"-la irundhu reminder. Unga appointment "+fmtDate(a.date)+" "+fmtTime(a.time)+"-ku "+a.doctor+" kitta fix aayirukku. Please 10 minutes munnadiye vaanga. Vara mudiyala-na reply pannunga, vera time fix pannalaam. Nandri!";
+  var msg="Hello "+a.patient+" 🙏 This is a reminder from "+clinic+". Your appointment with "+a.doctor+" is fixed for "+fmtDate(a.date)+" at "+fmtTime(a.time)+". Please arrive 10 minutes early. If you cannot come, please reply and we will fix another time. Thank you!";
   var phone=cleanPhone(a.phone);
   if(!validIndianPhone(phone)){
     link.classList.add("hidden");prev.classList.remove("hidden");
-    prev.textContent="⚠️ Indha appointment-ku valid mobile number illa, adhanaala WhatsApp link create panna mudiyala. Message: "+msg;
+    prev.textContent="⚠️ This appointment has no valid mobile number, so a WhatsApp link cannot be created. Message: "+msg;
     return;
   }
   link.href="https://wa.me/91"+phone+"?text="+encodeURIComponent(msg);
@@ -686,7 +765,7 @@ $("waClinic").addEventListener("input",updateWa);
 $("apptForm").addEventListener("submit",function(e){
   e.preventDefault();
   var phone=$("aPhone").value.trim();
-  if(phone&&!validIndianPhone(phone)){toast("Patient mobile number check pannunga (10 digits)");return}
+  if(phone&&!validIndianPhone(phone)){toast("Check the patient mobile number (10 digits)");return}
   appts.push({id:uid(),patient:$("aPatient").value.trim(),phone:cleanPhone(phone),doctor:$("aDoctor").value.trim(),date:$("aDate").value,time:$("aTime").value,reason:$("aReason").value.trim(),created:Date.now()});
   persistData("tokencare_appts",appts);e.target.reset();$("aDate").value=todayStr();renderAll();toast("Appointment booked ✅");
 });
@@ -696,23 +775,25 @@ function renderPatients(){
   var q=($("pSearch").value||"").trim().toLowerCase();
   var list=patients.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>-1||(p.phone||"").indexOf(q)>-1});
   var box=$("patientList");
-  if(!patients.length){box.innerHTML='<div class="empty"><span class="big">🧑</span><b>Register empty</b><br>No fake patients — unga first patient-ai add pannunga.</div>';return}
-  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🔍</span><b>No match</b><br>Search term check pannunga.</div>';return}
+  if(!patients.length){box.innerHTML='<div class="empty"><span class="big">🧑</span><b>Register empty</b><br>No fake patients — add your first patient.</div>';return}
+  if(!list.length){box.innerHTML='<div class="empty"><span class="big">🔍</span><b>No match</b><br>Check your search term — no patient matches it.</div>';return}
   box.innerHTML=list.map(function(p){
     return '<div class="list-item"><div><b>'+esc(p.name)+'</b><div class="muted">'+esc([p.phone,p.age?p.age+" yrs":"",p.gender].filter(Boolean).join(" • "))+(p.notes?"<br>"+esc(p.notes):"")+'</div></div><div><button class="btn small danger" data-del-patient="'+p.id+'" type="button">Delete</button></div></div>';
   }).join("");
   box.querySelectorAll("[data-del-patient]").forEach(function(b){b.addEventListener("click",function(){
-    patients=patients.filter(function(p){return p.id!==b.getAttribute("data-del-patient")});
-    persistData("tokencare_patients",patients);renderAll();
+    var id=b.getAttribute("data-del-patient"),idx=patients.findIndex(function(p){return p.id===id});if(idx<0)return;var gone=patients[idx];
+    var del=function(){patients=patients.filter(function(p){return p.id!==id});persistData("tokencare_patients",patients);renderAll();
+      if(window.tcsUndo)tcsUndo("Patient deleted",function(){patients.splice(Math.min(idx,patients.length),0,gone);persistData("tokencare_patients",patients);renderAll()})};
+    if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete this patient?"))del();
   })});
 }
 $("pSearch").addEventListener("input",renderPatients);
 $("patientForm").addEventListener("submit",function(e){
   e.preventDefault();
   var phone=$("pPhone").value.trim();
-  if(phone&&!validIndianPhone(phone)){toast("Mobile number check pannunga (10 digits)");return}
+  if(phone&&!validIndianPhone(phone)){toast("Check the mobile number (10 digits)");return}
   patients.push({id:uid(),name:$("pName").value.trim(),phone:cleanPhone(phone),age:$("pAge").value,gender:$("pGender").value,notes:$("pNotes").value.trim(),created:Date.now()});
-  persistData("tokencare_patients",patients);e.target.reset();renderAll();toast("Patient register-la add aayachu ✅");
+  persistData("tokencare_patients",patients);e.target.reset();renderAll();toast("Patient added to the register ✅");
 });
 
 /* Billing */
@@ -727,14 +808,17 @@ function billCalc(){
 }
 function renderBill(){
   var box=$("billItems");
-  if(!billItems.length){box.innerHTML='<p class="muted">No extra items yet. Consultation fee mattum bill-la varum.</p>'}
+  if(!billItems.length){box.innerHTML='<p class="muted">No extra items yet. Only the consultation fee will be on the bill.</p>'}
   else{
     box.innerHTML='<div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th><th></th></tr></thead><tbody>'+
       billItems.map(function(i,idx){return "<tr><td>"+esc(i.name)+"</td><td>"+i.qty+"</td><td>"+money(i.price)+"</td><td>"+money(i.qty*i.price)+'</td><td><button class="btn small danger" data-del-item="'+idx+'" type="button">✕</button></td></tr>'}).join("")+
       "</tbody></table></div>";
   }
   box.querySelectorAll("[data-del-item]").forEach(function(b){b.addEventListener("click",function(){
-    billItems.splice(parseInt(b.getAttribute("data-del-item"),10),1);renderBill();
+    var idx=parseInt(b.getAttribute("data-del-item"),10),gone=billItems[idx];if(!gone)return;
+    var del=function(){billItems.splice(idx,1);renderBill();
+      if(window.tcsUndo)tcsUndo("Item removed",function(){billItems.splice(Math.min(idx,billItems.length),0,gone);renderBill()})};
+    if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else del();
   })});
   var c=billCalc();
   $("billTotals").innerHTML=
@@ -746,20 +830,20 @@ function renderBill(){
   var todays=bills.filter(function(b){return b.date===todayStr()});
   $("billHistory").innerHTML=todays.length?todays.slice().reverse().map(function(b){
     return '<div class="list-item"><span><b>'+esc(b.patient||"Walk-in")+'</b><br><span class="muted">'+esc(b.billNo)+'</span></span><b>'+money(b.total)+'</b></div>';
-  }).join(""):'<p class="muted">Innaikku saved bills illa.</p>';
+  }).join(""):'<p class="muted">No bills saved today yet.</p>';
 }
 ["bFee","bGstRate","bGstToggle"].forEach(function(id){$(id).addEventListener("input",renderBill);$(id).addEventListener("change",renderBill)});
 $("addItemBtn").addEventListener("click",function(){
   var name=$("iName").value.trim(),qty=parseInt($("iQty").value,10)||1,price=parseFloat($("iPrice").value);
-  if(!name||isNaN(price)||price<0){toast("Item name + price correct-aa kudunga");return}
+  if(!name||isNaN(price)||price<0){toast("Enter the item name and a correct price");return}
   billItems.push({name:name,qty:qty,price:price});
   $("iName").value="";$("iQty").value="1";$("iPrice").value="";
-  renderBill();toast("Item add aayachu 🧾");
+  renderBill();toast("Item added 🧾");
 });
 $("clearBillBtn").addEventListener("click",function(){billItems=[];$("bPatient").value="";renderBill()});
 $("savePrintBtn").addEventListener("click",function(){
   var c=billCalc();
-  if(c.total<=0){toast("Bill total ₹0 — fee / item add pannunga");return}
+  if(c.total<=0){toast("Bill total is ₹0 — add a fee or an item");return}
   var patient=$("bPatient").value.trim()||"Walk-in";
   var billNo="CM-"+todayStr().replace(/-/g,"")+"-"+String(bills.filter(function(b){return b.date===todayStr()}).length+1).padStart(3,"0");
   var bill={id:uid(),billNo:billNo,date:todayStr(),patient:patient,fee:c.fee,items:billItems.slice(),sub:c.sub,gst:c.gst,rate:c.gstOn?c.rate:0,total:c.total,created:Date.now()};
@@ -774,9 +858,9 @@ $("savePrintBtn").addEventListener("click",function(){
     "<p style='margin-top:14px'>Subtotal: <b>"+money(c.sub)+"</b>"+
     (c.gstOn?"<br>GST ("+c.rate+"%): <b>"+money(c.gst)+"</b>":"")+
     "<br><span style='font-size:20px'>Total Payable: <b>"+money(c.total)+"</b></span></p>"+
-    "<p style='margin-top:20px'>Nandri! 🙏 Get well soon.<br><small>Admin billing tool only — not medical advice. © 2026 Tech Career Studio. Product of Tech Career Studio.</small></p>";
+    "<p style='margin-top:20px'>Thank you! 🙏 Get well soon.<br><small>Admin billing tool only — not medical advice. © 2026 Tech Career Studio. Product of Tech Career Studio.</small></p>";
   renderAll();
-  toast("Bill "+billNo+" saved ✅ Print open aagum");
+  toast("Bill "+billNo+" saved ✅ Opening print");
   setTimeout(function(){window.print()},350);
 });
 
@@ -807,7 +891,7 @@ $("loadSampleBtn").addEventListener("click",function(){
   renderAll();toast("DEMO sample data loaded — labelled (Sample). Clear it anytime.");
 });
 $("clearAllBtn").addEventListener("click",function(){
-  if(!confirm("Ellaa local TokenCare data-vum delete pannalama? Idhu undo panna mudiyaadhu."))return;
+  if(!confirm("Delete all local TokenCare data? This cannot be undone."))return;
   ["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_users","tokencare_session","tokencare_setup"].forEach(function(k){localStorage.removeItem(k)});
   tokens=[];appts=[];patients=[];bills=[];billItems=[];session=null;
   renderSession();renderAll();toast("All local data cleared 🧹");
@@ -827,13 +911,13 @@ document.querySelectorAll(".plan-btn").forEach(function(b){
     $("payAmount").textContent="₹"+amountStr;
     $("upiPayLink").href=upi;
     $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(upi);
-    $("orderInfo").textContent=checkout.plan+" • Order ID: "+orderId+" • Exact-aa ₹"+amountStr+" pay pannunga";
+    $("orderInfo").textContent=checkout.plan+" • Order ID: "+orderId+" • Pay exactly ₹"+amountStr;
     $("verifyResult").classList.add("hidden");
     $("checkoutAuthWarn").classList.toggle("hidden",isRealUser());
     if(isRealUser()&&session.email)$("vEmail").value=session.email;
     $("checkoutCard").classList.remove("hidden");
     $("checkoutCard").scrollIntoView({behavior:"smooth",block:"start"});
-    toast("Checkout ready — exact amount ₹"+amountStr+" pay pannunga");
+    toast("Checkout ready — pay the exact amount ₹"+amountStr);
   });
 });
 $("checkoutLoginBtn").addEventListener("click",function(){requireAccountForPlan()});
@@ -844,20 +928,20 @@ $("copyUpiBtn").addEventListener("click",function(){
 });
 $("verifyForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if(!checkout){toast("First oru plan select pannunga");return}
+  if(!checkout){toast("First select a plan");return}
   if(!isRealUser()){requireAccountForPlan();return}
   var email=$("vEmail").value.trim(),utr=$("vUtr").value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Correct email kudunga");return}
-  if(!/^\d{12}$/.test(utr)){toast("UTR exact-aa 12 digits irukkanum");return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Enter a correct email");return}
+  if(!/^\d{12}$/.test(utr)){toast("UTR must be exactly 12 digits");return}
   var body=["PAYVERIFY","APP=tokencare","ORDER_ID="+checkout.orderId,"ITEM="+checkout.plan,"AMOUNT_PAISE="+checkout.amountPaise,"EMAIL="+email,"UTR="+utr].join("\n");
   var mailto="mailto:rishijayapriya@gmail.com?subject="+encodeURIComponent("PAYVERIFY tokencare "+checkout.orderId)+"&body="+encodeURIComponent(body);
   var box=$("verifyResult");
   box.classList.remove("hidden");
   box.innerHTML="<b>Wait few minutes, we are verifying your payment</b> ⏳<br>"+
-    "Exact amount <b>₹"+checkout.amountStr+"</b> + UTR <b>"+esc(utr)+"</b> verify aanadhum dhaan access unlock aagum — ippo unlock aagala.<br><br>"+
-    "Verification seekiram mudiya, indha PAYVERIFY email anuppunga:<br>"+
+    "Exact amount <b>₹"+checkout.amountStr+"</b> + UTR <b>"+esc(utr)+"</b> — access unlocks only after verification; it is not unlocked yet.<br><br>"+
+    "To finish verification quickly, send this PAYVERIFY email:<br>"+
     '<a class="btn small" style="margin-top:10px" href="'+mailto+'">📧 Send PAYVERIFY Email</a>'+
-    "<br><span class='muted'>Email-la APP, ORDER_ID, ITEM, AMOUNT_PAISE, EMAIL, UTR ellame pre-fill aayirukkum.</span>";
+    "<br><span class='muted'>APP, ORDER_ID, ITEM, AMOUNT_PAISE, EMAIL and UTR are pre-filled in the email.</span>";
   box.scrollIntoView({behavior:"smooth",block:"center"});
 });
 
@@ -943,6 +1027,85 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
  });
 });
 })();
+</script>
+<!--tcs-wave2-wizard-->
+<style id="tcs-wiz-css">
+#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
+.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
+.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
+.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
+.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
+.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
+#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
+#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
+.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
+@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
+</style>
+<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
+ <div class="tcs-wiz-card">
+  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
+  <div id="wz-s1"><h2>👋 Welcome to TokenCare</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-clinic">Clinic name</label><input id="wz-clinic" placeholder="e.g. Priya Clinic, Salem" autocomplete="organization"></div>
+  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-doctor">Doctor name *</label><input id="wz-doctor" placeholder="e.g. Dr. Priya"><label for="wz-fee">Consultation fee (₹) *</label><input id="wz-fee" type="number" min="1" placeholder="e.g. 300"><label for="wz-service">Main service (optional)</label><input id="wz-service" placeholder="e.g. General consultation"></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <p id="tcs-wiz-err" role="alert"></p>
+  <div class="tcs-wiz-row">
+   <button type="button" class="alt" id="wz-skip">Skip setup</button>
+   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
+   <button type="button" id="wz-next">Next →</button>
+  </div>
+ </div>
+</div>
+<script id="tcs-wiz-js">
+(function(){
+var FLAG="tokencare_wizard_done",step=1,summary=[];
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():""}
+function err(m){$("tcs-wiz-err").textContent=m||""}
+window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
+window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var q=document.querySelector("[data-goto=\"queue\"]");if(q)q.click();}
+function saveStep1(){ var c=val("wz-clinic");if(!c){err("Please enter your clinic name, or tap Skip setup.");return false}
+   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
+   st.clinic=c;localStorage.setItem("tokencare_setup",JSON.stringify(st));summary.push(c);
+   var sc=document.getElementById("setupClinic");if(sc)sc.value=c;var wc=document.getElementById("waClinic");if(wc)wc.value=c;return true; }
+function saveStep2(){ var d=val("wz-doctor"),f=parseFloat(val("wz-fee")),sv=val("wz-service");
+   if(!d||!(f>0)){err("Please enter the doctor name and a fee above ₹0.");return false}
+   var st={};try{st=JSON.parse(localStorage.getItem("tokencare_setup")||"{}")}catch(e){}
+   st.doctor=d;st.fee=f;if(sv)st.service=sv;localStorage.setItem("tokencare_setup",JSON.stringify(st));
+   summary.push(d+" · ₹"+f+(sv?" · "+sv:""));
+   [["setupDoctor",d],["setupFee",f],["setupService",sv],["aDoctor",d],["bFee",f]].forEach(function(p){var e=document.getElementById(p[0]);if(e&&p[1]!==""){e.value=p[1];e.dispatchEvent(new Event("input",{bubbles:true}))}});
+   var ss=document.getElementById("setupStatus");if(ss)ss.textContent="Saved ✓ "+[st.clinic,d,sv,"₹"+f].filter(Boolean).join(" · ")+" — used for appointments and bills on this device.";
+   return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+window.tcsShareBill=function(){var t=document.getElementById("billTotals");var p=document.getElementById("bPatient");
+ var txt="TokenCare bill"+(p&&p.value?" for "+p.value:"")+": "+(t?t.textContent.replace(/\s+/g," ").trim():"");
+ if(window.tcsShare)tcsShare("TokenCare Bill",txt);};
+window.tcsDayReport=function(){var bills=[];try{bills=JSON.parse(localStorage.getItem("tokencare_bills")||"[]")}catch(e){}
+ var today=new Date().toISOString().slice(0,10);var todays=bills.filter(function(b){return b.date===today});
+ var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
+ var lines=todays.length?todays.map(function(b){return (b.billNo||"Bill")+" — "+(b.patient||"Walk-in")+" — ₹"+b.total}):["No bills saved today yet."];
+ lines.push("<b>Total billed today: ₹"+total+" ("+todays.length+" bills)</b>");
+ if(window.tcsPrintReport)tcsPrintReport("TokenCare — Today's Report ("+today+")",lines);};
 </script>
 </body>
 </html>

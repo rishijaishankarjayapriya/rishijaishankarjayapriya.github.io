@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 <div class="shell">
   <aside class="side">
     <div class="logo"><div class="mark">S</div><div><b>GlowBook</b><small>Product of Tech Career Studio</small></div></div>
-    <p class="tag">Salon &amp; spa full control — bookings, stylists, billing, memberships. Tanglish-la easy-a manage pannunga.</p>
+    <p class="tag">Salon &amp; spa full control — bookings, stylists, billing, memberships. Manage everything easily.</p>
     <nav id="sideNav"></nav>
     <div class="sp"></div>
     <div class="who" id="whoBox">Your salon, ready to use<br><a href="../">← Tech Career Studio</a></div>
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
     <!-- DASHBOARD -->
     <section class="view on" id="v-home">
-      <div class="sec-head"><div><h2>Today at your salon</h2><p>Indha numbers unga device-la save aana real bookings &amp; bills-la irundhu dhaan varum. Fake numbers illa.</p></div></div>
+      <div class="sec-head"><div><h2>Today at your salon</h2><p>These numbers come from your real bookings &amp; bills saved on this device. No fake numbers.</p></div></div>
       <div class="grid g4">
         <div class="card stat"><b id="stToday">0</b><span>Bookings today</span></div>
         <div class="card stat"><b id="stUpcoming">0</b><span>Upcoming</span></div>
@@ -166,13 +166,13 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
       </div>
       <div class="grid g2 mt">
         <div class="card">
-          <h3>Adutha bookings</h3>
+          <h3>Upcoming bookings</h3>
           <div id="nextBookings"></div>
           <button class="btn sm mt" onclick="go('book')">+ New booking</button>
         </div>
         <div class="card">
           <h3>Quick actions</h3>
-          <p class="mb">Daily salon work ellame one tap-la.</p>
+          <p class="mb">All your daily salon work, one tap away.</p>
           <div class="row">
             <button class="btn ghost sm" onclick="go('services')">✂ Services</button>
             <button class="btn ghost sm" onclick="go('customers')">👥 Customers</button>
@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
     <!-- BOOK -->
     <section class="view" id="v-book">
-      <div class="sec-head"><div><h2>Book appointment</h2><p>Date, time slot, service, stylist select pannunga. Booked slots automatic-a block aagum.</p></div></div>
+      <div class="sec-head"><div><h2>Book appointment</h2><p>Select the date, time slot, service and stylist. Booked slots block automatically.</p></div></div>
       <div class="grid g2">
         <div class="card">
           <h3>New booking</h3>
@@ -197,12 +197,13 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
           <label>Date</label><input type="date" id="bkDate">
           <label>Time slot</label>
           <div class="slots" id="bkSlots"></div>
-          <div class="note mt" id="bkSummary">Service select panna price &amp; duration inga theriyum.</div>
+          <div class="note mt" id="bkSummary">Select a service to see its price &amp; duration here.</div>
           <button class="btn mt" style="width:100%" onclick="saveBooking()">Confirm booking ✓</button>
         </div>
         <div class="card">
           <h3>Bookings list</h3>
           <label>Filter by date</label><input type="date" id="bkFilter">
+          <label>Search bookings</label><input type="search" id="bkSearch" placeholder="🔍 Name, service or mobile…" oninput="renderBookings()">
           <div id="bookingList" class="mt"></div>
         </div>
       </div>
@@ -212,7 +213,8 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
     <section class="view" id="v-services">
       <div class="sec-head"><div><h2>Services &amp; packages</h2><p>Services marked SAMPLE are examples — clear them and add your own rates. Prices stay transparent.</p></div>
       <button class="btn sm" onclick="document.getElementById('addSvc').scrollIntoView({behavior:'smooth'})">+ Add service</button></div>
-      <div class="grid g3" id="svcGrid"></div>
+      <input class="tcs-search" type="search" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid>.card','svcNoResult')" aria-label="Search services">
+      <div class="grid g3" id="svcGrid"></div><div class="tcs-noresult" id="svcNoResult">No service matches your search.</div>
       <h3 class="serif mt" style="font-size:1.6rem;margin-top:2rem">Stylists <span class="sample-tag">Sample staff</span></h3>
       <p style="color:var(--mut);margin:.3rem 0 1rem">These stylists are samples. Clear sample data to start with your own team.</p>
       <div class="grid g4" id="stylistGrid"></div>
@@ -232,13 +234,13 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
     <!-- CUSTOMERS -->
     <section class="view" id="v-customers">
-      <div class="sec-head"><div><h2>Customer register</h2><p>Regular customers, visit history, WhatsApp reminder — ellame inga.</p></div></div>
+      <div class="sec-head"><div><h2>Customer register</h2><p>Regular customers, visit history and WhatsApp reminders — all here.</p></div></div>
       <div class="grid g2">
         <div class="card">
           <h3>Add customer</h3>
           <label>Name</label><input id="cuName" placeholder="Customer name">
           <label>Mobile</label><input id="cuPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
-          <label>Note (preference / allergy)</label><input id="cuNote" placeholder="e.g. Sensitive skin, layer cut pudikum">
+          <label>Note (preference / allergy)</label><input id="cuNote" placeholder="e.g. Sensitive skin, likes layer cut">
           <label>Membership</label>
           <select id="cuMember"><option>None</option><option>Silver</option><option>Gold</option><option>Platinum</option></select>
           <button class="btn mt" onclick="addCustomer()">Save customer</button>
@@ -253,7 +255,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
     <!-- BILLING -->
     <section class="view" id="v-billing">
-      <div class="sec-head"><div><h2>Billing</h2><p>Service select pannunga, membership discount apply pannunga, bill print pannunga.</p></div></div>
+      <div class="sec-head"><div><h2>Billing</h2><p>Select services, apply the membership discount, and print the bill.</p></div></div>
       <div class="grid g2">
         <div class="card">
           <h3>New bill</h3>
@@ -277,13 +279,14 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
         <div class="card">
           <h3>Recent bills</h3>
           <div id="billList"></div>
+          <button class="btn ghost sm mt" onclick="tcsDayReport()">🖨️ Print day report</button>
         </div>
       </div>
     </section>
 
     <!-- PLANS -->
     <section class="view" id="v-plans">
-      <div class="sec-head"><div><h2>Memberships &amp; GlowBook plans</h2><p>Customer membership packages + unga salon-ku GlowBook subscription. Past apps maariye simple pricing — trial-la start pannunga.</p></div></div>
+      <div class="sec-head"><div><h2>Memberships &amp; GlowBook plans</h2><p>Customer membership packages + a GlowBook subscription for your salon. Simple pricing — start with the trial.</p></div></div>
       <h3 class="serif" style="font-size:1.5rem;margin-bottom:1rem">Customer membership packages</h3>
       <div class="grid g3 mb">
         <div class="card plan"><span class="sample-tag">Silver</span><div class="amt">₹999<small> / 6 months</small></div>
@@ -296,9 +299,9 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
           <ul><li>20% off every visit</li><li>2 free facials + bridal trial</li><li>VIP slots, companion pass</li></ul>
           <button class="btn ghost" onclick="go('customers')">Add customer</button></div>
       </div>
-      <h3 class="serif" style="font-size:1.5rem;margin:1.6rem 0 1rem">GlowBook subscription — unga salon-ku</h3>
+      <h3 class="serif" style="font-size:1.5rem;margin:1.6rem 0 1rem">GlowBook subscription — for your salon</h3>
       <div class="grid g4" id="planGrid" style="padding-top:1rem"></div>
-      <div class="note mt">Payment FamPay UPI-la. Exact amount + exact UTR rendu-me match aana dhaan access unlock aagum — screenshot-la unlock aagadhu. Access code email-la varum.</div>
+      <div class="note mt">Payment is by FamPay UPI. Access unlocks only when the exact amount + exact UTR both match — a screenshot cannot unlock it. The access code comes by email.</div>
     </section>
 
     <!-- ACCOUNT -->
@@ -324,7 +327,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
         </div>
         <div class="card">
           <h3>Privacy note</h3>
-          <p>Bookings, customers, bills, account — ellame indha browser-oda local storage-la mattum irukum. Nothing is sent to a server. Password plain text-a save aagadhu (hash mattum). Payment panna, order details verification-ku email aagum.</p>
+          <p>Bookings, customers, bills and account — everything stays only in this browser's local storage. Nothing is sent to a server. Passwords are never saved as plain text (hash only). When you pay, order details are emailed for verification.</p>
           <p class="mt"><a href="../" style="color:var(--rose-d);font-weight:700">← Tech Career Studio home</a></p>
         </div>
       </div>
@@ -345,11 +348,83 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Appointment and offer alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your salon easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="glowbook",NAME="GlowBook",PREFIXES="glowbook_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Appointment and offer alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your salon easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
       <b>GlowBook</b> — salon booking, billing &amp; memberships, Tanglish-la easy.<br>
       © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
-      Sample labels: stylists &amp; services marked SAMPLE are examples; your data stays on this device. Payment unlock exact amount + exact UTR match-la mattum.
+      Sample labels: stylists &amp; services marked SAMPLE are examples; your data stays on this device. Payment unlocks only on an exact amount + exact UTR match.
     </footer>
   </main>
 </div>
@@ -366,9 +441,9 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
       <img id="coQr" alt="FamPay UPI QR code">
       <div style="font-weight:700;margin-top:.5rem" id="coAmount"></div>
       <div style="color:var(--mut);font-size:.9rem">UPI ID: 9047070597@fam</div>
-      <a class="btn sm mt" id="coUpi" href="#">UPI app-la pay pannunga</a>
+      <a class="btn sm mt" id="coUpi" href="#">Pay in UPI app</a>
     </div>
-    <label>Unga email (access code inga varum)</label><input id="coEmail" type="email" placeholder="you@example.com">
+    <label>Your email (access code will come here)</label><input id="coEmail" type="email" placeholder="you@example.com">
     <label>UTR / Transaction ID (12 digits)</label><input id="coUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR">
     <button class="btn mt" style="width:100%" onclick="submitPayment()">Paid ✓ — Verify</button>
     <div class="note mt" id="coStatus" style="display:none"></div>
@@ -414,10 +489,10 @@ function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(f.size>600
 function clearSample(){services=services.filter(x=>!x.sample&&!DEFAULT_SERVICES.some(d=>d.name===x.name));stylists=stylists.filter(x=>!x.sample&&!/\(Demo\)|\(Sample\)/.test(x.name));store.set("services",services);store.set("stylists",stylists);renderServices();updateBkSummary();go("services");toast("Sample data cleared — add your first service");setTimeout(()=>$("nsName").focus(),350)}
 const SLOTS=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
 const PLANS=[
- {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Full app try pannunga","Bookings + billing","1 stylist"]},
+ {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Bookings + billing","1 stylist"]},
  {id:"pilot",name:"Pilot",base:499,per:"/month",feats:["Unlimited bookings","Customer register","Billing + print","2 stylists"]},
- {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Ellame Pilot-la","Memberships + discounts","WhatsApp reminders","5 stylists","Day summary reports"]},
- {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Ellame Popular-la","Unlimited stylists","Multi-branch ready","Priority support","Custom packages"]}
+ {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Memberships + discounts","WhatsApp reminders","5 stylists","Day summary reports"]},
+ {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Unlimited stylists","Multi-branch ready","Priority support","Custom packages"]}
 ];
 DEFAULT_SERVICES.forEach(x=>x.sample=1);
 let services=store.get("services",null)||DEFAULT_SERVICES.slice();
@@ -442,7 +517,7 @@ function go(view){
 /* ---------- renderers ---------- */
 function svcOptions(sel){sel.innerHTML=services.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+" — "+inr(s.price)+" ("+s.dur+" min)</option>").join("")}
 function renderServices(){
-  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(s.photo?'<img src="'+s.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+s.dur+' min</span>'+(s.sample?' <span class="sample-tag">Sample</span>':"")+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button></div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br>Add your first service below — name, price, photo optional.</div>';
+  $("svcGrid").innerHTML=services.length?services.map(s=>'<div class="card">'+(s.photo?'<img src="'+s.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:14px;margin-bottom:.7rem">':"")+'<div class="svc"><div><span class="dur">'+esc(s.cat)+" · "+s.dur+' min</span>'+(s.sample?' <span class="sample-tag">Sample</span>':"")+'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p></div><div class="price">'+inr(s.price)+'</div></div><button class="btn sm mt" onclick="bookService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Book now</button>'+(s.sample?"":' <button class="btn ghost sm mt" onclick="tcsDelService(\''+esc(s.name).replace(/'/g,"\\'")+'\')">Delete</button>')+'</div>').join(""):'<div class="card empty"><span class="big">✂️</span>No services yet.<br>Add your first service below — name, price, photo optional.</div>';
   $("stylistGrid").innerHTML=stylists.length?stylists.map(s=>'<div class="card stylist"><div class="avatar" style="background:'+s.color+'">'+esc(s.name[0])+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.role)+'</p>'+(s.sample?'<span class="sample-tag mt">Sample staff</span>':"")+'</div>').join(""):'<div class="card empty">No stylists yet — bookings will use “Any stylist”.</div>';
   svcOptions($("bkService"));svcOptions($("blService"));
   $("bkStylist").innerHTML=stylists.length?stylists.map(s=>'<option>'+esc(s.name)+"</option>").join(""):'<option>Any stylist</option>';
@@ -458,19 +533,19 @@ function renderSlots(){
 function pickSlot(s){pickedSlot=s;renderSlots();updateBkSummary()}
 function updateBkSummary(){
   const s=services[Number($("bkService").value||0)];if(!s)return;
-  $("bkSummary").innerHTML="<b>"+esc(s.name)+"</b> · "+inr(s.price)+" · "+s.dur+" mins"+(pickedSlot?" · Slot <b>"+pickedSlot+"</b>":" · Slot select pannunga");
+  $("bkSummary").innerHTML="<b>"+esc(s.name)+"</b> · "+inr(s.price)+" · "+s.dur+" mins"+(pickedSlot?" · Slot <b>"+pickedSlot+"</b>":" · Please select a time slot");
 }
 function bookingRow(b,showActions){
-  const wa=b.phone?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(b.phone)+"?text="+encodeURIComponent("Vanakkam "+b.name+"! Ungal salon appointment "+b.date+" "+b.slot+" ("+b.service+") confirm aagiduchu. GlowBook — Tech Career Studio")+'">WhatsApp reminder</a>':"";
+  const wa=b.phone?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(b.phone)+"?text="+encodeURIComponent("Hello "+b.name+"! Your salon appointment on "+b.date+" at "+b.slot+" ("+b.service+") is confirmed. GlowBook — Tech Career Studio")+'">WhatsApp reminder</a>':"";
   const acts=showActions&&b.status==="booked"?'<div class="row mt"><button class="btn sm" onclick="setBooking(\''+b.id+'\',\'done\')">Done ✓</button><button class="btn ghost sm" onclick="setBooking(\''+b.id+'\',\'cancelled\')">Cancel</button>'+wa+"</div>":(wa?'<div class="row mt">'+wa+"</div>":"");
   return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(b.name)+"</b> · "+esc(b.service)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.slot)+" · "+esc(b.stylist)+" · "+inr(b.price)+'</span> <span class="badge '+(b.status==="done"?"done":b.status==="cancelled"?"cancel":"booked")+'">'+esc(b.status)+"</span>"+acts+"</div>";
 }
 function renderBookings(){
-  const f=$("bkFilter").value;
-  const list=bookings.filter(b=>!f||b.date===f).slice().sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
-  $("bookingList").innerHTML=list.length?list.map(b=>bookingRow(b,true)).join(""):'<div class="empty"><span class="big">📅</span>Innum bookings illa.<br>First booking-a create pannunga!</div>';
+  const f=$("bkFilter").value;const q=(($("bkSearch")||{}).value||"").toLowerCase();
+  const list=bookings.filter(b=>(!f||b.date===f)&&(!q||(b.name+" "+b.service+" "+b.phone+" "+b.stylist).toLowerCase().includes(q))).slice().sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+  $("bookingList").innerHTML=list.length?list.map(b=>bookingRow(b,true)).join(""):(bookings.length?'<div class="empty"><span class="big">🔍</span>No booking matches your search / date filter.</div>':'<div class="empty"><span class="big">📅</span>No bookings yet.<br>Create your first booking!</div>');
   const upcoming=bookings.filter(b=>b.status==="booked"&&b.date>=todayStr()).sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot)).slice(0,4);
-  $("nextBookings").innerHTML=upcoming.length?upcoming.map(b=>bookingRow(b,false)).join(""):'<div class="empty"><span class="big">✂️</span>Upcoming bookings illa.</div>';
+  $("nextBookings").innerHTML=upcoming.length?upcoming.map(b=>bookingRow(b,false)).join(""):'<div class="empty"><span class="big">✂️</span>No upcoming bookings.</div>';
   renderStats();renderSlots();
 }
 function renderStats(){
@@ -485,67 +560,67 @@ function saveBooking(){
   const name=$("bkName").value.trim(),phone=$("bkPhone").value.trim(),date=$("bkDate").value;
   const s=services[Number($("bkService").value||0)];
   if(!s)return toast("Add your first service first (Services tab)");
-  if(!name)return toast("Customer name podunga da");
-  if(!/^[6-9]\d{9}$/.test(phone))return toast("Correct 10-digit mobile podunga");
-  if(!date)return toast("Date select pannunga");
-  if(!pickedSlot)return toast("Time slot select pannunga");
-  if(takenSlots(date).includes(pickedSlot))return toast("Indha slot already booked!");
+  if(!name)return toast("Enter the customer name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(!date)return toast("Select a date");
+  if(!pickedSlot)return toast("Select a time slot");
+  if(takenSlots(date).includes(pickedSlot))return toast("This slot is already booked!");
   bookings.push({id:"bk"+Date.now(),name,phone,service:s.name,price:s.price,stylist:$("bkStylist").value,date,slot:pickedSlot,status:"booked"});
   store.set("bookings",bookings);
   if(!customers.some(c=>c.phone===phone)){customers.push({id:"cu"+Date.now(),name,phone,note:"",member:"None"});store.set("customers",customers)}
   pickedSlot="";$("bkName").value="";$("bkPhone").value="";
   renderBookings();renderCustomers();updateBkSummary();
-  toast("Booking confirm aagiduchu ✓ "+date);
+  toast("Booking confirmed ✓ "+date);
 }
-function setBooking(id,status){const b=bookings.find(x=>x.id===id);if(b){b.status=status;store.set("bookings",bookings);renderBookings();toast(status==="done"?"Appointment done ✓":"Booking cancelled")}}
+function setBooking(id,status){const b=bookings.find(x=>x.id===id);if(!b)return;const prev=b.status;const apply=()=>{b.status=status;store.set("bookings",bookings);renderBookings();toast(status==="done"?"Appointment done ✓":"Booking cancelled");if(status==="cancelled"&&window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("bookings",bookings);renderBookings()})};if(status==="cancelled"&&window.tcsConfirmDelete)tcsConfirmDelete("the booking for "+b.name,apply);else apply()}
 function addService(){
   const name=$("nsName").value.trim(),price=Number($("nsPrice").value),dur=Number($("nsDur").value);
-  if(!name||!(price>0)||!(dur>0))return toast("Name, price, duration ellame podunga");
+  if(!name||!(price>0)||!(dur>0))return toast("Enter the name, price and duration");
   services.push({name,cat:$("nsCat").value,price,dur,desc:"Your salon service",photo:photoData});photoData="";
   store.set("services",services);renderServices();updateBkSummary();
   $("nsName").value=$("nsPrice").value=$("nsDur").value="";$("nsPhoto").value="";
-  toast("Service add aagiduchu ✂️");
+  toast("Service added ✂️");
 }
 function renderCustomers(){
   const q=($("cuSearch").value||"").toLowerCase();
   const list=customers.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q));
   $("customerList").innerHTML=list.length?list.map(c=>{
     const visits=bookings.filter(b=>b.phone===c.phone&&b.status==="done").length;
-    return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(c.name)+'</b> <span class="badge booked">'+esc(c.member)+'</span><br><span style="color:var(--mut)">'+esc(c.phone)+" · "+visits+" completed visits"+(c.note?" · "+esc(c.note):"")+'</span><div class="row mt"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(c.phone)+"?text="+encodeURIComponent("Vanakkam "+c.name+"! Salon-la pudhu offers iruku, appointment book pannunga. — GlowBook")+'">WhatsApp</a><button class="btn ghost sm" onclick="delCustomer(\''+c.id+'\')">Remove</button></div></div>';
-  }).join(""):'<div class="empty"><span class="big">👥</span>Customers innum illa.</div>';
+    return '<div style="border-bottom:1px solid #f4e6df;padding:.8rem 0"><b>'+esc(c.name)+'</b> <span class="badge booked">'+esc(c.member)+'</span><br><span style="color:var(--mut)">'+esc(c.phone)+" · "+visits+" completed visits"+(c.note?" · "+esc(c.note):"")+'</span><div class="row mt"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(c.phone)+"?text="+encodeURIComponent("Hello "+c.name+"! We have new offers at the salon — book your appointment. — GlowBook")+'">WhatsApp</a><button class="btn ghost sm" onclick="delCustomer(\''+c.id+'\')">Remove</button></div></div>';
+  }).join(""):(customers.length?'<div class="empty"><span class="big">🔍</span>No customer matches your search.</div>':'<div class="empty"><span class="big">👥</span>No customers yet.<br>Add your first customer with the form.</div>');
   renderStats();
 }
 function addCustomer(){
   const name=$("cuName").value.trim(),phone=$("cuPhone").value.trim();
-  if(!name)return toast("Customer name podunga");
-  if(!/^[6-9]\d{9}$/.test(phone))return toast("Correct 10-digit mobile podunga");
-  if(customers.some(c=>c.phone===phone))return toast("Indha number already register aagiduchu");
+  if(!name)return toast("Enter the customer name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(customers.some(c=>c.phone===phone))return toast("This number is already registered");
   customers.push({id:"cu"+Date.now(),name,phone,note:$("cuNote").value.trim(),member:$("cuMember").value});
   store.set("customers",customers);renderCustomers();
   $("cuName").value=$("cuPhone").value=$("cuNote").value="";
-  toast("Customer save aagiduchu ✓");
+  toast("Customer saved ✓");
 }
-function delCustomer(id){customers=customers.filter(c=>c.id!==id);store.set("customers",customers);renderCustomers()}
+function delCustomer(id){const idx=customers.findIndex(c=>c.id===id);if(idx<0)return;const gone=customers[idx];const del=()=>{customers=customers.filter(c=>c.id!==id);store.set("customers",customers);renderCustomers();if(window.tcsUndo)tcsUndo("Customer deleted",()=>{customers.splice(Math.min(idx,customers.length),0,gone);store.set("customers",customers);renderCustomers()})};if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}
 /* billing */
 function addBillItem(){const s=services[Number($("blService").value||0)];if(!s)return;billItems.push({name:s.name,price:s.price});renderBill()}
 function removeBillItem(i){billItems.splice(i,1);renderBill()}
 function billMath(){const sub=billItems.reduce((a,i)=>a+i.price,0);const disc=Math.round(sub*Number($("blMember").value||0)/100);return{sub,disc,total:sub-disc}}
 function renderBill(){
-  $("billItems").innerHTML=billItems.length?billItems.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid #f4e6df;padding:.5rem 0"><span>'+esc(it.name)+'</span><span><b>'+inr(it.price)+'</b> <button class="btn ghost sm" onclick="removeBillItem('+i+')">✕</button></span></div>').join(""):'<p style="color:var(--mut)">Service add pannunga.</p>';
+  $("billItems").innerHTML=billItems.length?billItems.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid #f4e6df;padding:.5rem 0"><span>'+esc(it.name)+'</span><span><b>'+inr(it.price)+'</b> <button class="btn ghost sm" onclick="removeBillItem('+i+')">✕</button></span></div>').join(""):'<p style="color:var(--mut)">Add a service to the bill.</p>';
   const m=billMath();
   $("billTotal").innerHTML="Subtotal: "+inr(m.sub)+(m.disc?"<br>Membership discount: −"+inr(m.disc):"")+"<br><b style='font-size:1.15rem'>Total: "+inr(m.total)+"</b>";
 }
 function saveBill(print){
-  if(!billItems.length)return toast("Bill-ku service add pannunga");
+  if(!billItems.length)return toast("Add a service to the bill");
   const m=billMath();
   const bill={id:"BL"+Date.now().toString().slice(-6),name:$("blName").value.trim()||"Walk-in customer",items:billItems.slice(),sub:m.sub,disc:m.disc,total:m.total,pay:$("blPay").value,date:todayStr()};
   bills.unshift(bill);store.set("bills",bills);
   billItems=[];$("blName").value="";renderBill();renderBills();renderStats();
-  toast("Bill save aagiduchu 🧾 "+inr(bill.total));
+  toast("Bill saved 🧾 "+inr(bill.total));
   if(print)printBill(bill);
 }
 function printBill(b){
-  const w=window.open("","_blank","width=420,height=640");if(!w)return toast("Popup allow pannunga print-ku");
+  const w=window.open("","_blank","width=420,height=640");if(!w)return toast("Allow popups to print");
   w.document.write("<html><head><title>GlowBook Bill "+esc(b.id)+"</title><style>body{font-family:Georgia,serif;padding:24px;color:#211d1e}h2{margin:0}table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:6px 0;border-bottom:1px dotted #ccc}.r{text-align:right}</style></head><body>"
     +"<h2>GlowBook</h2><div>Product of Tech Career Studio</div><hr>"
     +"<div>Bill: <b>"+esc(b.id)+"</b> · "+esc(b.date)+"<br>Customer: "+esc(b.name)+" · Payment: "+esc(b.pay)+"</div>"
@@ -553,19 +628,19 @@ function printBill(b){
     +"<tr><td>Subtotal</td><td class='r'>"+inr(b.sub)+"</td></tr>"
     +(b.disc?"<tr><td>Membership discount</td><td class='r'>−"+inr(b.disc)+"</td></tr>":"")
     +"<tr><td><b>Total</b></td><td class='r'><b>"+inr(b.total)+"</b></td></tr></table>"
-    +"<p>Nandri! Marubadiyum vaanga 💐<br>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>"
+    +"<p>Thank you! Please visit again 💐<br>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>"
     +"<script>window.print()<\/script></body></html>");
   w.document.close();
 }
 function renderBills(){
-  $("billList").innerHTML=bills.length?bills.slice(0,8).map(b=>'<div style="border-bottom:1px solid #f4e6df;padding:.7rem 0"><b>'+esc(b.id)+"</b> · "+esc(b.name)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.pay)+" · "+b.items.length+' items</span> <b style="float:right">'+inr(b.total)+"</b></div>").join(""):'<div class="empty"><span class="big">🧾</span>Bills innum illa.</div>';
+  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div style="border-bottom:1px solid #f4e6df;padding:.7rem 0"><b>'+esc(b.id)+"</b> · "+esc(b.name)+'<br><span style="color:var(--mut)">'+esc(b.date)+" · "+esc(b.pay)+" · "+b.items.length+' items</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
 }
 /* plans + checkout */
 function renderPlans(){
   $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
     +'<span class="sample-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
     +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
-    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trialnga":"Choose "+p.name)+"</button></div>").join("");
+    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trial":"Choose "+p.name)+"</button></div>").join("");
 }
 let order=null;
 function openCheckout(planId){
@@ -575,7 +650,7 @@ function openCheckout(planId){
   order={app:"glowbook",id:"SM"+Date.now().toString().slice(-8),item:"GlowBook "+p.name+" ("+p.per+")",paise,amount};
   const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Tech Career Studio")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
   $("coTitle").textContent="GlowBook "+p.name+" plan";
-  $("coSub").textContent="Order "+order.id+" · Exact amount pay pannunga — paise unique, adha maathadhinga.";
+  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the paise make it unique, do not change it.";
   $("coAmount").textContent="₹"+amount;
   $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
   $("coUpi").href=upi;
@@ -587,13 +662,13 @@ function closeModal(id){$(id).classList.remove("on")}
 function submitPayment(){
   if(!order)return;
   const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Correct email podunga");
-  if(!/^\d{12}$/.test(utr))return toast("12-digit UTR podunga");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
+  if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
   const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
   const st=$("coStatus");st.style.display="block";
-  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>Exact amount + exact UTR match aana, access code <b>"+esc(email)+"</b>-ku email-la varum. Screenshot-la unlock aagadhu."
-    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Verification email anupunga →</a>';
-  toast("Verifying… email anupunga da");
+  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code <b>"+esc(email)+"</b> will be emailed to you. A screenshot cannot unlock access."
+    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Send verification email →</a>';
+  toast("Verifying… please send the email");
 }
 /* auth */
 function setUser(u){store.set("user",u);renderAuth()}
@@ -601,27 +676,27 @@ function renderAuth(){
   const u=store.get("user",null);
   $("authForm").style.display=u?"none":"block";
   $("authDone").style.display=u?"block":"none";
-  if(u)$("authWho").innerHTML="Vanakkam, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account saved on this device only.</span>";
+  if(u)$("authWho").innerHTML="Hello, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account saved on this device only.</span>";
   $("whoBox").innerHTML=(u?esc(u.name)+"<br>"+esc(u.email):"Your salon, ready to use")+'<br><a href="../">← Tech Career Studio</a>';
 }
 function signup(){
   const name=$("auName").value.trim(),phone=$("auPhone").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
-  if(!name)return toast("Name podunga");
-  if(!/^[6-9]\d{9}$/.test(phone))return toast("Correct 10-digit mobile podunga");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Correct email podunga");
+  if(!name)return toast("Enter your name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
   if(pass.length<6)return toast("Password minimum 6 characters");
   const users=store.get("users",{});
-  if(users[email])return toast("Indha email already iruku — login pannunga");
+  if(users[email])return toast("This email is already registered — please log in");
   users[email]={name,phone,pass:hash(pass)};store.set("users",users);
-  setUser({name,phone,email});toast("Account create aagiduchu 🎉");go("home");
+  setUser({name,phone,email});toast("Account created 🎉");go("home");
 }
 function login(){
   const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
   const users=store.get("users",{});const u=users[email];
   if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
-  setUser({name:u.name,phone:u.phone,email});toast("Login aagiduchu 👋");go("home");
+  setUser({name:u.name,phone:u.phone,email});toast("Logged in 👋");go("home");
 }
-function logout(){localStorage.removeItem("glowbook_user");renderAuth();toast("Logout aagiduchu")}
+function logout(){localStorage.removeItem("glowbook_user");renderAuth();toast("Logged out")}
 /* init */
 buildNav();renderServices();renderPlans();renderBookings();renderCustomers();renderBill();renderBills();renderAuth();
 $("bkDate").value=todayStr();$("bkDate").min=todayStr();$("bkFilter").value="";
@@ -690,6 +765,89 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
  });
 });
 })();
+</script>
+<!--tcs-wave2-wizard-->
+<style id="tcs-wiz-css">
+#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
+.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
+.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
+.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
+.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
+.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
+#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
+#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
+.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
+@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
+</style>
+<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
+ <div class="tcs-wiz-card">
+  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
+  <div id="wz-s1"><h2>👋 Welcome to GlowBook</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-salon">Salon name</label><input id="wz-salon" placeholder="e.g. Priya Beauty Salon" autocomplete="organization"></div>
+  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-svc">Your first service *</label><input id="wz-svc" placeholder="e.g. Signature Haircut"><label for="wz-price">Price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 399"><label for="wz-dur">Duration (minutes)</label><input id="wz-dur" type="number" min="5" step="5" value="60"></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <p id="tcs-wiz-err" role="alert"></p>
+  <div class="tcs-wiz-row">
+   <button type="button" class="alt" id="wz-skip">Skip setup</button>
+   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
+   <button type="button" id="wz-next">Next →</button>
+  </div>
+ </div>
+</div>
+<script id="tcs-wiz-js">
+(function(){
+var FLAG="glowbook_wizard_done",step=1,summary=[];
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():""}
+function err(m){$("tcs-wiz-err").textContent=m||""}
+window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
+window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");try{go("services")}catch(e){}}
+function saveStep1(){ var n=val("wz-salon");if(!n){err("Please enter your salon name, or tap Skip setup.");return false}
+   localStorage.setItem("glowbook_setup",JSON.stringify({salon:n}));summary.push(n);return true; }
+function saveStep2(){ var name=val("wz-svc"),price=parseFloat(val("wz-price")),dur=parseInt(val("wz-dur"),10)||60;
+   if(!name||!(price>0)){err("Please enter a service name and a price above ₹0.");return false}
+   try{services.unshift({name:name,cat:"General",price:price,dur:dur,desc:"Your salon service"});
+       store.set("services",services);renderServices();updateBkSummary()}catch(e){err("Could not save — please add it from the Services tab.");return false}
+   summary.push(name+" · ₹"+price+" · "+dur+" mins");return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+(function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("glowbook_setup")||"{}")).salon}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
+var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
+window.tcsDelService=function(name){try{var idx=services.findIndex(function(x){return x.name===name&&!x.sample});if(idx<0)return;var gone=services[idx];
+ var del=function(){services.splice(idx,1);store.set("services",services);renderServices();updateBkSummary();
+  if(window.tcsUndo)tcsUndo("Service deleted",function(){services.splice(Math.min(idx,services.length),0,gone);store.set("services",services);renderServices();updateBkSummary()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
+window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var setup={};try{setup=JSON.parse(localStorage.getItem("glowbook_setup")||"{}")}catch(e){}
+ var txt=(setup.salon?setup.salon+" — ":"")+"GlowBook bill "+b.id+" for "+b.name+": "+b.items.map(function(x){return x.name+" ₹"+x.price}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
+ if(window.tcsShare)tcsShare("GlowBook Bill "+b.id,txt)}catch(e){}};
+window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
+ var del=function(){bills.splice(i,1);store.set("bills",bills);renderBills();renderStats();
+  if(window.tcsUndo)tcsUndo("Bill deleted",function(){bills.splice(Math.min(i,bills.length),0,gone);store.set("bills",bills);renderBills();renderStats()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("bill "+gone.id,del);else if(confirm("Delete bill "+gone.id+"?"))del()}catch(e){}};
+window.tcsDayReport=function(){try{var t=todayStr();var todays=bills.filter(function(b){return b.date===t});
+ var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
+ var lines=todays.length?todays.map(function(b){return b.id+" — "+b.name+" — ₹"+b.total}):["No bills today yet."];
+ lines.push("<b>Total today: ₹"+total+" ("+todays.length+" bills)</b>");
+ if(window.tcsPrintReport)tcsPrintReport("GlowBook — Day Report ("+t+")",lines)}catch(e){}};
 </script>
 </body>
 </html>

@@ -228,8 +228,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 </div>
 <div style="text-align:center;margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
 <button class="btn btn-green" onclick="printPoster()">Print poster</button>
+<button class="btn btn-ghost" onclick="sharePoster()">📤 Share poster details</button>
 <a class="btn btn-ghost" id="posterDownload" href="#" target="_blank" rel="noopener">Download QR image</a>
 </div>
+<p class="sub hidden" id="posterEmpty" style="text-align:center;margin-top:12px">No shop set up yet — add your shop name and UPI ID in Step 1 above and your poster QR will appear here.</p>
 </div></section>
 
 <section id="history"><div class="wrap">
@@ -240,12 +242,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 <div class="stat"><b id="todayCount">0</b><span>Payments</span></div>
 <div class="stat"><b id="allTotal">₹0</b><span>All-time total</span></div>
 </div>
+<div class="row" style="margin:14px 0">
+<div><label>Search history</label><input id="histSearch" type="search" aria-label="Search payment history" placeholder="🔍 Amount, language, UTR or date..." oninput="renderHistory()"></div>
+<div><label>Period</label><select id="histPeriod" aria-label="Filter history by period" onchange="renderHistory()"><option value="all">All time</option><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option></select></div>
+</div>
 <ul class="hist" id="histList"></ul>
 <p class="sub hidden" id="histEmpty" style="text-align:center">No payments announced yet. Your first one will appear here.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
 <button class="btn btn-ghost btn-sm" onclick="exportCSV()">Export CSV</button>
 <button class="btn btn-ghost btn-sm" onclick="clearHistory()">Clear history</button>
 </div>
+<p class="sub" style="margin-top:12px">🛡️ Backup note: your shop details, voice settings and payment history are saved on this device. Use <b>Your Data &amp; Backup</b> below to export or restore them on any phone.</p>
 </div></div></section>
 
 <section id="plans"><div class="wrap">
@@ -268,7 +275,79 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;co
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment received alerts on this device.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Shop location on your QR poster.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan customer QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice amount entry at the counter.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep payment history safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div><div class="tcs-perm-card"><b>☀️ Keep screen on</b><p>Counter screen stays on all day.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="wake">Enable</button><span class="tcs-perm-status" data-tcs-status="wake"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">Automatic payment sound: install the PayVoice Android app and allow <b>Notification Access</b> there — payment notifications then announce automatically. Web permissions above are for this browser version.</p><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="payvoice",NAME="PayVoice",PREFIXES="payvoice_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment received alerts on this device.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Shop location on your QR poster.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan customer QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice amount entry at the counter.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep payment history safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div><div class="tcs-perm-card"><b>☀️ Keep screen on</b><p>Counter screen stays on all day.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="wake">Enable</button><span class="tcs-perm-status" data-tcs-status="wake"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">Automatic payment sound: install the PayVoice Android app and allow <b>Notification Access</b> there — payment notifications then announce automatically. Web permissions above are for this browser version.</p><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <p><a href="../">← Back to Tech Career Studio</a> · <a href="privacy.html">Privacy</a></p>
 <p style="margin-top:8px">© 2026 Tech Career Studio. Product of Tech Career Studio.</p>
@@ -386,7 +465,9 @@ function renderShop(){
   $('dispUpi').textContent=shop.upi||'yourshop@okbank';
   $('posterShop').textContent=shop.name||'Your Shop';
   $('posterUpi').textContent=shop.upi||'yourshop@okbank';
-  if(shop.upi&&validUpi(shop.upi)){const u=qrUrl(upiString(0),360);$('posterQr').src=u;$('posterDownload').href=u}
+  const hasShop=!!(shop.upi&&validUpi(shop.upi));
+  if(hasShop){const u=qrUrl(upiString(0),360);$('posterQr').src=u;$('posterDownload').href=u}
+  $('posterEmpty').classList.toggle('hidden',hasShop);
 }
 /* keypad */
 const keys=['1','2','3','4','5','6','7','8','9','.','0','⌫'];
@@ -451,19 +532,70 @@ function renderRepeat(){document.querySelectorAll('#repeatSeg button').forEach(b
 function setVoice(){settings.vol=+$('vol').value;settings.rate=+$('rate').value;settings.pitch=+$('pitch').value;store.set('settings',settings);renderVoiceLabels()}
 function renderVoiceLabels(){$('volVal').textContent=Math.round(settings.vol*100)+'%';$('rateVal').textContent=settings.rate.toFixed(2)+'x';$('pitchVal').textContent=settings.pitch.toFixed(2)}
 /* history */
+function receiptText(h){
+  const d=new Date(h.time);
+  return 'PayVoice payment receipt\nShop: '+(shop.name||'Your Shop')+(shop.upi?'\nUPI ID: '+shop.upi:'')
+   +'\nAmount received: '+fmt(h.amt)+'\nDate: '+d.toLocaleDateString('en-IN')+' '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})
+   +'\nAnnounced in: '+h.lang+(h.utr?'\nUTR: '+h.utr:'')+'\nProduct of Tech Career Studio';
+}
+function shareReceipt(i){
+  if(!history[i])return;
+  if(window.tcsShare)tcsShare('PayVoice payment receipt',receiptText(history[i]));
+}
+function sharePoster(){
+  if(!shop.upi||!validUpi(shop.upi)){setStatus('Set up your shop name + UPI ID first, then share your poster','warn');$('shopName').focus();return}
+  const text='Scan & Pay at '+(shop.name||'our shop')+'\nUPI ID: '+shop.upi+'\nPay with any UPI app — GPay, PhonePe, Paytm or BHIM.\nPoster by PayVoice · Product of Tech Career Studio';
+  if(window.tcsShare)tcsShare('PayVoice QR poster',text);
+}
 function renderHistory(){
   const today=new Date().toDateString();
   const todays=history.filter(h=>new Date(h.time).toDateString()===today);
   $('todayTotal').textContent=fmt(todays.reduce((s,h)=>s+h.amt,0));
   $('todayCount').textContent=todays.length;
   $('allTotal').textContent=fmt(history.reduce((s,h)=>s+h.amt,0));
-  $('histEmpty').classList.toggle('hidden',history.length>0);
-  $('histList').innerHTML=history.slice(0,60).map((h,i)=>{
+  const q=($('histSearch')?$('histSearch').value:'').toLowerCase();
+  const period=$('histPeriod')?$('histPeriod').value:'all';
+  const days={today:0,week:7,month:30}[period];
+  const rows=history.map((h,i)=>({h,i})).filter(({h})=>{
     const d=new Date(h.time);
-    return '<li><span class="hamt">'+fmt(h.amt)+'</span><span class="hmeta">'+d.toLocaleDateString('en-IN')+' '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · '+esc(h.lang)+(h.utr?' · UTR '+esc(h.utr):'')+'</span><button title="Delete" onclick="delHist('+i+')">✕</button></li>'}).join('');
+    if(period==='today'&&d.toDateString()!==today)return false;
+    if(days&&period!=='today'&&Date.now()-d.getTime()>days*86400000)return false;
+    if(q&&!(String(h.amt)+' '+fmt(h.amt)+' '+h.lang+' '+(h.utr||'')+' '+d.toLocaleDateString('en-IN')).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const empty=$('histEmpty');
+  empty.classList.toggle('hidden',rows.length>0);
+  empty.textContent=!history.length?'No payments announced yet. Your first one will appear here.':'No payment matches your search or period filter. Try clearing the search.';
+  $('histList').innerHTML=rows.slice(0,60).map(({h,i})=>{
+    const d=new Date(h.time);
+    return '<li><span class="hamt">'+fmt(h.amt)+'</span><span class="hmeta">'+d.toLocaleDateString('en-IN')+' '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · '+esc(h.lang)+(h.utr?' · UTR '+esc(h.utr):'')+'</span>'
+     +'<button title="Share receipt" aria-label="Share receipt" style="color:var(--green2)" onclick="shareReceipt('+i+')">📤</button>'
+     +'<button title="Delete" aria-label="Delete this payment record" style="margin-left:0" onclick="delHist('+i+')">✕</button></li>'}).join('');
 }
-function delHist(i){history.splice(i,1);store.set('history',history);renderHistory()}
-function clearHistory(){if(confirm('Clear all payment history on this device?')){history=[];store.set('history',history);renderHistory()}}
+function delHist(i){
+  if(!history[i])return;
+  const removed=history[i];
+  const doDel=()=>{
+    history.splice(i,1);store.set('history',history);renderHistory();
+    if(window.tcsUndo)tcsUndo('Payment record deleted',()=>{
+      history.splice(Math.min(i,history.length),0,removed);store.set('history',history);renderHistory();
+    });
+  };
+  if(window.tcsConfirmDelete)tcsConfirmDelete('this payment record ('+fmt(removed.amt)+')',doDel);
+  else if(confirm('Delete this payment record?'))doDel();
+}
+function clearHistory(){
+  if(!history.length){setStatus('History is already empty','warn');return}
+  const snapshot=history.slice();
+  const doClear=()=>{
+    history=[];store.set('history',history);renderHistory();
+    if(window.tcsUndo)tcsUndo('Payment history cleared ('+snapshot.length+' records)',()=>{
+      history=snapshot;store.set('history',history);renderHistory();
+    });
+  };
+  if(window.tcsConfirmDelete)tcsConfirmDelete('all payment history on this device ('+snapshot.length+' records)',doClear);
+  else if(confirm('Clear all payment history on this device?'))doClear();
+}
 function exportCSV(){
   const rows=[['Date','Time','Amount','Language','UTR']].concat(history.map(h=>{const d=new Date(h.time);return[d.toLocaleDateString('en-IN'),d.toLocaleTimeString('en-IN'),h.amt,h.lang,h.utr||'']}));
   const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');

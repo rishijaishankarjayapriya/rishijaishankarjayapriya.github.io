@@ -145,7 +145,7 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
  </div>
 
  <div class="grid g3 sec">
-  <div class="sticky s-pink"><h3>🎓 Students-ku</h3><p>College / school notes-a last-minute revision-ku ready pannu. Tanglish-la padichalum puriyum.</p></div>
+  <div class="sticky s-pink"><h3>🎓 For students</h3><p>Turn college / school notes into last-minute revision material that is easy to understand.</p></div>
   <div class="sticky s-mint"><h3>🔒 Private</h3><p>Your notes and topics stay on this device. Nothing is sent to a server.</p></div>
   <div class="sticky s-sky"><h3>💸 ₹10 trial</h3><p>Try full access for 1 day. Upgrade to Pilot, Popular or Pro if you like it.</p></div>
  </div>
@@ -153,11 +153,11 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
 
 <!-- NOTES -->
 <section class="view" id="view-notes">
- <div class="sec" style="margin-top:0"><h2>📝 Notes → Summary</h2><p class="sub">Un class notes / textbook paragraph paste pannu. Summary, keywords, flashcards, quiz, important questions ellame idhula irundhu dhaan varum.</p>
+ <div class="sec" style="margin-top:0"><h2>📝 Notes → Summary</h2><p class="sub">Paste your class notes or a textbook paragraph. Your summary, keywords, flashcards, quiz and important questions are all created from it.</p>
  <div class="grid g2" style="align-items:start">
   <div class="card">
    <div class="field"><label>Subject / chapter name</label><input id="n-title" placeholder="e.g. Operating Systems — Unit 3"></div>
-   <div class="field"><label>Your notes (paste here)</label><textarea id="n-text" rows="13" placeholder="Paste your notes here... Minimum 5–6 lines irundha nalla quiz varum."></textarea></div>
+   <div class="field"><label>Your notes (paste here)</label><textarea id="n-text" rows="13" placeholder="Paste your notes here... At least 5–6 lines makes a good quiz."></textarea></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap">
     <button class="btn" onclick="analyse()">✨ Make summary</button>
     <button class="btn soft" onclick="sampleNotes()">Show sample notes (example)</button>
@@ -175,6 +175,7 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
      <button class="btn leaf sm" onclick="go('cards')">🃏 View flashcards</button>
      <button class="btn leaf sm" onclick="go('quiz')">❓ Take the quiz</button>
      <button class="btn leaf sm" onclick="go('important')">⭐ Important questions</button>
+      <button class="btn leaf sm" onclick="shareSummary()">📤 Share summary</button>
     </div>
    </div>
   </div>
@@ -183,14 +184,16 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
 
 <!-- FLASHCARDS -->
 <section class="view" id="view-cards">
- <div class="sec" style="margin-top:0"><h2>🃏 Flashcards</h2><p class="sub">Card-a tap panna flip aagum — kelvi paathu answer yosichidu, apram flip panni check pannu. <span id="fc-count"></span></p>
- <div id="fc-area"><div class="empty"><div class="big">🃏</div><b>Paste your notes first</b><p>Notes tab-la paste panna flashcards auto ready aagum.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
+ <div class="sec" style="margin-top:0"><h2>🃏 Flashcards</h2><p class="sub">Tap a card to flip it — read the question, think of the answer, then flip to check. <span id="fc-count"></span></p>
+ <input class="tcs-search" type="search" placeholder="🔍 Search flashcards…" aria-label="Search flashcards" oninput="var n=tcsFilter(this,'#fc-area .fc');document.getElementById('fc-nomatch').style.display=(this.value&&!n)?'block':'none'">
+  <p id="fc-nomatch" style="display:none;color:var(--mut)">No flashcards match your search.</p>
+  <div id="fc-area"><div class="empty"><div class="big">🃏</div><b>Paste your notes first</b><p>Paste notes in the Notes tab and flashcards will be ready automatically.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
  </div>
 </section>
 
 <!-- QUIZ -->
 <section class="view" id="view-quiz">
- <div class="sec" style="margin-top:0"><h2>❓ MCQ Quiz</h2><p class="sub">Un notes-la irundhe kelvigal. Answer select pannu, udane correct-a nu theriyum. Last-la score varum.</p>
+ <div class="sec" style="margin-top:0"><h2>❓ MCQ Quiz</h2><p class="sub">Questions from your own notes. Select an answer and see instantly if it is correct. Your score appears at the end.</p>
  <div class="card" style="max-width:760px" id="quiz-card">
   <div class="empty"><div class="big">❓</div><b>Ready to start the quiz?</b><p id="quiz-hint">Paste notes first — your quiz will appear here.</p><br>
   <button class="btn" onclick="startQuiz()">▶ Start quiz</button></div>
@@ -199,14 +202,14 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
 
 <!-- IMPORTANT -->
 <section class="view" id="view-important">
- <div class="sec" style="margin-top:0"><h2>⭐ Important Questions</h2><p class="sub">Un notes keywords-la irundhu exam-style kelvigal. Ovvoru kelvikum 5 line answer ezhudhi practise pannu.</p>
- <div id="imp-area"><div class="empty"><div class="big">⭐</div><b>Paste your notes first</b><p>Apram important questions inga varum.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
+ <div class="sec" style="margin-top:0"><h2>⭐ Important Questions</h2><p class="sub">Exam-style questions from your notes' keywords. Practise writing a 5-line answer for each question.</p>
+ <div id="imp-area"><div class="empty"><div class="big">⭐</div><b>Paste your notes first</b><p>Your important questions will appear here.</p><br><button class="btn" onclick="go('notes')">📝 Go to notes</button></div></div>
  </div>
 </section>
 
 <!-- FOCUS -->
 <section class="view" id="view-focus">
- <div class="sec" style="margin-top:0"><h2>🍅 Pomodoro Focus Timer</h2><p class="sub">25 minutes full focus padippu, 5 minutes break. Timer mudinjadhum sound varum. Sessions count save aagum.</p>
+ <div class="sec" style="margin-top:0"><h2>🍅 Pomodoro Focus Timer</h2><p class="sub">25 minutes of full-focus study, then a 5-minute break. A sound plays when the timer ends, and your session count is saved.</p>
  <div class="grid g2" style="align-items:start">
   <div class="card" style="text-align:center">
    <span class="chip green" id="pomo-mode">📚 STUDY TIME</span>
@@ -224,9 +227,9 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
    </div>
   </div>
   <div>
-   <div class="sticky s-mint"><h3>🏆 Focus sessions</h3><p style="font-size:17px">Indha device-la mudinja sessions: <b id="pomo-count">0</b></p><p>Daily 4 sessions = 100 minutes padippu. Adhu podhum da, consistency dhaan mukkiyam.</p></div>
+   <div class="sticky s-mint"><h3>🏆 Focus sessions</h3><p style="font-size:17px">Sessions completed on this device: <b id="pomo-count">0</b></p><p>4 sessions a day = 100 minutes of study. That is enough — consistency is what matters.</p></div>
    <div class="card" style="margin-top:22px"><h3>💡 Focus tips</h3>
-    <ul class="tick"><li>Phone silent + vera room-la vai</li><li>Timer start panna munnadi enna padikka pora nu decide pannu</li><li>Break-la water kudi, screen paakadha</li><li>Mudiyala-na 15 min-la start pannu</li></ul>
+    <ul class="tick"><li>Keep your phone silent, in another room</li><li>Decide what you will study before starting the timer</li><li>Drink water on your break; avoid screens</li><li>If it feels hard, start with 15 minutes</li></ul>
    </div>
   </div>
  </div></div>
@@ -234,7 +237,7 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
 
 <!-- SYLLABUS -->
 <section class="view" id="view-syllabus">
- <div class="sec" style="margin-top:0"><h2>✅ Syllabus Tracker</h2><p class="sub">Topics add pannu, mudinjadhum tick podu. Progress bar paatha motivation varum. Data indha browser-la mattum.</p>
+ <div class="sec" style="margin-top:0"><h2>✅ Syllabus Tracker</h2><p class="sub">Add topics and tick them off as you finish. Watching the progress bar grow keeps you motivated. Data stays only in this browser.</p>
  <div class="card" style="margin-bottom:18px">
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
    <div class="field" style="flex:1;min-width:200px;margin:0"><label>Topic / unit name</label><input id="s-topic" placeholder="e.g. Unit 3 — Memory Management" onkeydown="if(event.key==='Enter')addTopic()"></div>
@@ -243,16 +246,18 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
   <div style="margin-top:20px">
    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px"><span>Progress</span><span id="s-pct">0%</span></div>
    <div class="progress"><i id="s-bar" style="width:0%"></i></div>
-   <p id="s-msg" style="margin-top:10px;font-size:14px">First topic add pannu da 💪</p>
+   <p id="s-msg" style="margin-top:10px;font-size:14px">Add your first topic 💪</p>
   </div>
  </div>
- <div id="s-list"></div>
+ <input class="tcs-search" id="s-search" type="search" placeholder="🔍 Search topics…" aria-label="Search topics" oninput="var n=tcsFilter(this,'#s-list .topic');document.getElementById('s-nomatch').style.display=(this.value&&!n)?'block':'none'">
+   <p id="s-nomatch" style="display:none;color:var(--mut)">No topics match your search.</p>
+   <div id="s-list"></div>
  </div>
 </section>
 
 <!-- PRICING -->
 <section class="view" id="view-pricing">
- <div class="sec" style="margin-top:0"><h2>💸 Pricing</h2><p class="sub">₹10 trial-la start pannu. Plan unlock panna UPI pay pannu — payment verify aanadhum dhaan access varum, screenshot vechu unlock aagadhu.</p>
+ <div class="sec" style="margin-top:0"><h2>💸 Pricing</h2><p class="sub">Start with the ₹10 trial. Pay by UPI to unlock a plan — access starts only after payment verification; a screenshot alone cannot unlock it.</p>
  <div class="grid g4">
   <div class="card price-card"><span class="chip grey">TRIAL · 1 DAY</span><div class="price" style="margin-top:12px">₹10<small>.xx / 1 day</small></div>
    <ul class="tick"><li>Full StudyNest access 24 hours</li><li>Summary + flashcards</li><li>MCQ quiz + important questions</li><li>Focus timer + tracker</li></ul>
@@ -261,10 +266,10 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
    <ul class="tick"><li>Everything in Trial</li><li>Unlimited notes analysis*</li><li>Syllabus tracker sync*</li><li>Exam revision plans*</li></ul>
    <button class="btn soft" style="width:100%" onclick="openCheckout('StudyNest — Pilot Monthly',99)">Pay ₹99 via UPI</button></div>
   <div class="card price-card hot"><span class="chip">⭐ POPULAR</span><div class="price" style="margin-top:12px">₹299<small> / 6 months</small></div>
-   <ul class="tick"><li>Everything in Pilot</li><li>Semester full cover</li><li>Important-question banks*</li><li>Priority WhatsApp support</li></ul>
+   <ul class="tick"><li>Everything in Pilot</li><li>Full semester cover</li><li>Important-question banks*</li><li>Priority WhatsApp support</li></ul>
    <button class="btn" style="width:100%" onclick="openCheckout('StudyNest — Popular 6 Months',299)">Pay ₹299 via UPI</button></div>
   <div class="card price-card"><span class="chip" style="background:#fdeec0;color:#8a5a10">PRO</span><div class="price" style="margin-top:12px">₹499<small> / year</small></div>
-   <ul class="tick"><li>Everything in Popular</li><li>Full year — rendu semester</li><li>Doubt-clearing sessions*</li><li>Certificate of completion*</li></ul>
+   <ul class="tick"><li>Everything in Popular</li><li>Full year — both semesters</li><li>Doubt-clearing sessions*</li><li>Certificate of completion*</li></ul>
    <button class="btn leaf" style="width:100%" onclick="openCheckout('StudyNest — Pro Yearly',499)">Pay ₹499 via UPI</button></div>
  </div>
  <p style="color:var(--mut);font-size:13.5px;margin-top:18px;line-height:1.75">* Pro access is confirmed by the Tech Career Studio team after payment verification, only when the exact amount and exact UTR match.</p>
@@ -286,7 +291,79 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Study reminders and revision alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Read notes aloud and practice speaking.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep notes and flashcards safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="studynest",NAME="StudyNest",PREFIXES="sm_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Study reminders and revision alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Read notes aloud and practice speaking.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep notes and flashcards safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
  <b>StudyNest</b> — a Tech Career Studio product for students, Salem, Tamil Nadu.<br>
  Privacy: your notes, topics and account details stay in this browser (localStorage). We do not sell your data. Payment verification uses your UTR + amount only.<br>
@@ -317,7 +394,7 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
  <button class="x" onclick="closeModal('pay-overlay')">✕</button>
  <div id="pay-step1">
   <h3 id="pay-title">Checkout</h3>
-  <p class="sub">Exact amount dhaan pay pannanum — paise kooda match aaganum, appo dhaan automatic verify aagum.</p>
+  <p class="sub">Please pay the exact amount — even the paise must match, so verification can happen automatically.</p>
   <div class="qrbox">
    <div class="amt" id="pay-amt">₹10.00</div>
    <div style="color:var(--mut);font-size:13px;margin:4px 0 12px">UPI ID: <b>9047070597@fam</b> · Order: <b id="pay-order"></b></div>
@@ -325,17 +402,17 @@ footer{margin-top:50px;padding:28px 4px 8px;border-top:2px dashed var(--line);co
    <div style="margin-top:12px"><a class="btn sm" id="pay-upi" href="#">📱 Open UPI app &amp; pay</a></div>
   </div>
   <div class="err" id="pay-err"></div>
-  <div class="field"><label>Your email (access inga varum)</label><input id="pay-email" type="email" placeholder="you@gmail.com"></div>
+  <div class="field"><label>Your email (access details will be sent here)</label><input id="pay-email" type="email" placeholder="you@gmail.com"></div>
   <div class="field"><label>12-digit UTR / transaction ID</label><input id="pay-utr" inputmode="numeric" maxlength="12" placeholder="e.g. 612345678901"></div>
   <button class="btn" style="width:100%" onclick="submitPayment()">I have paid — verify</button>
-  <p style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.65">Screenshot vechu unlock aagadhu. Exact amount + exact UTR rendu-me match aanadhum dhaan access confirm aagum.</p>
+  <p style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.65">A screenshot alone cannot unlock access. Access is confirmed only when the exact amount and exact UTR both match.</p>
  </div>
  <div id="pay-step2" style="display:none;text-align:center;padding:14px 0">
   <div style="font-size:52px">⏳</div>
   <h3 style="margin:12px 0 8px">Wait few minutes, we are verifying your payment</h3>
-  <p class="sub">Order <b id="ver-order"></b> · <b id="ver-amt"></b><br>Payment match aanadhum access details un email-ku varum. Indha page-la fake unlock kedayadhu.</p>
+  <p class="sub">Order <b id="ver-order"></b> · <b id="ver-amt"></b><br>Once your payment matches, access details will be emailed to you. There is no fake unlock on this page.</p>
   <a class="btn" id="ver-mailto" href="#">✉ Send verification record</a>
-  <p style="font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.65">Mela button click panna PAYVERIFY record email open aagum — send pannidu, automatic check start aagum.</p>
+  <p style="font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.65">Tap the button above to open the PAYVERIFY record email — send it and the automatic check will start.</p>
   <button class="btn soft" onclick="closeModal('pay-overlay')">Close</button>
  </div>
 </div></div>
@@ -368,28 +445,28 @@ function renderUser(){
 }
 function doAuth(){
  const email=$('a-email').value.trim().toLowerCase(),pass=$('a-pass').value;
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Correct email podu da.');
- if(pass.length<6)return authErr('Password minimum 6 characters venum.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Please enter a correct email address.');
+ if(pass.length<6)return authErr('Password must be at least 6 characters.');
  let users={};try{users=JSON.parse(localStorage.getItem('sm_users')||'{}')}catch(e){}
  if(authMode==='signup'){
   const name=$('a-name').value.trim(),phone=$('a-phone').value.replace(/\D/g,'').slice(-10);
-  if(!name)return authErr('Un name podu da.');
-  if(!/^[6-9]\d{9}$/.test(phone))return authErr('Correct 10-digit Indian mobile number podu.');
-  if(users[email])return authErr('Indha email already registered. Login.');
+  if(!name)return authErr('Please enter your name.');
+  if(!/^[6-9]\d{9}$/.test(phone))return authErr('Please enter a correct 10-digit Indian mobile number.');
+  if(users[email])return authErr('This email is already registered. Please log in.');
   users[email]={name,phone,pass:hash(pass)};
   localStorage.setItem('sm_users',JSON.stringify(users));
   localStorage.setItem('sm_session',JSON.stringify({name,email}));
-  toast('Account ready da, '+name.split(' ')[0]+'! 🎉');
+  toast('Account ready, '+name.split(' ')[0]+'! 🎉');
  }else{
   const u=users[email];
-  if(!u||u.pass!==hash(pass))return authErr('Email / password match aagala. Sign up panniya?');
+  if(!u||u.pass!==hash(pass))return authErr('Email / password do not match. Have you signed up yet?');
   localStorage.setItem('sm_session',JSON.stringify({name:u.name,email}));
-  toast('Welcome back da! 👋');
+  toast('Welcome back! 👋');
  }
  closeModal('auth-overlay');renderUser();
 }
 function guestLogin(){closeModal('auth-overlay');renderUser();toast('No account needed — start using StudyNest')}
-function logout(){localStorage.removeItem('sm_session');renderUser();toast('Logout aachu da')}
+function logout(){localStorage.removeItem('sm_session');renderUser();toast('You have been logged out')}
 /* notes analysis — fully client-side extractive tools */
 const STOP=new Set('the and for with you your are will our this that from have has who can all any per into their they them then than more most other such also well when where which while what there these those been being because between through during before after above below under over again further once here about would should could its itself is am an as at be by do if in it me my of on or so to up us we'.split(' '));
 let DATA={sentences:[],keywords:[],cards:[],quiz:[],important:[]};
@@ -408,7 +485,7 @@ function sampleNotes(){
 }
 function analyse(){
  const text=$('n-text').value.trim(),title=$('n-title').value.trim();
- if(text.length<200)return toast('Konjam periya notes paste pannu da (minimum 5–6 lines)');
+ if(text.length<200)return toast('Please paste a little more notes (minimum 5–6 lines)');
  const sentences=splitSentences(text);
  const freq=wordFreq(text);
  const keywords=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0]);
@@ -448,19 +525,20 @@ function analyse(){
  });
  DATA={sentences,keywords,cards,quiz,important};
  localStorage.setItem('sm_notes',JSON.stringify({title,text}));
- $('summary-box').innerHTML=`<h3>📌 ${esc(title)||'Summary'}</h3>`+summary.map(s=>`<p style="margin-bottom:10px">• ${esc(s)}</p>`).join('')+`<p style="font-size:12px;color:var(--mut)">On-device extractive summary — mukkiyamana lines select panniyachu.</p>`;
+ $('summary-box').innerHTML=`<h3>📌 ${esc(title)||'Summary'}</h3>`+summary.map(s=>`<p style="margin-bottom:10px">• ${esc(s)}</p>`).join('')+`<p style="font-size:12px;color:var(--mut)">On-device extractive summary — the most important lines were selected for you.</p>`;
  $('kw-box').innerHTML=keywords.map(k=>`<span class="chip">${esc(k)}</span>`).join('');
  renderCards();renderImportant();
- $('quiz-hint').textContent=quiz.length?quiz.length+' questions ready from your notes. All the best da! 🍀':'Notes-la quiz create panna mudiyala — innum konjam lines add pannu.';
- toast('Summary + flashcards + quiz ready da ✨');
+ $('quiz-hint').textContent=quiz.length?quiz.length+' questions ready from your notes. All the best! 🍀':'Could not create a quiz from these notes — please add a few more lines.';
+ toast('Summary + flashcards + quiz ready ✨');
 }
+function shareSummary(){const t=$('summary-box').innerText.trim();if(/will appear here/.test(t)){toast('Make a summary first, then share');return}const kw=$('kw-box').innerText.trim();tcsShare('StudyNest summary',t+(kw&&!/None yet/.test(kw)?'\n\nKeywords: '+kw:''))}
 function renderCards(){
  if(!DATA.cards.length)return;
  $('fc-count').textContent=DATA.cards.length+' cards ready.';
  const colors=['s-yellow','s-pink','s-mint','s-sky','s-lilac'];
  $('fc-area').innerHTML='<div class="fc-grid">'+DATA.cards.map((c,i)=>`
   <div class="fc" onclick="this.classList.toggle('flipped')"><div class="fc-inner">
-   <div class="fc-face fc-front ${colors[i%5]}"><small>Card ${i+1} · Tap to flip</small><div>${esc(c.q)}</div><small>Answer yosichidu 🤔</small></div>
+   <div class="fc-face fc-front ${colors[i%5]}"><small>Card ${i+1} · Tap to flip</small><div>${esc(c.q)}</div><small>Think of the answer 🤔</small></div>
    <div class="fc-face fc-back"><small>Answer</small><p>${esc(c.a)}</p><small>Tap to flip back</small></div>
   </div></div>`).join('')+'</div>';
 }
@@ -475,7 +553,7 @@ function renderImportant(){
 /* quiz */
 let QZ={i:0,score:0,answered:false};
 function startQuiz(){
- if(!DATA.quiz.length){toast('First notes paste panni summary ready pannu da');go('notes');return}
+ if(!DATA.quiz.length){toast('First paste your notes and make a summary');go('notes');return}
  QZ={i:0,score:0,answered:false};showQ();
 }
 function showQ(){
@@ -497,7 +575,7 @@ function answerQ(btn,choice){
   else if(b===btn)b.classList.add('wrong');
  });
  $('q-feed').innerHTML=`
-  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct da! Semma!':'❌ Wrong da. Correct answer: '+esc(q.ans)}</p>
+  <p style="margin:14px 0;font-weight:800;color:${right?'var(--leaf)':'var(--bad)'}">${right?'✅ Correct! Excellent!':'❌ Wrong da. Correct answer: '+esc(q.ans)}</p>
   <p style="color:#6d5a46;line-height:1.65;margin-bottom:16px">${esc(q.full)}</p>
   <button class="btn" onclick="nextQ()">${QZ.i+1>=DATA.quiz.length?'🏆 View result':'Next question →'}</button>`;
 }
@@ -507,8 +585,8 @@ function nextQ(){
   const pct=Math.round(QZ.score/DATA.quiz.length*100);
   $('quiz-card').innerHTML=`<div class="empty"><div class="big">${pct>=75?'🏆':pct>=50?'👍':'💪'}</div>
    <b style="font-size:22px;color:var(--ink)">Score: ${QZ.score} / ${DATA.quiz.length} (${pct}%)</b>
-   <p>${pct>=75?'Semma da! Exam-ku ready nee 🔥':pct>=50?'Nalla start. Flashcards revise panni thirumba ezhudhu.':'Paravala da, notes oru vaati padichitu thirumba try pannu.'}</p><br>
-   <button class="btn" onclick="startQuiz()">↻ Thirumba quiz</button>
+   <p>${pct>=75?'Excellent! You are exam-ready 🔥':pct>=50?'Good start. Revise the flashcards and try again.':'That is okay — read your notes once more and try again.'}</p><br>
+   <button class="btn" onclick="startQuiz()">↻ Retake quiz</button>
    <button class="btn soft" onclick="go('cards')">🃏 Flashcards revise</button></div>`;
  }else showQ();
 }
@@ -534,9 +612,9 @@ function togglePomo(){
    if(!pomo.breakMode){
     const n=parseInt(localStorage.getItem('sm_sessions')||'0')+1;
     localStorage.setItem('sm_sessions',n);
-    toast('🎉 Session mudinjudhu da! 5 min break edu');
+    toast('🎉 Session complete! Take a 5-minute break');
     setPomo(5,true);
-   }else{toast('☕ Break mudinjudhu — padikka vaa da!');setPomo(25)}
+   }else{toast('☕ Break over — back to studying!');setPomo(25)}
    return;
   }
   pomoText();
@@ -559,7 +637,7 @@ function renderTopics(){
  const pct=topics.length?Math.round(done/topics.length*100):0;
  $('s-pct').textContent=pct+'% ('+done+'/'+topics.length+')';
  $('s-bar').style.width=pct+'%';
- $('s-msg').textContent=!topics.length?'First topic add pannu da 💪':pct===100?'🏆 Ellame mudinjudhu da! Exam-ku ready!':pct>=50?'🔥 Paadhi mudinjudhu, continue pannu!':'Start panniyachu, daily konjam konjam mudichidu.';
+ $('s-msg').textContent=!topics.length?'Add your first topic 💪':pct===100?'🏆 All done! You are exam-ready!':pct>=50?'🔥 Halfway there — keep going!':'You have started — finish a little every day.';
  $('s-list').innerHTML=topics.length?topics.map(t=>`
   <div class="topic ${t.done?'done':''}">
    <button class="check" onclick="toggleTopic(${t.id})">${t.done?'✓':''}</button>
@@ -570,11 +648,11 @@ function renderTopics(){
 }
 function addTopic(){
  const v=$('s-topic').value.trim();
- if(!v)return toast('Topic name podu da');
+ if(!v)return toast('Please enter a topic name');
  topics.push({id:Date.now(),name:v,done:false});$('s-topic').value='';saveTopics();
 }
-function toggleTopic(id){const t=topics.find(x=>x.id===id);if(t){t.done=!t.done;saveTopics();if(t.done)toast('✅ Mudinjudhu da, next topic!')}}
-function delTopic(id){topics=topics.filter(x=>x.id!==id);saveTopics()}
+function toggleTopic(id){const t=topics.find(x=>x.id===id);if(t){t.done=!t.done;saveTopics();if(t.done)toast('✅ Done — next topic!')}}
+function delTopic(id){const i=topics.findIndex(x=>x.id===id);if(i<0)return;const gone=topics[i];tcsConfirmDelete('topic “'+gone.name+'”',()=>{topics.splice(i,1);saveTopics();tcsUndo('Topic deleted',()=>{topics.splice(Math.min(i,topics.length),0,gone);saveTopics()})})}
 renderTopics();renderUser();
 /* No login wall: opens straight into the tools. Login is only for buying a plan. */
 try{const saved=JSON.parse(localStorage.getItem('sm_notes')||'null');if(saved&&saved.text){$('n-title').value=saved.title||'';$('n-text').value=saved.text;analyse()}}catch(e){}
@@ -600,8 +678,8 @@ function openCheckout(item,base){
 function submitPayment(){
  const email=$('pay-email').value.trim().toLowerCase(),utr=$('pay-utr').value.trim();
  const err=m=>{const e=$('pay-err');e.textContent=m;e.style.display='block'};
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Correct email podu da.');
- if(!/^\d{12}$/.test(utr))return err('UTR 12 digits irukanum da. UPI app-la transaction ID paaru.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Please enter a correct email address.');
+ if(!/^\d{12}$/.test(utr))return err('UTR must be 12 digits. Check the transaction ID in your UPI app.');
  const body=`PAYVERIFY\nAPP: studynest\nORDER_ID: ${pay.order}\nITEM: ${pay.item}\nAMOUNT_PAISE: ${pay.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
  $('ver-mailto').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+pay.order)+'&body='+encodeURIComponent(body);
  $('ver-order').textContent=pay.order;$('ver-amt').textContent='₹'+pay.amt;

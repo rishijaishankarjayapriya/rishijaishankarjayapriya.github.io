@@ -88,7 +88,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 <div style="align-self:end"><button class="btn" style="width:100%" onclick="addCat()">+ Add Category</button></div></div></div></section>
 
 <section id="vendors"><h2>Vendor Checklist</h2><p class="sub">Hall, catering, photo, makeup — every booking status in one place.</p>
-<div class="grid2"><div class="card"><div id="venList"></div></div>
+<div class="grid2"><div class="card"><input id="venSearch" placeholder="🔍 Search vendors / categories..." oninput="renderVendors()" style="margin-bottom:14px"><div id="venList"></div></div>
 <div class="card"><h3 style="font-family:'Italiana',serif;font-weight:400;font-size:24px;margin-bottom:14px">Add a Vendor</h3>
 <div class="field"><label>Vendor / service</label><input id="vName" placeholder="e.g. Sri Balaji Catering"></div>
 <div class="field"><label>Category</label><select id="vCat"><option>Hall / Venue</option><option>Catering</option><option>Photography</option><option>Makeup</option><option>Decoration</option><option>Music / DJ</option><option>Mehendi</option><option>Transport</option><option>Other</option></select></div>
@@ -103,7 +103,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 <div><label>Members</label><input id="gCount" type="number" min="1" value="2"></div>
 <div><label>Side</label><select id="gSide"><option>Bride side</option><option>Groom side</option><option>Common</option></select></div></div>
 <button class="btn" style="width:100%;margin-top:14px" onclick="addGuest()">+ Add Guest</button></div>
-<div class="card"><div id="guestList"></div></div></div></section>
+<div class="card"><input id="gSearch" placeholder="🔍 Search guests / families..." oninput="renderGuests()"><select id="gSideFilter" onchange="renderGuests()" style="margin-top:10px"><option value="">All sides</option><option>Bride side</option><option>Groom side</option><option>Common</option></select><div id="guestList" style="margin-top:14px"></div></div></div></section>
 
 <section id="invite"><h2>Invitation Card Maker</h2><p class="sub">Add names, date and venue — a beautiful card is ready to print or save as PDF.</p>
 <div class="grid2"><div class="card">
@@ -113,7 +113,7 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 <div><label>Time</label><input id="iTime" placeholder="6:00 – 7:30 AM" oninput="renderInvite()"></div></div>
 <div class="field" style="margin-top:12px"><label>Venue</label><input id="iVenue" placeholder="Sri Mahal, Salem" oninput="renderInvite()"></div>
 <div class="field"><label>Family line</label><input id="iFam" placeholder="With blessings of both families" oninput="renderInvite()"></div>
-<button class="btn gold" style="width:100%" onclick="printInvite()">🖨 Print / Save PDF</button></div>
+<button class="btn gold" style="width:100%" onclick="printInvite()">🖨 Print / Save PDF</button><button class="btn ghost" style="width:100%;margin-top:10px" onclick="w2ShareInvite()">Share invitation</button><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="w2PrintReport()">🖨 Print budget &amp; guest report</button><button class="btn ghost" onclick="w2ShareReport()">Share report</button></div></div>
 <div class="invite" id="inviteCard"></div></div></section>
 
 <section id="pricing"><h2>Pricing Plans</h2><p class="sub">Start with the ₹10 one-day trial for the full planner. Pay by FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
@@ -136,16 +136,88 @@ footer{background:#4a2c35;color:#e8cfd4;padding:40px 20px;margin-top:60px;text-a
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Vendor, budget and countdown alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find venues and vendors near you.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Capture venue and decoration ideas.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Use your photos in invitations.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep wedding plans safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="wedplan",NAME="WedPlan",PREFIXES="wedplan_budget,wedplan_vendors,wedplan_guests,wedplan_wdate,wedplan_profile,wedplan_setup_done".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Vendor, budget and countdown alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find venues and vendors near you.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Capture venue and decoration ideas.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Use your photos in invitations.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep wedding plans safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><b style="font-family:'Italiana',serif;font-size:24px;color:#fff">WedPlan</b><br>
 Product of Tech Career Studio, Salem · 📧 techcareerstudio.salem@gmail.com · 📱 9047070597 · <a href="../" style="text-decoration:underline">Tech Career Studio home</a><br>
-Privacy: unga budget, guest, vendor details indha device browser-la mattum save aagum. Server-ku edhuvum pogadhu. Login-um local-only, hashed-a save aagum.<br>
+Privacy: your budget, guest and vendor details save only in this device browser. Nothing is sent to a server. Login is also local-only and saved hashed.<br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</footer>
 
 <div class="modal" id="authModal"><div class="sheet"><button class="x" onclick="closeModal('authModal')">✕</button>
 <h3>Welcome 💛</h3><p class="muted">Optional — plan freely without login. Login only saves your profile on this device. No OTP.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
-<div id="signupFields" style="display:none"><div class="field"><label>Full name</label><input id="aName" placeholder="Unga peru"></div>
+<div id="signupFields" style="display:none"><div class="field"><label>Full name</label><input id="aName" placeholder="Your name"></div>
 <div class="field"><label>Mobile number</label><input id="aPhone" placeholder="9876543210" maxlength="10"></div></div>
 <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@example.com"></div>
 <div class="field"><label>Password</label><input id="aPass" type="password" placeholder="••••••••"></div>
@@ -166,19 +238,19 @@ const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0}
 
 /* ---------- Auth ---------- */
 let authMode='login';
-function openAuth(){const u=store.get('user',null);if(u){if(confirm('Logged in as '+u.name+' ('+u.email+'). Logout pannava?')){store.set('user',null);paintAuth();toast('Logout aayachu')}}else $('authModal').classList.add('open')}
+function openAuth(){const u=store.get('user',null);if(u){if(confirm('Logged in as '+u.name+' ('+u.email+'). Log out?')){store.set('user',null);paintAuth();toast('Logged out')}}else $('authModal').classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
 function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');$('signupFields').style.display=m==='signup'?'block':'none';$('authGo').textContent=m==='signup'?'Create Account':'Login';$('authErr').textContent=''}
 function doAuth(){const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value,err=$('authErr');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Correct email podunga.';return}
- if(pass.length<6){err.textContent='Password minimum 6 characters venum.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Please enter a correct email address.';return}
+ if(pass.length<6){err.textContent='Password must be at least 6 characters.';return}
  let users=store.get('users',{});
  if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.trim();
-  if(!name){err.textContent='Peru podunga.';return}
-  if(!/^[6-9]\d{9}$/.test(phone)){err.textContent='Correct 10-digit Indian mobile number podunga.';return}
-  if(users[email]){err.textContent='Indha email already signup aagiruku — login pannunga.';return}
+  if(!name){err.textContent='Please enter your name.';return}
+  if(!/^[6-9]\d{9}$/.test(phone)){err.textContent='Please enter a correct 10-digit Indian mobile number.';return}
+  if(users[email]){err.textContent='This email is already registered — please log in.';return}
   users[email]={name,phone,pass:hash(pass)};store.set('users',users);store.set('user',{name,email});}
- else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email / password wrong. Signup panniyacha check pannunga.';return}
+ else{const u=users[email];if(!u||u.pass!==hash(pass)){err.textContent='Email or password is incorrect. Please check whether you have signed up.';return}
   store.set('user',{name:u.name,email});}
  closeModal('authModal');paintAuth();toast('Welcome 💛 Login success')}
 /* no account needed to plan */
@@ -187,10 +259,10 @@ function paintAuth(){const u=store.get('user',null);$('authBtn').textContent=u?(
 /* ---------- Countdown ---------- */
 function saveDate(){store.set('wdate',$('wDate').value);$('iDate').value=$('wDate').value;renderInvite();tick()}
 function tick(){const v=store.get('wdate','');if(!v)return;const diff=new Date(v+'T06:00:00')-new Date();
- if(diff<=0){$('cdMsg').textContent='🎉 WedPlan naal vandhuruchu! Vaazhthukkal!';['cdD','cdH','cdM','cdS'].forEach(i=>$(i).textContent='0');return}
+ if(diff<=0){$('cdMsg').textContent='🎉 The wedding day is here! Congratulations!';['cdD','cdH','cdM','cdS'].forEach(i=>$(i).textContent='0');return}
  $('cdD').textContent=Math.floor(diff/864e5);$('cdH').textContent=Math.floor(diff/36e5)%24;
  $('cdM').textContent=Math.floor(diff/6e4)%60;$('cdS').textContent=Math.floor(diff/1e3)%60;
- $('cdMsg').textContent='Innum '+Math.floor(diff/864e5)+' days iruku — plan ellam ready pannidalam 💛'}
+ $('cdMsg').textContent=Math.floor(diff/864e5)+' days to go — let us get every plan ready 💛'}
 setInterval(tick,1000);
 
 /* ---------- Budget ---------- */
@@ -206,7 +278,7 @@ function seed(){if(store.get('budget',null))return;
  {name:'Office friends (sample)',count:15,side:'Groom side'}]);}
 function renderBudget(){const b=store.get('budget',[]),tot=b.reduce((a,x)=>a+x.amt,0),sp=b.reduce((a,x)=>a+x.spent,0);
  $('budTotal').textContent=inr(tot);
- $('budSpent').textContent='Spent '+inr(sp)+' · Balance '+inr(tot-sp)+(sp>tot?' · ⚠️ Budget over aayachu!':'');
+ $('budSpent').textContent='Spent '+inr(sp)+' · Balance '+inr(tot-sp)+(sp>tot?' · ⚠️ Over budget!':'');
  const bar=$('budBar');bar.className='bar'+(sp>tot?' over':'');bar.firstElementChild.style.width=Math.min(100,tot?sp/tot*100:0)+'%';
  $('budList').innerHTML=b.map((x,i)=>{const pct=x.amt?Math.min(100,x.spent/x.amt*100):0;
   return `<div class="brow"><div class="bhead"><b>${esc(x.name)}</b><span>${inr(x.spent)} <span class="muted">/ ${inr(x.amt)}</span>
@@ -214,47 +286,59 @@ function renderBudget(){const b=store.get('budget',[]),tot=b.reduce((a,x)=>a+x.a
   <div class="bar ${x.spent>x.amt?'over':''}"><i style="width:${pct}%"></i></div>
   <div class="row"><div><input type="number" min="0" placeholder="Spent add ₹" id="sp${i}"></div>
   <div style="flex:none"><button class="btn ghost small" onclick="addSpent(${i})">+ Spent</button>
-  <button class="btn ghost small" onclick="delCat(${i})">🗑</button></div></div></div>`}).join('')||'<p class="muted">Category illa — keela add pannunga.</p>'}
+  <button class="btn ghost small" onclick="delCat(${i})">🗑</button></div></div></div>`}).join('')||'<p class="muted">No budget categories yet — add your first one below.</p>'}
 function addCat(){const name=$('bcName').value.trim(),amt=parseFloat($('bcAmt').value);
- if(!name||isNaN(amt)||amt<0){toast('Category + budget amount podunga');return}
+ if(!name||isNaN(amt)||amt<0){toast('Please enter a category and budget amount');return}
  const b=store.get('budget',[]);b.push({name,amt,spent:0});store.set('budget',b);
- $('bcName').value='';$('bcAmt').value='';renderBudget();toast('Category add aayachu ❀')}
-function addSpent(i){const el=$('sp'+i);if(!el)return;const v=parseFloat(el.value);if(isNaN(v)||v<=0){toast('Spent amount podunga');return}
+ $('bcName').value='';$('bcAmt').value='';renderBudget();toast('Category added ❀')}
+function addSpent(i){const el=$('sp'+i);if(!el)return;const v=parseFloat(el.value);if(isNaN(v)||v<=0){toast('Please enter the spent amount');return}
  const b=store.get('budget',[]);if(!b[i])return;b[i].spent+=v;store.set('budget',b);renderBudget()}
-function delCat(i){const b=store.get('budget',[]);if(!b[i])return;b.splice(i,1);store.set('budget',b);renderBudget()}
+function delCat(i){const b=store.get('budget',[]);if(!b[i])return;const removed=b[i];
+const doDel=()=>{const cur=store.get('budget',[]);cur.splice(i,1);store.set('budget',cur);renderBudget();
+if(window.tcsUndo)tcsUndo('Deleted category '+removed.name,()=>{const c2=store.get('budget',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('budget',c2);renderBudget()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('category '+removed.name,doDel);else if(confirm('Delete category '+removed.name+'?'))doDel()}
 
 /* ---------- Vendors ---------- */
-const ST={booked:'Booked ✓',talk:'Pesitu irukom',todo:'Innum book pannala'};
-function renderVendors(){const v=store.get('vendors',[]);
- $('venList').innerHTML=v.length?v.map((x,i)=>`<div class="check ${x.done?'done':''}">
+const ST={booked:'Booked ✓',talk:'In discussion',todo:'Not booked yet'};
+function renderVendors(){const v=store.get('vendors',[]);const vq=(($('venSearch')||{}).value||'').toLowerCase();
+ const vrows=v.map((x,i)=>({x,i})).filter(({x})=>(x.name+' '+x.cat).toLowerCase().includes(vq));
+ $('venList').innerHTML=vrows.length?vrows.map(({x,i})=>`<div class="check ${x.done?'done':''}">
  <input type="checkbox" ${x.done?'checked':''} onchange="togVendor(${i})">
  <span class="nm"><b>${esc(x.name)}</b><br><span class="muted">${esc(x.cat)} · Advance ${inr(x.adv)}</span></span>
  <select style="width:auto;padding:7px 10px" onchange="setStatus(${i},this.value)">
  ${Object.keys(ST).map(k=>`<option value="${k}" ${x.status===k?'selected':''}>${ST[k]}</option>`).join('')}</select>
  <a class="btn ghost small" href="tel:+91${x.phone}">📞</a>
  <button class="btn ghost small" onclick="delVendor(${i})">🗑</button></div>`).join('')
- :'<p class="muted">Vendor innum illa — pakkathula add pannunga.</p>'}
+ :('<p class="muted">'+(v.length?'No vendors match your search.':'No vendors yet — add your first vendor beside this list.')+'</p>')}
 function addVendor(){const name=$('vName').value.trim(),phone=$('vPhone').value.trim();
- if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Vendor peru + correct mobile podunga');return}
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Please enter the vendor name and a correct mobile number');return}
  const v=store.get('vendors',[]);v.unshift({name,cat:$('vCat').value,phone,adv:parseFloat($('vAdv').value)||0,status:'todo',done:false});
- store.set('vendors',v);['vName','vPhone','vAdv'].forEach(i=>$(i).value='');renderVendors();toast('Vendor add aayachu ❀')}
+ store.set('vendors',v);['vName','vPhone','vAdv'].forEach(i=>$(i).value='');renderVendors();toast('Vendor added ❀')}
 function togVendor(i){const v=store.get('vendors',[]);if(!v[i])return;v[i].done=!v[i].done;if(v[i].done)v[i].status='booked';store.set('vendors',v);renderVendors()}
 function setStatus(i,s){const v=store.get('vendors',[]);if(!v[i])return;v[i].status=s;v[i].done=s==='booked';store.set('vendors',v);renderVendors()}
-function delVendor(i){const v=store.get('vendors',[]);if(!v[i])return;v.splice(i,1);store.set('vendors',v);renderVendors()}
+function delVendor(i){const v=store.get('vendors',[]);if(!v[i])return;const removed=v[i];
+const doDel=()=>{const cur=store.get('vendors',[]);cur.splice(i,1);store.set('vendors',cur);renderVendors();
+if(window.tcsUndo)tcsUndo('Deleted vendor '+removed.name,()=>{const c2=store.get('vendors',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('vendors',c2);renderVendors()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('vendor '+removed.name,doDel);else if(confirm('Delete vendor '+removed.name+'?'))doDel()}
 
 /* ---------- Guests ---------- */
 function renderGuests(){const g=store.get('guests',[]),tot=g.reduce((a,x)=>a+x.count,0);
  $('guestTotal').textContent=tot;
  $('guestSplit').textContent=['Bride side','Groom side','Common'].map(s=>s+': '+g.filter(x=>x.side===s).reduce((a,x)=>a+x.count,0)).join(' · ');
- $('guestList').innerHTML=g.length?g.map((x,i)=>`<div class="check"><span class="nm"><b>${esc(x.name)}</b><br>
- <span class="muted">${esc(x.side)}</span></span><span class="tag talk">${x.count} per</span>
+ const gq=(($('gSearch')||{}).value||'').toLowerCase(),gf=($('gSideFilter')||{}).value||'';
+ const grows=g.map((x,i)=>({x,i})).filter(({x})=>(!gf||x.side===gf)&&(x.name+' '+x.side).toLowerCase().includes(gq));
+ $('guestList').innerHTML=grows.length?grows.map(({x,i})=>`<div class="check"><span class="nm"><b>${esc(x.name)}</b><br>
+ <span class="muted">${esc(x.side)}</span></span><span class="tag talk">${x.count} people</span>
  <button class="btn ghost small" onclick="delGuest(${i})">🗑</button></div>`).join('')
- :'<p class="muted">Guest innum illa — add pannunga.</p>'}
+ :('<p class="muted">'+(g.length?'No guests match your search/filter. Clear the search to see everyone.':'No guests yet — add your first guest or family.')+'</p>')}
 function addGuest(){const name=$('gName').value.trim(),count=Math.max(1,parseInt($('gCount').value)||1);
- if(!name){toast('Guest / family peru podunga');return}
+ if(!name){toast('Please enter the guest / family name');return}
  const g=store.get('guests',[]);g.unshift({name,count,side:$('gSide').value});store.set('guests',g);
- $('gName').value='';renderGuests();toast('Guest add aayachu ❀')}
-function delGuest(i){const g=store.get('guests',[]);if(!g[i])return;g.splice(i,1);store.set('guests',g);renderGuests()}
+ $('gName').value='';renderGuests();toast('Guest added ❀')}
+function delGuest(i){const g=store.get('guests',[]);if(!g[i])return;const removed=g[i];
+const doDel=()=>{const cur=store.get('guests',[]);cur.splice(i,1);store.set('guests',cur);renderGuests();
+if(window.tcsUndo)tcsUndo('Deleted guest '+removed.name,()=>{const c2=store.get('guests',[]);c2.splice(Math.min(i,c2.length),0,removed);store.set('guests',c2);renderGuests()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('guest '+removed.name,doDel);else if(confirm('Delete guest '+removed.name+'?'))doDel()}
 
 /* ---------- Invitation ---------- */
 function inviteHTML(){const bride=$('iBride').value.trim()||'Priya',groom=$('iGroom').value.trim()||'Arun';
@@ -271,9 +355,9 @@ function printInvite(){$('printArea').innerHTML='<div style="max-width:640px;mar
 /* ---------- Pricing + FamPay checkout ---------- */
 const PLANS=[
  {id:'trial',name:'Trial',price:10,per:'1 day',feats:['Full planner demo','Budget + vendors + guests','Invitation maker','1 device']},
- {id:'pilot',name:'Pilot',price:499,per:'/month',feats:['Ellame Trial features','Countdown + reminders','Guest count reports','1 wedding plan']},
- {id:'popular',name:'Popular',price:999,per:'/month',pop:true,feats:['Ellame Pilot features','Vendor advance tracking','Print-ready invitation','Priority support']},
- {id:'pro',name:'Pro',price:1999,per:'/month',feats:['Ellame Popular features','Family sharing (pilot)','Multi-event plans','First access new features']}];
+ {id:'pilot',name:'Pilot',price:499,per:'/month',feats:['Everything in Trial','Countdown + reminders','Guest count reports','1 wedding plan']},
+ {id:'popular',name:'Popular',price:999,per:'/month',pop:true,feats:['Everything in Pilot','Vendor advance tracking','Print-ready invitation','Priority support']},
+ {id:'pro',name:'Pro',price:1999,per:'/month',feats:['Everything in Popular','Family sharing (pilot)','Multi-event plans','First access new features']}];
 $('planBox').innerHTML=PLANS.map(p=>`<div class="plan ${p.pop?'pop':''}">${p.pop?'<span class="badge">⭐ POPULAR</span>':''}
  <h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString('en-IN')}<small>${p.per}</small></div>
  <ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
@@ -283,24 +367,24 @@ function startPay(pid){const p=PLANS.find(x=>x.id===pid),paise=p.price*100+Math.
  order={id:'WM-'+Date.now().toString(36).toUpperCase(),plan:p,paise,amount:(paise/100).toFixed(2)};
  const upi=`upi://pay?pa=${UPI}&pn=Tech%20Career%20Studio&am=${order.amount}&cu=INR&tn=${order.id}`;
  $('payBody').innerHTML=`<h3>${p.name} Plan — ₹${order.amount}</h3>
- <p class="muted">Order <span>${order.id}</span> · Exact amount <b>₹${order.amount}</b> pay pannunga (unique paise verification-ku).</p>
+ <p class="muted">Order <span>${order.id}</span> · Pay the exact amount <b>₹${order.amount}</b> (unique paise, for verification).</p>
  <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upi)}">
- <a class="btn" style="display:block;text-align:center" href="${upi}">📱 UPI App-la Pay Pannu — ₹${order.amount}</a>
+ <a class="btn" style="display:block;text-align:center" href="${upi}">📱 Pay in your UPI app — ₹${order.amount}</a>
  <p class="muted" style="text-align:center;margin:8px 0">UPI ID: <b>${UPI}</b></p>
- <div class="field"><label>Unga email (access code varum)</label><input id="payEmail" type="email" placeholder="you@example.com" value="${esc((store.get('user',{})||{}).email||'')}"></div>
+ <div class="field"><label>Your email (access code will be sent here)</label><input id="payEmail" type="email" placeholder="you@example.com" value="${esc((store.get('user',{})||{}).email||'')}"></div>
  <div class="field"><label>Payment UTR (12-digit)</label><input id="payUtr" maxlength="12" placeholder="123456789012"></div>
  <p class="err" id="payErr"></p>
  <button class="btn" style="width:100%" onclick="submitPay()">✓ Paid — Verify</button>
- <p class="muted" style="margin-top:10px">Screenshot vechu unlock aagadhu. Exact amount + exact UTR rendu-me FamApp alert-oda match aanadhum dhaan access code email varum.</p>`;
+ <p class="muted" style="margin-top:10px">A screenshot cannot unlock access. Your access code is emailed only when the exact amount + exact UTR both match the FamApp alert.</p>`;
  $('payModal').classList.add('open')}
 function submitPay(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('payErr').textContent='Correct email podunga.';return}
- if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR 12 digits irukanum.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('payErr').textContent='Please enter a correct email address.';return}
+ if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR must be exactly 12 digits.';return}
  const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.plan.name+' plan','AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
  $('payBody').innerHTML=`<div style="text-align:center"><div class="spin"></div><h3>Wait few minutes…</h3>
- <p class="muted">We are verifying your payment. Exact amount + UTR match aanadhum access code <b>${esc(email)}</b>-ku varum. Page close pannalum verification nadakum.</p>
- <a class="btn" style="display:inline-block;margin-top:14px" href="mailto:rishijayapriya@gmail.com?subject=${encodeURIComponent('PAYVERIFY '+order.id)}&body=${encodeURIComponent(body)}">📧 Verification record anupu</a>
- <p class="muted" style="margin-top:10px">Indha mail dhaan automatic verification-ku thevai — kandippa anupunga.</p></div>`}
+ <p class="muted">We are verifying your payment. When the exact amount + UTR match, your access code is sent to <b>${esc(email)}</b>. Verification continues even if you close this page.</p>
+ <a class="btn" style="display:inline-block;margin-top:14px" href="mailto:rishijayapriya@gmail.com?subject=${encodeURIComponent('PAYVERIFY '+order.id)}&body=${encodeURIComponent(body)}">📧 Send verification record</a>
+ <p class="muted" style="margin-top:10px">This email is required for automatic verification — please make sure to send it.</p></div>`}
 
 seed();paintAuth();
 const wd=store.get('wdate','');if(wd){$('wDate').value=wd;$('iDate').value=wd}
@@ -367,4 +451,79 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+<!--tcs-wave2d--><style id="tcs-wave2d-css">
+.w2card{max-width:860px;margin:18px auto;padding:20px;border-radius:16px;background:#fff;color:#14202e;border:1px solid rgba(128,128,128,.4);box-shadow:0 10px 34px rgba(0,0,0,.14);font-family:inherit}
+.w2card h2{margin:0 0 6px;font-size:1.3rem;color:#14202e}.w2card p{opacity:.85;line-height:1.55;margin:6px 0}
+.w2card label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 5px;color:#14202e}
+.w2card input,.w2card select{width:100%;padding:12px;border:1px solid #b9c4cf;border-radius:10px;font-size:1rem;background:#fff;color:#14202e}
+.w2row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.w2row button{padding:11px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:800;background:#0f766e;color:#fff}
+.w2row button.alt{background:transparent;color:#14202e;border:1px solid #9fb0bf}.w2err{color:#b91c1c;font-weight:700;min-height:20px}
+.w2steps{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e}
+#w2print{display:none}
+@media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
+</style>
+<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
+<div class="w2steps" id="w2stepLabel">Step 1 of 3 · No login needed</div>
+<h2>💍 Welcome to WedPlan</h2><p>Set up in under a minute. Every step is skippable, and your data stays on this device.</p>
+<div id="w2s1"><label>Event name (e.g. Priya & Arun Wedding)</label><input id="w2name" placeholder="e.g. Priya & Arun Wedding"></div>
+<div id="w2s2" style="display:none"><label>Wedding date (optional)</label><input id="w2date" type="date"><label>First vendor name</label><input id="w2item" placeholder="e.g. Sri Balaji Catering"><label>Vendor price / advance paid ₹</label><input id="w2price" type="number" min="0" placeholder="10000"><label>Vendor phone (optional)</label><input id="w2phone" inputmode="tel" placeholder="9876543210" maxlength="10"><p>Adding your first vendor replaces the sample vendors.</p></div>
+<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
+<p class="w2err" id="w2err"></p>
+<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
+<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
+<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
+<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
+<div id="w2print"></div>
+<script id="tcs-wave2d-js">
+var w2step=1;
+function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
+document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · No login needed';
+document.getElementById('w2back').style.display=w2step>1?'':'none';
+document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
+document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
+document.getElementById('w2err').textContent='';}
+function w2Finish(skipped){try{localStorage.setItem('wedplan_setup_done','1')}catch(e){}
+var c=document.getElementById('w2setup');if(c)c.style.display='none';
+if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
+function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Tech Career Studio. Product of Tech Career Studio.';window.print();}
+
+function w2Go(dir,skip){var err=document.getElementById('w2err');
+ if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
+ if(w2step===3){w2Finish(false);return}
+ if(w2step===1){var name=document.getElementById('w2name').value.trim();
+  if(!skip&&!name){err.textContent='Please enter the event name, or skip this step.';return}
+  if(name)store.set('profile',{eventName:name});}
+ if(w2step===2){var vn=document.getElementById('w2item').value.trim(),adv=parseFloat(document.getElementById('w2price').value)||0,ph=document.getElementById('w2phone').value.trim();
+  if(!skip&&!vn){err.textContent='Please enter the vendor name, or skip this step.';return}
+  if(ph&&!/^[6-9]\d{9}$/.test(ph)){err.textContent='Please enter a correct 10-digit vendor mobile, or leave it blank.';return}
+  var date=document.getElementById('w2date').value;
+  if(date){store.set('wdate',date);var wd=document.getElementById('wDate');if(wd)wd.value=date;
+   var idd=document.getElementById('iDate');if(idd)idd.value=date;renderInvite();tick();}
+  if(vn){var v=store.get('vendors',[]).filter(function(x){return !/\(sample\)|\(demo\)/.test(x.name)});
+   v.unshift({name:vn,cat:'Other',phone:ph,adv:adv,status:'todo',done:false});store.set('vendors',v);renderVendors();}
+  var prof=store.get('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.eventName?prof.eventName+' is':'Your wedding plan is')+' ready'+(vn?' — '+vn+' added as your first vendor.':' — add your first vendor whenever you are ready.');}
+ w2step=Math.min(3,w2step+1);w2Show();}
+function w2InviteText(){var bride=document.getElementById('iBride').value.trim()||'Priya',groom=document.getElementById('iGroom').value.trim()||'Arun';
+ var d=document.getElementById('iDate').value?new Date(document.getElementById('iDate').value+'T06:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ return 'With the blessings of our families, we joyfully invite you to the wedding of '+bride+' & '+groom+(d?'\n📅 '+d:'')+(document.getElementById('iTime').value.trim()?' · '+document.getElementById('iTime').value.trim():'')+'\n📍 '+(document.getElementById('iVenue').value.trim()||'Sri Mahal, Salem')+'\n'+(document.getElementById('iFam').value.trim()||'With blessings of both families');}
+function w2ShareInvite(){if(window.tcsShare)tcsShare('Wedding invitation',w2InviteText());}
+function w2ReportText(){var b=store.get('budget',[]),v=store.get('vendors',[]),g=store.get('guests',[]),prof=store.get('profile',{});
+ var lines=[(prof.eventName||'Wedding plan')];
+ lines.push('\nBUDGET');b.forEach(function(x){lines.push(x.name+': spent '+inr(x.spent)+' / '+inr(x.amt))});
+ lines.push('Total budget: '+inr(b.reduce(function(a,x){return a+x.amt},0))+', spent: '+inr(b.reduce(function(a,x){return a+x.spent},0)));
+ lines.push('\nVENDORS');v.forEach(function(x){lines.push(x.name+' ('+x.cat+') — advance '+inr(x.adv)+', '+(ST[x.status]||x.status))});
+ lines.push('\nGUESTS: '+g.reduce(function(a,x){return a+x.count},0)+' people');
+ g.forEach(function(x){lines.push(x.name+' — '+x.count+' people ('+x.side+')')});
+ return lines.join('\n');}
+function w2PrintReport(){w2Print('WedPlan — Budget, Vendor & Guest Report',w2ReportText());}
+function w2ShareReport(){if(window.tcsShare)tcsShare('WedPlan report',w2ReportText());}
+
+document.addEventListener('DOMContentLoaded',function(){
+var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
+if(hero&&card)hero.after(card);
+var done=false;try{done=!!localStorage.getItem('wedplan_setup_done')}catch(e){}
+if(card&&!done){card.style.display='block';w2Show();}
+if(window.w2Init)w2Init();
+});
+</script><!--/tcs-wave2d-->
 </body></html>

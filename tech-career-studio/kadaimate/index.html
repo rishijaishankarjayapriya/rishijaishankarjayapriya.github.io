@@ -929,9 +929,11 @@ function billHTML(o){
     <button class="btn" data-confirm="Udhaar"><span>📒 Udhaar-la podu<span class="pay-amt">${inr(o.total)}</span></span></button>
   </div>
   <div class="actions">
-    <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(billText(o,c)+"\nUPI (demo): "+upiLink(o))}">💬 WhatsApp bill anupu</a>
+    <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(billText(o,c)+"\nUPI (demo): "+upiLink(o))}">💬 WhatsApp-la bill anupu (Share on WhatsApp)</a>
+    <button class="btn small ghost" id="shareBill">📤 Share bill / Bill share pannu</button>
+    <button class="btn small ghost" id="printBill">🖨️ Print bill / Print pannu</button>
     <button class="btn small ghost" id="copyBill">📋 Copy bill</button>
-    <button class="btn small ghost" id="cancelBill">✕ Cancel</button>
+    <button class="btn small ghost" id="cancelBill">✕ Cancel bill</button>
   </div>`;
 }
 function submitOrder(text){
@@ -1006,7 +1008,7 @@ function renderStock(){
     <button class="btn small" id="copyReorder">📋 Copy reorder list</button></div></div>`:'<div class="alert" style="border-color:var(--line);background:var(--card);color:var(--ink)">✅ Stock ellam nalla irukku.</div>'}
   <div class="card">
     <input class="search" id="stockSearch" value="${esc(stockQuery)}" placeholder="🔍 Product search… (rice, paal, soap)">
-    <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="hideM">Price</th><th>Stock</th><th></th><th>Adjust</th></tr></thead>
+    <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="hideM">Price</th><th>Stock</th><th></th><th>Adjust / Delete</th></tr></thead>
     <tbody id="stockBody">${stockRows(stockQuery)}</tbody></table></div>
     <form class="inline" id="productForm">
       <label>Product name<input name="name" required placeholder="Groundnut Oil"></label>
@@ -1030,18 +1032,20 @@ function stockRows(q){
     <td class="hideM">${inr(p.price)}/${esc(p.unit)}</td>
     <td><b>${fmtQty(p.stock,p.unit)}</b> ${p.stock<=p.low?'<span class="tag amber">LOW</span>':""}<div class="stockbar"><i class="${cls}" style="width:${pct}%"></i></div></td>
     <td class="hideM" style="color:var(--muted)">alert ≤ ${fmtQty(p.low,p.unit)}</td>
-    <td><button class="qtybtn" data-stock="${p.id}|-1">−</button> <button class="qtybtn" data-stock="${p.id}|1">+</button></td></tr>`}).join("")
-    ||'<tr><td colspan="5" class="note">Product kidaikala.</td></tr>';
+    <td><button class="qtybtn" data-stock="${p.id}|-1">−</button> <button class="qtybtn" data-stock="${p.id}|1">+</button> <button class="qtybtn" data-del-product="${p.id}" aria-label="Delete product ${esc(p.name)}" title="Delete product">🗑</button></td></tr>`}).join("")
+    ||'<tr><td colspan="5" class="note">🔍 Product kidaikala (no product matches). Vera peru try pannunga, illa keezha pudhu product add pannunga.</td></tr>';
 }
 function renderCustomers(){
   $("#view-customers").innerHTML=`
   <h2 class="sec" style="margin-top:0">👥 Customers <small>— yaar regular, yaar udhaar, yaarkku offer anupalam</small></h2>
   <div class="grid cols2">
   <div class="card"><h3>Customer list</h3>
+  <input class="search" type="search" placeholder="🔍 Customer search… (name, area)" aria-label="Search customers" oninput="var n=window.tcsFilter?tcsFilter(this,'.cust-row'):1;var e=document.getElementById('custEmpty');if(e)e.style.display=n?'none':'block'">
+  <p class="note" id="custEmpty" style="display:none">🔍 Customer kidaikala (no customer matches). Vera peru try pannunga.</p>
   ${S.customers.map(c=>{const os=S.orders.filter(o=>o.customerId===c.id);
     const spent=os.reduce((s,o)=>s+o.total,0),bal=udhaarBalance(c.id);
     const offer=`Vanakkam ${c.name} 🎉 ${S.shop.name}-la indha vaaram unga regular items-ku special price! WhatsApp-la order pannunga, veetukke delivery. — KadaiMate AI`;
-    return `<div class="row"><div class="avatar">${esc(c.name[0])}</div>
+    return `<div class="row cust-row"><div class="avatar">${esc(c.name[0])}</div>
     <div class="grow"><b>${esc(c.name)}</b><small>${esc(c.area)} · ${esc(c.phone)} · ${os.length} orders · spent ${inr(spent)}${bal?` · udhaar <b style="color:var(--amber)">${inr(bal)}</b>`:""}</small></div>
     <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(offer)}">🎁 Offer</a></div>`}).join("")}
   </div>
@@ -1116,7 +1120,11 @@ document.addEventListener("click",e=>{
     p.stock=Math.max(0,Math.round((p.stock+Number(delta)*step)*1000)/1000);save();renderAll();return}
   if(e.target.id==="waSend")return submitOrder($("#waInput").value);
   if(e.target.id==="copyBill"&&currentBill){navigator.clipboard?.writeText(billText(currentBill,cust(currentBill.customerId)));toast("📋 Bill copied");return}
-  if(e.target.id==="cancelBill"){currentBill=null;renderOrders();toast("Bill cancelled");return}
+  if(e.target.id==="shareBill"&&currentBill){const txt=billText(currentBill,cust(currentBill.customerId));if(window.tcsShare)tcsShare("Bill — "+S.shop.name,txt);else{navigator.clipboard?.writeText(txt);toast("📋 Bill copied")}return}
+  if(e.target.id==="printBill"&&currentBill){const w=open("","_blank");if(!w){toast("Popup allow pannunga — print panna (allow popups to print)");return}w.document.write("<title>Bill</title><pre style='font-family:monospace;font-size:16px;white-space:pre-wrap'>"+esc(billText(currentBill,cust(currentBill.customerId)))+"</pre><script>print()<\/script>");w.document.close();return}
+  if(e.target.id==="cancelBill"&&currentBill){const gone=currentBill;const doCancel=()=>{currentBill=null;renderOrders();if(window.tcsUndo)tcsUndo("Bill cancelled",()=>{currentBill=gone;renderOrders()});else toast("Bill cancelled")};if(window.tcsConfirmDelete)tcsConfirmDelete("this bill / indha bill",doCancel);else if(confirm("Cancel this bill?"))doCancel();return}
+  const dp=e.target.closest("[data-del-product]");
+  if(dp){const idx=S.products.findIndex(p=>p.id===dp.dataset.delProduct);if(idx>=0){const item=S.products[idx];const doDel=()=>{S.products.splice(idx,1);save();renderAll();if(window.tcsUndo)tcsUndo("Deleted product / product delete aayiduchu: "+item.name,()=>{S.products.splice(Math.min(idx,S.products.length),0,item);save();renderAll()})};if(window.tcsConfirmDelete)tcsConfirmDelete("product \""+item.name+"\"",doDel);else if(confirm("Delete product "+item.name+"?"))doDel()}return}
   if(e.target.id==="micBtn")return voiceOrder();
   if(e.target.id==="resetDemo"){if(confirm("Demo data reset pannava? Unga demo orders/entries ellam poirum. (Login + Live access safe-aa irukkum)")){const keepAccess=S.access,keepOnboarded=S.mega&&S.mega.onboarded;S=seed();if(keepAccess)S.access=keepAccess;if(keepOnboarded){S.mega=S.mega||{};S.mega.onboarded=true}currentBill=null;save();renderAll();toast("↺ Demo reset aayiduchu")}return}
 });
@@ -1867,12 +1875,13 @@ function openOnboarding(){
 function drawWizard(){
   document.querySelector(".modal-bg")?.remove();
   const steps=[
-   {t:"🏪 Unga kadai peru enna?",f:`<label>Shop name<input id="wizName" value="${esc(S.shop.name)}"></label>
-     <label>Area<input id="wizArea" value="${esc(S.shop.area)}"></label>`},
-   {t:"📱 WhatsApp number & UPI",f:`<label>WhatsApp phone<input id="wizPhone" value="${esc(S.shop.phone)}"></label>
-     <label>UPI ID<input id="wizUpi" value="${esc(S.shop.upi)}"></label>
-     <p class="note">Demo-la payment collect aagadhu. Pilot-la unga real UPI connect pannuvom.</p>`},
-   {t:"🚀 Ellame ready!",f:`<p class="note" style="font-size:1rem">✅ WhatsApp orders (Tanglish voice/text)<br>✅ POS billing + loyalty<br>✅ Udhaar ledger + reminders<br>✅ AI forecast, reorder, offers<br>✅ Delivery, suppliers, campaigns<br><br>First order try pannunga: “rendu kg arisi, oru litre paal”</p>`}];
+   {t:"🏪 Unga kadai peru enna? (Your shop name)",f:`<label>Shop name / Kadai peru<input id="wizName" value="${esc(S.shop.name)}"></label>
+     <label>Area<input id="wizArea" value="${esc(S.shop.area)}"></label>
+     <p class="note">Login thevai illa (no login needed) — data indha phone-laye save aagum.</p>`},
+   {t:"➕ First product add pannunga (Add your first product)",f:`<label>Product name / Porul peru<input id="wizProdName" placeholder="Groundnut Oil 1L"></label>
+     <label>Price ₹ / Vilai<input id="wizProdPrice" type="number" min="0" step="any" placeholder="180"></label>
+     <p class="note">Name + price podhum. Ippo venaam-na Skip / Next pannalam — Stock tab-la eppo venum-naalum add pannalam.</p>`},
+   {t:"🚀 Ellame ready! (All set!)",f:`<p class="note" style="font-size:1rem">✅ WhatsApp orders (Tanglish voice/text)<br>✅ POS billing + loyalty<br>✅ Udhaar ledger + reminders<br>✅ AI forecast, reorder, offers<br>✅ Delivery, suppliers, campaigns<br><br>First order try pannunga: “rendu kg arisi, oru litre paal”<br><small>Sample data clear panna Home-la “Clear sample, start my own shop” irukku.</small></p>`}];
   const s=steps[wizStep];
   const bg=document.createElement("div");bg.className="modal-bg";bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");
   bg.innerHTML=`<div class="modal"><span class="badge-ai">KADAIMATE ONBOARDING ${wizStep+1}/3</span>
@@ -1880,7 +1889,7 @@ function drawWizard(){
    <div class="wiz-dots">${steps.map((_,i)=>`<i class="${i<=wizStep?"on":""}"></i>`).join("")}</div>
    <div style="display:grid;gap:12px">${s.f}</div>
    <div class="actions" style="justify-content:space-between">
-    <button class="btn ghost" id="wizSkip">Skip demo</button>
+    <button class="btn ghost" id="wizSkip">Skip / Ippo venaam</button>
     <span>${wizStep>0?`<button class="btn" id="wizBack">← Back</button>`:""}
     <button class="btn gold" id="wizNext">${wizStep===2?"🎉 Start using KadaiMate":"Next →"}</button></span></div></div>`;
   document.body.appendChild(bg);
@@ -1888,7 +1897,7 @@ function drawWizard(){
   const back=bg.querySelector("#wizBack");if(back)back.onclick=()=>{wizStep--;drawWizard()};
   bg.querySelector("#wizNext").onclick=()=>{
     if(wizStep===0){S.shop.name=$("#wizName").value.trim()||S.shop.name;S.shop.area=$("#wizArea").value.trim()||S.shop.area}
-    if(wizStep===1){S.shop.phone=$("#wizPhone").value.trim()||S.shop.phone;S.shop.upi=$("#wizUpi").value.trim()||S.shop.upi}
+    if(wizStep===1){const pn=$("#wizProdName").value.trim(),pp=parseFloat($("#wizProdPrice").value);if(pn&&pp>=0&&Number.isFinite(pp)){S.products.push({id:"p"+(++S.seq),name:pn,ta:pn,emoji:"🛍️",photo:"",price:pp,cost:pp,stock:0,unit:"pc",low:5,aliases:[pn.toLowerCase()],own:true});toast("✅ "+pn+" add aayiduchu (product added)")}else if(pn||$("#wizProdPrice").value){toast("⚠️ Product name + price rendu-me podunga, illa rendu-me empty vidunga");return}}
     if(wizStep===2){M().onboarded=true;save();bg.remove();renderAll();showView("orders");toast("🎉 KadaiMate ready — first WhatsApp order try pannunga!");return}
     wizStep++;save();drawWizard();
   };
@@ -2244,8 +2253,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 const _renderAll=renderAll;
 renderAll=function(){_renderAll();renderMega()};
 migrateMega();applyTheme();renderMega();
-if(!M().onboarded&&window.kadaimateUser)setTimeout(openOnboarding,900);
-  document.addEventListener("kadaimate-login",()=>{if(!M().onboarded)setTimeout(openOnboarding,700)});
+if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login, skippable */
 })();
 </script>
 
@@ -2454,5 +2462,77 @@ b.style.cssText="padding:8px 14px;border-radius:99px;border:2px solid currentCol
 b.onclick=function(){var open=root.style.display==="none";root.style.display=open?"":"none";if(open)root.scrollIntoView({behavior:"smooth",block:"start"})};
 host.appendChild(b);})();
 </script>
+<!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="kadaimate",NAME="KadaiMate AI",PREFIXES="kadaimate-v1,kadaimate-shop".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
 </body>
 </html>

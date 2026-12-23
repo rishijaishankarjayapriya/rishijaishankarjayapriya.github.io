@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- HOME -->
   <section class="view on" id="v-home">
-    <div class="sec-head"><div><h2>Today at your restaurant</h2><p>Numbers ellame indha device-la save aana real orders &amp; bills-la irundhu. Fake sales illa.</p></div></div>
+    <div class="sec-head"><div><h2>Today at your restaurant</h2><p>All numbers come from real orders &amp; bills saved on this device. No fake sales.</p></div></div>
     <div class="grid g4">
       <div class="card stat"><b id="stSales">₹0</b><span>Sales today</span></div>
       <div class="card stat"><b id="stBills">0</b><span>Bills today</span></div>
@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
     </div>
     <div class="grid g2 mt">
       <div class="card">
-        <h3>Kitchen ippo</h3>
+        <h3>Kitchen now</h3>
         <div id="homeKitchen"></div>
         <button class="btn sm mt" onclick="go('kitchen')">Kitchen queue →</button>
       </div>
@@ -181,31 +181,32 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- TABLES -->
   <section class="view" id="v-tables">
-    <div class="sec-head"><div><h2>Table management</h2><p>Table-a click panna order edukalam. Colour-la status theriyum.</p></div>
+    <div class="sec-head"><div><h2>Table management</h2><p>Tap a table to take its order. Colour shows the status.</p></div>
       <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Free</span><span><i class="dot" style="background:var(--saffron-d)"></i>Occupied</span><span><i class="dot" style="background:var(--maroon2)"></i>Bill ready</span></div>
     </div>
     <div class="tables" id="tableGrid"></div>
     <div class="card mt">
-      <h3>Tables count maathunga</h3>
+      <h3>Change number of tables</h3>
       <div class="row"><input id="tableCount" type="number" min="1" max="60" style="max-width:140px"><button class="btn maroon sm" onclick="setTableCount()">Update tables</button>
-      <span style="color:var(--mut)">Busy tables data pogadhu — count kammi panna free tables dhaan koraiyum.</span></div>
+      <span style="color:var(--mut)">Busy table data is not lost — reducing the count only removes free tables.</span></div>
     </div>
   </section>
 
   <!-- MENU / ORDER -->
   <section class="view" id="v-menu">
-    <div class="sec-head"><div><h2>Menu &amp; order</h2><p id="orderFor">Table select pannunga, dish add pannunga.</p></div>
-      <button class="btn maroon sm" onclick="go('tables')">🪑 Table maathunga</button></div>
+    <div class="sec-head"><div><h2>Menu &amp; order</h2><p id="orderFor">Select a table and add dishes.</p></div>
+      <button class="btn maroon sm" onclick="go('tables')">🪑 Change table</button></div>
     <div class="cats" id="catRow"></div>
+    <input class="tcs-search" type="search" id="menuSearch" placeholder="🔍 Search menu dishes…" oninput="renderMenu()" aria-label="Search menu">
     <div class="grid g2">
       <div class="grid" id="dishGrid" style="align-content:start"></div>
       <div class="card" style="align-self:start;position:sticky;top:96px">
         <h3 id="cartTitle">Current order</h3>
         <div id="cartList"></div>
         <div class="note mt" id="cartTotal">Total: ₹0</div>
-        <label>Order note (kitchen-ku)</label><input id="orderNote" placeholder="e.g. Less spicy, onion vendaam">
+        <label>Order note (for kitchen)</label><input id="orderNote" placeholder="e.g. Less spicy, no onion">
         <div class="row mt">
-          <button class="btn" onclick="sendToKitchen()">Kitchen-ku anupunga 🔥</button>
+          <button class="btn" onclick="sendToKitchen()">Send to kitchen 🔥</button>
           <button class="btn ghost" onclick="go('billing')">Make bill</button>
         </div>
       </div>
@@ -225,13 +226,13 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- KITCHEN -->
   <section class="view" id="v-kitchen">
-    <div class="sec-head"><div><h2>Kitchen queue</h2><p>New → Preparing → Ready → Served. Chef-ku clear order list.</p></div></div>
+    <div class="sec-head"><div><h2>Kitchen queue</h2><p>New → Preparing → Ready → Served. A clear order list for the chef.</p></div></div>
     <div class="grid g3" id="kitchenGrid"></div>
   </section>
 
   <!-- BILLING -->
   <section class="view" id="v-billing">
-    <div class="sec-head"><div><h2>Billing &amp; day sales</h2><p>GST automatic calculate aagum. Bill print panni table close pannunga.</p></div></div>
+    <div class="sec-head"><div><h2>Billing &amp; day sales</h2><p>GST is calculated automatically. Print the bill and close the table.</p></div></div>
     <div class="grid g2">
       <div class="card">
         <h3>Table bill</h3>
@@ -243,8 +244,8 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
         <label>Payment</label><select id="billPay"><option>UPI</option><option>Cash</option><option>Card</option></select>
         <div class="note mt" id="billTotal">Total: ₹0</div>
         <div class="row mt">
-          <button class="btn" onclick="closeBill(true)">Bill print + table close 🧾</button>
-          <button class="btn ghost" onclick="markBillReady()">Bill ready mark</button>
+          <button class="btn" onclick="closeBill(true)">Print bill + close table 🧾</button>
+          <button class="btn ghost" onclick="markBillReady()">Mark bill ready</button>
         </div>
       </div>
       <div>
@@ -252,11 +253,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
           <div class="card stat"><b id="daySales">₹0</b><span>Sales today</span></div>
           <div class="card stat"><b id="dayAvg">₹0</b><span>Avg bill</span></div>
         </div>
-        <div class="card"><h3>Recent bills</h3><div id="billList"></div></div>
+        <div class="card"><h3>Recent bills</h3><input class="tcs-search" type="search" placeholder="🔍 Search bills…" oninput="tcsSearch(this,'#billList>.tcs-bill-row','billNoResult')" aria-label="Search bills"><div id="billList"></div><div class="tcs-noresult" id="billNoResult">No bill matches your search.</div><button class="btn ghost sm mt" onclick="tcsDayReport()">🖨️ Print day sales report</button></div>
         <div class="card mt">
           <h3>QR menu</h3>
-          <p>Table-la QR ottunga — customer scan panni menu paapanga. Indha QR indha page-oda link dhaan (live aana apram unga menu link aagum).</p>
-          <div class="qrbox"><img id="menuQr" alt="QR menu code"><div style="font-weight:700;margin-top:.4rem">Scan panni menu paarunga 🍛</div></div>
+          <p>Put the QR on tables — customers scan to see the menu. This QR links to this page (your menu link once live).</p>
+          <div class="qrbox"><img id="menuQr" alt="QR menu code"><div style="font-weight:700;margin-top:.4rem">Scan to see the menu 🍛</div></div>
         </div>
       </div>
     </div>
@@ -264,9 +265,9 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 
   <!-- PLANS -->
   <section class="view" id="v-plans">
-    <div class="sec-head"><div><h2>DineBill plans</h2><p>Past apps maariye simple pricing — ₹10 trial-la start panni, unga restaurant size-ku plan choose pannunga.</p></div></div>
+    <div class="sec-head"><div><h2>DineBill plans</h2><p>Simple pricing — start with the ₹10 trial and choose a plan for your restaurant size.</p></div></div>
     <div class="grid g4" id="planGrid" style="padding-top:1rem"></div>
-    <div class="note mt">Payment FamPay UPI-la. Exact amount + exact UTR rendu-me match aana dhaan access unlock aagum — screenshot-la unlock aagadhu. Access code email-la varum.</div>
+    <div class="note mt">Payment is by FamPay UPI. Access unlocks only when the exact amount + exact UTR both match — a screenshot cannot unlock it. The access code comes by email.</div>
   </section>
 
   <!-- ACCOUNT -->
@@ -292,7 +293,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
       </div>
       <div class="card">
         <h3>Privacy note</h3>
-        <p>Tables, orders, bills, account — ellame indha browser-oda local storage-la mattum irukum. Nothing is sent to a server. Password plain text-a save aagadhu (hash mattum). Payment panna, order details verification-ku email aagum.</p>
+        <p>Tables, orders, bills and account — everything stays only in this browser's local storage. Nothing is sent to a server. Passwords are never saved as plain text (hash only). When you pay, order details are emailed for verification.</p>
         <p class="mt"><a href="../" style="color:var(--maroon2);font-weight:800">← Tech Career Studio home</a></p>
       </div>
     </div>
@@ -313,11 +314,83 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Kitchen order and bill alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your restaurant easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan menu and table QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Take orders by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bills safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="dinebill",NAME="DineBill",PREFIXES="dinebill_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Kitchen order and bill alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Customers find your restaurant easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan menu and table QR codes.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Take orders by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bills safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
     <b>DineBill</b> — tables, orders, kitchen &amp; GST billing, Tanglish-la easy.<br>
     © 2026 Tech Career Studio. Product of Tech Career Studio.<br>
-    Sample labels: dishes marked SAMPLE are examples; your data stays on this device. Payment unlock exact amount + exact UTR match-la mattum.
+    Sample labels: dishes marked SAMPLE are examples; your data stays on this device. Payment unlocks only on an exact amount + exact UTR match.
   </footer>
 </main>
 
@@ -333,9 +406,9 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.4rem;color
       <img id="coQr" alt="FamPay UPI QR code">
       <div style="font-weight:800;margin-top:.5rem" id="coAmount"></div>
       <div style="color:var(--mut);font-size:.9rem">UPI ID: 9047070597@fam</div>
-      <a class="btn sm mt" id="coUpi" href="#">UPI app-la pay pannunga</a>
+      <a class="btn sm mt" id="coUpi" href="#">Pay in UPI app</a>
     </div>
-    <label>Unga email (access code inga varum)</label><input id="coEmail" type="email" placeholder="you@example.com">
+    <label>Your email (access code will come here)</label><input id="coEmail" type="email" placeholder="you@example.com">
     <label>UTR / Transaction ID (12 digits)</label><input id="coUtr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR">
     <button class="btn mt" style="width:100%" onclick="submitPayment()">Paid ✓ — Verify</button>
     <div class="note mt" id="coStatus" style="display:none"></div>
@@ -376,10 +449,10 @@ const DEFAULT_MENU=[
  {name:"Fresh Lime Soda",cat:"Desserts & Drinks",price:80,veg:"veg",desc:"Sweet / salt / mixed"}
 ];
 const PLANS=[
- {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Full app try pannunga","Tables + orders + billing","Up to 6 tables"]},
+ {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Tables + orders + billing","Up to 6 tables"]},
  {id:"pilot",name:"Pilot",base:499,per:"/month",feats:["Up to 12 tables","Menu + order taking","GST billing + print","Day sales summary"]},
- {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Ellame Pilot-la","Unlimited tables","Kitchen queue","QR menu","Staff roles ready"]},
- {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Ellame Popular-la","Multi-outlet ready","Inventory add-on ready","Priority support","Custom menu design"]}
+ {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Unlimited tables","Kitchen queue","QR menu","Staff roles ready"]},
+ {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Multi-outlet ready","Inventory add-on ready","Priority support","Custom menu design"]}
 ];
 DEFAULT_MENU.forEach(x=>x.sample=1);
 let menu=store.get("menu",null)||DEFAULT_MENU.slice();
@@ -426,7 +499,7 @@ function selectTable(n,gotoMenu){selTable=n;renderTables();renderMenu();renderCa
 function setTableCount(){
   const v=Math.max(1,Math.min(60,Number($("tableCount").value)||12));
   tableCount=v;if(selTable>v)selTable=1;saveAll();renderTables();renderCart();
-  toast("Tables update aagiduchu: "+v+" 🪑");
+  toast("Tables updated: "+v+" 🪑");
 }
 
 /* ---------- menu / cart ---------- */
@@ -436,11 +509,11 @@ function renderCats(){
 function setCat(c){selCat=c;renderCats();renderMenu()}
 function renderMenu(){
   $("orderFor").innerHTML="Order for <b>Table "+selTable+"</b> · tap a dish to add it to the order."+(menu.some(d=>d.sample)?" Sample dishes are marked <span class='sample-tag'>Sample</span>":"");
-  const list=menu.filter(d=>selCat==="All"||d.cat===selCat);
+  const q=(($("menuSearch")||{}).value||"").toLowerCase();const list=menu.filter(d=>(selCat==="All"||d.cat===selCat)&&(!q||(d.name+" "+d.cat).toLowerCase().includes(q)));
   $("dishGrid").innerHTML=list.length?list.map(d=>{
     const idx=menu.indexOf(d);
-    return '<div class="card">'+(d.photo?'<img src="'+d.photo+'" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px;margin-bottom:.6rem">':'')+'<div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+(d.sample?' <span class="sample-tag">Sample</span>':'')+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button></div>";
-  }).join(""):'<div class="empty">No dishes here yet.<br>Add your first dish below — name, price, photo optional.</div>';
+    return '<div class="card">'+(d.photo?'<img src="'+d.photo+'" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px;margin-bottom:.6rem">':'')+'<div class="dish"><div><h3><span class="veg'+(d.veg==="non"?" non":"")+'"></span>'+esc(d.name)+(d.sample?' <span class="sample-tag">Sample</span>':'')+'</h3><p>'+esc(d.desc||"")+' · '+esc(d.cat)+'</p></div><div class="price">'+inr(d.price)+'</div></div><button class="btn sm mt" onclick="addToCart('+idx+')">+ Add to Table '+selTable+"</button>"+(d.sample?"":' <button class="btn ghost sm mt" onclick="tcsDelDish('+idx+')">Delete</button>')+"</div>";
+  }).join(""):(menu.length?'<div class="empty"><span class="big">🔍</span>No dish matches your search / category.</div>':'<div class="empty">No dishes here yet.<br>Add your first dish below — name, price, photo optional.</div>');
 }
 function addToCart(idx){
   const d=menu[idx],t=tbl(selTable);
@@ -448,7 +521,7 @@ function addToCart(idx){
   if(ex)ex.qty++;else t.items.push({name:d.name,price:d.price,qty:1});
   if(t.status==="free")t.status="busy";
   saveAll();renderTables();renderCart();
-  toast(d.name+" add aagiduchu · Table "+selTable);
+  toast(d.name+" added · Table "+selTable);
 }
 function changeQty(i,delta){
   const t=tbl(selTable);if(!t.items[i])return;
@@ -460,25 +533,25 @@ function changeQty(i,delta){
 function renderCart(){
   const t=tbl(selTable);
   $("cartTitle").textContent="Table "+selTable+" order";
-  $("cartList").innerHTML=t.items.length?t.items.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.55rem 0"><span>'+esc(it.name)+"<br><small style='color:var(--mut)'>"+inr(it.price)+" each</small></span><span class='qty'><button onclick='changeQty("+i+",-1)'>−</button><b>"+it.qty+"</b><button onclick='changeQty("+i+",1)'>+</button></span><b>"+inr(it.price*it.qty)+"</b></div>").join(""):'<div class="empty"><span class="big">🍽️</span>Order empty.<br>Dish add pannunga!</div>';
-  $("cartTotal").innerHTML="<b style='font-size:1.1rem'>Table "+selTable+" total: "+inr(tableTotal(selTable))+"</b> (GST bill-la serum)";
+  $("cartList").innerHTML=t.items.length?t.items.map((it,i)=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.55rem 0"><span>'+esc(it.name)+"<br><small style='color:var(--mut)'>"+inr(it.price)+" each</small></span><span class='qty'><button onclick='changeQty("+i+",-1)'>−</button><b>"+it.qty+"</b><button onclick='changeQty("+i+",1)'>+</button></span><b>"+inr(it.price*it.qty)+"</b></div>").join(""):'<div class="empty"><span class="big">🍽️</span>Order empty.<br>Add a dish!</div>';
+  $("cartTotal").innerHTML="<b style='font-size:1.1rem'>Table "+selTable+" total: "+inr(tableTotal(selTable))+"</b> (GST is added in the bill)";
 }
 function sendToKitchen(){
   const t=tbl(selTable);
-  if(!t.items.length)return toast("Order empty da — dish add pannunga");
+  if(!t.items.length)return toast("Order is empty — add a dish");
   kitchen.unshift({id:"K"+Date.now().toString().slice(-6),table:selTable,items:t.items.map(i=>({name:i.name,qty:i.qty})),note:$("orderNote").value.trim(),status:"new",time:new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})});
   $("orderNote").value="";
   saveAll();renderKitchen();renderStats();
-  toast("Kitchen-ku poachu 🔥 Table "+selTable);
+  toast("Sent to kitchen 🔥 Table "+selTable);
   go("kitchen");
 }
 function addDish(){
   const name=$("ndName").value.trim(),price=Number($("ndPrice").value);
-  if(!name||!(price>0))return toast("Dish name + price podunga");
+  if(!name||!(price>0))return toast("Enter the dish name and price");
   menu.push({name,cat:$("ndCat").value,price,veg:$("ndVeg").value,desc:"Your restaurant dish",photo:photoData});photoData="";
   store.set("menu",menu);renderMenu();
   $("ndName").value=$("ndPrice").value="";$("ndPhoto").value="";
-  toast("Dish add aagiduchu 🍛");
+  toast("Dish added 🍛");
 }
 
 /* ---------- kitchen ---------- */
@@ -489,14 +562,14 @@ function kitchenCard(k){
     +'<p>'+esc(k.id)+" · "+esc(k.time)+"</p><ul style='list-style:none;margin:.7rem 0;display:grid;gap:.35rem'>"
     +k.items.map(i=>"<li><b>"+i.qty+" ×</b> "+esc(i.name)+"</li>").join("")+"</ul>"
     +(k.note?'<div class="note">📝 '+esc(k.note)+"</div>":"")
-    +(next?'<button class="btn sm mt" onclick="advanceKitchen(\''+k.id+'\')">'+next[1]+"</button>":'<p class="mt">Done ✓</p>')
+    +(next?'<button class="btn sm mt" onclick="advanceKitchen(\''+k.id+'\')">'+next[1]+'</button> <button class="btn ghost sm mt" onclick="tcsDelKitchen(\''+k.id+'\')">Cancel order</button>':'<p class="mt">Done ✓</p>')
     +"</div>";
 }
 function renderKitchen(){
   const active=kitchen.filter(k=>k.status!=="served");
   const done=kitchen.filter(k=>k.status==="served").slice(0,3);
-  $("kitchenGrid").innerHTML=(active.length||done.length)?active.concat(done).map(kitchenCard).join(""):'<div class="empty" style="grid-column:1/-1"><span class="big">🔥</span>Kitchen queue empty.<br>Menu-la order eduthu kitchen-ku anupunga!</div>';
-  $("homeKitchen").innerHTML=active.length?active.slice(0,3).map(k=>'<div style="border-bottom:1px solid var(--line);padding:.6rem 0"><b>Table '+k.table+'</b> · '+k.items.reduce((a,i)=>a+i.qty,0)+' items <span class="badge '+(k.status==="new"?"new":k.status==="prep"?"prep":"ready")+'">'+k.status.toUpperCase()+"</span></div>").join(""):'<div class="empty">Kitchen free ippo 👍</div>';
+  $("kitchenGrid").innerHTML=(active.length||done.length)?active.concat(done).map(kitchenCard).join(""):'<div class="empty" style="grid-column:1/-1"><span class="big">🔥</span>Kitchen queue empty.<br>Take an order from the menu and send it to the kitchen!</div>';
+  $("homeKitchen").innerHTML=active.length?active.slice(0,3).map(k=>'<div style="border-bottom:1px solid var(--line);padding:.6rem 0"><b>Table '+k.table+'</b> · '+k.items.reduce((a,i)=>a+i.qty,0)+' items <span class="badge '+(k.status==="new"?"new":k.status==="prep"?"prep":"ready")+'">'+k.status.toUpperCase()+"</span></div>").join(""):'<div class="empty">Kitchen is free now 👍</div>';
   $("pillKitchen").textContent=active.length;
   $("stKitchen").textContent=active.length;
 }
@@ -518,17 +591,17 @@ function billMath(){
 }
 function renderBill(){
   const m=billMath(),t=tbl(m.n);
-  $("billItems").innerHTML=t.items.length?t.items.map(it=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.5rem 0"><span>'+it.qty+" × "+esc(it.name)+"</span><b>"+inr(it.price*it.qty)+"</b></div>").join(""):'<div class="empty">Indha table-la items illa.</div>';
+  $("billItems").innerHTML=t.items.length?t.items.map(it=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:.5rem 0"><span>'+it.qty+" × "+esc(it.name)+"</span><b>"+inr(it.price*it.qty)+"</b></div>").join(""):'<div class="empty">No items on this table.</div>';
   $("billTotal").innerHTML="Subtotal: "+inr(m.sub)+"<br>GST "+m.gstPct+"%: +"+inr(m.gst)+(m.disc?"<br>Discount: −"+inr(m.disc):"")+"<br><b style='font-size:1.15rem'>Total: "+inr(m.total)+"</b>";
 }
 function markBillReady(){
   const n=Number($("billTable").value||selTable);
-  if(!tbl(n).items.length)return toast("Table empty da");
+  if(!tbl(n).items.length)return toast("This table is empty");
   tbl(n).status="bill";saveAll();renderTables();toast("Table "+n+" bill ready 🧾");
 }
 function closeBill(print){
   const m=billMath(),t=tbl(m.n);
-  if(!t.items.length)return toast("Bill panna items illa da");
+  if(!t.items.length)return toast("No items to bill");
   const bill={id:"RB"+Date.now().toString().slice(-6),table:m.n,items:t.items.slice(),sub:m.sub,gstPct:m.gstPct,gst:m.gst,disc:m.disc,total:m.total,pay:$("billPay").value,date:todayStr(),time:new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})};
   bills.unshift(bill);
   tables[m.n]={status:"free",items:[]};
@@ -538,7 +611,7 @@ function closeBill(print){
   if(print)printBill(bill);
 }
 function printBill(b){
-  const w=window.open("","_blank","width=420,height=680");if(!w)return toast("Popup allow pannunga print-ku");
+  const w=window.open("","_blank","width=420,height=680");if(!w)return toast("Allow popups to print");
   w.document.write("<html><head><title>DineBill Bill "+esc(b.id)+"</title><style>body{font-family:Georgia,serif;padding:24px;color:#2b1a14}h2{margin:0}table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:6px 0;border-bottom:1px dotted #ccc}.r{text-align:right}</style></head><body>"
     +"<h2>DineBill</h2><div>Product of Tech Career Studio</div><hr>"
     +"<div>Bill: <b>"+esc(b.id)+"</b> · Table "+b.table+"<br>"+esc(b.date)+" "+esc(b.time)+" · Payment: "+esc(b.pay)+"</div>"
@@ -547,12 +620,12 @@ function printBill(b){
     +"<tr><td>GST "+b.gstPct+"%</td><td class='r'>+"+inr(b.gst)+"</td></tr>"
     +(b.disc?"<tr><td>Discount</td><td class='r'>−"+inr(b.disc)+"</td></tr>":"")
     +"<tr><td><b>Total</b></td><td class='r'><b>"+inr(b.total)+"</b></td></tr></table>"
-    +"<p>Nandri! Marubadiyum vaanga 🍛<br>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>"
+    +"<p>Thank you! Please visit again 🍛<br>© 2026 Tech Career Studio. Product of Tech Career Studio.</p>"
     +"<script>window.print()<\/script></body></html>");
   w.document.close();
 }
 function renderBills(){
-  $("billList").innerHTML=bills.length?bills.slice(0,8).map(b=>'<div style="border-bottom:1px solid var(--line);padding:.7rem 0"><b>'+esc(b.id)+"</b> · Table "+b.table+'<br><span style="color:var(--mut)">'+esc(b.date)+" "+esc(b.time)+" · "+esc(b.pay)+'</span> <b style="float:right">'+inr(b.total)+"</b></div>").join(""):'<div class="empty"><span class="big">🧾</span>Bills innum illa.</div>';
+  $("billList").innerHTML=bills.length?bills.slice(0,8).map((b,i)=>'<div class="tcs-bill-row" style="border-bottom:1px solid var(--line);padding:.7rem 0"><b>'+esc(b.id)+"</b> · Table "+b.table+'<br><span style="color:var(--mut)">'+esc(b.date)+" "+esc(b.time)+" · "+esc(b.pay)+'</span> <b style="float:right">'+inr(b.total)+'</b><div class="row mt"><button class="btn ghost sm" onclick="printBill(bills['+i+'])">🖨️ Print</button><button class="btn ghost sm" onclick="tcsShareBill('+i+')">📤 Share</button><button class="btn ghost sm" onclick="tcsDelBill('+i+')">Delete</button></div></div>').join(""):'<div class="empty"><span class="big">🧾</span>No bills yet.</div>';
 }
 function renderStats(){
   const t=todayStr(),today=bills.filter(b=>b.date===t);
@@ -566,7 +639,7 @@ function renderPlans(){
   $("planGrid").innerHTML=PLANS.map(p=>'<div class="card plan'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="flag">★ Popular</span>':"")
     +'<span class="sample-tag">'+p.name+'</span><div class="amt">'+inr(p.base)+"<small> "+p.per+"</small></div><ul>"
     +p.feats.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>"
-    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trialnga":"Choose "+p.name)+"</button></div>").join("");
+    +'<button class="btn'+(p.pop?"":" ghost")+'" onclick="openCheckout(\''+p.id+'\')">'+(p.id==="trial"?"Start ₹10 Trial":"Choose "+p.name)+"</button></div>").join("");
 }
 let order=null;
 function openCheckout(planId){
@@ -576,7 +649,7 @@ function openCheckout(planId){
   order={app:"dinebill",id:"RM"+Date.now().toString().slice(-8),item:"DineBill "+p.name+" ("+p.per+")",paise,amount};
   const upi="upi://pay?pa=9047070597@fam&pn="+encodeURIComponent("Tech Career Studio")+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(order.id);
   $("coTitle").textContent="DineBill "+p.name+" plan";
-  $("coSub").textContent="Order "+order.id+" · Exact amount pay pannunga — paise unique, adha maathadhinga.";
+  $("coSub").textContent="Order "+order.id+" · Pay the exact amount — the paise make it unique, do not change it.";
   $("coAmount").textContent="₹"+amount;
   $("coQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(upi);
   $("coUpi").href=upi;
@@ -588,13 +661,13 @@ function closeModal(id){$(id).classList.remove("on")}
 function submitPayment(){
   if(!order)return;
   const email=$("coEmail").value.trim(),utr=$("coUtr").value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Correct email podunga");
-  if(!/^\d{12}$/.test(utr))return toast("12-digit UTR podunga");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
+  if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
   const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
   const st=$("coStatus");st.style.display="block";
-  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>Exact amount + exact UTR match aana, access code <b>"+esc(email)+"</b>-ku email-la varum. Screenshot-la unlock aagadhu."
-    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Verification email anupunga →</a>';
-  toast("Verifying… email anupunga da");
+  st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code <b>"+esc(email)+"</b> will be emailed to you. A screenshot cannot unlock access."
+    +'<br><br><a class="btn sm" href="mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent("PAYVERIFY "+order.id)+"&body="+encodeURIComponent(body)+'">Send verification email →</a>';
+  toast("Verifying… please send the email");
 }
 /* auth */
 function setUser(u){store.set("user",u);renderAuth()}
@@ -602,26 +675,26 @@ function renderAuth(){
   const u=store.get("user",null);
   $("authForm").style.display=u?"none":"block";
   $("authDone").style.display=u?"block":"none";
-  if(u)$("authWho").innerHTML="Vanakkam, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account indha device-la mattum (saved on this device only).</span>";
+  if(u)$("authWho").innerHTML="Hello, <b>"+esc(u.name)+"</b> 👋<br>"+esc(u.email)+(u.phone?" · "+esc(u.phone):"")+"<br><span style='color:var(--mut)'>Account saved on this device only.</span>";
 }
 function signup(){
   const name=$("auName").value.trim(),phone=$("auPhone").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
-  if(!name)return toast("Name podunga");
-  if(!/^[6-9]\d{9}$/.test(phone))return toast("Correct 10-digit mobile podunga");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Correct email podunga");
+  if(!name)return toast("Enter your name");
+  if(!/^[6-9]\d{9}$/.test(phone))return toast("Enter a correct 10-digit mobile number");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
   if(pass.length<6)return toast("Password minimum 6 characters");
   const users=store.get("users",{});
-  if(users[email])return toast("Indha email already iruku — login pannunga");
+  if(users[email])return toast("This email is already registered — please log in");
   users[email]={name,phone,pass:hash(pass)};store.set("users",users);
-  setUser({name,phone,email});toast("Account create aagiduchu 🎉");go("home");
+  setUser({name,phone,email});toast("Account created 🎉");go("home");
 }
 function login(){
   const email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
   const users=store.get("users",{});const u=users[email];
   if(!u||u.pass!==hash(pass))return toast("Email / password wrong da");
-  setUser({name:u.name,phone:u.phone,email});toast("Login aagiduchu 👋");go("home");
+  setUser({name:u.name,phone:u.phone,email});toast("Logged in 👋");go("home");
 }
-function logout(){localStorage.removeItem("dinebill_user");renderAuth();toast("Logout aagiduchu")}
+function logout(){localStorage.removeItem("dinebill_user");renderAuth();toast("Logged out")}
 /* init */
 buildNav();renderCats();renderTables();renderMenu();renderCart();renderKitchen();renderPlans();renderBills();renderStats();renderAuth();renderBill();
 $("menuQr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(location.href.split("#")[0]);
@@ -686,6 +759,93 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
  });
 });
 })();
+</script>
+<!--tcs-wave2-wizard-->
+<style id="tcs-wiz-css">
+#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
+.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
+.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
+.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
+.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
+.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
+#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
+#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
+.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
+@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
+</style>
+<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
+ <div class="tcs-wiz-card">
+  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
+  <div id="wz-s1"><h2>👋 Welcome to DineBill</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-rest">Restaurant name</label><input id="wz-rest" placeholder="e.g. Sri Annapoorna, Salem" autocomplete="organization"></div>
+  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-dish">Your first dish *</label><input id="wz-dish" placeholder="e.g. Chicken Biryani"><label for="wz-price">Price (₹) *</label><input id="wz-price" type="number" min="1" placeholder="e.g. 280"><label for="wz-cat">Category</label><select id="wz-cat"><option>Starters</option><option>Main Course</option><option>Biryani &amp; Rice</option><option>Breads</option><option>Chinese</option><option>Desserts &amp; Drinks</option></select></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <p id="tcs-wiz-err" role="alert"></p>
+  <div class="tcs-wiz-row">
+   <button type="button" class="alt" id="wz-skip">Skip setup</button>
+   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
+   <button type="button" id="wz-next">Next →</button>
+  </div>
+ </div>
+</div>
+<script id="tcs-wiz-js">
+(function(){
+var FLAG="dinebill_wizard_done",step=1,summary=[];
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():""}
+function err(m){$("tcs-wiz-err").textContent=m||""}
+window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
+window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");try{go("menu")}catch(e){}}
+function saveStep1(){ var n=val("wz-rest");if(!n){err("Please enter your restaurant name, or tap Skip setup.");return false}
+   localStorage.setItem("dinebill_setup",JSON.stringify({restaurant:n}));summary.push(n);return true; }
+function saveStep2(){ var name=val("wz-dish"),price=parseFloat(val("wz-price")),cat=val("wz-cat")||"Main Course";
+   if(!name||!(price>0)){err("Please enter a dish name and a price above ₹0.");return false}
+   try{menu.unshift({name:name,cat:cat,price:price,veg:"veg",desc:"Your restaurant dish"});
+       store.set("menu",menu);renderMenu()}catch(e){err("Could not save — please add it from the Menu tab.");return false}
+   summary.push(name+" · ₹"+price+" · "+cat);return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+(function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("dinebill_setup")||"{}")).restaurant}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
+var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
+window.tcsDelDish=function(idx){try{var gone=menu[idx];if(!gone||gone.sample)return;
+ var del=function(){menu.splice(idx,1);store.set("menu",menu);renderMenu();
+  if(window.tcsUndo)tcsUndo("Dish deleted",function(){menu.splice(Math.min(idx,menu.length),0,gone);store.set("menu",menu);renderMenu()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm("Delete "+gone.name+"?"))del()}catch(e){}};
+window.tcsDelKitchen=function(id){try{var idx=kitchen.findIndex(function(k){return k.id===id});if(idx<0)return;var gone=kitchen[idx];
+ var del=function(){kitchen.splice(idx,1);saveAll();renderKitchen();renderStats();
+  if(window.tcsUndo)tcsUndo("Kitchen order cancelled",function(){kitchen.splice(Math.min(idx,kitchen.length),0,gone);saveAll();renderKitchen();renderStats()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("the kitchen order for Table "+gone.table,del);else if(confirm("Cancel this kitchen order?"))del()}catch(e){}};
+window.tcsShareBill=function(i){try{var b=bills[i];if(!b)return;var setup={};try{setup=JSON.parse(localStorage.getItem("dinebill_setup")||"{}")}catch(e){}
+ var txt=(setup.restaurant?setup.restaurant+" — ":"")+"DineBill bill "+b.id+" (Table "+b.table+"): "+b.items.map(function(x){return x.qty+" × "+x.name+" ₹"+(x.price*x.qty)}).join(", ")+". Total ₹"+b.total+" ("+b.pay+", "+b.date+")";
+ if(window.tcsShare)tcsShare("DineBill Bill "+b.id,txt)}catch(e){}};
+window.tcsDelBill=function(i){try{var gone=bills[i];if(!gone)return;
+ var del=function(){bills.splice(i,1);saveAll();renderBills();renderStats();
+  if(window.tcsUndo)tcsUndo("Bill deleted",function(){bills.splice(Math.min(i,bills.length),0,gone);saveAll();renderBills();renderStats()})};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("bill "+gone.id,del);else if(confirm("Delete bill "+gone.id+"?"))del()}catch(e){}};
+window.tcsDayReport=function(){try{var t=todayStr();var todays=bills.filter(function(b){return b.date===t});
+ var total=todays.reduce(function(a,b){return a+(+b.total||0)},0);
+ var lines=todays.length?todays.map(function(b){return b.id+" — Table "+b.table+" — ₹"+b.total}):["No bills today yet."];
+ lines.push("<b>Sales today: ₹"+total+" ("+todays.length+" bills)</b>");
+ if(window.tcsPrintReport)tcsPrintReport("DineBill — Day Sales Report ("+t+")",lines)}catch(e){}};
 </script>
 </body>
 </html>

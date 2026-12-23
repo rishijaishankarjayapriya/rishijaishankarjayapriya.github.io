@@ -174,7 +174,7 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
 
 <!-- RESUME -->
 <section class="view" id="view-resume">
- <div class="sec" style="margin-top:0"><h2>Resume Builder</h2><p class="sub">Left-la details fill pannu, right-la live preview. Mudinjadhum <b>Print / Save PDF</b> click pannu. Details indha browser-la mattum save aagum.</p>
+ <div class="sec" style="margin-top:0"><h2>Resume Builder</h2><p class="sub">Fill in your details on the left and see a live preview on the right. When you are done, tap <b>Print / Save PDF</b> . Your details are saved only in this browser.</p>
  <div class="grid g2" style="align-items:start">
   <div class="card" id="resume-form-card">
    <div class="grid g2" style="gap:0 14px">
@@ -192,6 +192,7 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
    <div class="field"><label>Education</label><textarea id="r-edu" rows="2" placeholder="B.E. Computer Science — ABC College, 2022–2026, CGPA 8.4"></textarea></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap">
     <button class="btn" onclick="window.print()">🖨 Print / Save PDF</button>
+     <button class="btn ghost" onclick="shareResume()">📤 Share resume</button>
     <button class="btn ghost" onclick="fillSample()">Show sample (example only)</button>
     <button class="btn ghost" onclick="clearResume()">Clear</button>
    </div>
@@ -203,11 +204,11 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
 
 <!-- ATS -->
 <section class="view" id="view-ats">
- <div class="sec" style="margin-top:0"><h2>ATS Keyword Score</h2><p class="sub">Company job description paste pannu. Un resume text-oda compare panni keyword match % + missing keywords sollum. Idhu on-device keyword analysis — real company ATS exact score vera irukalam.</p>
+ <div class="sec" style="margin-top:0"><h2>ATS Keyword Score</h2><p class="sub">Paste the company job description. We compare it with your resume text and show your keyword match % and missing keywords. This is on-device keyword analysis — a real company ATS score may differ.</p>
  <div class="grid g2" style="align-items:start">
   <div class="card">
    <div class="field"><label>Job description (paste here)</label><textarea id="ats-jd" rows="9" placeholder="We are hiring a Python Developer with FastAPI, SQL, Docker and REST API experience..."></textarea></div>
-   <div class="field"><label>Your resume text</label><textarea id="ats-resume" rows="7" placeholder="Resume builder-la fill pannina, inga auto varum. Illa paste pannu."></textarea></div>
+   <div class="field"><label>Your resume text</label><textarea id="ats-resume" rows="7" placeholder="If you filled in the Resume Builder, your text appears here automatically. Or paste it here."></textarea></div>
    <button class="btn" onclick="runATS()">◎ Check my score</button>
    <button class="btn ghost" onclick="pullResumeText()">Use my resume text</button>
   </div>
@@ -219,7 +220,7 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
 
 <!-- INTERVIEW -->
 <section class="view" id="view-interview">
- <div class="sec" style="margin-top:0"><h2>Mock Interview Practice</h2><p class="sub">Role select pannu, kelvi varum, 90 seconds-la sathama answer solli practise pannu (illa type pannu). Apram unakku nee score podu. Daily 10 kelvi = bayam gone.</p>
+ <div class="sec" style="margin-top:0"><h2>Mock Interview Practice</h2><p class="sub">Select a role, get a question, and practise answering aloud in 90 seconds (or type your answer). Then score yourself. 10 questions a day = fear gone.</p>
  <div class="grid g2" style="align-items:start">
   <div class="card">
    <div class="field"><label>Role</label><select id="iv-role">
@@ -235,8 +236,8 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
     <h3 id="iv-q" style="font-size:19px;line-height:1.45;margin:14px 0"></h3>
     <div class="timer" id="iv-timer">1:30</div>
     <div class="progress" style="margin:12px 0 16px"><i id="iv-bar" style="width:100%"></i></div>
-    <div class="field"><label>Your answer (type or just speak aloud)</label><textarea id="iv-ans" rows="4" placeholder="Answer inga type pannalam, illa sathama solli practise pannu..."></textarea></div>
-    <label>Self-score — eppadi answer panna?</label>
+    <div class="field"><label>Your answer (type or just speak aloud)</label><textarea id="iv-ans" rows="4" placeholder="Type your answer here, or practise speaking it aloud..."></textarea></div>
+    <label>Self-score — how did you answer?</label>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="iv-scores"></div>
     <button class="btn dark" onclick="nextQ()">Next question →</button>
     <button class="btn ghost" onclick="toggleTimer()" id="iv-pause">⏸ Pause</button>
@@ -244,13 +245,13 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
    <div id="iv-done" style="display:none;margin-top:20px"></div>
   </div>
   <div class="card">
-   <h3>💡 Answer tips (Tanglish)</h3>
+   <h3>💡 Answer tips</h3>
    <ul class="tick">
-    <li><b>STAR method:</b> Situation → Task → Action → Result. Example-oda sollu.</li>
-    <li>“Enakku theriyadhu” nu mattum solladha — “kathukitu iruken, indha project-la use pannen” nu sollu.</li>
-    <li>90 seconds-kulla mudikka practise pannu. Romba periya answer = bore.</li>
-    <li>Company pathi 2 line therinju vai. “Why this company?” kandippa varum.</li>
-    <li>Last-la nee kelvi kelu: team, growth, training pathi.</li>
+    <li><b>STAR method:</b> Situation → Task → Action → Result. Explain with an example.</li>
+    <li>Do not just say “I don't know” — say “I am learning it, and I used it in this project.”</li>
+    <li>Practise finishing within 90 seconds. A very long answer gets boring.</li>
+    <li>Know 2 lines about the company. “Why this company?” will almost certainly come up.</li>
+    <li>At the end, ask your own questions: about the team, growth and training.</li>
    </ul>
    <p>A voice interviewer with detailed feedback is a Pro roadmap feature. Today you get the timer and self-scoring.</p>
   </div>
@@ -259,7 +260,7 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
 
 <!-- TRACKER -->
 <section class="view" id="view-tracker">
- <div class="sec" style="margin-top:0"><h2>Job Application Tracker</h2><p class="sub">Apply panna ovvoru company-yum inga add pannu. Status update pannite vaa — follow-up miss aagadhu. Data indha browser-la mattum.</p>
+ <div class="sec" style="margin-top:0"><h2>Job Application Tracker</h2><p class="sub">Add every company you apply to here. Keep updating the status so you never miss a follow-up. Data stays only in this browser.</p>
  <div class="card" style="margin-bottom:18px">
   <div class="grid g4" style="gap:0 14px">
    <div class="field"><label>Company</label><input id="t-company" placeholder="e.g. Zoho"></div>
@@ -271,6 +272,8 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
  </div>
  <div class="card">
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="t-filters"></div>
+  <input class="tcs-search" id="t-search" type="search" placeholder="🔍 Search company, role or status…" aria-label="Search applications" oninput="var n=tcsFilter(this,'#t-body tr');document.getElementById('t-nomatch').style.display=(this.value&&!n)?'block':'none'">
+  <p id="t-nomatch" style="display:none;color:var(--mut)">No applications match your search. Try a different company or role.</p>
   <div class="tblwrap"><table><thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="t-body"></tbody></table></div>
   <div class="empty" id="t-empty"><div class="big">▦</div><b>No applications yet</b><p>Add your first company above to start tracking. 💪</p></div>
  </div></div>
@@ -278,7 +281,7 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
 
 <!-- EMAIL -->
 <section class="view" id="view-email">
- <div class="sec" style="margin-top:0"><h2>HR Email Generator</h2><p class="sub">Details kudutha professional application email ready. Copy panni, resume attach panni, HR-ku anupu.</p>
+ <div class="sec" style="margin-top:0"><h2>HR Email Generator</h2><p class="sub">Enter your details to get a professional application email. Copy it, attach your resume, and send it to HR.</p>
  <div class="grid g2" style="align-items:start">
   <div class="card">
    <div class="field"><label>Your name</label><input id="e-name" placeholder="Arun Kumar S"></div>
@@ -295,17 +298,17 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
    <button class="btn" onclick="genEmail()">✉ Generate email</button>
   </div>
   <div class="card">
-   <div class="field"><label>Subject</label><input id="e-subject" readonly placeholder="Generate panna inga varum"></div>
+   <div class="field"><label>Subject</label><input id="e-subject" readonly placeholder="Your generated email will appear here"></div>
    <div class="field"><label>Email body</label><textarea id="e-body" rows="15" readonly placeholder="..."></textarea></div>
    <button class="btn dark" onclick="copyEmail()">📋 Copy email</button>
-   <p style="font-size:12.5px;margin-top:12px">Tip: ovvoru company-kum skills/achievement konjam maathi anupu. Same copy-paste ella edathukum anupadha.</p>
+   <p style="font-size:12.5px;margin-top:12px">Tip: slightly tailor your skills/achievement for each company. Do not send the same copy-paste everywhere.</p>
   </div>
  </div></div>
 </section>
 
 <!-- PRICING -->
 <section class="view" id="view-pricing">
- <div class="sec" style="margin-top:0"><h2>Pricing</h2><p class="sub">₹10 trial-la start pannu. Plan unlock panna UPI pay pannu — payment verify aanadhum dhaan access varum, screenshot vechu unlock aagadhu.</p>
+ <div class="sec" style="margin-top:0"><h2>Pricing</h2><p class="sub">Start with the ₹10 trial. Pay by UPI to unlock a plan — access starts only after payment verification; a screenshot alone cannot unlock it.</p>
  <div class="grid g4">
   <div class="card price-card"><span class="chip grey">TRIAL · 1 DAY</span><div class="price" style="margin-top:12px">₹10<small>.xx / 1 day</small></div>
    <ul class="tick"><li>Full HireSpark access for 24 hours</li><li>Resume builder + print</li><li>ATS score checks</li><li>Mock interview practice</li></ul>
@@ -339,7 +342,79 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Interview and application alerts, never miss a call.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Add a professional photo to your resume.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Practice mock interviews with your voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Upload your resume and certificates.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your resume and tracker safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="hirespark",NAME="HireSpark",PREFIXES="jm_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Interview and application alerts, never miss a call.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Add a professional photo to your resume.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Practice mock interviews with your voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>🖼️ Photos & files</b><p>Upload your resume and certificates.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="files">Enable</button><span class="tcs-perm-status" data-tcs-status="files"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your resume and tracker safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer>
  <b>HireSpark</b> — a Tech Career Studio product for students &amp; job seekers, Salem, Tamil Nadu.<br>
  Privacy: your resume, tracker and account details stay in this browser (localStorage). We do not sell your data. Payment verification uses your UTR + amount only.<br>
@@ -373,7 +448,7 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
  <button class="x" onclick="closeModal('pay-overlay')">✕</button>
  <div id="pay-step1">
   <h3 id="pay-title">Checkout</h3>
-  <p class="sub">Exact amount dhaan pay pannanum — paise kooda match aaganum, appo dhaan automatic verify aagum.</p>
+  <p class="sub">Please pay the exact amount — even the paise must match, so verification can happen automatically.</p>
   <div class="qrbox">
    <div class="amt" id="pay-amt">₹499.00</div>
    <div style="color:var(--mut);font-size:13px;margin:4px 0 12px">UPI ID: <b>9047070597@fam</b> · Order: <b id="pay-order"></b></div>
@@ -381,17 +456,17 @@ footer{margin-top:44px;padding:26px 4px 10px;border-top:1px solid var(--line);co
    <div style="margin-top:12px"><a class="btn sm" id="pay-upi" href="#">📱 Open UPI app &amp; pay</a></div>
   </div>
   <div class="err" id="pay-err"></div>
-  <div class="field"><label>Your email (access inga varum)</label><input id="pay-email" type="email" placeholder="you@gmail.com"></div>
+  <div class="field"><label>Your email (access details will be sent here)</label><input id="pay-email" type="email" placeholder="you@gmail.com"></div>
   <div class="field"><label>12-digit UTR / transaction ID</label><input id="pay-utr" inputmode="numeric" maxlength="12" placeholder="e.g. 612345678901"></div>
   <button class="btn" style="width:100%" onclick="submitPayment()">I have paid — verify</button>
-  <p style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.6">Screenshot vechu unlock aagadhu. Exact amount + exact UTR rendu-me match aanadhum dhaan access confirm aagum.</p>
+  <p style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.6">A screenshot alone cannot unlock access. Access is confirmed only when the exact amount and exact UTR both match.</p>
  </div>
  <div id="pay-step2" style="display:none;text-align:center;padding:14px 0">
   <div style="font-size:52px">⏳</div>
   <h3 style="margin:12px 0 8px">Wait few minutes, we are verifying your payment</h3>
-  <p class="sub">Order <b id="ver-order"></b> · <b id="ver-amt"></b><br>Payment match aanadhum access details un email-ku varum. Indha page-la fake unlock kedayadhu.</p>
+  <p class="sub">Order <b id="ver-order"></b> · <b id="ver-amt"></b><br>Once your payment matches, access details will be emailed to you. There is no fake unlock on this page.</p>
   <a class="btn" id="ver-mailto" href="#">✉ Send verification record</a>
-  <p style="font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.6">Mela button click panna PAYVERIFY record email open aagum — send pannidu, automatic check start aagum.</p>
+  <p style="font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.6">Tap the button above to open the PAYVERIFY record email — send it and the automatic check will start.</p>
   <button class="btn ghost" onclick="closeModal('pay-overlay')">Close</button>
  </div>
 </div></div>
@@ -424,28 +499,28 @@ function renderUser(){
 }
 function doAuth(){
  const email=$('a-email').value.trim().toLowerCase(),pass=$('a-pass').value;
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Correct email podu da.');
- if(pass.length<6)return authErr('Password minimum 6 characters venum.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Please enter a correct email address.');
+ if(pass.length<6)return authErr('Password must be at least 6 characters.');
  let users={};try{users=JSON.parse(localStorage.getItem('jm_users')||'{}')}catch(e){}
  if(authMode==='signup'){
   const name=$('a-name').value.trim(),phone=$('a-phone').value.replace(/\D/g,'').slice(-10);
-  if(!name)return authErr('Un name podu da.');
-  if(!/^[6-9]\d{9}$/.test(phone))return authErr('Correct 10-digit Indian mobile number podu.');
-  if(users[email])return authErr('Indha email already registered. Login.');
+  if(!name)return authErr('Please enter your name.');
+  if(!/^[6-9]\d{9}$/.test(phone))return authErr('Please enter a correct 10-digit Indian mobile number.');
+  if(users[email])return authErr('This email is already registered. Please log in.');
   users[email]={name,phone,pass:hash(pass)};
   localStorage.setItem('jm_users',JSON.stringify(users));
   localStorage.setItem('jm_session',JSON.stringify({name,email}));
-  toast('Account ready da, '+name.split(' ')[0]+'! 🎉');
+  toast('Account ready, '+name.split(' ')[0]+'! 🎉');
  }else{
   const u=users[email];
-  if(!u||u.pass!==hash(pass))return authErr('Email / password match aagala. Sign up panniya?');
+  if(!u||u.pass!==hash(pass))return authErr('Email / password do not match. Have you signed up yet?');
   localStorage.setItem('jm_session',JSON.stringify({name:u.name,email}));
-  toast('Welcome back da! 👋');
+  toast('Welcome back! 👋');
  }
  closeModal('auth-overlay');renderUser();
 }
 function guestLogin(){closeModal('auth-overlay');renderUser();toast('No account needed — start using HireSpark')}
-function logout(){localStorage.removeItem('jm_session');renderUser();toast('Logout aachu da')}
+function logout(){localStorage.removeItem('jm_session');renderUser();toast('You have been logged out')}
 const RF=['name','role','email','phone','city','link','summary','skills','exp','proj','edu'];
 function resumeData(){const d={};RF.forEach(f=>d[f]=$('r-'+f).value.trim());return d}
 function lines(s){return s.split('\n').map(x=>x.trim()).filter(Boolean)}
@@ -462,14 +537,15 @@ function renderResume(){
   ${lines(d.exp).length?`<h4>Experience</h4><ul>${lines(d.exp).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${lines(d.proj).length?`<h4>Projects</h4><ul>${lines(d.proj).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${lines(d.edu).length?`<h4>Education</h4>${lines(d.edu).map(x=>`<p>${esc(x)}</p>`).join('')}`:''}
-  ${!d.name&&!d.summary?'<p style="color:#8aa3b8;margin-top:30px;text-align:center">← Left-la details fill pannu, resume inga uruvaagum ✨</p>':''}`;
+  ${!d.name&&!d.summary?'<p style="color:#8aa3b8;margin-top:30px;text-align:center">← Fill in your details and your resume will appear here ✨</p>':''}`;
 }
 RF.forEach(f=>$('r-'+f).addEventListener('input',renderResume));
 function fillSample(){
  const s={name:'Arun Kumar S',role:'Python Developer',email:'arun.kumar@gmail.com',phone:'+91 98765 43210',city:'Salem, Tamil Nadu',link:'linkedin.com/in/arunkumar',summary:'Final-year CSE student skilled in Python, FastAPI and SQL. Built 3 real projects and completed a web development internship. Looking for a Python Developer role.',skills:'Python, FastAPI, SQL, React, Git, REST API, Excel',exp:'Web Development Intern — Tech Career Studio, Salem (2026)\nBuilt landing pages and fixed UI bugs for 4 client sites',proj:'AI College Chatbot — Python + FastAPI, answers 200+ student FAQs\nExpense Tracker App — React + localStorage with charts',edu:'B.E. Computer Science — ABC College of Engineering, 2022–2026, CGPA 8.4'};
- RF.forEach(f=>$('r-'+f).value=s[f]||'');renderResume();toast('Sample fill aachu — un details maathidu da');
+ RF.forEach(f=>$('r-'+f).value=s[f]||'');renderResume();toast('Sample filled — now replace it with your own details');
 }
-function clearResume(){RF.forEach(f=>$('r-'+f).value='');renderResume()}
+function clearResume(){const prev=resumeData();if(!Object.values(prev).some(Boolean)){toast('Resume is already empty');return}tcsConfirmDelete('your resume details',()=>{RF.forEach(f=>$('r-'+f).value='');renderResume();tcsUndo('Resume cleared',()=>{RF.forEach(f=>$('r-'+f).value=prev[f]||'');renderResume()})})}
+function shareResume(){const d=resumeData();if(!d.name){toast('Add your name first, then share');return}const t=[d.name,d.role,[d.email,d.phone,d.city,d.link].filter(Boolean).join(' · '),d.summary?'\nSummary: '+d.summary:'',d.skills?'Skills: '+d.skills:'',d.exp?'Experience:\n'+d.exp:'',d.proj?'Projects:\n'+d.proj:'',d.edu?'Education: '+d.edu:''].filter(Boolean).join('\n');tcsShare(d.name+' — Resume',t)}
 try{const saved=JSON.parse(localStorage.getItem('jm_resume')||'null');if(saved)RF.forEach(f=>$('r-'+f).value=saved[f]||'')}catch(e){}
 renderResume();
 const STOP=new Set('the and for with you your are will our this that from have has who can all any per job work team years year experience required skills skill knowledge ability strong good excellent using use used develop development including etc role responsibilities qualifications candidate looking join help build building design support ensure across within into their they them then than more most other such also well new day days'.split(' '));
@@ -481,25 +557,25 @@ function keywords(text){
 function pullResumeText(silent){
  const d=resumeData();
  const t=[d.role,d.summary,d.skills,d.exp,d.proj,d.edu].filter(Boolean).join('\n');
- if(t.trim()){$('ats-resume').value=t;if(!silent)toast('Resume text vandhuruchu da')}
- else if(!silent)toast('First resume fill pannu, illa text paste pannu');
+ if(t.trim()){$('ats-resume').value=t;if(!silent)toast('Resume text loaded')}
+ else if(!silent)toast('First fill in your resume, or paste your resume text');
 }
 function runATS(){
  const jd=$('ats-jd').value.trim(),res=$('ats-resume').value.trim();
- if(jd.length<40)return toast('Job description full-a paste pannu da');
- if(res.length<30)return toast('Un resume text-um podu da');
+ if(jd.length<40)return toast('Please paste the full job description');
+ if(res.length<30)return toast('Please add your resume text too');
  const kws=keywords(jd),low=' '+res.toLowerCase()+' ';
  const hit=kws.filter(k=>low.includes(k)),miss=kws.filter(k=>!low.includes(k));
  const score=kws.length?Math.round(hit.length/kws.length*100):0;
  localStorage.setItem('jm_ats',score);renderStats();
- const verdict=score>=75?'🔥 Semma match da! Apply pannidu.':score>=50?'👍 Nalla match. Missing keywords add panna innum better.':score>=30?'⚠️ Konjam weak. Skills section improve pannu.':'❌ Match romba kammi. Indha role-ku skills build pannu illa vera role paaru.';
+ const verdict=score>=75?'🔥 Excellent match! Go ahead and apply.':score>=50?'👍 Good match. Add the missing keywords to make it even better.':score>=30?'⚠️ A little weak. Improve your skills section.':'❌ Match is very low. Build skills for this role, or consider a different role.';
  $('ats-out').innerHTML=`
   <div class="score-ring" style="--p:${score}"><div><div><b>${score}%</b><small>Keyword match</small></div></div></div>
   <p style="text-align:center;margin:16px 0 4px;font-weight:700;color:var(--ink)">${verdict}</p>
-  <p style="text-align:center">${hit.length} / ${kws.length} important keywords un resume-la iruku.</p>
+  <p style="text-align:center">${hit.length} / ${kws.length} important keywords are in your resume.</p>
   <h3 style="margin-top:20px">✓ Matched</h3><div class="kws">${hit.map(k=>`<span class="chip green">${esc(k)}</span>`).join('')||'<span class="chip grey">None yet</span>'}</div>
-  <h3 style="margin-top:18px">＋ Missing — unmaiya therinja mattum add pannu</h3><div class="kws">${miss.map(k=>`<span class="chip red">${esc(k)}</span>`).join('')||'<span class="chip green">Ellame iruku! 🎉</span>'}</div>
-  <p style="margin-top:18px;font-size:12.5px">Note: idhu keyword analysis mattum. Theriyadha skill-a resume-la poi solli add pannadha — interview-la maatiduva.</p>`;
+  <h3 style="margin-top:18px">＋ Missing — add only what you truly know</h3><div class="kws">${miss.map(k=>`<span class="chip red">${esc(k)}</span>`).join('')||'<span class="chip green">Everything is there! 🎉</span>'}</div>
+  <p style="margin-top:18px;font-size:12.5px">Note: this is keyword analysis only. Never add a skill you do not know — you will be caught in the interview.</p>`;
 }
 const QBANK={
  general:['Tell me about yourself.','Why should we hire you?','What are your strengths and weaknesses?','Why do you want to join our company?','Tell me about a challenge you faced and how you solved it.','Where do you see yourself in 3 years?','Describe a project you are proud of.','How do you handle pressure and deadlines?','What do you know about our company?','Do you have any questions for us?'],
@@ -524,7 +600,7 @@ function showQ(){
  clearInterval(iv.timer);iv.timer=setInterval(()=>{if(!iv.paused){iv.sec--;tick()}},1000);
 }
 function tick(){
- if(iv.sec<=0){iv.sec=0;clearInterval(iv.timer);toast('⏰ Time mudinjudhu da! Score podu, next po')}
+ if(iv.sec<=0){iv.sec=0;clearInterval(iv.timer);toast('⏰ Time is up! Give yourself a score, then move to the next question')}
  const m=Math.floor(iv.sec/60),s=String(iv.sec%60).padStart(2,'0');
  $('iv-timer').textContent=m+':'+s;
  $('iv-timer').style.color=iv.sec<=15?'var(--bad)':'var(--ink)';
@@ -533,13 +609,13 @@ function tick(){
 function toggleTimer(){iv.paused=!iv.paused;$('iv-pause').textContent=iv.paused?'▶ Resume':'⏸ Pause'}
 function pickScore(n,btn){iv.sel=n;document.querySelectorAll('#iv-scores button').forEach(b=>b.classList.add('ghost'));btn.classList.remove('ghost')}
 function nextQ(){
- if(iv.sel===null)return toast('First unakku score podu da (1–5)');
+ if(iv.sel===null)return toast('First score yourself (1–5)');
  iv.scores.push(iv.sel);iv.i++;clearInterval(iv.timer);
  if(iv.i>=iv.qs.length){
   $('iv-box').style.display='none';
   const avg=(iv.scores.reduce((a,b)=>a+b,0)/iv.scores.length).toFixed(1);
   $('iv-done').style.display='block';
-  $('iv-done').innerHTML=`<div class="empty"><div class="big">🏆</div><b>Interview mudinjudhu da!</b><p>Average self-score: <b style="color:var(--ink)">${avg} / 5</b><br>${avg>=4?'Semma! Real interview-ku ready nee. 🔥':avg>=3?'Nalla start. Weak answers-a thirumba practise pannu.':'Paravala da, daily practise panna kandippa improve aagum. 💪'}</p><br><button class="btn" onclick="startInterview()">↻ Practise again</button></div>`;
+  $('iv-done').innerHTML=`<div class="empty"><div class="big">🏆</div><b>Interview complete!</b><p>Average self-score: <b style="color:var(--ink)">${avg} / 5</b><br>${avg>=4?'Excellent! You are ready for the real interview. 🔥':avg>=3?'Good start. Practise your weak answers again.':'That is okay — practise daily and you will definitely improve. 💪'}</p><br><button class="btn" onclick="startInterview()">↻ Practise again</button></div>`;
  }else showQ();
 }
 let jobs=[];try{jobs=JSON.parse(localStorage.getItem('jm_jobs')||'[]')}catch(e){}
@@ -554,17 +630,18 @@ function renderJobs(){
   <td><b>${esc(j.company)}</b></td><td>${esc(j.role)}</td><td>${esc(j.date||'—')}</td>
   <td><select style="width:auto;padding:7px 10px;font-size:13px" onchange="setStatus(${j.id},this.value)">${STATUSES.slice(1).map(s=>`<option ${s===j.status?'selected':''}>${s}</option>`).join('')}</select></td>
   <td><button class="btn ghost sm" onclick="delJob(${j.id})">✕</button></td></tr>`).join('')
-  ||(jobs.length?'<tr><td colspan="5" style="color:var(--mut)">Indha status-la onnum illa da.</td></tr>':'');
+  ||(jobs.length?'<tr><td colspan="5" style="color:var(--mut)">No applications with this status yet.</td></tr>':'');
+ const q=$('t-search');if(q&&q.value)tcsFilter(q,'#t-body tr');
 }
 function addJob(){
  const c=$('t-company').value.trim(),r=$('t-role').value.trim();
- if(!c||!r)return toast('Company + role rendu-me podu da');
+ if(!c||!r)return toast('Please enter both company and role');
  jobs.unshift({id:Date.now(),company:c,role:r,date:$('t-date').value,status:$('t-status').value});
  $('t-company').value='';$('t-role').value='';
- saveJobs();toast('Application add aachu da. All the best! 🍀');
+ saveJobs();toast('Application added. All the best! 🍀');
 }
-function setStatus(id,s){const j=jobs.find(x=>x.id===id);if(j){j.status=s;saveJobs();if(s==='Offer')toast('🎉 OFFER vandhuruchu da! Semma!')}}
-function delJob(id){jobs=jobs.filter(x=>x.id!==id);saveJobs()}
+function setStatus(id,s){const j=jobs.find(x=>x.id===id);if(j){j.status=s;saveJobs();if(s==='Offer')toast('🎉 You got an OFFER! Amazing!')}}
+function delJob(id){const i=jobs.findIndex(x=>x.id===id);if(i<0)return;const gone=jobs[i];tcsConfirmDelete(gone.company+' application',()=>{jobs.splice(i,1);saveJobs();tcsUndo('Application deleted',()=>{jobs.splice(Math.min(i,jobs.length),0,gone);saveJobs()})})}
 function renderStats(){
  $('st-total').textContent=jobs.length;
  $('st-interview').textContent=jobs.filter(j=>j.status==='Interview').length;
@@ -587,12 +664,12 @@ Thank you for your time and consideration.
 
 Best regards,
 ${n}${ph?'\n'+ph:''}${lk?'\n'+lk:''}`;
- toast('Email ready da ✉');
+ toast('Email ready ✉');
 }
 function copyEmail(){
  const t='Subject: '+$('e-subject').value+'\n\n'+$('e-body').value;
- if(!$('e-body').value)return toast('First email generate pannu da');
- if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copied da 📋'),()=>toast('Copy aagala — manual-a select panni copy pannu'));
+ if(!$('e-body').value)return toast('First generate the email');
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copied 📋'),()=>toast('Copy failed — please select the text and copy it manually'));
 }
 let pay={};
 function openCheckout(item,base){
@@ -614,8 +691,8 @@ function openCheckout(item,base){
 function submitPayment(){
  const email=$('pay-email').value.trim().toLowerCase(),utr=$('pay-utr').value.trim();
  const err=m=>{const e=$('pay-err');e.textContent=m;e.style.display='block'};
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Correct email podu da.');
- if(!/^\d{12}$/.test(utr))return err('UTR 12 digits irukanum da. UPI app-la transaction ID paaru.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Please enter a correct email address.');
+ if(!/^\d{12}$/.test(utr))return err('UTR must be 12 digits. Check the transaction ID in your UPI app.');
  const body=`PAYVERIFY\nAPP: hirespark\nORDER_ID: ${pay.order}\nITEM: ${pay.item}\nAMOUNT_PAISE: ${pay.paise}\nEMAIL: ${email}\nUTR: ${utr}`;
  $('ver-mailto').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+pay.order)+'&body='+encodeURIComponent(body);
  $('ver-order').textContent=pay.order;$('ver-amt').textContent='₹'+pay.amt;

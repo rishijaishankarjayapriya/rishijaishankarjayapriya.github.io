@@ -148,7 +148,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
  <div class="hero-cta">
   <a class="btn btn-lime" href="#book">⚡ Book a Slot</a>
   <a class="btn btn-ghost" href="#owner">🏟️ I Own a Turf</a>
-  <a class="btn btn-ghost" href="https://wa.me/919047070597?text=Hi%20TurfBook%20AI%2C%20enakku%20turf%20slot%20venum" target="_blank" rel="noopener">💬 WhatsApp Booking</a>
+  <a class="btn btn-ghost" href="https://wa.me/919047070597?text=Hi%20TurfBook%2C%20I%20want%20to%20book%20a%20turf%20slot" target="_blank" rel="noopener">💬 WhatsApp Booking</a>
  </div>
  <div class="stats">
   <div class="stat"><b id="statTurfs">6</b><span>Turfs listed (sample + local)</span></div>
@@ -162,7 +162,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 <section id="turfs"><div class="wrap">
  <div class="sec-head"><h2>Find your <em>turf</em></h2><p>Sport, area, price, floodlight — filter and choose the best turf. Everything in one place, no calling around.</p></div>
  <div class="filters">
-  <input id="fSearch" placeholder="🔍 Turf name / area search..." oninput="renderTurfs()">
+  <input id="fSearch" type="search" aria-label="Search turfs" placeholder="🔍 Search turf name, area, sport or amenity..." oninput="renderTurfs()">
   <select id="fSport" onchange="renderTurfs()"><option value="">All sports</option><option>Football 5s</option><option>Football 7s</option><option>Box Cricket</option></select>
   <select id="fArea" onchange="renderTurfs()"><option value="">All areas</option></select>
   <select id="fPrice" onchange="renderTurfs()"><option value="99999">Any price</option><option value="700">Under ₹700/hr</option><option value="900">Under ₹900/hr</option><option value="1200">Under ₹1,200/hr</option></select>
@@ -192,18 +192,19 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
     <div><label>Team name</label><input id="bTeam" placeholder="e.g. Salem Strikers"></div>
     <div class="summary" id="bookSummary">Select a slot — price + 30% advance will show here.</div>
     <button class="btn btn-lime" onclick="bookSlot()">⚡ Book + Pay Advance</button>
-    <a class="btn btn-ghost" id="waBook" href="https://wa.me/919047070597?text=Hi%20TurfBook%20AI%2C%20turf%20slot%20book%20pannanum" target="_blank" rel="noopener">💬 WhatsApp-la book pannu</a>
+    <a class="btn btn-ghost" id="waBook" href="https://wa.me/919047070597?text=Hi%20TurfBook%2C%20I%20want%20to%20book%20a%20turf%20slot" target="_blank" rel="noopener">💬 Book on WhatsApp</a>
    </div>
   </div>
  </div>
  <div class="panel" style="margin-top:16px">
   <h3>My bookings</h3>
+  <input id="bSearch" type="search" aria-label="Search bookings" placeholder="🔍 Search bookings by turf, area, date, team or ID..." oninput="renderBookings()" style="margin:10px 0">
   <div class="list" id="myBookings"></div>
  </div>
 </div></section>
 
 <section id="split"><div class="wrap">
- <div class="sec-head"><h2>Team cost <em>splitter</em></h2><p>“Yaar evlo kudukkanum?” sanda vendam. Total podu, players podu, per head ready — WhatsApp-la team-ku anupidu.</p></div>
+ <div class="sec-head"><h2>Team cost <em>splitter</em></h2><p>No more “who pays how much?” arguments. Enter the total and player count, get the per-head share, and send it to your team on WhatsApp.</p></div>
  <div class="two">
   <div class="panel"><div class="form-grid">
    <div><label>Total turf cost ₹</label><input id="sTotal" type="number" value="900" min="0" oninput="calcSplit()"></div>
@@ -213,7 +214,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
   </div></div>
   <div class="panel">
    <div class="summary" id="splitOut"></div>
-   <a class="btn btn-lime" id="splitWa" style="margin-top:14px" href="#" target="_blank" rel="noopener">💬 WhatsApp-la team-ku anupu</a>
+   <a class="btn btn-lime" id="splitWa" style="margin-top:14px" href="#" target="_blank" rel="noopener">💬 Send to team on WhatsApp</a>
   </div>
  </div>
 </div></section>
@@ -228,26 +229,38 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
    <div><label>Date &amp; time</label><input id="pWhen" placeholder="e.g. Sunday 7 PM"></div>
    <div><label>How many?</label><input id="pCount" type="number" value="2" min="1"></div>
    <div><label>Your mobile</label><input id="pPhone" inputmode="numeric" maxlength="10" placeholder="10 digit"></div>
-   <div class="full"><label>Note</label><input id="pNote" placeholder="e.g. Cost split pannalam, ball iruku"></div>
+   <div class="full"><label>Note</label><input id="pNote" placeholder="e.g. We can split the cost, ball available"></div>
   </div>
   <button class="btn btn-lime" style="margin-top:14px" onclick="postNeed()">📣 Post now</button></div>
-  <div class="panel"><h3>Open posts</h3><div class="list" id="postList"></div></div>
+  <div class="panel"><h3>Open posts</h3><input id="postSearch" type="search" aria-label="Search posts" placeholder="🔍 Search posts..." oninput="if(window.tcsFilter)tcsFilter(this,'#postList .item')" style="margin:10px 0"><div class="list" id="postList"></div></div>
  </div>
  <div class="panel" style="margin-top:16px">
-  <h3 style="margin-bottom:6px">🏆 Tournament nadathuriya?</h3>
-  <p style="color:var(--mut);font-size:14px;line-height:1.65;margin-bottom:14px">Turf + teams + fixtures + prize plan — TurfBook tournament enquiry anupu, Tech Career Studio team WhatsApp-la reply pannum. Tournament leads-um namma earn route dhaan.</p>
+  <h3 style="margin-bottom:6px">🏆 Planning a tournament?</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.65;margin-bottom:14px">Turf, teams, fixtures and prize plan — send a TurfBook tournament enquiry and the Tech Career Studio team will reply on WhatsApp.</p>
   <div class="form-grid">
    <div><label>Sport</label><select id="tSport"><option>Football 5s</option><option>Football 7s</option><option>Box Cricket</option></select></div>
    <div><label>Teams expected</label><input id="tTeams" type="number" value="8" min="2"></div>
    <div><label>Preferred date</label><input id="tDate" type="date"></div>
    <div><label>Your mobile</label><input id="tPhone" inputmode="numeric" maxlength="10" placeholder="10 digit"></div>
   </div>
-  <button class="btn btn-lime" style="margin-top:14px" onclick="tournamentEnquiry()">🏆 WhatsApp enquiry anupu</button>
+  <button class="btn btn-lime" style="margin-top:14px" onclick="tournamentEnquiry()">🏆 Send WhatsApp enquiry</button>
  </div>
 </div></section>
 
 <section id="owner"><div class="wrap">
  <div class="sec-head"><h2>Turf owners, <em>join here</em></h2><p>List your turf, fill empty slots and collect advance online. Setup takes under 2 minutes — name, area and price is enough, photo optional.</p></div>
+ <div class="panel" id="setupWizard" style="margin-bottom:16px" aria-label="Turf setup wizard">
+  <h3>🚀 Quick setup <span style="color:var(--mut);font-size:13px" id="wizStepLabel">Step 1 of 3</span></h3>
+  <div id="wizStep1" style="margin-top:12px"><label>Step 1 · Your turf name</label><input id="wizName" placeholder="e.g. Green Arena Turf"></div>
+  <div id="wizStep2" style="margin-top:12px;display:none"><label>Step 2 · First slot price (₹ per hour)</label><input id="wizPrice" type="number" value="800" min="100"></div>
+  <div id="wizStep3" style="margin-top:12px;display:none"><div class="summary" id="wizSummary"></div><p style="color:var(--mut);font-size:13px;margin-top:10px">Almost done — add your area and owner mobile in the form below to publish your listing.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn btn-ghost btn-sm" id="wizBack" onclick="wizGo(-1)" style="display:none">← Back</button>
+   <button class="btn btn-lime btn-sm" id="wizNext" onclick="wizGo(1)">Next →</button>
+   <button class="btn btn-ghost btn-sm" onclick="wizSkip()">Skip setup</button>
+  </div>
+ </div>
+ <p id="wizReopen" style="display:none;margin-bottom:16px"><button class="btn btn-ghost btn-sm" onclick="wizShow()">🚀 Run quick setup wizard</button></p>
  <div class="two">
   <div class="panel"><h3 style="margin-bottom:14px">Add your turf</h3><div class="form-grid">
    <div><label>Turf name</label><input id="oName" placeholder="e.g. Green Arena Turf"></div>
@@ -262,17 +275,17 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
   <button class="btn btn-lime" style="margin-top:14px" onclick="addTurf()">🏟️ List my turf</button>
   <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Your listing saves on this device and appears above instantly. At full launch, verified owners become visible to all players.</p></div>
   <div class="panel"><h3>Owner day summary</h3><div class="summary" id="ownerSummary" style="margin-top:12px"></div>
-  <p style="color:var(--mut);font-size:13px;line-height:1.65;margin-top:12px">Summary indha device-la vandha bookings base panni. Real owner dashboard-la ella bookings, advance, commission statement varum.</p></div>
+  <p style="color:var(--mut);font-size:13px;line-height:1.65;margin-top:12px">This summary is based on bookings saved on this device. The full owner dashboard will show all bookings, advances and commission statements.</p></div>
  </div>
 </div></section>
 
 <section id="plans"><div class="wrap">
- <div class="sec-head"><h2>Owner plans &amp; <em>earn model</em></h2><p>Players-ku booking free. TurfBook earns from owners: partner plan subscription + small booking commission. Owner-ku empty slot fill aana dhaan namakkum earn — rendu perukum win.</p></div>
+ <div class="sec-head"><h2>Owner plans &amp; <em>earn model</em></h2><p>Booking is free for players. TurfBook earns from owners through partner plan subscriptions and a small booking commission — owners fill empty slots, and both sides win.</p></div>
  <div class="plans" id="planGrid"></div>
  <div class="earn">
-  <div class="panel"><h3>💸 Booking commission</h3><p>Ovvoru confirmed booking-layum <b>5% commission</b> owner kitta irundhu (pilot model). ₹900 slot-na ₹45 namakku, ₹855 owner-ku. Volume vandha dhaan mass earn.</p></div>
-  <div class="panel"><h3>🏟️ Partner plans</h3><p>Owners monthly plan pay pannuvanga — listing, slot management, advance collection, WhatsApp reminders. <b>10 owners × ₹999 = ₹9,990/month</b> recurring (example calculation, guarantee illa).</p></div>
-  <div class="panel"><h3>🏆 Tournaments &amp; extras</h3><p>Tournament organising lead fee, featured turf listing, team jersey / ball partner offers — app grow aaga aaga earn routes perugum. <b>At last, we earn.</b></p></div>
+  <div class="panel"><h3>💸 Booking commission</h3><p>A <b>5% commission</b> from the owner on every confirmed booking (pilot model). On a ₹900 slot that is ₹45 to TurfBook and ₹855 to the owner.</p></div>
+  <div class="panel"><h3>🏟️ Partner plans</h3><p>Owners pay for a monthly plan covering listing, slot management, advance collection and WhatsApp reminders. <b>10 owners × ₹999 = ₹9,990/month</b> recurring (example calculation, not a guarantee).</p></div>
+  <div class="panel"><h3>🏆 Tournaments &amp; extras</h3><p>Tournament organising lead fees, featured turf listings, and team jersey / ball partner offers — more earning routes as the app grows.</p></div>
  </div>
 </div></section>
 
@@ -291,13 +304,87 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 12px;colo
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Slot, match and opponent alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find turfs near you, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="turfbook",NAME="TurfBook",PREFIXES="tm_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Slot, match and opponent alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Find turfs near you, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep bookings safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
  <p><a href="../">← Tech Career Studio</a> · TurfBook — All turfs, one app.</p>
  <p>Privacy: account, bookings &amp; posts save only on this device/browser. Payment access/confirmation only after exact amount + exact UTR verification. Sample listings are examples until real owners onboard; no fake ratings or income claims.</p>
  <p><b>© 2026 Tech Career Studio. Product of Tech Career Studio.</b></p>
 </div></footer>
 
+<style>@media print{body>*{display:none!important}#receiptPrint{display:block!important}}#receiptPrint{display:none}</style>
+<div id="receiptPrint"></div>
 <nav class="dock">
  <a href="#turfs"><span>🏟️</span>Turfs</a><a href="#book"><span>⚡</span>Book</a><a href="#split"><span>🧮</span>Split</a><a href="#players"><span>👥</span>Players</a><a href="#plans"><span>💸</span>Plans</a>
 </nav>
@@ -344,7 +431,7 @@ var SEED=[
  {id:'demo6',name:'Sixer Box Turf',area:'Ammapet',sport:'Box Cricket',price:650,flood:true,size:'95 x 42 ft',amen:['Floodlight','Net covered','Parking'],demo:true}
 ];
 function allTurfs(){return (load('tm_hide_sample',false)?[]:SEED).concat(load('tm_turfs',[]))}
-function clearSampleTurfs(){save('tm_hide_sample',true);renderTurfs();renderSlots();toast('Sample turfs cleared — add your own turf');document.getElementById('owner').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('oName').focus()},450)}
+function clearSampleTurfs(){save('tm_hide_sample',true);renderTurfs();renderSlots();if(window.tcsUndo)tcsUndo('Sample turfs cleared — add your own turf',function(){save('tm_hide_sample',false);renderTurfs();renderSlots()});else toast('Sample turfs cleared — add your own turf');document.getElementById('owner').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('oName').focus()},450)}
 var selSlot=null;
 
 function renderAreas(){
@@ -357,7 +444,7 @@ function renderTurfs(){
  renderAreas();$('sampleBar').style.display=load('tm_hide_sample',false)?'none':'block';
  var q=$('fSearch').value.toLowerCase(),sp=$('fSport').value,ar=$('fArea').value,pr=Number($('fPrice').value),fl=$('fFlood').checked;
  var list=allTurfs().filter(function(t){
-  return (!q||(t.name+' '+t.area).toLowerCase().indexOf(q)>-1)&&(!sp||t.sport===sp)&&(!ar||t.area===ar)&&(t.price<=pr)&&(!fl||t.flood);
+  return (!q||(t.name+' '+t.area+' '+t.sport+' '+(t.amen||[]).join(' ')).toLowerCase().indexOf(q)>-1)&&(!sp||t.sport===sp)&&(!ar||t.area===ar)&&(t.price<=pr)&&(!fl||t.flood);
  });
  $('turfGrid').innerHTML=list.map(function(t){
   return '<article class="turf">'+(t.photo?'<img src="'+t.photo+'" alt="" style="width:100%;height:140px;object-fit:cover;display:block">':'')+'<div class="turf-top"><span class="badge">'+(t.demo?'Sample listing':'New partner · local')+'</span><span class="spot">'+(t.flood?'💡':'☀️')+'</span></div>'
@@ -365,7 +452,8 @@ function renderTurfs(){
   +'<p class="meta">📍 '+esc(t.area)+', Salem · '+esc(t.sport)+' · '+esc(t.size)+(t.flood?' · 💡 Floodlight':' · Day only')+'</p>'
   +'<div class="chips">'+t.amen.map(function(a){return '<span class="chip">'+esc(a)+'</span>'}).join('')+'</div>'
   +'<div class="price-row"><div class="price"><b>'+money(t.price)+'</b> <span>/ hour</span></div>'
-  +'<button class="btn btn-lime btn-sm" onclick="pickTurf(\''+t.id+'\')">Book slot →</button></div></div></article>';
+  +'<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lime btn-sm" onclick="pickTurf(\''+t.id+'\')">Book slot →</button>'
+  +(t.demo?'':'<button class="btn btn-ghost btn-sm" onclick="delTurf(\''+t.id+'\')">Delete</button>')+'</span></div></div></article>';
  }).join('');
  $('turfEmpty').style.display=list.length?'none':'block';
  var cur=$('bTurf').value;
@@ -396,68 +484,124 @@ function updateSummary(){
  if(selSlot===null){$('bookSummary').innerHTML='<b>'+esc(t.name)+'</b> · '+esc(date)+'<br>Select a slot — price + advance will show here.';return}
  var adv=Math.round(t.price*0.3);
  $('bookSummary').innerHTML='<b>'+esc(t.name)+'</b> · '+esc(t.area)+'<br>📅 '+esc(date)+' · ⏰ '+hourLabel(selSlot)+' – '+hourLabel(selSlot+1)+'<br>Total: <b>'+money(t.price)+'</b> · Advance (30%): <span class="big">'+money(adv)+'</span><br>Balance '+money(t.price-adv)+' to pay at the turf.';
- $('waBook').href='https://wa.me/919047070597?text='+encodeURIComponent('Hi TurfBook, enakku '+t.name+' ('+t.area+') '+date+' '+hourLabel(selSlot)+' slot book pannanum. Total '+money(t.price));
+ $('waBook').href='https://wa.me/919047070597?text='+encodeURIComponent('Hi TurfBook, I want to book '+t.name+' ('+t.area+') on '+date+' at '+hourLabel(selSlot)+'. Total '+money(t.price));
 }
 function bookSlot(){
  var t=curTurf(),date=$('bDate').value||todayStr();
  var name=$('bName').value.trim(),phone=$('bPhone').value.trim(),team=$('bTeam').value.trim();
- if(selSlot===null){toast('Mudhal-la slot select pannu da ⚽');return}
- if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Name + correct 10-digit mobile podu da');return}
+ if(selSlot===null){toast('Please select a slot first ⚽');return}
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){toast('Enter your name and a valid 10-digit mobile number');return}
  var sess=load('tm_session',null);
  if(!sess||sess.guest){toast('Login to confirm your booking — browsing stays open');openAuth();return}
  var adv=Math.round(t.price*0.3);
  var bid='TM'+Date.now().toString(36).toUpperCase();
  var bookings=load('tm_bookings',[]);
  var clash=bookings.some(function(b){return b.turfId===t.id&&b.date===date&&b.hour===selSlot&&b.status!=='cancelled'});
- if(clash){toast('Andha slot already booked da, vera slot choose pannu');renderSlots();return}
+ if(clash){toast('That slot is already booked — please choose another slot');renderSlots();return}
  bookings.unshift({id:bid,turfId:t.id,turf:t.name,area:t.area,date:date,hour:selSlot,price:t.price,advance:adv,name:name,phone:phone,team:team,email:sess.email,status:'pending',created:new Date().toISOString()});
  save('tm_bookings',bookings);
  renderSlots();renderBookings();renderOwner();
  openCheckout('Turf booking advance — '+t.name+' '+date+' '+hourLabel(selSlot),adv,'turfbook-booking-'+bid);
 }
+function receiptText(x){
+ return 'TurfBook booking receipt\nTurf: '+x.turf+' ('+x.area+', Salem)\nDate: '+x.date+' · '+hourLabel(x.hour)+' - '+hourLabel(x.hour+1)
+ +'\nBooking ID: '+x.id+(x.team?'\nTeam: '+x.team:'')+'\nTotal: '+money(x.price)+' · Advance: '+money(x.advance)+' · Balance at turf: '+money(x.price-x.advance)
+ +'\nStatus: '+(x.status==='cancelled'?'Cancelled':'Payment verifying — confirmation only after exact amount + exact UTR verification')
+ +'\nProduct of Tech Career Studio';
+}
+function shareReceipt(id){
+ var x=load('tm_bookings',[]).filter(function(b){return b.id===id})[0];if(!x)return;
+ if(window.tcsShare)tcsShare('TurfBook booking receipt',receiptText(x));
+}
+function printReceipt(id){
+ var x=load('tm_bookings',[]).filter(function(b){return b.id===id})[0];if(!x)return;
+ $('receiptPrint').innerHTML='<div style="text-align:left;font-family:sans-serif;padding:40px;max-width:560px;margin:0 auto"><h1>⚽ TurfBook</h1><h2>Booking receipt</h2><pre style="white-space:pre-wrap;font-family:sans-serif;font-size:15px;line-height:1.7">'+esc(receiptText(x))+'</pre></div>';
+ setTimeout(function(){window.print()},150);
+}
 function renderBookings(){
- var b=load('tm_bookings',[]);
- if(!b.length){$('myBookings').innerHTML='<div class="empty">Innum booking illa da. Mela slot book pannu, inga varum. ⚽</div>';return}
+ var all=load('tm_bookings',[]);
+ if(!all.length){$('myBookings').innerHTML='<div class="empty">No bookings yet. Book a slot above and it will appear here. ⚽</div>';return}
+ var q=($('bSearch')?$('bSearch').value:'').toLowerCase();
+ var b=all.filter(function(x){return !q||(x.turf+' '+x.area+' '+x.date+' '+(x.team||'')+' '+x.id+' '+x.status).toLowerCase().indexOf(q)>-1});
+ if(!b.length){$('myBookings').innerHTML='<div class="empty">No booking matches your search. Try a different turf, date or ID.</div>';return}
  $('myBookings').innerHTML=b.map(function(x){
   var pill=x.status==='cancelled'?'<span class="pill pill-cancel">Cancelled</span>':'<span class="pill pill-pend">Payment verifying</span>';
   return '<div class="item"><div><h4>'+esc(x.turf)+' · '+hourLabel(x.hour)+' – '+hourLabel(x.hour+1)+'</h4>'
   +'<p>📅 '+esc(x.date)+' · 📍 '+esc(x.area)+' · ID '+esc(x.id)+(x.team?' · Team '+esc(x.team):'')+'<br>Total '+money(x.price)+' · Advance '+money(x.advance)+' · Balance '+money(x.price-x.advance)+' at turf</p></div>'
   +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+pill
+  +'<button class="btn btn-ghost btn-sm" onclick="shareReceipt(\''+x.id+'\')">Share receipt</button>'
+  +'<button class="btn btn-ghost btn-sm" onclick="printReceipt(\''+x.id+'\')">Print</button>'
   +(x.status!=='cancelled'?'<button class="btn btn-ghost btn-sm" onclick="cancelBooking(\''+x.id+'\')">Cancel</button>':'')
   +'</div></div>';
  }).join('');
 }
 function cancelBooking(id){
- var b=load('tm_bookings',[]).map(function(x){if(x.id===id)x.status='cancelled';return x});
- save('tm_bookings',b);renderBookings();renderSlots();renderOwner();toast('Booking cancel aagiduchu da');
+ var prev=load('tm_bookings',[]).filter(function(x){return x.id===id})[0];
+ if(!prev||prev.status==='cancelled')return;
+ var prevStatus=prev.status;
+ var doCancel=function(){
+  var b=load('tm_bookings',[]).map(function(x){if(x.id===id)x.status='cancelled';return x});
+  save('tm_bookings',b);renderBookings();renderSlots();renderOwner();
+  if(window.tcsUndo)tcsUndo('Booking cancelled',function(){
+   var r=load('tm_bookings',[]).map(function(x){if(x.id===id)x.status=prevStatus;return x});
+   save('tm_bookings',r);renderBookings();renderSlots();renderOwner();toast('Booking restored');
+  });else toast('Booking cancelled');
+ };
+ if(window.tcsConfirmDelete)tcsConfirmDelete('this booking (cancel it)',doCancel);
+ else if(confirm('Cancel this booking?'))doCancel();
+}
+function delTurf(id){
+ var turfs=load('tm_turfs',[]);var idx=turfs.findIndex(function(t){return t.id===id});
+ if(idx<0)return;var removed=turfs[idx];
+ var doDel=function(){
+  var t2=load('tm_turfs',[]).filter(function(t){return t.id!==id});
+  save('tm_turfs',t2);renderTurfs();renderSlots();
+  if(window.tcsUndo)tcsUndo('Turf listing deleted',function(){
+   var r=load('tm_turfs',[]);r.splice(Math.min(idx,r.length),0,removed);
+   save('tm_turfs',r);renderTurfs();renderSlots();toast('Turf listing restored');
+  });else toast('Turf listing deleted');
+ };
+ if(window.tcsConfirmDelete)tcsConfirmDelete('the turf listing "'+removed.name+'"',doDel);
+ else if(confirm('Delete this turf listing?'))doDel();
 }
 function calcSplit(){
  var total=Number($('sTotal').value)||0,players=Math.max(1,Number($('sPlayers').value)||1),extra=Number($('sExtra').value)||0,label=$('sLabel').value||'Turf match';
  var grand=total+extra,per=Math.ceil(grand/players);
  $('splitOut').innerHTML='<b>'+esc(label)+'</b><br>Turf '+money(total)+' + Extra '+money(extra)+' = <b>'+money(grand)+'</b><br>'+players+' players · Per head: <span class="big">'+money(per)+'</span>';
- $('splitWa').href='https://wa.me/?text='+encodeURIComponent('⚽ '+label+'\nTotal: '+money(grand)+' ('+players+' players)\nPer head: '+money(per)+'\nEllarum advance anupunga da! — TurfBook');
+ $('splitWa').href='https://wa.me/?text='+encodeURIComponent('⚽ '+label+'\nTotal: '+money(grand)+' ('+players+' players)\nPer head: '+money(per)+'\nPlease send your advance share. — TurfBook');
 }
 function postNeed(){
  var phone=$('pPhone').value.trim(),area=$('pArea').value.trim(),when=$('pWhen').value.trim();
- if(!area||!when||!/^[6-9]\d{9}$/.test(phone)){toast('Area, date/time, correct mobile podu da');return}
+ if(!area||!when||!/^[6-9]\d{9}$/.test(phone)){toast('Enter the area, date/time and a valid mobile number');return}
  var posts=load('tm_posts',[]);
  posts.unshift({type:$('pType').value,sport:$('pSport').value,area:area,when:when,count:Number($('pCount').value)||1,phone:phone,note:$('pNote').value.trim(),created:Date.now()});
- save('tm_posts',posts);renderPosts();toast('Post ready da 📣 Players paapanga');
+ save('tm_posts',posts);renderPosts();toast('Your post is live 📣 Players can now see it');
 }
 function renderPosts(){
  var p=load('tm_posts',[]);
- if(!p.length){$('postList').innerHTML='<div class="empty">Open post illa da. Need irundha nee first post pannu. 👥</div>';return}
+ if(!p.length){$('postList').innerHTML='<div class="empty">No open posts yet. Be the first to post what you need. 👥</div>';return}
  $('postList').innerHTML=p.map(function(x,i){
   return '<div class="item"><div><h4>'+esc(x.type)+' · '+esc(x.count)+' · '+esc(x.sport)+'</h4>'
   +'<p>📍 '+esc(x.area)+' · ⏰ '+esc(x.when)+(x.note?'<br>'+esc(x.note):'')+'</p></div>'
-  +'<div style="display:flex;gap:8px"><a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(x.phone)+'?text='+encodeURIComponent('Hi da, TurfBook post paathen. '+x.sport+' '+x.when+' naan varen!')+'">💬 WhatsApp</a>'
+  +'<div style="display:flex;gap:8px"><a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="https://wa.me/91'+esc(x.phone)+'?text='+encodeURIComponent('Hi, I saw your TurfBook post. I can join for '+x.sport+' on '+x.when+'!')+'">💬 WhatsApp</a>'
   +'<button class="btn btn-ghost btn-sm" onclick="delPost('+i+')">✕</button></div></div>';
  }).join('');
 }
-function delPost(i){var p=load('tm_posts',[]);p.splice(i,1);save('tm_posts',p);renderPosts()}
+function delPost(i){
+ var p=load('tm_posts',[]);if(!p[i])return;var removed=p[i];
+ var doDel=function(){
+  var p2=load('tm_posts',[]);p2.splice(i,1);save('tm_posts',p2);renderPosts();
+  if(window.tcsUndo)tcsUndo('Post deleted',function(){
+   var r=load('tm_posts',[]);r.splice(Math.min(i,r.length),0,removed);
+   save('tm_posts',r);renderPosts();toast('Post restored');
+  });
+ };
+ if(window.tcsConfirmDelete)tcsConfirmDelete('this post',doDel);
+ else if(confirm('Delete this post?'))doDel();
+}
 function tournamentEnquiry(){
  var phone=$('tPhone').value.trim();
- if(!/^[6-9]\d{9}$/.test(phone)){toast('Correct 10-digit mobile podu da');return}
+ if(!/^[6-9]\d{9}$/.test(phone)){toast('Enter a valid 10-digit mobile number');return}
  var msg='Hi TurfBook 🏆 Tournament enquiry\nSport: '+$('tSport').value+'\nTeams: '+$('tTeams').value+'\nDate: '+($('tDate').value||'flexible')+'\nMy mobile: '+phone;
  window.open('https://wa.me/919047070597?text='+encodeURIComponent(msg),'_blank');
 }
@@ -477,15 +621,15 @@ function renderOwner(){
  var today=b.filter(function(x){return x.date===todayStr()});
  var rev=b.reduce(function(s,x){return s+x.price},0),adv=b.reduce(function(s,x){return s+x.advance},0);
  var comm=Math.round(rev*0.05);
- $('ownerSummary').innerHTML='Innaiku bookings: <b>'+today.length+'</b><br>Total bookings (device): <b>'+b.length+'</b><br>Expected turf revenue: <span class="big">'+money(rev)+'</span><br>Advance expected: <b>'+money(adv)+'</b><br>TurfBook commission (5% model): <b>'+money(comm)+'</b>';
+ $('ownerSummary').innerHTML='Bookings today: <b>'+today.length+'</b><br>Total bookings (device): <b>'+b.length+'</b><br>Expected turf revenue: <span class="big">'+money(rev)+'</span><br>Advance expected: <b>'+money(adv)+'</b><br>TurfBook commission (5% model): <b>'+money(comm)+'</b>';
 }
 
 /* Pricing */
 var PLANS=[
  {name:'Trial',amt:10,per:'1 day',feats:['Turf listing live','Slot grid booking','WhatsApp booking link','Owner summary']},
- {name:'Pilot',amt:499,per:'month',feats:['Ellame Trial-la','Advance collection (30%)','Need-players posts','Booking commission 5%']},
- {name:'Popular',amt:999,per:'month',pop:true,feats:['Ellame Pilot-la','Featured listing','Tournament leads','Cost splitter + reminders','Priority support']},
- {name:'Pro',amt:1499,per:'month',feats:['Ellame Popular-la','Multi-turf (3 turfs)','Commission statement','Tournament organising support','Top search placement']}
+ {name:'Pilot',amt:499,per:'month',feats:['Everything in Trial','Advance collection (30%)','Need-players posts','Booking commission 5%']},
+ {name:'Popular',amt:999,per:'month',pop:true,feats:['Everything in Pilot','Featured listing','Tournament leads','Cost splitter + reminders','Priority support']},
+ {name:'Pro',amt:1499,per:'month',feats:['Everything in Popular','Multi-turf (3 turfs)','Commission statement','Tournament organising support','Top search placement']}
 ];
 function renderPlans(){
  $('planGrid').innerHTML=PLANS.map(function(p,i){
@@ -511,12 +655,12 @@ function openCheckout(item,baseRupees,appItem){
  curOrder={item:item,app:appItem,orderId:oid,amountPaise:amountPaise,amount:amount};
  var upi='upi://pay?pa=9047070597@fam&pn=Tech%20Career%20Studio&am='+amount+'&cu=INR&tn='+encodeURIComponent(oid);
  var qr='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(upi);
- $('payBody').innerHTML='<h3>Pay advance / plan 💸</h3><p class="sub">'+esc(item)+'<br>Exact amount dhaan pay pannanum — paise-um serthu. Verify aanadhum dhaan confirmation/access.</p>'
+ $('payBody').innerHTML='<h3>Pay advance / plan 💸</h3><p class="sub">'+esc(item)+'<br>Please pay the exact amount, including paise. Confirmation/access follows only after verification.</p>'
  +'<div class="center"><div class="summary" style="text-align:center">Order ID: <b>'+oid+'</b><br><span class="big">₹'+amount+'</span><br>UPI ID: <b>9047070597@fam</b></div>'
  +'<img class="qr" alt="FamPay UPI QR" src="'+qr+'">'
- +'<a class="btn btn-lime" href="'+upi+'">📱 UPI app-la pay pannu</a></div>'
+ +'<a class="btn btn-lime" href="'+upi+'">📱 Pay in UPI app</a></div>'
  +'<div class="stack" style="margin-top:16px"><div><label>Your email</label><input id="payEmail" type="email" placeholder="you@gmail.com"></div>'
- +'<div><label>12-digit UTR (payment apram varum)</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="123456789012"></div>'
+ +'<div><label>12-digit UTR (from your payment)</label><input id="payUtr" inputmode="numeric" maxlength="12" placeholder="123456789012"></div>'
  +'<div class="err" id="payErr"></div>'
  +'<button class="btn btn-lime" onclick="submitPay()">✅ Paid — Verify</button></div>';
  var sess=load('tm_session',null);
@@ -525,14 +669,14 @@ function openCheckout(item,baseRupees,appItem){
 }
 function submitPay(){
  var email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!/^\d{12}$/.test(utr)){$('payErr').textContent='Correct email + 12-digit UTR podu da.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!/^\d{12}$/.test(utr)){$('payErr').textContent='Enter a valid email and the 12-digit UTR.';return}
  var body='PAYVERIFY\nAPP: '+curOrder.app+'\nORDER_ID: '+curOrder.orderId+'\nITEM: '+curOrder.item+'\nAMOUNT_PAISE: '+curOrder.amountPaise+'\nEMAIL: '+email+'\nUTR: '+utr;
  var mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+curOrder.orderId)+'&body='+encodeURIComponent(body);
  $('payBody').innerHTML='<div class="center"><div style="font-size:52px">⏳</div><h3>Wait few minutes,<br>we are verifying your payment</h3>'
- +'<p class="sub">Exact amount + exact UTR rendu-me match aanadhum dhaan confirmation/access varum. Screenshot vechi unlock kedayadhu.</p>'
+ +'<p class="sub">Confirmation/access is given only when the exact amount and exact UTR both match. A screenshot alone never unlocks it.</p>'
  +'<p class="sub">Order ID: <b>'+curOrder.orderId+'</b> · Amount: <b>₹'+curOrder.amount+'</b></p>'
- +'<a class="btn btn-lime" href="'+mail+'">📧 Verification record anupu</a>'
- +'<p class="sub" style="margin-top:12px">Indha button tap panni mail send pannu — adhu dhaan auto-verify start aagum.</p>'
+ +'<a class="btn btn-lime" href="'+mail+'">📧 Send verification record</a>'
+ +'<p class="sub" style="margin-top:12px">Tap this button to send the email — that starts auto-verification.</p>'
  +'<button class="btn btn-ghost" onclick="closeModal(\'payModal\')">Close</button></div>';
 }
 
@@ -544,27 +688,27 @@ function authTab(m){
  authMode=m;
  $('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
  $('suNameWrap').style.display=m==='signup'?'block':'none';$('suPhoneWrap').style.display=m==='signup'?'block':'none';
- $('authGo').textContent=m==='signup'?'Signup pannu':'Login';
+ $('authGo').textContent=m==='signup'?'Sign up':'Login';
  $('authErr').textContent='';
 }
 function doAuth(){
  var email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
  var users=load('tm_users',{});
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6){$('authErr').textContent='Correct email + minimum 6 character password podu da.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6){$('authErr').textContent='Enter a valid email and a password of at least 6 characters.';return}
  if(authMode==='signup'){
   var name=$('aName').value.trim(),phone=$('aPhone').value.trim();
-  if(!name||!/^[6-9]\d{9}$/.test(phone)){$('authErr').textContent='Name + correct 10-digit mobile podu da.';return}
-  if(users[email]){$('authErr').textContent='Indha email already signup aagiruku da, login pannu.';return}
+  if(!name||!/^[6-9]\d{9}$/.test(phone)){$('authErr').textContent='Enter your name and a valid 10-digit mobile number.';return}
+  if(users[email]){$('authErr').textContent='This email is already registered. Please log in.';return}
   users[email]={name:name,phone:phone,pass:hash(pass)};save('tm_users',users);
   save('tm_session',{email:email,name:name});
  }else{
-  if(!users[email]||users[email].pass!==hash(pass)){$('authErr').textContent='Email / password wrong da. Signup pannalana signup pannu.';return}
+  if(!users[email]||users[email].pass!==hash(pass)){$('authErr').textContent='Email or password is incorrect. New here? Please sign up.';return}
   save('tm_session',{email:email,name:users[email].name});
  }
- closeModal('authModal');renderAuth();toast('Welcome ⚽ Login aagiduchu');
+ closeModal('authModal');renderAuth();toast('Welcome ⚽ You are logged in');
 }
 /* browsing needs no account; login only at booking/purchase */
-function logout(){localStorage.removeItem('tm_session');renderAuth();toast('Logout aagiduchu da')}
+function logout(){localStorage.removeItem('tm_session');renderAuth();toast('You have been logged out')}
 function renderAuth(){
  var s=load('tm_session',null);
  if(s&&!s.guest){$('authBtn').textContent='👋 '+s.name.split(' ')[0]+' · Logout';$('authBtn').onclick=logout;
@@ -572,9 +716,44 @@ function renderAuth(){
  }else{$('authBtn').textContent='Login / Signup';$('authBtn').onclick=openAuth}
 }
 
+/* Quick setup wizard (3 steps, skippable) */
+var wizStep=1;
+function wizRender(){
+ [1,2,3].forEach(function(n){$('wizStep'+n).style.display=n===wizStep?'block':'none'});
+ $('wizStepLabel').textContent='Step '+wizStep+' of 3';
+ $('wizBack').style.display=wizStep>1?'':'none';
+ $('wizNext').textContent=wizStep===3?'Finish — complete my listing':'Next →';
+ if(wizStep===3)$('wizSummary').innerHTML='<b>'+esc($('wizName').value.trim())+'</b><br>First slot price: <span class="big">'+money(Math.max(100,Number($('wizPrice').value)||800))+'</span> / hour';
+}
+function wizGo(dir){
+ if(dir>0&&wizStep===1&&!$('wizName').value.trim()){toast('Enter your turf name to continue, or skip setup');$('wizName').focus();return}
+ if(dir>0&&wizStep===2&&(Number($('wizPrice').value)||0)<100){toast('Enter a slot price of at least ₹100 per hour');$('wizPrice').focus();return}
+ if(dir>0&&wizStep===3){wizFinish();return}
+ wizStep=Math.min(3,Math.max(1,wizStep+dir));wizRender();
+ var f=wizStep===1?$('wizName'):wizStep===2?$('wizPrice'):null;if(f)f.focus();
+}
+function wizFinish(){
+ $('oName').value=$('wizName').value.trim();
+ $('oPrice').value=Math.max(100,Number($('wizPrice').value)||800);
+ save('tm_wizard_done',true);
+ $('setupWizard').style.display='none';$('wizReopen').style.display='block';
+ toast('Setup saved — add area and owner mobile to publish');
+ $('oArea').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('oArea').focus()},450);
+}
+function wizSkip(){
+ save('tm_wizard_done',true);
+ $('setupWizard').style.display='none';$('wizReopen').style.display='block';
+ toast('Setup skipped — you can list your turf in the form below');
+}
+function wizShow(){
+ wizStep=1;$('setupWizard').style.display='block';$('wizReopen').style.display='none';wizRender();
+ document.getElementById('owner').scrollIntoView({behavior:'smooth'});
+}
+
 /* Init */
 $('bDate').value=todayStr();$('bDate').min=todayStr();
 renderTurfs();renderSlots();renderBookings();calcSplit();renderPosts();renderOwner();renderPlans();renderAuth();
+if(load('tm_wizard_done',false)||load('tm_turfs',[]).length){$('setupWizard').style.display='none';$('wizReopen').style.display='block'}else wizRender();
 document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')})});
 </script>
 

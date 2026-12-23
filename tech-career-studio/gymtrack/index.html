@@ -55,7 +55,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <div class="hero"><div class="wrap">
 <span class="badge">Gyms • Fitness Studios • Salem → India</span>
 <h1>Members. Expiry.<br>Workout. <em>All in one app.</em></h1>
-<p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Register notebook-ku bye sollunga.</p>
+<p>Member register + membership expiry alerts, daily check-in, goal-based workout plan generator, BMI + diet calorie calculator, fee due list, WhatsApp reminders. Say goodbye to the register notebook.</p>
 <div class="cta"><a class="btn" href="#app" style="text-decoration:none">▶ Start with my members</a><button class="btn ghost" onclick="clearSample()">Clear sample data, start my own</button><a class="btn ghost" href="#pricing">See plans · ₹10 trial</a></div>
 <p class="note" style="margin-top:14px">No account needed to start. Members marked SAMPLE are examples; your data saves on this device only. Workout/diet is general fitness guidance, not medical advice.</p>
 <div class="stats">
@@ -82,12 +82,12 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <div><label>Paid ₹</label><input id="mPaid" type="number" min="0" value="1000"></div>
 <div><label>Photo (optional)</label><input id="mPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
 <button class="btn" type="submit">Add Member</button></form></div>
-<div class="row mt"><input id="memSearch" placeholder="🔍 Search member..." style="max-width:340px" oninput="renderMembers()"></div>
+<div class="row mt"><input id="memSearch" placeholder="🔍 Search member name or phone..." style="max-width:340px" oninput="renderMembers()"><select id="memFilter" style="max-width:220px" onchange="renderMembers()"><option value="all">All members</option><option value="active">Active</option><option value="expiring">Expiring in 7 days</option><option value="expired">Expired</option><option value="due">Fee due</option></select><span class="note" id="memCount"></span></div>
 <div class="grid mt" id="memGrid"></div></div>
 
 <div class="panel" id="p-checkin">
-<div class="card"><h3>✅ Indhaiku Check-in — <span id="chkDate"></span></h3>
-<p class="note">Vandha members-ku tick podunga, Savenga.</p><div id="chkList" class="mt"></div>
+<div class="card"><h3>✅ Today's Check-in — <span id="chkDate"></span></h3>
+<p class="note">Tick the members who came in today, then save.</p><div id="chkList" class="mt"></div>
 <div class="row mt"><button class="btn" onclick="saveCheckin()">Save Check-in</button><b id="chkResult"></b></div></div></div>
 
 <div class="panel" id="p-workout">
@@ -109,12 +109,12 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 <div><label>Goal</label><select id="bGoal"><option value="-500">Fat Loss</option><option value="0" selected>Maintain</option><option value="300">Muscle Gain</option></select></div>
 <button class="btn" type="submit">Calculate</button></form>
 <div id="bmiOut" class="mt"></div>
-<p class="note mt">General fitness estimate dhaan — medical / dietitian advice illa. Health condition irundha doctor-a paarunga.</p></div></div>
+<p class="note mt">This is a general fitness estimate only — not medical or dietitian advice. If you have a health condition, please see a doctor.</p></div></div>
 
 <div class="panel" id="p-fees">
 <h3 style="margin-bottom:12px">🔴 Fee Due &amp; Expiry List</h3>
-<div class="tblwrap"><table><thead><tr><th>Member</th><th>Expiry</th><th>Fee</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead><tbody id="dueBody"></tbody></table></div>
-<div class="card mt"><h3>💰 Payment Record Pannu</h3><form class="form" id="payForm">
+<div class="row" style="margin-bottom:12px"><button class="btn sm" onclick="w2PrintFees()">🖨 Print fee report</button><button class="btn sm ghost" onclick="w2ShareFees()">Share fee report</button></div><div class="tblwrap"><table><thead><tr><th>Member</th><th>Expiry</th><th>Fee</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead><tbody id="dueBody"></tbody></table></div>
+<div class="card mt"><h3>💰 Record a Payment</h3><form class="form" id="payForm">
 <div><label>Member</label><select id="payMember" required></select></div>
 <div><label>Amount ₹</label><input id="payAmt" type="number" min="1" required placeholder="1000"></div>
 <div><label>Renew (months)</label><select id="payRenew"><option value="0">No renewal</option><option value="1">+1 Month</option><option value="3">+3 Months</option><option value="6">+6 Months</option><option value="12">+12 Months</option></select></div>
@@ -122,11 +122,11 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 </div></section>
 
 <section id="pricing"><div class="wrap">
-<h2>💎 Pricing <em>Plans</em></h2><p class="sub">₹10 trial-la full app test pannunga. FamPay UPI — exact amount + UTR verify aanadhum dhaan access unlock.</p>
+<h2>💎 Pricing <em>Plans</em></h2><p class="sub">Try the full app with the ₹10 trial. FamPay UPI — access unlocks only after the exact amount + UTR are verified.</p>
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Member data indha device/browser-la mattum (localStorage). Server-ku pogadhu. Password hash panni save aagum, OTP kedayadhu. Sample data is labelled SAMPLE — no fake members or ratings. Workout &amp; diet general guidance dhaan, medical claims illa.</p>
+<h3>🔒 Privacy</h3><p>Member data stays only in this device/browser (localStorage) and is never sent to a server. Passwords are saved hashed; there is no OTP. Sample data is labelled SAMPLE — no fake members or ratings. Workout &amp; diet content is general guidance only, with no medical claims.</p>
 </div></div></section>
 
 
@@ -144,13 +144,85 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;color:var
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Expiry, fee and workout reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Members find your gym easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep member records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
-<footer><div class="wrap"><b>GymTrack</b> — gyms &amp; fitness studios-ku smart manager.<br>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="gymtrack",NAME="GymTrack",PREFIXES="gymtrack_members,gymtrack_checkins,gymtrack_profile,gymtrack_setup_done".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Expiry, fee and workout reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Members find your gym easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep member records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer><div class="wrap"><b>GymTrack</b> — a smart manager for gyms &amp; fitness studios.<br>
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu<br><br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <div class="modal" id="authModal"><div class="sheet">
-<h3 id="authTitle">Signup</h3><p class="note">Email + password mattum. OTP illa. Account indha device-la local-only.</p>
+<h3 id="authTitle">Signup</h3><p class="note">Email + password only. No OTP. Your account is local to this device.</p>
 <form id="authForm" class="mt" style="display:grid;gap:12px">
 <div id="nameRow"><label>Your Name / Gym Name</label><input id="aName" placeholder="e.g. Iron Paradise Gym"></div>
 <div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
@@ -199,32 +271,36 @@ function expiryPill(m){const d=daysLeft(m.expiry);
 if(d<0)return '<span class="pill due">Expired '+Math.abs(d)+'d ago</span>';
 if(d<=7)return '<span class="pill due">⚠ '+d+' days left</span>';
 return '<span class="pill ok">Active • '+d+'d left</span>'}
-function renderMembers(){const q=($('memSearch').value||'').toLowerCase();
-const list=members.filter(m=>m.name.toLowerCase().includes(q));
+function renderMembers(){const q=($('memSearch').value||'').toLowerCase();const f=($('memFilter')||{}).value||'all';
+const list=members.filter(m=>((m.name+' '+(m.phone||'')).toLowerCase().includes(q))&&(f==='all'||(f==='active'&&daysLeft(m.expiry)>=0)||(f==='expiring'&&daysLeft(m.expiry)>=0&&daysLeft(m.expiry)<=7)||(f==='expired'&&daysLeft(m.expiry)<0)||(f==='due'&&m.fee>m.paid)));
+if($('memCount'))$('memCount').textContent=list.length+' of '+members.length+' members';
 $('memGrid').innerHTML=list.length?list.map(m=>{const due=Math.max(0,m.fee-m.paid);
 const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: membership expiry '+m.expiry+(due?', fee due '+inr(due):'')+'. — Tech Career Studio');
 return `<div class="card">${m.photo?`<img src="${m.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`:''}<div class="row" style="justify-content:space-between"><h3>💪 ${esc(m.name)}</h3>${m.sample?'<span class="pill sample">Sample</span>':''}</div>
 <p>Expiry <b>${m.expiry}</b> ${expiryPill(m)}<br>Fee ${inr(m.fee)} • Paid ${inr(m.paid)} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Paid ✓</span>'}</p>
-<div class="row mt">${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 WhatsApp</a>`:'<span class="pill info">Phone illa</span>'}
-<button class="btn sm ghost" onclick="delMember(${m.id})">Delete</button></div></div>`}).join('')
-:'<div class="card"><p>No members yet. Add your first member with the form above.</p></div>';
+<div class="row mt">${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 WhatsApp</a>`:'<span class="pill info">No phone</span>'}
+<button class="btn sm ghost" onclick="w2ShareMember(${m.id})">Share receipt</button><button class="btn sm ghost" onclick="delMember(${m.id})">Delete</button></div></div>`}).join('')
+:(members.length?'<div class="card"><p>No members match your search/filter. <button class="btn sm ghost" onclick="document.getElementById(\'memSearch\').value=\'\';document.getElementById(\'memFilter\').value=\'all\';renderMembers()">Clear search</button></p></div>':'<div class="card"><p>No members yet. Add your first member with the form above.</p></div>');
 $('payMember').innerHTML=members.map(m=>`<option value="${m.id}">${esc(m.name)} — expiry ${m.expiry}</option>`).join('');
 renderStats();renderCheckin();renderDue()}
 $('memForm').onsubmit=e=>{e.preventDefault();
 members.push({id:Date.now(),name:$('mName').value.trim(),phone:$('mPhone').value.trim(),
 fee:+$('mFee').value||0,paid:+$('mPaid').value||0,expiry:addMonths(today(),$('mPlan').value),photo:photoData});photoData='';
 save('members',members);e.target.reset();$('mFee').value=1000;$('mPaid').value=1000;renderMembers();toast('💪 Member added!')};
-function delMember(id){if(!confirm('Indha member delete pannava?'))return;members=members.filter(m=>m.id!=id);save('members',members);renderMembers();toast('Deleted')}
+function delMember(id){const idx=members.findIndex(m=>m.id==id);if(idx<0)return;const removed=members[idx];
+const doDel=()=>{members.splice(idx,1);save('members',members);renderMembers();
+if(window.tcsUndo)tcsUndo('Deleted '+removed.name,()=>{members.splice(Math.min(idx,members.length),0,removed);save('members',members);renderMembers()});else toast('Deleted')};
+if(window.tcsConfirmDelete)tcsConfirmDelete(removed.name,doDel);else if(confirm('Delete '+removed.name+'?'))doDel()}
 
 /* ---------- check-in ---------- */
 $('chkDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 function renderCheckin(){const saved=checkins[today()]||{};
 $('chkList').innerHTML=members.length?members.map(m=>`<label style="display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:#fff;padding:10px 4px;border-bottom:1px solid var(--line)">
 <input type="checkbox" class="chkBox" value="${m.id}" ${saved[m.id]?'checked':''} style="width:22px;height:22px;accent-color:var(--volt);flex:none">
-<b>${esc(m.name)}</b> ${expiryPill(m)}</label>`).join(''):'<p class="note">Members add pannunga first.</p>';
+<b>${esc(m.name)}</b> ${expiryPill(m)}</label>`).join(''):'<p class="note">No members yet — add your first member in the Members tab.</p>';
 updateChk()}
 function updateChk(){const on=document.querySelectorAll('.chkBox:checked').length;
-$('chkResult').textContent=on+' members vandhirukanga indhaiku';$('stCheckin').textContent=on}
+$('chkResult').textContent=on+' members checked in today';$('stCheckin').textContent=on}
 document.addEventListener('change',e=>{if(e.target.classList.contains('chkBox'))updateChk()});
 function saveCheckin(){const rec={};document.querySelectorAll('.chkBox').forEach(c=>rec[c.value]=c.checked);
 checkins[today()]=rec;save('checkins',checkins);toast('✅ Check-in saved — '+$('chkResult').textContent)}
@@ -259,14 +335,14 @@ const DAYPLANS={3:['full','cardio','full'],4:['upper','lower','push','pull'],5:[
 const DAYNAMES={full:'Full Body',push:'Push — Chest/Shoulders/Triceps',pull:'Pull — Back/Biceps',legs:'Legs',upper:'Upper Body',lower:'Lower Body',arms:'Arms + Core',cardio:'Cardio + Core'};
 $('woForm').onsubmit=e=>{e.preventDefault();const goal=$('wGoal').value,level=$('wLevel').value,days=+$('wDays').value,eq=$('wEquip').value;
 const adj=level==='beginner'?'Beginner: sets 2-3, light weight, form first. Rest 90s.'
-:level==='advanced'?'Advanced: last set failure varaikum, rest 60s, progressive overload weekly.'
-:'Intermediate: last 2 reps kashtama irukanum, rest 60-90s.';
-const fin=goal==='fat'?'Finisher: 10 min incline walk / cycling ovvoru session apramum.'
+:level==='advanced'?'Advanced: take the last set close to failure, rest 60s, progressive overload weekly.'
+:'Intermediate: the last 2 reps should feel hard, rest 60-90s.';
+const fin=goal==='fat'?'Finisher: 10 min incline walk / cycling after every session.'
 :goal==='muscle'?'Muscle tip: protein daily bodyweight × 1.6-2g, sleep 7-8 hrs.'
 :goal==='strength'?'Strength tip: main lift heavy 4-6 reps, full rest 2-3 min.'
-:'Fitness tip: consistency dhaan mukkiyam — week-ku '+days+' days miss pannadhinga.';
+:'Fitness tip: consistency matters most — do not miss your '+days+' days a week.';
 $('woOut').innerHTML=DAYPLANS[days].map((d,i)=>`<div class="day"><b>Day ${i+1} — ${DAYNAMES[d]}</b><p>${SPLITS[eq][d]}</p></div>`).join('')
-+`<p class="note mt">🎯 ${adj}<br>🔥 ${fin}<br>Warm-up 5 min + stretching kandippa. Pain vandha stop panni trainer/doctor-a paarunga — general guidance dhaan.</p>`;
++`<p class="note mt">🎯 ${adj}<br>🔥 ${fin}<br>Always warm up for 5 min + stretch. If you feel pain, stop and see a trainer/doctor — this is general guidance only.</p>`;
 toast('🏋️ Plan ready!')};
 
 /* ---------- BMI / diet ---------- */
@@ -280,19 +356,19 @@ const protein=Math.round(w*1.8),water=(w*0.035).toFixed(1);
 $('bmiOut').innerHTML=`<div class="grid">
 <div class="card"><h3>BMI ${bmi.toFixed(1)}</h3><p>${cat} (healthy range 18.5–24.9)</p></div>
 <div class="card"><h3>${target} kcal/day</h3><p>Maintenance ${tdee} kcal • BMR ${bmr} kcal</p></div>
-<div class="card"><h3>Protein ${protein}g/day</h3><p>Egg, chicken, fish, paneer, soya, dal, milk — spread panni saapdunga</p></div>
-<div class="card"><h3>Water ${water} L/day</h3><p>Workout days-la konjam extra. Sugar drinks avoid pannunga</p></div></div>
-<p class="note mt">Sample day: Breakfast idli/dosa + egg • Lunch rice + dal + veg + curd • Snack banana + nuts • Dinner chapati + paneer/chicken + veg. Total ~${target} kcal aim pannunga.</p>`;
+<div class="card"><h3>Protein ${protein}g/day</h3><p>Egg, chicken, fish, paneer, soya, dal, milk — spread it across the day</p></div>
+<div class="card"><h3>Water ${water} L/day</h3><p>Drink a little extra on workout days. Avoid sugary drinks.</p></div></div>
+<p class="note mt">Sample day: Breakfast idli/dosa + egg • Lunch rice + dal + veg + curd • Snack banana + nuts • Dinner chapati + paneer/chicken + veg. Aim for ~${target} kcal in total.</p>`;
 toast('🥗 Calculation ready!')};
 
 /* ---------- fees due ---------- */
 function renderDue(){
 $('dueBody').innerHTML=members.length?members.map(m=>{const due=Math.max(0,m.fee-m.paid);
-const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: '+(due?'fee due '+inr(due)+'. ':'')+'Membership expiry '+m.expiry+'. Renew pannunga! — Tech Career Studio');
+const wa=waLink(m.phone,'Hi '+m.name+'! GymTrack reminder: '+(due?'fee due '+inr(due)+'. ':'')+'Membership expiry '+m.expiry+'. Please renew! — Tech Career Studio');
 return `<tr><td><b>${esc(m.name)}</b>${m.sample?' <span class="pill sample">Sample</span>':''}</td><td>${m.expiry}<br>${expiryPill(m)}</td>
 <td>${inr(m.fee)}</td><td>${inr(m.paid)}</td><td>${due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>'}</td>
 <td>${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')
-:'<tr><td colspan="6">Members illa</td></tr>'}
+:'<tr><td colspan="6">No members yet — add your first member to see fees and expiry here.</td></tr>'}
 $('payForm').onsubmit=e=>{e.preventDefault();const m=members.find(x=>x.id==$('payMember').value);if(!m)return;
 m.paid+=+$('payAmt').value;const r=+$('payRenew').value;
 if(r>0)m.expiry=addMonths(daysLeft(m.expiry)<0?today():m.expiry,r);
@@ -307,18 +383,18 @@ function openAuth(m){authMode=m;$('authModal').classList.add('on');$('authErr').
 $('authTitle').textContent=m==='signup'?'🏋️ GymTrack Signup':'🔑 GymTrack Login';
 $('authBtn').textContent=m==='signup'?'Create Account':'Login';
 $('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.display=m==='signup'?'block':'none';
-$('authSwitch').innerHTML=m==='signup'?'Already account iruka? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
-:'Account illaya? <a href="#" onclick="openAuth(\'signup\');return false"><b>Signup pannu</b></a>'}
+$('authSwitch').innerHTML=m==='signup'?'Already have an account? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
+ :'No account yet? <a href="#" onclick="openAuth(\'signup\');return false"><b>Sign up</b></a>'}
 function closeModal(id){$(id).classList.remove('on')}
 $('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
 let users=load('users',{});
 if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
-if(!name)return $('authErr').textContent='Name podunga';
-if(phone.length!==10)return $('authErr').textContent='Correct 10-digit Indian phone podunga';
-if(users[email])return $('authErr').textContent='Indha email already registered — login pannunga';
+if(!name)return $('authErr').textContent='Please enter your name';
+if(phone.length!==10)return $('authErr').textContent='Please enter a correct 10-digit Indian phone number';
+if(users[email])return $('authErr').textContent='This email is already registered — please log in';
 users[email]={name,phone,pass:hash(pass)};save('users',users);save('session',{email,name});
 toast('🎉 Welcome '+name+'!')}
-else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email / password wrong da';
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email or password is incorrect';
 save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
 closeModal('authModal');renderAuth()};
 function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
@@ -330,8 +406,8 @@ $('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <b
 const PLANS=[
 {name:'Trial',base:10,per:'1 day',feats:['Full app access 1 day','Members + check-in + expiry','Workout + BMI/diet tools','WhatsApp reminders']},
 {name:'Pilot',base:499,per:'month',feats:['Up to 100 members','Expiry + fee due alerts','Daily check-in','Workout plan generator']},
-{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 members','Ellame Pilot-la ulladhu','BMI + diet calculator','Priority support (WhatsApp)','Renewal reminder templates']},
-{name:'Pro',base:1499,per:'month',feats:['Unlimited members','Multi-branch ready','Ellame Popular-la ulladhu','Setup help from TCS team']}];
+{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 members','Everything in Pilot','BMI + diet calculator','Priority support (WhatsApp)','Renewal reminder templates']},
+{name:'Pro',base:1499,per:'month',feats:['Unlimited members','Multi-branch ready','Everything in Popular','Setup help from TCS team']}];
 $('plans').innerHTML=PLANS.map((p,i)=>`<div class="plan ${p.pop?'pop':''}">
 ${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
 <div class="price">₹${p.base}<small>/${p.per}</small></div>
@@ -345,28 +421,28 @@ const amt=(paise/100).toFixed(2);
 const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Tech Career Studio')+'&am='+amt+'&cu=INR&tn='+order.id;
 const s=load('session',null);
 $('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
-<p class="note">Exact amount <b>₹${amt}</b> (unique paise) FamPay Pay with UPInga. Order: <b>${order.id}</b></p>
+<p class="note">Pay the exact amount <b>₹${amt}</b> (unique paise) with FamPay UPI. Order: <b>${order.id}</b></p>
 <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(upi)}">
 <p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
-<a class="btn" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 UPI App-la Pay Pannu ₹${amt}</a>
+<a class="btn" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 Pay ₹${amt} in your UPI app</a>
 <form id="utrForm" style="display:grid;gap:12px">
-<div><label>Your Email (access code varum)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
-<div><label>12-Digit UTR (payment apram varum)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
+<div><label>Your Email (access code will be sent here)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
+<div><label>12-Digit UTR (from your payment)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
 <p class="err" id="payErr"></p><button class="btn" type="submit">Paid ✓ Verify</button></form>
-<p class="note mt">Screenshot vachu unlock aagadhu — exact amount + exact UTR match aanadhum dhaan access. Adhu dhaan safe.</p>
+<p class="note mt">A screenshot cannot unlock access — only an exact amount + exact UTR match can. That keeps it safe.</p>
 <button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button>`;
 $('payModal').classList.add('on');
 $('utrForm').onsubmit=e=>{e.preventDefault();submitPayment()}}
 function submitPayment(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
-if(!/^\d{12}$/.test(utr)){$('payErr').textContent='12-digit UTR correct-a podunga';return}
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='Please enter the correct 12-digit UTR';return}
 const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.item,'AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
 const mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
 $('paySheet').innerHTML=`<div style="text-align:center"><div class="spin"></div>
 <h3>⏳ Wait few minutes, we are verifying your payment</h3>
 <p class="note mt">Order <b>${order.id}</b> • ₹${(order.paise/100).toFixed(2)}<br>
-Exact amount + UTR match aanadhum access code <b>${esc(email)}</b>-ku email aagum. Neenga wait panna vendam, automatic check nadakum.</p>
-<a class="btn mt" style="display:inline-block" href="${mail}">📧 Verification Email Anupu (1 tap)</a>
-<p class="note mt">Indha email dhaan verification start pannum — kandippa anupunga.</p>
+When the exact amount + UTR match, your access code is emailed to <b>${esc(email)}</b>. You do not need to wait — checking is automatic.</p>
+<a class="btn mt" style="display:inline-block" href="${mail}">📧 Send verification email (1 tap)</a>
+<p class="note mt">This email starts the verification — please make sure to send it.</p>
 <button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button></div>`}
 
 renderAuth();renderMembers();
@@ -432,4 +508,70 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+<!--tcs-wave2d--><style id="tcs-wave2d-css">
+.w2card{max-width:860px;margin:18px auto;padding:20px;border-radius:16px;background:#fff;color:#14202e;border:1px solid rgba(128,128,128,.4);box-shadow:0 10px 34px rgba(0,0,0,.14);font-family:inherit}
+.w2card h2{margin:0 0 6px;font-size:1.3rem;color:#14202e}.w2card p{opacity:.85;line-height:1.55;margin:6px 0}
+.w2card label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 5px;color:#14202e}
+.w2card input,.w2card select{width:100%;padding:12px;border:1px solid #b9c4cf;border-radius:10px;font-size:1rem;background:#fff;color:#14202e}
+.w2row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.w2row button{padding:11px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:800;background:#0f766e;color:#fff}
+.w2row button.alt{background:transparent;color:#14202e;border:1px solid #9fb0bf}.w2err{color:#b91c1c;font-weight:700;min-height:20px}
+.w2steps{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e}
+#w2print{display:none}
+@media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
+</style>
+<section class="w2card" id="w2setup" style="display:none" aria-label="Quick setup">
+<div class="w2steps" id="w2stepLabel">Step 1 of 3 · No login needed</div>
+<h2>🏋️ Welcome to GymTrack</h2><p>Set up in under a minute. Every step is skippable, and your data stays on this device.</p>
+<div id="w2s1"><label>Your gym name</label><input id="w2name" placeholder="e.g. Iron Paradise Gym"></div>
+<div id="w2s2" style="display:none"><label>First member name</label><input id="w2item" placeholder="e.g. Karthik S"><label>Monthly fee ₹</label><input id="w2price" type="number" min="0" value="1000"><label>Member phone (optional, for WhatsApp reminders)</label><input id="w2phone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"><p>Adding your first member replaces the sample members.</p></div>
+<div id="w2s3" style="display:none"><p id="w2done" style="font-size:1.05rem"></p><p>Tip: export a backup from “Your Data &amp; Backup” below so your data is safe if you change phones.</p></div>
+<p class="w2err" id="w2err"></p>
+<div class="w2row"><button type="button" class="alt" id="w2back" style="display:none" onclick="w2Go(-1)">Back</button>
+<button type="button" id="w2next" onclick="w2Go(1)">Continue</button>
+<button type="button" class="alt" id="w2skipStep" onclick="w2Go(1,true)">Skip this step</button>
+<button type="button" class="alt" onclick="w2Finish(true)">Skip setup</button></div></section>
+<div id="w2print"></div>
+<script id="tcs-wave2d-js">
+var w2step=1;
+function w2Show(){[1,2,3].forEach(function(n){document.getElementById('w2s'+n).style.display=n===w2step?'block':'none'});
+document.getElementById('w2stepLabel').textContent='Step '+w2step+' of 3 · No login needed';
+document.getElementById('w2back').style.display=w2step>1?'':'none';
+document.getElementById('w2skipStep').style.display=w2step<3?'':'none';
+document.getElementById('w2next').textContent=w2step===3?'Finish':'Continue';
+document.getElementById('w2err').textContent='';}
+function w2Finish(skipped){try{localStorage.setItem('gymtrack_setup_done','1')}catch(e){}
+var c=document.getElementById('w2setup');if(c)c.style.display='none';
+if(window.tcsToast)tcsToast(skipped?'Setup skipped — you can start using the app right away':'Setup complete ✅');}
+function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Tech Career Studio. Product of Tech Career Studio.';window.print();}
+
+function w2Go(dir,skip){var err=document.getElementById('w2err');
+ if(dir<0){w2step=Math.max(1,w2step-1);w2Show();return}
+ if(w2step===3){w2Finish(false);return}
+ if(w2step===1){var name=document.getElementById('w2name').value.trim();
+  if(!skip&&!name){err.textContent='Please enter your gym name, or skip this step.';return}
+  if(name)save('profile',{gymName:name});}
+ if(w2step===2){var mn=document.getElementById('w2item').value.trim(),fee=+document.getElementById('w2price').value||0,ph=document.getElementById('w2phone').value.trim();
+  if(!skip&&!mn){err.textContent='Please enter the member name, or skip this step.';return}
+  if(mn){members=members.filter(function(m){return !m.sample&&!m.demo});
+   members.push({id:Date.now(),name:mn,phone:ph,fee:fee,paid:fee,expiry:addMonths(today(),1)});save('members',members);renderMembers();}
+  var prof=load('profile',{});document.getElementById('w2done').textContent='🎉 '+(prof.gymName?prof.gymName+' is':'Your gym is')+' ready'+(mn?' — '+mn+' added as your first member.':' — add your first member whenever you are ready.');}
+ w2step=Math.min(3,w2step+1);w2Show();}
+function w2FeeText(){if(!members.length)return 'No members yet.';
+ var lines=members.map(function(m){var due=Math.max(0,m.fee-m.paid);return m.name+' — expiry '+m.expiry+', fee '+inr(m.fee)+', paid '+inr(m.paid)+', due '+inr(due)});
+ lines.push('Total due: '+inr(members.reduce(function(a,m){return a+Math.max(0,m.fee-m.paid)},0)));return lines.join('\n');}
+function w2PrintFees(){w2Print('GymTrack — Fee & Expiry Report',w2FeeText());}
+function w2ShareFees(){if(window.tcsShare)tcsShare('GymTrack fee report',w2FeeText());}
+function w2ShareMember(id){var m=members.find(function(x){return x.id==id});if(!m)return;var due=Math.max(0,m.fee-m.paid);
+ var prof=load('profile',{});
+ var text=(prof.gymName||'GymTrack')+' receipt\nMember: '+m.name+'\nFee: '+inr(m.fee)+'\nPaid: '+inr(m.paid)+'\nDue: '+inr(due)+'\nExpiry: '+m.expiry+'\nThank you!';
+ if(window.tcsShare)tcsShare('Membership receipt',text);}
+
+document.addEventListener('DOMContentLoaded',function(){
+var card=document.getElementById('w2setup');var hero=document.querySelector('.hero');
+if(hero&&card)hero.after(card);
+var done=false;try{done=!!localStorage.getItem('gymtrack_setup_done')}catch(e){}
+if(card&&!done){card.style.display='block';w2Show();}
+if(window.w2Init)w2Init();
+});
+</script><!--/tcs-wave2d-->
 </body></html>

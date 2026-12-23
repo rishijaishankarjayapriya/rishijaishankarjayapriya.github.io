@@ -66,7 +66,7 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 <div class="filters"><input id="q" placeholder="Search area, title… e.g. Fairlands" oninput="renderListings()">
 <select id="fType" onchange="renderListings()"><option value="">Rent + Sale</option><option>Rent</option><option>Sale</option></select>
 <select id="fBhk" onchange="renderListings()"><option value="">Any BHK</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-<select id="fArea" onchange="renderListings()"><option value="">All Salem areas</option></select></div>
+<select id="fArea" onchange="renderListings()"><option value="">All Salem areas</option></select><input id="fMax" type="number" min="0" placeholder="Max budget ₹" oninput="renderListings()"><select id="fSort" onchange="renderListings()"><option value="">Sort: newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><p class="note" id="listCount"></p>
 <div class="grid" id="listingGrid"></div></div></section>
 
 <section id="add" style="background:#121926"><div class="wrap"><div class="eyebrow">For owners & brokers</div><h2>Add your <em>property</em></h2>
@@ -84,12 +84,12 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 
 <div class="card"><h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-top:0">📅 Site-visit booking</h3>
 <form class="form" id="visitForm"><div class="full"><label>Property</label><select id="vProp"></select></div>
-<div><label>Your name</label><input id="vName" required placeholder="Ungal peyar"></div>
+<div><label>Your name</label><input id="vName" required placeholder="Your name"></div>
 <div><label>Phone</label><input id="vPhone" required pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
 <div><label>Date</label><input id="vDate" type="date" required></div>
 <div><label>Time</label><input id="vTime" type="time" value="11:00" required></div>
 <button class="btn full" type="submit">Book a visit</button></form>
-<p class="note" id="visitMsg">Booking indha device-la save aagum, lead CRM-layum varum.</p></div></div></div></section>
+<p class="note" id="visitMsg">Your booking saves on this device and also appears in the Lead CRM.</p></div></div></div></section>
 
 <section id="tools"><div class="wrap"><div class="eyebrow">Smart tools</div><h2>EMI & rent <em>receipt</em></h2>
 <div class="split"><div class="card"><h3 style="margin-top:0">🏦 Home-loan EMI calculator</h3>
@@ -97,24 +97,24 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 <div><label>Interest % / year</label><input id="eRate" type="number" step="0.1" value="8.5"></div>
 <div><label>Years</label><input id="eYears" type="number" value="20"></div>
 <div style="align-self:end"><button class="btn" style="width:100%" onclick="calcEmi()">Calculate</button></div></div>
-<div class="out" id="emiOut" style="margin-top:14px">EMI inga varum.</div></div>
+<div class="out" id="emiOut" style="margin-top:14px">Your EMI result will appear here.</div></div>
 
 <div class="card"><h3 style="margin-top:0">🧾 Rent receipt generator</h3>
-<div class="form"><div><label>Tenant name</label><input id="rTenant" placeholder="Tenant peyar"></div>
-<div><label>Owner name</label><input id="rOwner" placeholder="Owner peyar"></div>
+<div class="form"><div><label>Tenant name</label><input id="rTenant" placeholder="Tenant name"></div>
+<div><label>Owner name</label><input id="rOwner" placeholder="Owner name"></div>
 <div><label>Rent ₹</label><input id="rAmt" type="number" placeholder="12000"></div>
 <div><label>Month</label><input id="rMonth" type="month"></div>
 <div class="full"><label>Property address</label><input id="rAddr" placeholder="Door no, street, Salem"></div>
-<button class="btn" onclick="genReceipt()">Receipt create</button><button class="btn dark" onclick="downloadReceipt()">Download .txt</button></div>
-<div class="out" id="receiptOut" style="margin-top:14px">Receipt inga varum.</div></div></div></div></section>
+<button class="btn" onclick="genReceipt()">Create receipt</button><button class="btn dark" onclick="downloadReceipt()">Download .txt</button><button class="btn dark" onclick="w2PrintReceipt()">🖨 Print receipt</button><button class="btn dark" onclick="w2ShareReceipt()">Share receipt</button></div>
+<div class="out" id="receiptOut" style="margin-top:14px">Your receipt will appear here.</div></div></div></div></section>
 
-<section id="leads" style="background:#121926"><div class="wrap"><div class="eyebrow">Lead CRM</div><h2>Yaaru ketta, <em>yaaru vandha</em></h2>
-<p class="secsub">Enquiries and site visits automatically inga varum. WhatsApp-la direct-a pesalam.</p>
-<div class="card tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Property / Note</th><th>When</th><th>Action</th></tr></thead><tbody id="leadBody"></tbody></table>
-<p class="note" id="leadEmpty">Innum leads illa. Oru listing-la “Enquiry” illa site-visit book panna inga varum.</p></div></div></section>
+<section id="leads" style="background:#121926"><div class="wrap"><div class="eyebrow">Lead CRM</div><h2>Who asked, <em>who visited</em></h2>
+<p class="secsub">Enquiries and site visits appear here automatically. Message them directly on WhatsApp.</p>
+<div class="card tablewrap"><input id="leadSearch" placeholder="🔍 Search leads by name, phone or property..." oninput="renderLeads()" style="margin-bottom:12px"><div class="row" style="margin:0 0 12px"><button class="btn dark" onclick="w2PrintLeads()">🖨 Print lead report</button><button class="btn dark" onclick="w2ShareLeads()">Share lead report</button></div><table><thead><tr><th>Name</th><th>Phone</th><th>Property / Note</th><th>When</th><th>Action</th></tr></thead><tbody id="leadBody"></tbody></table>
+<p class="note" id="leadEmpty">No leads yet. Tap “Enquiry” on a listing or book a site visit and it will appear here.</p></div></div></section>
 
-<section id="pricing"><div class="wrap"><div class="eyebrow">Pricing</div><h2>Broker-ku <em>correct</em> plan</h2>
-<p class="secsub">₹10 trial-la start pannunga. Payment FamPay UPI-la, exact amount + UTR match aanadhum dhaan access unlock aagum — screenshot vechu unlock aagadhu.</p>
+<section id="pricing"><div class="wrap"><div class="eyebrow">Pricing</div><h2>The right plan <em>for brokers</em></h2>
+<p class="secsub">Start with the ₹10 trial. Pay by FamPay UPI — access unlocks only when the exact amount + UTR match; a screenshot cannot unlock it.</p>
 <div class="plans" id="plans"></div></div></section>
 
 
@@ -132,18 +132,90 @@ footer{border-top:1px solid #2a3342;padding:30px 0 96px;color:#93a1b3;font-size:
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>New property and visit alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>See homes near you first, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep saved homes safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="rentnest",NAME="RentNest",PREFIXES="pm_listings,pm_leads,pm_visits,rentnest_pref,rentnest_quick_done".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>New property and visit alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>See homes near you first, area auto-fill.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep saved homes safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap"><b style="color:#e7c87e">RentNest</b> — Salem real-estate assistant.<br>
-Privacy: listings, leads and bookings save in this device’s browser only; nothing is sent to a server. Payment verification-ku mattum neenga anuppura PAYVERIFY email use aagum.<br>
+Privacy: listings, leads and bookings save in this device’s browser only; nothing is sent to a server. Only the PAYVERIFY email you send is used for payment verification.<br>
 <a href="../">← Tech Career Studio</a> &nbsp;•&nbsp; <a href="../#products">All products</a><br><br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <nav class="dock"><a href="#listings"><b>🏠</b>Listings</a><a href="#add"><b>＋</b>Add</a><a href="#leads"><b>👥</b>Leads</a><a href="#pricing"><b>₹</b>Pricing</a></nav>
 
-<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password mattum dhaan, OTP kedayadhu. Optional account for your profile and purchases; saved on this device only.</p>
+<div class="modal" id="authModal"><div class="sheet"><h3 id="authTitle">Welcome 👋</h3><p class="note">Email + password only, no OTP. Optional account for your profile and purchases; saved on this device only.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="authTab('login')">Login</button><button id="tabSignup" onclick="authTab('signup')">Signup</button></div>
 <form id="authForm" class="form">
-<div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Ungal peyar"></div>
+<div id="nameRow" style="display:none"><label>Full name</label><input id="aName" placeholder="Your name"></div>
 <div id="phoneRow" style="display:none"><label>Indian mobile</label><input id="aPhone" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX"></div>
 <div class="full"><label>Email</label><input id="aEmail" type="email" required placeholder="you@gmail.com"></div>
 <div class="full"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="••••••••"></div>
@@ -151,24 +223,24 @@ Privacy: listings, leads and bookings save in this device’s browser only; noth
 <p class="note" id="authMsg"></p><div class="row"><button class="btn ghost" onclick="closeModal('authModal')">Close — continue without account</button></div></div></div>
 
 <div class="modal" id="payModal"><div class="sheet"><h3 id="payTitle">Checkout</h3><p class="note" id="paySub"></p>
-<div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Indha exact amount-a FamPay Pay with UPInga. Paise amount unga order-ku mattum dhaan — maathadhinga.</p>
-<img class="qr" id="payQr" alt="UPI QR code"><div class="row"><a class="btn" id="payLink" href="#" style="text-align:center;text-decoration:none">UPI app-la pay pannunga</a></div>
+<div id="payStep1"><div class="big" id="payAmt"></div><p class="note">Pay this exact amount with FamPay UPI. The paise amount is unique to your order — please do not change it.</p>
+<img class="qr" id="payQr" alt="UPI QR code"><div class="row"><a class="btn" id="payLink" href="#" style="text-align:center;text-decoration:none">Pay in your UPI app</a></div>
 <form id="utrForm" style="margin-top:16px"><label>Your email</label><input id="payEmail" type="email" required placeholder="you@gmail.com">
 <label style="margin-top:10px">12-digit UTR (payment reference)</label><input id="payUtr" required pattern="[0-9]{12}" inputmode="numeric" placeholder="123456789012">
 <button class="btn" style="width:100%;margin-top:14px" type="submit">Paid — verify</button></form>
 <p class="note err" id="payErr"></p></div>
 <div id="payStep2" style="display:none;text-align:center;padding:18px 0"><div style="font-size:52px">⏳</div><h3>Wait few minutes</h3>
-<p class="note">We are verifying your payment. Exact amount + exact UTR rendu-me match aanadhum access code unga email-ku varum. Screenshot vechu unlock aagadhu.</p>
-<a class="btn" id="payMail" href="#" style="text-decoration:none;display:inline-block">Verification email anuppunga</a>
-<p class="note">Email app open aagum — apdiye Send press pannunga. Adhu dhaan unga order record.</p></div>
+<p class="note">We are verifying your payment. When the exact amount + exact UTR both match, your access code is emailed to you. A screenshot cannot unlock it.</p>
+<a class="btn" id="payMail" href="#" style="text-decoration:none;display:inline-block">Send verification email</a>
+<p class="note">Your email app will open — just press Send. That is your order record.</p></div>
 <div class="row"><button class="btn ghost" onclick="closeModal('payModal')">Close</button></div></div></div>
 
 <script>
 const $=id=>document.getElementById(id), APP='rentnest', UPI='9047070597@fam';
 const AREAS=['Fairlands','Alagapuram','Hasthampatti','Suramangalam','Ammapet','Gugai','Shevapet','Kondalampatty','Junction','Five Roads','Meyyanur','Steel Plant Road','Omalur Road','Yercaud Road','Other Salem'];
-const SAMPLE=[{id:'d1',sample:1,title:'2BHK apartment near Fairlands',type:'Rent',area:'Fairlands',price:14000,bhk:2,furn:'Semi-furnished',phone:'9047070597',desc:'Sample listing — lift, parking, metro water. Sample dhaan.'},
-{id:'d2',sample:1,title:'3BHK independent house, Alagapuram',type:'Sale',area:'Alagapuram',price:8500000,bhk:3,furn:'Unfurnished',phone:'9047070597',desc:'Sample listing — 1800 sqft, bore + corporation water. Sample dhaan.'},
-{id:'d3',sample:1,title:'1BHK for bachelors, Suramangalam',type:'Rent',area:'Suramangalam',price:7000,bhk:1,furn:'Fully furnished',phone:'9047070597',desc:'Sample listing — cot, fan, kitchen ready. Sample dhaan.'}];
+const SAMPLE=[{id:'d1',sample:1,title:'2BHK apartment near Fairlands',type:'Rent',area:'Fairlands',price:14000,bhk:2,furn:'Semi-furnished',phone:'9047070597',desc:'Sample listing — lift, parking, metro water. This is a sample.'},
+{id:'d2',sample:1,title:'3BHK independent house, Alagapuram',type:'Sale',area:'Alagapuram',price:8500000,bhk:3,furn:'Unfurnished',phone:'9047070597',desc:'Sample listing — 1800 sqft, bore + corporation water. This is a sample.'},
+{id:'d3',sample:1,title:'1BHK for bachelors, Suramangalam',type:'Rent',area:'Suramangalam',price:7000,bhk:1,furn:'Fully furnished',phone:'9047070597',desc:'Sample listing — cot, fan, kitchen ready. This is a sample.'}];
 let listings=JSON.parse(localStorage.getItem('pm_listings')||'null')||SAMPLE;
 let photoData='';
 function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){alert('Photo is large — listing will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
@@ -179,32 +251,45 @@ const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 function save(){localStorage.setItem('pm_listings',JSON.stringify(listings));localStorage.setItem('pm_leads',JSON.stringify(leads));localStorage.setItem('pm_visits',JSON.stringify(visits));
 $('stList').textContent=listings.length;$('stLead').textContent=leads.length;$('stVisit').textContent=visits.length;}
 AREAS.forEach(a=>{$('fArea').innerHTML+='<option>'+a+'</option>';$('pArea').innerHTML+='<option>'+a+'</option>';});
-function renderListings(){const q=$('q').value.toLowerCase(),t=$('fType').value,b=$('fBhk').value,ar=$('fArea').value;
-const list=listings.filter(p=>(!t||p.type===t)&&(!b||String(p.bhk)===b)&&(!ar||p.area===ar)&&(!q||(p.title+' '+p.area+' '+p.desc).toLowerCase().includes(q)));
+function renderListings(){const q=$('q').value.toLowerCase(),t=$('fType').value,b=$('fBhk').value,ar=$('fArea').value,max=+(($('fMax')||{}).value||0),sort=($('fSort')||{}).value||'';
+let list=listings.filter(p=>(!t||p.type===t)&&(!b||String(p.bhk)===b)&&(!ar||p.area===ar)&&(!max||p.price<=max)&&(!q||(p.title+' '+p.area+' '+p.desc).toLowerCase().includes(q)));
+if(sort==='low')list=[...list].sort((a,b2)=>a.price-b2.price);if(sort==='high')list=[...list].sort((a,b2)=>b2.price-a.price);
+if($('listCount'))$('listCount').textContent=list.length+' of '+listings.length+' listings';
 $('listingGrid').innerHTML=list.length?list.map(p=>'<article class="card"><span class="tag">'+p.type+'</span> '+(p.sample?'<span class="tag sample">Sample listing</span>':'<span class="tag">Your listing</span>')+
 (p.photo?'<img src="'+p.photo+'" alt="" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin:.6rem 0">':'')+'<h3>'+esc(p.title)+'</h3><div class="price">'+inr(p.price)+(p.type==='Rent'?'<small style="font-size:14px;color:#aeb8c6"> /month</small>':'')+'</div>'+
 '<p class="meta">📍 '+esc(p.area)+', Salem • 🛏 '+p.bhk+' BHK • 🪑 '+esc(p.furn)+'<br>'+esc(p.desc)+'</p>'+
-'<div class="row"><button class="btn" onclick="enquiry(\''+p.id+'\')">Enquiry</button><a class="btn dark" style="text-align:center;text-decoration:none" target="_blank" href="https://wa.me/91'+p.phone+'?text='+encodeURIComponent('Vanakkam, RentNest-la paathen: '+p.title+' ('+inr(p.price)+'). Details sollunga.')+'">WhatsApp</a></div></article>').join('')
-:'<div class="card"><h3>No homes found</h3><p class="meta">Change the filters, or add your property.</p></div>';
+'<div class="row"><button class="btn" onclick="enquiry(\''+p.id+'\')">Enquiry</button><a class="btn dark" style="text-align:center;text-decoration:none" target="_blank" href="https://wa.me/91'+p.phone+'?text='+encodeURIComponent('Hello, I saw this on RentNest: '+p.title+' ('+inr(p.price)+'). Please share the details.')+'">WhatsApp</a><button class="btn dark" onclick="w2ShareListing(\''+p.id+'\')">Share</button><button class="btn dark" onclick="delListing(\''+p.id+'\')">Delete</button></div></article>').join('')
+:'<div class="card"><h3>No homes found</h3><p class="meta">No listings match your search, area or budget. <button class="btn dark" onclick="w2ClearFilters()">Clear search &amp; filters</button> or add your property below.</p></div>';
 $('vProp').innerHTML=listings.map(p=>'<option value="'+p.id+'">'+esc(p.title)+' — '+esc(p.area)+'</option>').join('');save();}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function enquiry(id){const p=listings.find(x=>x.id===id);const name=prompt('Your name?');if(!name)return;const phone=prompt('Phone number (10 digit)?');if(!/^[6-9]\d{9}$/.test(phone||'')){alert('Please enter a correct 10-digit phone number');return;}
 leads.unshift({name,phone,note:'Enquiry: '+p.title,when:new Date().toLocaleString('en-IN')});renderLeads();alert('Enquiry saved ✅ See it in Lead CRM.');location.hash='#leads';}
-function renderLeads(){$('leadBody').innerHTML=leads.map(l=>'<tr><td>'+esc(l.name)+'</td><td>'+esc(l.phone)+'</td><td>'+esc(l.note)+'</td><td>'+esc(l.when)+'</td><td><a target="_blank" href="https://wa.me/91'+l.phone+'" style="color:#e7c87e;font-weight:700">WhatsApp</a></td></tr>').join('');
-$('leadEmpty').style.display=leads.length?'none':'block';save();}
+function renderLeads(){const q=(($('leadSearch')||{}).value||'').toLowerCase();
+const rows=leads.map((l,i)=>({l,i})).filter(({l})=>(l.name+' '+l.phone+' '+l.note).toLowerCase().includes(q));
+$('leadBody').innerHTML=rows.map(({l,i})=>'<tr><td>'+esc(l.name)+'</td><td>'+esc(l.phone)+'</td><td>'+esc(l.note)+'</td><td>'+esc(l.when)+'</td><td><a target="_blank" href="https://wa.me/91'+l.phone+'" style="color:#e7c87e;font-weight:700">WhatsApp</a> <button class="btn dark" style="padding:5px 10px" onclick="delLead('+i+')">Delete</button></td></tr>').join('');
+$('leadEmpty').textContent=leads.length?(rows.length?'':'No leads match your search. Clear the search to see all leads.'):'No leads yet. Tap “Enquiry” on a listing or book a site visit and it will appear here.';
+$('leadEmpty').style.display=rows.length?'none':'block';save();}
+function delLead(i){const removed=leads[i];if(!removed)return;const doDel=()=>{leads.splice(i,1);renderLeads();
+if(window.tcsUndo)tcsUndo('Deleted lead '+removed.name,()=>{leads.splice(Math.min(i,leads.length),0,removed);renderLeads()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete('lead '+removed.name,doDel);else if(confirm('Delete lead '+removed.name+'?'))doDel()}
+function delListing(id){const idx=listings.findIndex(p=>p.id===id);if(idx<0)return;const removed=listings[idx];
+const doDel=()=>{listings.splice(idx,1);renderListings();
+if(window.tcsUndo)tcsUndo('Deleted '+removed.title,()=>{listings.splice(Math.min(idx,listings.length),0,removed);renderListings()})};
+if(window.tcsConfirmDelete)tcsConfirmDelete(removed.title,doDel);else if(confirm('Delete '+removed.title+'?'))doDel()}
 $('addForm').onsubmit=e=>{e.preventDefault();listings.unshift({id:'u'+Date.now(),title:$('pTitle').value,type:$('pType').value,area:$('pArea').value,price:+$('pPrice').value,bhk:+$('pBhk').value,furn:$('pFurn').value,phone:$('pPhone').value||'9047070597',desc:$('pDesc').value||'Call for details.',photo:photoData});photoData='';
 e.target.reset();renderListings();$('addMsg').innerHTML='<span class="ok">✅ Your listing is saved on this device. See it below.</span>';location.hash='#listings';};
 $('visitForm').onsubmit=e=>{e.preventDefault();const p=listings.find(x=>x.id===$('vProp').value);
 const v={name:$('vName').value,phone:$('vPhone').value,note:'Site visit: '+(p?p.title:'')+' • '+$('vDate').value+' '+$('vTime').value,when:new Date().toLocaleString('en-IN')};
-visits.unshift(v);leads.unshift(v);renderLeads();$('visitMsg').innerHTML='<span class="ok">✅ Visit book aachu: '+esc(v.note)+'</span>';e.target.reset();};
-function calcEmi(){const P=+$('eAmt').value,r=+$('eRate').value/1200,n=+$('eYears').value*12;if(!P||!n){$('emiOut').textContent='Amount + years podunga da';return;}
-const emi=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;$('emiOut').innerHTML='Monthly EMI: <span class="big">'+inr(Math.round(emi))+'</span>\nTotal payment: '+inr(Math.round(emi*n))+'\nTotal interest: '+inr(Math.round(emi*n-P))+'\n(Estimate dhaan — bank charges separate)';}
+visits.unshift(v);leads.unshift(v);renderLeads();$('visitMsg').innerHTML='<span class="ok">✅ Visit booked: '+esc(v.note)+'</span>';e.target.reset();};
+function calcEmi(){const P=+$('eAmt').value,r=+$('eRate').value/1200,n=+$('eYears').value*12;if(!P||!n){$('emiOut').textContent='Please enter the loan amount and years.';return;}
+const emi=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;$('emiOut').innerHTML='Monthly EMI: <span class="big">'+inr(Math.round(emi))+'</span>\nTotal payment: '+inr(Math.round(emi*n))+'\nTotal interest: '+inr(Math.round(emi*n-P))+'\n(Estimate only — bank charges are separate)';}
 let receipt='';
-function genReceipt(){const m=$('rMonth').value||new Date().toISOString().slice(0,7);
+function genReceipt(){if(!+$('rAmt').value){$('receiptOut').textContent='Please enter the rent amount first, then create the receipt.';return}
+const m=$('rMonth').value||new Date().toISOString().slice(0,7);
 receipt='RENT RECEIPT — RentNest\nReceipt No: PM-'+Date.now().toString().slice(-6)+'\nDate: '+new Date().toLocaleDateString('en-IN')+'\n\nReceived from: '+($('rTenant').value||'Tenant')+'\nAmount: '+inr(+$('rAmt').value||0)+' towards rent for '+m+'\nProperty: '+($('rAddr').value||'Salem')+'\nReceived by: '+($('rOwner').value||'Owner')+'\n\n© 2026 Tech Career Studio. Product of Tech Career Studio.';
 $('receiptOut').textContent=receipt;}
 function downloadReceipt(){if(!receipt)genReceipt();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([receipt],{type:'text/plain'}));a.download='rent-receipt.txt';a.click();}
-const PLANS=[{name:'Trial',amt:10,per:'1 day',feats:['Ellaa tools-um try pannalam','5 listings','Lead CRM','EMI + receipt']},
+const PLANS=[{name:'Trial',amt:10,per:'1 day',feats:['Try every tool','5 listings','Lead CRM','EMI + receipt']},
 {name:'Pilot',amt:499,per:'month',feats:['25 listings','Site-visit booking','Lead CRM + WhatsApp','Rent receipts']},
 {name:'Popular',amt:999,per:'month',pop:1,feats:['100 listings','Unlimited leads','Visit reminders','Priority support','Broker profile page']},
 {name:'Pro',amt:1499,per:'month',feats:['Unlimited listings','Team login (5)','Lead reports','Custom branding','Priority support']}];
@@ -219,7 +304,7 @@ $('payStep1').style.display='block';$('payStep2').style.display='none';$('payErr
 const u=JSON.parse(localStorage.getItem('pm_user')||'null');if(u)$('payEmail').value=u.email;
 $('payModal').classList.add('open');}
 $('utrForm').onsubmit=e=>{e.preventDefault();const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
-if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR 12 digit dhaan irukanum da';return;}
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='UTR must be exactly 12 digits';return;}
 const body='PAYVERIFY\nAPP: '+APP+'\nORDER_ID: '+order.id+'\nITEM: '+order.item+'\nAMOUNT_PAISE: '+order.paise+'\nEMAIL: '+email+'\nUTR: '+utr;
 $('payMail').href='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
 $('payStep1').style.display='none';$('payStep2').style.display='block';};
@@ -227,14 +312,14 @@ let authMode='login';
 function openAuth(){$('authModal').classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
 function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
-$('nameRow').style.display=$('phoneRow').style.display=m==='signup'?'block':'none';$('authSubmit').textContent=m==='signup'?'Signup pannunga':'Login';}
+$('nameRow').style.display=$('phoneRow').style.display=m==='signup'?'block':'none';$('authSubmit').textContent=m==='signup'?'Sign up':'Login';}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'h'+h.toString(16)}
 $('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=hash($('aPass').value);
 let users=JSON.parse(localStorage.getItem('pm_users')||'{}');
-if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="err">Indha email already iruku da, login pannunga.</span>';return;}
+if(authMode==='signup'){if(users[email]){$('authMsg').innerHTML='<span class="err">This email already exists — please log in.</span>';return;}
 users[email]={name:$('aName').value||'Broker',phone:$('aPhone').value,pass};localStorage.setItem('pm_users',JSON.stringify(users));}
-else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password sari illa da. Signup pannirukeengala?</span>';return;}
-localStorage.setItem('pm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Vanakkam '+users[email].name+' 👋');};
+else if(!users[email]||users[email].pass!==pass){$('authMsg').innerHTML='<span class="err">Email/password is incorrect. Have you signed up yet?</span>';return;}
+localStorage.setItem('pm_user',JSON.stringify({email,name:users[email].name}));setAuthBtn();closeModal('authModal');alert('Welcome '+users[email].name+' 👋');};
 function setAuthBtn(){const u=JSON.parse(localStorage.getItem('pm_user')||'null');$('authBtn').textContent=u?('👋 '+u.name.split(' ')[0]):'Account';}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderListings();renderLeads();setAuthBtn();calcEmi();
@@ -299,4 +384,54 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
 });
 })();
 </script>
+<!--tcs-wave2d--><style id="tcs-wave2d-css">
+.w2card{max-width:860px;margin:18px auto;padding:20px;border-radius:16px;background:#fff;color:#14202e;border:1px solid rgba(128,128,128,.4);box-shadow:0 10px 34px rgba(0,0,0,.14);font-family:inherit}
+.w2card h2{margin:0 0 6px;font-size:1.3rem;color:#14202e}.w2card p{opacity:.85;line-height:1.55;margin:6px 0}
+.w2card label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 5px;color:#14202e}
+.w2card input,.w2card select{width:100%;padding:12px;border:1px solid #b9c4cf;border-radius:10px;font-size:1rem;background:#fff;color:#14202e}
+.w2row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.w2row button{padding:11px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:800;background:#0f766e;color:#fff}
+.w2row button.alt{background:transparent;color:#14202e;border:1px solid #9fb0bf}.w2err{color:#b91c1c;font-weight:700;min-height:20px}
+.w2steps{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e}
+#w2print{display:none}
+@media print{body>*{display:none!important}#w2print{display:block!important;font-family:Georgia,serif;padding:28px;color:#111;white-space:pre-wrap;line-height:1.7}}
+</style>
+<section class="w2card" id="w2quick" style="display:none" aria-label="Quick start">
+<div class="w2steps">Quick start · No login needed</div><h2>🏠 Find your home faster</h2>
+<p>Tell us the area and budget — we will filter the listings for you. You can skip this and browse everything.</p>
+<label>Area in Salem</label><select id="qsArea"><option value="">All Salem areas</option></select>
+<label>Maximum budget ₹ (rent/month or sale price)</label><input id="qsBudget" type="number" min="0" placeholder="e.g. 15000">
+<label>I am looking to</label><select id="qsType"><option value="">Rent or buy</option><option>Rent</option><option>Sale</option></select>
+<div class="w2row"><button type="button" onclick="w2QuickApply()">Show matching homes</button>
+<button type="button" class="alt" onclick="w2QuickSkip()">Skip</button></div></section>
+<div id="w2print"></div>
+<script id="tcs-wave2d-js">
+function w2Print(title,text){var el=document.getElementById('w2print');if(el)el.textContent=title+'\n\n'+text+'\n\n© 2026 Tech Career Studio. Product of Tech Career Studio.';window.print();}
+
+function w2ClearFilters(){['q','fMax'].forEach(function(i){if(document.getElementById(i))document.getElementById(i).value=''});
+['fType','fBhk','fArea','fSort'].forEach(function(i){if(document.getElementById(i))document.getElementById(i).value=''});renderListings();}
+function w2ShareListing(id){var p=listings.find(function(x){return x.id===id});if(!p)return;
+ var text=p.title+'\n'+inr(p.price)+(p.type==='Rent'?'/month':'')+' · '+p.bhk+' BHK · '+p.area+', Salem\n'+p.desc+'\nContact: '+p.phone+'\nvia RentNest — Tech Career Studio';
+ if(window.tcsShare)tcsShare(p.title,text);}
+function w2LeadText(){return leads.length?leads.map(function(l){return l.name+' · '+l.phone+' · '+l.note+' · '+l.when}).join('\n'):'No leads yet.';}
+function w2PrintLeads(){w2Print('RentNest — Lead Report',w2LeadText());}
+function w2ShareLeads(){if(window.tcsShare)tcsShare('RentNest lead report',w2LeadText());}
+function w2PrintReceipt(){if(!receipt)genReceipt();if(receipt)w2Print('Rent Receipt',receipt);}
+function w2ShareReceipt(){if(!receipt)genReceipt();if(receipt&&window.tcsShare)tcsShare('Rent receipt',receipt);}
+function w2QuickApply(){var area=document.getElementById('qsArea').value,budget=+document.getElementById('qsBudget').value||0,type=document.getElementById('qsType').value;
+ try{localStorage.setItem('rentnest_pref',JSON.stringify({area:area,budget:budget,type:type}));localStorage.setItem('rentnest_quick_done','1')}catch(e){}
+ if(area)document.getElementById('fArea').value=area;if(budget)document.getElementById('fMax').value=budget;if(type)document.getElementById('fType').value=type;
+ renderListings();document.getElementById('w2quick').style.display='none';
+ document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+ if(window.tcsToast)tcsToast('Showing homes'+(area?' in '+area:'')+(budget?' under '+inr(budget):'')+' ✅');}
+function w2QuickSkip(){try{localStorage.setItem('rentnest_quick_done','1')}catch(e){}
+ document.getElementById('w2quick').style.display='none';}
+function w2Init(){var sel=document.getElementById('qsArea');
+ if(sel&&typeof AREAS!=='undefined')AREAS.forEach(function(a){var o=document.createElement('option');o.textContent=a;sel.appendChild(o)});
+ var done=false;try{done=!!localStorage.getItem('rentnest_quick_done')}catch(e){}
+ var card=document.getElementById('w2quick');var anchor=document.querySelector('#listings .filters');
+ if(card&&anchor)anchor.before(card);
+ if(card)card.style.display=done?'none':'block';}
+
+document.addEventListener('DOMContentLoaded',function(){if(window.w2Init)w2Init();});
+</script><!--/tcs-wave2d-->
 </body></html>

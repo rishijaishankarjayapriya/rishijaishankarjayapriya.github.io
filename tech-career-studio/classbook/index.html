@@ -71,48 +71,49 @@ footer{margin-top:56px;background:var(--ink);color:#c7d2fe;padding:36px 0;border
 <button class="tab" data-p="fees">💰 Fees</button><button class="tab" data-p="board">📌 Homework &amp; Notices</button></div>
 
 <div class="panel on" id="p-students">
-<div class="card"><h3>➕ New Student Add Pannu</h3><form class="form" id="stuForm">
+<div class="card"><h3>➕ Add New Student</h3><form class="form" id="stuForm">
 <div><label>Student Name</label><input required id="sName" placeholder="e.g. Anitha R"></div>
 <div><label>Class</label><select id="sClass"><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Tuition Batch</option></select></div>
 <div><label>Parent Phone (WhatsApp)</label><input id="sPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
 <div><label>Monthly Fee ₹</label><input id="sFee" type="number" min="0" value="1000"></div>
 <div><label>Photo (optional)</label><input id="sPhoto" type="file" accept="image/*" onchange="readPhoto(this)"></div>
 <button class="btn" type="submit">Add Student</button></form></div>
+<div id="tcs-class-strip" style="margin-top:12px"></div>
 <div class="row mt"><input id="stuSearch" placeholder="🔍 Search student / class..." style="max-width:340px" oninput="renderStudents()"></div>
 <div class="grid mt" id="stuGrid"></div></div>
 
 <div class="panel" id="p-attendance">
-<div class="card"><h3>✅ Indhaiku Attendance — <span id="attDate"></span></h3>
-<p class="note">Present students-ku tick podunga, Savenga. % automatic.</p>
+<div class="card"><h3>✅ Today's Attendance — <span id="attDate"></span></h3>
+<p class="note">Tick the present students and save. Percentage is automatic.</p>
 <div id="attList" class="mt"></div>
 <div class="row mt"><button class="btn" onclick="saveAttendance()">Save Attendance</button>
-<button class="btn ghost" onclick="markAll(true)">Ellarum Present</button><button class="btn ghost" onclick="markAll(false)">Clear</button>
+<button class="btn ghost" onclick="markAll(true)">All Present</button><button class="btn ghost" onclick="markAll(false)">Clear</button>
 <b id="attResult"></b></div></div></div>
 
 <div class="panel" id="p-fees">
-<div class="card"><h3>💰 Fee Collect Pannu</h3><form class="form" id="feeForm">
+<div class="card"><h3>💰 Collect Fees</h3><form class="form" id="feeForm">
 <div><label>Student</label><select id="fStudent" required></select></div>
 <div><label>Amount Paid ₹</label><input id="fAmount" type="number" min="1" required placeholder="1000"></div>
 <div><label>Month</label><input id="fMonth" type="month" required></div>
 <button class="btn" type="submit">Collect + Receipt</button></form></div>
-<h3 class="mt" style="margin-bottom:12px">🔴 Due List</h3><div class="tblwrap"><table><thead><tr><th>Student</th><th>Class</th><th>Fee</th><th>Paid</th><th>Due</th><th>Parent</th></tr></thead><tbody id="dueBody"></tbody></table></div>
+<h3 class="mt" style="margin-bottom:12px">🔴 Due List</h3><input class="tcs-search" type="search" placeholder="🔍 Search due list…" oninput="tcsSearch(this,'#dueBody tr','dueNoResult')" aria-label="Search due list"><div class="tcs-noresult" id="dueNoResult">No student in the due list matches your search.</div><button class="btn ghost sm" onclick="tcsDueReport()">🖨️ Print / share due report</button><div class="tblwrap"><table><thead><tr><th>Student</th><th>Class</th><th>Fee</th><th>Paid</th><th>Due</th><th>Parent</th></tr></thead><tbody id="dueBody"></tbody></table></div>
 <h3 class="mt" style="margin-bottom:12px">🧾 Recent Collections</h3><div class="tblwrap"><table><thead><tr><th>Date</th><th>Student</th><th>Month</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="feeBody"></tbody></table></div></div>
 
 <div class="panel" id="p-board">
-<div class="card"><h3>📌 Homework / Notice Podu</h3><form class="form" id="noticeForm">
+<div class="card"><h3>📌 Post Homework / Notice</h3><form class="form" id="noticeForm">
 <div><label>Type</label><select id="nType"><option>Homework</option><option>Notice</option><option>Exam</option><option>Holiday</option></select></div>
 <div><label>Class</label><input id="nClass" placeholder="e.g. 10 / All"></div>
-<div style="grid-column:span 2"><label>Message</label><input id="nMsg" required placeholder="e.g. Maths Ex 5.1 mudichitu vaanga"></div>
+<div style="grid-column:span 2"><label>Message</label><input id="nMsg" required placeholder="e.g. Complete Maths Ex 5.1"></div>
 <button class="btn" type="submit">Post</button></form></div>
-<div class="grid mt" id="noticeGrid"></div></div>
+<input class="tcs-search" type="search" placeholder="🔍 Search notices…" oninput="tcsSearch(this,'#noticeGrid>.card','noticeNoResult')" aria-label="Search notices"><div class="grid mt" id="noticeGrid"></div><div class="tcs-noresult" id="noticeNoResult">No notice matches your search.</div></div>
 </div></section>
 
 <section id="pricing"><div class="wrap">
-<h2>💎 Pricing Plans</h2><p class="sub">Zero-cost-la start pannunga. ₹10 trial-la full app test pannunga, pudicha mattum upgrade. Payment FamPay UPI — exact amount + UTR verify aanadhum dhaan access unlock.</p>
+<h2>💎 Pricing Plans</h2><p class="sub">Start at zero cost. Test the full app with the ₹10 trial, upgrade only if you like it. Payment is FamPay UPI — access unlocks after exact amount + UTR verification.</p>
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Student data indha device/browser-la mattum (localStorage). Server-ku pogadhu. Account password hash panni dhaan save aagum, OTP kedayadhu. Payment verify panna mattum order details email aagum. Sample data is labelled SAMPLE — no fake users or ratings.</p>
+<h3>🔒 Privacy</h3><p>Student data stays only on this device/browser (localStorage). It does not go to a server. Account passwords are saved as a hash, no OTP. Order details are emailed only for payment verification. Sample data is labelled SAMPLE — no fake users or ratings.</p>
 </div></div></section>
 
 
@@ -130,13 +131,85 @@ footer{margin-top:56px;background:var(--ink);color:#c7d2fe;padding:36px 0;border
 .tcs-perm video{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
 .tcs-perm .note{margin:15px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
 @media(max-width:560px){.tcs-perm{margin:18px 12px;padding:17px}}
-</style><section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Homework, fee and exam alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Parents find your school easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan student documents and ID cards.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice announcements for parents.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep school records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
-<footer><div class="wrap"><b>ClassBook</b> — schools &amp; tuition centres-ku smart manager.<br>
+</style><!--tcs-wave2-->
+<style id="tcs-wave2-css">
+.tcs-w2{max-width:860px;margin:18px auto;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:16px;font-family:inherit}
+.tcs-w2 h2{margin:0 0 6px;font-size:1.15rem}.tcs-w2 p{opacity:.85;line-height:1.5}
+.tcs-w2 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tcs-w2 button{padding:11px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:#0f766e;color:#fff}
+.tcs-w2 button.alt{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)}
+.tcs-w2 .note{font-size:.9rem}.tcs-w2 .warn{color:#b45309;font-weight:700}
+#tcs-offline{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
+#tcs-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:10000;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;gap:14px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#tcs-toast button{background:#14b8a6;color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer}
+.tcs-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);margin:10px 0;font-size:1rem;background:transparent;color:inherit}
+</style>
+<section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
+<h2>🛡️ Your Data &amp; Backup</h2>
+<p>Your data stays <b>on this device</b> — nothing is uploaded. Clearing browser data can erase it, so keep a backup file safe.</p>
+<p class="note" id="tcs-backup-status"></p>
+<div class="row">
+<button type="button" id="tcs-export">⬇ Export backup</button>
+<button type="button" class="alt" id="tcs-import-btn">⬆ Import / Restore</button>
+<button type="button" class="alt" id="tcs-csv">📄 Export CSV</button>
+<input type="file" id="tcs-import" accept="application/json,.json" hidden>
+</div>
+<p class="note">Tip: export a backup every week and keep it in your files or email. Restore works on any phone.</p>
+</section>
+<div id="tcs-offline" role="status">📴 You are offline — the app still works, your data is saved on this device.</div>
+<div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
+<script id="tcs-wave2-js">
+(function(){
+var SLUG="classbook",NAME="ClassBook",PREFIXES="classbook_".split(",").filter(Boolean);
+function keys(){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(PREFIXES.some(function(p){return k.indexOf(p)===0||k.indexOf(p)>-1;}))out.push(k);}return out;}
+function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function status(){var el=document.getElementById("tcs-backup-status");if(!el)return;var last=localStorage.getItem(SLUG+"_last_backup");var n=keys().length;
+ if(!last){el.innerHTML=n?"⚠️ <span class='warn'>No backup yet.</span> Export one now to keep your data safe.":"No data saved yet — start using the app, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString()+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+window.tcsExportBackup=function(){var payload={app:SLUG,name:NAME,version:2,exportedAt:new Date().toISOString(),data:collect()};
+ download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json");
+ localStorage.setItem(SLUG+"_last_backup",String(Date.now()));status();window.tcsToast("Backup downloaded ✅");return payload;};
+window.tcsImportBackup=function(text){var p=JSON.parse(text);if(!p||typeof p.data!=="object")throw new Error("Invalid backup file");
+ Object.keys(p.data).forEach(function(k){localStorage.setItem(k,p.data[k]);});return Object.keys(p.data).length;};
+window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
+ Object.keys(d).forEach(function(k){var v;try{v=JSON.parse(d[k]);}catch(e){v=d[k];}
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object"){var cols=[];v.forEach(function(r){Object.keys(r||{}).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+   rows.push([k+" ("+v.length+" records)",cols.join(" | ")]);v.forEach(function(r){rows.push(["",cols.map(function(c){return r&&r[c]!=null?String(r[c]):"";}).join(" | ")]);});}
+  else rows.push([k,typeof v==="object"?JSON.stringify(v):String(v)]);});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
+ document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
+ document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
+window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
+ if(navigator.clipboard)return navigator.clipboard.writeText(text).then(function(){window.tcsToast("Copied — paste anywhere to share ✅");});
+ window.tcsToast(text);return Promise.resolve();};
+document.addEventListener("DOMContentLoaded",function(){
+ var ex=document.getElementById("tcs-export"),im=document.getElementById("tcs-import"),ib=document.getElementById("tcs-import-btn"),cv=document.getElementById("tcs-csv");
+ if(ex)ex.onclick=window.tcsExportBackup; if(cv)cv.onclick=window.tcsExportCSV;
+ if(ib&&im)ib.onclick=function(){im.click();};
+ if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
+   window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
+  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+ var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
+ function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
+ window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
+})();
+</script>
+<!--/tcs-wave2-->
+<section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Homework, fee and exam alerts.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>📍 Location</b><p>Parents find your school easily.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="location">Enable</button><span class="tcs-perm-status" data-tcs-status="location"></span></div><div class="tcs-perm-card"><b>📷 Camera</b><p>Scan student documents and ID cards.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="camera">Enable</button><span class="tcs-perm-status" data-tcs-status="camera"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Voice announcements for parents.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep school records safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
+<footer><div class="wrap"><b>ClassBook</b> — a smart manager for schools &amp; tuition centres.<br>
 <a href="../">← Tech Career Studio</a> • Salem, Tamil Nadu<br><br>
 © 2026 Tech Career Studio. Product of Tech Career Studio.</div></footer>
 
 <div class="modal" id="authModal"><div class="sheet">
-<h3 id="authTitle">Signup</h3><p class="note">Email + password mattum. OTP illa. Account indha device-la local-only.</p>
+<h3 id="authTitle">Signup</h3><p class="note">Email + password only. No OTP. Account is local to this device only.</p>
 <form id="authForm" class="mt" style="display:grid;gap:12px">
 <div id="nameRow"><label>Your Name / School Name</label><input id="aName" placeholder="e.g. Sri Vidya Tuition Centre"></div>
 <div id="phoneRow"><label>Indian Phone</label><input id="aPhone" inputmode="tel" placeholder="98XXXXXXXX" maxlength="13"></div>
@@ -171,7 +244,7 @@ let photoData='';
 function readPhoto(i){photoData='';const f=i.files[0];if(!f)return;if(f.size>600000){toast('Photo is large — will be added without it');return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)}
 function clearSample(){students=students.filter(x=>!x.sample&&!x.demo);notices=notices.filter(x=>!x.sample&&!x.demo);save('students',students);save('notices',notices);renderStudents();renderNotices();toast('Sample data cleared — add your first student');document.getElementById('app').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('sName').focus(),350)}
 let fees=load('fees',[]),attendance=load('attendance',{}),notices=load('notices',[
-{id:1,type:'Homework',cls:'10',msg:'Maths Ex 5.1 + Science diagram mudichitu vaanga (Sample)',date:today(),sample:1}]);
+{id:1,type:'Homework',cls:'10',msg:'Complete Maths Ex 5.1 + Science diagram (Sample)',date:today(),sample:1}]);
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
@@ -184,25 +257,25 @@ function waLink(phone,msg){const p=String(phone||'').replace(/\D/g,'').slice(-10
 function renderStudents(){const q=($('stuSearch').value||'').toLowerCase();
 const list=students.filter(s=>(s.name+' '+s.cls).toLowerCase().includes(q));
 $('stuGrid').innerHTML=list.length?list.map(s=>{const due=Math.max(0,s.fee-paidOf(s.id));
-const wa=waLink(s.phone,'Vanakkam! '+s.name+' — ClassBook update: fees due '+inr(due)+'. — Tech Career Studio');
+const wa=waLink(s.phone,'Hello! '+s.name+' — ClassBook update: fees due '+inr(due)+'. — Tech Career Studio');
 return `<div class="card">${s.photo?`<img src="${s.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`:''}<div class="row" style="justify-content:space-between"><h3>👩‍🎓 ${esc(s.name)}</h3>${(s.sample||s.demo)?'<span class="pill sample">Sample</span>':''}</div>
 <p>Class <b>${esc(s.cls)}</b> • Fee ${inr(s.fee)}/month<br>Paid ${inr(paidOf(s.id))} • ${due?'<span class="pill due">Due '+inr(due)+'</span>':'<span class="pill ok">Fees Clear ✓</span>'}</p>
-<div class="row mt">${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Parent WhatsApp</a>`:'<span class="pill info">Phone add pannala</span>'}
+<div class="row mt">${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Parent WhatsApp</a>`:'<span class="pill info">No phone added</span>'}
 <button class="btn sm ghost" onclick="delStudent(${s.id})">Delete</button></div></div>`}).join('')
-:'<div class="card"><p>No students yet. Add your first student with the form above.</p></div>';
+:(students.length?'<div class="card"><p>🔍 No student matches your search.</p></div>':'<div class="card"><p>No students yet. Add your first student with the form above.</p></div>');
 $('fStudent').innerHTML=students.map(s=>`<option value="${s.id}">${esc(s.name)} — Class ${esc(s.cls)}</option>`).join('');
 renderStats();renderAttendance();renderFees()}
 $('stuForm').onsubmit=e=>{e.preventDefault();
 students.push({id:Date.now(),name:$('sName').value.trim(),cls:$('sClass').value,phone:$('sPhone').value.trim(),fee:+$('sFee').value||0,photo:photoData});photoData='';
 save('students',students);e.target.reset();$('sFee').value=1000;renderStudents();toast('✅ Student added!')};
-function delStudent(id){if(!confirm('Indha student delete pannava?'))return;students=students.filter(s=>s.id!=id);save('students',students);renderStudents();toast('Deleted')}
+function delStudent(id){const idx=students.findIndex(x=>x.id==id);if(idx<0)return;const gone=students[idx];const del=()=>{students=students.filter(x=>x.id!=id);save('students',students);renderStudents();if(window.tcsUndo)tcsUndo('Student deleted',()=>{students.splice(Math.min(idx,students.length),0,gone);save('students',students);renderStudents()})};if(window.tcsConfirmDelete)tcsConfirmDelete(gone.name,del);else if(confirm('Delete this student?'))del()}
 
 /* ---------- attendance ---------- */
 $('attDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 function renderAttendance(){const saved=attendance[today()]||{};
 $('attList').innerHTML=students.length?students.map(s=>`<label style="display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);padding:10px 4px;border-bottom:1px solid var(--line)">
 <input type="checkbox" class="attChk" value="${s.id}" ${saved[s.id]?'checked':''} style="width:22px;height:22px;accent-color:var(--ind2)">
-<b>${esc(s.name)}</b><span class="pill info">Class ${esc(s.cls)}</span></label>`).join(''):'<p class="note">Students add pannunga first.</p>';
+<b>${esc(s.name)}</b><span class="pill info">Class ${esc(s.cls)}</span></label>`).join(''):'<p class="note">Add students first.</p>';
 updateAttResult()}
 function markAll(v){document.querySelectorAll('.attChk').forEach(c=>c.checked=v);updateAttResult()}
 function updateAttResult(){const all=document.querySelectorAll('.attChk'),on=[...all].filter(c=>c.checked).length;
@@ -220,16 +293,16 @@ const rec={id:Date.now(),sid,amount:amt,month:$('fMonth').value,date:today()};
 fees.unshift(rec);save('fees',fees);renderStudents();toast('💰 '+inr(amt)+' collected!');printReceipt(rec)};
 function renderFees(){
 $('dueBody').innerHTML=students.map(s=>{const paid=paidOf(s.id),due=Math.max(0,s.fee-paid);
-const wa=waLink(s.phone,'Vanakkam! '+s.name+' fees due '+inr(due)+' — please pay. ClassBook / Tech Career Studio');
+const wa=waLink(s.phone,'Hello! '+s.name+' fees due '+inr(due)+' — please pay. ClassBook / Tech Career Studio');
 return `<tr><td><b>${esc(s.name)}</b>${s.sample?' <span class="pill sample">Sample</span>':''}</td><td>${esc(s.cls)}</td><td>${inr(s.fee)}</td><td>${inr(paid)}</td>
 <td>${due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>'}</td>
-<td>${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6">Students illa</td></tr>';
+<td>${wa?`<a class="btn sm yel" target="_blank" rel="noopener" href="${wa}">💬 Remind</a>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6">No students yet</td></tr>';
 $('feeBody').innerHTML=fees.slice(0,15).map(f=>{const s=students.find(x=>x.id==f.sid);
 return `<tr><td>${f.date}</td><td>${esc(s?s.name:'(deleted)')}</td><td>${esc(f.month)}</td><td><b>${inr(f.amount)}</b></td>
-<td><button class="btn sm ghost" onclick="printReceiptById(${f.id})">🖨 Receipt</button></td></tr>`}).join('')||'<tr><td colspan="5">Innum collection illa</td></tr>'}
+<td><button class="btn sm ghost" onclick="printReceiptById(${f.id})">🖨 Receipt</button> <button class="btn sm ghost" onclick="tcsShareReceipt(${f.id})">📤 Share</button></td></tr>`}).join('')||'<tr><td colspan="5">No collections yet</td></tr>'}
 function printReceiptById(id){const f=fees.find(x=>x.id==id);if(f)printReceipt(f)}
 function printReceipt(f){const s=students.find(x=>x.id==f.sid)||{name:'Student',cls:'-'};
-const w=window.open('','_blank','width=420,height=560');if(!w){toast('Popup allow pannunga receipt-ku');return}
+const w=window.open('','_blank','width=420,height=560');if(!w){toast('Allow popups to print the receipt');return}
 w.document.write(`<html><head><title>Fee Receipt</title><style>body{font-family:Arial;padding:28px;color:#171a3d}h2{color:#3730a3}.box{border:3px solid #3730a3;border-radius:16px;padding:24px}table{width:100%}td{padding:8px 0;border-bottom:1px dashed #ccc}</style></head><body><div class="box">
 <h2>🎓 ClassBook — Fee Receipt</h2><table>
 <tr><td>Receipt No</td><td><b>SM-${f.id}</b></td></tr><tr><td>Date</td><td>${f.date}</td></tr>
@@ -243,11 +316,11 @@ function renderNotices(){$('noticeGrid').innerHTML=notices.length?notices.map(n=
 <div class="row" style="justify-content:space-between"><span class="pill info">${esc(n.type)}</span>${n.sample?'<span class="pill sample">Sample</span>':''}</div>
 <h3 class="mt">Class ${esc(n.cls||'All')}</h3><p>${esc(n.msg)}</p><p class="note mt">${n.date}</p>
 <button class="btn sm ghost mt" onclick="delNotice(${n.id})">Delete</button></div>`).join('')
-:'<div class="card"><p>Notices illa. First notice podunga.</p></div>'}
+:'<div class="card"><p>No notices yet. Post your first notice.</p></div>'}
 $('noticeForm').onsubmit=e=>{e.preventDefault();
 notices.unshift({id:Date.now(),type:$('nType').value,cls:$('nClass').value.trim()||'All',msg:$('nMsg').value.trim(),date:today()});
 save('notices',notices);e.target.reset();renderNotices();toast('📌 Posted!')};
-function delNotice(id){notices=notices.filter(n=>n.id!=id);save('notices',notices);renderNotices()}
+function delNotice(id){const idx=notices.findIndex(n=>n.id==id);if(idx<0)return;const gone=notices[idx];const del=()=>{notices=notices.filter(n=>n.id!=id);save('notices',notices);renderNotices();if(window.tcsUndo)tcsUndo('Notice deleted',()=>{notices.splice(Math.min(idx,notices.length),0,gone);save('notices',notices);renderNotices()})};if(window.tcsConfirmDelete)tcsConfirmDelete('this notice',del);else if(confirm('Delete this notice?'))del()}
 
 function renderStats(){$('stStudents').textContent=students.length;
 const coll=fees.reduce((a,f)=>a+ +f.amount,0);
@@ -260,18 +333,18 @@ function openAuth(m){authMode=m;$('authModal').classList.add('on');$('authErr').
 $('authTitle').textContent=m==='signup'?'🎓 ClassBook Signup':'🔑 ClassBook Login';
 $('authBtn').textContent=m==='signup'?'Create Account':'Login';
 $('nameRow').style.display=m==='signup'?'block':'none';$('phoneRow').style.display=m==='signup'?'block':'none';
-$('authSwitch').innerHTML=m==='signup'?'Already account iruka? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
-:'Account illaya? <a href="#" onclick="openAuth(\'signup\');return false"><b>Signup pannu</b></a>'}
+$('authSwitch').innerHTML=m==='signup'?'Already have an account? <a href="#" onclick="openAuth(\'login\');return false"><b>Login</b></a>'
+:'No account yet? <a href="#" onclick="openAuth(\'signup\');return false"><b>Sign up</b></a>'}
 function closeModal(id){$(id).classList.remove('on')}
 $('authForm').onsubmit=e=>{e.preventDefault();const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
 let users=load('users',{});
 if(authMode==='signup'){const name=$('aName').value.trim(),phone=$('aPhone').value.replace(/\D/g,'').slice(-10);
-if(!name)return $('authErr').textContent='Name podunga';
-if(phone.length!==10)return $('authErr').textContent='Correct 10-digit Indian phone podunga';
-if(users[email])return $('authErr').textContent='Indha email already registered — login pannunga';
+if(!name)return $('authErr').textContent='Enter your name';
+if(phone.length!==10)return $('authErr').textContent='Enter a correct 10-digit Indian phone number';
+if(users[email])return $('authErr').textContent='This email is already registered — please log in';
 users[email]={name,phone,pass:hash(pass)};save('users',users);save('session',{email,name});
 toast('🎉 Welcome '+name+'!')}
-else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email / password wrong da';
+else{const u=users[email];if(!u||u.pass!==hash(pass))return $('authErr').textContent='Email / password is wrong';
 save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
 closeModal('authModal');renderAuth()};
 function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
@@ -283,8 +356,8 @@ $('authArea').innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <b
 const PLANS=[
 {name:'Trial',base:10,per:'1 day',feats:['Full app access 1 day','Students + attendance + fees','Parent WhatsApp links','Receipt print']},
 {name:'Pilot',base:499,per:'month',feats:['Up to 100 students','Attendance + % reports','Fees + due list + receipts','Homework / notice board']},
-{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 students','Ellame Pilot-la ulladhu','Class-wise summary','Priority support (WhatsApp)','Parent update templates']},
-{name:'Pro',base:1499,per:'month',feats:['Unlimited students','Multi-class / multi-branch ready','Ellame Popular-la ulladhu','Setup help from TCS team']}];
+{name:'Popular',base:999,per:'month',pop:1,feats:['Up to 500 students','Everything in Pilot','Class-wise summary','Priority support (WhatsApp)','Parent update templates']},
+{name:'Pro',base:1499,per:'month',feats:['Unlimited students','Multi-class / multi-branch ready','Everything in Popular','Setup help from TCS team']}];
 $('plans').innerHTML=PLANS.map((p,i)=>`<div class="plan ${p.pop?'pop':''}">
 ${p.pop?'<span class="badge">⭐ Popular</span>':''}<h3>${p.name}</h3>
 <div class="price">₹${p.base}<small style="font-size:15px;color:var(--mut)">/${p.per}</small></div>
@@ -298,28 +371,28 @@ const amt=(paise/100).toFixed(2);
 const upi='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Tech Career Studio')+'&am='+amt+'&cu=INR&tn='+order.id;
 const s=load('session',null);
 $('paySheet').innerHTML=`<h3>💳 ${p.name} Plan — ₹${amt}</h3>
-<p class="note">Exact amount <b>₹${amt}</b> (unique paise) FamPay Pay with UPInga. Order: <b>${order.id}</b></p>
+<p class="note">Pay the exact amount <b>₹${amt}</b> (unique paise) with FamPay UPI. Order: <b>${order.id}</b></p>
 <img class="qr" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(upi)}">
 <p class="note" style="text-align:center">UPI ID: <b>${UPI}</b></p>
-<a class="btn yel" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 UPI App-la Pay Pannu ₹${amt}</a>
+<a class="btn yel" style="display:block;text-align:center;margin:14px 0" href="${upi}">📱 Pay in UPI App ₹${amt}</a>
 <form id="utrForm" style="display:grid;gap:12px">
-<div><label>Your Email (access code varum)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
-<div><label>12-Digit UTR (payment apram varum)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
+<div><label>Your Email (access code will come here)</label><input id="payEmail" type="email" required value="${s&&s.email?esc(s.email):''}" placeholder="you@gmail.com"></div>
+<div><label>12-Digit UTR (from your payment)</label><input id="payUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="123456789012"></div>
 <p class="err" id="payErr"></p><button class="btn" type="submit">Paid ✓ Verify</button></form>
-<p class="note mt">Screenshot vachu unlock aagadhu — exact amount + exact UTR match aanadhum dhaan access. Adhu dhaan safe.</p>
+<p class="note mt">A screenshot cannot unlock access — only an exact amount + exact UTR match can. That is the safe way.</p>
 <button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button>`;
 $('payModal').classList.add('on');
 $('utrForm').onsubmit=e=>{e.preventDefault();submitPayment()}}
 function submitPayment(){const email=$('payEmail').value.trim(),utr=$('payUtr').value.trim();
-if(!/^\d{12}$/.test(utr)){$('payErr').textContent='12-digit UTR correct-a podunga';return}
+if(!/^\d{12}$/.test(utr)){$('payErr').textContent='Enter the correct 12-digit UTR';return}
 const body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.item,'AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
 const mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
 $('paySheet').innerHTML=`<div style="text-align:center"><div class="spin"></div>
 <h3>⏳ Wait few minutes, we are verifying your payment</h3>
 <p class="note mt">Order <b>${order.id}</b> • ₹${(order.paise/100).toFixed(2)}<br>
-Exact amount + UTR match aanadhum access code <b>${esc(email)}</b>-ku email aagum. Neenga wait panna vendam, automatic check nadakum.</p>
-<a class="btn yel mt" style="display:inline-block" href="${mail}">📧 Verification Email Anupu (1 tap)</a>
-<p class="note mt">Indha email dhaan verification start pannum — kandippa anupunga.</p>
+When the exact amount + UTR match, the access code is emailed to <b>${esc(email)}</b>. You do not need to wait — checking is automatic.</p>
+<a class="btn yel mt" style="display:inline-block" href="${mail}">📧 Send Verification Email (1 tap)</a>
+<p class="note mt">This email starts verification — please make sure to send it.</p>
 <button class="btn ghost sm mt" onclick="closeModal('payModal')">Close</button></div>`}
 
 renderAuth();renderStudents();renderNotices();
@@ -383,5 +456,95 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
  });
 });
 })();
+</script>
+<!--tcs-wave2-wizard-->
+<style id="tcs-wiz-css">
+#tcs-wiz{position:fixed;inset:0;z-index:10001;background:rgba(10,12,20,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#tcs-wiz.on{display:flex}.tcs-wiz-card{background:#fff;color:#171717;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:inherit;max-height:92vh;overflow:auto}
+.tcs-wiz-card h2{margin:.2rem 0 .4rem;font-size:1.45rem}.tcs-wiz-card p{opacity:.85;line-height:1.5;margin:.3rem 0}
+.tcs-wiz-card label{display:block;font-weight:700;margin:14px 0 6px}.tcs-wiz-card input,.tcs-wiz-card select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#fff;color:#171717}
+.tcs-wiz-dots{display:flex;gap:6px;margin-bottom:8px}.tcs-wiz-dots i{height:6px;flex:1;border-radius:99px;background:#e2e8f0}.tcs-wiz-dots i.on{background:#0f766e}
+.tcs-wiz-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tcs-wiz-row button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#0f766e;color:#fff;font-size:1rem}
+.tcs-wiz-row button.alt{background:transparent;color:#334155;border:1.5px solid #cbd5e1}
+#tcs-wiz-err{color:#b91c1c;font-weight:700;min-height:1.2em}
+#tcs-biz-chip{max-width:860px;margin:14px auto;padding:10px 16px;border:1px solid rgba(128,128,128,.4);border-radius:999px;font-weight:700;text-align:center}
+.tcs-noresult{display:none;padding:14px;text-align:center;opacity:.85}
+@media print{#tcs-wiz,#tcs-backup,#tcs-offline,#tcs-toast{display:none!important}}
+</style>
+<div id="tcs-wiz" role="dialog" aria-modal="true" aria-label="Quick setup">
+ <div class="tcs-wiz-card">
+  <div class="tcs-wiz-dots"><i id="wz-d1" class="on"></i><i id="wz-d2"></i><i id="wz-d3"></i></div>
+  <div id="wz-s1"><h2>👋 Welcome to ClassBook</h2><p>Quick setup — 3 small steps, no login needed. Your data stays on this device.</p><label for="wz-school">School / tuition centre name</label><input id="wz-school" placeholder="e.g. Sri Vidya Tuition Centre" autocomplete="organization"></div>
+  <div id="wz-s2" style="display:none"><h2>Add your first item</h2><p>This is saved into the app right away, so it appears in your lists and billing.</p><label for="wz-class">Your first class *</label><input id="wz-class" placeholder="e.g. Class 10 / Tuition Batch"><label for="wz-fee">Monthly fee for this class (₹) *</label><input id="wz-fee" type="number" min="1" placeholder="e.g. 1200"><p>Students you add in this class will use this fee in billing and the due list.</p></div>
+  <div id="wz-s3" style="display:none"><h2>✅ You are ready!</h2><p id="wz-done">Setup saved on this device.</p><p>Tip: export a backup from “Your Data &amp; Backup” below, every week.</p></div>
+  <p id="tcs-wiz-err" role="alert"></p>
+  <div class="tcs-wiz-row">
+   <button type="button" class="alt" id="wz-skip">Skip setup</button>
+   <button type="button" class="alt" id="wz-back" style="display:none">Back</button>
+   <button type="button" id="wz-next">Next →</button>
+  </div>
+ </div>
+</div>
+<script id="tcs-wiz-js">
+(function(){
+var FLAG="classbook_wizard_done",step=1,summary=[];
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():""}
+function err(m){$("tcs-wiz-err").textContent=m||""}
+window.tcsSearch=function(inp,sel,emptyId){var n=window.tcsFilter?window.tcsFilter(inp,sel):0;var e=emptyId&&$(emptyId);if(e)e.style.display=(inp.value&&n===0)?"block":"none";return n};
+window.tcsPrintReport=function(title,lines){var w=window.open("","_blank","width=460,height=680");if(!w){window.print();return}
+ w.document.write("<html><head><title>"+title+"</title><style>body{font-family:Arial;padding:24px;color:#111}li{margin:8px 0}</style></head><body><h2>"+title+"</h2><ul>"+lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul><p>Product of Tech Career Studio</p><scr"+"ipt>window.print()<\/scr"+"ipt></body></html>");w.document.close()};
+function show(n){step=n;[1,2,3].forEach(function(i){$("wz-s"+i).style.display=i===n?"":"none";$("wz-d"+i).className=i<=n?"on":""});
+ $("wz-back").style.display=n>1&&n<3?"":"none";$("wz-skip").style.display=n<3?"":"none";
+ $("wz-next").textContent=n===1?"Next →":n===2?"Save & finish ✓":"Start using the app →";err("");
+ var f=document.querySelector("#wz-s"+n+" input,#wz-s"+n+" select");if(f)setTimeout(function(){f.focus()},60)}
+function finish(){try{localStorage.setItem(FLAG,"1")}catch(e){} $("tcs-wiz").classList.remove("on");var el=document.getElementById("app");if(el)el.scrollIntoView({behavior:"smooth"});}
+function saveStep1(){ var n=val("wz-school");if(!n){err("Please enter your school / centre name, or tap Skip setup.");return false}
+   localStorage.setItem("classbook_setup",JSON.stringify({school:n}));summary.push(n);return true; }
+function saveStep2(){ var cls=val("wz-class"),fee=parseFloat(val("wz-fee"));
+   if(!cls||!(fee>0)){err("Please enter a class name and a monthly fee above ₹0.");return false}
+   var classes=[];try{classes=JSON.parse(localStorage.getItem("classbook_classes")||"[]")}catch(e){}
+   classes=classes.filter(function(c){return c.name!==cls});classes.unshift({name:cls,fee:fee});
+   localStorage.setItem("classbook_classes",JSON.stringify(classes));
+   summary.push(cls+" · ₹"+fee+"/month");
+   if(window.tcsRenderClasses)tcsRenderClasses(cls,fee);return true; }
+document.addEventListener("DOMContentLoaded",function(){
+ try{if(localStorage.getItem(FLAG))return}catch(e){return}
+ $("tcs-wiz").classList.add("on");show(1);
+ $("wz-skip").onclick=function(){try{localStorage.setItem(FLAG,"skipped")}catch(e){} $("tcs-wiz").classList.remove("on")};
+ $("wz-back").onclick=function(){show(step-1)};
+ $("wz-next").onclick=function(){
+   if(step===1){var r=saveStep1();if(r===false)return;show(2)}
+   else if(step===2){var r2=saveStep2();if(r2===false)return;
+     $("wz-done").textContent=summary.length?("Saved: "+summary.join(" · ")+". It is now in the app, on this device."):"Setup saved on this device.";show(3)}
+   else finish();
+ };
+});
+})();
+</script>
+<!--/tcs-wave2-wizard--><script>
+(function(){try{var n=(function(){try{return (JSON.parse(localStorage.getItem("classbook_setup")||"{}")).school}catch(e){return ""}})();if(!n)return;var c=document.createElement("div");c.id="tcs-biz-chip";c.textContent="🏪 "+n;
+var a=document.querySelector("main")||document.body;a.insertBefore(c,a.firstChild)}catch(e){}})();
+window.tcsRenderClasses=function(selCls,selFee){try{var classes=JSON.parse(localStorage.getItem("classbook_classes")||"[]");
+ var strip=document.getElementById("tcs-class-strip");if(!strip)return;
+ if(!classes.length){strip.innerHTML="";return}
+ strip.innerHTML="<b>Your classes:</b> "+classes.map(function(c){
+   return '<button type="button" class="btn sm ghost" style="margin:4px" onclick="tcsPickClass(\''+String(c.name).replace(/'/g,"\\'")+'\','+c.fee+')">'+c.name.replace(/</g,"&lt;")+" · ₹"+c.fee+"/month</button>"}).join("");
+ if(selCls)tcsPickClass(selCls,selFee)}catch(e){}};
+window.tcsPickClass=function(cls,fee){var a=document.getElementById("sClass");if(a)a.value=cls;
+ var b=document.getElementById("sFee");if(b)b.value=fee;var c=document.getElementById("fAmount");if(c&&!c.value)c.value=fee;
+ if(window.tcsToast)tcsToast(cls+" selected — fee ₹"+fee+" filled in the student form")};
+document.addEventListener("DOMContentLoaded",function(){tcsRenderClasses()});
+window.tcsShareReceipt=function(id){try{var f=fees.find(function(x){return x.id==id});if(!f)return;
+ var st=students.find(function(x){return x.id==f.sid})||{name:"Student",cls:"-"};
+ var setup={};try{setup=JSON.parse(localStorage.getItem("classbook_setup")||"{}")}catch(e){}
+ var txt=(setup.school?setup.school+" — ":"")+"ClassBook fee receipt SM-"+f.id+": "+st.name+" (Class "+st.cls+") paid ₹"+f.amount+" for "+f.month+" on "+f.date+".";
+ if(window.tcsShare)tcsShare("Fee Receipt",txt)}catch(e){}};
+window.tcsDueReport=function(){try{var lines=students.map(function(st){var due=Math.max(0,st.fee-paidOf(st.id));
+   return st.name+" — Class "+st.cls+" — fee ₹"+st.fee+" — due ₹"+due});
+ if(!lines.length)lines=["No students yet."];
+ var total=students.reduce(function(a,st){return a+Math.max(0,st.fee-paidOf(st.id))},0);
+ lines.push("<b>Total due: ₹"+total+"</b>");
+ if(window.tcsPrintReport)tcsPrintReport("ClassBook — Fee Due Report",lines)}catch(e){}};
 </script>
 </body></html>
