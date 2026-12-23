@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ReelForge — Script to Reel, Business Poster & Caption Studio | Virelion Technologies</title>
-<meta name="description" content="ReelForge by Virelion Technologies: paste your script and create a real reel video in 48 languages, plus business poster maker, captions, hashtags and 7-day content calendar for shops and creators.">
+<meta name="description" content="ReelForge by Virelion Technologies: paste your script and create a real reel video with subtitles in 48 languages and AI voice preview, plus business poster maker, captions, hashtags and 7-day content calendar for shops and creators.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix2"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -211,10 +211,10 @@ try{
 <div>
 <span class="pill">🎬 Script → Reel video • 48 languages • Business posters</span>
 <h1>Give your script — <em>get a ready reel!</em></h1>
-<p class="lead">Paste your script in any of 48 languages and ReelForge creates the reel video for you — animated scenes, subtitles, voice, music and your business end-card. Plus business posters, captions and a 7-day calendar.</p>
+<p class="lead">Paste your script in any of 48 languages and ReelForge creates the reel video for you — animated scenes, subtitles and music in the downloaded video, AI voice in preview, and your business end-card. Plus business posters, captions and a 7-day calendar.</p>
 <div class="hero-cta"><button class="btn" onclick="document.getElementById('reel-sec').scrollIntoView({behavior:'smooth'})">🎬 Create my reel</button><button class="btn ghost" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Business poster</button></div>
 <div class="ticks"><span>✓ Secure account login</span><span>✓ Real reel video download</span><span>✓ 48 languages</span><span>✓ Business poster PNG</span><span>✓ ₹10 trial available</span></div>
-<p class="note">How it works: script → scenes → voice + music → download reel. No designer, no editor, no waiting.</p>
+<p class="note">How it works: script → scenes → preview with AI voice → download reel with music + subtitles. Record your own voice to embed voice inside the downloaded video. No designer, no editor, no waiting.</p>
 </div>
 <div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Your<br>Headline</h3><p id="phoneSub">Your Business • Your place</p><div class="price" id="phonePrice">₹ —</div><p>📞 Call / WhatsApp us</p></div></div>
 </div></div>
@@ -266,7 +266,7 @@ try{
 
 
 <section id="reel-sec"><div class="wrap">
-<div class="sec-head"><h2>🎬 Script → Reel Creator</h2><p>Give your script — ReelForge creates the reel for you. Animated scenes, big subtitles, voice, music and your business end-card. Download and post.</p></div>
+<div class="sec-head"><h2>🎬 Script → Reel Creator</h2><p>Give your script — ReelForge creates the reel for you. Animated scenes, big subtitles and music in the download, AI voice in preview, and your business end-card. Record your own voice to embed it in the video. Download and post.</p></div>
 <div class="studio">
 <div class="card"><h3>Your script</h3><p class="sub">Paste your own script in any language, or generate one above. One line = one scene. English is the default language.</p>
 <div class="field"><label>Script (your words)</label><textarea id="rScript" rows="6" placeholder="Type or paste your reel script here, one line per scene…" oninput="rfDraw(0)"></textarea></div>
@@ -284,7 +284,7 @@ try{
 <div class="field"><label>Reel photo background (optional)</label><input type="file" accept="image/*" onchange="rfPhotoLoad(this)"></div>
 </div>
 <div class="checkline">
-<label><input type="checkbox" id="rVoice" checked> 🔊 Voice</label>
+<label><input type="checkbox" id="rVoice" checked> 🔊 AI voice (preview only)</label>
 <label><input type="checkbox" id="rMusic" checked> 🎵 Music</label>
 <label>Speed <select id="rSpeed" style="width:auto;padding:6px 8px"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></label>
 </div>
@@ -293,7 +293,7 @@ try{
 <button class="btn ghost" id="rMicBtn" onclick="rfRecordVoice()">🎤 Record my voice</button>
 <button class="btn" id="rExportBtn" onclick="rfExport()">🎬 Create &amp; Download Reel</button>
 </div>
-<p class="note" id="rStatus">720×1280 vertical reel • Preview plays AI voice in your language. Downloaded reel has music + subtitles; record your own voice above to embed your voice inside the video (browsers cannot record AI voice).</p>
+<p class="note" id="rStatus" style="font-weight:700">720×1280 vertical reel • Before you download: AI voice plays in Preview only — browsers cannot record AI voice into the file. The downloaded reel contains music + subtitles. Tap “Record my voice” first if you want voice inside the downloaded video.</p>
 <div class="row"><a class="btn" id="rDownload" style="display:none;text-decoration:none" href="#">⬇ Download reel</a><button class="btn ghost" id="rShare" style="display:none">📤 Share reel</button></div>
 </div>
 <div class="reel-box"><canvas id="reelCanvas" width="720" height="1280"></canvas><p class="note">Your reel preview • 9:16 vertical, Instagram / YouTube Shorts ready</p><video id="rResult" controls playsinline style="display:none"></video></div>
@@ -327,7 +327,7 @@ try{
 
 <section id="pricing"><div class="wrap">
 <div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial. Checkout uses your account email.</p></div>
-<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Script → reel creator, 48 languages</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generator</li><li>✓ Poster PNG + reel video downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Reel creator + 48-language voice</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Everything in Popular</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
+<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px"> / 1 day</small></div><ul><li>✓ Full poster studio — 1 day</li><li>✓ Script → reel creator, 48 languages</li><li>✓ Scripts + captions unlimited</li><li>✓ Calendar generator</li><li>✓ Poster PNG + reel video downloads</li></ul><button class="btn" onclick="openCheckout('ReelForge Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹149<small style="font-size:15px">/month</small></div><ul><li>✓ Unlimited posters + PNG</li><li>✓ Reel creator + 48-language AI voice preview</li><li>✓ Caption + hashtags</li><li>✓ 5 colour themes</li></ul><button class="btn" onclick="openCheckout('ReelForge Pilot — 1 month',149)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Most popular</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹299<small style="font-size:15px">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ 7-day calendar every week</li><li>✓ New themes every month</li><li>✓ Festival poster pack</li></ul><button class="btn" style="background:#fff;color:#571c87" onclick="openCheckout('ReelForge Popular — 1 month',299)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹799<small style="font-size:15px"> / 3 months</small></div><ul><li>✓ Everything in Popular</li><li>✓ WhatsApp broadcast captions</li><li>✓ Multi-shop profiles</li><li>✓ Priority support</li></ul><button class="btn" onclick="openCheckout('ReelForge Pro — 3 months',799)">Pay with UPI</button></div></div></div></section>
 
 
 <!-- tcs-perm-center --><style id="tcs-perm-css">
@@ -359,7 +359,7 @@ try{
 </style>
 <section class="tcs-w2" id="tcs-backup" aria-label="Your data and backup">
 <h2>🛡️ Your Data &amp; Backup</h2>
-<p>Your data <b>syncs to your account</b> and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
+<p>Your data syncs to your account and is also saved on this phone for offline use. Export a backup anytime for extra safety.</p>
 <p class="note" id="tcs-backup-status"></p>
 <div class="row">
 <button type="button" id="tcs-export">⬇ Export backup</button>
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix1<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix2<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -506,7 +506,87 @@ function submitPay(){
 const THEMES=[["#ff4d6d","#7c3aed","#ffb703"],["#ff7b00","#d90429","#ffe45e"],["#06d6a0","#118ab2","#ffd166"],["#3a0ca3","#f72585","#4cc9f0"],["#111827","#b45309","#fbbf24"],["#ef476f","#ffd166","#06d6a0"]];
 let theme=0;
 THEMES.forEach((t,i)=>{const d=document.createElement("div");d.className="theme"+(i===0?" on":"");d.style.background="linear-gradient(135deg,"+t[0]+","+t[1]+")";d.title="Theme "+(i+1);d.onclick=()=>{theme=i;document.querySelectorAll(".theme").forEach((e,j)=>e.classList.toggle("on",j===i));drawPoster()};$("themes").appendChild(d)});
-function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line)ctx.fillText(line,x,yy);return yy}
+/* azfix2 poster layout: measured flow, auto-fit fonts, no overlap/clipping.
+   Every block (offer pill, headline, category, price pill, shop, contact)
+   gets its own measured box stacked top-to-bottom inside the frame. */
+function rfWrapLines(ctx,text,maxW){
+  const words=String(text||"").trim().split(/\s+/).filter(Boolean);
+  if(!words.length)return [""];
+  const lines=[];let line="";
+  const pushLong=(w)=>{ /* break a single over-wide word by characters */
+    let chunk="";
+    for(const ch of w){
+      if(chunk&&ctx.measureText(chunk+ch).width>maxW){lines.push(chunk);chunk=ch}
+      else chunk+=ch;
+    }
+    return chunk;
+  };
+  for(const w of words){
+    const t=line?line+" "+w:w;
+    if(ctx.measureText(t).width<=maxW){line=t;continue}
+    if(line){lines.push(line);line=""}
+    line=ctx.measureText(w).width<=maxW?w:pushLong(w);
+  }
+  if(line)lines.push(line);
+  return lines.length?lines:[""];
+}
+function rfFit(ctx,text,maxW,maxH,start,min,weight,family,maxLines){
+  let size=start;
+  while(size>min){
+    ctx.font=weight+" "+size+"px "+family;
+    const lines=rfWrapLines(ctx,text,maxW),lh=Math.round(size*1.16);
+    if(lines.length<=maxLines&&lines.length*lh<=maxH&&lines.every(l=>ctx.measureText(l).width<=maxW))
+      return {size:size,lines:lines,lh:lh,height:lines.length*lh};
+    size-=4;
+  }
+  ctx.font=weight+" "+min+"px "+family;
+  let lines=rfWrapLines(ctx,text,maxW);
+  const lh=Math.round(min*1.16),cap=Math.max(1,Math.min(maxLines,Math.floor(maxH/lh)||1));
+  if(lines.length>cap){lines=lines.slice(0,cap);
+    let last=lines[cap-1];
+    while(last&&ctx.measureText(last+"…").width>maxW)last=last.slice(0,-1);
+    lines[cap-1]=last+"…";}
+  return {size:min,lines:lines,lh:lh,height:lines.length*lh};
+}
+function rfPosterLayout(ctx,H,v,hasLogo){
+  const W=1080,inner=896,top=84,bottom=H-76;
+  const F="'Bricolage Grotesque',Inter,sans-serif",I="Inter,sans-serif";
+  function attempt(gap,offerCap,catCap,shopCap,contactCap){
+    const offer=rfFit(ctx,"🔥 "+v.offer,hasLogo?620:800,offerCap,44,24,"800",I,2);
+    const offerH=offer.height+44;
+    const cat=rfFit(ctx,v.cat,inner,catCap,52,28,"700",I,2);
+    const price=rfFit(ctx,v.price,780,210,150,54,"800",F,1);
+    const priceH=price.height+52;
+    const shop=rfFit(ctx,v.shop,inner,shopCap,64,30,"800",F,3);
+    const contact=v.contact?rfFit(ctx,v.contact,inner,contactCap,46,26,"700",I,2):null;
+    const fixed=offerH+cat.height+priceH+shop.height+(contact?contact.height:0)+gap*5;
+    let emojiH=0,headMax=bottom-top-fixed;
+    if(H>=1700&&headMax>560)emojiH=210;
+    headMax=Math.max(80,headMax-emojiH);
+    const head=rfFit(ctx,v.head,inner,headMax,118,34,"800",F,6);
+    let y=top;const boxes={};
+    boxes.offer={y:y,h:offerH,fit:offer,cx:hasLogo?660:540};y+=offerH+gap;
+    boxes.head={y:y,h:head.height,fit:head};y+=head.height+gap;
+    boxes.cat={y:y,h:cat.height,fit:cat};y+=cat.height+gap;
+    if(emojiH){boxes.emoji={y:y,h:emojiH};y+=emojiH+gap}
+    const restH=priceH+gap+shop.height+(contact?gap+contact.height:0);
+    y=Math.max(y,bottom-restH);
+    boxes.price={y:y,h:priceH,fit:price};y+=priceH+gap;
+    boxes.shop={y:y,h:shop.height,fit:shop};y+=shop.height;
+    if(contact){y+=gap;boxes.contact={y:y,h:contact.height,fit:contact};y+=contact.height}
+    boxes.endY=y;boxes.bottom=bottom;
+    return boxes;
+  }
+  const tries=[[34,170,150,230,130],[22,130,110,180,100],[14,100,80,140,80],[10,80,64,110,64]];
+  let best=null;
+  for(const t of tries){best=attempt(t[0],t[1],t[2],t[3],t[4]);if(best.endY<=bottom+1)break}
+  return best;
+}
+window.__rfPoster={wrapLines:rfWrapLines,fit:rfFit,layout:rfPosterLayout};
+function rfDrawLines(x,fit,cx,topY){
+  x.font=x.__rfWeight+" "+fit.size+"px "+x.__rfFamily;
+  fit.lines.forEach((l,i)=>x.fillText(l,cx,topY+fit.lh*(i+1)-Math.round(fit.size*0.18)));
+}
 function drawPoster(){
  const c=$("poster"),H=parseInt(($("pSize")||{}).value||"1350",10);
  if(c.height!==H)c.height=H;
@@ -518,27 +598,35 @@ function drawPoster(){
  x.globalAlpha=.18;x.fillStyle="#ffffff";x.beginPath();x.arc(60,H-110,300,0,7);x.fill();x.globalAlpha=1;
  x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.strokeRect(42,42,996,H-84);
  if(window.posterLogo){x.save();x.beginPath();x.arc(150,150,78,0,7);x.clip();const im=window.posterLogo,sc=Math.max(156/im.width,156/im.height);x.drawImage(im,150-im.width*sc/2,150-im.height*sc/2,im.width*sc,im.height*sc);x.restore();x.strokeStyle="#fff";x.lineWidth=6;x.beginPath();x.arc(150,150,78,0,7);x.stroke()}
- x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=10;
- x.font="800 44px Inter,sans-serif";
- const offer=$("pOffer").value.trim()||"Special Offer";
- const ow=Math.min(920,x.measureText("🔥 "+offer).width+90);
- x.fillStyle="#ffffff";x.beginPath();x.roundRect(540-ow/2,96,ow,92,46);x.fill();
- x.fillStyle=t[1];x.fillText("🔥 "+offer,540,158);
- x.fillStyle="#fff";x.font="800 118px 'Bricolage Grotesque',Inter,sans-serif";
- const headY=wrap(x,$("pHead").value.trim()||"Your Headline",540,Math.round(H*0.32),900,128);
- x.font="700 52px Inter,sans-serif";x.globalAlpha=.95;
- x.fillText($("pCat").value,540,headY+120);x.globalAlpha=1;
- if(H>=1700){x.font="800 210px Inter,sans-serif";x.fillText((window.RF_EMOJI||{})[$("pCat").value]||"🎉",540,headY+400)}
- x.font="800 150px 'Bricolage Grotesque',Inter,sans-serif";x.fillStyle=t[2];
- x.fillText($("pPrice").value.trim()||"₹ —",540,H-430);
- x.fillStyle="#fff";x.font="800 64px 'Bricolage Grotesque',Inter,sans-serif";
- wrap(x,$("pShop").value.trim()||"Your Business",540,H-270,920,72);
- x.font="700 46px Inter,sans-serif";
  const contact=[$("pPlace").value.trim()?("📍 "+$("pPlace").value.trim()):"", $("pPhone").value.trim()?("📞 "+$("pPhone").value.trim()):""].filter(Boolean).join("   ");
- if(contact)x.fillText(contact,540,H-140);
+ const v={offer:$("pOffer").value.trim()||"Special Offer",
+   head:$("pHead").value.trim()||"Your Headline",
+   cat:$("pCat").value,
+   price:$("pPrice").value.trim()||"₹ —",
+   shop:$("pShop").value.trim()||"Your Business",
+   contact:contact};
+ const B=rfPosterLayout(x,H,v,!!window.posterLogo);
+ x.textAlign="center";x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=10;
+ const F="'Bricolage Grotesque',Inter,sans-serif",I="Inter,sans-serif";
+ /* offer pill */
+ const ow=Math.min(920,Math.max(...B.offer.fit.lines.map(l=>{x.font="800 "+B.offer.fit.size+"px "+I;return x.measureText(l).width}))+90);
+ x.fillStyle="#ffffff";x.beginPath();x.roundRect(B.offer.cx-ow/2,B.offer.y,ow,B.offer.h,Math.min(46,B.offer.h/2));x.fill();
+ x.fillStyle=t[1];x.__rfWeight="800";x.__rfFamily=I;rfDrawLines(x,B.offer.fit,B.offer.cx,B.offer.y+22);
+ /* headline + category (separate boxes: price can never overlap them) */
+ x.fillStyle="#fff";x.__rfWeight="800";x.__rfFamily=F;rfDrawLines(x,B.head.fit,540,B.head.y);
+ x.globalAlpha=.95;x.__rfWeight="700";x.__rfFamily=I;rfDrawLines(x,B.cat.fit,540,B.cat.y);x.globalAlpha=1;
+ if(B.emoji){x.font="800 180px Inter,sans-serif";x.fillText((window.RF_EMOJI||{})[$("pCat").value]||"🎉",540,B.emoji.y+180)}
+ /* price pill */
+ const pw=Math.min(920,Math.max(...B.price.fit.lines.map(l=>{x.font="800 "+B.price.fit.size+"px "+F;return x.measureText(l).width}))+110);
+ x.fillStyle=t[2];x.beginPath();x.roundRect(540-pw/2,B.price.y,pw,B.price.h,Math.min(52,B.price.h/2));x.fill();
+ x.fillStyle="#2a0a3a";x.__rfWeight="800";x.__rfFamily=F;rfDrawLines(x,B.price.fit,540,B.price.y+26);
+ /* shop + contact */
+ x.fillStyle="#fff";x.__rfWeight="800";x.__rfFamily=F;rfDrawLines(x,B.shop.fit,540,B.shop.y);
+ if(B.contact){x.__rfWeight="700";x.__rfFamily=I;rfDrawLines(x,B.contact.fit,540,B.contact.y)}
  x.shadowBlur=0;
  const pn=$("posterNote");if(pn)pn.textContent="Your business poster • 1080 × "+H+", Instagram / WhatsApp ready";
- $("phoneHead").innerHTML=($("pHead").value.trim()||"Your Headline").replace(/\s+/g,"<br>");
+ const ph=$("phoneHead");ph.textContent="";
+ ($("pHead").value.trim()||"Your Headline").split(/\s+/).forEach((w,i)=>{if(i)ph.appendChild(document.createElement("br"));ph.appendChild(document.createTextNode(w))});
  $("phoneSub").textContent=($("pShop").value.trim()||"Your Business")+" • "+($("pPlace").value.trim()||"Your place");
  $("phonePrice").textContent=$("pPrice").value.trim()||"₹ —";
 }
@@ -642,7 +730,7 @@ zh:{h:t=>'Deng yi xia! Kan zhe ge: '+t+'!',b:(t,p)=>'Xin xian pin zhi, gong dao 
 function rfLang(){const s=$('rLang');return s?s.value:'en-IN'}
 function rfLangName(){const f=RF_LANGS.find(l=>l[0]===rfLang());return f?f[1]:'English'}
 function rfFillLangs(){const s=$('rLang');if(!s||s.options.length)return;RF_LANGS.forEach(l=>{const o=document.createElement('option');o.value=l[0];o.textContent=l[1]+' ('+l[0]+')';s.appendChild(o)});s.value=localStorage.getItem('reelforge_lang')||'en-IN';rfLangNote()}
-function rfLangNote(){const n=$('rLangNote');if(!n)return;const code=rfLang().split('-')[0];const hasTpl=!!RF_TPL[code];n.textContent=rfLangName()+' selected • 48 languages • '+(hasTpl?'auto-script + voice in this language.':'paste/type your script in this language — voice + subtitles will use it (device voice).');localStorage.setItem('reelforge_lang',rfLang())}
+function rfLangNote(){const n=$('rLangNote');if(!n)return;const code=rfLang().split('-')[0];const hasTpl=!!RF_TPL[code];n.textContent=rfLangName()+' selected • 48 languages • '+(hasTpl?'auto-script + AI voice preview in this language.':'paste/type your script in this language — AI voice preview + subtitles will use it (device voice).');localStorage.setItem('reelforge_lang',rfLang())}
 /* Language-aware script generator (overrides template-only version) */
 function genScript(){
  const topic=($('sTopic').value.trim()||'our special product'),price=$('sPrice').value.trim();
@@ -700,7 +788,7 @@ function rfDraw(t){
   x.font='800 120px Inter,sans-serif';x.fillText('🎬',W/2,H/2-90);
   x.fillStyle='#fff';x.font='800 46px "Bricolage Grotesque",Inter,sans-serif';
   rfWrapWords(x,'Paste your script, then create your reel',W-140).forEach((ln,i)=>x.fillText(ln.join(' '),W/2,H/2+10+i*58));
-  x.font='600 27px Inter,sans-serif';x.globalAlpha=.9;x.fillText('48 languages • voice • music • download',W/2,H/2+170);x.globalAlpha=1;return;
+  x.font='600 27px Inter,sans-serif';x.globalAlpha=.9;x.fillText('48 languages • subtitles • music • download',W/2,H/2+170);x.globalAlpha=1;return;
  }
  /* find scene */
  let acc=0,idx=scenes.length,local=0,dur=2.6;
@@ -820,7 +908,7 @@ async function rfExport(){
   const v=$('rResult');v.src=url;v.style.display='block';
   const dl=$('rDownload');dl.href=url;dl.download='reelforge-reel.'+ext;dl.style.display='inline-block';dl.textContent='⬇ Download reel ('+ext.toUpperCase()+', '+(blob.size/1048576).toFixed(1)+' MB)';
   const sh=$('rShare');sh.style.display='inline-block';sh.onclick=async()=>{try{const file=new File([blob],'reelforge-reel.'+ext,{type});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'My ReelForge reel'});else{dl.click();toast('Reel downloaded — share from gallery 📤')}}catch(e){if(!e||e.name!=='AbortError')dl.click()}};
-  $('rStatus').textContent='✅ Reel ready! '+total.toFixed(1)+'s • '+scenes.length+' scenes • '+rfLangName()+(rfVoiceUrl?' • your voice + music inside':' • music + subtitles inside (browser cannot record AI voice — record your voice to embed it)');
+  $('rStatus').textContent='✅ Reel ready! '+total.toFixed(1)+'s • '+scenes.length+' scenes • '+rfLangName()+(rfVoiceUrl?' • your voice + music inside':' • music + subtitles inside, no AI voice in file (record your voice to embed voice)');
   toast('Reel ready 🎬 Download it now');
  }catch(e){$('rStatus').textContent='⚠️ Reel creation failed in this browser. Try Chrome, or shorten the script.';rfMusicStop()}
  rfExporting=false;btn.disabled=false;btn.textContent='🎬 Create & Download Reel';
@@ -834,7 +922,7 @@ setTimeout(()=>{rfFillLangs();rfDraw(0)},600);
 
 </script>
 
-<!-- azfix1: permission centre removed; mic only on record, photos via picker -->
+<!-- azfix2: permission centre removed; mic only on record, photos via picker -->
 
 
 
@@ -1334,7 +1422,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 <div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "reelforge", "name": "ReelForge", "tag": "Script to reel & business posters", "topics": [["create reel", "Paste your script, choose language, tap Create & Download Reel — a vertical video is made for you."], ["poster", "Poster Studio makes business posters in Post, Story and Square sizes with your photo and logo."], ["language", "48 languages are available for voice preview and subtitles. English is the default."], ["caption", "Caption tool writes ready-to-post captions and hashtags for your business."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "reelforge", "name": "ReelForge", "tag": "Script to reel & business posters", "topics": [["create reel", "Paste your script, choose language, tap Create & Download Reel — a vertical video is made for you."], ["poster", "Poster Studio makes business posters in Post, Story and Square sizes with your photo and logo."], ["language", "48 languages are available for AI voice preview and subtitles in the download. The downloaded reel has music + subtitles; record your own voice to embed voice in the file. English is the default."], ["caption", "Caption tool writes ready-to-post captions and hashtags for your business."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
@@ -1371,18 +1459,18 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
 
-<!-- reelforge-azfix1 -->
-<style id="reelforge-azfix1-css">
+<!-- reelforge-azfix1+azfix2 -->
+<style id="reelforge-azfix2-css">
 #tcsRedeemCard{max-height:min(70dvh,520px);overflow-y:auto}
 #tcsRedeemBtn{min-height:52px;position:sticky;bottom:0}
 .rf-azfix-close{float:right;border:0;background:#eef2f7;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
 body.rf-access-open #tcsChatFab,body.rf-access-open #tcs-quick-add{display:none!important}
 .theme{cursor:pointer}.theme:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 </style>
-<script id="reelforge-azfix1-js">
-/* azfix1: persistence, safe backup, calendar search, drawer nav, validation */
+<script id="reelforge-azfix2-js">
+/* azfix2: persistence, safe backup, calendar search, drawer nav, validation */
 (function(){
-window.__REELFORGE_VERSION='azfix1';
+window.__REELFORGE_VERSION='azfix2';
 var $=function(id){return document.getElementById(id)};
 var WORK='reelforge_work_v1', ALLOW=[WORK,'reelforge_lang'];
 var FIELDS=['pShop','pCat','pHead','pOffer','pPrice','pPhone','pPlace','pSize','sTopic','sAud','sTone','sPrice','rScript','rLang','rVisual','rBiz','rOffer','rPhone','rVoice','rMusic','rSpeed','cWhat','cShop','cPlace','calType','calShop'];
@@ -1409,7 +1497,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix1',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix2',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1555,12 +1643,13 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix1').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix2').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<!-- /reelforge-azfix1 -->
+<script id="reelforge-azfix2-js">/* azfix2: poster flow layout, copy spaces, honest AI-voice-preview wording */window.__REELFORGE_VERSION='azfix2';if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){if(window.drawPoster)drawPoster()});else if(window.drawPoster)drawPoster();</script>
+<!-- /reelforge-azfix2 -->
 </body>
 </html>
