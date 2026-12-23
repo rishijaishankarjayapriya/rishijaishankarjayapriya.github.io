@@ -347,7 +347,7 @@ function ensureState(){try{if(!Array.isArray(S.updates))S.updates=[];if(!S.myId|
 function renderPortal(){ensureState();guardPortal();['Student','Staff','Ceo'].forEach(k=>$('pb'+k).classList.toggle('on',portal.mode===k.toLowerCase()));
 let f=$('portalForm'),d=$('portalDash');
 if(portal.mode==='student'){let u=stuUser();f.innerHTML='<p class="muted">🎓 Student entry — log in / sign up on Home and your ID card is created automatically. Now: <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p>';d.innerHTML='';setRoleUI();renderStudentId();return}
-if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 How to enter as Staff?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>First log in / sign up normally with any email.</li><li>Select Staff here and enter <b>any email</b> + the <b>staff password</b> given by the CEO.</li><li>Click <b>Staff Entry</b> — staff mode will open.</li><li>The staff password is for staff only — do not share it with anyone.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: any email + staff password.</p><label>Select staff</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email (any email)</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff password (given by CEO — not an email OTP)</label><input class="field" id="staffCode" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Staff password" onkeydown="if(event.key===\'Enter\')staffEnter()"><button type="button" class="chip" onclick="let i=document.getElementById(\'staffCode\');i.type=i.type===\'password\'?\'text\':\'password\';this.textContent=i.type===\'password\'?\'👁 Show password\':\'🙈 Hide password\'">👁 Show password</button><button class="btn btnTeal" id="staffEnterBtn" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p id="staffMsg" class="muted" style="font-weight:700;min-height:1.4em"></p><p class="muted small">You can use any email. If you do not know the staff password, ask CEO Rishi.</p>';d.innerHTML='';setRoleUI();return}
+if(portal.mode==='staff'&&!portal.who){f.innerHTML='<div class="card" style="margin:10px 0"><b>🧑‍🏫 How to enter as Staff?</b><ol style="line-height:1.7;margin:8px 0;padding-left:20px"><li>On the login page, tap <b>🧑‍🏫 Staff Entry</b> and enter any mail id + the staff password — no code. Or log in normally first, then use this form.</li><li>Select Staff here and enter <b>any email</b> + the <b>staff password</b> given by the CEO.</li><li>Click <b>Staff Entry</b> — staff mode will open.</li><li>The staff password is for staff only — do not share it with anyone.</li></ol></div><p class="muted">🧑‍🏫 Staff entry: any email + staff password.</p><label>Select staff</label><select class="field" id="staffSel">'+TEAM.slice(1).map(t=>'<option>'+esc(t[0])+'</option>').join('')+'</select><label>Staff email (any email)</label><input class="field" id="staffEmail" type="email" autocomplete="email" placeholder="staff@gmail.com" value="'+esc(curEmail())+'"><label>Staff password (given by CEO — not an email OTP)</label><input class="field" id="staffCode" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Staff password" onkeydown="if(event.key===\'Enter\')staffEnter()"><button type="button" class="chip" onclick="let i=document.getElementById(\'staffCode\');i.type=i.type===\'password\'?\'text\':\'password\';this.textContent=i.type===\'password\'?\'👁 Show password\':\'🙈 Hide password\'">👁 Show password</button><button class="btn btnTeal" id="staffEnterBtn" onclick="staffEnter()">🧑‍🏫 Staff Entry →</button><p id="staffMsg" class="muted" style="font-weight:700;min-height:1.4em"></p><p class="muted small">You can use any email. If you do not know the staff password, ask CEO Rishi.</p>';d.innerHTML='';setRoleUI();return}
 if(portal.mode==='ceo'&&!portal.who){if(!isCeoAccount()){f.innerHTML='<p>🔒 <b>CEO entry locked.</b> It opens only when logged in with the CEO email of Rishi. A Student/Staff account cannot log in as CEO.</p>';d.innerHTML='';setRoleUI();return}portal.who='Rishi';portal.email=curEmail();savePortal()}
 /* logged in staff/ceo dashboard */
 let who=portal.mode==='ceo'?'Rishi Jaishankar Jayapriya':portal.who;
@@ -675,14 +675,25 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
  <div class="tcs-auth-card">
   <h1>Tech Career Studio</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
-  <div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;font-size:.92rem;line-height:1.5;margin-bottom:6px">🧑‍🏫 <b>Staff?</b> Do not enter the staff password here — this is only the login page. First log in with Google / email, then open the drawer (☰) → <b>🧑‍🏫 Staff Entry</b> and enter any email + the staff password there.</div>
+  <div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:11px 13px;margin-bottom:6px">
+   <button type="button" class="tcs-auth-btn" id="tcs-staff-toggle" style="margin:0">🧑‍🏫 Staff Entry</button>
+   <div id="tcs-staff-form" hidden>
+    <p style="margin:10px 0 2px;font-size:.92rem;line-height:1.5">Staff: enter your <b>mail id + staff password</b>. No code needed.</p>
+    <label for="tcs-staff-email">Staff mail id (any email)</label>
+    <input id="tcs-staff-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="staff@gmail.com">
+    <label for="tcs-staff-pw">Staff password</label>
+    <input id="tcs-staff-pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Staff password">
+    <button type="button" class="tcs-auth-btn" id="tcs-staff-enter">🧑‍🏫 Enter as Staff →</button>
+    <div id="tcs-staff-msg" role="status" style="font-weight:700;min-height:1.4em;margin-top:6px"></div>
+   </div>
+  </div>
   <div id="tcs-auth-login">
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
    <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
    <div id="tcs-otp-row" hidden>
-    <label for="tcs-otp">Email login code (not the staff password)</label>
+    <label for="tcs-otp">Email login code</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code from your email">
     <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify email code &amp; login</button>
    </div>
@@ -847,7 +858,7 @@ function startSyncWatch(){if(syncTimer)return;
  syncTimer=setInterval(pushSync,15000);
  window.addEventListener("beforeunload",pushSync);
  window.addEventListener("online",function(){pullSync();pushSync();});}
-function afterLogin(u){user=u;var lp=localProfile();
+function afterLogin(u){if(window.__tcsStaffDirect)return;user=u;var lp=localProfile();
  if(lp&&lp.email===u.email){openApp();return;}
  fetchRow(profileKey()).then(function(d){
   if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
@@ -876,11 +887,11 @@ function init(){
    return;}}
  if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
  ensureAuth().then(function(){
-  var c=client();if(!c){gate.hidden=false;return;}
+  var c=client();if(!c){if(!window.__tcsStaffDirect)gate.hidden=false;return;}
   c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
   c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
-   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
-  .catch(function(){gate.hidden=false;});});
+   if(s&&s.user)afterLogin(s.user);else if(!window.__tcsStaffDirect)gate.hidden=false;})
+  .catch(function(){if(!window.__tcsStaffDirect)gate.hidden=false;});});
 }
 document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
@@ -906,15 +917,15 @@ document.getElementById("tcs-send-otp").onclick=function(){
 document.getElementById("tcs-verify").onclick=function(){
  var email=document.getElementById("tcs-email").value.trim();
  var code=document.getElementById("tcs-otp").value.trim();
- if(!/^\d{6}$/.test(code))return say("Please enter the 6-digit login code from your email (not the staff password).");
+ if(!/^\d{6}$/.test(code))return say("Please enter the 6-digit login code from your email.");
  say("Verifying…",1);
  ensureAuth().then(function(){var c=client();
   if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
-   .then(function(r){if(r.error)return say("Wrong/expired email code. The staff password does not work here — log in first, then drawer → 🧑‍🏫 Staff Entry.");
+   .then(function(r){if(r.error)return say("Wrong/expired email code. Please try again.");
     if(r.data&&r.data.user)afterLogin(r.data.user);})
    .catch(function(){say("Verification failed. Try again.");});
   else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
-   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong/expired email code. The staff password does not work here — log in first, then drawer → 🧑‍🏫 Staff Entry.");
+   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong/expired email code. Please try again.");
     saveRestSession(r.json);afterLogin(r.json.user);})
    .catch(function(){say("Verification failed. Try again.");});});};
 document.getElementById("tcs-toggle-pw").onclick=function(){
@@ -939,6 +950,39 @@ function pwAuth(signup){
   .catch(function(){say("Login failed. Check internet and try again.");});});}
 document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
 document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+/* ---- Staff direct entry: mail id + staff password only, no code ---- */
+document.getElementById("tcs-staff-toggle").onclick=function(){
+ var f=document.getElementById("tcs-staff-form");f.hidden=!f.hidden;
+ if(!f.hidden){var e=document.getElementById("tcs-staff-email");if(e)e.focus();}};
+function staffSay(t){var m=document.getElementById("tcs-staff-msg");if(m)m.textContent=t||"";}
+async function staffDirectEnter(){
+ var email=(document.getElementById("tcs-staff-email").value||"").trim().toLowerCase();
+ var pw=(document.getElementById("tcs-staff-pw").value||"").trim();
+ if(!validEmail(email))return staffSay("🔒 Please enter a valid staff mail id (any email).");
+ if(!pw)return staffSay("🔒 Please enter the staff password.");
+ var lock;try{lock=JSON.parse(localStorage.getItem("tcs-staff-lock-v2")||'{"n":0,"until":0}');}catch(e){lock={n:0,until:0};}
+ if(lock.until>Date.now())return staffSay("🔒 Too many wrong tries — wait "+Math.ceil((lock.until-Date.now())/60000)+" minute(s), then try again.");
+ var btn=document.getElementById("tcs-staff-enter");btn.disabled=true;btn.textContent="⏳ Checking…";
+ var ok=false;try{ok=await staffPasswordOk(pw);}catch(e){ok=false;}
+ btn.disabled=false;btn.textContent="🧑‍🏫 Enter as Staff →";
+ if(!ok){lock.n=(lock.n||0)+1;
+  if(lock.n>=5){lock.until=Date.now()+5*60e3;lock.n=0;localStorage.setItem("tcs-staff-lock-v2",JSON.stringify(lock));
+   return staffSay("🔒 Wrong password 5 times — wait 5 minutes, then try again.");}
+  localStorage.setItem("tcs-staff-lock-v2",JSON.stringify(lock));
+  return staffSay("🔒 Staff password is not correct ("+(5-lock.n)+" tries left) — check capital/small letters.");}
+ localStorage.removeItem("tcs-staff-lock-v2");localStorage.removeItem("tcs-staff-lock");
+ window.__tcsStaffDirect=true;
+ var nm=email.split("@")[0].replace(/[._-]+/g," ").trim()||"Staff";
+ nm=nm.charAt(0).toUpperCase()+nm.slice(1);
+ try{localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify({name:nm,email:email,phone:"",role:"Student"}));}catch(e){}
+ portal={mode:"staff",who:nm,email:email,account:email};savePortal();
+ user=null;openApp();
+ if(window.renderPortal)renderPortal();
+ if(window.go)go("idcards");
+ staffSay("✅ Welcome — Staff mode open.");}
+document.getElementById("tcs-staff-enter").onclick=staffDirectEnter;
+document.getElementById("tcs-staff-pw").addEventListener("keydown",function(ev){if(ev.key==="Enter")staffDirectEnter();});
+document.getElementById("tcs-staff-email").addEventListener("keydown",function(ev){if(ev.key==="Enter")document.getElementById("tcs-staff-pw").focus();});
 function doLogout(){var c=client();pushSync();
  function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
  if(c)c.auth.signOut().then(done).catch(done);
