@@ -660,7 +660,7 @@ try{
 <footer>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" width="30" height="30" style="border-radius:8px;vertical-align:middle;margin-right:8px"><b style="color:var(--ink)">KadaiMate AI</b> — an original product by <a href="../">Virelion Technologies</a>, Salem · Call / WhatsApp <a href="tel:+919047070597">90470 70597</a><br>
 Your shop data syncs to your account. © 2026 Virelion Technologies. Product of Virelion Technologies. · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a><br>
-Want KadaiMate for your shop? <a target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Virelion%20Technologies%2C%20I%20want%20KadaiMate%20AI%20for%20my%20shop.%20Please%20share%20details.">Chat on WhatsApp →</a>
+Want KadaiMate for your shop? <a target="_blank" rel="noopener" href="https://wa.me/919047070597?text=Hi%20Virelion%20Technologies%2C%20I%20want%20KadaiMate%20AI%20for%20my%20shop.%20Please%20share%20details.">Chat on WhatsApp →</a> · <a href="privacy.html">Privacy Policy</a>
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
@@ -1262,7 +1262,6 @@ document.addEventListener("click",e=>{
   const dp=e.target.closest("[data-del-product]");
   if(dp){const idx=S.products.findIndex(p=>p.id===dp.dataset.delProduct);if(idx>=0){const item=S.products[idx];const doDel=()=>{S.products.splice(idx,1);save();renderAll();if(window.tcsUndo)tcsUndo("Deleted product: "+item.name,()=>{S.products.splice(Math.min(idx,S.products.length),0,item);save();renderAll()})};if(window.tcsConfirmDelete)tcsConfirmDelete("product \""+item.name+"\"",doDel);else if(confirm("Delete product "+item.name+"?"))doDel()}return}
   if(e.target.id==="micBtn")return voiceOrder();
-  if(e.target.id==="resetDemo"){if(confirm("Reset demo data? Your demo orders/entries will be cleared. (Login + Live access stay safe)")){const keepAccess=S.access,keepOnboarded=S.mega&&S.mega.onboarded;S=seed();if(keepAccess)S.access=keepAccess;if(keepOnboarded){S.mega=S.mega||{};S.mega.onboarded=true}currentBill=null;save();renderAll();toast("↺ Demo reset done")}return}
 });
 document.addEventListener("change",e=>{if(e.target.id==="chatCustomer"){chatCustomer=e.target.value;renderOrders()}});
 document.addEventListener("keydown",e=>{
@@ -2217,7 +2216,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=azfix5").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=azfix6").catch(()=>{});
 }
 
 
@@ -2474,65 +2473,6 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
  }
  function printDoc(thermal){const w=window.open("","_blank");if(!w){toast("Allow popups to print");return}
    w.document.write(`<html><head><title>KadaiMate Invoice</title><style>@media print{body{margin:${thermal?"4mm":"14mm"}}}</style></head><body>${invoiceHTML(thermal)}<scr"+"ipt>onload=()=>print()</scr"+"ipt>
-<footer style="text-align:center;padding:16px 16px 96px;font-size:.78rem;color:#2e7d4f">© 2026 Virelion Technologies. Product of Virelion Technologies.</footer>
-
-
-
-
-
-
-
-<!--azfix5-overlap-->
-<style id="azfix5-css">
-main.wrap{padding-bottom:calc(248px + env(safe-area-inset-bottom,0px))!important}
-html{scroll-padding-bottom:248px}
-select{min-width:0!important;width:100%;max-width:100%;white-space:normal;text-overflow:ellipsis}
-label{min-width:0}
-.pos-form label{min-width:0}
-#posCust,#posGst{min-width:132px}
-@media(max-width:640px){
- .pos-form{grid-template-columns:1fr 1fr!important}
- .pos-form label:first-child{grid-column:1/-1}
- #posCust{min-width:0}
- form.inline{grid-template-columns:1fr 1fr}
- form.inline label{min-width:0}
-}
-#tcs-pm-close{position:absolute!important;top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:auto!important;min-width:44px;height:44px!important;min-height:44px;padding:0 14px!important;border-radius:999px!important;border:2px solid #111827!important;background:#111827!important;color:#fff!important;font-size:15px!important;font-weight:800!important;z-index:5;display:flex!important;align-items:center;justify-content:center;cursor:pointer}
-</style>
-<script id="azfix5-js">
-(function(){
- var close=document.getElementById("tcs-pm-close");
- if(close&&close.textContent.indexOf("Close")<0)close.textContent="✕ Close";
- var floats=[document.getElementById("tcs-quick-add"),document.getElementById("fabChat")].filter(Boolean);
- function overlap(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
- function check(){
-  var ae=document.activeElement;
-  var typing=ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&!ae.closest("#chatPanel");
-  var targets=document.querySelectorAll('input,select,textarea,label,p,h2,h3,.note,.row,form button,.btn,.need,.chip,td,.pos-total-hero,.bill-total-hero,.checkout-actions');
-  floats.forEach(function(f){
-   if(f.hidden||getComputedStyle(f).display==="none")return;
-   if(typing){f.classList.add("km-float-hide");return;}
-   var r=f.getBoundingClientRect();if(!r.width)return;
-   var ex={left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8};
-   var hit=false;
-   for(var i=0;i<targets.length;i++){var t=targets[i];
-    if(t===f||t.contains(f)||f.contains(t))continue;
-    if(t.closest&&t.closest("#chatPanel,#tcs-profile-menu,#tcs-auth-gate,#tcs-quick-add,#fabChat"))continue;
-    var tr=t.getBoundingClientRect();
-    if(tr.width&&tr.height&&tr.bottom>0&&tr.top<innerHeight&&overlap(ex,tr)){hit=true;break;}}
-   f.classList.toggle("km-float-hide",hit);
-  });
- }
- addEventListener("scroll",check,{passive:true});
- addEventListener("resize",check);
- document.addEventListener("focusin",check);
- document.addEventListener("focusout",function(){setTimeout(check,50);});
- if(window.MutationObserver){var mo=new MutationObserver(function(){check();});
-  mo.observe(document.body,{childList:true,subtree:true});}
- setInterval(check,350);check();
-})();
-</script>
-<!--/azfix5-overlap-->
 </body></html>`);w.document.close();}
  function download(name,text,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
  function tallyCSV(){
@@ -3372,5 +3312,57 @@ html{scroll-padding-bottom:196px}
 })();
 </script>
 <!--/azfix2-float-pin-->
+<footer style="text-align:center;padding:16px 16px 96px;font-size:.78rem;color:#2e7d4f">© 2026 Virelion Technologies. Product of Virelion Technologies.</footer>
+<!--azfix5-overlap-->
+<style id="azfix5-css">
+main.wrap{padding-bottom:calc(248px + env(safe-area-inset-bottom,0px))!important}
+html{scroll-padding-bottom:248px}
+select{min-width:0!important;width:100%;max-width:100%;white-space:normal;text-overflow:ellipsis}
+label{min-width:0}
+.pos-form label{min-width:0}
+#posCust,#posGst{min-width:132px}
+@media(max-width:640px){
+ .pos-form{grid-template-columns:1fr 1fr!important}
+ .pos-form label:first-child{grid-column:1/-1}
+ #posCust{min-width:0}
+ form.inline{grid-template-columns:1fr 1fr}
+ form.inline label{min-width:0}
+}
+#tcs-pm-close{position:absolute!important;top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:auto!important;min-width:44px;height:44px!important;min-height:44px;padding:0 14px!important;border-radius:999px!important;border:2px solid #111827!important;background:#111827!important;color:#fff!important;font-size:15px!important;font-weight:800!important;z-index:5;display:flex!important;align-items:center;justify-content:center;cursor:pointer}
+</style>
+<script id="azfix5-js">
+(function(){
+ var close=document.getElementById("tcs-pm-close");
+ if(close&&close.textContent.indexOf("Close")<0)close.textContent="✕ Close";
+ var floats=[document.getElementById("tcs-quick-add"),document.getElementById("fabChat")].filter(Boolean);
+ function overlap(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
+ function check(){
+  var ae=document.activeElement;
+  var typing=ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&!ae.closest("#chatPanel");
+  var targets=document.querySelectorAll('input,select,textarea,label,p,h2,h3,.note,.row,form button,.btn,.need,.chip,td,.pos-total-hero,.bill-total-hero,.checkout-actions');
+  floats.forEach(function(f){
+   if(f.hidden||getComputedStyle(f).display==="none")return;
+   if(typing){f.classList.add("km-float-hide");return;}
+   var r=f.getBoundingClientRect();if(!r.width)return;
+   var ex={left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8};
+   var hit=false;
+   for(var i=0;i<targets.length;i++){var t=targets[i];
+    if(t===f||t.contains(f)||f.contains(t))continue;
+    if(t.closest&&t.closest("#chatPanel,#tcs-profile-menu,#tcs-auth-gate,#tcs-quick-add,#fabChat"))continue;
+    var tr=t.getBoundingClientRect();
+    if(tr.width&&tr.height&&tr.bottom>0&&tr.top<innerHeight&&overlap(ex,tr)){hit=true;break;}}
+   f.classList.toggle("km-float-hide",hit);
+  });
+ }
+ addEventListener("scroll",check,{passive:true});
+ addEventListener("resize",check);
+ document.addEventListener("focusin",check);
+ document.addEventListener("focusout",function(){setTimeout(check,50);});
+ if(window.MutationObserver){var mo=new MutationObserver(function(){check();});
+  mo.observe(document.body,{childList:true,subtree:true});}
+ setInterval(check,350);check();
+})();
+</script>
+<!--/azfix5-overlap-->
 </body>
 </html>
