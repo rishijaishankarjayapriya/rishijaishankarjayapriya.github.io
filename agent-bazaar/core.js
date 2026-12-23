@@ -127,8 +127,7 @@
   }
   function fmtPlan(id, code){ return priceForPlan(id, code).formatted; }
 
-  /* Language detection: script ranges + Tanglish (Tamil written in Latin letters) heuristics */
-  var TANGLISH = /\b(da|daa|bro|enna|epdi|eppadi|venum|vendum|illa|illai|aama|aamaa|pannu|panna|pandren|panniten|sollu|sollunga|romba|konjam|nalla|super|spr|paaru|vaanga|poonga|seiyya|mudiyum|theriyum|naan|neenga|avanga|idhu|adhu|eppo|enga|yaaru|evlo|kasu|velai|saapadu|kadai|namma|ungal|enakku|unakku|puriyudhu|ketta|paatha|vandhu|poidu|irukku|irukken|dhaan|thaan|mattum|kuda|apram|aprarn|iniki|naalaiku|nethu)\b/i;
+  /* Language detection: script ranges (English-only UI) */
   function detectLanguage(text){
     if (!text) return 'en';
     var t = String(text);
@@ -143,7 +142,6 @@
     if (/[\u3040-\u30FF]/.test(t)) return 'ja';            // Japanese kana
     if (/[\uAC00-\uD7AF]/.test(t)) return 'ko';            // Korean
     if (/[\u0400-\u04FF]/.test(t)) return 'ru';            // Cyrillic
-    if (TANGLISH.test(t)) return 'en';
     if (/\b(hola|gracias|quiero|necesito|por favor)\b/i.test(t)) return 'es';
     if (/\b(bonjour|merci|je veux|s'il vous)\b/i.test(t)) return 'fr';
     if (/\b(obrigado|quero|preciso)\b/i.test(t)) return 'pt';
