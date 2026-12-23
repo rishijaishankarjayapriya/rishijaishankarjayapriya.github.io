@@ -603,7 +603,7 @@ try{
 <div class="card"><h3>👑 Rishi Admin Panel</h3>
 <p class="note">Owner only. Paste the customer request code and approve to generate the license key. Change the demo admin PIN in the pilot.</p>
 <form id="adminForm" class="inline" style="grid-template-columns:1fr">
-<label>Admin PIN<input name="pin" type="password" inputmode="numeric" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter PIN"></label>
+<label>Admin PIN<input id="kmAdminCode7391" name="kmcode7391" type="text" inputmode="numeric" required readonly autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="Enter PIN" style="-webkit-text-security:disc" onpointerdown="this.removeAttribute('readonly');if(!this.dataset.typed)this.value=''" onfocus="this.removeAttribute('readonly');if(!this.dataset.typed)this.value=''" oninput="this.dataset.typed='1'"></label>
 <label>Customer request code<input name="req" required placeholder="REQ-XXXXXX-XXXXXX"></label>
 <label>Customer email ID<input name="email" type="email" placeholder="customer@gmail.com (license tied)"></label>
 <label>Customer WhatsApp (with country code, e.g. 919876543210)<input name="phone" inputmode="tel" placeholder="919876543210"></label>
@@ -954,6 +954,7 @@ function billHTML(o){
   ${o.items.map(i=>{const p=prod(i.pid);return `<div class="bill-line"><span>${p.emoji} ${esc(p.name)} ${fmtQty(i.qty,p.unit)} × ${inr(i.price)}</span><b>${inr(i.qty*i.price)}</b></div>`}).join("")}
   <hr><div class="bill-line bill-total"><span>TOTAL</span><span>${inr(o.total)}</span></div>
   <div class="bill-line"><span>Shop profit (est.)</span><span>${inr(o.profit)}</span></div>
+  ${o.items.some(i=>!(i.price>0))?`<div class="alert" style="margin-top:12px">⚠️ Price is not set for: ${o.items.filter(i=>!(i.price>0)).map(i=>esc(prod(i.pid).name)).join(", ")} — set the price in Stock.</div>`:""}
   ${stockWarn.length?`<div class="alert red" style="margin-top:12px">⚠️ Low stock: ${stockWarn.map(i=>esc(prod(i.pid).name)+" ("+fmtQty(prod(i.pid).stock,prod(i.pid).unit)+" left)").join(", ")}</div>`:""}
   <div class="upi"><b>UPI payment link (demo placeholder):</b><br>${esc(upiLink(o))}<br><span style="color:#5b6a58">No real payment in demo. Your shop UPI ID is used in the pilot.</span></div>
   </div>
@@ -1368,7 +1369,7 @@ function aiAnswer(qRaw){
       S.orders.push(o);
       if(o.pay==="Credit")S.udhaar.push({id:"u"+(++S.seq),customerId:o.customerId,amount:o.total,note:"AI chat order #"+o.id,date:Date.now(),due:Date.now()+7*86400e3,paid:0});
       log(`🤖 AI chatbot order #${o.id} — ${cust(o.customerId).name} ${inr(o.total)}`);save();
-      return{text:`✅ Order created!\n${items.map(i=>prod(i.pid).emoji+" "+prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ")}\nCustomer: ${cust(o.customerId).name} · Total ${inr(o.total)} · ${o.pay}\nStock updated. See it on the Dashboard.`,refresh:true};
+      return{text:`✅ Order created!\n${items.map(i=>prod(i.pid).emoji+" "+prod(i.pid).name+" "+fmtQty(i.qty,prod(i.pid).unit)).join(", ")}\nCustomer: ${cust(o.customerId).name} · Total ${inr(o.total)} · ${o.pay}${items.some(i=>!(i.price>0))?"\nPrice is not set for: "+items.filter(i=>!(i.price>0)).map(i=>prod(i.pid).name).join(", ")+" — set the price in Stock.":""}\nStock updated. See it on the Dashboard.`,refresh:true};
     }
     return{text:"Tell me the items to order — e.g. “Order 2 kg rice, 1 litre milk”."};
   }
@@ -2119,7 +2120,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=azfix1").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=azfix2").catch(()=>{});
 }
 
 
@@ -2205,7 +2206,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   });
   function drawAccess(){
     checkExpiry();
-    const _af=$("#adminForm");const _ae=_af&&_af.querySelector('[name="email"]');if(_ae&&_ae.value===OLD_EMAIL)_ae.value="";const _ap=_af&&_af.querySelector('[name="pin"]');if(_ap)_ap.value="";
+    const _af=$("#adminForm");const _ae=_af&&_af.querySelector('[name="email"]');if(_ae&&_ae.value===OLD_EMAIL)_ae.value="";const _ap=_af&&_af.querySelector('[name="kmcode7391"]');if(_ap)_ap.value="";
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
       ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ••••${esc(String(A.key||"").slice(-4))}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · All live features are open.</div>`
@@ -2220,7 +2221,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const r=A.requests[+b.getAttribute("data-reqfill")];if(!r)return;
     const f=$("#adminForm");if(!f)return;
     const setF=(n,v)=>{const el=f.querySelector('[name="'+n+'"]');if(el)el.value=v};
-    setF("pin","");setF("req",reqCode(r));setF("email",(r.email&&r.email!==OLD_EMAIL)?r.email:"");setF("phone","91"+r.phone);setF("shop",r.shop);
+    setF("kmcode7391","");setF("req",reqCode(r));setF("email",(r.email&&r.email!==OLD_EMAIL)?r.email:"");setF("phone","91"+r.phone);setF("shop",r.shop);
     toast("👑 Admin form auto-filled — enter PIN and tap Approve");
   });
   /* Auto-generate request code preview as customer types */
@@ -2253,7 +2254,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
       <p class="note">Tap WhatsApp / Email and the message opens pre-filled; tap Send. True auto-email (without tapping send) needs the backend — coming in the pilot.</p>`;
       toast("🙋 Access request ready ✓");}
     if(e.target.id==="adminForm"){e.preventDefault();
-      const _pinInput=e.target.querySelector('[name="pin"]');const _pin=String(f.get("pin")||"");if(_pinInput)_pinInput.value="";if(_pin!=="9047"){$("#adminResult").innerHTML='<div class="alert red">❌ Wrong admin PIN</div>';return}
+      const _pinInput=e.target.querySelector('[name="kmcode7391"]');const _pin=String(f.get("kmcode7391")||"");if(_pinInput){_pinInput.value="";delete _pinInput.dataset.typed;}if(_pin!=="9047"){$("#adminResult").innerHTML='<div class="alert red">❌ Wrong admin PIN</div>';return}
       const code=String(f.get("req")).trim().toUpperCase();
       let r=A.requests.find(x=>reqCode(x)===code);
       if(!r){
@@ -2364,7 +2365,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
  function invoiceHTML(thermal){
    const o=gstOrder();if(!o)return "No order";
    const rate=parseFloat(document.querySelector("#gstRate")?.value||5);
-   const gstin=document.querySelector("#gstin")?.value||"33XXXXX0000X1Z5 (demo)";
+   const gstin=document.querySelector("#gstin")?.value||"Not provided";
    const base=o.total/(1+rate/100),tax=o.total-base,c=cust(o.customerId);
    const rows=o.items.map(i=>{const pr=prod(i.pid);return `<tr><td>${esc(pr?pr.name:i.pid)}</td><td>${i.qty}</td><td>${inr(i.price)}</td><td>${inr(i.qty*i.price)}</td></tr>`}).join("");
    return `<div style="font-family:Arial;max-width:${thermal?300:720}px;margin:auto;color:#111">
@@ -3185,5 +3186,43 @@ setTimeout(check,1800);
 </script>
 <!--/tcs-login-visible-->
 
+<!--azfix2-float-pin-->
+<style id="azfix2-css">
+main.wrap{padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))!important}
+html{scroll-padding-bottom:196px}
+#tcs-quick-add,#fabChat{transition:opacity .18s ease,transform .18s ease}
+#tcs-quick-add.km-float-hide,#fabChat.km-float-hide{opacity:0!important;pointer-events:none!important;transform:translateY(10px)}
+@media(max-width:640px){
+ #fabChat{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;padding:11px 14px!important;font-size:.9rem!important}
+ #tcs-quick-add{right:12px!important;bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;padding:9px 12px!important;font-size:.88rem!important;min-height:42px!important}
+}
+</style>
+<script id="azfix2-js">
+(function(){
+ var pin=document.getElementById("kmAdminCode7391");
+ if(pin){pin.value="";var n=0;var iv=setInterval(function(){n++;
+   if(!pin.dataset.typed&&pin.value)pin.value="";
+   if(n>60)clearInterval(iv);},250);
+  document.addEventListener("visibilitychange",function(){if(!pin.dataset.typed)pin.value="";});}
+ var floats=[document.getElementById("tcs-quick-add"),document.getElementById("fabChat")].filter(Boolean);
+ function overlap(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
+ function check(){
+  var targets=document.querySelectorAll('form button[type="submit"],.checkout-actions .btn,.pos-total-hero,.bill-total-hero,.need,#customerForm button');
+  floats.forEach(function(f){
+   if(f.hidden||getComputedStyle(f).display==="none")return;
+   var r=f.getBoundingClientRect();if(!r.width)return;
+   var ex={left:r.left-6,right:r.right+6,top:r.top-6,bottom:r.bottom+6};
+   var hit=false;
+   targets.forEach(function(t){if(hit)return;var tr=t.getBoundingClientRect();
+    if(tr.width&&tr.bottom>0&&tr.top<innerHeight&&overlap(ex,tr))hit=true;});
+   f.classList.toggle("km-float-hide",hit);
+  });
+ }
+ addEventListener("scroll",check,{passive:true});
+ addEventListener("resize",check);
+ setInterval(check,600);check();
+})();
+</script>
+<!--/azfix2-float-pin-->
 </body>
 </html>
