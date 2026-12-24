@@ -719,7 +719,7 @@ window.__virelionSnapshot=snapshot;window.__virelionCollect=collect;
 <div id="payResult" style="margin-top:14px"></div>
 <p class="note">⏳ Submitting the UTR sets <b>Pending Verification</b> only — access will not unlock otherwise. The automatic check runs only when the email order record is sent (WhatsApp is backup only). Screenshots are not accepted as proof. Wrong amount / wrong UTR means no code.</p>
 </div>
-<p class="note" style="margin-top:14px">⚠️ Honest note: this is account access — it opens instantly with no login, and data stays on this device.</p>
+<p class="note" style="margin-top:14px">⚠️ Honest note: this is account access — it opens instantly, and data stays on this device.</p>
 </section>
 <section class="section" id="download">
 <h2>KadaiMate — Play Store app</h2>
@@ -2310,7 +2310,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=splash2").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=sync1").catch(()=>{});
 }
 
 
@@ -2570,7 +2570,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
 
 
 
-<!--splash2-name--><style>#tcs-auth-gate,#tcs-pm-dp,#tcs-pm-email,#tcs-pm-sync{display:none!important}#tcs-name-box{margin:4px 0 14px}#tcs-name-box label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}#tcs-name-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:12px;font-size:1rem}#tcs-name-save{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#111827;color:#fff;font-weight:800;cursor:pointer}#tcs-name-msg{font-size:.85rem;color:#15803d;margin-top:6px;min-height:1em}#tcs-privacy-note{font-size:.82rem;color:#6b7280;margin-top:14px;line-height:1.5}</style>
+<!--splash2-name--><style>#tcs-pm-dp,#tcs-pm-email{display:none!important}#tcs-name-box{margin:4px 0 14px}#tcs-name-box label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}#tcs-name-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:12px;font-size:1rem}#tcs-name-save{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#111827;color:#fff;font-weight:800;cursor:pointer}#tcs-name-msg{font-size:.85rem;color:#15803d;margin-top:6px;min-height:1em}#tcs-privacy-note{font-size:.82rem;color:#6b7280;margin-top:14px;line-height:1.5}</style>
 <script>(function(){var SLUG="kadaimate",APP="KadaiMate AI",LABEL="Shop name";
 function prof(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null")||{}}catch(e){return{}}}
 function saved(){var p=prof();return p.business||localStorage.getItem("virelion_display_name_"+SLUG)||""}
@@ -2578,8 +2578,8 @@ function scrub(){var walker=document.createTreeWalker(document.body,NodeFilter.S
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){var v=n.nodeValue;if(/free access|no login|guest/i.test(v)){n.nodeValue=v.replace(/free access\s*[—·-]?\s*no login( needed)?/gi,"Welcome").replace(/free access/gi,"Full access").replace(/no login( needed)?/gi,"").replace(/\bguest\b/gi,APP).replace(/\s{2,}/g," ");}});}
 function apply(){var nm=LABEL?saved():"";var n=document.getElementById("tcs-pm-name");if(n)n.textContent=nm||APP;
- document.querySelectorAll("button,a").forEach(function(x){if(/continue with google|sign in with google|^log ?in$|^sign ?in$/i.test((x.textContent||"").trim()))x.remove();});
- var g=document.getElementById("tcs-auth-gate");if(g){g.hidden=true;delete g.dataset.editing;}
+ document.querySelectorAll("button,a").forEach(function(x){if(x.closest&&x.closest("#tcs-auth-gate,#tcs-profile-menu"))return;if(/continue with google|sign in with google|^log ?in$|^sign ?in$/i.test((x.textContent||"").trim()))x.remove();});
+ var g=document.getElementById("tcs-auth-gate");if(g&&!g.dataset.editing)g.hidden=true;
  if(SLUG==="kadaimate"&&nm){var sn=document.getElementById("shopName");if(sn)sn.textContent=nm;}
  scrub();}
 function setup(){var menu=document.getElementById("tcs-profile-menu");if(!menu){apply();return}
@@ -2630,7 +2630,7 @@ setInterval(apply,2000);})();</script><!--/splash2-name-->
     <p class="note">No supplier listings yet. The marketplace opens only after real suppliers are onboarded and their prices are verified — no demo listings are shown as live.</p></div>
    <div class="card" style="grid-column:span 2"><h3>🛠️ Live Guides <small>honest — connects in the pilot</small></h3>
     ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer orders come directly to KadaiMate. Cost: Meta conversation charges, confirmed in the pilot."],
-       ["✅ Free access","KadaiMate is free for now. All features are unlocked — no login needed. No payment is needed."],
+       ["✅ Full access","KadaiMate is free for now. All features are unlocked. No payment is needed."],
        ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → items, quantity and expiry auto-entered from a supplier bill photo."],
        ["📱 Android App","Play Store closed testing is in progress."],
        ["🖥️ Desktop App","Windows/Mac/Linux + printer support, coming soon."],
@@ -2883,7 +2883,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Edit profile (optional)" hidden>
  <div class="tcs-auth-card">
   <h1>KadaiMate AI</h1>
-  <p id="tcs-auth-sub">Free access — no login needed. Editing your profile is optional; your data stays on this device.</p>
+  <p id="tcs-auth-sub">Editing your profile is optional; your data stays on this device.</p>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
   <div style="text-align:center;margin-top:14px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" width="40" height="40" style="border-radius:10px"></div>
@@ -3082,16 +3082,15 @@ document.getElementById("tcs-drawer-backdrop").onclick=closeDrawer;
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDrawer();});
 document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");showProfile(localProfile(),true);};
 (function(){var b=document.getElementById("tcs-pm-sync");if(!b)return;
- b.remove();return;
  b.onclick=function(){closeDrawer();
   if(user){say("");openApp();return;}
   gate.dataset.editing="1";gate.hidden=false;
   document.getElementById("tcs-profile-form").hidden=true;
-  document.getElementById("tcs-auth-sub").textContent="Optional only: login syncs your shop data to your account. KadaiMate is fully free and open without login — your data auto-saves on this device either way.";
+  document.getElementById("tcs-auth-sub").textContent="Optional only: login syncs your shop data to your account. KadaiMate stays fully open either way — your data auto-saves on this device.";
   var old=document.getElementById("tcs-sync-box");if(old)old.remove();
   var box=document.createElement("div");box.id="tcs-sync-box";
   var g=document.createElement("button");g.type="button";g.className="tcs-auth-btn tcs-auth-google";
-  g.textContent="Sync";
+  g.textContent="Sync with Google";
   g.onclick=function(){say("Opening Google…",1);
    ensureAuth().then(function(){var c=client();
     if(!c){location.href=googleUrl();return;}
@@ -3099,7 +3098,7 @@ document.getElementById("tcs-pm-edit").onclick=function(){closeDrawer();say("");
    .then(function(r){if(r&&r.error){location.href=googleUrl();}})
    .catch(function(){location.href=googleUrl();});};
   var c2=document.createElement("button");c2.type="button";c2.className="tcs-auth-alt";
-  c2.textContent="Not now — use without login";
+  c2.textContent="Not now";
   c2.onclick=function(){box.remove();say("");openApp();};
   box.appendChild(g);box.appendChild(c2);
   var form=document.getElementById("tcs-profile-form");
@@ -3264,60 +3263,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <!--/tcs-drawer-nav-->
-<!--tcs-login-visible-->
-<script id="tcs-login-visible-js">
-(function(){
-var KEY="tcs_login_seen_"+location.pathname;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
-function email(){
- var em=document.getElementById("tcs-pm-email");
- if(em&&em.textContent.trim())return em.textContent.trim();
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
-  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
-   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
- return "";}
-function show(){
- var gate=document.getElementById("tcs-auth-gate");
- var name="this app";
- if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
- var ov=document.createElement("div");ov.id="tcs-login-visible";
- ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
- ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
- var em=email();
- ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
- +'<div style="font-size:40px;line-height:1">🔐</div>'
- +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
- +'<p style="color:#4b5563;margin:0 0 4px">Free access — no login needed.</p>'
- +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
- +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
- +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
- +'<div style="text-align:center;margin-top:14px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" width="36" height="36" style="border-radius:9px"></div>'
- +'<div style="color:#9ca3af;font-size:.78rem;margin-top:10px">© 2026 Virelion Technologies. Product of Virelion Technologies.</div></div>';
- ov.querySelector("h1").textContent=name;
- if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
- ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
- document.body.appendChild(ov);
- document.getElementById("tcs-lv-continue").onclick=function(){
-  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
- document.getElementById("tcs-lv-switch").onclick=function(){
-  try{sessionStorage.removeItem(KEY);}catch(e){}
-  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
-  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
-   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
-  location.reload();};}
-var tries=0;
-function check(){
- tries++;
- var gate=document.getElementById("tcs-auth-gate");
- var btn=document.getElementById("tcs-profile-btn");
- if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
- if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
- if(tries<60)setTimeout(check,500);}
-setTimeout(check,1800);
-})();
-</script>
-<!--/tcs-login-visible-->
+<!--tcs-login-visible removed: no prompt--> 
 
 <!--azfix2-float-pin-->
 <style id="azfix2-css">
@@ -3443,7 +3389,7 @@ window.logout=function(){clean();if(window.toast)toast("Free access — no login
 
 
 
-<!--splash2-name--><style>#tcs-auth-gate,#tcs-pm-dp,#tcs-pm-email,#tcs-pm-sync{display:none!important}#tcs-name-box{margin:4px 0 14px}#tcs-name-box label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}#tcs-name-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:12px;font-size:1rem}#tcs-name-save{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#111827;color:#fff;font-weight:800;cursor:pointer}#tcs-name-msg{font-size:.85rem;color:#15803d;margin-top:6px;min-height:1em}#tcs-privacy-note{font-size:.82rem;color:#6b7280;margin-top:14px;line-height:1.5}</style>
+<!--splash2-name--><style>#tcs-pm-dp,#tcs-pm-email{display:none!important}#tcs-name-box{margin:4px 0 14px}#tcs-name-box label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}#tcs-name-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:12px;font-size:1rem}#tcs-name-save{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#111827;color:#fff;font-weight:800;cursor:pointer}#tcs-name-msg{font-size:.85rem;color:#15803d;margin-top:6px;min-height:1em}#tcs-privacy-note{font-size:.82rem;color:#6b7280;margin-top:14px;line-height:1.5}</style>
 <script>(function(){var SLUG="kadaimate",APP="KadaiMate AI",LABEL="Shop name";
 function prof(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null")||{}}catch(e){return{}}}
 function saved(){var p=prof();return p.business||localStorage.getItem("virelion_display_name_"+SLUG)||""}
@@ -3451,8 +3397,8 @@ function scrub(){var walker=document.createTreeWalker(document.body,NodeFilter.S
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){var v=n.nodeValue;if(/free access|no login|guest/i.test(v)){n.nodeValue=v.replace(/free access\s*[—·-]?\s*no login( needed)?/gi,"Welcome").replace(/free access/gi,"Full access").replace(/no login( needed)?/gi,"").replace(/\bguest\b/gi,APP).replace(/\s{2,}/g," ");}});}
 function apply(){var nm=LABEL?saved():"";var n=document.getElementById("tcs-pm-name");if(n)n.textContent=nm||APP;
- document.querySelectorAll("button,a").forEach(function(x){if(/continue with google|sign in with google|^log ?in$|^sign ?in$/i.test((x.textContent||"").trim()))x.remove();});
- var g=document.getElementById("tcs-auth-gate");if(g){g.hidden=true;delete g.dataset.editing;}
+ document.querySelectorAll("button,a").forEach(function(x){if(x.closest&&x.closest("#tcs-auth-gate,#tcs-profile-menu"))return;if(/continue with google|sign in with google|^log ?in$|^sign ?in$/i.test((x.textContent||"").trim()))x.remove();});
+ var g=document.getElementById("tcs-auth-gate");if(g&&!g.dataset.editing)g.hidden=true;
  if(SLUG==="kadaimate"&&nm){var sn=document.getElementById("shopName");if(sn)sn.textContent=nm;}
  scrub();}
 function setup(){var menu=document.getElementById("tcs-profile-menu");if(!menu){apply();return}
