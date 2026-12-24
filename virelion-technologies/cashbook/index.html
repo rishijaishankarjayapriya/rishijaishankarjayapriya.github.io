@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook Sound Box — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix13"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix13').catch(function(){});});}</script>
+<meta name="app-version" content="azfix14"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix14').catch(function(){});});}</script>
 <meta name="description" content="CashBook Sound Box: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -591,7 +591,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook Sound Box</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix13<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix14<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -3631,6 +3631,200 @@ function init13(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init13);else init13();
 setTimeout(init13,900);setTimeout(init13,2000);
 setInterval(function(){installShare13();sanitizeBudgets13();installRenderGuard13()},2500);
+})();
+</script>
+<!--cashbook-azfix14-->
+<style id="cashbook-azfix14-css">
+/* share dialog: card fits phone, text + buttons always reachable */
+#cbShareDlg{padding:12px!important}
+#cbShareCard{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#cbShareText{height:118px!important;max-height:32dvh!important;box-sizing:border-box}
+#cbShareStatus{min-height:1.3em}
+#cbShareDlg .cb-share-actions{position:sticky;bottom:0;background:#fff;padding-top:8px}
+</style>
+<script id="cashbook-azfix14-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function today14(){
+ try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+ catch(e){return new Date().toISOString().slice(0,10)}
+}
+var EXP_CATS14=["Food","Travel","Shopping","Bills","Health","Education","Entertainment","Other expense"];
+
+/* ============================================================
+   1) SHARE DIALOG — one authoritative opener
+   - text/amount shown is exactly what Copy/Share sends (the
+     dialog textarea is the single source; azfix12 capture
+     handler reads it, so it can never send a stale amount)
+   - Share… button always visible: native share when present,
+     copy fallback otherwise (never a hidden/dead button)
+   - Cancel / X / backdrop / Esc close, FABs return, focus
+     returns to the button that opened it
+   - opening/closing never mutates amount/category fields
+   ============================================================ */
+var lastTrigger14=null;
+function shareStatus14(m){
+ var s=$("cbShareStatus");if(s)s.textContent=m;
+ if(window.toast)toast(m);
+}
+function closeShare14(msg){
+ var dlg=$("cbShareDlg");if(dlg)dlg.classList.remove("open");
+ var panel=$("tcsChatPanel"),card=$("tcsRedeemCard");
+ var other=(panel&&panel.classList.contains("open"))||(card&&!card.hidden);
+ if(!other){document.body.classList.remove("cb-fab-hide");document.body.classList.remove("cb8-hide-fabs")}
+ if(msg)shareStatus14(msg);
+ if(lastTrigger14&&lastTrigger14.focus){try{lastTrigger14.focus()}catch(e){}}
+}
+window.cb14CloseShare=closeShare14;
+function openShare14(title,text){
+ var dlg=$("cbShareDlg");
+ if(!dlg)return Promise.resolve(false);
+ var ae=document.activeElement;
+ if(ae&&ae.tagName==="BUTTON")lastTrigger14=ae;
+ var t=$("cbShareTitle"),ta=$("cbShareText"),st=$("cbShareStatus"),nb=$("cbShareNative");
+ if(t)t.textContent=title||"CashBook Sound Box";
+ if(ta)ta.value=String(text==null?"":text);
+ if(st)st.textContent="Tap Copy text, or Share… to send it.";
+ if(nb){nb.style.display="";nb.textContent=navigator.share?"📤 Share…":"📤 Share (copy)";}
+ var cb=$("cbShareCopy");if(cb)cb.textContent="📋 Copy text";
+ var xb=$("cbShareCloseBtn");
+ if(xb){xb.textContent="Cancel";xb.setAttribute("aria-label","Cancel share")}
+ dlg.classList.add("open");
+ document.body.classList.add("cb-fab-hide");
+ if(cb&&cb.focus){try{cb.focus()}catch(e){}}
+ return Promise.resolve(true);
+}
+window.cb14Share=openShare14;
+function installShare14(){
+ window.tcsShare=openShare14;
+ var dlg=$("cbShareDlg");
+ if(!dlg||dlg.dataset.cb14)return;
+ dlg.dataset.cb14="1";
+ var xb=$("cbShareCloseBtn");if(xb)xb.onclick=function(){closeShare14("Share cancelled")};
+ var x=$("cbShareX");if(x)x.onclick=function(){closeShare14("Share cancelled")};
+ dlg.addEventListener("click",function(e){if(e.target===dlg)closeShare14("Share cancelled")});
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&dlg.classList.contains("open"))closeShare14("Share cancelled");
+ });
+ /* split share: recompute from the CURRENT amount/people/note,
+    never the amount captured when Calculate was first tapped */
+ document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b||b.id!=="cbSplitShare")return;
+  var amt=Math.round(parseFloat(($("cbSplitAmt")||{}).value)*100)/100;
+  var n=parseInt(($("cbSplitN")||{}).value,10);
+  var note=(($("cbSplitNote")||{}).value||"").trim().slice(0,80)||"Shared expense";
+  if(!(amt>0&&amt<=999999999)||!Number.isInteger(n)||n<2||n>1000)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var each=Math.round(amt/n*100)/100;
+  var inr=(window.__cbMoney&&__cbMoney.inr)?__cbMoney.inr:function(v){return "₹"+v};
+  openShare14("Split expense",note+": total "+inr(amt)+", "+inr(each)+" per person ("+n+" people) — CashBook Sound Box");
+ },true);
+}
+
+/* ============================================================
+   2) AMOUNT + CATEGORY RESET after add / update / cancel
+   Root causes fixed:
+   a) azfix10 resetEditUi re-selected the Expense segment
+      visually but never refilled categories or the txType
+      closure, so after adding income the form showed
+      Expense + Salary and the next entry saved as income.
+      Fix: click the real Expense segment button (sets
+      txType + refills expense categories), then restore the
+      chosen expense category, or Food after income.
+   b) azfix13 focused-amount guard restored the typed amount
+      after form.reset() cleared it, so the amount reappeared.
+      Fix: blur amount fields on submit (guard stops), then
+      clear amount/note again after the save handlers run.
+   ============================================================ */
+function segType14(){
+ var seg=document.querySelector("#typeSeg button.on");
+ return seg&&seg.dataset.t==="income"?"income":"expense";
+}
+function resetTxForm14(keepCat){
+ var expBtn=document.querySelector('#typeSeg button[data-t="expense"]');
+ if(expBtn)expBtn.click(); /* txType=expense + expense categories */
+ var cat=$("txCat");
+ if(cat){
+  if(!cat.options.length)
+   cat.innerHTML=EXP_CATS14.map(function(c){return "<option>"+c+"</option>"}).join("");
+  cat.value=(keepCat&&EXP_CATS14.indexOf(keepCat)>-1)?keepCat:"Food";
+  if(cat.value!==((keepCat&&EXP_CATS14.indexOf(keepCat)>-1)?keepCat:"Food"))cat.selectedIndex=0;
+ }
+ var amt=$("txAmt");if(amt){amt.value="";if(amt.blur)amt.blur()}
+ var note=$("txNote");if(note)note.value="";
+ var date=$("txDate");if(date)date.value=today14();
+ var h=$("cb10TxHeading");if(h)h.textContent="New entry";
+ var cancel=$("cb9EditCancel");if(cancel)cancel.classList.remove("show");
+ var form=$("txForm");
+ var submit=form?form.querySelector('button[type="submit"],.btn-mint'):null;
+ if(submit)submit.textContent="Add ✓";
+}
+window.cb14ResetTxForm=resetTxForm14;
+var AMT_FORMS14={
+ txForm:["txAmt"],cbBudgetForm:["cbBudgetAmt"],goalForm:["goalTarget","goalSaved"],
+ udForm:["udAmt"],cbBillForm:["cbBillAmt"]
+};
+function installReset14(){
+ if(document.documentElement.dataset.cb14reset)return;
+ document.documentElement.dataset.cb14reset="1";
+ document.addEventListener("submit",function(e){
+  var form=e.target;if(!form||!form.id)return;
+  /* blur amount fields first: the azfix13 typing guard must
+     not resurrect the amount after form.reset() clears it.
+     Values are untouched, handlers still read them. */
+  (AMT_FORMS14[form.id]||[]).forEach(function(id){
+   var el=$(id);if(el&&document.activeElement===el&&el.blur)el.blur();
+  });
+  if(form.id!=="txForm")return;
+  var typeBefore=segType14();
+  var catBefore=($("txCat")||{}).value||"";
+  var amtBefore=parseFloat(($("txAmt")||{}).value);
+  var wasEditing=!!($("cb9EditCancel")&&$("cb9EditCancel").classList.contains("show"));
+  if(!(amtBefore>0))return; /* invalid: leave form as typed */
+  [160].forEach(function(ms){
+   setTimeout(function(){
+    /* only reset once the save actually cleared the amount
+       (or the guard put it back — clear it ourselves) */
+    var amtEl=$("txAmt");
+    if(amtEl&&amtEl.value&&parseFloat(amtEl.value)===amtBefore)amtEl.value="";
+    if(wasEditing||typeBefore==="income")resetTxForm14(null);
+    else resetTxForm14(catBefore); /* expense: keep category */
+   },ms);
+  });
+ },true);
+ /* Cancel editing: full reset to Expense + Food, amount clear */
+ document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b||b.id!=="cb9EditCancel")return;
+  [60].forEach(function(ms){
+   setTimeout(function(){resetTxForm14(null)},ms);
+  });
+ },true);
+}
+
+/* ---------- cache: azfix14 fresh, old caches purged ---------- */
+function cache14(){
+ try{
+  var seen=localStorage.getItem("cb_version_seen");
+  if(seen&&seen!=="azfix14"&&window.caches){
+   caches.keys().then(function(ks){ks.forEach(function(k){
+    if(k.indexOf("azfix14")===-1)caches.delete(k)})});
+  }
+  localStorage.setItem("cb_version_seen","azfix14");
+ }catch(e){}
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistration().then(function(reg){
+   if(!reg)return;
+   reg.update().catch(function(){});
+   if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+  }).catch(function(){});
+ }
+}
+function init14(){installShare14();installReset14();cache14()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init14);else init14();
+setTimeout(init14,900);setTimeout(init14,2000);
+setInterval(function(){installShare14()},2500);
 })();
 </script>
 </body>
