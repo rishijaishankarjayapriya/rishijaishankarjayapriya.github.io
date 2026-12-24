@@ -208,7 +208,87 @@ try{
 })();
 </script>
 </head>
-<body><!-- TCS-SPLASH-START --><style>
+<body>
+<script id="virelion-persistence">
+(function(){var SLUG="hirespark";window.__virelionPersistence=true;
+var MIRROR="__virelion_mirror_"+SLUG;
+function sensitive(k){return /session|(^|[_-])token([_-]|$)|_users$|password|sb-|supabase|^tcs_access_|^__virelion_/i.test(k)||k==="setItem"||k==="removeItem"||k==="__vpWrapped";}
+function collect(){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(k&&!sensitive(k))d[k]=localStorage.getItem(k);}}catch(e){}return d;}
+function restoreData(d){var n=0;if(!d)return 0;Object.keys(d).forEach(function(k){
+ if(sensitive(k)||typeof d[k]!=="string")return;
+ try{if(localStorage.getItem(k)===null){localStorage.setItem(k,d[k]);n++;}}catch(e){}});return n;}
+/* 1) synchronous mirror restore before app reads data (existing keys always win) */
+try{var m=JSON.parse(localStorage.getItem(MIRROR)||"null");if(m&&m.data)restoreData(m.data);}catch(e){}
+/* 2) IndexedDB snapshot (survives cache/SW updates; only app delete removes it) */
+function idb(cb){try{if(!window.indexedDB)return cb(null);
+ var r=indexedDB.open("virelion-persist-"+SLUG,1);
+ r.onupgradeneeded=function(){r.result.createObjectStore("kv");};
+ r.onsuccess=function(){cb(r.result);};r.onerror=function(){cb(null);};}catch(e){cb(null);}}
+function idbSave(snap){idb(function(db){if(!db)return;try{
+ db.transaction("kv","readwrite").objectStore("kv").put(snap,"snapshot");}catch(e){}});}
+function idbLoad(cb){idb(function(db){if(!db)return cb(null);try{
+ var q=db.transaction("kv","readonly").objectStore("kv").get("snapshot");
+ q.onsuccess=function(){cb(q.result||null);};q.onerror=function(){cb(null);};}catch(e){cb(null);}});}
+var timer=null;
+function snapshot(){var d=collect();if(!Object.keys(d).length)return; /* never overwrite backup with empty */
+ var snap={app:SLUG,ts:Date.now(),data:d};
+ try{var str=JSON.stringify(snap);if(str.length<1500000)localStorage.setItem(MIRROR,str);}catch(e){}
+ idbSave(snap);}
+function schedule(){clearTimeout(timer);timer=setTimeout(snapshot,400);}
+/* 3) autosave on every storage change */
+try{["setItem","removeItem","__vpWrapped"].forEach(function(k){
+  var v=localStorage.getItem(k);
+  if(v&&(/function\(k/.test(v)||v==="true"))Storage.prototype.removeItem.call(localStorage,k);});
+ if(!window.__vpWrapped&&window.Storage){var _set=Storage.prototype.setItem,
+  _rem=Storage.prototype.removeItem;
+  Storage.prototype.setItem=function(k,v){_set.call(this,k,v);
+   if(this===localStorage&&!sensitive(k))schedule();};
+  Storage.prototype.removeItem=function(k){_rem.call(this,k);
+   if(this===localStorage)schedule();};
+  window.__vpWrapped=true;}}catch(e){}
+setInterval(snapshot,15000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)snapshot();});
+window.addEventListener("pagehide",snapshot);window.addEventListener("beforeunload",snapshot);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+/* 4) IDB restore if local keys were lost (reload once so app reads restored data) */
+idbLoad(function(snap){if(snap&&snap.data){var n=restoreData(snap.data);
+ if(n>0){try{if(!sessionStorage.getItem("__vp_restored_"+SLUG)){
+  sessionStorage.setItem("__vp_restored_"+SLUG,"1");location.reload();return;}}catch(e){}}}
+ snapshot();});
+/* 5) export / import backup in profile drawer */
+function toast2(t){if(window.toast)try{toast(t);}catch(e){}}
+function addButtons(){var menu=document.getElementById("tcs-profile-menu");
+ if(!menu||document.getElementById("vp-export"))return;
+ var note=document.createElement("div");note.id="vp-note";
+ note.style.cssText="font-size:12px;opacity:.75;padding:8px 4px 2px";
+ note.textContent="💾 Your data auto-saves on this device. It is lost only if you delete the app / clear browser data — export a backup to be extra safe.";
+ menu.appendChild(note);
+ var ex=document.createElement("button");ex.type="button";ex.id="vp-export";ex.setAttribute("role","menuitem");
+ ex.textContent="⬇ Export backup";
+ ex.onclick=function(){var blob=new Blob([JSON.stringify({app:SLUG,exportedAt:new Date().toISOString(),data:collect()},null,1)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=SLUG+"-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast2("Backup downloaded ✓");};
+ menu.appendChild(ex);
+ var im=document.createElement("button");im.type="button";im.id="vp-import";im.setAttribute("role","menuitem");
+ im.textContent="⬆ Import backup";
+ var file=document.createElement("input");file.type="file";file.accept="application/json,.json";file.hidden=true;
+ im.onclick=function(){file.click();};
+ file.onchange=function(){var f=file.files&&file.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(){try{var j=JSON.parse(rd.result);
+   var d=j&&j.data?j.data:j;if(!d||typeof d!=="object")throw new Error("bad");
+   var n=0;Object.keys(d).forEach(function(k){if(!sensitive(k)&&typeof d[k]==="string"){
+    try{localStorage.setItem(k,d[k]);n++;}catch(e){}}});
+   snapshot();toast2("Backup imported ("+n+" items) ✓");
+   setTimeout(function(){location.reload();},600);
+  }catch(e){toast2("That backup file could not be read.");}};rd.readAsText(f);file.value="";};
+ menu.appendChild(im);menu.appendChild(file);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addButtons);else addButtons();
+window.__virelionSnapshot=snapshot;window.__virelionCollect=collect;
+})();
+</script>
+<!-- TCS-SPLASH-START --><style>
 #tcsSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(600px 400px at 50% 32%,#22d3ee33,transparent 65%),linear-gradient(165deg,#07182e,#07182e 55%,#22d3ee55 160%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .45s ease,visibility .45s}
 #tcsSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 #tcsSplash .lg{width:108px;height:108px;border-radius:30px;box-shadow:0 24px 60px #0009,0 0 0 2px #ffffff2e;animation:tcsPop .7s cubic-bezier(.2,1.4,.4,1) both,tcsFloat 2.2s ease-in-out .7s infinite}
@@ -1312,7 +1392,7 @@ setTimeout(check,1800);
 })();
 </script>
 <!--/tcs-login-visible-->
-<script>if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("hs-azfix3-reloaded")){sessionStorage.setItem("hs-azfix3-reloaded","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=nologin1").then(function(r){r.update();}).catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("hs-azfix3-reloaded")){sessionStorage.setItem("hs-azfix3-reloaded","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=persist1").then(function(r){r.update();}).catch(function(){});});}</script>
 
 <!--hirespark-azfix2-->
 <meta name="hirespark-version" content="azfix3">

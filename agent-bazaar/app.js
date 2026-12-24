@@ -867,6 +867,6 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=nologin1').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=persist1').catch(()=>{});
   }
 })();
