@@ -28,8 +28,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="azfix2">
-<script>window.__CUTSTUDIO_VERSION='azfix2';</script>
+<meta name="app-version" content="azfix3">
+<script>window.__CUTSTUDIO_VERSION='azfix3';</script>
 <title>CutStudio — Browser Video Editor | Virelion Technologies</title>
 <meta name="description" content="CutStudio by Virelion Technologies: trim, filter, text overlay, captions and export video right in your browser. Files never leave your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,7 +343,7 @@ try{
 <textarea id="capText" rows="7" maxlength="5000" placeholder="Hello everyone!&#10;Today I will show you a super trick&#10;Post your answer in the comments"></textarea>
 <label>Seconds per line</label>
 <input type="number" id="capSec" value="3" min="1" max="10" step="0.5" inputmode="decimal">
-<div class="row"><button class="btn small" onclick="downloadSrt()">⬇ SRT download</button><button class="btn ghost small" onclick="previewCaps()">👀 Preview</button><button class="btn ghost small" onclick="clearCaptions()">🗑 Clear captions</button></div>
+<div class="row"><button class="btn small" onclick="downloadSrt()">⬇ SRT download</button><button class="btn ghost small" onclick="previewCaps()">👀 Preview</button><button type="button" class="btn ghost small" id="clearCaptionsBtn" aria-label="Clear captions" title="Clear captions" onclick="clearCaptions()">🗑 Clear captions</button></div>
 </div>
 <div class="panel"><h3>Preview</h3><div class="hooks" id="capPreview">Your caption preview will appear here.</div></div>
 </div></div></section>
@@ -377,8 +377,8 @@ try{
 </div></div></section>
 
 <section id="pricing" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10.xx trial (unique paise identify your order). Checkout uses your account email.</p></div>
-<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10.xx<small style="font-size:15px;color:var(--mut)"> / 1 day</small></div><ul><li>✓ Full editor — 1 day</li><li>✓ Trim, filters, overlay</li><li>✓ Unlimited exports</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹199<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Unlimited exports</li><li>✓ All filters + overlays</li><li>✓ Aspect ratio frames</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Pilot — 1 month',199)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Creator choice</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹399<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ Hook title generator</li><li>✓ New presets every month</li><li>✓ Priority export tips</li></ul><button class="btn" onclick="openCheckout('CutStudio Popular — 1 month',399)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹999<small style="font-size:15px;color:var(--mut)"> lifetime</small></div><ul><li>✓ Everything in Popular, for life</li><li>✓ Future updates included</li><li>✓ Priority support</li><li>✓ Early access features</li></ul><button class="btn" onclick="openCheckout('CutStudio Pro — Lifetime',999)">Pay with UPI</button></div></div></div></section>
+<div class="sec-head"><h2>💎 Pricing</h2><p>Start with the ₹10 trial for 1 day. Checkout shows the exact amount to pay and uses your account email.</p></div>
+<div class="price-grid"><div class="plan"><h3 style="margin-top:0">Trial</h3><div class="amt">₹10<small style="font-size:15px;color:var(--mut)"> / 1 day</small></div><ul><li>✓ Full editor — 1 day</li><li>✓ Trim, filters, overlay</li><li>✓ Unlimited exports</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Trial — 1 day',10)">Pay with UPI</button></div><div class="plan"><h3 style="margin-top:0">Pilot</h3><div class="amt">₹199<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Unlimited exports</li><li>✓ All filters + overlays</li><li>✓ Aspect ratio frames</li><li>✓ SRT captions</li></ul><button class="btn" onclick="openCheckout('CutStudio Pilot — 1 month',199)">Pay with UPI</button></div><div class="plan hot"><span class="pill">⭐ Creator choice</span><h3 style="margin-top:10px">Popular</h3><div class="amt">₹399<small style="font-size:15px;color:var(--mut)">/month</small></div><ul><li>✓ Everything in Pilot</li><li>✓ Hook title generator</li><li>✓ New presets every month</li><li>✓ Priority export tips</li></ul><button class="btn" onclick="openCheckout('CutStudio Popular — 1 month',399)">Pay with UPI</button><p class="note">After payment verification, your access code will be emailed to you. It unlocks only when the exact amount and UTR both match.</p></div><div class="plan"><h3 style="margin-top:0">Pro</h3><div class="amt">₹999<small style="font-size:15px;color:var(--mut)"> lifetime</small></div><ul><li>✓ Everything in Popular, for life</li><li>✓ Future updates included</li><li>✓ Priority support</li><li>✓ Early access features</li></ul><button class="btn" onclick="openCheckout('CutStudio Pro — Lifetime',999)">Pay with UPI</button></div></div></div></section>
 
 
 <!--tcs-wave2-->
@@ -411,7 +411,7 @@ try{
 <script id="tcs-wave2-js">
 (function(){
 var SLUG="cutstudio",NAME="CutStudio";
-/* azfix2: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
+/* azfix3: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
 var ALLOW=["cutstudio_projects"];
 function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!==null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
@@ -444,7 +444,40 @@ window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast")
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
  clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
-window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+/* azfix3: in-page confirm dialog instead of native browser confirm */
+window.tcsConfirmAction=function(title,msg,confirmLabel,onYes){
+ var old=document.getElementById("cs-confirm-overlay");if(old)old.remove();
+ var ov=document.createElement("div");ov.id="cs-confirm-overlay";
+ ov.setAttribute("role","alertdialog");ov.setAttribute("aria-modal","true");
+ ov.setAttribute("aria-label",title);
+ ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px";
+ var box=document.createElement("div");
+ box.style.cssText="background:#17122b;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:16px;max-width:400px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.5)";
+ var h=document.createElement("h3");h.id="cs-confirm-title";h.textContent=title;
+ h.style.cssText="margin:0 0 8px;font-size:19px";
+ var m=document.createElement("p");m.id="cs-confirm-msg";m.textContent=msg;
+ m.style.cssText="margin:0 0 18px;line-height:1.5;opacity:.92;overflow-wrap:anywhere";
+ var row=document.createElement("div");
+ row.style.cssText="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap";
+ var cancel=document.createElement("button");cancel.type="button";
+ cancel.id="cs-confirm-cancel";cancel.textContent="Cancel";
+ cancel.style.cssText="padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer";
+ var yes=document.createElement("button");yes.type="button";
+ yes.id="cs-confirm-yes";yes.textContent=confirmLabel;
+ yes.style.cssText="padding:11px 18px;border-radius:999px;border:0;background:#e5484d;color:#fff;font-weight:800;cursor:pointer";
+ function close(){ov.remove();document.removeEventListener("keydown",onKey,true);}
+ function onKey(e){if(e.key==="Escape"){e.preventDefault();close();}}
+ cancel.onclick=function(){close();};
+ yes.onclick=function(){close();if(onYes)onYes();};
+ ov.onclick=function(e){if(e.target===ov)close();};
+ document.addEventListener("keydown",onKey,true);
+ row.appendChild(cancel);row.appendChild(yes);
+ box.appendChild(h);box.appendChild(m);box.appendChild(row);ov.appendChild(box);
+ document.body.appendChild(ov);cancel.focus();return true;};
+window.tcsConfirmDelete=function(label,onDelete){
+ return window.tcsConfirmAction("Delete "+label+"?",
+  "This will remove "+label+". You can undo for a few seconds after deleting.",
+  "Delete",onDelete);};
 window.tcsFilter=function(input,itemSelector){var q=(input.value||"").trim().toLowerCase();var shown=0;
  document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
 window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
@@ -467,7 +500,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <b>CutStudio</b> — browser video editor for creators worldwide.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> • <a href="privacy.html">Privacy Policy</a><br>
 Privacy: video files are processed on your device and never uploaded anywhere. Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
-<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix2</span>
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix3</span>
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
@@ -666,11 +699,15 @@ function projects(){try{const a=JSON.parse(localStorage.getItem(APP+"_projects")
   .map(p=>({name:p.name.slice(0,80),at:+p.at||0,settings:p.settings})).slice(0,30):[]}catch(e){return[]}}
 function escHtml(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function saveProject(){const name=(($("projName").value||"").trim().slice(0,80))||("Project "+new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"}));
- if(projects().some(p=>p.name===name)&&!confirm('A project named "'+name+'" already exists. Replace it?'))return;
- const list=projects().filter(p=>p.name!==name);
- list.unshift({name:name,at:Date.now(),settings:projSettings()});
- localStorage.setItem(APP+"_projects",JSON.stringify(list.slice(0,30)));
- renderProjects();if(window.tcsBackupStatus)tcsBackupStatus();toast("Project saved 💾 "+name);}
+ const doSave=function(){const list=projects().filter(p=>p.name!==name);
+  list.unshift({name:name,at:Date.now(),settings:projSettings()});
+  localStorage.setItem(APP+"_projects",JSON.stringify(list.slice(0,30)));
+  renderProjects();if(window.tcsBackupStatus)tcsBackupStatus();toast("Project saved 💾 "+name);};
+ if(projects().some(p=>p.name===name)&&window.tcsConfirmAction){
+  window.tcsConfirmAction('Replace project?',
+   'A project named "'+name+'" already exists. Replace it with the current edit?',
+   'Replace',doSave);return;}
+ doSave();}
 function loadProject(i){const p=projects()[i];if(!p)return;const s=p.settings||{};
  $("ovText").value=s.ovText||"";$("ovSize").value=s.ovSize||26;$("ovColor").value=s.ovColor||"#ffffff";
  $("ovPos").value=s.ovPos||"bottom";if(s.ovFont)$("ovFont").value=s.ovFont;$("ovBg").checked=!!s.ovBg;
@@ -698,10 +735,10 @@ function deleteProject(i){const list=projects();const p=list[i];if(!p)return;
   localStorage.setItem(APP+"_projects",JSON.stringify(list));renderProjects();
   if(window.tcsUndo)tcsUndo("Project deleted",function(){localStorage.setItem(APP+"_projects",prev);renderProjects()});
   else toast("Project deleted");};
- if(window.tcsConfirmDelete)tcsConfirmDelete('project "'+p.name+'"',doDel);else if(confirm('Delete project "'+p.name+'"?'))doDel();}
+ if(window.tcsConfirmDelete)tcsConfirmDelete('project "'+p.name+'"',doDel);else doDel();}
 function renderProjects(){const el=$("projList");if(!el)return;const list=projects();
  el.innerHTML=list.length?list.map(function(p,i){
-  return '<div class="proj"><span style="overflow-wrap:anywhere">💾 '+escHtml(p.name)+'</span><span><button class="btn ghost small" onclick="loadProject('+i+')">Open</button> <button class="btn ghost small" onclick="deleteProject('+i+')">🗑</button></span></div>'}).join("")
+  return '<div class="proj"><span style="overflow-wrap:anywhere">💾 '+escHtml(p.name)+'</span><span><button class="btn ghost small" onclick="loadProject('+i+')">Open</button> <button type="button" class="btn ghost small" aria-label="Delete project '+escHtml(p.name)+'" title="Delete project" onclick="deleteProject('+i+')">🗑 Delete</button></span></div>'}).join("")
   :'<p class="note">No saved projects yet. Set your edit, name it and save.</p>';}
 
 /* ---------- Export via canvas + MediaRecorder ---------- */
@@ -797,7 +834,12 @@ function genHooks(){
  if(window.__csHookSearch)window.__csHookSearch();
 }
 function shareHooks(){var t=[...document.querySelectorAll('#hookOut .hook-line')].map(e=>e.textContent).join('\n');if(!t){toast('Generate hooks first, then share');return}Promise.resolve(tcsShare('Hook title ideas',t)).catch(function(){toast('Sharing was cancelled')})}
-function clearCaptions(){const el=$('capText'),prev=el.value;if(!prev.trim()){toast('Captions are already empty');return}tcsConfirmDelete('your caption lines',()=>{el.value='';previewCaps();tcsUndo('Captions cleared',()=>{el.value=prev;previewCaps()})})}
+function clearCaptions(){const el=$('capText'),prev=el.value;
+ if(!prev.trim()){toast('Captions are already empty');return}
+ const doClear=()=>{el.value='';previewCaps();
+  if(window.tcsUndo)tcsUndo('Captions cleared',()=>{el.value=prev;previewCaps()});
+  else toast('Captions cleared');};
+ if(window.tcsConfirmDelete)tcsConfirmDelete('your caption lines',doClear);else doClear();}
 function copyHooks(){var t=[...document.querySelectorAll("#hookOut .hook-line")].map(e=>e.textContent).join("\n");if(!t){toast("Generate hooks first, then copy");return}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Hooks copied 📋")}).catch(function(){toast("Copy failed — long-press the hooks to copy")});
  else toast("Copy is not available in this browser — long-press the hooks to copy")}
@@ -875,7 +917,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
   </div>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
-  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix2</div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix3</div>
  </div>
 </div>
 <button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
@@ -1313,7 +1355,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&new RegExp('\\b'+ks[j]+'\\b').test(q))return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'CutStudio plans: Trial ₹10.xx for 1 day, Pilot ₹199/month, Popular ₹399/month, Pro ₹999 lifetime. Open the Pricing section to pay with UPI.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'CutStudio plans: Trial ₹10 for 1 day, Pilot ₹199/month, Popular ₹399/month, Pro ₹999 lifetime. Open the Pricing section to pay with UPI.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1345,15 +1387,15 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<style id="cutstudio-azfix2-css">
+<style id="cutstudio-azfix3-css">
 .proj{min-width:0}.proj>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.proj>span:last-child{flex:0 0 auto;white-space:nowrap}
 .transport .seg{flex-wrap:wrap}.hooks{overflow-wrap:anywhere}
 #hook-search{margin:10px 0}
 @media(max-width:480px){.topbar{gap:8px}.logo{font-size:20px}.plan .amt{font-size:34px}
  .stage.r916{width:min(300px,100%)}#tcsRedeemOpen{max-width:44vw}}
 </style>
-<script id="cutstudio-azfix2-js">
-/* azfix2: hook search (trim + clear), service worker registration */
+<script id="cutstudio-azfix3-js">
+/* azfix3: hook search (trim + clear), service worker registration */
 (function(){
  var inp=document.getElementById('hook-search'),clr=document.getElementById('hook-search-clear');
  function hookSearch(){if(!inp)return;var q=(inp.value||'').trim().toLowerCase(),shown=0;
@@ -1364,7 +1406,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   if(nm)nm.style.display=(q&&!shown)?'block':'none';}
  if(inp){inp.oninput=hookSearch;window.__csHookSearch=hookSearch;}
  if(clr)clr.onclick=function(){if(inp){inp.value='';hookSearch();inp.focus();}};
- if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix2').catch(function(){});}catch(e){}}
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix3').catch(function(){});}catch(e){}}
 })();
 </script>
 </body>
