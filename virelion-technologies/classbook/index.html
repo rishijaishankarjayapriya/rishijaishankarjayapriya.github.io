@@ -20,9 +20,7 @@ function fixDom(){if(busy||!document.body)return;busy=true;try{
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
  while(n=w.nextNode()){if(!n.nodeValue)continue;var t=scrub(n.nodeValue,false);if(t!==n.nodeValue)n.nodeValue=t}
 }catch(e){}busy=false}
-function start(){fixDom();
- try{var t=null;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(fixDom,120)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value','placeholder']})}catch(e){}
- var c=0,iv=setInterval(function(){fixDom();if(++c>30)clearInterval(iv)},1000)}
+function start(){fixDom();setTimeout(fixDom,600)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 --><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClassBook — School & Tuition Manager | Virelion Technologies</title>
@@ -1072,7 +1070,7 @@ function init(){build();syncBtn();var tries=0,iv=setInterval(function(){var n=do
  document.addEventListener("touchmove",function(e){
   if(sx!==null&&e.touches[0].clientX-sx>60){sx=null;
    var pb=document.getElementById("tcs-profile-btn");if(pb)pb.click();}},{passive:true});
- setInterval(syncBtn,800);
+
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
@@ -1204,9 +1202,9 @@ setTimeout(check,350);
 </script>
 <!--/tcs-login-visible-->
 
-<!--classbook-azfix3-->
-<meta name="classbook-version" content="azfix3">
-<style id="classbook-azfix3-css">
+<!--classbook-azfix4-->
+<meta name="classbook-version" content="azfix4">
+<style id="classbook-azfix4-css">
 .tcs-noresult{display:none;color:var(--mut);font-weight:700;margin:8px 0}
 .cb-clear{margin:0 0 10px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ind);font-weight:800;cursor:pointer;min-height:44px}
 #cb-version{text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;padding:6px 12px 96px}
@@ -1219,9 +1217,9 @@ setTimeout(check,350);
  #tcs-quick-add{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
  .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px));width:max-content}}
 </style>
-<script id="classbook-azfix3-js">
+<script id="classbook-azfix4-js">
 (function(){
-window.__CLASSBOOK_VERSION='azfix3';
+window.__CLASSBOOK_VERSION='azfix4';
 function $(id){return document.getElementById(id)}
 /* splash fallback + guaranteed removal */
 var sp=$('tcsSplash');
@@ -1231,7 +1229,7 @@ if(sp){var img=sp.querySelector('img.lg');
   setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
 /* version badge */
 if(!$('cb-version')){var v=document.createElement('div');v.id='cb-version';
- v.textContent='ClassBook · Version azfix3 · Product of Virelion Technologies';
+ v.textContent='ClassBook · Version azfix4 · Product of Virelion Technologies';
  document.body.appendChild(v);}
 /* purge dead legacy local-auth credentials (never used by mandatory login) */
 try{localStorage.removeItem('classbook_users');localStorage.removeItem('classbook_session');}catch(e){}
@@ -1285,7 +1283,7 @@ window.tcsExportCSV=function(){var rows=[['key','value']],d=collectSafe();
 function bindBackup(){var ex=$('tcs-export'),cv=$('tcs-csv');
  if(ex)ex.onclick=window.tcsExportBackup;
  if(cv)cv.onclick=window.tcsExportCSV;backupStatus();}
-bindBackup();setInterval(backupStatus,4000);
+bindBackup();backupStatus();
 /* ---- search: tcsSearch was undefined (due/notice search threw) ---- */
 window.tcsSearch=function(input,itemSelector,noResultId){
  var q=(input.value||'').replace(/\s+/g,' ').trim().toLowerCase(),shown=0,total=0;
@@ -1306,12 +1304,6 @@ function wireSearch(input,selector,noResultId,containerId){
   clear.style.display=input.value.trim()?'':'none';}
  input.addEventListener('input',run);
  clear.onclick=function(){input.value='';run();input.focus();};
- var box=containerId?$(containerId):null;
- if(box&&window.MutationObserver){
-  var busy=false;
-  new MutationObserver(function(){if(busy)return;busy=true;
-   setTimeout(function(){run();busy=false;},0);})
-   .observe(box,{childList:true});}
  run();}
 wireSearch(document.querySelector('#p-fees .tcs-search'),'#dueBody tr','dueNoResult','dueBody');
 wireSearch(document.querySelector('#p-board .tcs-search'),'#noticeGrid>.card','noticeNoResult','noticeGrid');
@@ -1350,16 +1342,16 @@ function autofillHints(){
  var pw=$('tcs-pw'),su=$('tcs-pw-signup');
  if(pw&&su&&!su.dataset.cbBound){su.dataset.cbBound='1';
   su.addEventListener('click',function(){pw.setAttribute('autocomplete','new-password');});}}
-autofillHints();setInterval(autofillHints,2000);
+autofillHints();
 /* ---- service worker ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=azfix3').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=azfix4').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
 })();
 </script>
-<!--classbook-azfix3-->
-<style id="classbook-azfix3-css">
-/* azfix3: bottom toolbar (no floating overlap), in-page dialogs, receipt modal */
+<!--classbook-azfix4-->
+<style id="classbook-azfix4-css">
+/* azfix4: bottom toolbar (no floating overlap), in-page dialogs, receipt modal */
 html{scroll-padding-bottom:110px;scroll-padding-top:84px}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 #cb-version{padding-bottom:24px!important}
@@ -1397,9 +1389,9 @@ body.cb-fabs-hidden #tcsChatFab,body.cb-fabs-hidden #tcs-pay-redeem,body.cb-fabs
 @media print{body>*{display:none!important}body>#cb-dialog{display:block!important;position:static;background:#fff;padding:0}
  #cb-dialog .cb-actions,#cb-dialog h3{display:none!important}.cb-sheet{box-shadow:none;max-height:none;overflow:visible}}
 </style>
-<script id="classbook-azfix3-js">
+<script id="classbook-azfix4-js">
 (function(){
-window.__CLASSBOOK_VERSION='azfix3';
+window.__CLASSBOOK_VERSION='azfix4';
 function $(id){return document.getElementById(id)}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast2(m){if(window.tcsToast)window.tcsToast(m);else{var t=$('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3200)}}}
@@ -1644,11 +1636,9 @@ function syncFabs(){var gate=$('tcs-auth-gate'),menu=$('tcs-profile-menu'),chat=
  var hide=(gate&&!gate.hidden)||(menu&&menu.classList.contains('open'))||
   (chat&&chat.classList.contains('open'))||dlg.classList.contains('open')||
   !!document.querySelector('.modal.on');
- document.body.classList.toggle('cb-fabs-hidden',!!hide);}
+ if(document.body.classList.contains('cb-fabs-hidden')!==!!hide)document.body.classList.toggle('cb-fabs-hidden',!!hide);}
 window.cbSyncFabs=syncFabs;
-syncFabs();setInterval(syncFabs,500);
-if(window.MutationObserver)new MutationObserver(syncFabs).observe(document.body,
- {attributes:true,subtree:true,attributeFilter:['class','hidden']});
+syncFabs();
 var qa2=$('tcs-quick-add');if(qa2)qa2.onclick=function(){
  var tab=document.querySelector('#tabs .tab[data-p="students"]');if(tab)tab.click();
  var inp=$('sName');if(inp){try{inp.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
@@ -1657,9 +1647,9 @@ var qa2=$('tcs-quick-add');if(qa2)qa2.onclick=function(){
 try{renderStudents();renderAttHistory();feeHint();}catch(e){}
 })();
 </script>
-<!--classbook-azfix3-->
-<style id="classbook-azfix3-css">
-/* azfix3: reserved toolbar (no floating overlap), modal/drawer/search fixes */
+<!--classbook-azfix4-->
+<style id="classbook-azfix4-css">
+/* azfix4: reserved toolbar (no floating overlap), modal/drawer/search fixes */
 html{scroll-padding-bottom:104px!important;scroll-padding-top:92px!important}
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
 #cb-toolbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:2px solid var(--line);box-shadow:0 -8px 24px rgba(23,26,61,.14)}
@@ -1707,9 +1697,9 @@ header .logo{font-size:clamp(17px,4.5vw,20px);white-space:nowrap}
 #cb-fee-utr-note{grid-column:1/-1}
 @media(max-width:640px){#cb-toolbar{gap:6px;padding-left:6px;padding-right:6px}#cb-toolbar button{font-size:12.5px!important;padding:10px 6px!important}header .wrap{padding-left:56px!important;padding-right:56px!important}.cb-sheet{padding:16px!important}}
 </style>
-<script id="classbook-azfix3-js">
+<script id="classbook-azfix4-js">
 (function(){
-window.__CLASSBOOK_VERSION='azfix3';
+window.__CLASSBOOK_VERSION='azfix4';
 function $(id){return document.getElementById(id)}
 function esc3(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast3(m){if(window.tcsToast)window.tcsToast(m)}
@@ -1747,10 +1737,8 @@ function sync3(){var gate=$('tcs-auth-gate'),menu=$('tcs-profile-menu'),chat=$('
  var hide=(gate&&!gate.hidden)||(menu&&menu.classList.contains('open'))||
   (chat&&chat.classList.contains('open'))||(dlg&&dlg.classList.contains('open'))||
   (card&&!card.hidden)||!!document.querySelector('.modal.on');
- document.body.classList.toggle('cb-fabs-hidden',!!hide);}
-window.cbSyncFabs=sync3;sync3();setInterval(sync3,500);
-if(window.MutationObserver)new MutationObserver(sync3).observe(document.body,
- {attributes:true,subtree:true,attributeFilter:['class','hidden']});
+ if(document.body.classList.contains('cb-fabs-hidden')!==!!hide)document.body.classList.toggle('cb-fabs-hidden',!!hide);}
+window.cbSyncFabs=sync3;sync3();
 /* ---- search glitch: preserve fee-student selection + focus, stable clear buttons ---- */
 document.querySelectorAll('.cb-clear').forEach(function(b){
  b.style.display='';b.classList.toggle('cb-show',false);});
@@ -1891,9 +1879,66 @@ if(typeof origCheckout==='function'){
   var em=$('payEmail');if(em&&!em.value)em.value=signedEmail();
   sheet.scrollTop=0;sync3();};}
 /* version badge */
-var v=$('cb-version');if(v)v.textContent='ClassBook · Version azfix3 · Product of Virelion Technologies';
+var v=$('cb-version');if(v)v.textContent='ClassBook · Version azfix4 · Product of Virelion Technologies';
 try{renderStudents();}catch(e){}
 sync3();
+})();
+</script>
+<!--classbook-azfix4-->
+<style id="classbook-azfix4-css">
+/* azfix4: empty toast must never show as a black pill */
+.toast:not(.on),.toast:empty{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#tcs-toast:has(#tcs-toast-msg:empty){display:none!important}
+#tcsRedeemBtn[disabled]{opacity:.65;cursor:wait}
+</style>
+<script id="classbook-azfix4-js">
+(function(){
+window.__CLASSBOOK_VERSION='azfix4';
+function $(id){return document.getElementById(id)}
+/* ---- search must not persist across reload / browser form-restore ---- */
+function clearSearches(){
+ document.querySelectorAll('#stuSearch,.tcs-search,input[type="search"]').forEach(function(inp){
+  inp.setAttribute('autocomplete','off');inp.setAttribute('autocapitalize','off');
+  inp.setAttribute('spellcheck','false');inp.name='cb-search-'+(inp.id||Math.random().toString(36).slice(2,7));
+  if(inp.value){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));}});
+ document.querySelectorAll('.cb-clear').forEach(function(b){b.classList.remove('cb-show');b.style.display='none';});
+ try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+  if(k&&/classbook.*search|search.*classbook/i.test(k))localStorage.removeItem(k);}}catch(e){}
+ try{renderStudents();}catch(e){}}
+clearSearches();
+window.addEventListener('pageshow',function(){setTimeout(clearSearches,0);});
+window.addEventListener('beforeunload',function(){
+ document.querySelectorAll('#stuSearch,.tcs-search,input[type="search"]').forEach(function(i){i.value='';});});
+/* ---- toolbar sync on user actions only (no interval/observer loop) ---- */
+function syncSoon(){if(window.cbSyncFabs)requestAnimationFrame(function(){try{window.cbSyncFabs();}catch(e){}});}
+document.addEventListener('click',syncSoon,true);
+document.addEventListener('keydown',syncSoon,true);
+/* ---- access verify: never hang on "Verifying…" ---- */
+var btn=$('tcsRedeemBtn'),msg=$('tcsRedeemMsg');
+if(btn&&msg){
+ btn.addEventListener('click',function(){
+  var email=($('tcsRedeemEmail')||{}).value||'',code=($('tcsRedeemCode')||{}).value||'';
+  if(!email.trim()||!code.trim())return; /* capture validator already messages */
+  btn.disabled=true;var label=btn.textContent;btn.textContent='Verifying…';
+  var done=false;
+  var iv=setInterval(function(){
+   if(done)return;
+   if(msg.textContent&&msg.textContent.indexOf('Verifying')===-1){done=true;clearInterval(iv);
+    btn.disabled=false;btn.textContent=label;}},250);
+  setTimeout(function(){if(done)return;done=true;clearInterval(iv);
+   if(msg.textContent&&msg.textContent.indexOf('Verifying')>-1)
+    msg.textContent='❌ Verification timed out. Check the code and try again.';
+   btn.disabled=false;btn.textContent=label;},6000);
+ },true);}
+/* ---- toast: empty message hides immediately ---- */
+var origToast=window.tcsToast;
+if(typeof origToast==='function'){
+ window.tcsToast=function(m,restore){
+  var t=$('tcs-toast');
+  if(!m||!String(m).trim()){if(t)t.style.display='none';return;}
+  origToast(m,restore);};}
+var v=$('cb-version');if(v)v.textContent='ClassBook · Version azfix4 · Product of Virelion Technologies';
+syncSoon();
 })();
 </script>
 </body></html>
