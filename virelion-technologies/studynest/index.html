@@ -263,7 +263,7 @@ try{
  <div class="grid g3 sec">
   <div class="sticky s-pink"><h3>🎓 For students</h3><p>Turn college / school notes into last-minute revision material that is easy to understand.</p></div>
   <div class="sticky s-mint"><h3>🔒 Private</h3><p>Your notes and topics sync to your account.</p></div>
-  <div class="sticky s-sky"><h3>💸 ₹10 trial</h3><p>Try full access for 1 day. Upgrade to Pilot, Popular or Pro if you like it.</p></div>
+  <div class="sticky s-sky"><h3>✅ Free for now</h3><p>Full access is unlocked. No payment is needed.</p></div>
  </div>
 </section>
 
@@ -1886,7 +1886,7 @@ var busy=false;
 function clean(){if(busy)return;busy=true;try{
 document.querySelectorAll('#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"],a[href="#pricing"]').forEach(function(e){e.remove();});
 document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||"").trim();var oc=(e.getAttribute&&e.getAttribute("onclick"))||"";if(/openCheckout|submitPayment|submitPay/.test(oc)||/^(pay\b|start ₹|see pricing|pricing$|access code|🔑 access code)/i.test(t))e.remove();});
-}finally{busy=false;}}
+document.querySelectorAll('.card,.sticky,.pill,.ticks span,.need').forEach(function(e){var t=e.textContent||'';if(/₹10 trial|Pay by UPI|Pro Plans|Trial \/ Live/i.test(t))e.remove();});/*freeCleanCards*/}finally{busy=false;}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
 new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
 })();

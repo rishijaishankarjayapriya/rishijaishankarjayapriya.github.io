@@ -213,7 +213,7 @@ try{
 <h1>Give your script — <em>get a ready reel!</em></h1>
 <p class="lead">Paste your script in any of 48 languages and ReelForge creates the reel video for you — animated scenes, subtitles and music in the downloaded video, AI voice in preview, and your business end-card. Plus business posters, captions and a 7-day calendar.</p>
 <div class="hero-cta"><button class="btn" onclick="document.getElementById('reel-sec').scrollIntoView({behavior:'smooth'})">🎬 Create my reel</button><button class="btn ghost" onclick="document.getElementById('poster-sec').scrollIntoView({behavior:'smooth'})">🎨 Business poster</button></div>
-<div class="ticks"><span>✓ Secure account login</span><span>✓ Real reel video download</span><span>✓ 48 languages</span><span>✓ Business poster PNG</span><span>✓ ₹10 trial available</span></div>
+<div class="ticks"><span>✓ Secure account login</span><span>✓ Real reel video download</span><span>✓ 48 languages</span><span>✓ Business poster PNG</span><span>✓ Free for now — all features unlocked</span></div>
 <p class="note">How it works: script → scenes → preview with AI voice → download reel with music + subtitles. Record your own voice to embed voice inside the downloaded video. No designer, no editor, no waiting.</p>
 </div>
 <div class="phone"><div class="phone-in"><span class="tag">🔥 TODAY OFFER</span><h3 id="phoneHead">Your<br>Headline</h3><p id="phoneSub">Your Business • Your place</p><div class="price" id="phonePrice">₹ —</div><p>📞 Call / WhatsApp us</p></div></div>
@@ -6948,7 +6948,7 @@ var busy=false;
 function clean(){if(busy)return;busy=true;try{
 document.querySelectorAll('#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"],a[href="#pricing"]').forEach(function(e){e.remove();});
 document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||"").trim();var oc=(e.getAttribute&&e.getAttribute("onclick"))||"";if(/openCheckout|submitPayment|submitPay/.test(oc)||/^(pay\b|start ₹|see pricing|pricing$|access code|🔑 access code)/i.test(t))e.remove();});
-}finally{busy=false;}}
+document.querySelectorAll('.card,.sticky,.pill,.ticks span,.need').forEach(function(e){var t=e.textContent||'';if(/₹10 trial|Pay by UPI|Pro Plans|Trial \/ Live/i.test(t))e.remove();});/*freeCleanCards*/}finally{busy=false;}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
 new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
 })();

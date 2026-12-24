@@ -3419,7 +3419,7 @@ window.__freeForNow=true;
 var busy=false;function clean(){if(busy)return;busy=true;try{
 document.querySelectorAll('#tcs-pay-redeem,#access,.price-grid,a[href="#access"]').forEach(function(e){e.remove();});
 document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||"").trim();if(/₹10 Trial|Trial start|Join pilot|Book demo/i.test(t))e.remove();});
-}finally{busy=false;}}
+document.querySelectorAll('.card,.sticky,.pill,.ticks span,.need').forEach(function(e){var t=e.textContent||'';if(/₹10 trial|Pay by UPI|Pro Plans|Trial \/ Live/i.test(t))e.remove();});/*freeCleanCards*/}finally{busy=false;}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
 new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
 })();
