@@ -27,7 +27,7 @@ function start(){fixDom();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix2">
 <title>CropWise — Farm Helper | Virelion Technologies</title>
 <meta name="description" content="CropWise: crop calendar, fertilizer guidance, mandi price calculator, farm accounts ledger and Salem weather — English, for farmers. Product of Virelion Technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,7 +332,7 @@ try{
           <button class="btn" data-goto="crop">🌾 View crop calendar</button>
           
         </div>
-        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix1</p>
+        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix2</p>
       </div>
 
       <div class="grid c2">
@@ -350,7 +350,7 @@ try{
         <article class="card"><span style="font-size:2rem">🌾</span><h3>Crop Calendar</h3><p class="sub">Enter your sowing date to see nursery, flowering and harvest dates on a timeline.</p><button class="btn green small" data-goto="crop">Open</button></article>
         <article class="card"><span style="font-size:2rem">🧪</span><h3>Fertilizer Calculator</h3><p class="sub">Enter crop and acres to see NPK in kg and urea/DAP/MOP in bags.</p><button class="btn green small" data-goto="fertilizer">Open</button></article>
         <article class="card"><span style="font-size:2rem">🛠️</span><h3>Advanced Farm Tools</h3><p class="sub">My Fields, sowing season planner, irrigation water, yield &amp; profit estimator, pest watch and reminders.</p><button class="btn green small" data-goto="tools">Open</button></article>
-        <article class="card"><span style="font-size:2rem">📒</span><h3>Expense–Income</h3><p class="sub">Record expenses and income; your profit is calculated automatically. Login to continue to save.</p><button class="btn green small" data-goto="accounts">Open</button></article>
+        <article class="card"><span style="font-size:2rem">📒</span><h3>Expense–Income</h3><p class="sub">Record expenses and income; your profit is calculated automatically. Your entries sync to your account.</p><button class="btn green small" data-goto="accounts">Open</button></article>
       </div>
 
       <!-- pricing : 4 tiers -->
@@ -362,26 +362,26 @@ try{
       <div class="plans" id="pricing">
         <article class="plan">
           <span class="tag">Trial</span>
-          <div class="amt">₹10<small style="font-size:1rem;color:var(--muted)">.xx / 1 day</small></div>
+          <div class="amt">₹10<small style="font-size:1rem;color:var(--muted)"> / 1 day</small></div>
           <ul><li>Full try for 1 day — every tool</li><li>Crop calendar (8 crops)</li><li>Fertilizer calculator</li><li>Salem live weather</li><li>Mandi price calculator (your own rate)</li><li>Account needed (login required)</li></ul>
           <button class="btn ghost-dark buyBtn" data-plan="Trial 1-Day Plan" data-amount="10" type="button">Start ₹10 Trial</button>
         </article>
         <article class="plan">
           <span class="tag">Pilot</span>
-          <div class="amt">₹99<small style="font-size:1rem;color:var(--muted)">.xx / month</small></div>
-          <ul><li>Everything in Trial</li><li>Save expense–income accounts (in this browser)</li><li>Automatic profit calculation</li><li>1 farm account</li><li>Friendly support</li></ul>
+          <div class="amt">₹99<small style="font-size:1rem;color:var(--muted)"> / month</small></div>
+          <ul><li>Everything in Trial</li><li>Save expense–income accounts (syncs to your account)</li><li>Automatic profit calculation</li><li>1 farm account</li><li>Friendly support</li></ul>
           <button class="btn green buyBtn" data-plan="Pilot Plan" data-amount="99" type="button">Get Pilot ₹99</button>
         </article>
         <article class="plan best">
           <span class="badge-pop">⭐ Most Popular</span>
           <span class="tag live">Popular · Farmer Plan</span>
-          <div class="amt">₹199<small style="font-size:1rem;color:var(--muted)">.xx / month</small></div>
-          <ul><li>Everything in Pilot</li><li>Multi-crop calendar planning</li><li>Fertilizer calculator + bag list</li><li>Full accounts history (local)</li><li>Advanced Farm Tools: My Fields, irrigation, yield &amp; profit, reminders</li><li>Rain / weather spray-window tips</li><li>Priority support</li></ul>
+          <div class="amt">₹199<small style="font-size:1rem;color:var(--muted)"> / month</small></div>
+          <ul><li>Everything in Pilot</li><li>Multi-crop calendar planning</li><li>Fertilizer calculator + bag list</li><li>Full accounts history (syncs to your account)</li><li>Advanced Farm Tools: My Fields, irrigation, yield &amp; profit, reminders</li><li>Rain / weather spray-window tips</li><li>Priority support</li></ul>
           <button class="btn buyBtn" data-plan="Popular Farmer Plan" data-amount="199" type="button">Get Popular ₹199</button>
         </article>
         <article class="plan">
           <span class="tag">Pro · Farm-Plus</span>
-          <div class="amt">₹499<small style="font-size:1rem;color:var(--muted)">.xx / month</small></div>
+          <div class="amt">₹499<small style="font-size:1rem;color:var(--muted)"> / month</small></div>
           <ul><li>Everything in Popular</li><li>Large farm / multi-farm accounts</li><li>First access when the live mandi feed arrives*</li><li>Farm reminders on this device (no push alerts yet)</li><li>Top priority support</li></ul>
           <button class="btn green buyBtn" data-plan="Pro Farm-Plus Plan" data-amount="499" type="button">Get Pro ₹499</button>
         </article>
@@ -597,7 +597,7 @@ try{
     <!-- ============ KANAKKU (LEDGER) ============ -->
     <section class="page" id="page-accounts">
       <div class="page-head">
-        <span class="tag live">Working · Saved in this browser</span>
+        <span class="tag live">Working · Syncs to your account</span>
         <h2>Expense – Income accounts 📒</h2>
         <p>Record fertilizer, labour and diesel expenses and harvest income — your profit is calculated automatically. Data syncs to your account.</p>
       </div>
@@ -742,7 +742,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
       <div><b><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</b></div>
-      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix1</div>
+      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix2</div>
       <div>Please note: mandi rates are the ones you enter; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
       <div><a href="../">← Back to the Virelion Technologies website</a></div>
     <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
@@ -800,7 +800,7 @@ function renderAuth(){
 (($("loginForm")||document.createElement("div"))||document.createElement("div")).addEventListener("submit",function(e){
   e.preventDefault();
   var email=(($("liEmail")||document.createElement("div"))||document.createElement("div")).value.trim().toLowerCase(), pass=(($("liPass")||document.createElement("div"))||document.createElement("div")).value, user=getUser();
-  if(!user){ (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent="No account found in this browser. Sign up first, or continue with your account."; return; }
+  if(!user){ (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent="No account found. Sign up first, or continue with Google."; return; }
   if(user.email!==email || user.passHash!==simpleHash(email+":"+pass)){ (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent="Email / password is incorrect. Please check and try again."; return; }
   (($("loginErr")||document.createElement("div"))||document.createElement("div")).textContent=""; setSession(email);
 });
@@ -917,7 +917,7 @@ $("fertBtn").addEventListener("click",function(){
   $("fertErr").textContent="";
   var N=crop.npk[0]*acres, P=crop.npk[1]*acres, K=crop.npk[2]*acres;
   var dap=P/0.46, nFromDap=dap*0.18, urea=Math.max(0,N-nFromDap)/0.46, mop=K/0.60;
-  function bags(kg){ return kg.toFixed(1)+" kg · <b>"+Math.ceil(kg/50)+" bags</b> (50 kg bag) to buy, exactly "+(kg/50).toFixed(2)+" bag"; }
+  function bags(kg){ var buy=Math.ceil(kg/50); return kg.toFixed(1)+" kg · <b>"+buy+(buy===1?" bag":" bags")+"</b> to buy (50 kg per bag), exactly "+(kg/50).toFixed(2)+(kg/50===1?" bag":" bags"); }
   $("fertResult").innerHTML =
     '<p class="sub" style="margin-top:18px">'+crop.icon+' <b>'+esc(crop.en)+'</b> · '+acres+' acre · per-acre guidance NPK '+crop.npk.join(":")+' kg</p>'
     + '<div class="npk"><div class="n">N · Nitrogen<b>'+N.toFixed(0)+' kg</b></div><div class="p">P · Phosphorus<b>'+P.toFixed(0)+' kg</b></div><div class="k">K · Potash<b>'+K.toFixed(0)+' kg</b></div></div>'
@@ -959,7 +959,7 @@ function renderLedger(){
 $("leDate").value=todayISO();
 $("ledgerForm").addEventListener("submit",function(e){
   e.preventDefault();
-  /* Login to continue to save entries on this device. */
+  /* Entries save and sync to the signed-in account. */
   var amt=parseFloat($("leAmt").value);
   if(!validISODate($("leDate").value)){ $("ledgerErr").textContent="Please select a valid date."; return; }
   if($("leDate").value>todayISO()){ $("ledgerErr").textContent="Entry date cannot be in the future."; return; }
@@ -1787,8 +1787,21 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 (function(){var CFG={"slug": "cropwise", "name": "CropWise", "tag": "Farm helper — crop, fertilizer & mandi", "topics": [["crop calendar", "Add your crop and sowing date — the calendar shows each stage and what to do."], ["fertilizer", "Fertilizer guide shows dose by crop stage. Always confirm with your local agriculture office."], ["mandi price", "Mandi calculator uses the rate you enter — there is no live mandi feed yet — and shows your take-home after transport."], ["ledger", "Ledger tracks farm income and expenses so profit is clear."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
+ if(/fertil|urea|dap|mop|potash|npk/.test(q)){
+  var aliases={paddy:'paddy',rice:'paddy',banana:'banana',turmeric:'turmeric',groundnut:'groundnut',peanut:'groundnut',maize:'maize',corn:'maize',cotton:'cotton',sugarcane:'sugarcane',onion:'onion'};
+  var cropKey='';for(var a in aliases){if(q.indexOf(' '+a+' ')>-1||q.indexOf(' '+a+'?')>-1){cropKey=aliases[a];break;}}
+  var am=q.match(/(\d+(?:\.\d+)?)\s*(?:acre|acres|ac)\b/);
+  if(!cropKey||!am)return 'Tell me the crop and acres and I will calculate the quantity. Example: "How much urea for 2 acres of paddy?" Crops I know: paddy, banana, turmeric, groundnut, maize, cotton, sugarcane and onion.';
+  var acres=parseFloat(am[1]);if(!isFinite(acres)||acres<=0||acres>100000)return 'Please give acres correctly, for example: "urea for 2 acres of paddy".';
+  var crop=(window.CROPS||{})[cropKey];if(!crop)return 'Open the Fertilizer Calculator in CropWise for the full quantity and split schedule.';
+  var N=crop.npk[0]*acres,P=crop.npk[1]*acres,K=crop.npk[2]*acres;
+  var dap=P/0.46,urea=Math.max(0,N-dap*0.18)/0.46,mop=K/0.60;
+  function qty(kg){var b=Math.ceil(kg/50);return kg.toFixed(1)+' kg ('+b+(b===1?' bag':' bags')+' of 50 kg to buy)';}
+  return 'For '+acres+' acre'+(acres===1?'':'s')+' of '+crop.en+':\n• Urea: '+qty(urea)+'\n• DAP: '+qty(dap)+'\n• MOP / Potash: '+qty(mop)+'\nNPK guidance: '+N.toFixed(0)+' : '+P.toFixed(0)+' : '+K.toFixed(0)+' kg. Do not apply all at once — use the split schedule in the Fertilizer Calculator, and confirm the dose with your soil test and agriculture officer.';
+ }
+ if(/price|plan|cost|charge|subscription/.test(q)&&!/mandi|market/.test(q))return 'CropWise plans: Trial ₹10 for 1 day, Pilot ₹99/month, Popular ₹199/month, Pro ₹499/month. At checkout, pay the exact amount shown (including paise) so your payment can be verified.';
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. CropWise plans: Trial ₹10 for 1 day, Pilot ₹99/month, Popular ₹199/month, Pro ₹499/month. At checkout, pay the exact amount shown (including paise) so your payment can be verified.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1820,10 +1833,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<script>window.__CROPWISE_VERSION='azfix1';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});});}</script>
+<script>window.__CROPWISE_VERSION='azfix2';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix2').catch(function(){});});}</script>
 
-<style id="cropwise-azfix1-css">
-/* azfix1: duplicate hamburger overlapped rail toggle on phone */
+<style id="cropwise-azfix2-css">
+/* azfix2: duplicate hamburger overlapped rail toggle on phone */
 #tcs-hamburger{display:none!important}
 #tcs-toast{z-index:2147482100!important;max-width:calc(100vw - 24px);box-sizing:border-box}
 .field-card,.rem-row{overflow-wrap:anywhere}
@@ -1831,7 +1844,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  #tcs-pay-redeem{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
  .rem-row{flex-wrap:wrap}}
 </style>
-<script id="cropwise-azfix1-js">
+<script id="cropwise-azfix2-js">
 (function(){
 function $(id){return document.getElementById(id);}
 var input=$("ledger-search");
@@ -1867,6 +1880,107 @@ if(pf&&window.MutationObserver)new MutationObserver(function(){
   if(i.name==="village"||i.name==="crop")i.autocomplete="off";
   i.maxLength=80;});
 }).observe(pf,{childList:true});
+})();
+</script>
+
+<style id="cropwise-azfix2-css">
+/* azfix2: AI/access pills opposite corners, panels mutually exclusive (JS), no overlap */
+#tcsChatFab{left:12px!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcs-pay-redeem{right:12px!important;left:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;z-index:2147481600!important;max-width:48vw}
+#tcsRedeemOpen{max-width:48vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 13px!important;font-size:13px!important}
+#tcsChatPanel{left:12px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 96px)}
+#tcsRedeemCard{width:min(330px,calc(100vw - 24px))!important;bottom:54px!important;max-height:calc(100dvh - 96px);overflow-y:auto;box-sizing:border-box}
+#tcs-toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 24px);box-sizing:border-box;flex-wrap:wrap;justify-content:center;text-align:center}
+#tcs-offline{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+/* Accounts: Delete must be visible on phone without sideways scrolling */
+.table-wrap{overflow-x:visible}
+table{min-width:0!important;width:100%}
+td,th{overflow-wrap:anywhere;word-break:break-word}
+#ledgerWrap td,#ledgerWrap th{padding:9px 7px}
+#ledgerWrap [data-del]{white-space:nowrap;padding:8px 10px;min-height:40px}
+#ledgerWrap [data-del].cw-confirm{background:#b91c1c;color:#fff}
+@media(max-width:640px){
+ #tcsChatFab,#tcsRedeemOpen{font-size:12px!important;padding:9px 11px!important}
+ table{font-size:.86rem}td,th{padding:8px 6px}
+ .cat-bar{grid-template-columns:minmax(0,96px) minmax(0,1fr) auto}
+}
+/* Reminders: checkbox | text (shrinks/wraps) | Delete, never clipped */
+.rem-row{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;column-gap:10px}
+.rem-row input[type=checkbox]{width:20px;height:20px;margin-top:3px}
+.rem-row>span{min-width:0;overflow-wrap:anywhere}
+.rem-row [data-rem-del]{white-space:nowrap;min-height:40px}
+.rem-row [data-rem-del].cw-confirm,.field-card [data-fld-del].cw-confirm{background:#b91c1c;color:#fff}
+@media(max-width:480px){
+ .rem-row{grid-template-columns:26px minmax(0,1fr)}
+ .rem-row [data-rem-del]{grid-column:2;justify-self:start;margin-top:6px}
+}
+.field-card{overflow-wrap:anywhere}
+.field-card [data-fld-del]{max-width:100%;white-space:normal}
+/* Drawer / Edit profile: long name-email wraps, Edit never clipped below pills */
+#tcs-profile-menu{overflow-y:auto!important;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+#tcs-profile-menu>button{white-space:normal;overflow-wrap:anywhere;min-height:48px}
+#tcs-pm-edit{scroll-margin-bottom:120px}
+#tcs-profile-form{padding-bottom:110px;box-sizing:border-box}
+input,select,textarea{min-width:0;box-sizing:border-box}
+</style>
+<script id="cropwise-azfix2-js">
+(function(){
+function $(id){return document.getElementById(id);}
+/* Panels mutually exclusive: opening one closes the other */
+var chatFab=$("tcsChatFab"),chatPanel=$("tcsChatPanel"),redeemOpen=$("tcsRedeemOpen"),redeemCard=$("tcsRedeemCard");
+if(chatFab&&redeemCard)chatFab.addEventListener("click",function(){redeemCard.hidden=true;});
+if(redeemOpen&&chatPanel)redeemOpen.addEventListener("click",function(){chatPanel.classList.remove("open");});
+
+/* Inline two-tap delete (confirm() can be suppressed in installed app / TWA) */
+var pending={};
+function arm(btn,key,label,doDelete){
+ if(pending[key]&&Date.now()-pending[key]<4000){delete pending[key];btn.classList.remove("cw-confirm");doDelete();return;}
+ pending[key]=Date.now();btn.classList.add("cw-confirm");var old=btn.textContent;btn.textContent="Tap again to delete";
+ setTimeout(function(){if(pending[key]&&Date.now()-pending[key]>=4000){delete pending[key];btn.classList.remove("cw-confirm");btn.textContent=old;}},4200);
+ if(window.tcsToast)tcsToast("Tap Delete again to confirm deleting "+label);
+}
+function deleteFrom(storageKey,id,renderName,msg){
+ var all=[];try{all=JSON.parse(localStorage.getItem(storageKey)||"[]");}catch(e){}
+ if(!Array.isArray(all))all=[];
+ var i=all.findIndex(function(x){return String(x&&x.id)===String(id);});if(i<0)return;
+ var gone=all[i];all.splice(i,1);localStorage.setItem(storageKey,JSON.stringify(all));
+ if(window[renderName])window[renderName]();
+ if(window.tcsUndo)tcsUndo(msg,function(){var cur=[];try{cur=JSON.parse(localStorage.getItem(storageKey)||"[]");}catch(e){}if(!Array.isArray(cur))cur=[];cur.splice(Math.min(i,cur.length),0,gone);localStorage.setItem(storageKey,JSON.stringify(cur));if(window[renderName])window[renderName]();});
+ backupStatus();
+}
+document.addEventListener("click",function(ev){
+ var b=ev.target&&ev.target.closest?ev.target.closest("[data-del],[data-rem-del],[data-fld-del]"):null;
+ if(!b)return;
+ ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+ if(b.hasAttribute("data-del"))arm(b,"ledger:"+b.dataset.del,"this entry",function(){deleteFrom("cropwise_ledger",b.dataset.del,"renderLedger","Entry deleted");});
+ else if(b.hasAttribute("data-rem-del"))arm(b,"rem:"+b.dataset.remDel,"this reminder",function(){deleteFrom("cropwise_reminders",b.dataset.remDel,"renderRems","Reminder deleted");});
+ else arm(b,"fld:"+b.dataset.fldDel,"this field",function(){deleteFrom("cropwise_fields",b.dataset.fldDel,"renderFields","Field deleted");});
+},true);
+
+/* Backup status: live record count, updates after every add/delete/export */
+function count(key){try{var v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v.length:0;}catch(e){return 0;}}
+function recordCount(){var n=count("cropwise_ledger")+count("cropwise_fields")+count("cropwise_reminders");
+ try{var p=JSON.parse(localStorage.getItem("cropwise_myprice")||"{}");if(p&&Number(p.price)>0)n++;}catch(e){}return n;}
+function backupStatus(){
+ var el=$("tcs-backup-status");if(!el)return;
+ var n=recordCount(),last=Number(localStorage.getItem("cropwise_last_backup")||0),html;
+ var rec=n+(n===1?" farm record":" farm records");
+ if(last>0){var days=Math.floor((Date.now()-last)/86400000);
+  var when=new Date(last).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
+  html="Last backup: "+when+" · "+rec+" saved on this device and syncing to your account"+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}
+ else if(n>0){html="⚠️ <span class='warn'>No backup exported yet.</span> "+rec+" saved on this device and syncing to your account. Export one now for extra safety.";}
+ else{html="No farm records yet — add a field, an account entry or a reminder, then export a backup.";}
+ if(el.innerHTML!==html)el.innerHTML=html;
+}
+window.__cwBackupStatus=backupStatus;
+document.addEventListener("click",function(){setTimeout(backupStatus,60);});
+document.addEventListener("change",function(){setTimeout(backupStatus,60);});
+document.addEventListener("submit",function(){setTimeout(backupStatus,60);},true);
+window.addEventListener("storage",backupStatus);
+setInterval(backupStatus,1500);
+backupStatus();
 })();
 </script>
 </body>
