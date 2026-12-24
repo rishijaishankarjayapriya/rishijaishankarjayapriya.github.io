@@ -1,6 +1,8 @@
-/* ReelForge azfix20 service worker: HTML always fresh (no-store),
-   old caches purged, SKIP_WAITING message honoured. */
-const CACHE='reelforge-v20-azfix20';
+/* ReelForge azfix21 service worker: HTML always fresh from network,
+   never cached, never served stale. Fetch by URL (not the navigate
+   request, whose cache mode can throw and silently fall back to the
+   HTTP cache = previous build). Old caches purged, SKIP_WAITING. */
+const CACHE='reelforge-v21-azfix21';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('message',e=>{
  if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();
@@ -16,16 +18,17 @@ self.addEventListener('fetch',e=>{
  const isPage=e.request.mode==='navigate'||url.pathname.endsWith('/')||
   /\/(index|privacy)\.html$/.test(url.pathname)||url.pathname.endsWith('/sw.js');
  if(isPage){
-  e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{
-   const c=r.clone();
-   caches.open(CACHE).then(x=>x.put(e.request,c)).catch(()=>{});
-   return r;
-  }).catch(()=>caches.match(e.request,{ignoreSearch:true})));
+  e.respondWith(
+   fetch(url.href,{cache:'no-store',credentials:'same-origin'})
+    .catch(()=>caches.match(e.request))
+  );
   return;
  }
- e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{
-  const c=r.clone();
-  caches.open(CACHE).then(x=>x.put(e.request,c)).catch(()=>{});
+ e.respondWith(fetch(url.href,{cache:'no-cache',credentials:'same-origin'}).then(r=>{
+  if(r&&r.ok&&url.origin===self.location.origin){
+   const c=r.clone();
+   caches.open(CACHE).then(x=>x.put(e.request,c)).catch(()=>{});
+  }
   return r;
  }).catch(()=>caches.match(e.request)));
 });
