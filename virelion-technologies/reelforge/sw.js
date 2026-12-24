@@ -1,6 +1,6 @@
-/* ReelForge azfix14 service worker: HTML always fresh (no-store),
+/* ReelForge azfix15 service worker: HTML always fresh (no-store),
    old caches purged, SKIP_WAITING message honoured. */
-const CACHE='reelforge-v14-azfix14';
+const CACHE='reelforge-v15-azfix15';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('message',e=>{
  if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();
@@ -16,8 +16,6 @@ self.addEventListener('fetch',e=>{
  const isPage=e.request.mode==='navigate'||url.pathname.endsWith('/')||
   /\/(index|privacy)\.html$/.test(url.pathname)||url.pathname.endsWith('/sw.js');
  if(isPage){
-  /* never serve or store stale HTML/SW: network no-store, cache only
-     as offline fallback copy of the freshest page seen */
   e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{
    const c=r.clone();
    caches.open(CACHE).then(x=>x.put(e.request,c)).catch(()=>{});
