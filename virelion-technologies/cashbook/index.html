@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook Sound Box — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix14"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix14').catch(function(){});});}</script>
+<meta name="app-version" content="azfix15"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix15').catch(function(){});});}</script>
 <meta name="description" content="CashBook Sound Box: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -591,7 +591,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook Sound Box</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix14<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix15<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -3831,6 +3831,285 @@ function init14(){installShare14();installReset14();cache14()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init14);else init14();
 setTimeout(init14,900);setTimeout(init14,2000);
 setInterval(function(){installShare14()},2500);
+})();
+</script>
+<!--cashbook-azfix15-->
+<script id="cashbook-azfix15-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function today15(){
+ try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+ catch(e){return new Date().toISOString().slice(0,10)}
+}
+var EXP_CATS15=["Food","Travel","Home/Rent","Shopping","Mobile/Recharge","Health","Education","Other expense"];
+
+/* ============================================================
+   1) IMMEDIATE category reset
+   azfix14 reset only after 160ms, so right after adding income
+   the form still showed Expense + Salary (and a fast second
+   tap could save wrong). Now: capture the submit, then reset
+   synchronously in the bubble phase — same task, before the
+   next paint, after the save handlers have run. Older 80ms
+   timers that restore the kept category are re-asserted over
+   at 95/210ms, but only if the user has not touched the form
+   since (never fight the user's next entry).
+   ============================================================ */
+var pending15=null,lastTouch15=0,suppressTouch15=false,lastResetAt15=0,userSnap15=null;
+function resetTxForm15(keepCat){
+ suppressTouch15=true;
+ try{
+  var expBtn=document.querySelector('#typeSeg button[data-t="expense"]');
+  if(expBtn)expBtn.click(); /* txType=expense + expense categories */
+  var cat=$("txCat");
+  var want=(keepCat&&EXP_CATS15.indexOf(keepCat)>-1)?keepCat:"Food";
+  if(cat){
+   var opts=[].map.call(cat.options,function(o){return o.value});
+   if(opts.join("|")!==EXP_CATS15.join("|"))
+    cat.innerHTML=EXP_CATS15.map(function(c){return "<option>"+c+"</option>"}).join("");
+   cat.value=want;
+   if(cat.value!==want)cat.selectedIndex=0;
+  }
+  var amt=$("txAmt");if(amt){amt.value="";if(amt.blur)amt.blur()}
+  var note=$("txNote");if(note)note.value="";
+  var date=$("txDate");if(date)date.value=today15();
+  var h=$("cb10TxHeading");if(h)h.textContent="New entry";
+  var cancel=$("cb9EditCancel");if(cancel)cancel.classList.remove("show");
+  var form=$("txForm");
+  var submit=form?form.querySelector('button[type="submit"],.btn-mint'):null;
+  if(submit)submit.textContent="Add ✓";
+ }finally{suppressTouch15=false}
+}
+window.cb15ResetTxForm=resetTxForm15;
+function scheduleReassert15(keepCat){
+ var at=Date.now();lastResetAt15=at;userSnap15=null;
+ [95,210].forEach(function(ms){
+  setTimeout(function(){
+   if(lastTouch15>at){
+    /* user started next entry: older 80/160ms timers may have
+       stomped their type/category — restore the user's state */
+    if(ms===210&&userSnap15&&userSnap15.at>at){
+     suppressTouch15=true;
+     try{
+      var btn=document.querySelector('#typeSeg button[data-t="'+userSnap15.type+'"]');
+      if(btn)btn.click();
+      var cat=$("txCat");
+      if(cat&&userSnap15.cat){
+       if(![].some.call(cat.options,function(o){return o.value===userSnap15.cat})){
+        var o=document.createElement("option");o.textContent=userSnap15.cat;cat.appendChild(o);
+       }
+       cat.value=userSnap15.cat;
+      }
+      var a=$("txAmt");if(a&&userSnap15.amt)a.value=userSnap15.amt;
+      var n=$("txNote");if(n&&userSnap15.note)n.value=userSnap15.note;
+     }finally{suppressTouch15=false}
+    }
+    return;
+   }
+   var amt=$("txAmt");
+   if(amt&&amt.value)return; /* user typed an amount: hands off */
+   resetTxForm15(keepCat);
+  },ms);
+ });
+}
+function installReset15(){
+ if(document.documentElement.dataset.cb15reset)return;
+ document.documentElement.dataset.cb15reset="1";
+ ["input","change","click"].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+   if(suppressTouch15)return;
+   /* older overlays' programmatic segment clicks are not the
+      user touching the form (real taps are trusted) */
+   if(ev==="click"&&e.isTrusted===false)return;
+   var t=e.target;
+   if(t&&t.closest&&(t.closest("#txForm")||t.closest("#typeSeg"))){
+    lastTouch15=Date.now();
+    if(lastResetAt15&&Date.now()-lastResetAt15<400){
+     setTimeout(function(){
+      var seg=document.querySelector("#typeSeg button.on");
+      userSnap15={at:lastTouch15,
+       type:seg&&seg.dataset.t==="income"?"income":"expense",
+       cat:(($("txCat")||{}).value||""),
+       amt:(($("txAmt")||{}).value||""),
+       note:(($("txNote")||{}).value||"")};
+     },0);
+    }
+   }
+  },true);
+ });
+ /* window capture: fires before document-capture interceptors
+    (azfix9 edit-cancel stops propagation there) */
+ window.addEventListener("submit",function(e){
+  if(!e.target||e.target.id!=="txForm"){pending15=null;return}
+  var amtEl=$("txAmt");normalizeEl15(amtEl);
+  var amt=parseFloat(amtEl?amtEl.value:"");
+  var date=(($("txDate")||{}).value||"");
+  var seg=document.querySelector("#typeSeg button.on");
+  var editing=!!($("cb9EditCancel")&&$("cb9EditCancel").classList.contains("show"));
+  pending15=(amt>0&&amt<=999999999&&/^\d{4}-\d{2}-\d{2}$/.test(date))
+   ?{type:seg&&seg.dataset.t==="income"?"income":"expense",
+     cat:(($("txCat")||{}).value||""),editing:editing}
+   :null;
+  /* azfix9 edit-cancel interceptor stops this submit in capture
+     phase (saves as new + reloads), so the bubble reset below
+     never fires. Microtask runs right after dispatch ends —
+     still before paint — and resets that path too. Normal path
+     clears pending15 in bubble phase first, making this a no-op. */
+  if(pending15&&window.queueMicrotask){
+   var p15=pending15;
+   queueMicrotask(function(){
+    if(pending15!==p15)return;
+    pending15=null;
+    var keep=(p15.editing||p15.type==="income")?null:p15.cat;
+    resetTxForm15(keep);
+    scheduleReassert15(keep);
+   });
+  }
+ },true);
+ /* bubble: save handlers have run — reset NOW, same task */
+ document.addEventListener("submit",function(e){
+  if(!e.target||e.target.id!=="txForm"||!pending15)return;
+  var p=pending15;pending15=null;
+  var amtEl=$("txAmt");
+  if(amtEl&&amtEl.value)return; /* save was blocked: leave as typed */
+  var keep=(p.editing||p.type==="income")?null:p.cat;
+  resetTxForm15(keep);
+  scheduleReassert15(keep);
+ },false);
+ /* Cancel editing: reset immediately after its own handler */
+ document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b||b.id!=="cb9EditCancel")return;
+  resetTxForm15(null);
+  scheduleReassert15(null);
+ },false);
+}
+
+/* ============================================================
+   2) FLOAT artifacts
+   Restored/synced amounts could land in fields and storage as
+   13.130000114440918. Money is 2dp: normalize every amount
+   field on blur/change and before submit, format the edit
+   field, and round stored amounts back to clean 2dp values.
+   ============================================================ */
+function round2_15(n){return Math.round((+n)*100)/100}
+function fmtAmt15(v){
+ var n=parseFloat(v);
+ if(!isFinite(n))return null;
+ return String(round2_15(n).toFixed(2)).replace(/\.?0+$/,"");
+}
+window.cb15FmtAmt=fmtAmt15;
+function normalizeEl15(el){
+ if(!el||el.value==null||String(el.value).trim()==="")return;
+ var f=fmtAmt15(el.value);
+ if(f!==null&&el.value!==f)el.value=f;
+}
+var AMT_IDS15={txAmt:1,cbBudgetAmt:1,cbSbAmt:1,goalTarget:1,goalSaved:1,
+ udAmt:1,cbBillAmt:1,cbSplitAmt:1,emiP:1,cbAssets:1,cbDebts:1};
+var FORM_AMTS15={txForm:["txAmt"],cbBudgetForm:["cbBudgetAmt"],
+ goalForm:["goalTarget","goalSaved"],udForm:["udAmt"],
+ cbBillForm:["cbBillAmt"]};
+function isAmtEl15(el){
+ return !!el&&(AMT_IDS15[el.id]||/^ga\d+$/.test(el.id||""));
+}
+function sanitizeStore15(){
+ var changed=false;
+ function fixArr(key,fields){
+  try{
+   var a=JSON.parse(localStorage.getItem(key)||"null");
+   if(!Array.isArray(a))return;
+   var dirty=false;
+   a.forEach(function(r){
+    if(!r||typeof r!=="object")return;
+    fields.forEach(function(f){
+     if(r[f]!=null&&isFinite(+r[f])&&+r[f]!==round2_15(+r[f])){
+      r[f]=round2_15(+r[f]);dirty=true;
+     }
+    });
+   });
+   if(dirty){localStorage.setItem(key,JSON.stringify(a));changed=true}
+  }catch(e){}
+ }
+ fixArr("mm_tx",["amt"]);
+ fixArr("mm_goals",["target","saved"]);
+ fixArr("mm_lending",["amt"]);
+ fixArr("mm_bills",["amt"]);
+ fixArr("cb_soundbox_history",["amt"]);
+ try{
+  var b=JSON.parse(localStorage.getItem("mm_budgets")||"null");
+  if(b&&typeof b==="object"&&!Array.isArray(b)){
+   var dirty=false;
+   Object.keys(b).forEach(function(k){
+    if(isFinite(+b[k])&&+b[k]!==round2_15(+b[k])){
+     b[k]=round2_15(+b[k]);dirty=true;
+    }
+   });
+   if(dirty){localStorage.setItem("mm_budgets",JSON.stringify(b));changed=true}
+  }
+ }catch(e){}
+ try{
+  var sb=JSON.parse(localStorage.getItem("cb_soundbox")||"null");
+  if(sb&&sb.amt!=null&&String(sb.amt).trim()!==""){
+   var f=fmtAmt15(sb.amt);
+   if(f!==null&&String(sb.amt)!==f){
+    sb.amt=f;localStorage.setItem("cb_soundbox",JSON.stringify(sb));
+    changed=true;
+   }
+  }
+ }catch(e){}
+ if(changed&&window.cbReload)try{cbReload()}catch(e){}
+ return changed;
+}
+window.cb15SanitizeStore=sanitizeStore15;
+function installFloat15(){
+ if(document.documentElement.dataset.cb15float)return;
+ document.documentElement.dataset.cb15float="1";
+ document.addEventListener("focusout",function(e){
+  if(isAmtEl15(e.target))normalizeEl15(e.target);
+ },true);
+ document.addEventListener("change",function(e){
+  if(isAmtEl15(e.target))normalizeEl15(e.target);
+ },true);
+ window.addEventListener("submit",function(e){
+  var ids=e.target&&FORM_AMTS15[e.target.id];
+  if(ids)ids.forEach(function(id){normalizeEl15($(id))});
+ },true);
+ if(window.editTx&&!window.editTx._cb15){
+  var orig=window.editTx;
+  window.editTx=function(i){
+   var r=orig.apply(this,arguments);
+   normalizeEl15($("txAmt"));
+   return r;
+  };
+  window.editTx._cb15=1;
+ }
+ sanitizeStore15();
+ /* restored Sound Box amount: clean it unless user is typing */
+ var sb=$("cbSbAmt");
+ if(sb&&document.activeElement!==sb)normalizeEl15(sb);
+}
+
+/* ---------- cache: azfix15 fresh, old caches purged ---------- */
+function cache15(){
+ try{
+  var seen=localStorage.getItem("cb_version_seen");
+  if(seen&&seen!=="azfix15"&&window.caches){
+   caches.keys().then(function(ks){ks.forEach(function(k){
+    if(k.indexOf("azfix15")===-1)caches.delete(k)})});
+  }
+  localStorage.setItem("cb_version_seen","azfix15");
+ }catch(e){}
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistration().then(function(reg){
+   if(!reg)return;
+   reg.update().catch(function(){});
+   if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+  }).catch(function(){});
+ }
+}
+function init15(){installReset15();installFloat15();cache15()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init15);else init15();
+setTimeout(init15,900);setTimeout(init15,2000);
+setInterval(function(){installFloat15();sanitizeStore15()},2500);
 })();
 </script>
 <!--native-google-login--><script>window.VIRELION_GOOGLE_WEB_CLIENT_ID="42980391198-aqgkf47gd5udvsoqkau4r56mr1g6n5o3.apps.googleusercontent.com";</script><script>
