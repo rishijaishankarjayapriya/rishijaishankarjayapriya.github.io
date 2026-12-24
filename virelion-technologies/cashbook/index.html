@@ -28,9 +28,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>CashBook — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix8"><script>window.__CASHBOOK_VERSION='azfix8';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix8').catch(function(){});});}</script>
-<meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
+<title>CashBook Sound Box — Money Tracker | Virelion Technologies</title>
+<meta name="app-version" content="azfix9"><script>window.__CASHBOOK_VERSION='azfix9';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix9').catch(function(){});});}</script>
+<meta name="description" content="CashBook Sound Box: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
@@ -207,9 +207,9 @@ try{
 @keyframes tcsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tcsUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes tcsLoad{to{width:100%}}
-</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CashBook logo"><h1>CashBook</h1><p>Income · Expense · Goals</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,900);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
+</style><div id="tcsSplash" aria-hidden="true"><div><img class="lg" src="icon.svg" alt="CashBook Sound Box logo"><h1>CashBook Sound Box</h1><p>Income · Expense · Goals</p><div class="bar"><i></i></div><small><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">PRODUCT OF VIRELION TECHNOLOGIES</small></div></div><script>(function(){var s=document.getElementById('tcsSplash');function h(){if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}}setTimeout(h,900);s.addEventListener('click',h)})();</script><!-- TCS-SPLASH-END -->
 <header><div class="wrap nav">
-<a class="logo" href="#top"><span class="coin">₹</span><span>CashBook<small>PRODUCT OF VIRELION TECHNOLOGIES</small></span></a>
+<a class="logo" href="#top"><span class="coin">₹</span><span>CashBook Sound Box<small>PRODUCT OF VIRELION TECHNOLOGIES</small></span></a>
 <nav><a href="#tracker">Tracker</a><a href="#emi">EMI</a><a href="#goals">Goals</a><a href="#lending">Lending</a><a href="#command">Command</a><a href="#pricing">Pricing</a></nav>
 
 </div></header>
@@ -219,7 +219,7 @@ try{
 <div>
 <span class="badge">Your simple money tracker · Made in Salem</span>
 <h1>See clearly <em>where your money goes.</em></h1>
-<p>Salary gone in 10 days? CashBook shows your expenses, savings, EMI and lending all in one place — simple, and safe on your phone. No bank login, no investment advice, just clear tracking.</p>
+<p>Salary gone in 10 days? CashBook Sound Box shows your expenses, savings, EMI and lending all in one place — simple, and safe on your phone. No bank login, no investment advice, just clear tracking.</p>
 <div class="hero-cta">
 <a class="btn btn-gold" href="#tracker">Add an expense →</a>
 <a class="btn btn-ghost" href="#command">💰 Money Command</a>
@@ -268,7 +268,7 @@ try{
 </div>
 <div class="grid mt">
 <div class="card"><h3>Recent entries</h3><input class="tcs-search" id="tx-search" type="search" autocomplete="off" placeholder="🔍 Search entries…" aria-label="Search entries" oninput="var n=tcsFilter(this,'#txList .tx');document.getElementById('tx-nomatch').style.display=(this.value.trim()&&!n)?'block':'none'"><p id="tx-nomatch" style="display:none;color:var(--mut)">No entries match your search.</p><div id="txList"></div><div class="row" style="margin-top:12px"><button class="btn btn-ghost" onclick="shareReport()">📤 Share monthly report</button><button class="btn btn-ghost" onclick="window.print()">🖨 Print report</button></div></div>
-<div class="card"><h3>🤖 CashBook tips</h3><p class="hint">Simple tips based on your data. This is not investment advice.</p><div id="tips"></div></div>
+<div class="card"><h3>🤖 CashBook Sound Box tips</h3><p class="hint">Simple tips based on your data. This is not investment advice.</p><div id="tips"></div></div>
 </div>
 </section>
 
@@ -297,7 +297,7 @@ try{
 <label for="goalName">Goal name</label><input id="goalName" required maxlength="60" autocomplete="off" placeholder="Enter goal name">
 <div class="row"><div><label for="goalTarget">Target (₹)</label><input id="goalTarget" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter target amount"></div>
 <div><label for="goalSaved">Already saved (₹)</label><input id="goalSaved" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div></div>
-<div id="cbGoalDateRow"><label for="goalDate">Target date (optional)</label><input id="goalDate" type="date" autocomplete="off"><p class="hint">Pick a date and CashBook shows days left and how much to save per month.</p></div><button class="btn btn-mint full mt">Create goal</button>
+<div id="cbGoalDateRow"><label for="goalDate">Target date (optional)</label><input id="goalDate" type="date" autocomplete="off"><p class="hint">Pick a date and CashBook Sound Box shows days left and how much to save per month.</p></div><button class="btn btn-mint full mt">Create goal</button>
 </form></div>
 <div class="card"><h3>My goals</h3><div id="goalList"></div></div>
 </div>
@@ -322,10 +322,10 @@ try{
 <h2 class="sec-h">💎 Pricing</h2>
 <p class="sec-p">Start with the ₹10 Trial and upgrade if you like it. Every plan uses FamPay UPI checkout — access unlocks only after amount + UTR verification.</p>
 <div class="price-grid">
-<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><p class="hint">Checkout exact amount: ₹10 + unique paise (shown before you pay)</p><ul><li>All Pro features for 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
-<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹49 + unique paise (shown before you pay)</p><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Get Pilot</button></div>
-<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹99 + unique paise (shown before you pay)</p><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync to your account</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
-<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹199 + unique paise (shown before you pay)</p><ul><li>Everything in Popular</li><li>Lending + goals reports</li><li>Works on phone + laptop</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><p class="hint">Checkout exact amount: ₹10 + unique paise (shown before you pay)</p><ul><li>All Pro features for 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Sound Box Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹49 + unique paise (shown before you pay)</p><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Sound Box Pilot — 1 month',49)">Get Pilot</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹99 + unique paise (shown before you pay)</p><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync to your account</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Sound Box Popular — 1 month',99)">Get Popular →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹199 + unique paise (shown before you pay)</p><ul><li>Everything in Popular</li><li>Lending + goals reports</li><li>Works on phone + laptop</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Sound Box Pro — 1 month',199)">Get Pro</button></div>
 </div>
 <p class="hint mt">Plan price + unique paise = the exact checkout amount (for example ₹10.68 for the ₹10 Trial). You see the exact amount before paying. Paid access starts only after exact amount + UTR verification.</p>
 </section>
@@ -357,7 +357,7 @@ try{
 <button class="btn btn-gold full mt" type="button" onclick="cbSplit()">Calculate split</button><div id="cbSplitOut" class="mt"></div></div>
 </div>
 <div class="grid mt">
-<div class="card"><h3>⬆ Import entries (CSV)</h3><p class="hint">Columns: date,type,category,amount,note — same format as CashBook export.</p>
+<div class="card"><h3>⬆ Import entries (CSV)</h3><p class="hint">Columns: date,type,category,amount,note — same format as CashBook Sound Box export.</p>
 <input type="file" id="cbCsv" accept=".csv,text/csv"><p class="hint" id="cbCsvMsg"></p></div>
 <div class="card"><h3>🏦 Net worth</h3><p class="hint">Assets minus what you owe (from lending ledger + your values). Auto-refreshes as values change.</p>
 <div class="row"><div><label for="cbAssets">Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div><div><label for="cbDebts">Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div></div>
@@ -476,7 +476,7 @@ window.cbSplit=function(){
  amt=Math.round(amt*100)/100;var paise=Math.round(amt*100),base=Math.floor(paise/n),rem=paise-base*n;
  var eachTxt=rem===0?inr(base/100)+" per person":rem+" person"+(rem>1?"s":"")+" pay "+inr((base+1)/100)+", "+(n-rem)+" pay "+inr(base/100);
  $("cbSplitOut").innerHTML='<div class="result">'+esc(note)+': <b>'+inr(amt)+'</b> ÷ '+n+' = <b class="big">'+eachTxt+'</b></div><button class="btn btn-ghost full mt" type="button" id="cbSplitShare">📤 Share split</button>';
- var b=$("cbSplitShare");if(b)b.onclick=function(){tcsShare("Split expense",note+": total "+inr(amt)+", "+eachTxt+" ("+n+" people) — CashBook")};
+ var b=$("cbSplitShare");if(b)b.onclick=function(){tcsShare("Split expense",note+": total "+inr(amt)+", "+eachTxt+" ("+n+" people) — CashBook Sound Box")};
 };
 window.cbNetWorth=function(){
  var assets=$("cbAssets").value===""?0:+$("cbAssets").value,debts=$("cbDebts").value===""?0:+$("cbDebts").value;
@@ -535,7 +535,7 @@ window.cbNetWorth=function(){
 <div id="tcs-toast" role="status"><span id="tcs-toast-msg"></span><button type="button" id="tcs-toast-undo">Undo</button></div>
 <script id="tcs-wave2-js">
 (function(){
-var SLUG="cashbook",NAME="CashBook",ALLOW=["mm_tx","mm_goals","mm_lending","mm_budgets","mm_bills"];
+var SLUG="cashbook",NAME="CashBook Sound Box",ALLOW=["mm_tx","mm_goals","mm_lending","mm_budgets","mm_bills"];
 function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!==null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
 function download(blob,fn){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
@@ -590,8 +590,8 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
-<b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix8<br>
+<b style="color:var(--txt)">CashBook Sound Box</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix9<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -702,7 +702,7 @@ $("goalForm").addEventListener("submit",e=>{e.preventDefault();const name=$("goa
 function addGoal(i){if(!goals[i])return;const v=+$("ga"+i).value;if(!validAmt(v))return toast("Enter an amount above ₹0");goals[i].saved=round2(Math.min(MAXAMT,goals[i].saved+v));store.set("mm_goals",goals);render();toast("Added to your goal 💚")}
 function delGoal(i){const gone=goals[i];if(!gone)return;tcsConfirmDelete("goal \u201c"+gone.name+"\u201d",()=>{goals.splice(i,1);store.set("mm_goals",goals);render();tcsUndo("Goal deleted",()=>{goals.splice(Math.min(i,goals.length),0,gone);store.set("mm_goals",goals);render()})})}
 function delUd(i){const gone=lending[i];if(!gone)return;tcsConfirmDelete("lending record for "+gone.name,()=>{lending.splice(i,1);store.set("mm_lending",lending);render();tcsUndo("Lending record deleted",()=>{lending.splice(Math.min(i,lending.length),0,gone);store.set("mm_lending",lending);render()})})}
-function shareReport(){const mk=istMonthKey();let inc=0,exp=0;const byCat={};tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else{exp+=t.amt;byCat[t.cat]=(byCat[t.cat]||0)+t.amt}}});if(!tx.length){toast("No entries yet — add one first, then share");return}const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(c=>c[0]+": "+inr(round2(c[1]))).join("\n");const label=new Date(Date.UTC(istParts().y,istParts().m-1,1)).toLocaleString("en-IN",{month:"long",year:"numeric",timeZone:"UTC"});tcsShare("CashBook monthly report","CashBook report — "+label+"\nIncome: "+inr(inc)+"\nExpenses: "+inr(exp)+"\nBalance: "+inr(inc-exp)+(cats?"\n\nTop expenses:\n"+cats:"\n\nNo expenses this month."))}
+function shareReport(){const mk=istMonthKey();let inc=0,exp=0;const byCat={};tx.forEach(t=>{if(t.date.startsWith(mk)){if(t.type==="income")inc+=t.amt;else{exp+=t.amt;byCat[t.cat]=(byCat[t.cat]||0)+t.amt}}});if(!tx.length){toast("No entries yet — add one first, then share");return}const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(c=>c[0]+": "+inr(round2(c[1]))).join("\n");const label=new Date(Date.UTC(istParts().y,istParts().m-1,1)).toLocaleString("en-IN",{month:"long",year:"numeric",timeZone:"UTC"});tcsShare("CashBook Sound Box monthly report","CashBook Sound Box report — "+label+"\nIncome: "+inr(inc)+"\nExpenses: "+inr(exp)+"\nBalance: "+inr(inc-exp)+(cats?"\n\nTop expenses:\n"+cats:"\n\nNo expenses this month."))}
 $("udForm").addEventListener("submit",e=>{e.preventDefault();const name=$("udName").value.trim().slice(0,60),amt=+$("udAmt").value;if(!name)return toast("Enter the person name");if(!validAmt(amt))return toast("Enter an amount above ₹0");lending.unshift({name,amt:round2(amt),dir:$("udDir").value==="borrowed"?"borrowed":"lent",date:istToday(),done:false});store.set("mm_lending",lending);e.target.reset();render();toast("Lending noted 🤝")});
 function toggleUd(i){if(!lending[i])return;lending[i].done=!lending[i].done;store.set("mm_lending",lending);render();toast(lending[i].done?"Marked settled ✓":"Marked pending again")}
 $("emiForm").addEventListener("submit",e=>{e.preventDefault();const P=+$("emiP").value,rate=+$("emiR").value,n=+$("emiN").value;if(!validAmt(P)||!Number.isFinite(rate)||rate<0||rate>100||!Number.isInteger(n)||n<1||n>360){$("emiOut").innerHTML='<span class="err">Enter loan amount above ₹0, rate 0–100% and tenure 1–360 whole months.</span>';return}const r=rate/1200;
@@ -732,7 +732,7 @@ if(users[email])return (($("authErr")||document.createElement("div"))||document.
 users[email]={name,phone,pass:hash(pass)};store.set("mm_users",users);store.set("mm_session",{name,email});}
 else{const u=users[email];if(!u||u.pass!==hash(pass))return (($("authErr")||document.createElement("div"))||document.createElement("div")).textContent="Email/password do not match. Have you signed up yet?";
 store.set("mm_session",{name:u.name,email});}
-closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook ready!")});
+closeModal("authModal");setAuthBtn();toast("Welcome 👋 CashBook Sound Box ready!")});
 /* checkout */
 let order=null;
 function openCheckout(item,base){const paise=base*100+Math.floor(Math.random()*90)+10;const amt=(paise/100).toFixed(2);
@@ -858,7 +858,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 </style>
 <div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
  <div class="tcs-auth-card"><div style="text-align:center;margin-bottom:10px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px"><div style="font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#6b7280;margin-top:6px">PRODUCT OF VIRELION TECHNOLOGIES</div></div>
-  <h1>CashBook</h1>
+  <h1>CashBook Sound Box</h1>
   <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
   <div id="tcs-auth-login">
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
@@ -899,7 +899,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 <button type="button" id="tcs-quick-add" hidden>＋ Add entry</button>
 <script id="tcs-auth-js">
 (function(){
-var SLUG="cashbook",NAME="CashBook",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone number", "tel", 0], ["business", "Business name (if any)", "text", 0]],ADDPAT=["add"];
+var SLUG="cashbook",NAME="CashBook Sound Box",FIELDS=[["name", "Your name", "text", 1], ["phone", "Phone number", "tel", 0], ["business", "Business name (if any)", "text", 0]],ADDPAT=["add"];
 var gate=document.getElementById("tcs-auth-gate"),msg=document.getElementById("tcs-auth-msg");
 var sb=null,user=null,syncTimer=null,lastHash="";
 function say(t,ok){msg.textContent=t||"";msg.className=ok?"ok":"";}
@@ -1300,17 +1300,17 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 </style>
 <button id="tcsChatFab" aria-label="Open AI chatbot">🤖 AI Chat</button>
 <div id="tcsChatPanel" role="dialog" aria-label="AI chatbot">
-<div class="tc-head"><div>🤖</div><div><b>CashBook AI</b><small>Money tracker, EMI & goals · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
+<div class="tc-head"><div>🤖</div><div><b>CashBook Sound Box AI</b><small>Money tracker, EMI & goals · Ask me anything</small></div><button id="tcsChatClose" aria-label="Close chat">✕</button></div>
 <div id="tcsChatBody"></div>
 <div id="tcsChatChips"></div>
 <div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "cashbook", "name": "CashBook", "tag": "Money tracker, EMI & goals", "topics": [["add expense", "Tap + Add, choose expense, enter amount and category — your balance updates instantly."], ["emi", "EMI calculator shows monthly payment and total interest before you borrow."], ["goal", "Goals tab tracks savings targets with progress."], ["lending", "Lending section records who owes you and who you owe, with reminders."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "cashbook", "name": "CashBook Sound Box", "tag": "Money tracker, EMI & goals", "topics": [["add expense", "Tap + Add, choose expense, enter amount and category — your balance updates instantly."], ["emi", "EMI calculator shows monthly payment and total interest before you borrow."], ["goal", "Goals tab tracks savings targets with progress."], ["lending", "Lending section records who owes you and who you owe, with reminders."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. CashBook Trial is ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month and Pro ₹199/month. Checkout exact amount is the plan price + unique paise (for example ₹10.68 for the ₹10 Trial), shown before you pay.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. CashBook Sound Box Trial is ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month and Pro ₹199/month. Checkout exact amount is the plan price + unique paise (for example ₹10.68 for the ₹10 Trial), shown before you pay.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks after the exact amount + UTR match is verified. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. An email code option is also shown on the login screen. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1334,10 +1334,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 </script>
 <!-- /tcs-chatbot-ai -->
 <!--tcs-login-visible-->
-<!-- azfix8: login-visible re-login overlay removed; mandatory auth gate remains -->
+<!-- azfix9: login-visible re-login overlay removed; mandatory auth gate remains -->
 
 <!--/tcs-login-visible-->
-<style id="cashbook-azfix8-css">
+<style id="cashbook-azfix9-css">
 .tx,.ud,.goal-head{flex-wrap:wrap}.tx>div{min-width:0;flex:1}.tx b,.tx small,.ud b,.goal-head b{overflow-wrap:anywhere}
 .wallet .bal,.wmini b{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}
 #tcsChatFab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
@@ -1347,8 +1347,8 @@ body{background:#fff!important;color:#111!important;padding:0}.card,.wallet{back
 .sec-p,.hint,.card .hint,footer{color:#333!important}}
 </style>
 
-<!--cashbook-azfix8-->
-<style id="cashbook-azfix8-css">
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
 /* toasts: top, never covering buttons/content for long; no empty pill */
 .toast{bottom:auto!important;top:calc(76px + env(safe-area-inset-top,0px))!important;z-index:2147481600!important;opacity:0;visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -1372,7 +1372,7 @@ header{padding-left:64px!important;padding-right:64px!important}
 #tcs-profile-form{padding-bottom:12px}
 #tcs-profile-form .tcs-auth-alt{min-height:48px;margin-bottom:8px}
 </style>
-<script id="cashbook-azfix8-js">
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* samplePurge budget: purge marker key from budgets (was rendering as a budget) */
@@ -1433,7 +1433,7 @@ function moneyAnswer(q){
  if(!/balance|income|expenses?|spent|spending|how much.*(have|left|money|saved|earned)|total money|money left|current amount|cash in hand|wallet/.test(q))return null;
  var bal=$("wBal"),inc=$("wInc"),exp=$("wExp");
  if(!bal)return null;
- return "This month in CashBook: balance "+bal.textContent+", income "+(inc?inc.textContent:"₹0")+", expenses "+(exp?exp.textContent:"₹0")+". Add entries in the Tracker and this updates live.";}
+ return "This month in CashBook Sound Box: balance "+bal.textContent+", income "+(inc?inc.textContent:"₹0")+", expenses "+(exp?exp.textContent:"₹0")+". Add entries in the Tracker and this updates live.";}
 function cbStore(key){try{var v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
 function cbInr(n){try{return inr(n)}catch(e){return "₹"+Math.round(n)}}
 function partAnswers(q){
@@ -1457,7 +1457,7 @@ function partAnswers(q){
  add(/price|plan|cost|charge|subscription|rate/,function(){return "Price: Trial ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month, Pro ₹199/month. Checkout exact amount is plan price + unique paise, shown before you pay."});
  add(/pay|upi|fampay|utr|access code|unlock|verify/,function(){return "Payment: pay the exact amount shown to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks only after exact amount + UTR match."});
  add(/login|sign|google|otp|password|account/,function(){return "Login: Continue with Google is the main way in. Your entries sync to your account."});
- add(/budget/,function(){var b=$("cbBudgets"),t=b?b.textContent.replace(/\s+/g," ").trim():"";return "Budgets: "+(t&&!/No budgets/.test(t)?t:"set a monthly limit per category in Category budgets and CashBook warns before you cross it.")});
+ add(/budget/,function(){var b=$("cbBudgets"),t=b?b.textContent.replace(/\s+/g," ").trim():"";return "Budgets: "+(t&&!/No budgets/.test(t)?t:"set a monthly limit per category in Category budgets and CashBook Sound Box warns before you cross it.")});
  add(/\bbills?\b|due date|bill reminder/,function(){var b=$("cbBills"),t=b?b.textContent.replace(/\s+/g," ").trim():"";return "Bills: "+(t&&!/No bills/.test(t)?t:"add rent, recharge or EMI in Bills & subscriptions with the due day.")});
  add(/split|share.*(expense|bill)|per person/,function(){return "Split: enter total and number of people in Split expense — it shows each share and a share-ready text."});
  add(/quick add|add (an? )?(expense|income|entry)|voice/,function(){return "Quick add: type or speak like \u201c500 food hotel lunch\u201d — amount and category are detected and the remaining words are saved as the note."});
@@ -1491,8 +1491,8 @@ document.addEventListener("keydown",function(e){
 if(window.cbReload)try{cbReload();}catch(e){}
 })();
 </script>
-<!--cashbook-azfix8-->
-<style id="cashbook-azfix8-css">
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
 header{padding-left:66px!important;padding-right:58px!important}
 header .nav{gap:10px;min-height:58px}
 section[id],main[id]{scroll-margin-top:104px!important}
@@ -1518,7 +1518,7 @@ body.cb-fab-hide #tcsChatFab,body.cb-fab-hide #tcs-pay-redeem,body.cb-fab-hide #
 @media(max-width:640px){header{padding-left:62px!important;padding-right:54px!important}.nav a{display:none}.logo{font-size:1.05rem}}
 @media print{#tcsChatFab,#tcsChatPanel,#tcs-quick-add,#tcs-pay-redeem{display:none!important}}
 </style>
-<script id="cashbook-azfix8-js">
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 function toastMsg(m){if(window.toast)window.toast(m)}
@@ -1674,8 +1674,8 @@ document.addEventListener("click",function(e){
 decorateGoals();fmtDates();forecastSync();
 })();
 </script>
-<!--cashbook-azfix8-->
-<style id="cashbook-azfix8-css">
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
 /* access/chat FAB: the open panel's own FAB stays visible (azfix3 hid the whole redeem container) */
 body.cb-fab-hide #tcs-pay-redeem.cb-keep,body.cb-fab-hide #tcsChatFab.cb-keep{visibility:visible!important;pointer-events:auto!important}
 #tcsRedeemCard{visibility:visible!important}
@@ -1726,7 +1726,7 @@ header{padding-left:70px!important;padding-right:70px!important}
   </div>
  </div>
 </div>
-<script id="cashbook-azfix8-js">
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 function toastMsg(m){if(window.toast)window.toast(m)}
@@ -1742,7 +1742,7 @@ function copyShare(){
  if(legacyCopy(shareText)){shareStatus("Copied — paste anywhere to share ✅");return Promise.resolve(true)}
  var t2=$("cbShareText");if(t2){t2.focus();t2.select()}shareStatus("Text selected — press Copy to copy it.");return Promise.resolve(false);}
 window.tcsShare=function(title,text){
- shareTitle=title||"CashBook";shareText=String(text||"");
+ shareTitle=title||"CashBook Sound Box";shareText=String(text||"");
  var dlg=$("cbShareDlg");
  if(dlg){
   $("cbShareTitle").textContent=shareTitle;
@@ -1846,11 +1846,11 @@ if(gd){
 }
 })();
 </script>
-<!--cashbook-azfix8-->
-<style id="cashbook-azfix8-css">
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
 #cbNetAutoNote{color:var(--mut);font-size:.85rem;margin-top:8px}
 </style>
-<script id="cashbook-azfix8-js">
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* ---------- net worth: auto-refresh, never stale ---------- */
@@ -1891,8 +1891,8 @@ setInterval(function(){if(!document.hidden)refresh(false)},800);
 window.cbNetWorthAutoRefresh=function(){refresh(true)};
 })();
 </script>
-<!--cashbook-azfix8-->
-<script id="cashbook-azfix8-js">
+<!--cashbook-azfix9-->
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* AI free-text routing for chips / voice / TCSChat.ask:
@@ -1903,7 +1903,7 @@ function cbAiAnswer(q){
  var parts=[];
  if(/balance|income|expenses?|spent|spending|how much.*(have|left|money|saved|earned)|total money|money left|current amount|cash in hand|wallet/.test(q)){
   var bal=$("wBal"),inc=$("wInc"),exp=$("wExp");
-  if(bal)parts.push("This month in CashBook: balance "+bal.textContent+", income "+(inc?inc.textContent:"₹0")+", expenses "+(exp?exp.textContent:"₹0")+". Add entries in the Tracker and this updates live.");
+  if(bal)parts.push("This month in CashBook Sound Box: balance "+bal.textContent+", income "+(inc?inc.textContent:"₹0")+", expenses "+(exp?exp.textContent:"₹0")+". Add entries in the Tracker and this updates live.");
  }
  if(/net ?worth|networth|total worth|my worth|how much am i worth|assets|wealth/.test(q)){
   if(window.cbNetWorthAutoRefresh)try{cbNetWorthAutoRefresh()}catch(e){}
@@ -1946,9 +1946,9 @@ if(mic)mic.onclick=function(){
 };
 })();
 </script>
-<!--cashbook-azfix8-->
-<style id="cashbook-azfix8-css">
-/* azfix8 spacing: readable gaps everywhere, no cramped rows */
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
+/* azfix9 spacing: readable gaps everywhere, no cramped rows */
 .card{padding:22px}
 .grid{gap:18px}
 form .row{gap:12px}
@@ -1974,7 +1974,7 @@ input,select,textarea{min-height:48px;line-height:1.35}
  .wrap{padding:0 14px}
  form .row{gap:10px}
 }
-/* azfix8 drawer clip: left drawer fully inside viewport, close never clipped,
+/* azfix9 drawer clip: left drawer fully inside viewport, close never clipped,
    name/email clear of close, closed drawer leaves no visible sliver */
 #tcs-profile-menu{
  left:0!important;right:auto!important;
@@ -2005,7 +2005,7 @@ input,select,textarea{min-height:48px;line-height:1.35}
 }
 #tcs-pm-dp{max-width:76px}
 </style>
-<script id="cashbook-azfix8-js">
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 function todayIST(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
@@ -2169,8 +2169,8 @@ var backdrop=$("tcs-drawer-backdrop");if(backdrop)backdrop.addEventListener("cli
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer7()});
 })();
 </script>
-<!--cashbook-azfix8-->
-<style id="cashbook-azfix8-css">
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
 /* drawer email: fully visible, never under close button, wraps cleanly */
 #tcs-profile-menu{padding-top:calc(64px + env(safe-area-inset-top,0px))!important;max-height:100dvh!important}
 #tcs-profile-menu .tcs-pm-email{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:break-word;line-height:1.5!important;font-size:.9rem!important;margin:4px 0 16px!important;padding-right:0!important}
@@ -2194,11 +2194,11 @@ body.cb8-hide-fabs #tcsChatFab,body.cb8-hide-fabs #tcsRedeemOpen,body.cb8-hide-f
 /* clear/cancel buttons: clear tap targets, cancel always reachable */
 .cb8-cancel-btn{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:14px;cursor:pointer;font-weight:700}
 </style>
-<script id="cashbook-azfix8-js">
+<script id="cashbook-azfix9-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* AI placeholder exact English */
-var inp=$("tcsChatIn");if(inp){inp.placeholder="Ask in English…";inp.setAttribute("aria-label","Ask CashBook AI in English")}
+var inp=$("tcsChatIn");if(inp){inp.placeholder="Ask in English…";inp.setAttribute("aria-label","Ask CashBook Sound Box AI in English")}
 /* floating overlap: hide FABs while drawer/dialog/chat/access open */
 function fabSync8(){
  var open=false;
@@ -2241,6 +2241,253 @@ document.addEventListener("keydown",function(e){
  var card=$("tcsRedeemCard");if(card)card.hidden=true;
  setTimeout(fabSync8,60);
 });
+})();
+</script>
+<!--cashbook-azfix9-->
+<style id="cashbook-azfix9-css">
+#soundbox .sb-qr{display:block;width:min(320px,86vw);height:auto;margin:16px auto;background:#fff;padding:12px;border-radius:18px;box-sizing:border-box}
+#soundbox .sb-amt{font-size:2rem;font-weight:900;text-align:center}
+#soundbox .sb-status{text-align:center;font-weight:800;min-height:28px;line-height:1.5}
+#cb9UndoBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:none;gap:12px;align-items:center;background:#111827;color:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 16px 40px #0007;max-width:min(94vw,460px);box-sizing:border-box}
+#cb9UndoBar.show{display:flex}
+#cb9UndoBar button{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:#fbbf24;font-weight:900;cursor:pointer}
+#cb9AiClear,#cb9AccessClear{min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:800}
+#cb9AiClear{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.55);margin-left:8px}
+#cb9AccessClear{width:100%;margin-top:8px;background:#eef2f0;border:1px solid #cbd5e1;color:#14201a}
+#cb9EditCancel{display:none;width:100%;min-height:48px;margin-top:10px}
+#cb9EditCancel.show{display:block}
+#cb9ProfileCancel{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:14px;cursor:pointer;font-weight:800}
+body.cb9-drawer-open{overflow:hidden!important}
+#tcs-profile-menu .cb9-nav{display:block;width:100%;min-height:48px;text-align:left}
+</style>
+<script id="cashbook-azfix9-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function toast9(m){try{if(window.tcsToast)tcsToast(m);else if(window.toast)toast(m)}catch(e){}}
+function inr9(n){try{return window.__cbMoney?__cbMoney.inr(n):"₹"+n}catch(e){return "₹"+n}}
+/* ---------- Sound Box: own UPI QR + payment-received voice announce ---------- */
+var sbAmt=0;
+function chime(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=chime._c||(chime._c=new AC());if(ctx.resume)ctx.resume();[880,1174,1568].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.18,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.34);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.36)});}catch(e){}}
+function announce(amt){
+ var words="Payment received. Rupees "+amt+" received successfully.";
+ var st=$("cbSbStatus");if(st)st.textContent="🔊 "+words;
+ chime();
+ try{if("speechSynthesis" in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(words);u.lang="en-IN";u.rate=.95;u.volume=1;var vs=speechSynthesis.getVoices()||[];var v=vs.find(function(x){return /en[-_]IN/i.test(x.lang)})||vs.find(function(x){return /^en/i.test(x.lang)});if(v)u.voice=v;speechSynthesis.speak(u);return true}}catch(e){}
+ if(st)st.textContent="🔔 "+words+" (voice not supported on this device — chime played)";
+ return false;
+}
+window.cbSoundBoxAnnounce=announce;
+function buildSoundBox(){
+ if($("soundbox"))return;
+ var pricing=$("pricing");if(!pricing||!pricing.parentNode)return;
+ var sec=document.createElement("section");sec.id="soundbox";
+ sec.innerHTML='<div class="wrap"><h2>🔊 Sound Box — UPI QR</h2>'
+ +'<p class="sec-p">Show your own UPI QR to customers. When your UPI app or bank confirms the payment, tap <b>Payment received</b> and CashBook Sound Box announces the amount aloud, like a sound box.</p>'
+ +'<div class="card"><h3>Your receiving QR</h3>'
+ +'<label for="cbSbUpi">Your UPI ID</label><input id="cbSbUpi" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter your UPI ID (example: name@bank)">'
+ +'<label for="cbSbName">Your name / shop name</label><input id="cbSbName" autocomplete="off" placeholder="Enter name shown to payer">'
+ +'<div class="row"><div><label for="cbSbAmt">Amount (₹)</label><input id="cbSbAmt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Enter amount"></div>'
+ +'<div><label for="cbSbNote">Note (optional)</label><input id="cbSbNote" autocomplete="off" placeholder="Enter note"></div></div>'
+ +'<button type="button" class="btn btn-gold full mt" id="cbSbShow">Show QR code</button>'
+ +'<div id="cbSbQrWrap" hidden><div class="sb-amt" id="cbSbAmtOut"></div><img class="sb-qr" id="cbSbQr" alt="Your UPI QR code"><p class="hint" style="text-align:center" id="cbSbUpiOut"></p></div>'
+ +'<p class="sb-status" id="cbSbStatus" role="status">Keep this screen open while customers pay.</p>'
+ +'<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="cbSbAdd" style="width:22px;height:22px;min-height:22px"> Add announced payment as income entry</label>'
+ +'<button type="button" class="btn btn-mint full mt" id="cbSbReceived">✅ Payment received — announce</button>'
+ +'<button type="button" class="btn btn-ghost full mt" id="cbSbTest">🔊 Test sound</button>'
+ +'<p class="hint mt">Honest note: a web page cannot hear your bank credit by itself, so the sound plays when you tap Payment received after your UPI app/bank confirms. Never announce from a customer screenshot alone.</p>'
+ +'</div></div>';
+ pricing.parentNode.insertBefore(sec,pricing);
+ var nav=document.querySelector("nav");
+ if(nav&&!nav.querySelector('a[href="#soundbox"]')){var a=document.createElement("a");a.href="#soundbox";a.textContent="Sound Box";nav.insertBefore(a,nav.querySelector('a[href="#pricing"]'))}
+ try{var saved=JSON.parse(localStorage.getItem("cb_soundbox")||"null");if(saved){$("cbSbUpi").value=saved.upi||"";$("cbSbName").value=saved.name||""}}catch(e){}
+ $("cbSbShow").onclick=function(){
+  var upi=$("cbSbUpi").value.trim(),name=$("cbSbName").value.trim()||"CashBook Sound Box",amt=parseFloat($("cbSbAmt").value),note=$("cbSbNote").value.trim();
+  if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}/.test(upi)){$("cbSbStatus").textContent="Enter your correct UPI ID first.";$("cbSbUpi").focus();return}
+  if(!isFinite(amt)||amt<=0){$("cbSbStatus").textContent="Enter an amount above ₹0.";$("cbSbAmt").focus();return}
+  sbAmt=Math.round(amt*100)/100;
+  var link="upi://pay?pa="+upi+"&pn="+encodeURIComponent(name)+"&am="+sbAmt.toFixed(2)+"&cu=INR"+(note?"&tn="+encodeURIComponent(note):"");
+  $("cbSbQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(link);
+  $("cbSbAmtOut").textContent=inr9(sbAmt);
+  $("cbSbUpiOut").textContent=upi+" · "+name;
+  $("cbSbQrWrap").hidden=false;
+  $("cbSbStatus").textContent="QR ready — customer can scan and pay "+inr9(sbAmt)+".";
+  try{localStorage.setItem("cb_soundbox",JSON.stringify({upi:upi,name:name}))}catch(e){}
+ };
+ $("cbSbTest").onclick=function(){var amt=parseFloat($("cbSbAmt").value);announce(isFinite(amt)&&amt>0?Math.round(amt*100)/100:100)};
+ $("cbSbReceived").onclick=function(){
+  var amt=sbAmt||parseFloat($("cbSbAmt").value);
+  if(!isFinite(amt)||amt<=0){$("cbSbStatus").textContent="Show the QR with an amount first, then tap Payment received.";return}
+  amt=Math.round(amt*100)/100;announce(amt);
+  try{var h=JSON.parse(localStorage.getItem("cb_soundbox_history")||"[]");h.unshift({amt:amt,at:new Date().toISOString()});localStorage.setItem("cb_soundbox_history",JSON.stringify(h.slice(0,100)))}catch(e){}
+  if($("cbSbAdd").checked){
+   try{var txs=JSON.parse(localStorage.getItem("mm_tx")||"[]");var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+   txs.unshift({type:"income",cat:"Business",amt:amt,note:"UPI Sound Box payment",date:today});localStorage.setItem("mm_tx",JSON.stringify(txs));
+   $("cbSbStatus").textContent="🔊 Payment received. Rupees "+amt+" received successfully. Saved as income — refreshing…";
+   setTimeout(function(){location.reload()},4200);}catch(e){}
+  }
+ };
+}
+/* ---------- Goal undo: big visible undo bar (delete + add amount) ---------- */
+function undoBar(msg,restore){
+ var bar=$("cb9UndoBar");
+ if(!bar){bar=document.createElement("div");bar.id="cb9UndoBar";bar.setAttribute("role","status");
+  bar.innerHTML='<span id="cb9UndoMsg"></span><button type="button" id="cb9UndoBtn">Undo</button>';
+  document.body.appendChild(bar);}
+ $("cb9UndoMsg").textContent=msg;bar.classList.add("show");
+ clearTimeout(bar._t);bar._t=setTimeout(function(){bar.classList.remove("show")},14000);
+ $("cb9UndoBtn").onclick=function(){bar.classList.remove("show");restore()};
+}
+window.cb9UndoBar=undoBar;
+function wrapGoals(){
+ if(window.delGoal&&!window.delGoal._cb9){
+  var origDel=window.delGoal;
+  window.delGoal=function(i){
+   var before=localStorage.getItem("mm_goals");
+   var name="";try{name=(JSON.parse(before||"[]")[i]||{}).name||""}catch(e){}
+   origDel(i);
+   undoBar("Goal deleted"+(name?" — "+name:""),function(){
+    if(before!==null)localStorage.setItem("mm_goals",before);
+    location.reload();
+   });
+  };window.delGoal._cb9=1;
+ }
+ if(window.addGoal&&!window.addGoal._cb9){
+  var origAdd=window.addGoal;
+  window.addGoal=function(i){
+   var before=localStorage.getItem("mm_goals");
+   var inp=$("ga"+i),v=inp?parseFloat(inp.value):NaN;
+   origAdd(i);
+   if(isFinite(v)&&v>0)undoBar("Added "+inr9(v)+" to goal",function(){
+    if(before!==null)localStorage.setItem("mm_goals",before);
+    location.reload();
+   });
+  };window.addGoal._cb9=1;
+ }
+}
+/* ---------- AI clear: clear chat + history (two-tap confirm) ---------- */
+function aiClear(){
+ var head=document.querySelector("#tcsChatPanel .tc-head");
+ if(!head||$("cb9AiClear"))return;
+ var b=document.createElement("button");b.type="button";b.id="cb9AiClear";b.textContent="Clear";
+ b.setAttribute("aria-label","Clear AI chat");
+ var close=$("tcsChatClose");head.insertBefore(b,close);
+ var armed=0;
+ b.onclick=function(){
+  if(!armed){armed=1;b.textContent="Tap again";setTimeout(function(){armed=0;b.textContent="Clear"},4000);return}
+  armed=0;b.textContent="Clear";
+  try{localStorage.removeItem("tcs-chat-cashbook")}catch(e){}
+  var body=$("tcsChatBody");if(body){body.innerHTML="";
+   var d=document.createElement("div");d.className="tc-msg tc-ai";
+   d.textContent="Hello! 👋 I am CashBook Sound Box AI assistant. Ask me anything about this app.";
+   body.appendChild(d);body.scrollTop=0;}
+  var inp=$("tcsChatIn");if(inp){inp.value="";inp.focus()}
+  toast9("AI chat cleared");
+ };
+}
+/* ---------- Access clear: clear code + message, also on close ---------- */
+function accessClear(){
+ var card=$("tcsRedeemCard");if(!card||$("cb9AccessClear"))return;
+ var b=document.createElement("button");b.type="button";b.id="cb9AccessClear";b.textContent="Clear code";
+ card.appendChild(b);
+ function clearIt(focus){
+  var code=$("tcsRedeemCode");if(code)code.value="";
+  var msg=$("tcsRedeemMsg");if(msg)msg.textContent="";
+  if(focus&&code)code.focus();
+ }
+ b.onclick=function(){clearIt(true);toast9("Access code cleared")};
+ var open=$("tcsRedeemOpen");
+ if(open)open.addEventListener("click",function(){setTimeout(function(){if(card.hidden)clearIt(false)},80)});
+}
+/* ---------- Edit cancel: entry edit + profile edit ---------- */
+var editCancelled=false;
+function editCancel(){
+ var form=$("txForm");
+ if(form&&!$("cb9EditCancel")){
+  var b=document.createElement("button");b.type="button";b.id="cb9EditCancel";
+  b.className="btn btn-ghost";b.textContent="Cancel editing";
+  form.appendChild(b);
+  b.onclick=function(){
+   editCancelled=true;b.classList.remove("show");
+   form.reset();
+   var d=$("txDate");if(d){try{d.value=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}}
+   var submit=form.querySelector('button[type="submit"],.btn-mint');if(submit)submit.textContent="Add ✓";
+   toast9("Editing cancelled — entry unchanged");
+  };
+  /* if user then adds, save as NEW entry (never overwrite the edited one) */
+  document.addEventListener("submit",function(e){
+   if(e.target!==form||!editCancelled)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   editCancelled=false;
+   var amt=parseFloat($("txAmt").value);
+   if(!isFinite(amt)||amt<=0){toast9("Enter an amount above ₹0");return}
+   var seg=document.querySelector("#typeSeg button.on");
+   var rec={type:seg&&seg.dataset.t==="income"?"income":"expense",
+    cat:($("txCat")||{}).value||"Other expense",amt:Math.round(amt*100)/100,
+    note:(($("txNote")||{}).value||"").trim().slice(0,120),
+    date:($("txDate")||{}).value||new Date().toISOString().slice(0,10)};
+   try{var txs=JSON.parse(localStorage.getItem("mm_tx")||"[]");txs.unshift(rec);
+    localStorage.setItem("mm_tx",JSON.stringify(txs));}catch(err){}
+   toast9("Entry saved ✓");setTimeout(function(){location.reload()},500);
+  },true);
+ }
+ if(window.editTx&&!window.editTx._cb9){
+  var origEdit=window.editTx;
+  window.editTx=function(i){editCancelled=false;origEdit(i);
+   var b=$("cb9EditCancel");if(b)b.classList.add("show")};
+  window.editTx._cb9=1;
+ }
+ /* profile edit cancel (only when editing, not first-time setup) */
+ setInterval(function(){
+  var f=$("tcs-profile-form");if(!f||f.hidden)return;
+  var submit=f.querySelector('button[type="submit"]');
+  if(!submit||submit.textContent.indexOf("Save profile")<0)return;
+  if($("cb9ProfileCancel"))return;
+  var b=document.createElement("button");b.type="button";b.id="cb9ProfileCancel";
+  b.className="btn btn-ghost";b.textContent="Cancel";
+  b.onclick=function(){
+   f.hidden=true;
+   var gate=$("tcs-auth-gate");if(gate)gate.hidden=true;
+   var pb=$("tcs-profile-btn");if(pb)pb.hidden=false;
+   toast9("Profile editing cancelled");
+  };
+  f.appendChild(b);
+ },600);
+}
+/* ---------- Drawer: close reliably, Esc/backdrop/nav, scroll lock, menu links ---------- */
+function drawerFix(){
+ var menu=$("tcs-profile-menu"),bd=$("tcs-drawer-backdrop"),btn=$("tcs-profile-btn");
+ if(!menu)return;
+ function close(){
+  menu.classList.remove("open");if(bd)bd.classList.remove("open");
+  document.body.classList.remove("cb9-drawer-open");
+  if(btn)btn.setAttribute("aria-expanded","false");
+ }
+ window.cb9CloseDrawer=close;
+ if(!menu.dataset.cb9){
+  menu.dataset.cb9="1";
+  [["🔊 Sound Box","#soundbox"],["📒 Tracker","#tracker"],["🎯 Goals","#goals"],["💎 Pricing","#pricing"]].forEach(function(x){
+   var b=document.createElement("button");b.type="button";b.className="cb9-nav";b.textContent=x[0];
+   b.setAttribute("role","menuitem");
+   b.onclick=function(){close();var t=document.querySelector(x[1]);if(t)t.scrollIntoView({behavior:"smooth"})};
+   var logout=$("tcs-pm-logout");if(logout)menu.insertBefore(b,logout);else menu.appendChild(b);
+  });
+  var closeBtn=$("tcs-pm-close");if(closeBtn)closeBtn.addEventListener("click",close);
+  if(bd)bd.addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+  menu.addEventListener("click",function(e){
+   if(e.target.closest&&e.target.closest("#tcs-pm-edit"))setTimeout(close,60);
+  });
+ }
+ setInterval(function(){
+  var open=menu.classList.contains("open");
+  document.body.classList.toggle("cb9-drawer-open",open);
+  if(btn)btn.setAttribute("aria-expanded",open?"true":"false");
+  if(!open&&bd)bd.classList.remove("open");
+ },350);
+}
+function init(){buildSoundBox();wrapGoals();aiClear();accessClear();editCancel();drawerFix()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+setTimeout(init,800);
 })();
 </script>
 </body>
