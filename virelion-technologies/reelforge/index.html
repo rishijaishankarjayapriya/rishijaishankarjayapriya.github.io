@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix12"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix13"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix12<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix13<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix12";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix13";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1524,7 +1524,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix12',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix13',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1708,7 +1708,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix12').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix13').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1962,7 +1962,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix12')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix13')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3249,7 +3249,7 @@ window.__rfSanitizeCalHtml=sanitizeCalHtml;
 window.tcsExportBackup=function(){
  /* save current fields first via a synthetic input on a work field */
  var anchor=$('pShop');if(anchor)anchor.dispatchEvent(new Event('input',{bubbles:true}));
- var payload={app:'reelforge',name:'ReelForge',version:'azfix12',
+ var payload={app:'reelforge',name:'ReelForge',version:'azfix13',
   exportedAt:new Date().toISOString(),data:collect11(),profile:safeProfile()};
  download11(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
   'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
@@ -3622,6 +3622,330 @@ function init12(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init12);
 else init12();
+})();
+</script>
+<style id="reelforge-azfix13-css">
+/* azfix13: phone validation is visible, never silent; hash follows scroll */
+.rf-phone-hint{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:#b3261e;font-weight:600}
+.rf-phone-hint[hidden]{display:none}
+input.rf-phone-invalid{border-color:#b3261e!important;box-shadow:0 0 0 2px rgba(179,38,30,.18)!important}
+section[id]:focus{outline:none}
+</style>
+<script id="reelforge-azfix13-js">
+/* azfix13: strict phone validation + one format everywhere (Indian
+   98765 43210, +91/0 accepted, international +country-code grouped),
+   inline hint + aria-invalid instead of silent rejection, letters never
+   smuggled into share text, profile save blocked on a bad number;
+   hash: scrollspy keeps #section matching what is on screen (replaceState,
+   no history spam, ?v= preserved), Back/Forward and deep links land right */
+(function(){
+window.__REELFORGE_VERSION='azfix13';
+var $=function(id){return document.getElementById(id)};
+var SECTIONS=['poster-sec','script-sec','reel-sec','caption-sec','calendar-sec','pricing'];
+
+/* ---------- phone: strict validate / normalize / format ---------- */
+function validatePhone13(raw){
+ var s=String(raw==null?'':raw).trim();
+ if(!s)return{ok:true,empty:true,normalized:'',formatted:'',message:''};
+ if(/[A-Za-z]/.test(s))
+  return{ok:false,empty:false,normalized:'',formatted:s,
+   message:'Phone number can have only digits, spaces and + at the start.'};
+ if(!/^\+?[\d\s()\-]+$/.test(s)||(s.indexOf('+')>0))
+  return{ok:false,empty:false,normalized:'',formatted:s,
+   message:'Enter a valid phone number — digits only, + only at the start.'};
+ var plus=s.charAt(0)==='+',d=s.replace(/\D/g,'');
+ var indian='';
+ if(d.length===10&&/^[6-9]/.test(d)&&!plus)indian=d;
+ else if(d.length===11&&d.charAt(0)==='0'&&/^[6-9]/.test(d.slice(1))&&!plus)indian=d.slice(1);
+ else if(d.length===12&&d.indexOf('91')===0&&/^[6-9]/.test(d.slice(2)))indian=d.slice(2);
+ if(indian)
+  return{ok:true,empty:false,normalized:indian,
+   formatted:indian.slice(0,5)+' '+indian.slice(5),message:''};
+ if(plus){
+  if(d.indexOf('91')===0)
+   return{ok:false,empty:false,normalized:'',formatted:s,
+    message:'Indian numbers need 10 digits after +91, starting 6-9.'};
+  if(d.length>=7&&d.length<=15&&d.charAt(0)!=='0')
+   return{ok:true,empty:false,normalized:'+'+d,
+    formatted:'+'+d.replace(/(\d{3})(?=\d)/g,'$1 '),message:''};
+  return{ok:false,empty:false,normalized:'',formatted:s,
+   message:'International numbers need +country code and 7-15 digits.'};
+ }
+ return{ok:false,empty:false,normalized:'',formatted:s,
+  message:'Enter a 10-digit WhatsApp number (starting 6-9), or +country code for other countries.'};
+}
+window.__rfValidatePhone=validatePhone13;
+function normalize13(raw){var v=validatePhone13(raw);return v.ok?v.normalized:''}
+function format13(raw){var v=validatePhone13(raw);return v.ok?v.formatted:String(raw||'').trim()}
+window.__rfNormalizePhone=normalize13;
+window.__rfFormatPhone=format13;
+function profile13(){
+ try{return JSON.parse(localStorage.getItem('tcs_profile_reelforge')||'null')||{}}
+ catch(e){return{}}
+}
+function whatsappNumber13(){
+ var cands=[];
+ if($('pPhone'))cands.push($('pPhone').value);
+ if($('rPhone'))cands.push($('rPhone').value.split('•')[0]);
+ cands.push(profile13().phone||'');
+ for(var i=0;i<cands.length;i++){
+  var n=normalize13(cands[i]);if(n)return n;
+ }
+ return '';
+}
+window.__rfWhatsAppNumber=whatsappNumber13;
+window.__rfWhatsAppLine=function(){
+ var n=whatsappNumber13();return n?('📞 WhatsApp: '+format13(n)):'';
+};
+
+/* inline hint + aria state under a phone input */
+function hintFor(input){
+ if(!input)return null;
+ var id=input.id+'-rf-hint',h=$(id);
+ if(!h){
+  h=document.createElement('small');
+  h.id=id;h.className='rf-phone-hint';h.hidden=true;
+  h.setAttribute('role','status');
+  if(input.parentNode)input.parentNode.insertBefore(h,input.nextSibling);
+ }
+ var desc=(input.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+ if(desc.indexOf(id)===-1){desc.push(id);input.setAttribute('aria-describedby',desc.join(' '))}
+ return h;
+}
+function showPhoneState(input,raw,announce){
+ if(!input)return validatePhone13(raw);
+ var v=validatePhone13(raw),h=hintFor(input);
+ input.classList.toggle('rf-phone-invalid',!v.ok);
+ input.setAttribute('aria-invalid',v.ok?'false':'true');
+ if(h){
+  if(v.ok){h.hidden=true;h.textContent=''}
+  else{h.hidden=false;h.textContent='⚠️ '+v.message}
+ }
+ if(!v.ok&&announce&&window.toast&&input.dataset.rfWarned!==raw){
+  input.dataset.rfWarned=raw;
+  toast('⚠️ '+v.message+' It will not be added to your poster/share until fixed.');
+ }
+ if(v.ok)delete input.dataset.rfWarned;
+ return v;
+}
+window.__rfShowPhoneState=showPhoneState;
+
+/* reel field: "number • place" (also accept "number, place" / trailing place) */
+function parseReelPhone(){
+ var rp=$('rPhone');if(!rp)return{num:'',place:''};
+ var v=rp.value,parts=v.split('•');
+ if(parts.length>1)
+  return{num:parts[0].trim(),place:parts.slice(1).join('•').trim()};
+ var m=v.match(/^(\+?[\d\s()\-]+?)(?:,|\s+-\s+|\s+)([A-Za-z][A-Za-z .'-]*)$/);
+ if(m&&/\d/.test(m[1]))return{num:m[1].trim(),place:m[2].trim()};
+ return{num:v.trim(),place:($('pPlace')?$('pPlace').value.trim():'')};
+}
+function applyFormatted13(source,announce){
+ var pp=$('pPhone'),rp=$('rPhone'),parsed=parseReelPhone();
+ var raw=source==='rPhone'?parsed.num:(pp&&pp.value.trim()?pp.value:parsed.num);
+ var v=validatePhone13(raw);
+ var place=parsed.place||($('pPlace')?$('pPlace').value.trim():'');
+ if(v.ok&&!v.empty){
+  if(pp)pp.value=v.formatted;
+  if(rp)rp.value=[v.formatted,place].filter(Boolean).join(' • ');
+  var pd=$('tcs-pm-phone');if(pd)pd.textContent='📞 '+v.formatted;
+  var f=$('tcs-profile-form');
+  if(f&&f.elements&&f.elements.phone&&normalize13(f.elements.phone.value)===v.normalized)
+   f.elements.phone.value=v.formatted;
+  if(window.drawPoster)drawPoster();
+  if(window.rfDraw)rfDraw(0);
+ }
+ showPhoneState(pp,pp?pp.value:'',announce&&source!=='rPhone');
+ showPhoneState(rp,parseReelPhone().num,announce&&source==='rPhone');
+ return v;
+}
+window.__rfFormatPhoneFields13=applyFormatted13;
+window.__rfFormatPhoneFields=function(source){return applyFormatted13(source,false).formatted};
+
+['pPhone','rPhone'].forEach(function(id){
+ var e=$(id);if(!e)return;
+ e.setAttribute('type','tel');e.setAttribute('inputmode','tel');
+ e.setAttribute('autocomplete','tel');e.setAttribute('maxlength','24');
+ e.setAttribute('placeholder',id==='pPhone'?'98765 43210 or +country code':'98765 43210 • Place');
+ var lab=e.parentNode?e.parentNode.querySelector('label'):null;
+ if(lab&&!lab.getAttribute('for'))lab.setAttribute('for',id);
+ hintFor(e);
+ e.addEventListener('input',function(){
+  if(id==='pPhone'){
+   var clean=e.value.replace(/[^0-9+()\- ]/g,'');
+   if(clean!==e.value)e.value=clean;
+  }else{
+   var p=e.value.split('•');
+   var cleanNum=p[0].replace(/[^0-9+()\- ]/g,'');
+   if(cleanNum!==p[0]){p[0]=cleanNum;e.value=p.join('•')}
+  }
+  var raw=id==='rPhone'?parseReelPhone().num:e.value;
+  var v=validatePhone13(raw);
+  if(v.ok&&!v.empty)applyFormatted13(id,false);
+  else showPhoneState(e,raw,false);
+ });
+ e.addEventListener('blur',function(){applyFormatted13(id,true)});
+ e.addEventListener('change',function(){applyFormatted13(id,true)});
+});
+
+/* profile form: validate before the original save handler runs */
+function wireProfilePhone13(){
+ var f=$('tcs-profile-form');
+ if(!f||!f.elements||!f.elements.phone)return;
+ var inp=f.elements.phone;
+ if(!inp.id)inp.id='tcs-profile-phone';
+ inp.setAttribute('type','tel');inp.setAttribute('inputmode','tel');
+ inp.setAttribute('autocomplete','tel');inp.setAttribute('maxlength','24');
+ inp.setAttribute('placeholder','98765 43210 or +country code');
+ hintFor(inp);
+ if(!inp.dataset.rf13){
+  inp.dataset.rf13='1';
+  inp.addEventListener('input',function(){
+   var clean=inp.value.replace(/[^0-9+()\- ]/g,'');
+   if(clean!==inp.value)inp.value=clean;
+   showPhoneState(inp,inp.value,false);
+  });
+  inp.addEventListener('blur',function(){
+   var v=showPhoneState(inp,inp.value,true);
+   if(v.ok&&!v.empty)inp.value=v.formatted;
+  });
+ }
+ var v=validatePhone13(inp.value);
+ if(v.ok&&!v.empty)inp.value=v.formatted;
+ showPhoneState(inp,inp.value,false);
+}
+window.__rfWireProfilePhone=wireProfilePhone13;
+document.addEventListener('click',function(e){
+ if(e.target&&['tcs-pm-edit','tcs-profile-btn','tcs-hamburger'].indexOf(e.target.id)>-1)
+  [80,300,700].forEach(function(ms){setTimeout(wireProfilePhone13,ms)});
+},true);
+document.addEventListener('submit',function(e){
+ if(!e.target||e.target.id!=='tcs-profile-form')return;
+ var inp=e.target.elements&&e.target.elements.phone;
+ if(!inp)return;
+ var v=validatePhone13(inp.value);
+ if(!v.ok){
+  e.preventDefault();e.stopImmediatePropagation();
+  showPhoneState(inp,inp.value,true);
+  if(window.toast)toast('⚠️ '+v.message);
+  inp.focus();
+  return;
+ }
+ if(!v.empty)inp.value=v.normalized;
+},true);
+
+/* apply/import wrappers land formatted + validated, never raw junk */
+['__rfApplyProfileToFields','__rfApplyProfileBusiness','tcsImportBackup'].forEach(function(name){
+ var orig=window[name];
+ if(orig&&!orig.__rf13){
+  var wrapped=function(){
+   var r=orig.apply(this,arguments);
+   applyFormatted13('pPhone',false);
+   return r;
+  };
+  wrapped.__rf13=true;window[name]=wrapped;
+ }
+});
+
+/* ---------- hash: scrollspy + Back/Forward + deep link ---------- */
+var suppressSpyUntil=0,currentSection='';
+function setAriaCurrent13(id){
+ SECTIONS.forEach(function(s){
+  document.querySelectorAll('a[href="#'+s+'"]').forEach(function(a){
+   if(s===id)a.setAttribute('aria-current','true');
+   else a.removeAttribute('aria-current');
+  });
+ });
+}
+function replaceHash13(id){
+ var url=location.pathname+location.search+(id?'#'+id:'');
+ try{history.replaceState(null,'',url)}catch(e){}
+}
+function markSection13(id,replace){
+ if(SECTIONS.indexOf(id)===-1)return false;
+ currentSection=id;setAriaCurrent13(id);
+ if(replace&&(location.hash||'').slice(1)!==id)replaceHash13(id);
+ return true;
+}
+window.__rfMarkSection=markSection13;
+window.__rfCurrentSection=function(){return currentSection};
+
+var origGo=window.__rfGoSection;
+function goSection13(id,push){
+ var el=$(id);
+ if(SECTIONS.indexOf(id)===-1||!el)return false;
+ suppressSpyUntil=Date.now()+1200;
+ var reduced=window.matchMedia&&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(origGo&&!reduced){
+  var r=origGo(id,push);
+  markSection13(id,false);
+  return r;
+ }
+ if(window.__rfCloseDrawer)window.__rfCloseDrawer();
+ try{el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
+ catch(e){el.scrollIntoView()}
+ if(push!==false){
+  try{history.pushState(null,'','#'+id)}catch(e){location.hash=id}
+ }
+ markSection13(id,false);
+ return true;
+}
+window.__rfGoSection=goSection13;
+
+function spy13(){
+ if(Date.now()<suppressSpyUntil)return;
+ var gate=$('tcs-auth-gate');
+ if(gate&&!gate.hidden)return;
+ var y=(window.scrollY||0)+150,best='',bestTop=-Infinity;
+ SECTIONS.forEach(function(id){
+  var el=$(id);if(!el)return;
+  var top=el.getBoundingClientRect().top+(window.scrollY||0);
+  if(top<=y&&top>bestTop){bestTop=top;best=id}
+ });
+ if(best&&best!==currentSection)markSection13(best,true);
+ else if(!best&&currentSection){currentSection='';setAriaCurrent13('')}
+}
+window.__rfHashSpy=spy13;
+var spyTick=false;
+window.addEventListener('scroll',function(){
+ if(spyTick)return;spyTick=true;
+ requestAnimationFrame(function(){spyTick=false;spy13()});
+},{passive:true});
+if(window.IntersectionObserver){
+ var io=new IntersectionObserver(function(entries){
+  if(Date.now()<suppressSpyUntil)return;
+  entries.forEach(function(en){
+   if(en.isIntersecting)markSection13(en.target.id,true);
+  });
+ },{rootMargin:'-35% 0px -55% 0px'});
+ SECTIONS.forEach(function(id){var el=$(id);if(el)io.observe(el)});
+}
+function hashNav13(){
+ var h=(location.hash||'').slice(1);
+ try{h=decodeURIComponent(h)}catch(e){}
+ if(SECTIONS.indexOf(h)>-1){goSection13(h,false);return true}
+ if(h==='access'||h==='access-code')return false;
+ if(!h){currentSection='';setAriaCurrent13('');return false}
+ if(!/access_token|refresh_token|error/.test(h)&&!$(h))replaceHash13('');
+ return false;
+}
+window.__rfHashNav=hashNav13;
+window.addEventListener('popstate',hashNav13);
+window.addEventListener('hashchange',hashNav13);
+
+function init13(){
+ applyFormatted13('pPhone',false);
+ wireProfilePhone13();
+ var h=(location.hash||'').slice(1);
+ if(SECTIONS.indexOf(h)>-1)
+  [400,1000].forEach(function(ms){setTimeout(function(){goSection13(h,false)},ms)});
+ else hashNav13();
+ [600,1800].forEach(function(ms){setTimeout(function(){
+  applyFormatted13('pPhone',false);spy13()},ms)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init13);
+else init13();
 })();
 </script>
 </body>
