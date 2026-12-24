@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix4"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix4<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix5<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1500,7 +1500,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix4',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix5',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1682,7 +1682,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix4').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix5').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1936,11 +1936,146 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix4')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix5')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 <!-- /reelforge-azfix4 -->
+<style id="reelforge-azfix5-css">
+/* azfix5: nothing from the signed-in app shows over/behind the login gate */
+body.rf-gate-open #tcs-profile-btn,body.rf-gate-open #tcs-profile-menu,
+body.rf-gate-open #tcs-drawer-backdrop,body.rf-gate-open #tcs-quick-add,
+body.rf-gate-open #tcsChatFab,body.rf-gate-open .tcs-fab{display:none!important}
+#toast{z-index:2147483100;cursor:pointer}
+#tcs-toast{z-index:2147483100;max-width:92vw;flex-wrap:wrap;justify-content:center;text-align:center}
+</style>
+<script id="reelforge-azfix5-js">
+/* azfix5: calendar-search autofill, text-share feedback, logout markup/email, stale toast */
+(function(){
+window.__REELFORGE_VERSION='azfix5';
+var $=function(id){return document.getElementById(id)};
+var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* ---------- stale toast: generation timers, tap dismiss, gate hides ---------- */
+var toastGen=0,toastTimer=null;
+window.toast=function(t){var e=$('toast');if(!e)return;
+ var gen=++toastGen;clearTimeout(toastTimer);
+ e.textContent=t;e.classList.add('show');
+ toastTimer=setTimeout(function(){if(gen===toastGen){e.classList.remove('show');e.textContent=''}},3200)};
+function hideToasts(){toastGen++;clearTimeout(toastTimer);
+ var e=$('toast');if(e){e.classList.remove('show');e.textContent=''}
+ var t=$('tcs-toast');if(t)t.style.display='none';
+ var m=$('tcs-toast-msg');if(m)m.textContent=''}
+window.__rfHideToasts=hideToasts;
+var tcsGen=0,tcsTimer=null,tcsUndoFn=null;
+window.tcsToast=function(msg,restore){var t=$('tcs-toast');if(!t){window.toast(msg);return}
+ var gen=++tcsGen;clearTimeout(tcsTimer);
+ $('tcs-toast-msg').textContent=msg;
+ var ub=$('tcs-toast-undo');if(ub)ub.style.display=restore?'':'none';
+ tcsUndoFn=restore||null;t.style.display='flex';
+ tcsTimer=setTimeout(function(){if(gen===tcsGen){t.style.display='none';
+  $('tcs-toast-msg').textContent='';tcsUndoFn=null}},restore?10000:4000)};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore)};
+document.addEventListener('DOMContentLoaded',function(){
+ var e=$('toast');if(e)e.addEventListener('click',hideToasts);
+ var t=$('tcs-toast');if(t)t.addEventListener('click',function(ev){
+  if(ev.target&&ev.target.id==='tcs-toast-undo')return;hideToasts()});
+ var ub=$('tcs-toast-undo');
+ if(ub)ub.onclick=function(){var fn=tcsUndoFn;tcsUndoFn=null;hideToasts();if(fn)fn()};});
+
+/* ---------- calendar search: browser autofill must not filter the plan ---------- */
+var calUserTyped=false;
+function calGuard(){var inp=$('cal-search');if(!inp)return;
+ inp.setAttribute('name','rf-cal-filter');inp.setAttribute('autocomplete','off');
+ inp.setAttribute('autocapitalize','off');inp.setAttribute('spellcheck','false');
+ inp.setAttribute('data-lpignore','true');inp.setAttribute('data-1p-ignore','true');
+ if(inp.type==='search')inp.type='text';inp.setAttribute('inputmode','search');
+ var v=(inp.value||'').trim();
+ if(v&&!calUserTyped&&(EMAIL_RE.test(v)||v.indexOf('@')>-1)){
+  inp.value='';if(window.__rfCalSearch)window.__rfCalSearch()}}
+/* persisted search is never restored (stale/autofilled value hid all 7 days) */
+try{var _cal=JSON.parse(localStorage.getItem('reelforge_calendar_v1')||'null');
+ if(_cal&&_cal.search){delete _cal.search;
+  localStorage.setItem('reelforge_calendar_v1',JSON.stringify(_cal))}}catch(e){}
+
+/* ---------- text share: immediate + final feedback, copy fallback ---------- */
+function copyFallback(text){function done(){window.toast('Copied — paste anywhere to share ✅')}
+ function fail(){window.toast('Copy failed — please copy the text manually.')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  return navigator.clipboard.writeText(text).then(done).catch(function(){legacy()});
+ legacy();return Promise.resolve();
+ function legacy(){try{var ta=document.createElement('textarea');ta.value=text;
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  ta.select();var ok=document.execCommand&&document.execCommand('copy');ta.remove();
+  if(ok)done();else fail()}catch(e){fail()}}}
+window.tcsShare=function(title,text){
+ if(!text||!String(text).trim()){window.toast('Nothing to share yet — generate it first');return Promise.resolve()}
+ window.toast('Opening share…');
+ if(navigator.share)return navigator.share({title:title,text:text})
+  .then(function(){window.toast('Shared ✅')})
+  .catch(function(e){
+   if(e&&e.name==='AbortError'){window.toast('Share cancelled — your text is still here.');return}
+   return copyFallback(text)});
+ return copyFallback(text)};
+var _shareOut=window.shareOut;
+window.shareOut=function(id,title){var el=$(id);var t=el?el.textContent.trim():'';
+ if(!t||/will appear here/.test(t)){window.toast('Generate it first, then share');return}
+ return window.tcsShare(title,t)};
+window.copyText=function(id){var el=$(id);var t=el?el.textContent.trim():'';
+ if(!t||/will appear here/.test(t)){window.toast('Generate it first, then copy');return}
+ window.toast('Copying…');return copyFallback(t)};
+window.shareCalendar=function(){var out=$('calOut');
+ if(!out||!out.querySelector('.day')){window.toast('Generate your calendar first, then share');return}
+ return window.tcsShare('7-Day Content Calendar',out.innerText.trim())};
+window.copyCalendar=function(){var out=$('calOut');
+ if(!out||!out.querySelector('.day')){window.toast('Generate your calendar first, then copy');return}
+ window.toast('Copying…');return copyFallback(out.innerText.trim())};
+
+/* ---------- logout: no signed-in markup, no wrong email prefill ---------- */
+var emailUserTyped=false;
+function gateSync(){var gate=$('tcs-auth-gate');
+ var open=!!(gate&&!gate.hidden);
+ document.body.classList.toggle('rf-gate-open',open);
+ if(open){hideToasts();
+  var menu=$('tcs-profile-menu');if(menu)menu.classList.remove('open');
+  var bd=$('tcs-drawer-backdrop');if(bd)bd.classList.remove('open');
+  var em=$('tcs-email');
+  if(em){em.setAttribute('name','rf-login-email');em.setAttribute('autocomplete','off');
+   em.setAttribute('autocapitalize','off');em.setAttribute('spellcheck','false');
+   em.setAttribute('data-lpignore','true');em.setAttribute('data-1p-ignore','true');
+   if(!emailUserTyped&&document.activeElement!==em&&em.value)em.value=''}}}
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==='tcs-pm-logout'){
+  /* clear signed-in identity markup before the reload lands on the gate */
+  ['tcs-pm-name','tcs-pm-email','tcs-pm-business'].forEach(function(id){
+   var el=$(id);if(el)el.textContent=''});
+  var btn=$('tcs-profile-btn');if(btn){btn.hidden=true;btn.textContent='?'}
+  var qa=$('tcs-quick-add');if(qa)qa.hidden=true;
+  hideToasts();
+  try{sessionStorage.setItem('rf_just_logged_out','1')}catch(err){}}},true);
+
+function init(){
+ var inp=$('cal-search');
+ if(inp){inp.value='';calUserTyped=false;
+  inp.addEventListener('input',function(){calUserTyped=true});
+  var clr=$('cal-clear-search');
+  if(clr)clr.addEventListener('click',function(){calUserTyped=false})}
+ calGuard();if(window.__rfCalSearch)window.__rfCalSearch();
+ var em=$('tcs-email');
+ if(em)em.addEventListener('input',function(){emailUserTyped=true});
+ gateSync();
+ /* autofill often lands after load: re-check a few times, only pre-typing */
+ [300,900,2000,4000].forEach(function(ms){setTimeout(function(){
+  calGuard();gateSync()},ms)});
+ var gate=$('tcs-auth-gate');
+ if(gate&&window.MutationObserver)
+  new MutationObserver(gateSync).observe(gate,{attributes:true,attributeFilter:['hidden']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+window.__rfGateSync=gateSync;window.__rfCalGuard=calGuard;
+})();
+</script>
 </body>
 </html>
