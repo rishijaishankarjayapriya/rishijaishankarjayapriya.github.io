@@ -28,7 +28,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="glowbook-version" content="azfix1">
+<meta name="glowbook-version" content="azfix2">
 <title>GlowBook — Salon Booking, Billing & Memberships | Virelion Technologies</title>
 <meta name="description" content="GlowBook by Virelion Technologies: appointment slots, services & packages, stylists, customer register, billing, memberships and WhatsApp reminders for salons and spas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,7 +278,7 @@ try{
             <button class="btn ghost sm" onclick="go('billing')">🧾 Billing</button>
             <button class="btn ghost sm" onclick="go('plans')">💎 Membership &amp; Plans</button>
           </div>
-          <div class="note mt">💡 <b>Start:</b> add your services (name, price, photo optional) — ready in under 2 minutes and syncs to your account.</div>
+          <div class="note mt">💡 <b>Start:</b> Add your services (name, price, photo optional) — ready in under 2 minutes and syncs to your account.</div>
         </div>
       </div>
     </section>
@@ -557,7 +557,7 @@ let photoData="";
 function readPhoto(i){photoData="";const f=i.files[0];if(!f)return;if(!/^image\//.test(f.type||"")){toast("Please choose an image file");i.value="";return}if(f.size>600000){toast("Photo is large — service will be added without it");i.value="";return}const r=new FileReader();r.onload=()=>{photoData=/^data:image\//.test(r.result)?r.result:""};r.onerror=()=>toast("Could not read that photo");r.readAsDataURL(f)}
 const SLOTS=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
 const PLANS=[
- {id:"trial",name:"Trial",base:10,per:"1 day",feats:["Try the full app","Bookings + billing","1 stylist"]},
+ {id:"trial",name:"Trial",base:10,per:"/ 1 day",feats:["Try the full app","Bookings + billing","1 stylist"]},
  {id:"pilot",name:"Pilot",base:499,per:"/month",feats:["Unlimited bookings","Customer register","Billing + print","2 stylists"]},
  {id:"popular",name:"Popular",base:999,per:"/month",pop:true,feats:["Everything in Pilot","Memberships + discounts","WhatsApp reminders","5 stylists","Day summary reports"]},
  {id:"pro",name:"Pro",base:1499,per:"/month",feats:["Everything in Popular","Unlimited stylists","Multi-branch ready","Priority support","Custom packages"]}
@@ -780,7 +780,7 @@ function submitPayment(){
   if(!order)return;
   const email=$("coEmail").value.trim().toLowerCase(),utr=$("coUtr").value.replace(/[\s-]/g,"");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast("Enter a correct email");
-  if(!/^\d{12}$/.test(utr))return toast("Enter the 12-digit UTR");
+  if(!/^\d{12}$/.test(utr)||/^(\d)\1{11}$/.test(utr)||utr==="123456789012"||utr==="012345678901")return toast("That UTR looks invalid — enter the real 12-digit UTR from your payment");
   const body=["PAYVERIFY","APP: "+order.app,"ORDER_ID: "+order.id,"ITEM: "+order.item,"AMOUNT_PAISE: "+order.paise,"EMAIL: "+email,"UTR: "+utr].join("\n");
   const st=$("coStatus");st.style.display="block";
   st.innerHTML="⏳ <b>Wait few minutes, we are verifying your payment.</b><br>When the exact amount + exact UTR match, the access code will be emailed to <b>"+esc(email)+"</b>. A screenshot cannot unlock access."
@@ -1368,7 +1368,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'GlowBook plans: Trial ₹10.xx for 1 day, Pilot ₹499/month, Popular ₹999/month, Pro ₹1,499/month. Customer memberships: Silver ₹999, Gold ₹1,999, Platinum ₹3,499 for 6 months. See Plans for features.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'GlowBook plans: Trial ₹10 for 1 day, Pilot ₹499/month, Popular ₹999/month, Pro ₹1,499/month. Customer memberships: Silver ₹999, Gold ₹1,999, Platinum ₹3,499 for 6 months. See Plans for features.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. Your data syncs to your account, and you stay logged in on this device.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1421,7 +1421,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 </style>
 <script id="glowbook-azfix1-js">
 (function(){
-window.__GLOWBOOK_VERSION='azfix1';
+window.__GLOWBOOK_VERSION='azfix2';
 function $(id){return document.getElementById(id)}
 /* splash fallback + guaranteed removal */
 var sp=$('tcsSplash');
@@ -1431,7 +1431,7 @@ if(sp){var img=sp.querySelector('img.lg');
   setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
 /* version badge */
 if(!$('gb-version')){var v=document.createElement('div');v.id='gb-version';
- v.textContent='GlowBook · Version azfix1 · Product of Virelion Technologies';
+ v.textContent='GlowBook · Version azfix2 · Product of Virelion Technologies';
  document.body.appendChild(v);}
 /* ---- backup: allowlist only, never credentials/session/access/profile ---- */
 var ALLOW=['glowbook_services','glowbook_bookings','glowbook_customers',
@@ -1519,8 +1519,88 @@ window.tcsPrintReport=function(title,lines){
  w.document.close();};
 /* ---- service worker (cache-bust for installed app) ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=azfix1').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=azfix2').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
+})();
+</script>
+
+<!--glowbook-azfix2-->
+<style id="glowbook-azfix2-css">
+.toast{bottom:auto!important;top:calc(70px + env(safe-area-inset-top,0px))!important;z-index:2147481600!important}
+#tcs-toast{bottom:auto!important;top:calc(124px + env(safe-area-inset-top,0px))!important}
+#tcsChatFab{left:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;padding:10px 13px!important;font-size:13px!important}
+#tcs-quick-add{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;padding:12px 16px!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+aside,.sidebar{padding-bottom:76px!important}
+.topbar{padding-left:58px!important}
+select{color:var(--char,#211d1e)!important;background:#fff!important}
+@media(max-width:640px){.topbar .logo small{display:none}}
+</style>
+<script id="glowbook-azfix2-js">
+(function(){
+/* Delete/Remove: no confirm() (blocked/no-op in some browsers) — delete + Undo toast */
+window.tcsConfirmDelete=function(label,onDelete){onDelete();return true;};
+/* Edit service: fill the real form (no prompt) */
+var editingService=null,editingCustomer=null;
+window.tcsEditService=function(name){var x=services.find(function(v){return v.name===name});if(!x)return;
+ editingService=name;go('services');
+ $('nsName').value=x.name;$('nsPrice').value=x.price;$('nsDur').value=x.dur;
+ if($('nsCat'))$('nsCat').value=x.cat;
+ var b=document.querySelector('button[onclick="addService()"]');if(b)b.textContent='Update service';
+ toast('Editing '+x.name+' — change details, then tap Update service');
+ $('nsName').focus();};
+var _addService=window.addService;
+window.addService=function(){if(!editingService)return _addService();
+ var x=services.find(function(v){return v.name===editingService});if(!x){editingService=null;return _addService();}
+ var name=$('nsName').value.trim().slice(0,80),price=Math.round(Number($('nsPrice').value)*100)/100,dur=Math.round(Number($('nsDur').value));
+ if(!name)return toast('Enter the service name');
+ if(!(price>0)||price>1000000)return toast('Enter a price between ₹1 and ₹10,00,000');
+ if(!(dur>=5)||dur>720)return toast('Enter a duration between 5 and 720 minutes');
+ if(services.some(function(v){return v!==x&&v.name.toLowerCase()===name.toLowerCase()}))return toast('Another service already has that name');
+ x.name=name;x.price=price;x.dur=dur;if($('nsCat'))x.cat=$('nsCat').value;
+ store.set('services',services);editingService=null;
+ var b=document.querySelector('button[onclick="addService()"]');if(b)b.textContent='Add service';
+ $('nsName').value=$('nsPrice').value=$('nsDur').value='';
+ renderServices();renderSlots();updateBkSummary();toast('Service updated ✓');};
+/* Edit customer: fill the real form */
+window.editCustomer=function(id){var c=customers.find(function(v){return v.id===id});if(!c)return;
+ editingCustomer=id;go('customers');
+ $('cuName').value=c.name;$('cuPhone').value=c.phone;$('cuNote').value=c.note||'';$('cuMember').value=c.member;
+ var b=document.querySelector('button[onclick="addCustomer()"]');if(b)b.textContent='Update customer';
+ toast('Editing '+c.name+' — change details, then tap Update customer');$('cuName').focus();};
+var _addCustomer=window.addCustomer;
+window.addCustomer=function(){if(!editingCustomer)return _addCustomer();
+ var c=customers.find(function(v){return v.id===editingCustomer});if(!c){editingCustomer=null;return _addCustomer();}
+ var name=$('cuName').value.trim().slice(0,80),phone=normPhone($('cuPhone').value);
+ if(!name)return toast('Enter the customer name');
+ if(!/^[6-9]\d{9}$/.test(phone))return toast('Enter a correct 10-digit mobile number');
+ if(customers.some(function(v){return v.id!==c.id&&v.phone===phone}))return toast('This number is already registered to another customer');
+ c.name=name;c.phone=phone;c.note=$('cuNote').value.trim().slice(0,160);c.member=$('cuMember').value;
+ store.set('customers',customers);editingCustomer=null;
+ var b=document.querySelector('button[onclick="addCustomer()"]');if(b)b.textContent='Save customer';
+ $('cuName').value=$('cuPhone').value=$('cuNote').value='';
+ renderCustomers();toast('Customer updated ✓');};
+/* Share bill feedback */
+var _share=window.tcsShareBill;
+window.tcsShareBill=function(i){var b=bills[i];if(!b)return;
+ var txt='GlowBook bill '+b.id+' for '+b.name+': '+b.items.map(function(x){return x.name+' ₹'+x.price}).join(', ')+'. Total ₹'+b.total+' ('+b.pay+', '+b.date+')';
+ if(navigator.share){navigator.share({title:'GlowBook Bill '+b.id,text:txt}).then(function(){toast('Bill shared ✓')}).catch(function(){copyBill(txt)});}
+ else copyBill(txt);
+ function copyBill(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Bill copied — paste to share ✓')}).catch(function(){toast(t)});else toast(t);}};
+/* AI chat: customer/service/booking answers (intercept send) */
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==='tcsChatSend'){var inp=$('tcsChatIn');var q=(inp.value||'').toLowerCase();
+  var ans=null;
+  if(/customer|client/.test(q))ans='To add a customer: open Customers, enter name + 10-digit mobile, choose membership (None/Silver/Gold/Platinum), tap Save customer. Edit/Remove buttons are beside each customer.';
+  else if(/service|price list|menu/.test(q)&&!/plan|subscription/.test(q))ans='To add a service: open Services, enter name, price and duration, tap Add service. Use Edit beside a service to change it, Delete to remove it (Undo appears).';
+  else if(/book|appointment|slot/.test(q))ans='To book: open Book, pick service + stylist, date, a free time slot, enter customer name + mobile, tap Confirm booking. Booked slots block automatically.';
+  else if(/bill|invoice|receipt/.test(q))ans='To bill: open Billing, add services, choose customer/membership discount and payment mode, tap Save bill. Print or Share is beside each saved bill.';
+  if(ans){setTimeout(function(){var body=$('tcsChatBody');if(body){var d=document.createElement('div');d.className='tc-msg tc-ai';d.textContent=ans;body.appendChild(d);body.scrollTop=body.scrollHeight;}},350);}}
+},true);
+/* stale summary/dropdowns: refresh on view + after booking */
+var _go=window.go;window.go=function(v){_go(v);try{renderServices();updateBkSummary();}catch(e){}};
+var _save=window.saveBooking;window.saveBooking=function(){_save();try{updateBkSummary();renderSlots();}catch(e){}};
+try{renderServices();updateBkSummary();}catch(e){}
 })();
 </script>
 </body>
