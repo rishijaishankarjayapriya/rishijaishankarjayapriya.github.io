@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix23"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix24"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix23<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix24<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix23";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix24";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1530,7 +1530,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix23',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix24',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1714,7 +1714,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix23').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix24').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1968,7 +1968,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix23')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix24')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3255,7 +3255,7 @@ window.__rfSanitizeCalHtml=sanitizeCalHtml;
 window.tcsExportBackup=function(){
  /* save current fields first via a synthetic input on a work field */
  var anchor=$('pShop');if(anchor)anchor.dispatchEvent(new Event('input',{bubbles:true}));
- var payload={app:'reelforge',name:'ReelForge',version:'azfix23',
+ var payload={app:'reelforge',name:'ReelForge',version:'azfix24',
   exportedAt:new Date().toISOString(),data:collect11(),profile:safeProfile()};
  download11(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
   'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
@@ -4194,7 +4194,7 @@ function cacheGuard14(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',
+   navigator.serviceWorker.register('sw.js?v=azfix24',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4210,8 +4210,8 @@ function cacheGuard14(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1');
     }catch(e){}
     location.reload();
    });
@@ -4417,7 +4417,7 @@ function cacheGuard15(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',
+   navigator.serviceWorker.register('sw.js?v=azfix24',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4433,8 +4433,8 @@ function cacheGuard15(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1');
     }catch(e){}
     location.reload();
    });
@@ -4808,7 +4808,7 @@ function cacheGuard16(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',
+   navigator.serviceWorker.register('sw.js?v=azfix24',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4824,8 +4824,8 @@ function cacheGuard16(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1');
     }catch(e){}
     location.reload();
    });
@@ -5136,7 +5136,7 @@ function cacheGuard17(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix24',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5149,8 +5149,8 @@ function cacheGuard17(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5450,7 +5450,7 @@ function cacheGuard18(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix24',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5463,8 +5463,8 @@ function cacheGuard18(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5677,7 +5677,7 @@ function cacheGuard19(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix24',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5690,8 +5690,8 @@ function cacheGuard19(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5941,7 +5941,7 @@ function cacheGuard20(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix24',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5954,8 +5954,8 @@ function cacheGuard20(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -6153,7 +6153,7 @@ function cacheGuard21(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix24',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -6166,8 +6166,8 @@ function cacheGuard21(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -6359,9 +6359,9 @@ function cacheGuard22(){
   var pageVer=meta?meta.getAttribute('content'):'';
   var want=new URLSearchParams(location.search).get('v');
   var stale=(want&&pageVer&&want!==pageVer)||
-   (!want&&pageVer&&pageVer!=='azfix23');
+   (!want&&pageVer&&pageVer!=='azfix24');
   if(stale){
-   var target=want||'azfix23';
+   var target=want||'azfix24';
    var key='rf_cache_tries_'+target;
    var tries=parseInt(sessionStorage.getItem(key)||'0',10)||0;
    if(tries<3){
@@ -6372,8 +6372,8 @@ function cacheGuard22(){
     location.replace(u.toString());return true;
    }
   }
-  if(pageVer==='azfix23'){
-   try{sessionStorage.removeItem('rf_cache_tries_azfix23')}catch(e){}
+  if(pageVer==='azfix24'){
+   try{sessionStorage.removeItem('rf_cache_tries_azfix24')}catch(e){}
    if(location.search.indexOf('_rf=')>-1){
     var u2=new URL(location.href);u2.searchParams.delete('_rf');
     history.replaceState(null,'',u2.pathname+u2.search+u2.hash);
@@ -6382,7 +6382,7 @@ function cacheGuard22(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',
+   navigator.serviceWorker.register('sw.js?v=azfix24',
     {updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
@@ -6397,8 +6397,8 @@ function cacheGuard22(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -6614,9 +6614,9 @@ function cacheGuard23(){
   var pageVer=meta?meta.getAttribute('content'):'';
   var want=new URLSearchParams(location.search).get('v');
   var stale=(want&&pageVer&&want!==pageVer)||
-   (!want&&pageVer&&pageVer!=='azfix23');
+   (!want&&pageVer&&pageVer!=='azfix24');
   if(stale){
-   var target=want||'azfix23';
+   var target=want||'azfix24';
    var key='rf_cache_tries_'+target;
    var tries=parseInt(sessionStorage.getItem(key)||'0',10)||0;
    if(tries<3){
@@ -6627,8 +6627,8 @@ function cacheGuard23(){
     location.replace(u.toString());return true;
    }
   }
-  if(pageVer==='azfix23'){
-   try{sessionStorage.removeItem('rf_cache_tries_azfix23')}catch(e){}
+  if(pageVer==='azfix24'){
+   try{sessionStorage.removeItem('rf_cache_tries_azfix24')}catch(e){}
    if(location.search.indexOf('_rf=')>-1){
     var u2=new URL(location.href);u2.searchParams.delete('_rf');
     history.replaceState(null,'',u2.pathname+u2.search+u2.hash);
@@ -6638,12 +6638,12 @@ function cacheGuard23(){
  if(window.caches&&caches.keys){
   caches.keys().then(function(ks){
    ks.forEach(function(k){
-    if(k!=='reelforge-v23-azfix23')caches.delete(k)});
+    if(k!=='reelforge-v24-azfix24')caches.delete(k)});
   }).catch(function(){});
  }
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix23',
+   navigator.serviceWorker.register('sw.js?v=azfix24',
     {updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
@@ -6659,8 +6659,8 @@ function cacheGuard23(){
    navigator.serviceWorker.addEventListener('controllerchange',
     function(){
      if(!hadController)return;
-     try{if(sessionStorage.getItem('rf_sw_reload_azfix23'))return;
-      sessionStorage.setItem('rf_sw_reload_azfix23','1')}catch(e){}
+     try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+      sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
      location.reload();
     });
   }catch(e){}
@@ -6675,6 +6675,274 @@ if(document.readyState==='loading')
  document.addEventListener('DOMContentLoaded',init23);
 else init23();
 window.addEventListener('load',wireLogo23);
+})();
+</script>
+<style id="reelforge-azfix24-css">
+/* azfix24 drawer/header/anchor.
+   Header: fully opaque (no translucent ghosting of page text bleeding
+   through while scrolling), no backdrop blur, own stacking layer.
+   Drawer: above header/FABs, backdrop dims everything incl. the
+   hamburger/profile buttons, body scroll locked while open.
+   Anchor: every section lands below the measured header height. */
+header{background:#fff7f2!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;isolation:isolate;
+ box-shadow:0 1px 0 var(--line),0 6px 18px rgba(42,10,58,.06)}
+header .logo-anchor{cursor:pointer;text-decoration:none;color:inherit;
+ min-height:44px}
+html{scroll-padding-top:calc(var(--rf-head-h,104px) + 14px)}
+section[id],#pricing,.hero[id]{scroll-margin-top:calc(var(--rf-head-h,104px) + 14px)}
+#tcs-drawer-backdrop{z-index:2147482050!important}
+#tcs-profile-menu{z-index:2147482060!important;visibility:hidden;
+ transition:transform .28s ease,visibility 0s linear .28s}
+#tcs-profile-menu.open{visibility:visible;
+ transition:transform .28s ease,visibility 0s}
+body.rf-drawer-open{overflow:hidden!important}
+body.rf-drawer-open #tcs-hamburger,
+body.rf-drawer-open #tcs-profile-btn,
+body.rf-drawer-open #tcs-quick-add,
+body.rf-drawer-open .fab,body.rf-drawer-open #fabChat{
+ opacity:0!important;pointer-events:none!important}
+#tcs-hamburger,#tcs-profile-btn{transition:opacity .2s}
+#tcs-pm-close{width:44px!important;height:44px!important;
+ top:calc(10px + env(safe-area-inset-top,0px))!important;right:12px!important}
+</style>
+<script id="reelforge-azfix24-js">
+/* azfix24: drawer + header + anchor.
+   Drawer nav bug: the original drawer-nav click handler clicked the
+   target link and then window.scrollTo({top:0}) — every drawer item
+   landed back at the top instead of its section. Rewired: close the
+   drawer first, then navigate to the section (hash + scroll below the
+   header), never scroll to top except Home/logo.
+   Drawer state: one authoritative sync — body scroll lock, hamburger/
+   profile/FABs hidden under the backdrop, aria-expanded on both
+   buttons, Esc/backdrop/close all end in the same closed state, focus
+   returns to the button that opened it.
+   Header/logo anchor: the logo linked to ../ and left the app; it now
+   stays in ReelForge and goes to the top. Header is opaque (CSS).
+   Anchor: in-page #section links (header nav, hero, drawer) land
+   below the measured sticky header; deep link on load too.
+   Cache guard retargeted to azfix24. Bridge untouched. */
+(function(){
+window.__REELFORGE_VERSION='azfix24';
+var $=function(id){return document.getElementById(id)};
+var SECTIONS=['poster-sec','script-sec','reel-sec','caption-sec',
+ 'calendar-sec','pricing'];
+var LABEL2SEC={poster:'poster-sec',script:'script-sec',
+ createreel:'reel-sec',reel:'reel-sec',caption:'caption-sec',
+ calendar:'calendar-sec',pricing:'pricing',price:'pricing'};
+function headerH24(){
+ var h=document.querySelector('header');
+ var v=h?Math.ceil(h.getBoundingClientRect().height):0;
+ if(v>40&&v<220)document.documentElement.style.setProperty(
+  '--rf-head-h',v+'px');
+ return v||104;
+}
+window.__rfHeaderH24=headerH24;
+function goSection24(id,push){
+ if(id==='top'||id==='home'||id===''){
+  try{history.pushState(null,'',location.pathname+location.search)}
+  catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+  return true;
+ }
+ var el=$(id);if(!el)return false;
+ headerH24();
+ if(window.__rfGoSection&&SECTIONS.indexOf(id)>-1){
+  try{return window.__rfGoSection(id,push)!==false}catch(e){}
+ }
+ el.scrollIntoView({behavior:'smooth',block:'start'});
+ if(push!==false){
+  try{history.pushState(null,'','#'+id)}catch(e){location.hash=id}
+ }
+ return true;
+}
+window.__rfGoSection24=goSection24;
+/* ---- drawer authoritative state ---- */
+var lastOpener24=null;
+function drawerOpen24(){
+ var m=$('tcs-profile-menu');
+ return !!(m&&m.classList.contains('open'));
+}
+function syncDrawer24(){
+ var open=drawerOpen24();
+ document.body.classList.toggle('rf-drawer-open',open);
+ ['tcs-hamburger','tcs-profile-btn'].forEach(function(id){
+  var b=$(id);if(b)b.setAttribute('aria-expanded',open?'true':'false');
+ });
+ var m=$('tcs-profile-menu');
+ if(m)m.setAttribute('aria-hidden',open?'false':'true');
+ return open;
+}
+window.__rfSyncDrawer24=syncDrawer24;
+function closeDrawer24(refocus){
+ var m=$('tcs-profile-menu'),bd=$('tcs-drawer-backdrop');
+ if(m)m.classList.remove('open');
+ if(bd)bd.classList.remove('open');
+ syncDrawer24();
+ if(refocus&&lastOpener24&&lastOpener24.focus){
+  try{lastOpener24.focus()}catch(e){}
+ }
+ return true;
+}
+window.__rfCloseDrawer24=closeDrawer24;
+function wireDrawer24(){
+ var m=$('tcs-profile-menu');if(!m)return;
+ if(!m.__rf24){
+  m.__rf24=true;
+  new MutationObserver(syncDrawer24).observe(m,
+   {attributes:true,attributeFilter:['class']});
+ }
+ ['tcs-hamburger','tcs-profile-btn'].forEach(function(id){
+  var b=$(id);
+  if(b&&!b.__rf24){
+   b.__rf24=true;
+   b.setAttribute('aria-haspopup','true');
+   b.setAttribute('aria-controls','tcs-profile-menu');
+   b.addEventListener('click',function(){lastOpener24=b;
+    setTimeout(syncDrawer24,0)});
+  }
+ });
+ var bd=$('tcs-drawer-backdrop');
+ if(bd&&!bd.__rf24){bd.__rf24=true;
+  bd.addEventListener('click',function(){closeDrawer24(true)})}
+ var cx=$('tcs-pm-close');
+ if(cx&&!cx.__rf24){cx.__rf24=true;
+  cx.setAttribute('aria-label','Close menu');
+  cx.addEventListener('click',function(){closeDrawer24(true)})}
+ /* drawer nav: navigate to the section, never scroll-to-top */
+ document.querySelectorAll('#tcs-drawer-nav button').forEach(
+  function(b){
+   if(b.__rf24)return;b.__rf24=true;
+   var key=(b.textContent||'').toLowerCase().replace(/[^a-z]/g,'');
+   var sec=LABEL2SEC[key]||null;
+   if(sec)b.setAttribute('data-rf-section',sec);
+   b.onclick=null; /* kill original scroll-to-top handler */
+   b.addEventListener('click',function(ev){
+    ev.preventDefault();ev.stopImmediatePropagation();
+    closeDrawer24(false);
+    if(sec)setTimeout(function(){goSection24(sec,true)},60);
+    else if(/home/.test(key))goSection24('top',true);
+   },true);
+  });
+ syncDrawer24();
+}
+window.__rfWireDrawer24=wireDrawer24;
+document.addEventListener('keydown',function(ev){
+ if(ev.key==='Escape'&&drawerOpen24())closeDrawer24(true);
+});
+/* ---- header logo anchor stays in the app ---- */
+function wireLogoAnchor24(){
+ var a=document.querySelector('header a[href="../"]')||
+  document.querySelector('header .logo-anchor');
+ if(!a)return false;
+ a.classList.add('logo-anchor');
+ a.setAttribute('href','#top');
+ a.setAttribute('aria-label','ReelForge — back to top');
+ if(!a.__rf24){a.__rf24=true;
+  a.addEventListener('click',function(ev){
+   ev.preventDefault();closeDrawer24(false);goSection24('top',true);
+  });
+ }
+ return true;
+}
+window.__rfWireLogoAnchor24=wireLogoAnchor24;
+/* ---- anchor offset: header/hero in-page links ---- */
+function wireAnchors24(){
+ document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  var href=a.getAttribute('href')||'';
+  var id=href.slice(1);
+  if(SECTIONS.indexOf(id)===-1||a.__rf24a)return;
+  if(a.closest&&a.closest('#tcs-profile-menu'))return;
+  a.__rf24a=true;
+  a.addEventListener('click',function(ev){
+   ev.preventDefault();goSection24(id,true);
+  });
+ });
+}
+window.__rfWireAnchors24=wireAnchors24;
+function deepLink24(){
+ var id=(location.hash||'').slice(1);
+ if(SECTIONS.indexOf(id)>-1)
+  setTimeout(function(){goSection24(id,false)},350);
+}
+function cacheGuard24(){
+ try{
+  var meta=document.querySelector('meta[name="reelforge-version"]');
+  var pageVer=meta?meta.getAttribute('content'):'';
+  var want=new URLSearchParams(location.search).get('v');
+  var stale=(want&&pageVer&&want!==pageVer)||
+   (!want&&pageVer&&pageVer!=='azfix24');
+  if(stale){
+   var target=want||'azfix24';
+   var key='rf_cache_tries_'+target;
+   var tries=parseInt(sessionStorage.getItem(key)||'0',10)||0;
+   if(tries<3){
+    sessionStorage.setItem(key,String(tries+1));
+    var u=new URL(location.href);
+    u.searchParams.set('v',target);
+    u.searchParams.set('_rf',String(Date.now()));
+    location.replace(u.toString());return true;
+   }
+  }
+  if(pageVer==='azfix24'){
+   try{sessionStorage.removeItem('rf_cache_tries_azfix24')}catch(e){}
+   if(location.search.indexOf('_rf=')>-1){
+    var u2=new URL(location.href);u2.searchParams.delete('_rf');
+    history.replaceState(null,'',u2.pathname+u2.search+u2.hash);
+   }
+  }
+ }catch(e){}
+ if(window.caches&&caches.keys){
+  caches.keys().then(function(ks){
+   ks.forEach(function(k){
+    if(k!=='reelforge-v24-azfix24')caches.delete(k)});
+  }).catch(function(){});
+ }
+ if('serviceWorker' in navigator){
+  try{
+   navigator.serviceWorker.register('sw.js?v=azfix24',
+    {updateViaCache:'none'}).then(function(reg){
+    if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+    reg.addEventListener('updatefound',function(){
+     var nw=reg.installing;if(!nw)return;
+     nw.addEventListener('statechange',function(){
+      if(nw.state==='installed'&&navigator.serviceWorker.controller)
+       nw.postMessage({type:'SKIP_WAITING'});
+     });
+    });
+    if(reg.update)reg.update().catch(function(){});
+   }).catch(function(){});
+   var hadController=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.addEventListener('controllerchange',
+    function(){
+     if(!hadController)return;
+     try{if(sessionStorage.getItem('rf_sw_reload_azfix24'))return;
+      sessionStorage.setItem('rf_sw_reload_azfix24','1')}catch(e){}
+     location.reload();
+    });
+  }catch(e){}
+ }
+ return false;
+}
+window.__rfCacheGuard24=cacheGuard24;
+window.__rfCacheGuard=cacheGuard24;
+function init24(){
+ headerH24();wireLogoAnchor24();wireAnchors24();wireDrawer24();
+ cacheGuard24();deepLink24();
+ setTimeout(function(){headerH24();wireLogoAnchor24();
+  wireAnchors24();wireDrawer24()},700);
+ setTimeout(function(){wireDrawer24();wireAnchors24()},1800);
+}
+var rzT24=null;
+window.addEventListener('resize',function(){
+ clearTimeout(rzT24);rzT24=setTimeout(headerH24,120)});
+window.addEventListener('orientationchange',function(){
+ setTimeout(headerH24,250)});
+if(document.readyState==='loading')
+ document.addEventListener('DOMContentLoaded',init24);
+else init24();
+window.addEventListener('load',function(){
+ headerH24();wireLogoAnchor24();wireDrawer24()});
 })();
 </script>
 </body>
