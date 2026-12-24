@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix2"><script>window.__CASHBOOK_VERSION='azfix2';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix2').catch(function(){});});}</script>
+<meta name="app-version" content="azfix3"><script>window.__CASHBOOK_VERSION='azfix3';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix3').catch(function(){});});}</script>
 <meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -246,11 +246,11 @@ try{
 <div class="seg" id="typeSeg"><button type="button" data-t="expense" class="on" aria-pressed="true">Expense ↓</button><button type="button" data-t="income" aria-pressed="false">Income ↑</button></div>
 <form id="txForm">
 <div class="row">
-<div><label for="txAmt">Amount (₹)</label><input id="txAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="500"></div>
+<div><label for="txAmt">Amount (₹)</label><input id="txAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter amount"></div>
 <div><label for="txCat">Category</label><select id="txCat"></select></div>
 </div>
 <div class="row">
-<div><label for="txNote">Note</label><input id="txNote" maxlength="120" autocomplete="off" placeholder="Hotel food / Salary"></div>
+<div><label for="txNote">Note</label><input id="txNote" maxlength="120" autocomplete="off" placeholder="Enter note"></div>
 <div><label for="txDate">Date</label><input id="txDate" type="date" required></div>
 </div>
 <button class="btn btn-mint full mt">Add ✓</button>
@@ -279,9 +279,9 @@ try{
 <form id="emiForm">
 <div class="row">
 <div><label for="emiP">Loan amount (₹)</label><input id="emiP" type="number" min="1" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Loan amount" required></div>
-<div><label for="emiR">Interest rate (% / year)</label><input id="emiR" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" placeholder="e.g. 11" required></div>
+<div><label for="emiR">Interest rate (% / year)</label><input id="emiR" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter interest rate" required></div>
 </div>
-<label for="emiN">Tenure (months)</label><input id="emiN" type="number" min="1" max="360" step="1" inputmode="numeric" autocomplete="off" placeholder="e.g. 36" required>
+<label for="emiN">Tenure (months)</label><input id="emiN" type="number" min="1" max="360" step="1" inputmode="numeric" autocomplete="off" placeholder="Enter months" required>
 <button class="btn btn-gold full mt">Calculate EMI</button>
 </form>
 <div class="result" id="emiOut">Enter the details and calculate 👆</div>
@@ -294,9 +294,9 @@ try{
 <div class="grid">
 <div class="card"><h3>New goal</h3>
 <form id="goalForm">
-<label for="goalName">Goal name</label><input id="goalName" required maxlength="60" autocomplete="off" placeholder="New phone">
-<div class="row"><div><label for="goalTarget">Target (₹)</label><input id="goalTarget" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="20000"></div>
-<div><label for="goalSaved">Already saved (₹)</label><input id="goalSaved" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+<label for="goalName">Goal name</label><input id="goalName" required maxlength="60" autocomplete="off" placeholder="Enter goal name">
+<div class="row"><div><label for="goalTarget">Target (₹)</label><input id="goalTarget" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter target amount"></div>
+<div><label for="goalSaved">Already saved (₹)</label><input id="goalSaved" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div></div>
 <button class="btn btn-mint full mt">Create goal</button>
 </form></div>
 <div class="card"><h3>My goals</h3><div id="goalList"></div></div>
@@ -309,8 +309,8 @@ try{
 <div class="grid">
 <div class="card"><h3>Add lending</h3>
 <form id="udForm">
-<label for="udName">Person name</label><input id="udName" required maxlength="60" autocomplete="off" placeholder="Person name">
-<div class="row"><div><label for="udAmt">Amount (₹)</label><input id="udAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="500"></div>
+<label for="udName">Person name</label><input id="udName" required maxlength="60" autocomplete="off" placeholder="Enter person name">
+<div class="row"><div><label for="udAmt">Amount (₹)</label><input id="udAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter amount"></div>
 <div><label for="udDir">Type</label><select id="udDir"><option value="lent">I lent (to receive)</option><option value="borrowed">I borrowed (to repay)</option></select></div></div>
 <button class="btn btn-gold full mt">Save</button>
 </form></div>
@@ -339,28 +339,28 @@ try{
 </div>
 <div class="grid mt">
 <div class="card"><h3>🎯 Category budgets</h3><p class="hint">Set a monthly limit per category. We warn before you cross it.</p>
-<form id="cbBudgetForm"><div class="row"><div><label for="cbBudgetCat">Category</label><select id="cbBudgetCat"></select></div><div><label for="cbBudgetAmt">Monthly limit (₹)</label><input id="cbBudgetAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="5000"></div></div><button class="btn btn-mint full mt">Set budget</button></form>
+<form id="cbBudgetForm"><div class="row"><div><label for="cbBudgetCat">Category</label><select id="cbBudgetCat"></select></div><div><label for="cbBudgetAmt">Monthly limit (₹)</label><input id="cbBudgetAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter monthly limit"></div></div><button class="btn btn-mint full mt">Set budget</button></form>
 <div id="cbBudgets" class="mt"></div></div>
 <div class="card"><h3>🔁 Bills &amp; subscriptions</h3><p class="hint">Rent, recharge, EMI, OTT — never miss a due date.</p>
-<form id="cbBillForm"><label for="cbBillName">Bill name</label><input id="cbBillName" required maxlength="60" autocomplete="off" placeholder="House rent / recharge">
-<div class="row"><div><label for="cbBillAmt">Amount (₹)</label><input id="cbBillAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="500"></div><div><label for="cbBillDay">Due day (1-31)</label><input id="cbBillDay" type="number" min="1" max="31" step="1" inputmode="numeric" autocomplete="off" required placeholder="5"></div></div>
+<form id="cbBillForm"><label for="cbBillName">Bill name</label><input id="cbBillName" required maxlength="60" autocomplete="off" placeholder="Enter bill name">
+<div class="row"><div><label for="cbBillAmt">Amount (₹)</label><input id="cbBillAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter amount"></div><div><label for="cbBillDay">Due day (1-31)</label><input id="cbBillDay" type="number" min="1" max="31" step="1" inputmode="numeric" autocomplete="off" required placeholder="Enter due day (1-31)"></div></div>
 <button class="btn btn-gold full mt">Add bill reminder</button></form>
 <div id="cbBills" class="mt"></div></div>
 </div>
 <div class="grid mt">
 <div class="card"><h3>🎤 Quick add (voice / type)</h3><p class="hint">Say or type: “500 food” · “salary 30000” · “200 petrol travel”.</p>
-<div class="row"><div><label for="cbQuick">Quick entry</label><input id="cbQuick" maxlength="120" autocomplete="off" placeholder="500 food"></div><div><button class="btn btn-mint full" type="button" onclick="cbQuickAdd()">Add ✓</button></div></div>
+<div class="row"><div><label for="cbQuick">Quick entry</label><input id="cbQuick" maxlength="120" autocomplete="off" placeholder="Type amount and category"></div><div><button class="btn btn-mint full" type="button" onclick="cbQuickAdd()">Add ✓</button></div></div>
 <button class="btn btn-ghost full mt" type="button" onclick="cbVoice()">🎤 Speak entry</button><p class="hint" id="cbVoiceMsg"></p></div>
 <div class="card"><h3>👥 Split expense</h3><p class="hint">Hotel / trip bill split equally, with WhatsApp-ready text.</p>
-<div class="row"><div><label for="cbSplitAmt">Total (₹)</label><input id="cbSplitAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="1200"></div><div><label for="cbSplitN">People</label><input id="cbSplitN" type="number" min="2" max="1000" step="1" inputmode="numeric" autocomplete="off" placeholder="4"></div></div>
-<label for="cbSplitNote">For what?</label><input id="cbSplitNote" maxlength="80" autocomplete="off" placeholder="Hotel dinner">
+<div class="row"><div><label for="cbSplitAmt">Total (₹)</label><input id="cbSplitAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter total amount"></div><div><label for="cbSplitN">People</label><input id="cbSplitN" type="number" min="2" max="1000" step="1" inputmode="numeric" autocomplete="off" placeholder="Enter number of people"></div></div>
+<label for="cbSplitNote">For what?</label><input id="cbSplitNote" maxlength="80" autocomplete="off" placeholder="Enter purpose">
 <button class="btn btn-gold full mt" type="button" onclick="cbSplit()">Calculate split</button><div id="cbSplitOut" class="mt"></div></div>
 </div>
 <div class="grid mt">
 <div class="card"><h3>⬆ Import entries (CSV)</h3><p class="hint">Columns: date,type,category,amount,note — same format as CashBook export.</p>
 <input type="file" id="cbCsv" accept=".csv,text/csv"><p class="hint" id="cbCsvMsg"></p></div>
 <div class="card"><h3>🏦 Net worth</h3><p class="hint">Assets minus what you owe (from lending ledger + your values).</p>
-<div class="row"><div><label for="cbAssets">Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0"></div><div><label for="cbDebts">Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+<div class="row"><div><label for="cbAssets">Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div><div><label for="cbDebts">Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div></div>
 <button class="btn btn-mint full mt" type="button" onclick="cbNetWorth()">Calculate net worth</button><div id="cbNetOut" class="mt"></div></div>
 </div>
 </section>
@@ -574,7 +574,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix2<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix3<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -586,8 +586,8 @@ Privacy: your entries sync to your account for backup across devices. This is a 
 <img class="qr" id="payQr" alt="UPI QR code">
 <a class="btn btn-mint full" id="payLink" style="display:block;text-align:center" href="#">📱 Pay in UPI app</a>
 <form id="utrForm">
-<label for="payEmail">Your email</label><input id="payEmail" type="email" autocomplete="email" required placeholder="you@gmail.com">
-<label for="payUtr">12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="123456789012">
+<label for="payEmail">Your email</label><input id="payEmail" type="email" autocomplete="email" required placeholder="Enter your email">
+<label for="payUtr">12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="Enter 12-digit UTR">
 <div class="err" id="payErr"></div>
 <button class="btn btn-gold full">Paid, verify</button>
 </form>
@@ -675,7 +675,7 @@ if(!goals.length)tips.push(["🎯","Set a small savings goal — having a goal m
 tips.push(["💡","Try 50-30-20: 50% needs, 30% wants, 20% savings. Adjust it to your style."]);
 }
 $("tips").innerHTML=tips.map(t=>`<div class="tip"><span>${t[0]}</span><div>${t[1]}</div></div>`).join("");
-$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.round(g.saved/g.target*100);return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${Math.min(100,p)}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${g.saved>=g.target?"Goal reached 🎉":inr(g.target-g.saved)+" more to go"}</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" aria-label="Add amount to goal" placeholder="Add ₹" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
+$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.round(g.saved/g.target*100);return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${Math.min(100,p)}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${g.saved>=g.target?"Goal reached 🎉":inr(g.target-g.saved)+" more to go"}</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" aria-label="Add amount to goal" placeholder="Enter amount" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
 window.__cbRenderTail=1;$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"To receive":"To repay"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button><button class="btn btn-ghost" style="padding:6px 10px" onclick="delUd(${i})" aria-label="Delete lending record">🗑</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
 const ts=$("tx-search"),us=$("ud-search");
 if(ts&&window.tcsFilter){const n=tcsFilter(ts,"#txList .tx");const nm=$("tx-nomatch");if(nm)nm.style.display=(ts.value.trim()&&!n)?"block":"none"}
@@ -847,10 +847,10 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
-   <input id="tcs-email" type="email" autocomplete="email" placeholder="you@example.com">
+   <input id="tcs-email" type="email" autocomplete="email" placeholder="Enter your email">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">6-digit code from your email</label>
-    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code">
     <button type="button" class="tcs-auth-btn" id="tcs-verify" disabled>Verify code &amp; login</button>
    </div>
    <button type="button" class="tcs-auth-btn" id="tcs-send-otp" disabled>Loading login…</button>
@@ -1317,10 +1317,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 </script>
 <!-- /tcs-chatbot-ai -->
 <!--tcs-login-visible-->
-<!-- azfix2: login-visible re-login overlay removed; mandatory auth gate remains -->
+<!-- azfix3: login-visible re-login overlay removed; mandatory auth gate remains -->
 
 <!--/tcs-login-visible-->
-<style id="cashbook-azfix2-css">
+<style id="cashbook-azfix3-css">
 .tx,.ud,.goal-head{flex-wrap:wrap}.tx>div{min-width:0;flex:1}.tx b,.tx small,.ud b,.goal-head b{overflow-wrap:anywhere}
 .wallet .bal,.wmini b{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}
 #tcsChatFab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
@@ -1330,8 +1330,8 @@ body{background:#fff!important;color:#111!important;padding:0}.card,.wallet{back
 .sec-p,.hint,.card .hint,footer{color:#333!important}}
 </style>
 
-<!--cashbook-azfix2-->
-<style id="cashbook-azfix2-css">
+<!--cashbook-azfix3-->
+<style id="cashbook-azfix3-css">
 /* toasts: top, never covering buttons/content for long; no empty pill */
 .toast{bottom:auto!important;top:calc(76px + env(safe-area-inset-top,0px))!important;z-index:2147481600!important;opacity:0;visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -1355,7 +1355,7 @@ header{padding-left:64px!important;padding-right:64px!important}
 #tcs-profile-form{padding-bottom:12px}
 #tcs-profile-form .tcs-auth-alt{min-height:48px;margin-bottom:8px}
 </style>
-<script id="cashbook-azfix2-js">
+<script id="cashbook-azfix3-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* samplePurge budget: purge marker key from budgets (was rendering as a budget) */
@@ -1432,6 +1432,189 @@ document.addEventListener("keydown",function(e){
  if(e.target&&e.target.id==="tcsChatIn"&&e.key==="Enter")handleChat(e);},true);
 /* re-render budgets after purge */
 if(window.cbReload)try{cbReload();}catch(e){}
+})();
+</script>
+<!--cashbook-azfix3-->
+<style id="cashbook-azfix3-css">
+header{padding-left:66px!important;padding-right:58px!important}
+header .nav{gap:10px;min-height:58px}
+section[id],main[id]{scroll-margin-top:104px!important}
+.toast{top:calc(84px + env(safe-area-inset-top,0px))!important;max-width:min(92vw,520px)!important;white-space:normal!important;overflow-wrap:anywhere;border-radius:18px!important;line-height:1.4}
+#tcs-toast{top:calc(150px + env(safe-area-inset-top,0px))!important;max-width:min(92vw,520px)!important;border-radius:18px!important}
+#tcs-offline{top:calc(214px + env(safe-area-inset-top,0px))!important;max-width:min(92vw,520px)!important;white-space:normal!important;text-align:center}
+#tcsChatFab{left:12px!important;right:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;max-width:42vw}
+#tcs-pay-redeem{right:12px!important;left:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;max-width:52vw}
+#tcs-quick-add{right:12px!important;left:auto!important;bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;max-width:52vw}
+body{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
+#tcsChatPanel{left:12px!important;right:auto!important;bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;width:min(380px,calc(100vw - 24px))!important;height:min(540px,calc(100dvh - 170px))!important;max-height:calc(100dvh - 170px)!important}
+#tcsRedeemCard{width:min(330px,calc(100vw - 24px))!important;max-height:min(62dvh,520px)!important;overflow-y:auto!important;box-sizing:border-box}
+#tcs-profile-menu{height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))!important}
+body.cb-fab-hide #tcsChatFab,body.cb-fab-hide #tcs-pay-redeem,body.cb-fab-hide #tcs-quick-add{visibility:hidden!important;pointer-events:none!important}
+#tcs-auth-gate{align-items:flex-start!important;overflow-y:auto!important;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(28px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box}
+.tcs-auth-card{max-height:none!important;overflow:visible!important;margin:auto}
+#tcs-profile-form{display:block;padding-bottom:8px}
+#tcs-profile-form input{margin-bottom:4px}
+#tcs-profile-form .tcs-auth-btn,#tcs-profile-form .tcs-auth-alt{min-height:50px;margin-top:14px}
+.goal-head .cb-goal-icon{font-size:1.25rem;flex:none}
+#cbGoalIconRow{margin-top:10px}
+.ud small,.tx small{overflow-wrap:anywhere}
+@media(max-width:640px){header{padding-left:62px!important;padding-right:54px!important}.nav a{display:none}.logo{font-size:1.05rem}}
+@media print{#tcsChatFab,#tcsChatPanel,#tcs-quick-add,#tcs-pay-redeem{display:none!important}}
+</style>
+<script id="cashbook-azfix3-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function toastMsg(m){if(window.toast)window.toast(m)}
+window.tcsShare=function(title,text){
+ function legacy(){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand&&document.execCommand("copy");ta.remove();return !!ok}catch(e){return false}}
+ function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)
+   return navigator.clipboard.writeText(text).then(function(){toastMsg("Copied — paste anywhere to share ✅");return true})
+    .catch(function(){if(legacy()){toastMsg("Copied — paste anywhere to share ✅");return true}toastMsg("Share failed — copy manually: "+text);return false});
+  if(legacy()){toastMsg("Copied — paste anywhere to share ✅");return Promise.resolve(true)}
+  toastMsg("Share failed — copy manually: "+text);return Promise.resolve(false)}
+ toastMsg("Opening share…");
+ if(navigator.share)return navigator.share({title:title,text:text})
+   .then(function(){toastMsg("Shared ✅");return true})
+   .catch(function(err){if(err&&err.name==="AbortError"){toastMsg("Share cancelled");return false}return copy()});
+ return copy();};
+document.querySelectorAll("[data-tcs-perm]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var t=btn.getAttribute("data-tcs-perm");
+  var st=document.querySelector('[data-tcs-status="'+t+'"]');
+  if(st&&!btn.disabled)st.textContent="Asking… please allow in the browser prompt.";
+  toastMsg("Asking permission…");
+  var tries=0;var iv=setInterval(function(){tries++;
+   if(st&&st.textContent&&st.textContent.indexOf("Asking")!==0){toastMsg(st.textContent);clearInterval(iv)}
+   else if(tries>24){if(st)st.textContent="No answer yet — check the browser prompt or site settings, then tap Enable again.";toastMsg("Permission not answered — check browser prompt");clearInterval(iv)}
+  },500);
+ },true);
+});
+window.cbVoice=function(){
+ var msg=$("cbVoiceMsg");function say(t){if(msg)msg.textContent=t;toastMsg(t)}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){say("Voice not supported in this browser — type it above instead.");return}
+ var r;try{r=new SR()}catch(e){say("Voice could not start — type it above instead.");return}
+ r.lang="en-IN";r.interimResults=false;
+ var done=false;var timer=setTimeout(function(){if(done)return;done=true;try{r.stop()}catch(e){}say("Could not hear — try again or type it.")},12000);
+ say("Listening… say amount and category");
+ r.onresult=function(e){if(done)return;done=true;clearTimeout(timer);
+  var t=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:"";
+  if(!t){say("Could not hear — try again or type it.");return}
+  var q=$("cbQuick");if(q)q.value=t;if(msg)msg.textContent="Heard: "+t;
+  if(window.cbQuickAdd)cbQuickAdd(t);};
+ r.onerror=function(e){if(done)return;done=true;clearTimeout(timer);
+  var c=e&&e.error?e.error:"";
+  say(c==="not-allowed"||c==="service-not-allowed"?"Microphone blocked — allow mic in browser site settings, or type it.":c==="no-speech"?"No speech heard — try again or type it.":"Voice error — try again or type it.");};
+ r.onend=function(){if(!done){done=true;clearTimeout(timer);if(msg&&/Listening/.test(msg.textContent))say("Could not hear — try again or type it.")}};
+ try{r.start()}catch(e){done=true;clearTimeout(timer);say("Voice could not start — type it above instead.")}
+};
+var mic=$("tcsChatMic");
+if(mic)mic.addEventListener("click",function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)toastMsg("Voice input not supported in this browser — please type.");
+ else toastMsg("Listening… speak now");
+},true);
+function fabSync(){
+ var open=false;
+ var gate=$("tcs-auth-gate");if(gate&&!gate.hidden)open=true;
+ var panel=$("tcsChatPanel");if(panel&&panel.classList.contains("open"))open=true;
+ var card=$("tcsRedeemCard");if(card&&!card.hidden)open=true;
+ var menu=$("tcs-profile-menu");if(menu&&menu.classList.contains("open"))open=true;
+ document.querySelectorAll(".modal.open").forEach(function(){open=true});
+ document.body.classList.toggle("cb-fab-hide",open);
+ var chatFab=$("tcsChatFab"),redeem=$("tcs-pay-redeem");
+ if(panel&&panel.classList.contains("open")&&chatFab){chatFab.style.visibility="visible";chatFab.style.pointerEvents="auto"}else if(chatFab){chatFab.style.visibility="";chatFab.style.pointerEvents=""}
+ if(card&&!card.hidden&&redeem){redeem.style.visibility="visible";redeem.style.pointerEvents="auto"}else if(redeem){redeem.style.visibility="";redeem.style.pointerEvents=""}
+}
+setInterval(fabSync,400);fabSync();
+document.addEventListener("click",function(){setTimeout(fabSync,60)},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){
+ var panel=$("tcsChatPanel");if(panel)panel.classList.remove("open");
+ var card=$("tcsRedeemCard");if(card)card.hidden=true;
+ fabSync();}});
+var cf=$("tcsChatFab");if(cf)cf.addEventListener("click",function(){var c=$("tcsRedeemCard");if(c)c.hidden=true;setTimeout(fabSync,60)});
+var ro=$("tcsRedeemOpen");if(ro)ro.addEventListener("click",function(){var p=$("tcsChatPanel");if(p)p.classList.remove("open");setTimeout(fabSync,60)});
+var qa=$("tcs-quick-add");
+if(qa)qa.onclick=function(){
+ var btn=document.querySelector('#txForm button[type="submit"],#txForm .btn-mint');
+ var editing=btn&&/Update/.test(btn.textContent||"");
+ if(!editing){
+  ["txAmt","txNote"].forEach(function(id){var el=$(id);if(el)el.value=""});
+  var d=$("txDate");if(d){try{d.value=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}}
+  if(btn)btn.textContent="Add ✓";
+ }
+ var tr=$("tracker");if(tr)tr.scrollIntoView({behavior:"smooth",block:"start"});
+ setTimeout(function(){var a=$("txAmt");if(a)a.focus({preventScroll:true})},450);
+ toastMsg(editing?"Finish editing this entry, then tap Update entry":"Add a new entry");
+};
+var PH={txAmt:"Enter amount",txNote:"Enter note",emiP:"Enter loan amount",emiR:"Enter interest rate",emiN:"Enter months",goalName:"Enter goal name",goalTarget:"Enter target amount",goalSaved:"Enter saved amount",udName:"Enter person name",udAmt:"Enter amount",cbBudgetAmt:"Enter monthly limit",cbBillName:"Enter bill name",cbBillAmt:"Enter amount",cbBillDay:"Enter due day (1-31)",cbQuick:"Type amount and category",cbSplitAmt:"Enter total amount",cbSplitN:"Enter number of people",cbSplitNote:"Enter purpose",cbAssets:"Enter total assets",cbDebts:"Enter total debts"};
+Object.keys(PH).forEach(function(id){var el=$(id);if(el)el.placeholder=PH[id]});
+function fixProfilePH(){var f=$("tcs-profile-form");if(!f)return;
+ f.querySelectorAll("input").forEach(function(i){
+  if(i.name==="name")i.placeholder="Enter your name";
+  else if(i.name==="phone")i.placeholder="Enter phone number";
+  else if(i.name==="business")i.placeholder="Enter business name (optional)";
+  else if(!i.placeholder)i.placeholder="Enter details";});}
+setInterval(fixProfilePH,800);fixProfilePH();
+var udDir=$("udDir");
+if(udDir){
+ var hint=document.createElement("p");hint.className="hint";hint.id="cbUdHint";
+ udDir.parentNode.appendChild(hint);
+ function udHint(){hint.textContent=udDir.value==="borrowed"?"You borrowed this — you must repay it.":"You lent this — you will receive it back."}
+ udDir.addEventListener("change",udHint);udHint();
+ var udForm=$("udForm");
+ if(udForm)udForm.addEventListener("submit",function(){
+  var borrowed=udDir.value==="borrowed";
+  setTimeout(function(){udDir.value="lent";udHint();
+   toastMsg(borrowed?"Borrowed noted — to repay 🤝":"Lent noted — to receive 🤝")},60);});
+}
+var ICONS=[["🎯","Goal"],["📱","Phone"],["🏍️","Bike"],["🏠","Home"],["🎓","Course"],["💍","Wedding"],["✈️","Trip"],["🚗","Car"],["💻","Laptop"],["🏥","Health"]];
+function goalIcons(){try{return JSON.parse(localStorage.getItem("mm_goal_icons")||"{}")}catch(e){return{}}}
+var goalForm=$("goalForm");
+if(goalForm&&!$("cbGoalIcon")){
+ var row=document.createElement("div");row.id="cbGoalIconRow";
+ row.innerHTML='<label for="cbGoalIcon">Goal icon</label><select id="cbGoalIcon">'+ICONS.map(function(x){return '<option value="'+x[0]+'">'+x[0]+" "+x[1]+"</option>"}).join("")+"</select>";
+ goalForm.insertBefore(row,goalForm.querySelector("button"));
+ goalForm.addEventListener("submit",function(){
+  var name=($("goalName")||{}).value||"";name=name.trim();
+  var icon=$("cbGoalIcon").value;
+  if(name){var m=goalIcons();m[name.toLowerCase()]=icon;try{localStorage.setItem("mm_goal_icons",JSON.stringify(m))}catch(e){}}
+  setTimeout(decorateGoals,80);});
+}
+function iconForGoal(name){
+ var m=goalIcons();var saved=m[String(name||"").trim().toLowerCase()];if(saved)return saved;
+ var n=String(name||"").toLowerCase();
+ if(/phone|mobile/.test(n))return "📱";if(/bike|scooter/.test(n))return "🏍️";
+ if(/home|house|flat/.test(n))return "🏠";if(/course|study|fee|college/.test(n))return "🎓";
+ if(/wedding|marriage/.test(n))return "💍";if(/trip|travel|tour/.test(n))return "✈️";
+ if(/car/.test(n))return "🚗";if(/laptop|computer/.test(n))return "💻";
+ if(/health|hospital|medical/.test(n))return "🏥";return "🎯";}
+function decorateGoals(){
+ document.querySelectorAll("#goalList .goal-head").forEach(function(h){
+  if(h.querySelector(".cb-goal-icon"))return;
+  var b=h.querySelector("b");if(!b)return;
+  var sp=document.createElement("span");sp.className="cb-goal-icon";sp.textContent=iconForGoal(b.textContent);
+  h.insertBefore(sp,b);});}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDates(){
+ document.querySelectorAll("#txList .tx small,#udList .ud small").forEach(function(el){
+  if(el.dataset.cbFmt)return;
+  el.textContent=el.textContent.replace(/(\d{4})-(\d{2})-(\d{2})/g,function(m,y,mo,d){
+   return (+d)+" "+MON[(+mo)-1]+" "+y;});
+  el.dataset.cbFmt="1";});}
+var fcTimer=null;
+function forecastSync(){clearTimeout(fcTimer);fcTimer=setTimeout(function(){
+ decorateGoals();fmtDates();
+ if(window.cbRender)try{cbRender()}catch(e){}
+ decorateGoals();fmtDates();},120)}
+["txList","udList","goalList","wBal"].forEach(function(id){
+ var el=$(id);if(el&&window.MutationObserver)
+  new MutationObserver(function(){forecastSync()}).observe(el,{childList:true,subtree:true,characterData:true});});
+window.addEventListener("storage",function(e){
+ if(e.key&&/mm_tx|mm_goals|mm_lending|mm_budgets|mm_bills/.test(e.key))forecastSync();});
+document.addEventListener("click",function(e){
+ if(e.target&&e.target.id==="tcs-toast-undo")setTimeout(forecastSync,80);},true);
+decorateGoals();fmtDates();forecastSync();
 })();
 </script>
 </body>
