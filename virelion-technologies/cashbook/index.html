@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook Sound Box — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix15"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix15').catch(function(){});});}</script>
+<meta name="app-version" content="azfix16"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix16').catch(function(){});});}</script>
 <meta name="description" content="CashBook Sound Box: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -591,7 +591,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook Sound Box</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix15<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix16<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -3954,15 +3954,15 @@ function installReset15(){
      never fires. Microtask runs right after dispatch ends —
      still before paint — and resets that path too. Normal path
      clears pending15 in bubble phase first, making this a no-op. */
-  if(pending15&&window.queueMicrotask){
+  if(pending15){
    var p15=pending15;
-   queueMicrotask(function(){
+   setTimeout(function(){
     if(pending15!==p15)return;
     pending15=null;
     var keep=(p15.editing||p15.type==="income")?null:p15.cat;
     resetTxForm15(keep);
     scheduleReassert15(keep);
-   });
+   },0);
   }
  },true);
  /* bubble: save handlers have run — reset NOW, same task */
@@ -4110,6 +4110,42 @@ function init15(){installReset15();installFloat15();cache15()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init15);else init15();
 setTimeout(init15,900);setTimeout(init15,2000);
 setInterval(function(){installFloat15();sanitizeStore15()},2500);
+})();
+</script>
+<!--cashbook-azfix16-->
+<script id="cashbook-azfix16-js">
+(function(){
+/* azfix16: entry add was broken by azfix15's queueMicrotask reset.
+   In a real browser a microtask checkpoint runs between event
+   listeners, so the reset (amount cleared, type forced to
+   expense) fired after the window-capture listener but BEFORE
+   the form's own submit handler read the values — every Add
+   then saw an empty amount and saved nothing. jsdom dispatch
+   does not checkpoint between listeners, so tests passed.
+   Fix is in the azfix15 block itself: the stopped-propagation
+   fallback now uses setTimeout(0), which cannot run until the
+   whole submit dispatch (save handlers included) has finished.
+   Normal path still resets immediately in the bubble phase.
+   This overlay only rolls the cache/version markers forward. */
+function cache16(){
+ try{
+  var seen=localStorage.getItem("cb_version_seen");
+  if(seen&&seen!=="azfix16"&&window.caches){
+   caches.keys().then(function(ks){ks.forEach(function(k){
+    if(k.indexOf("azfix16")===-1)caches.delete(k)})});
+  }
+  localStorage.setItem("cb_version_seen","azfix16");
+ }catch(e){}
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistration().then(function(reg){
+   if(!reg)return;
+   reg.update().catch(function(){});
+   if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+  }).catch(function(){});
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",cache16);else cache16();
+setTimeout(cache16,900);
 })();
 </script>
 <!--native-google-login--><script>window.VIRELION_GOOGLE_WEB_CLIENT_ID="42980391198-aqgkf47gd5udvsoqkau4r56mr1g6n5o3.apps.googleusercontent.com";</script><script>
