@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix3"><script>window.__CASHBOOK_VERSION='azfix3';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix3').catch(function(){});});}</script>
+<meta name="app-version" content="azfix4"><script>window.__CASHBOOK_VERSION='azfix4';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix4').catch(function(){});});}</script>
 <meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -297,7 +297,7 @@ try{
 <label for="goalName">Goal name</label><input id="goalName" required maxlength="60" autocomplete="off" placeholder="Enter goal name">
 <div class="row"><div><label for="goalTarget">Target (₹)</label><input id="goalTarget" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" required placeholder="Enter target amount"></div>
 <div><label for="goalSaved">Already saved (₹)</label><input id="goalSaved" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div></div>
-<button class="btn btn-mint full mt">Create goal</button>
+<div id="cbGoalDateRow"><label for="goalDate">Target date (optional)</label><input id="goalDate" type="date" autocomplete="off"><p class="hint">Pick a date and CashBook shows days left and how much to save per month.</p></div><button class="btn btn-mint full mt">Create goal</button>
 </form></div>
 <div class="card"><h3>My goals</h3><div id="goalList"></div></div>
 </div>
@@ -574,7 +574,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix3<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix4<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -629,7 +629,7 @@ tx=tx.filter(t=>t&&typeof t==="object"&&validAmt(t.amt)&&validDate(t.date))
   amt:round2(t.amt),note:String(t.note||"").trim().slice(0,120),date:t.date}));
 if(!Array.isArray(goals))goals=[];
 goals=goals.filter(g=>g&&typeof g==="object"&&String(g.name||"").trim()&&validAmt(g.target)&&Number.isFinite(+g.saved)&&+g.saved>=0)
- .map(g=>({name:String(g.name).trim().slice(0,60),target:round2(g.target),saved:round2(Math.min(+g.saved,MAXAMT))}));
+ .map(g=>({name:String(g.name).trim().slice(0,60),target:round2(g.target),saved:round2(Math.min(+g.saved,MAXAMT)),targetDate:validDate(g.targetDate)?g.targetDate:""}));
 if(!Array.isArray(lending))lending=[];
 lending=lending.filter(u=>u&&typeof u==="object"&&String(u.name||"").trim()&&validAmt(u.amt))
  .map(u=>({name:String(u.name).trim().slice(0,60),amt:round2(u.amt),dir:u.dir==="borrowed"?"borrowed":"lent",
@@ -675,13 +675,13 @@ if(!goals.length)tips.push(["🎯","Set a small savings goal — having a goal m
 tips.push(["💡","Try 50-30-20: 50% needs, 30% wants, 20% savings. Adjust it to your style."]);
 }
 $("tips").innerHTML=tips.map(t=>`<div class="tip"><span>${t[0]}</span><div>${t[1]}</div></div>`).join("");
-$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.round(g.saved/g.target*100);return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${Math.min(100,p)}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${g.saved>=g.target?"Goal reached 🎉":inr(g.target-g.saved)+" more to go"}</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" aria-label="Add amount to goal" placeholder="Enter amount" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
+$("goalList").innerHTML=goals.length?goals.map((g,i)=>{const p=Math.round(g.saved/g.target*100);return `<div class="goal"><div class="goal-head"><b>${esc(g.name)}</b><span class="pill">${p}%</span></div><div class="prog"><i style="width:${Math.min(100,p)}%"></i></div><small style="color:var(--mut)">${inr(g.saved)} / ${inr(g.target)} · ${g.saved>=g.target?"Goal reached 🎉":inr(g.target-g.saved)+" more to go"}${g.targetDate?'<br><span class="cb-goal-date">🎯 Target: '+g.targetDate.split("-").reverse().join("/")+'</span>'+(function(){const days=Math.ceil((new Date(g.targetDate+"T00:00:00")-new Date(istToday()+"T00:00:00"))/86400000);const left=Math.max(0,g.target-g.saved);if(g.saved>=g.target)return " · reached before target 🎉";if(days<0)return " · ⚠️ "+Math.abs(days)+" days past target";if(days===0)return " · due today — save "+inr(left)+" now";const months=Math.max(1,Math.ceil(days/30));return " · "+days+" days left · save about "+inr(left/months)+"/month";})():""}</small><div style="display:flex;gap:8px;margin-top:9px"><input type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" aria-label="Add amount to goal" placeholder="Enter amount" id="ga${i}" style="padding:9px"><button class="btn btn-mint" style="padding:9px 16px" onclick="addGoal(${i})">Add</button><button class="btn btn-ghost" style="padding:9px 14px" onclick="delGoal(${i})">🗑</button></div></div>`}).join(""):'<div class="empty">No goals yet. Create your first savings goal 🎯</div>';
 window.__cbRenderTail=1;$("udList").innerHTML=lending.length?lending.map((u,i)=>`<div class="ud"><div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--mut)">${u.dir==="lent"?"To receive":"To repay"} · ${u.date}</small></div><b class="${u.dir==="lent"?"up":"down"}">${inr(u.amt)}</b><span class="pill ${u.done?"":"warn"}">${u.done?"Settled ✓":"Pending"}</span><button class="btn btn-ghost" style="padding:8px 13px" onclick="toggleUd(${i})">${u.done?"Undo":"Settle"}</button><button class="btn btn-ghost" style="padding:6px 10px" onclick="delUd(${i})" aria-label="Delete lending record">🗑</button></div>`).join(""):'<div class="empty">No lending entries yet. Add one when you lend or borrow. 🤝</div>';
 const ts=$("tx-search"),us=$("ud-search");
 if(ts&&window.tcsFilter){const n=tcsFilter(ts,"#txList .tx");const nm=$("tx-nomatch");if(nm)nm.style.display=(ts.value.trim()&&!n)?"block":"none"}
 if(us&&window.tcsFilter){const n=tcsFilter(us,"#udList .ud");const nm=$("ud-nomatch");if(nm)nm.style.display=(us.value.trim()&&!n)?"block":"none"}
 }
-$("goalForm").addEventListener("submit",e=>{e.preventDefault();const name=$("goalName").value.trim().slice(0,60),target=+$("goalTarget").value,saved=$("goalSaved").value===""?0:+$("goalSaved").value;if(!name)return toast("Enter a goal name");if(!validAmt(target))return toast("Enter a target above ₹0");if(!Number.isFinite(saved)||saved<0||saved>MAXAMT)return toast("Saved amount cannot be negative");goals.unshift({name,target:round2(target),saved:round2(saved)});store.set("mm_goals",goals);e.target.reset();render();toast("Goal created 🎯")});
+$("goalForm").addEventListener("submit",e=>{e.preventDefault();const name=$("goalName").value.trim().slice(0,60),target=+$("goalTarget").value,saved=$("goalSaved").value===""?0:+$("goalSaved").value;if(!name)return toast("Enter a goal name");if(!validAmt(target))return toast("Enter a target above ₹0");if(!Number.isFinite(saved)||saved<0||saved>MAXAMT)return toast("Saved amount cannot be negative");const targetDate=$("goalDate")?$("goalDate").value:"";if(targetDate&&!validDate(targetDate))return toast("Choose a valid target date");goals.unshift({name,target:round2(target),saved:round2(saved),targetDate:targetDate||""});store.set("mm_goals",goals);e.target.reset();render();toast("Goal created 🎯")});
 function addGoal(i){if(!goals[i])return;const v=+$("ga"+i).value;if(!validAmt(v))return toast("Enter an amount above ₹0");goals[i].saved=round2(Math.min(MAXAMT,goals[i].saved+v));store.set("mm_goals",goals);render();toast("Added to your goal 💚")}
 function delGoal(i){const gone=goals[i];if(!gone)return;tcsConfirmDelete("goal \u201c"+gone.name+"\u201d",()=>{goals.splice(i,1);store.set("mm_goals",goals);render();tcsUndo("Goal deleted",()=>{goals.splice(Math.min(i,goals.length),0,gone);store.set("mm_goals",goals);render()})})}
 function delUd(i){const gone=lending[i];if(!gone)return;tcsConfirmDelete("lending record for "+gone.name,()=>{lending.splice(i,1);store.set("mm_lending",lending);render();tcsUndo("Lending record deleted",()=>{lending.splice(Math.min(i,lending.length),0,gone);store.set("mm_lending",lending);render()})})}
@@ -847,7 +847,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
    <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
    <div class="tcs-auth-or">— or with email —</div>
    <label for="tcs-email">Email</label>
-   <input id="tcs-email" type="email" autocomplete="email" placeholder="Enter your email">
+   <input id="tcs-email" type="email" name="cb-login-email" autocomplete="off" placeholder="Enter your email">
    <div id="tcs-otp-row" hidden>
     <label for="tcs-otp">6-digit code from your email</label>
     <input id="tcs-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code">
@@ -1317,10 +1317,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 </script>
 <!-- /tcs-chatbot-ai -->
 <!--tcs-login-visible-->
-<!-- azfix3: login-visible re-login overlay removed; mandatory auth gate remains -->
+<!-- azfix4: login-visible re-login overlay removed; mandatory auth gate remains -->
 
 <!--/tcs-login-visible-->
-<style id="cashbook-azfix3-css">
+<style id="cashbook-azfix4-css">
 .tx,.ud,.goal-head{flex-wrap:wrap}.tx>div{min-width:0;flex:1}.tx b,.tx small,.ud b,.goal-head b{overflow-wrap:anywhere}
 .wallet .bal,.wmini b{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}
 #tcsChatFab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
@@ -1330,8 +1330,8 @@ body{background:#fff!important;color:#111!important;padding:0}.card,.wallet{back
 .sec-p,.hint,.card .hint,footer{color:#333!important}}
 </style>
 
-<!--cashbook-azfix3-->
-<style id="cashbook-azfix3-css">
+<!--cashbook-azfix4-->
+<style id="cashbook-azfix4-css">
 /* toasts: top, never covering buttons/content for long; no empty pill */
 .toast{bottom:auto!important;top:calc(76px + env(safe-area-inset-top,0px))!important;z-index:2147481600!important;opacity:0;visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -1355,7 +1355,7 @@ header{padding-left:64px!important;padding-right:64px!important}
 #tcs-profile-form{padding-bottom:12px}
 #tcs-profile-form .tcs-auth-alt{min-height:48px;margin-bottom:8px}
 </style>
-<script id="cashbook-azfix3-js">
+<script id="cashbook-azfix4-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* samplePurge budget: purge marker key from budgets (was rendering as a budget) */
@@ -1434,8 +1434,8 @@ document.addEventListener("keydown",function(e){
 if(window.cbReload)try{cbReload();}catch(e){}
 })();
 </script>
-<!--cashbook-azfix3-->
-<style id="cashbook-azfix3-css">
+<!--cashbook-azfix4-->
+<style id="cashbook-azfix4-css">
 header{padding-left:66px!important;padding-right:58px!important}
 header .nav{gap:10px;min-height:58px}
 section[id],main[id]{scroll-margin-top:104px!important}
@@ -1461,7 +1461,7 @@ body.cb-fab-hide #tcsChatFab,body.cb-fab-hide #tcs-pay-redeem,body.cb-fab-hide #
 @media(max-width:640px){header{padding-left:62px!important;padding-right:54px!important}.nav a{display:none}.logo{font-size:1.05rem}}
 @media print{#tcsChatFab,#tcsChatPanel,#tcs-quick-add,#tcs-pay-redeem{display:none!important}}
 </style>
-<script id="cashbook-azfix3-js">
+<script id="cashbook-azfix4-js">
 (function(){
 function $(id){return document.getElementById(id)}
 function toastMsg(m){if(window.toast)window.toast(m)}
@@ -1615,6 +1615,178 @@ window.addEventListener("storage",function(e){
 document.addEventListener("click",function(e){
  if(e.target&&e.target.id==="tcs-toast-undo")setTimeout(forecastSync,80);},true);
 decorateGoals();fmtDates();forecastSync();
+})();
+</script>
+<!--cashbook-azfix4-->
+<style id="cashbook-azfix4-css">
+/* access/chat FAB: the open panel's own FAB stays visible (azfix3 hid the whole redeem container) */
+body.cb-fab-hide #tcs-pay-redeem.cb-keep,body.cb-fab-hide #tcsChatFab.cb-keep{visibility:visible!important;pointer-events:auto!important}
+#tcsRedeemCard{visibility:visible!important}
+#cbRedeemClose{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#eef2f0;font-size:16px;cursor:pointer;color:#14201a}
+#tcsRedeemCard b{padding-right:44px;display:block}
+/* share dialog: always visible feedback, never silent */
+#cbShareDlg{position:fixed;inset:0;z-index:2147482100;background:rgba(2,10,6,.72);display:none;place-items:center;padding:16px;box-sizing:border-box}
+#cbShareDlg.open{display:grid}
+#cbShareCard{background:#fff;color:#14201a;width:min(440px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;border-radius:20px;padding:20px;box-sizing:border-box;box-shadow:0 24px 60px #0008;font-family:system-ui,sans-serif}
+#cbShareCard h3{margin:0 44px 10px 0;font-size:1.15rem}
+#cbShareText{width:100%;box-sizing:border-box;border:1px solid #cbd5d1;border-radius:12px;padding:12px;font:14px/1.5 system-ui,sans-serif;resize:vertical;min-height:130px;background:#f8faf9;color:#14201a}
+#cbShareStatus{min-height:22px;font-weight:700;color:#0b7a4b;margin:10px 0 4px;line-height:1.4}
+#cbShareCard .cb-share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#cbShareCard .cb-share-row button{flex:1;min-height:48px;border-radius:12px;border:0;font-weight:800;cursor:pointer;padding:12px}
+#cbShareCopy{background:#0b7a4b;color:#fff}
+#cbShareNative{background:#e8f3ee;color:#0b7a4b}
+#cbShareCloseBtn{background:#f3f4f6;color:#111827}
+#cbShareX{float:right;width:40px;height:40px;border-radius:50%;border:0;background:#f3f4f6;font-size:16px;cursor:pointer;color:#111827}
+/* drawer: close clear of name/brand, generous spacing */
+#tcs-profile-menu{padding-top:calc(64px + env(safe-area-inset-top,0px))!important}
+#tcs-pm-close{width:44px!important;height:44px!important;top:calc(12px + env(safe-area-inset-top,0px))!important;right:14px!important;z-index:2;border:1px solid #e5e7eb!important}
+#tcs-pm-dp{margin-bottom:14px!important}
+#tcs-profile-menu .tcs-pm-name{line-height:1.3;margin-bottom:2px}
+#tcs-profile-menu .tcs-pm-email{line-height:1.45;margin-bottom:16px!important}
+/* header brand spacing: coin + name + tagline never cramped under hamburger/profile */
+header{padding-left:70px!important;padding-right:70px!important}
+.logo{gap:12px!important;min-width:0}
+.logo .coin{flex:none}
+.logo>span:last-child{line-height:1.2;overflow-wrap:anywhere}
+.logo small{letter-spacing:.1em!important;margin-top:2px;line-height:1.35}
+@media(max-width:640px){header{padding-left:66px!important;padding-right:66px!important}.logo{font-size:1.08rem!important}.logo small{display:block!important;font-size:.52rem!important;letter-spacing:.08em!important}}
+@media(max-width:380px){.logo small{display:none!important}}
+/* goal target date */
+#cbGoalDateRow{margin-top:10px}
+.goal .cb-goal-date{color:var(--gold2);font-weight:700}
+@media print{#cbShareDlg{display:none!important}}
+</style>
+<div id="cbShareDlg" role="dialog" aria-modal="true" aria-label="Share">
+ <div id="cbShareCard">
+  <button type="button" id="cbShareX" aria-label="Close share">✕</button>
+  <h3 id="cbShareTitle">Share</h3>
+  <textarea id="cbShareText" readonly aria-label="Text to share"></textarea>
+  <div id="cbShareStatus" role="status"></div>
+  <div class="cb-share-row">
+   <button type="button" id="cbShareCopy">📋 Copy text</button>
+   <button type="button" id="cbShareNative">📤 Share…</button>
+   <button type="button" id="cbShareCloseBtn">Close</button>
+  </div>
+ </div>
+</div>
+<script id="cashbook-azfix4-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function toastMsg(m){if(window.toast)window.toast(m)}
+/* ---------- share: in-page dialog first, never silent ---------- */
+var shareTitle="",shareText="";
+function shareStatus(m){var s=$("cbShareStatus");if(s)s.textContent=m;toastMsg(m)}
+function legacyCopy(text){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand&&document.execCommand("copy");ta.remove();return !!ok}catch(e){return false}}
+function copyShare(){
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  return navigator.clipboard.writeText(shareText).then(function(){shareStatus("Copied — paste anywhere to share ✅");return true})
+   .catch(function(){if(legacyCopy(shareText)){shareStatus("Copied — paste anywhere to share ✅");return true}
+    var t=$("cbShareText");if(t){t.focus();t.select()}shareStatus("Copy failed — text is selected, press Copy.");return false});
+ if(legacyCopy(shareText)){shareStatus("Copied — paste anywhere to share ✅");return Promise.resolve(true)}
+ var t2=$("cbShareText");if(t2){t2.focus();t2.select()}shareStatus("Text selected — press Copy to copy it.");return Promise.resolve(false);}
+window.tcsShare=function(title,text){
+ shareTitle=title||"CashBook";shareText=String(text||"");
+ var dlg=$("cbShareDlg");
+ if(dlg){
+  $("cbShareTitle").textContent=shareTitle;
+  $("cbShareText").value=shareText;
+  $("cbShareStatus").textContent="Tap Copy text, or Share… to send it.";
+  var nb=$("cbShareNative");if(nb)nb.style.display=navigator.share?"":"none";
+  dlg.classList.add("open");
+  document.body.classList.add("cb-fab-hide");
+  return Promise.resolve(true);
+ }
+ return copyShare();};
+function closeShare(){var dlg=$("cbShareDlg");if(dlg)dlg.classList.remove("open")}
+var sc=$("cbShareCopy");if(sc)sc.onclick=copyShare;
+var sx=$("cbShareX");if(sx)sx.onclick=closeShare;
+var sb=$("cbShareCloseBtn");if(sb)sb.onclick=closeShare;
+var sd=$("cbShareDlg");if(sd)sd.addEventListener("click",function(e){if(e.target===sd)closeShare()});
+var sn=$("cbShareNative");if(sn)sn.onclick=function(){
+ if(!navigator.share){copyShare();return}
+ shareStatus("Opening share…");
+ navigator.share({title:shareTitle,text:shareText})
+  .then(function(){shareStatus("Shared ✅")})
+  .catch(function(err){if(err&&err.name==="AbortError"){shareStatus("Share cancelled — you can Copy the text instead.");return}
+   copyShare();});};
+/* ---------- access/chat FAB keep-visible + redeem close ---------- */
+var redeemCard=$("tcsRedeemCard");
+if(redeemCard&&!$("cbRedeemClose")){
+ var xb=document.createElement("button");xb.type="button";xb.id="cbRedeemClose";xb.textContent="✕";
+ xb.setAttribute("aria-label","Close access code");
+ xb.onclick=function(){redeemCard.hidden=true;fabKeepSync()};
+ redeemCard.appendChild(xb);}
+function fabKeepSync(){
+ var card=$("tcsRedeemCard"),redeem=$("tcs-pay-redeem");
+ var panel=$("tcsChatPanel"),chatFab=$("tcsChatFab");
+ if(redeem)redeem.classList.toggle("cb-keep",!!(card&&!card.hidden));
+ if(chatFab)chatFab.classList.toggle("cb-keep",!!(panel&&panel.classList.contains("open")));
+ var dlg=$("cbShareDlg");
+ if(dlg&&dlg.classList.contains("open"))document.body.classList.add("cb-fab-hide");
+}
+setInterval(fabKeepSync,300);fabKeepSync();
+document.addEventListener("click",function(){setTimeout(fabKeepSync,50)},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeShare();setTimeout(fabKeepSync,50)}});
+/* access open: prefill signed-in email only, focus code */
+var ro=$("tcsRedeemOpen");
+if(ro)ro.addEventListener("click",function(){setTimeout(function(){
+ var card=$("tcsRedeemCard");if(!card||card.hidden)return;
+ var em=$("tcsRedeemEmail"),pm=$("tcs-pm-email");
+ if(em&&!em.value&&pm&&/@/.test(pm.textContent||""))em.value=(pm.textContent||"").trim();
+ var code=$("tcsRedeemCode");if(code)code.focus({preventScroll:true});
+ fabKeepSync();},80)});
+/* ---------- drawer close: explicit, backdrop, Esc ---------- */
+function closeDrawer4(){
+ var menu=$("tcs-profile-menu");if(menu)menu.classList.remove("open");
+ var bd=$("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+ var pb=$("tcs-profile-btn");if(pb)pb.setAttribute("aria-expanded","false");}
+var pmClose=$("tcs-pm-close");if(pmClose)pmClose.addEventListener("click",closeDrawer4);
+var backdrop=$("tcs-drawer-backdrop");if(backdrop)backdrop.addEventListener("click",closeDrawer4);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer4()});
+/* ---------- logout/login email: never prefill a saved/wrong email ---------- */
+var emailEl=$("tcs-email"),userTyped=false;
+if(emailEl){
+ emailEl.setAttribute("autocomplete","off");
+ emailEl.setAttribute("name","cb-login-email");
+ emailEl.value="";
+ emailEl.addEventListener("keydown",function(){userTyped=true});
+ emailEl.addEventListener("paste",function(){userTyped=true});
+ var clearPrefill=function(){
+  var gate=$("tcs-auth-gate");
+  if(gate&&!gate.hidden&&!userTyped&&document.activeElement!==emailEl&&emailEl.value)emailEl.value="";};
+ setInterval(clearPrefill,400);clearPrefill();
+ [300,900,1800].forEach(function(ms){setTimeout(clearPrefill,ms)});
+}
+var logoutBtn=$("tcs-pm-logout");
+if(logoutBtn)logoutBtn.addEventListener("click",function(){
+ userTyped=false;if(emailEl)emailEl.value="";
+ try{sessionStorage.setItem("cb_clear_login_email","1")}catch(e){}},true);
+try{if(sessionStorage.getItem("cb_clear_login_email")){sessionStorage.removeItem("cb_clear_login_email");
+ if(emailEl)emailEl.value="";}}catch(e){}
+/* ---------- AI chat: English only placeholder + purge old non-English history ---------- */
+var TAMIL=/[\u0B80-\u0BFF]/;
+var TANGLISH=/\b(vanakkam|kelunga|pesalam|innaiki|evlo|edhu|yaar|paaru|podu|thiruppu|tanglish)\b/i;
+function englishChat(){
+ var inp=$("tcsChatIn");
+ if(inp&&inp.placeholder!=="Ask in English…")inp.placeholder="Ask in English…";
+ try{
+  var key="tcs-chat-cashbook",h=JSON.parse(localStorage.getItem(key)||"[]");
+  if(Array.isArray(h)){
+   var clean=h.filter(function(x){var t=String((x&&x[1])||"");return !TAMIL.test(t)&&!TANGLISH.test(t)});
+   if(clean.length!==h.length)localStorage.setItem(key,JSON.stringify(clean));}
+ }catch(e){}
+ document.querySelectorAll("#tcsChatBody .tc-msg").forEach(function(m){
+  if(TAMIL.test(m.textContent||"")||TANGLISH.test(m.textContent||""))m.remove();});
+ document.querySelectorAll("#tcsChatChips button").forEach(function(b){
+  if(TAMIL.test(b.textContent||"")||TANGLISH.test(b.textContent||""))b.remove();});
+}
+englishChat();setInterval(englishChat,800);
+var chatFab=$("tcsChatFab");if(chatFab)chatFab.addEventListener("click",function(){setTimeout(englishChat,80)});
+/* ---------- goal target date: min today ---------- */
+var gd=$("goalDate");
+if(gd){
+ try{gd.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}
+}
 })();
 </script>
 </body>
