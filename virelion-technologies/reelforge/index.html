@@ -87,7 +87,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,77,109,.35);b
 .checkline label{display:flex;gap:7px;align-items:center;margin:0}
 .checkline input{width:auto}
 @media(max-width:900px){.reel-box{position:static}}
-.out{background:#1d1029;color:#ffeef4;border-radius:16px;padding:18px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-height:120px}
+.out{background:#1d1029;color:#ffeef4;border-radius:16px;padding:18px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:120px}
 .out b{color:#ffb703}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix2"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix3"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix2<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix3<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -631,7 +631,7 @@ function drawPoster(){
  $("phonePrice").textContent=$("pPrice").value.trim()||"₹ —";
 }
 async function sharePoster(){try{const blob=await new Promise(r=>$('poster').toBlob(r,'image/png'));const file=new File([blob],'reelforge-poster.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'ReelForge poster'});return}}catch(e){if(e&&e.name==='AbortError')return}downloadPoster();toast('Poster downloaded — share it from your gallery 📤')}
-function clearOut(id,label){const el=$(id),prev=el.textContent;if(/will appear here/.test(prev)){toast('Nothing to clear yet');return}tcsConfirmDelete(label,()=>{el.textContent='Your '+label+' will appear here. Generate it above.';tcsUndo(label[0].toUpperCase()+label.slice(1)+' cleared',()=>{el.textContent=prev})})}
+function clearOut(id,label){const el=$(id),prev=el.textContent;el.textContent='Your '+label+' will appear here. Generate it above.';tcsUndo(label[0].toUpperCase()+label.slice(1)+' cleared',()=>{el.textContent=prev})}
 function shareOut(id,title){const t=$(id).textContent.trim();if(/will appear here/.test(t)){toast('Generate it first, then share');return}tcsShare(title,t)}
 function downloadPoster(){const a=document.createElement("a");a.download="reelforge-poster.png";a.href=$("poster").toDataURL("image/png");a.click();toast("Poster downloaded 🎨")}
 const HEADLINES=["Today Special Offer!","Amazing Taste!","Weekend Sale!","Fresh & Hot Daily!","Grab the Offer Today!","Quality Guaranteed!","New Arrival Is Here!","Family Pack Super Deal!"];
@@ -687,7 +687,7 @@ function genCalendar(){
  toast("7-day calendar ready 📅");
 }
 function shareCalendar(){if(!calText){toast('Generate your calendar first, then share');return}tcsShare('7-Day Content Calendar',calText)}
-function clearCalendar(){if(!calText){toast('Nothing to clear yet');return}const prevHtml=$('calOut').innerHTML,prevText=calText;tcsConfirmDelete('your 7-day plan',()=>{calText='';$('calOut').innerHTML='<p style="color:var(--mut)">No plan yet — choose your business type and tap “Generate calendar”.</p>';tcsUndo('Plan cleared',()=>{calText=prevText;$('calOut').innerHTML=prevHtml})})}
+function clearCalendar(){const prevHtml=$('calOut').innerHTML,prevText=calText;calText='';$('calOut').innerHTML='<p style="color:var(--mut)">No plan yet — choose your business type and tap “Generate calendar”.</p>';tcsUndo('Plan cleared',()=>{calText=prevText;$('calOut').innerHTML=prevHtml})}
 function copyCalendar(){if(!calText)genCalendar();navigator.clipboard&&navigator.clipboard.writeText(calText);toast("Calendar copied 📋")}
 function copyText(id){var t=$(id).textContent.trim();if(/will appear here/.test(t)){toast("Generate it first, then copy");return}navigator.clipboard&&navigator.clipboard.writeText(t);toast("Copied 📋")}
 
@@ -766,7 +766,8 @@ function rfDur(scene){const w=scene.split(/\s+/).length;return Math.min(5.5,Math
 function rfTotal(scenes){return scenes.reduce((a,s)=>a+rfDur(s),0)+2.6}
 let rfPhoto=null,rfAnim=null,rfStart=0,rfPlaying=false,rfExporting=false,rfRecorder=null,rfChunks=[],rfAudioCtx=null,rfMusicTimer=null,rfVoiceBlob=null,rfVoiceUrl='',rfVoiceEl=null,rfMicRec=null,rfMicChunks=[],rfStreamDest=null,rfVoiceSrc=null;
 function rfPhotoLoad(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{rfPhoto=img;rfDraw(0);toast('Photo added to reel 📸')};img.onerror=()=>toast('That photo could not be opened. Please choose another image.');img.src=URL.createObjectURL(f)}
-function rfWrapWords(x,text,maxW){const words=text.split(/\s+/),lines=[];let line=[];words.forEach(w=>{const t=line.concat(w).join(' ');if(x.measureText(t).width>maxW&&line.length){lines.push(line);line=[w]}else line.push(w)});if(line.length)lines.push(line);return lines}
+function rfBreakWord(x,w,maxW){if(x.measureText(w).width<=maxW)return[w];const out=[];let cur='';for(const ch of w){if(cur&&x.measureText(cur+ch).width>maxW){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out}
+function rfWrapWords(x,text,maxW){const words=String(text||'').split(/\s+/).filter(Boolean).flatMap(w=>rfBreakWord(x,w,maxW)),lines=[];let line=[];words.forEach(w=>{const t=line.concat(w).join(' ');if(x.measureText(t).width>maxW&&line.length){lines.push(line);line=[w]}else line.push(w)});if(line.length)lines.push(line);return lines}
 function rfDraw(t){
  const c=$('reelCanvas');if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,th=THEMES[theme];
  const scenes=rfScenes();const total=scenes.length?rfTotal(scenes):8;
@@ -782,8 +783,10 @@ function rfDraw(t){
  /* business top */
  const biz=($('rBiz').value.trim()||$('pShop').value.trim()||'Your Business');
  x.textAlign='center';x.fillStyle='#fff';x.font='800 34px Inter,sans-serif';
- x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;x.fillText(biz,W/2,92);x.shadowBlur=0;
- x.font='700 22px Inter,sans-serif';x.globalAlpha=.92;x.fillText(rfLangName()+' • ReelForge',W/2,126);x.globalAlpha=1;
+ x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;
+ let bizLines=rfWrapWords(x,biz,W-80);if(bizLines.length>2){x.font='800 26px Inter,sans-serif';bizLines=rfWrapWords(x,biz,W-80).slice(0,2)}
+ bizLines.forEach((ln,i)=>x.fillText(ln.join(' '),W/2,72+i*38));x.shadowBlur=0;
+ x.font='700 22px Inter,sans-serif';x.globalAlpha=.92;x.fillText(rfLangName()+' • ReelForge',W/2,72+bizLines.length*38+6);x.globalAlpha=1;
  if(!scenes.length){
   x.font='800 120px Inter,sans-serif';x.fillText('🎬',W/2,H/2-90);
   x.fillStyle='#fff';x.font='800 46px "Bricolage Grotesque",Inter,sans-serif';
@@ -800,7 +803,7 @@ function rfDraw(t){
   x.fillStyle='#fff';x.font='800 62px "Bricolage Grotesque",Inter,sans-serif';
   let y=H/2-110;rfWrapWords(x,biz,W-120).slice(0,2).forEach(ln=>{x.fillText(ln.join(' '),W/2,y);y+=72});
   const offer=$('rOffer').value.trim();if(offer){x.fillStyle=th[2];x.font='800 52px "Bricolage Grotesque",Inter,sans-serif';rfWrapWords(x,offer,W-120).slice(0,2).forEach(ln=>{x.fillText(ln.join(' '),W/2,y+26);y+=62})}
-  const phone=$('rPhone').value.trim();if(phone){x.fillStyle='#fff';x.font='700 36px Inter,sans-serif';x.fillText('📞 '+phone,W/2,y+70)}
+  const phone=$('rPhone').value.trim();if(phone){x.fillStyle='#fff';x.font='700 36px Inter,sans-serif';rfWrapWords(x,'📞 '+phone,W-120).slice(0,2).forEach((ln,i)=>x.fillText(ln.join(' '),W/2,y+70+i*44))}
   x.restore();
   x.fillStyle='rgba(255,255,255,.92)';x.font='700 25px Inter,sans-serif';x.fillText('Follow for daily offers 👇',W/2,H-92);
   return;
@@ -1459,18 +1462,18 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
 
-<!-- reelforge-azfix1+azfix2 -->
-<style id="reelforge-azfix2-css">
+<!-- reelforge-azfix1+azfix2+azfix3 -->
+<style id="reelforge-azfix3-css">
 #tcsRedeemCard{max-height:min(70dvh,520px);overflow-y:auto}
 #tcsRedeemBtn{min-height:52px;position:sticky;bottom:0}
 .rf-azfix-close{float:right;border:0;background:#eef2f7;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
 body.rf-access-open #tcsChatFab,body.rf-access-open #tcs-quick-add{display:none!important}
 .theme{cursor:pointer}.theme:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 </style>
-<script id="reelforge-azfix2-js">
-/* azfix2: persistence, safe backup, calendar search, drawer nav, validation */
+<script id="reelforge-azfix3-js">
+/* azfix3: persistence, safe backup, calendar search, drawer nav, validation */
 (function(){
-window.__REELFORGE_VERSION='azfix2';
+window.__REELFORGE_VERSION='azfix3';
 var $=function(id){return document.getElementById(id)};
 var WORK='reelforge_work_v1', ALLOW=[WORK,'reelforge_lang'];
 var FIELDS=['pShop','pCat','pHead','pOffer','pPrice','pPhone','pPlace','pSize','sTopic','sAud','sTone','sPrice','rScript','rLang','rVisual','rBiz','rOffer','rPhone','rVoice','rMusic','rSpeed','cWhat','cShop','cPlace','calType','calShop'];
@@ -1497,7 +1500,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix2',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix3',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1558,10 +1561,46 @@ window.genCaption=function(){var what=$('cWhat').value.trim(),shop=$('cShop').va
  var tags=[place?('#'+place.replace(/\s+/g,'')):null,'#'+shop.replace(/[^a-zA-Z0-9]/g,''),'#LocalBusiness','#SmallBusiness','#OfferAlert','#SupportLocal','#Reels','#ShopLocal','#DailyOffer'].filter(Boolean);
  $('captionOut').textContent=lines[v]+'\n\n🏪 '+shop+(place?(', '+place):'')+'\n📞 WhatsApp us for orders / details\n👉 Follow for daily offers!\n\n'+tags.join(' ');
  saveWork();};
+/* azfix3: Clear really clears topic/shop/output/plan + saved state (undo restores) */
+function rfSnapshot(ids){var s={};ids.forEach(function(id){var e=$(id);s[id]=e?e.value:''});return s}
+function rfApplySnap(s){Object.keys(s).forEach(function(id){var e=$(id);if(e)e.value=s[id]})}
+window.clearOut=function(id,label){
+ var el=$(id);if(!el)return;
+ var fieldIds=id==='scriptOut'?['sTopic','sPrice','rScript']:id==='captionOut'?['cWhat','cShop','cPlace']:[];
+ var prevText=el.textContent,prevFields=rfSnapshot(fieldIds);
+ var hasOutput=!/will appear here/.test(prevText);
+ var hasFields=fieldIds.some(function(fid){var e=$(fid);return e&&e.value.trim()});
+ if(!hasOutput&&!hasFields){toast('Nothing to clear yet');return}
+ fieldIds.forEach(function(fid){var e=$(fid);if(e)e.value=''});
+ el.textContent='Your '+label+' will appear here. Generate it above.';
+ if(id==='scriptOut'&&window.rfDraw)rfDraw(0);
+ saveWork();
+ var focusEl=fieldIds.length?$(fieldIds[0]):null;if(focusEl)focusEl.focus();
+ tcsUndo(label[0].toUpperCase()+label.slice(1)+' cleared',function(){
+  el.textContent=prevText;rfApplySnap(prevFields);
+  if(id==='scriptOut'&&window.rfDraw)rfDraw(0);saveWork();});
+};
 var _genCal=window.genCalendar;
 window.genCalendar=function(){if(_genCal)_genCal();calSearch();saveWork()};
-var _clearCal=window.clearCalendar;
-window.clearCalendar=function(){if(_clearCal)_clearCal();setTimeout(function(){calSearch();saveWork()},50)};
+window.clearCalendar=function(){
+ var out=$('calOut'),shopEl=$('calShop'),searchEl=$('cal-search');
+ var prevHtml=out?out.innerHTML:'',prevText=(typeof calText!=='undefined')?calText:'';
+ var prevShop=shopEl?shopEl.value:'',prevSearch=searchEl?searchEl.value:'';
+ var hasPlan=!!(out&&out.querySelector('.day'));
+ if(!hasPlan&&!prevShop.trim()&&!prevSearch.trim()){toast('Nothing to clear yet');return}
+ try{calText=''}catch(e){}
+ if(out)out.innerHTML='<p style="color:var(--mut)">No plan yet — choose your business type and tap “Generate calendar”.</p>';
+ if(shopEl)shopEl.value='';
+ if(searchEl)searchEl.value='';
+ calSearch();saveWork();
+ if(shopEl)shopEl.focus();
+ tcsUndo('Plan cleared',function(){
+  try{calText=prevText}catch(e){}
+  if(out)out.innerHTML=prevHtml;
+  if(shopEl)shopEl.value=prevShop;
+  if(searchEl)searchEl.value=prevSearch;
+  calSearch();saveWork();});
+};
 window.copyCalendar=function(){var out=$('calOut');
  if(!out||!out.querySelector('.day')){toast('Generate your calendar first, then copy');return}
  var text=out.innerText.trim();
@@ -1643,13 +1682,13 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix2').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix3').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script id="reelforge-azfix2-js">/* azfix2: poster flow layout, copy spaces, honest AI-voice-preview wording */window.__REELFORGE_VERSION='azfix2';if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){if(window.drawPoster)drawPoster()});else if(window.drawPoster)drawPoster();</script>
-<!-- /reelforge-azfix2 -->
+<script id="reelforge-azfix3-js">/* azfix3: poster flow layout, copy spaces, honest AI-voice-preview wording */window.__REELFORGE_VERSION='azfix3';if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){if(window.drawPoster)drawPoster()});else if(window.drawPoster)drawPoster();</script>
+<!-- /reelforge-azfix3 -->
 </body>
 </html>
