@@ -330,7 +330,7 @@ function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(
 
 /* ---------- data ---------- */
 function saneStudents(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&!x.sample&&!x.demo&&cleanText(x.name,80)).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,name:cleanText(x.name,80),cls:cleanText(x.cls,30)||'All',phone:normPhone(x.phone),fee:money(x.fee),photo:(typeof x.photo==='string'&&/^data:image\//.test(x.photo))?x.photo:''}})}
-function saneFees(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&money(x.amount)>0&&/^\d{4}-\d{2}$/.test(String(x.month||''))).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,sid:Number(x.sid)||0,amount:money(x.amount),month:String(x.month),date:/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))?String(x.date):today()}})}
+function saneFees(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&money(x.amount)>0&&/^\d{4}-\d{2}$/.test(String(x.month||''))).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,sid:Number(x.sid)||0,amount:money(x.amount),month:String(x.month),date:/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))?String(x.date):today(),method:['Cash','UPI','Bank transfer','Card','Other'].includes(x.method)?x.method:'Cash',utr:/^\d{12}$/.test(String(x.utr||''))?String(x.utr):''}})}
 function saneNotices(a){if(!Array.isArray(a))return[];const seen=new Set();return a.filter(x=>x&&typeof x==='object'&&!x.sample&&!x.demo&&cleanText(x.msg,500)).map(x=>{let id=Number(x.id);if(!isFinite(id)||id<=0||seen.has(id))id=uid();seen.add(id);return{id,type:['Homework','Notice','Exam','Holiday'].includes(x.type)?x.type:'Notice',cls:cleanText(x.cls,30)||'All',msg:cleanText(x.msg,500),date:/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))?String(x.date):today()}})}
 function saneAttendance(o){if(!o||typeof o!=='object'||Array.isArray(o))return{};const out={};Object.keys(o).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])){out[k]={};Object.keys(o[k]).forEach(id=>{if(/^\d+$/.test(id))out[k][id]=!!o[k][id]})}});return out}
 let students=saneStudents(load('students',[]));save('students',students)
@@ -1204,9 +1204,9 @@ setTimeout(check,350);
 </script>
 <!--/tcs-login-visible-->
 
-<!--classbook-azfix2-->
-<meta name="classbook-version" content="azfix2">
-<style id="classbook-azfix2-css">
+<!--classbook-azfix3-->
+<meta name="classbook-version" content="azfix3">
+<style id="classbook-azfix3-css">
 .tcs-noresult{display:none;color:var(--mut);font-weight:700;margin:8px 0}
 .cb-clear{margin:0 0 10px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ind);font-weight:800;cursor:pointer;min-height:44px}
 #cb-version{text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;padding:6px 12px 96px}
@@ -1219,9 +1219,9 @@ setTimeout(check,350);
  #tcs-quick-add{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
  .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px));width:max-content}}
 </style>
-<script id="classbook-azfix2-js">
+<script id="classbook-azfix3-js">
 (function(){
-window.__CLASSBOOK_VERSION='azfix2';
+window.__CLASSBOOK_VERSION='azfix3';
 function $(id){return document.getElementById(id)}
 /* splash fallback + guaranteed removal */
 var sp=$('tcsSplash');
@@ -1231,7 +1231,7 @@ if(sp){var img=sp.querySelector('img.lg');
   setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
 /* version badge */
 if(!$('cb-version')){var v=document.createElement('div');v.id='cb-version';
- v.textContent='ClassBook · Version azfix2 · Product of Virelion Technologies';
+ v.textContent='ClassBook · Version azfix3 · Product of Virelion Technologies';
  document.body.appendChild(v);}
 /* purge dead legacy local-auth credentials (never used by mandatory login) */
 try{localStorage.removeItem('classbook_users');localStorage.removeItem('classbook_session');}catch(e){}
@@ -1353,13 +1353,13 @@ function autofillHints(){
 autofillHints();setInterval(autofillHints,2000);
 /* ---- service worker ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=azfix2').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=azfix3').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
 })();
 </script>
-<!--classbook-azfix2-->
-<style id="classbook-azfix2-css">
-/* azfix2: bottom toolbar (no floating overlap), in-page dialogs, receipt modal */
+<!--classbook-azfix3-->
+<style id="classbook-azfix3-css">
+/* azfix3: bottom toolbar (no floating overlap), in-page dialogs, receipt modal */
 html{scroll-padding-bottom:110px;scroll-padding-top:84px}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 #cb-version{padding-bottom:24px!important}
@@ -1397,9 +1397,9 @@ body.cb-fabs-hidden #tcsChatFab,body.cb-fabs-hidden #tcs-pay-redeem,body.cb-fabs
 @media print{body>*{display:none!important}body>#cb-dialog{display:block!important;position:static;background:#fff;padding:0}
  #cb-dialog .cb-actions,#cb-dialog h3{display:none!important}.cb-sheet{box-shadow:none;max-height:none;overflow:visible}}
 </style>
-<script id="classbook-azfix2-js">
+<script id="classbook-azfix3-js">
 (function(){
-window.__CLASSBOOK_VERSION='azfix2';
+window.__CLASSBOOK_VERSION='azfix3';
 function $(id){return document.getElementById(id)}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast2(m){if(window.tcsToast)window.tcsToast(m);else{var t=$('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3200)}}}
@@ -1655,6 +1655,245 @@ var qa2=$('tcs-quick-add');if(qa2)qa2.onclick=function(){
   setTimeout(function(){inp.focus();},350);}};
 /* refresh overridden renders */
 try{renderStudents();renderAttHistory();feeHint();}catch(e){}
+})();
+</script>
+<!--classbook-azfix3-->
+<style id="classbook-azfix3-css">
+/* azfix3: reserved toolbar (no floating overlap), modal/drawer/search fixes */
+html{scroll-padding-bottom:104px!important;scroll-padding-top:92px!important}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+#cb-toolbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:2px solid var(--line);box-shadow:0 -8px 24px rgba(23,26,61,.14)}
+#cb-toolbar #tcsChatFab,#cb-toolbar #tcs-pay-redeem,#cb-toolbar #tcs-quick-add{position:static!important;transform:none!important;min-height:48px!important;max-width:none!important;width:100%}
+#cb-toolbar #tcsRedeemOpen{width:100%;max-width:none;min-height:48px}
+#cb-toolbar button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.cb-fabs-hidden #cb-toolbar{visibility:hidden!important;pointer-events:none!important}
+#tcsChatPanel{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 104px)!important}
+#tcsRedeemCard{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;width:min(380px,calc(100vw - 24px))!important;max-height:calc(100dvh - 112px);overflow:auto;z-index:960}
+#cb-access-close{float:right;width:44px;height:44px;border-radius:50%;border:2px solid #e5e7eb;background:#fff;font-weight:900;cursor:pointer}
+#tcs-toast,.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+/* header / drawer clip */
+header .wrap{padding-left:62px!important;padding-right:62px!important}
+header .nav{min-height:64px;gap:10px}
+header .logo{font-size:clamp(17px,4.5vw,20px);white-space:nowrap}
+@media(max-width:900px){header .nav nav{display:none!important}}
+#tcs-profile-menu{width:min(330px,90vw)!important;max-width:90vw!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+#tcs-pm-close{position:sticky!important;top:0;z-index:5;background:#fff!important}
+#tcs-pm-dp{clear:both;margin-top:6px}
+/* search: stable layout, clear button reserves space (no glitch/jump) */
+.tcs-search,#stuSearch{min-height:48px;vertical-align:middle}
+.cb-clear{display:inline-flex;align-items:center;vertical-align:middle;margin:0 0 10px 8px;visibility:hidden}
+.cb-clear.cb-show{visibility:visible}
+#cb-stu-clear{margin-bottom:0}
+.row .cb-clear{margin-bottom:0}
+/* receipt modal clip/spacing */
+.cb-dialog{padding:12px!important}
+.cb-sheet{max-height:calc(100dvh - 24px)!important;padding:20px!important;overscroll-behavior:contain}
+#cb-receipt-box{padding:18px!important;margin-top:10px}
+#cb-receipt-box table{border-collapse:collapse}
+#cb-receipt-box td{padding:9px 6px!important;vertical-align:top;line-height:1.45}
+#cb-receipt-box td:first-child{width:42%;color:var(--mut);font-weight:700}
+#cb-receipt-box td:last-child{text-align:right;overflow-wrap:anywhere}
+.cb-actions{position:sticky;bottom:-20px;background:#fff;padding:12px 0 2px}
+/* trial / checkout modal height */
+.modal{padding:12px!important}
+.modal .sheet{max-height:calc(100dvh - 24px)!important;overflow:auto!important;overscroll-behavior:contain;padding:22px!important}
+#paySheet .qr{width:min(170px,52vw)!important;height:auto!important;aspect-ratio:1;margin:10px auto!important}
+#paySheet h3{padding-right:52px;overflow-wrap:anywhere}
+#cb-pay-close{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:900;cursor:pointer;z-index:3}
+#paySheet input{min-height:48px}
+/* collect fee payment fields */
+#cb-pay-mode-wrap,#cb-fee-utr-wrap{min-width:170px}
+#cb-fee-utr-note{grid-column:1/-1}
+@media(max-width:640px){#cb-toolbar{gap:6px;padding-left:6px;padding-right:6px}#cb-toolbar button{font-size:12.5px!important;padding:10px 6px!important}header .wrap{padding-left:56px!important;padding-right:56px!important}.cb-sheet{padding:16px!important}}
+</style>
+<script id="classbook-azfix3-js">
+(function(){
+window.__CLASSBOOK_VERSION='azfix3';
+function $(id){return document.getElementById(id)}
+function esc3(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast3(m){if(window.tcsToast)window.tcsToast(m)}
+function signedEmail(){
+ var em=$('tcs-pm-email');if(em&&/@/.test(em.textContent))return em.textContent.trim();
+ try{var p=JSON.parse(localStorage.getItem('tcs_profile_classbook')||'null');if(p&&p.email)return p.email;}catch(e){}
+ try{var s=typeof load==='function'?load('session',null):null;if(s&&s.email)return s.email;}catch(e){}
+ return '';}
+/* ---- reserved bottom toolbar: move floating buttons into it ---- */
+var bar=document.createElement('div');bar.id='cb-toolbar';bar.setAttribute('aria-label','Quick actions');
+document.body.appendChild(bar);
+['tcsChatFab','tcs-pay-redeem','tcs-quick-add'].forEach(function(id){var el=$(id);if(el)bar.appendChild(el);});
+/* ---- access panel: close button, Esc, email prefill, aria ---- */
+var card=$('tcsRedeemCard'),openBtn=$('tcsRedeemOpen');
+function closeAccess(){if(card)card.hidden=true;if(openBtn)openBtn.setAttribute('aria-expanded','false');sync3();}
+window.cbCloseAccess=closeAccess;
+if(card&&openBtn){
+ if(!$('cb-access-close')){var x=document.createElement('button');x.id='cb-access-close';x.type='button';
+  x.textContent='✕';x.setAttribute('aria-label','Close access code panel');
+  card.insertBefore(x,card.firstChild);x.onclick=closeAccess;}
+ openBtn.setAttribute('aria-expanded','false');openBtn.setAttribute('aria-controls','tcsRedeemCard');
+ openBtn.onclick=function(){card.hidden=!card.hidden;
+  openBtn.setAttribute('aria-expanded',String(!card.hidden));
+  if(!card.hidden){var em=$('tcsRedeemEmail');if(em&&!em.value)em.value=signedEmail();
+   var f=$('tcsRedeemCode');if(f)setTimeout(function(){f.focus()},60);}
+  sync3();};}
+/* ---- Esc closes access / checkout / chat too ---- */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ if(card&&!card.hidden){closeAccess();return;}
+ var pm=$('payModal');if(pm&&pm.classList.contains('on')){pm.classList.remove('on');sync3();return;}
+ var chat=$('tcsChatPanel');if(chat&&chat.classList.contains('open')){chat.classList.remove('open');sync3();}});
+/* ---- toolbar hides while any overlay open ---- */
+function sync3(){var gate=$('tcs-auth-gate'),menu=$('tcs-profile-menu'),chat=$('tcsChatPanel'),dlg=$('cb-dialog');
+ var hide=(gate&&!gate.hidden)||(menu&&menu.classList.contains('open'))||
+  (chat&&chat.classList.contains('open'))||(dlg&&dlg.classList.contains('open'))||
+  (card&&!card.hidden)||!!document.querySelector('.modal.on');
+ document.body.classList.toggle('cb-fabs-hidden',!!hide);}
+window.cbSyncFabs=sync3;sync3();setInterval(sync3,500);
+if(window.MutationObserver)new MutationObserver(sync3).observe(document.body,
+ {attributes:true,subtree:true,attributeFilter:['class','hidden']});
+/* ---- search glitch: preserve fee-student selection + focus, stable clear buttons ---- */
+document.querySelectorAll('.cb-clear').forEach(function(b){
+ b.style.display='';b.classList.toggle('cb-show',false);});
+function watchClear(input,btn){if(!input||!btn)return;
+ function upd(){btn.classList.toggle('cb-show',!!input.value.trim());}
+ input.addEventListener('input',upd);upd();}
+watchClear($('stuSearch'),$('cb-stu-clear'));
+document.querySelectorAll('.tcs-search').forEach(function(inp){
+ var n=inp.nextElementSibling;if(n&&n.classList.contains('cb-clear'))watchClear(inp,n);});
+var origRenderStudents=window.renderStudents;
+if(typeof origRenderStudents==='function'){
+ window.renderStudents=function(){
+  var sel=$('fStudent'),keep=sel?sel.value:'';
+  var active=document.activeElement,caret=null;
+  if(active&&active.id==='stuSearch'){try{caret=active.selectionStart;}catch(e){}}
+  origRenderStudents();
+  if(sel&&keep&&Array.prototype.some.call(sel.options,function(o){return o.value===keep}))sel.value=keep;
+  if(active&&active.id==='stuSearch'&&document.activeElement!==active){active.focus();
+   if(caret!==null)try{active.setSelectionRange(caret,caret);}catch(e){}}
+  if(window.cbFeeHint)try{window.cbFeeHint();}catch(e){}};}
+var origRenderFees=window.renderFees;
+if(typeof origRenderFees==='function'){
+ window.renderFees=function(){origRenderFees();
+  document.querySelectorAll('.tcs-search').forEach(function(inp){
+   if(inp.value.trim()&&window.tcsSearch){
+    var map={'feeSearch':['#feeBody tr','feeNoResult']};
+    var m=map[inp.id];
+    if(m)window.tcsSearch(inp,m[0],m[1]);
+    else if(inp.closest('#p-fees'))window.tcsSearch(inp,'#dueBody tr','dueNoResult');
+    else if(inp.closest('#p-board'))window.tcsSearch(inp,'#noticeGrid>.card','noticeNoResult');}});};}
+/* ---- collect fees: payment mode + optional UTR ---- */
+(function(){var form=$('feeForm');if(!form||$('cb-pay-mode'))return;
+ var btn=form.querySelector('button[type="submit"]');
+ var wrap=document.createElement('div');wrap.id='cb-pay-mode-wrap';
+ wrap.innerHTML='<label for="cb-pay-mode">Payment mode</label>'+
+  '<select id="cb-pay-mode"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Card</option><option>Other</option></select>';
+ var uwrap=document.createElement('div');uwrap.id='cb-fee-utr-wrap';
+ uwrap.innerHTML='<label for="cb-fee-utr">UTR (optional)</label>'+
+  '<input id="cb-fee-utr" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Optional — 12 digits if UPI">';
+ var note=document.createElement('p');note.id='cb-fee-utr-note';note.className='note';
+ note.textContent='UTR is optional for fee collection. If entered, it must be the exact 12-digit UTR from the payment receipt and is shown on the receipt.';
+ form.insertBefore(wrap,btn);form.insertBefore(uwrap,btn);form.appendChild(note);})();
+function feeUtrProblem(utr){
+ if(!utr)return '';
+ if(!/^\d+$/.test(utr))return 'UTR must contain digits only, or leave it empty.';
+ if(utr.length!==12)return 'UTR must be exactly 12 digits — you entered '+utr.length+', or leave it empty.';
+ if(/^(\d)\1{11}$/.test(utr)||utr==='123456789012'||/^(\d{2,4})\1+$/.test(utr)||/^0{4}/.test(utr))
+  return 'That does not look like a real UTR. Copy the exact UTR from the receipt, or leave it empty.';
+ return '';}
+window.cbFeeUtrProblem=feeUtrProblem;
+/* rebind collect submit with mode/UTR (azfix2 handler replaced) */
+(function(){var form=$('feeForm');if(!form)return;
+ form.onsubmit=function(e){e.preventDefault();
+  var sid=+$('fStudent').value,amtRaw=$('fAmount').value.trim(),month=$('fMonth').value;
+  var mode=$('cb-pay-mode')?$('cb-pay-mode').value:'Cash';
+  var utr=$('cb-fee-utr')?$('cb-fee-utr').value.replace(/[\s-]/g,''):'';
+  var stu=students.find(function(x){return x.id===sid});
+  if(!stu)return toast3('Add and select a student first');
+  if(amtRaw===''||!isFinite(+amtRaw)||+amtRaw<1||+amtRaw>1000000)return toast3('Enter an amount between ₹1 and ₹10,00,000');
+  if(!/^\d{4}-\d{2}$/.test(month))return toast3('Select the fee month');
+  var prob=feeUtrProblem(utr);
+  if(prob){toast3(prob);$('cb-fee-utr').focus();$('cb-fee-utr').select();return;}
+  var amt=money(amtRaw),due=Math.max(0,stu.fee-paidOf(sid,month));
+  function collect(){var rec={id:uid(),sid:sid,amount:amt,month:month,date:today(),method:mode,utr:utr};
+   fees.unshift(rec);save('fees',fees);$('fAmount').value='';
+   if($('cb-fee-utr'))$('cb-fee-utr').value='';
+   renderStudents();if(window.cbFeeHint)window.cbFeeHint();
+   toast3('💰 '+inr(amt)+' collected via '+mode+'!');window.printReceipt(rec);}
+  if(amt>due&&window.cbConfirm)window.cbConfirm(inr(amt)+' is more than the due',
+   monthLabel(month)+' due for '+stu.name+' is '+inr(due)+'. Record '+inr(amt)+' as advance / extra payment?',
+   'Record advance',false,collect);
+  else collect();};})();
+/* ---- receipt with method/UTR + spacing (overrides azfix2) ---- */
+function receiptData(f){var s=students.find(function(x){return x.id==f.sid})||{name:'Student',cls:'-'};
+ var paid=paidOf(f.sid,f.month),due=Math.max(0,(s.fee||0)-paid);
+ var method=f.method||'Cash',utr=f.utr||'';
+ return {s:s,paid:paid,due:due,method:method,utr:utr,
+  lines:['ClassBook - Fee Receipt','Receipt No: SM-'+f.id,'Date: '+f.date,
+   'Student: '+s.name+' (Class '+s.cls+')','Month: '+monthLabel(f.month),
+   'Amount Paid: Rs. '+Number(f.amount).toLocaleString('en-IN'),
+   'Payment mode: '+method].concat(utr?['UTR: '+utr]:[]).concat([
+   'Paid for month: Rs. '+paid.toLocaleString('en-IN'),
+   'Balance due: Rs. '+due.toLocaleString('en-IN'),'',
+   'Product of Virelion Technologies','Support: vireliontechnologies@gmail.com'])};}
+window.cbReceiptData=receiptData;
+function makePdf3(lines){function e(t){return String(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'?')}
+ var content='BT /F1 20 Tf 56 770 Td ('+e(lines[0])+') Tj ET\n';
+ lines.slice(1).forEach(function(l,i){content+='BT /F1 13 Tf 56 '+(730-i*26)+' Td ('+e(l)+') Tj ET\n';});
+ var objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+  '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+  '<< /Length '+content.length+' >>\nstream\n'+content+'endstream',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+ var pdf='%PDF-1.4\n',offsets=[];
+ objs.forEach(function(o,i){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+ var xref=pdf.length;pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ offsets.forEach(function(o){pdf+=String(o).padStart(10,'0')+' 00000 n \n';});
+ pdf+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ return new Blob([pdf],{type:'application/pdf'});}
+window.downloadReceiptPdf=function(id){var f=fees.find(function(x){return x.id==id});
+ if(!f)return toast3('Receipt not found');
+ var blob=makePdf3(receiptData(f).lines),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='classbook-fee-receipt-SM-'+f.id+'.pdf';
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},600);
+ toast3('⬇ Fee receipt PDF downloaded');return blob;};
+window.printReceipt=function(f){if(!f)return;var r=receiptData(f),s=r.s;
+ var dlg=$('cb-dialog'),sheet=$('cb-sheet');if(!dlg||!sheet)return;
+ sheet.innerHTML='<h3>🧾 Fee Receipt</h3><div id="cb-receipt-box"><h3>🎓 ClassBook — Fee Receipt</h3><table>'+
+  '<tr><td>Receipt No</td><td><b>SM-'+esc3(f.id)+'</b></td></tr>'+
+  '<tr><td>Date</td><td>'+esc3(f.date)+'</td></tr>'+
+  '<tr><td>Student</td><td><b>'+esc3(s.name)+'</b> (Class '+esc3(s.cls)+')</td></tr>'+
+  '<tr><td>Month</td><td>'+esc3(monthLabel(f.month))+'</td></tr>'+
+  '<tr><td>Amount Paid</td><td><b>'+inr(f.amount)+'</b></td></tr>'+
+  '<tr><td>Payment mode</td><td>'+esc3(r.method)+'</td></tr>'+
+  (r.utr?'<tr><td>UTR</td><td>'+esc3(r.utr)+'</td></tr>':'')+
+  '<tr><td>Paid for month</td><td>'+inr(r.paid)+'</td></tr>'+
+  '<tr><td>Balance due</td><td>'+inr(r.due)+'</td></tr></table>'+
+  '<p class="note mt">© 2026 Virelion Technologies. Product of Virelion Technologies.</p></div>'+
+  '<div class="cb-actions"><button type="button" class="btn" id="cb-r-pdf">⬇ Download PDF</button>'+
+  '<button type="button" class="btn ghost" id="cb-r-print">🖨 Print</button>'+
+  '<button type="button" class="btn ghost" id="cb-r-close">Close</button></div>';
+ dlg.classList.add('open');sync3();
+ $('cb-r-pdf').onclick=function(){window.downloadReceiptPdf(f.id);};
+ $('cb-r-print').onclick=function(){window.print();};
+ $('cb-r-close').onclick=function(){dlg.classList.remove('open');sheet.innerHTML='';sync3();};
+ var b=$('cb-r-pdf');if(b)setTimeout(function(){b.focus()},60);};
+window.printReceiptById=function(id){var f=fees.find(function(x){return x.id==id});
+ if(f)window.printReceipt(f);else toast3('Receipt not found');};
+/* ---- checkout/trial modal: height, close X, email prefill ---- */
+var origCheckout=window.checkout;
+if(typeof origCheckout==='function'){
+ window.checkout=function(i){origCheckout(i);
+  var sheet=$('paySheet');if(!sheet)return;
+  if(!$('cb-pay-close')){var x=document.createElement('button');x.id='cb-pay-close';x.type='button';
+   x.textContent='✕';x.setAttribute('aria-label','Close checkout');
+   sheet.insertBefore(x,sheet.firstChild);
+   x.onclick=function(){$('payModal').classList.remove('on');sync3();};}
+  var em=$('payEmail');if(em&&!em.value)em.value=signedEmail();
+  sheet.scrollTop=0;sync3();};}
+/* version badge */
+var v=$('cb-version');if(v)v.textContent='ClassBook · Version azfix3 · Product of Virelion Technologies';
+try{renderStudents();}catch(e){}
+sync3();
 })();
 </script>
 </body></html>
