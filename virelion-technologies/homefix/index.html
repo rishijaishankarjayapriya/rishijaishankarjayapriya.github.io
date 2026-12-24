@@ -2,8 +2,8 @@
 <html lang="en">
 <head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
-<meta name="app-version" content="azfix1">
-<script>window.__HOMEFIX_VERSION='azfix1';</script>
+<meta name="app-version" content="azfix2">
+<script>window.__HOMEFIX_VERSION='azfix2';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HomeFix — Salem Home Services | Virelion Technologies</title>
 <meta name="description" content="HomeFix: plumber, electrician, AC service, cleaning, painter, carpenter booking in Salem with instant price estimate. Product of Virelion Technologies.">
@@ -189,7 +189,7 @@ try{
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-<span class="badge">📍 Salem home services · Login to book</span>
+<span class="badge">📍 Salem home services · Price first, book in 1 minute</span>
 <h1>Home problem? Request help with <em>HomeFix</em>.</h1>
 <p>Plumber, electrician, AC, cleaning, painter, carpenter — see the price first, book in 1 minute. No hidden-charge surprise.</p>
 <div class="searchbar">
@@ -204,7 +204,7 @@ try{
 <section id="services">
 <h2 class="sec-h">What service do you need?</h2>
 <p class="sec-p">Tap a card — the price estimate and booking below get ready for that service.</p>
-<input class="tcs-search" type="search" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid .svc','svcNoResult')" aria-label="Search services">
+<input class="tcs-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" name="hf-search" placeholder="🔍 Search services…" oninput="tcsSearch(this,'#svcGrid .svc','svcNoResult')" aria-label="Search services">
 <div class="svc-grid" id="svcGrid"></div><div class="tcs-noresult" id="svcNoResult">No service matches your search.</div>
 </section>
 
@@ -225,13 +225,13 @@ try{
 <div class="card">
 <h3>👷 Service partners</h3>
 <p class="hint">Are you a service partner? Add your own in under 2 minutes — it syncs to your account.</p>
-<input class="tcs-search" type="search" placeholder="🔍 Search partners / services…" oninput="tcsSearch(this,'#provList .prov','provNoResult')" aria-label="Search service partners">
+<input class="tcs-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" name="hf-search" placeholder="🔍 Search partners / services…" oninput="tcsSearch(this,'#provList .prov','provNoResult')" aria-label="Search service partners">
 <div id="provList"></div><div class="tcs-noresult" id="provNoResult">No partner matches your search.</div>
 
 <form id="partnerForm" class="mt">
-<label>Your name / shop name</label><input id="pName" required maxlength="80" autocomplete="organization" placeholder="e.g. Kumar Plumbing Works">
+<label>Your name / shop name</label><input id="pName" required maxlength="80" autocomplete="organization" placeholder="Your shop name">
 <label>Service</label><select id="pSvc"></select>
-<label>Starting price ₹</label><input id="pPrice" type="number" min="1" max="100000" step="1" inputmode="numeric" required placeholder="299">
+<label>Starting price ₹</label><input id="pPrice" type="number" min="1" max="100000" step="1" inputmode="numeric" required placeholder="Starting price">
 <label>Photo (optional)</label><input id="pPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
 <button class="btn btn-org full mt">+ Add my service</button></form>
 </div>
@@ -252,10 +252,10 @@ try{
 </div>
 <div class="row">
 <div><label>Your name</label><input id="bkName" required maxlength="80" autocomplete="name" placeholder="Your name"></div>
-<div><label>Phone</label><input id="bkPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" required placeholder="9876543210"></div>
+<div><label>Phone</label><input id="bkPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" required placeholder="10-digit mobile number"></div>
 </div>
 <label>Salem area</label><select id="bkArea"></select>
-<label>What is the problem? (short)</label><textarea id="bkNote" rows="2" maxlength="500" placeholder="e.g. Kitchen tap is leaking"></textarea>
+<label>What is the problem? (short)</label><textarea id="bkNote" rows="2" maxlength="500" placeholder="Describe the problem"></textarea>
 <div class="err" id="bkErr"></div>
 <button class="btn btn-org full">Confirm booking ✓</button>
 </form>
@@ -264,7 +264,7 @@ try{
 <div class="card" id="mybookings">
 <h3>🧾 My bookings</h3>
 <p class="hint">Bookings synced to your account. You can cancel them.</p>
-<input class="tcs-search" type="search" placeholder="🔍 Search my bookings…" oninput="tcsSearch(this,'#bkList .booking','bkNoResult')" aria-label="Search bookings">
+<input class="tcs-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" name="hf-search" placeholder="🔍 Search my bookings…" oninput="tcsSearch(this,'#bkList .booking','bkNoResult')" aria-label="Search bookings">
 <div id="bkList"></div><div class="tcs-noresult" id="bkNoResult">No booking matches your search.</div>
 <button class="btn btn-line full mt" type="button" onclick="tcsBookingsReport()">🖨️ Print / share bookings report</button>
 </div>
@@ -280,7 +280,7 @@ try{
 <div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹499<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Pilot</li><li>3 service categories</li><li>Partner dashboard in app</li><li>Monthly summary in app</li></ul><button class="btn btn-org full" onclick="openCheckout('HomeFix Partner Popular — 1 month',499)">Choose Popular →</button></div>
 <div class="plan"><h3>Pro</h3><div class="amt">₹999<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Unlimited categories</li><li>Partner dashboard in app</li><li>Priority support on WhatsApp</li></ul><button class="btn btn-line full" onclick="openCheckout('HomeFix Partner Pro — 1 month',999)">Choose Pro</button></div>
 </div>
-<p class="hint mt">Booking is free for customers — plans are for service partners only. A plan does not guarantee leads or customers. Login to book and save your profile and purchases.</p>
+<p class="hint mt">Booking is free for customers — plans are for service partners only. A plan does not guarantee leads or customers. Your profile and purchases stay saved to your account.</p>
 </section>
 
 <section id="command">
@@ -304,9 +304,9 @@ try{
 <div class="split mt">
 <div class="card"><h3>👷 Partner dashboard</h3><div id="hfPartner"></div></div>
 <div class="card"><h3>🛡️ Warranty tracker</h3><p class="hint">Note warranty end dates for AC, fridge, motor and appliances.</p>
-<form id="hfWarForm"><label>Item</label><input id="hfWarName" required maxlength="80" autocomplete="off" placeholder="AC — Daikin">
+<form id="hfWarForm"><label>Item</label><input id="hfWarName" required maxlength="80" autocomplete="off" placeholder="Item name">
 <div class="row"><div><label>Warranty ends</label><input id="hfWarDate" type="date" required></div>
-<div><label>Service phone</label><input id="hfWarPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="9876543210"></div></div>
+<div><label>Service phone</label><input id="hfWarPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="10-digit mobile number"></div></div>
 <button class="btn btn-org full mt">Save warranty</button></form><div id="hfWarranties" class="mt"></div></div>
 </div>
 </section>
@@ -353,8 +353,8 @@ window.hfEmergency=function(){$("bkDate").value=hfIstToday();
 window.hfPhoto=function(inp){var f=inp.files[0];if(!f)return;if(f.type&&f.type.indexOf("image/")!==0){toast("Please choose an image file 📷");inp.value="";return}if(f.size>6000000){toast("Photo is too large (max 6 MB) 📷");inp.value="";return}var r=new FileReader();
  r.onload=function(){$("hfPhotoOut").innerHTML='<img src="'+r.result+'" alt="Problem photo" style="width:100%;border-radius:14px"><p class="hint">Photo ready ✓ Describe the problem in booking note; send photo on WhatsApp after booking.</p>'};
  r.readAsDataURL(f)};
-window.hfDelReminder=function(i){var g=reminders[i];if(!g)return;if(!confirm("Delete reminder \""+g.name+"\"? You can undo for a few seconds."))return;reminders.splice(i,1);store.set("sm_reminders",reminders);hfRender();tcsUndo("Reminder deleted",function(){reminders.splice(i,0,g);store.set("sm_reminders",reminders);hfRender()})};
-window.hfDelWarranty=function(i){var g=warranties[i];if(!g)return;if(!confirm("Delete warranty \""+g.name+"\"? You can undo for a few seconds."))return;warranties.splice(i,1);store.set("sm_warranties",warranties);hfRender();tcsUndo("Warranty deleted",function(){warranties.splice(i,0,g);store.set("sm_warranties",warranties);hfRender()})};
+window.hfDelReminder=function(i){var g=reminders[i];if(!g)return;reminders.splice(i,1);store.set("sm_reminders",reminders);hfRender();tcsUndo("Reminder deleted",function(){reminders.splice(i,0,g);store.set("sm_reminders",reminders);hfRender()})};
+window.hfDelWarranty=function(i){var g=warranties[i];if(!g)return;warranties.splice(i,1);store.set("sm_warranties",warranties);hfRender();tcsUndo("Warranty deleted",function(){warranties.splice(i,0,g);store.set("sm_warranties",warranties);hfRender()})};
 document.addEventListener("DOMContentLoaded",function(){
  reminders=store.get("sm_reminders",[]);if(!Array.isArray(reminders))reminders=[];reminders=reminders.filter(function(r){return r&&r.name&&hfValidDate(r.date)});warranties=store.get("sm_warranties",[]);if(!Array.isArray(warranties))warranties=[];warranties=warranties.filter(function(w){return w&&w.name&&hfValidDate(w.date)});
  $("hfRemForm").addEventListener("submit",function(e){e.preventDefault();
@@ -443,7 +443,7 @@ window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast")
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
  clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
-window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsConfirmDelete=function(label,onDelete){onDelete();return true;};
 window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
  document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
 window.tcsShare=function(title,text){if(navigator.share)return navigator.share({title:title,text:text});
@@ -455,7 +455,7 @@ document.addEventListener("DOMContentLoaded",function(){
  if(ib&&im)ib.onclick=function(){im.click();};
  if(im)im.onchange=function(){var f=im.files[0];if(!f)return;f.text().then(function(t){try{var n=window.tcsImportBackup(t);
    window.tcsToast("Restored "+n+" items ✅ Reloading…");setTimeout(function(){location.reload();},900);}
-  catch(e){alert("This file is not a valid "+NAME+" backup.");}});};
+  catch(e){window.tcsToast("This file is not a valid "+NAME+" backup.");}im.value="";});};
  var ub=document.getElementById("tcs-toast-undo");if(ub)ub.onclick=function(){if(undoFn)undoFn();document.getElementById("tcs-toast").style.display="none";undoFn=null;};
  function net(){document.getElementById("tcs-offline").style.display=navigator.onLine?"none":"block";}
  window.addEventListener("online",net);window.addEventListener("offline",net);net();status();});
@@ -466,7 +466,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b style="color:var(--ink)">HomeFix</b> · <a href="../" style="color:var(--blue);font-weight:800">← Virelion Technologies</a> · Salem<br>
 Privacy: booking details sync to your account; details go to WhatsApp only when you tap the WhatsApp button. Accounts sync securely to the cloud. Price estimates are indicative; the final quote is after seeing the work.<br>
-<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. · <a href="privacy.html" style="color:var(--blue);font-weight:800">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--blue);font-weight:800">vireliontechnologies@gmail.com</a> · <span id="hf-version">Version azfix1</span>
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. · <a href="privacy.html" style="color:var(--blue);font-weight:800">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--blue);font-weight:800">vireliontechnologies@gmail.com</a> · <span id="hf-version">Version azfix2</span>
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 <div class="modal" id="payModal"><div class="sheet">
@@ -478,7 +478,7 @@ Privacy: booking details sync to your account; details go to WhatsApp only when 
 <a class="btn btn-blue full" id="payLink" href="#">📱 Pay in UPI app</a>
 <form id="utrForm">
 <label>Your email</label><input id="payEmail" type="email" required maxlength="120" autocomplete="email" placeholder="you@gmail.com">
-<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="17" autocomplete="off" required placeholder="123456789012">
+<label>12-digit UTR / transaction ID</label><input id="payUtr" inputmode="numeric" maxlength="17" autocomplete="off" required placeholder="12-digit UTR">
 <div class="err" id="payErr"></div>
 <button class="btn btn-org full">Paid, verify</button>
 </form>
@@ -521,7 +521,17 @@ function svcOptions(sel){sel.innerHTML=SERVICES.map(s=>`<option value="${s.id}">
 $("bkArea").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
 $("svcGrid").innerHTML=SERVICES.map(s=>`<div class="svc" id="card-${s.id}" onclick="pickService('${s.id}',true)"><span class="newtag">NEW</span><div class="ic" style="background:${s.bg}">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="from">${inr(s.from)} <small>starting price</small></div></div>`).join("");
 renderProviders();
-$("partnerForm").addEventListener("submit",e=>{e.preventDefault();const svc=SERVICES.find(x=>x.id===$("pSvc").value);
+$("partnerForm").addEventListener("submit",e=>{e.preventDefault();
+if(window.__hfEditIdx!=null&&providers[window.__hfEditIdx]){
+ const _svc=SERVICES.find(x=>x.id===$("pSvc").value),_name=$("pName").value.trim().replace(/\s+/g," "),_price=Math.round(+$("pPrice").value);
+ if(_name.length<2)return toast("Enter your name / shop name 👷");
+ if(!_svc)return toast("Choose a service 👷");
+ if(!(_price>=1&&_price<=100000))return toast("Enter a starting price between ₹1 and ₹1,00,000");
+ if(providers.some((x,i)=>i!==window.__hfEditIdx&&String(x.name||"").toLowerCase()===_name.toLowerCase()&&x.svc===_svc.name+" · Salem"))return toast("This service is already added — edit that one instead");
+ const _p=providers[window.__hfEditIdx];_p.name=_name;_p.svc=_svc.name+" · Salem";_p.price=_price;if(photoData)_p.photo=photoData;
+ store.set("sm_providers",providers);window.__hfEditIdx=null;renderProviders();if(window.hfRender)hfRender();
+ e.target.reset();photoData="";const _b=document.querySelector("#partnerForm button");if(_b)_b.textContent="+ Add my service";
+ toast("Service updated ✓");return;}const svc=SERVICES.find(x=>x.id===$("pSvc").value);
 const pname=$("pName").value.trim().replace(/\s+/g," "),pprice=Math.round(+$("pPrice").value);
 if(pname.length<2)return toast("Enter your name / shop name 👷");
 if(!svc)return toast("Choose a service 👷");
@@ -556,14 +566,14 @@ const s=SERVICES.find(x=>x.id===$("bkSvc").value)||SERVICES[0];
 if(bookings.some(b=>b.status==="Booked"&&b.svc===s.name&&b.date===$("bkDate").value&&b.time===$("bkTime").value&&b.phone===phone))return $("bkErr").textContent="This booking is already saved — see My bookings below. Send it on WhatsApp to confirm.";
 const bk={id:"SM-"+Date.now().toString(36).toUpperCase(),svc:s.name,ic:s.ic,date:$("bkDate").value,time:$("bkTime").value,name:bname,phone,area:$("bkArea").value,note:$("bkNote").value.trim().replace(/\s+/g," "),status:"Booked"};
 bookings.unshift(bk);store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();updateWa();
-toast(`Booking ready ✓ ID: ${bk.id} — also send it on WhatsApp to confirm`);
+$("bkNote").value="";toast(`Booking ready ✓ ID: ${bk.id} — also send it on WhatsApp to confirm`);
 document.querySelector("#mybookings").scrollIntoView({behavior:"smooth"})});
 function renderBookings(){
 $("bkList").innerHTML=bookings.length?bookings.map((b,i)=>`<div class="booking"><div class="booking-head"><b>${esc(b.ic||"🔧")} ${esc(b.svc)}</b><span class="pill ${b.status==="Booked"?"green":""}">${esc(b.status||"Booked")}</span><span class="pill blue">${esc(b.id)}</span></div>
 <small>📅 ${esc(b.date||"")} · ${esc(b.time||"")} · 📍 ${esc(b.area||"")}<br>👤 ${esc(b.name||"")} · 📱 ${esc(b.phone||"")}${b.note?("<br>📝 "+esc(b.note)):""}</small>
 <div><button class="btn btn-line mt" style="padding:10px 18px" onclick="tcsShareBooking(${i})">📤 Share</button> ${b.status==="Booked"?`<button class="btn btn-line mt" style="padding:10px 18px" onclick="cancelBk(${i})">Cancel booking</button>`:`<button class="btn btn-line mt" style="padding:10px 18px" onclick="tcsDelBooking(${i})">Delete</button>`}</div></div>`).join("")
 :'<div class="empty">No bookings yet.<br>Make your first booking with the form 📅</div>'}
-function cancelBk(i){const b=bookings[i];if(!b)return;const prev=b.status;const doCancel=()=>{b.status="Cancelled";store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();if(window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender()})};if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+b.id,doCancel);else if(confirm("Cancel this booking?"))doCancel()}
+function cancelBk(i){const b=bookings[i];if(!b)return;const prev=b.status;const doCancel=()=>{b.status="Cancelled";store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();if(window.tcsUndo)tcsUndo("Booking cancelled",()=>{b.status=prev;store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender()})};if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+b.id,doCancel);else doCancel()}
 /* auth */
 let authMode="login";
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
@@ -592,7 +602,7 @@ $("payItem").textContent=item+" · Pay via FamPay UPI. Access unlocks after exac
 $("payAmt").textContent="₹"+amt;$("payOrder").textContent=order.id;
 const upi=`upi://pay?pa=9047070597@fam&pn=Virelion%20Technologies&am=${amt}&cu=INR&tn=${order.id}`;
 $("payLink").href=upi;$("payQr").src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(upi);
-$("payWait").style.display="none";$("utrForm").style.display="block";$("payErr").textContent="";
+$("payWait").style.display="none";$("utrForm").style.display="block";$("payErr").textContent="";$("payUtr").value="";
 const s=store.get("sm_session",null);let em=s&&s.email;try{if(!em){const pr=JSON.parse(localStorage.getItem("tcs_profile_homefix")||"null");em=pr&&(pr.email||pr.mail)}if(!em){const rs=JSON.parse(localStorage.getItem("tcs_rest_session_homefix")||"null");em=rs&&(rs.email||(rs.user&&rs.user.email))}if(!em){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k)||"null");em=v&&v.user&&v.user.email;if(em)break}}}}catch(e){}if(em)$("payEmail").value=em;
 openModal("payModal")}
 $("utrForm").addEventListener("submit",e=>{e.preventDefault();const email=$("payEmail").value.trim().toLowerCase(),utr=$("payUtr").value.replace(/\s+/g,"");
@@ -619,6 +629,8 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
  btn.addEventListener('click',function(){
   if(t==='notif'){
    if(!('Notification' in window))return setStatus(t,'Notifications not supported in this browser.',false);
+   if('permission' in Notification&&Notification.permission==='denied')return setStatus(t,'Blocked. Allow notifications in browser site settings to enable.',false);
+   setStatus(t,'Asking your browser… tap Allow in the popup.',false);
    Notification.requestPermission().then(function(p){
     if(p==='granted'){setStatus(t,'Alerts on. You will not miss updates.',true);
      try{new Notification('Alerts enabled ✓',{body:'We will notify you about important updates.'})}catch(e){}}
@@ -636,6 +648,7 @@ document.querySelectorAll('[data-tcs-perm]').forEach(function(btn){
   }
   else if(t==='camera'||t==='mic'){
    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setStatus(t,'Not supported in this browser.',false);
+   setStatus(t,'Asking your browser… tap Allow in the popup.',false);
    navigator.mediaDevices.getUserMedia(t==='camera'?{video:true}:{audio:true}).then(function(stream){
     if(t==='camera'){var v=document.getElementById('tcs-perm-video');if(v){v.srcObject=stream;v.style.display='block';
       setTimeout(function(){stream.getTracks().forEach(function(x){x.stop()});v.style.display='none'},6000)}}
@@ -684,14 +697,23 @@ async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder
 document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
 <script>
-window.tcsEditProvider=function(idx){try{var p=typeof idx==="number"?providers[idx]:providers.find(function(x){return x.name===idx});if(!p)return;var pr=prompt("Starting price ₹ for "+p.name,p.price||"");if(pr===null)return;pr=Math.round(+String(pr).replace(/[,\s₹]/g,""));if(!(pr>=1&&pr<=100000)){alert("Enter a price between ₹1 and ₹1,00,000");return}p.price=pr;store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender();toast("Price updated ✓")}catch(e){}}; window.tcsDelProvider=function(idx){try{if(typeof idx!=="number")idx=providers.findIndex(function(p){return p.name===idx});if(idx<0||!providers[idx])return;var gone=providers[idx];var name=gone.name;
+window.__hfEditIdx=null;
+window.tcsEditProvider=function(idx){try{var p=typeof idx==="number"?providers[idx]:providers.find(function(x){return x.name===idx});if(!p)return;
+ window.__hfEditIdx=providers.indexOf(p);
+ $("pName").value=p.name||"";$("pPrice").value=p.price||"";
+ var svcName=String(p.svc||"").replace(/\s*·\s*Salem\s*$/,"");
+ var svc=SERVICES.find(function(x){return x.name===svcName});if(svc)$("pSvc").value=svc.id;
+ var btn=document.querySelector("#partnerForm button");if(btn)btn.textContent="Update my service ✓";
+ document.querySelector("#estimate").scrollIntoView({behavior:"smooth"});
+ toast("Editing "+p.name+" — change details, then tap Update my service");$("pName").focus();}catch(e){}};
+window.tcsDelProvider=function(idx){try{if(typeof idx!=="number")idx=providers.findIndex(function(p){return p.name===idx});if(idx<0||!providers[idx])return;var gone=providers[idx];var name=gone.name;
  var del=function(){providers.splice(idx,1);store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender();
   if(window.tcsUndo)tcsUndo("Service deleted",function(){providers.splice(Math.min(idx,providers.length),0,gone);store.set("sm_providers",providers);renderProviders();if(window.hfRender)hfRender()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else if(confirm("Delete "+name+"?"))del()}catch(e){}};
+ if(window.tcsConfirmDelete)tcsConfirmDelete(name,del);else del()}catch(e){}};
 window.tcsDelBooking=function(i){try{var gone=bookings[i];if(!gone)return;
  var del=function(){bookings.splice(i,1);store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();
   if(window.tcsUndo)tcsUndo("Booking deleted",function(){bookings.splice(Math.min(i,bookings.length),0,gone);store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender()})};
- if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+gone.id,del);else if(confirm("Delete this booking?"))del()}catch(e){}};
+ if(window.tcsConfirmDelete)tcsConfirmDelete("booking "+gone.id,del);else del()}catch(e){}};
 window.tcsShareBooking=function(i){try{var b=bookings[i];if(!b)return;
  var txt="HomeFix booking "+b.id+": "+b.svc+" on "+b.date+" "+b.time+" at "+b.area+" ("+b.status+")";
  if(window.tcsShare)tcsShare("HomeFix Booking",txt)}catch(e){}};
@@ -1114,8 +1136,11 @@ function build(){
   var b=document.createElement("button");b.type="button";b.textContent=it.t;
   b.onclick=function(){menu.classList.remove("open");
    var bd=document.getElementById("tcs-drawer-backdrop");if(bd)bd.classList.remove("open");
+   var href=it.el.getAttribute&&it.el.getAttribute("href");
    try{it.el.click();}catch(e){}
-   window.scrollTo({top:0,behavior:"smooth"});};
+   if(href&&href.charAt(0)==="#"&&href.length>1){var tgt=document.querySelector(href);
+    if(tgt)setTimeout(function(){tgt.scrollIntoView({behavior:"smooth"});},60);}
+   else window.scrollTo({top:0,behavior:"smooth"});};
   nav.appendChild(b);});
  var edit=document.getElementById("tcs-pm-edit");
  if(edit)menu.insertBefore(nav,edit);else menu.appendChild(nav);
@@ -1171,8 +1196,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){var CFG={"slug": "homefix", "name": "HomeFix", "tag": "Salem home services & booking", "topics": [["book service", "Choose a service, pick date and time, and confirm — booking details are saved for you."], ["estimate", "Estimator gives an approximate price before you book, so no surprise charges."], ["partner", "Partners can save a service profile in the app. HomeFix does not guarantee leads or customers; booking confirmation happens on WhatsApp."], ["plumber electrician", "Plumbing, electrical, cleaning, AC and more services are listed with prices."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
+ if(/\bac\b|air ?condition/.test(q)&&/price|cost|charge|rate|much/.test(q))return 'AC service in Salem starts at ₹499 (general service). Deep jet cleaning ₹899, AC fitting ₹1,499, gas refill ₹2,499. Use the Price estimate section for your exact job size — final price is confirmed before work starts.';
+ if(/plumber|tap|leak|pipe/.test(q)&&/price|cost|charge|rate|much/.test(q))return 'Plumber in Salem starts at ₹299 (tap / leak repair). Pipe block clear ₹449, motor service ₹699. Use Price estimate for your job.';
+ if(/electrician|fan|switch|wiring/.test(q)&&/price|cost|charge|rate|much/.test(q))return 'Electrician in Salem starts at ₹249 (switch / socket repair). Fan fitting ₹399, MCB work ₹499. Use Price estimate for your job.';
+ if(/cleaning|deep clean/.test(q)&&/price|cost|charge|rate|much/.test(q))return 'Home cleaning starts at ₹699 (bathroom) / ₹999 (kitchen). 1BHK deep clean ₹1,499, 2BHK ₹2,199.';
+ if(/plan|subscription|partner.*price|trial/.test(q))return 'Partner plans: Trial ₹10 for 1 day, Pilot ₹199/month, Popular ₹499/month, Pro ₹999/month. Booking is always free for customers. Open the Pricing section to choose.';
+ if(/price|cost|charge|rate|much/.test(q)&&/service|home|salem/.test(q))return 'Starting prices in Salem: Plumber ₹299, Electrician ₹249, AC Service ₹499, Home Cleaning ₹999, Painter ₹1,499, Carpenter ₹399. Tap a service card for the exact estimate.';
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Partner plans: Trial ₹10 for 1 day, Pilot ₹199/month, Popular ₹499/month, Pro ₹999/month. Booking is free for customers. Service starting prices are on each service card.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1190,7 +1221,7 @@ document.getElementById('tcsChatClose').onclick=function(){panel.classList.remov
 document.getElementById('tcsChatSend').onclick=function(){send()};
 input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
 var chips=document.getElementById('tcsChatChips');CFG.topics.slice(0,4).concat([['Price plans'],['Payment help'],['Login help']]).forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){send(t[0])};chips.appendChild(b)});
-document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';r.onresult=function(e){send(e.results[0][0].transcript)};r.start()};
+document.getElementById('tcsChatMic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice input is not supported in this browser. Please type your question.','ai');return}var r=new SR();r.lang='en-IN';var note=add('🎤 Listening… speak now','ai');r.onresult=function(e){note.remove();send(e.results[0][0].transcript)};r.onerror=function(ev){note.textContent='🎤 Voice input '+(ev&&ev.error==='not-allowed'?'is blocked — allow microphone in browser site settings, or type your question.':'did not work — please type your question.')};r.onend=function(){if(note.isConnected&&note.textContent.indexOf('Listening')>-1)note.textContent='🎤 No voice heard — tap 🎤 and speak, or type your question.'};try{r.start()}catch(e){note.textContent='🎤 Voice input could not start — please type your question.'}};
 window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 })();
 </script>
@@ -1249,8 +1280,8 @@ setTimeout(check,350);
 </script>
 <!--/tcs-login-visible-->
 
-<!-- homefix-azfix1 -->
-<style id="homefix-azfix1-css">
+<!-- homefix-azfix2 -->
+<style id="homefix-azfix2-css">
 html,body{overflow-x:clip!important;max-width:100%}
 input,select,textarea{font-size:16px;max-width:100%}
 .prov,.booking,.svc,.plan{overflow-wrap:anywhere;min-width:0}
@@ -1259,8 +1290,8 @@ img{max-width:100%}
 .btn,button{min-height:44px}
 @media(max-width:560px){.svc-grid{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap}}
 </style>
-<script id="homefix-azfix1-js">
-/* azfix1: working search (tcsSearch was undefined), re-apply after re-render, SW */
+<script id="homefix-azfix2-js">
+/* azfix2: working search (tcsSearch was undefined), re-apply after re-render, SW */
 (function(){
 window.tcsSearch=function(input,selector,noResultId){
  var q=String(input&&input.value||"").trim().replace(/\s+/g," ").toLowerCase(),shown=0;
@@ -1276,7 +1307,104 @@ function reapply(){
 ["bkList","provList","svcGrid"].forEach(function(id){
  var el=document.getElementById(id);
  if(el&&window.MutationObserver)new MutationObserver(function(){reapply();}).observe(el,{childList:true});});
-if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js?v=azfix1").catch(function(){});}catch(e){}}
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js?v=azfix2").catch(function(){});}catch(e){}}
+})();
+</script>
+
+<!-- homefix-azfix2 -->
+<style id="homefix-azfix2-css">
+section[id],#mybookings{scroll-margin-top:96px}
+.tcs-noresult{display:none;padding:14px;text-align:center;color:var(--mut,#64748b);font-weight:700}
+body{padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important}
+/* toasts: top, short, never cover booking/pay buttons */
+.toast{top:calc(74px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:translate(-50%,-90px)!important;z-index:900!important;pointer-events:none;max-width:min(92vw,520px)}
+.toast.show{transform:translate(-50%,0)!important}
+#tcs-toast{top:calc(132px + env(safe-area-inset-top,0px))!important;bottom:auto!important;z-index:901!important;max-width:min(92vw,520px);pointer-events:none}
+#tcs-toast button{pointer-events:auto}
+#tcs-offline{bottom:calc(196px + env(safe-area-inset-bottom,0px))!important;z-index:899!important}
+/* FAB stack: chat bottom-left, access + book bottom-right, clear of content */
+#tcsChatFab{z-index:950!important}
+#tcs-pay-redeem{z-index:951!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+#tcs-quick-add{z-index:952!important;bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
+#tcsChatPanel{z-index:960!important;max-height:calc(100dvh - 96px)}
+/* hide FABs while modal / drawer / chat / access card is open */
+body:has(.modal.open) #tcs-quick-add,body:has(.modal.open) #tcs-pay-redeem,body:has(.modal.open) #tcsChatFab,
+body:has(#tcs-profile-menu.open) #tcs-quick-add,body:has(#tcs-profile-menu.open) #tcs-pay-redeem,body:has(#tcs-profile-menu.open) #tcsChatFab,
+body:has(#tcsChatPanel.open) #tcsChatFab,body:has(#tcsChatPanel.open) #tcs-quick-add,body:has(#tcsChatPanel.open) #tcs-pay-redeem,
+body:has(#tcsRedeemCard:not([hidden])) #tcs-quick-add,body:has(#tcsRedeemCard:not([hidden])) #tcsChatFab{display:none!important}
+/* modals fully scrollable, nothing cut at bottom */
+.modal{align-items:start!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
+.sheet{max-height:calc(100dvh - 60px);overflow-y:auto;box-sizing:border-box}
+/* drawer identity wraps, never truncated/cramped */
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.logo small{letter-spacing:.12em}
+#tcsRedeemCard{max-height:calc(100dvh - 170px);overflow-y:auto}
+.hf2-close{float:right;border:0;background:#eef2f7;width:34px;height:34px;border-radius:50%;font-weight:800;cursor:pointer}
+#hf2-resched{position:fixed;inset:0;z-index:970;background:rgba(6,25,48,.66);display:none;place-items:center;padding:16px}
+#hf2-resched.open{display:grid}
+#hf2-resched .box{background:#fff;color:#111827;border-radius:20px;padding:22px;width:100%;max-width:400px;box-sizing:border-box}
+#hf2-resched input{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #d1d5db;border-radius:12px;font-size:16px;margin:10px 0}
+</style>
+<div id="hf2-resched" role="dialog" aria-label="Reschedule booking"><div class="box">
+<button type="button" class="hf2-close" id="hf2-resched-x" aria-label="Close">✕</button>
+<h3 style="margin:0 0 6px">📅 Reschedule booking</h3>
+<p class="hint" id="hf2-resched-info"></p>
+<label>New date</label><input type="date" id="hf2-resched-date">
+<button type="button" class="btn btn-org full" id="hf2-resched-save">Save new date ✓</button>
+</div></div>
+<script id="homefix-azfix2-js">
+(function(){
+var $=function(id){return document.getElementById(id)};
+/* access card close button */
+var card=$("tcsRedeemCard");
+if(card&&!card.querySelector(".hf2-close")){
+ var x=document.createElement("button");x.type="button";x.className="hf2-close";x.textContent="✕";x.setAttribute("aria-label","Close access code");
+ x.onclick=function(){card.hidden=true;};card.insertBefore(x,card.firstChild);}
+/* reschedule: inline date picker + feedback for completed/cancelled (was prompt()) */
+var reschedIdx=null;
+window.hfReschedule=function(i){var b=bookings[i];if(!b)return;
+ if(b.status==="Completed"){toast("This booking is completed — tap Book again for a new date 🔁");return;}
+ if(b.status==="Cancelled"){toast("This booking is cancelled — tap Book again to rebook 🔁");return;}
+ reschedIdx=i;$("hf2-resched-info").textContent=b.svc+" · "+b.id+" · current date "+(b.date||"");
+ var d=$("hf2-resched-date");d.min=istToday();d.value=b.date&&b.date>=istToday()?b.date:istToday();
+ $("hf2-resched").classList.add("open");setTimeout(function(){d.focus()},80);};
+$("hf2-resched-x").onclick=function(){$("hf2-resched").classList.remove("open");};
+$("hf2-resched").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});
+$("hf2-resched-save").onclick=function(){var b=bookings[reschedIdx];if(!b)return;
+ var d=$("hf2-resched-date").value;
+ if(!validDate(d)||d<istToday()){toast("Enter a valid date, today or later (IST) 📅");return;}
+ b.date=d;b.status="Booked";store.set("sm_bookings",bookings);renderBookings();if(window.hfRender)hfRender();
+ $("hf2-resched").classList.remove("open");toast("Rescheduled to "+d+" 📅");};
+/* share: always visible feedback */
+window.tcsShare=function(title,text){
+ function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)
+   return navigator.clipboard.writeText(text).then(function(){toast("Copied — paste anywhere to share ✅")})
+     .catch(function(){toast(text)});
+  toast(text);return Promise.resolve();}
+ if(navigator.share)return navigator.share({title:title,text:text})
+   .then(function(){toast("Shared ✅")}).catch(function(e){if(e&&e.name==="AbortError")return;return copy();});
+ return copy();};
+/* import: feedback when picker opens */
+var ib=$("tcs-import-btn");
+if(ib)ib.addEventListener("click",function(){toast("Choose your HomeFix backup file (.json) ⬆");});
+/* backup status: live record count, never stale "No data saved yet" */
+function recordCount(){var n=0;["sm_bookings","sm_providers","sm_reminders","sm_warranties"].forEach(function(k){
+ try{var v=JSON.parse(localStorage.getItem(k)||"[]");if(Array.isArray(v))n+=v.length;}catch(e){}});return n;}
+function backupStatus(){var el=$("tcs-backup-status");if(!el)return;
+ var last=localStorage.getItem("homefix_last_backup"),n=recordCount();
+ if(!last){el.innerHTML=n?("⚠️ <span class='warn'>No backup exported yet.</span> "+n+" record(s) saved in your account — export one now for extra safety.")
+   :"No records yet — add a booking or service, then export a backup.";}
+ else{var days=Math.floor((Date.now()-+last)/86400000);
+  el.innerHTML="Last backup: "+new Date(+last).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"})+" · "+n+" record(s) saved"+(days>=7?" — <span class='warn'>over a week ago, export a fresh backup.</span>":" ✅");}}
+/* search: clear autofilled values, hide no-result when query empty */
+function fixSearch(){document.querySelectorAll(".tcs-search").forEach(function(inp){
+  if(inp.value&&/@/.test(inp.value))inp.value="";
+  if(!inp.value){var nr=inp.parentElement&&inp.parentElement.querySelector(".tcs-noresult");
+   if(nr)nr.style.display="none";}});}
+fixSearch();backupStatus();
+document.addEventListener('DOMContentLoaded',function(){backupStatus();fixSearch();});
+setInterval(function(){backupStatus();fixSearch();},800);
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js?v=azfix2").catch(function(){});}catch(e){}}
 })();
 </script>
 </body>
