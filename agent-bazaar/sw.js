@@ -1,4 +1,4 @@
-const CACHE = 'agent-bazaar-v26-azfix4';
+const CACHE = 'agent-bazaar-v26-azfix4-logopng1';
 const ASSETS = ['./?v=azfix4','index.html?v=azfix4','styles.css?v=azfix4','core.js?v=azfix4','app.js?v=azfix4','manifest.webmanifest?v=azfix4','icon.svg?v=azfix4','https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
