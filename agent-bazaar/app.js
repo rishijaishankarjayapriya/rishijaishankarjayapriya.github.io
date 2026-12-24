@@ -100,7 +100,7 @@ function analyticsHTML(){
 
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
- en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Pricing',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">One simple subscription.</span>',heroP:'Get 200 free coins on signup. Use them for basic access to agents — resume, tutor, shop, reels and more. Advanced / full access needs a paid plan. Fair price in every country.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
+ en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Free',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">Free for now.</span>',heroP:'Free for now — all agents unlocked after Google login. No coins or payment needed. Replies are guided on-device responses, not a live large language model.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
  hi:{store:'स्टोर',favorites:'पसंदीदा',create:'आइडिया',earn:'बारे में',pricing:'कीमत',heroK:'हमारे agents · हर भाषा',heroH:'शक्तिशाली AI agents।<br><span class="grad">एक आसान subscription।</span>',heroP:'इस स्टोर के सभी agents Agent Bazaar बनाता और own करता है। आप बस उपयोग करें — per-use या subscription। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'आइडिया दें',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कैसे काम करता है'},
  es:{store:'Tienda',favorites:'Favoritos',create:'Idea',earn:'Info',pricing:'Precios',heroK:'Agentes propios · Todos los idiomas',heroH:'Agentes de IA potentes.<br><span class="grad">Una suscripción simple.</span>',heroP:'Agent Bazaar crea y es dueño de cada agente de esta tienda. Tú solo los usas: paga por uso o suscríbete. Todos los idiomas, precio justo en cada país.',ctaCreate:'Sugerir una idea',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo funciona'},
  ar:{store:'المتجر',favorites:'المفضلة',create:'فكرة',earn:'حول',pricing:'الأسعار',heroK:'وكلاؤنا · كل اللغات',heroH:'وكلاء ذكاء اصطناعي أقوياء.<br><span class="grad">اشتراك واحد بسيط.</span>',heroP:'Agent Bazaar يبني ويمتلك كل وكيل في هذا المتجر. أنت تستخدم فقط: ادفع لكل استخدام أو اشترك. كل اللغات، وسعر عادل في كل دولة.',ctaCreate:'اقترح فكرة',ctaBrowse:'تصفح الوكلاء',searchPh:'ابحث عن وكيل…',trending:'الوكلاء الرائجون',trendingSub:'الأكثر استخدامًا هذا الأسبوع',perUse:'/ استخدام',free:'مجاني',useAgent:'استخدم الوكيل',how:'كيف يعمل'},
@@ -233,11 +233,11 @@ function viewHome(){
       <div class="hero-grid"><div>
       <span class="kicker"><i></i>${t('heroK')}</span>
       <h1>${t('heroH')}</h1>
-      <p>${t('heroP')}</p><p class="hero-note">🎁 200 free coins added for every new user — basic access is free to start. Advanced / full access needs a paid plan.</p>
+      <p>${t('heroP')}</p><p class="hero-note">🎁 Free for now — all agents unlocked. No coins or payment needed.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#store">${t('ctaBrowse')} · from ${C.fmtAgent(0.19,state.country)} ↓</a>
         <button class="btn btn-ghost" data-demo="story-maker">▶ Try FREE agent</button>
-        <button class="btn btn-ghost" data-nav="pricing">Pricing · ${state.credits} ◉ coins</button>
+        <button class="btn btn-ghost" data-nav="pricing">Free access</button>
       </div></div>
       <div class="spotlight" aria-label="Featured agents">
         ${[...allAgents()].sort((x,y)=>y.uses-x.uses).slice(0,3).map(x=>`
@@ -279,7 +279,7 @@ function viewHome(){
       <div class="section-head"><h2>${t('how')}</h2></div>
       <div class="how">
         <div class="how-card"><div class="num">1</div><h3>Pick an agent</h3><p>Every agent here is built and owned by Agent Bazaar. Resume, tutor, shop, reels — ready to use instantly.</p></div>
-        <div class="how-card"><div class="num">2</div><h3>One session from ${C.fmtAgent(0.19,state.country)}</h3><p>Start with 200 free coins for basic access. One session includes up to 10 messages and deducts coins. Advanced / full access needs a paid plan.</p></div>
+        <div class="how-card"><div class="num">2</div><h3>Free sessions</h3><p>All agents are free for now. One session includes up to 10 messages.</p></div>
         <div class="how-card"><div class="num">3</div><h3>Speak your language</h3><p>English by default worldwide — type naturally and the agent replies in English.</p></div>
       </div>
       <div class="note">🏛️ <b>Platform-owned:</b> all agents, prompts and IP belong to Agent Bazaar. Users get a use-only licence — agents cannot be exported, cloned, resold or taken away. Idea suggestions are welcome; submitting an idea gives no ownership or revenue rights unless we sign a written agreement with you.</div>
@@ -292,7 +292,7 @@ function footerHTML(){
   return `<footer class="site">
     <b>Agent Bazaar</b> — AI agents by people, for the world.<br>
     All agents are built &amp; owned by Agent Bazaar · Use-only licence, no export/clone/resale · Prices auto-adjust by country · All languages welcome.<br>
-    Paid access unlocks only after FamApp email verification (exact amount + UTR) and access code entry. Your favorites, coins and idea submissions are saved on this device.<br>
+    All agents are free for now. Your favorites and idea submissions are saved on this device.<br>
     <a href="privacy.html">Privacy Policy</a> · <a href="privacy.html#terms">Terms of Use</a> · <a href="https://wa.me/919047070597" target="_blank" rel="noopener">WhatsApp Support</a>
   </footer>`;
 }
@@ -310,7 +310,7 @@ function viewFavorites(){
 function openAgent(id){
   const a0 = agentById(id); if(!a0) return;
   const a = withReviews(a0);
-  const cost = C.creditsFor(a.priceUSD, state.country);
+  const cost = 0; /* free for now */
   const fav = state.favorites.includes(a.id);
   openModal(`
     <div class="modal-head">
@@ -504,7 +504,7 @@ function agentReply(a, userText, lang){
 
 function openChat(id){
   const a = agentById(id); if(!a) return;
-  const cost = C.creditsFor(a.priceUSD, state.country);
+  const cost = 0; /* free for now */
   state.chats[id] = state.chats[id] || [];
   openModal(`
     <div class="chat-wrap">
@@ -683,58 +683,16 @@ function bindDashboard(){}
 
 /* ---------- pricing + demo checkout ---------- */
 function viewPricing(){
-  const c = C.country(state.country);
-  return `<div class="view">
-    <section class="hero"><span class="kicker"><i></i>${c.flag} ${c.name} pricing</span>
-      <h1 style="font-size:clamp(30px,7.6vw,46px)">Fair price,<br><span class="grad">every country.</span></h1>
-      <p><b>200 free coins</b> for every new user — basic access to start. Advanced / full access needs a paid plan. One session (up to 10 messages) starts at <b>${C.fmtAgent(0.19,state.country)}</b> in ${c.name}. Coins are universal — 1 coin = ₹1 in India, premium cash pricing in developed countries, moderate pricing in developing countries.</p>
-      <p class="mt"><span class="badge">MANUAL UPI</span> <span style="color:var(--muted);font-size:13.5px">Pay by UPI, submit UTR — status Pending Verification. FamApp email auto-verification checks exact unique amount + UTR about every 2 minutes; access code is emailed on match. Balance: <b style="color:var(--text)">${state.credits} ◉ coins</b> · Plan: <b style="color:var(--text)">${C.plan(state.plan).name}</b></span></p>
-    </section>
-    <div class="plans">
-      ${C.PLANS.map(p=>`<div class="plan ${p.id==='plus'?'hot':''}">
-        ${state.plan===p.id?'<span class="badge live current-tag">CURRENT</span>':''}
-        <div class="plan-name">${p.name}</div>
-        <div class="plan-price">${C.fmtPlan(p.id,state.country)}<small> / month</small></div>
-        <div style="color:var(--muted);font-size:13.5px">${p.credits.toLocaleString()} coins${p.id==='free'?' free on signup':' monthly'}</div>
-        <ul>${p.perks.map(x=>`<li>${x}</li>`).join('')}</ul>
-        <button class="btn ${p.id==='plus'?'btn-primary':'btn-ghost'} btn-block" data-plan="${p.id}" ${state.plan===p.id?'disabled':''}>
-          ${state.plan===p.id?'Current plan':(p.priceUSD?'Subscribe — UPI':'Switch to Free')}</button>
-      </div>`).join('')}
-    </div>
-    <div class="panel"><h3>Top up coins (manual UPI)</h3>
-      <p>Free agents cost 0 coins. Paid agent sessions cost <b>49–129 coins</b> (₹49–₹129 in India; ${C.fmtAgent(0.19,'US')}–${C.fmtAgent(0.99,'US')} in the USA) and deduct from your balance. One session includes up to 10 messages. Every new user gets <b>200 free coins</b> for basic access; advanced / full access needs a paid plan or top-up.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        ${[100,350,800].map(n=>`<button class="btn btn-ghost" data-topup="${n}">+${n} ◉ · ${C.fmtCredits(n,state.country)}</button>`).join('')}
-      </div>
-    </div>
-    <div class="panel"><h3>Payment requests</h3>
-      ${state.paymentRequests.length ? state.paymentRequests.map(r=>`<div class="kv"><span>${esc(r.title)} · ${C.fmtPaise(r.amountPaise||r.amountINR*100)} · Order ${esc(r.orderId||r.id)} · ${esc(r.email)} · UTR ${esc(r.utr)}</span><b>${r.status==='pending'?'⏳ Pending Verification — no access yet':r.status==='approved'?'✅ Approved — access unlocked':r.status==='revoked'?'🔒 Revoked — mismatch':'❌ Rejected'}</b></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(r))}">WhatsApp record</a><a class="btn btn-ghost btn-small" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+(r.orderId||r.id))}&body=${encodeURIComponent(pendingOrderText(r))}">Email order record</a><button class="btn btn-ghost btn-small" data-receipt="${state.paymentRequests.indexOf(r)}">📤 Share receipt</button><button class="btn btn-ghost btn-small" data-print-receipt="${state.paymentRequests.indexOf(r)}">🖨️ Print receipt</button></div>`).join('') : '<p>No payment request yet. Choose a plan, bundle or top-up and pay by UPI.</p>'}
-      <p style="color:var(--faint);font-size:12.5px">Pending Verification: no coins/plan until FamApp alert exact amount + UTR match and you enter the emailed access code. Email record is the central registry; WhatsApp is a backup record Muse cannot read automatically.</p>
-    </div>
-    <div class="panel"><h3>Access code</h3><p>After FamApp email verification, your access code will arrive by email. Paste it here.</p><input class="field" id="accessCodeIn" placeholder="Paste access code" style="width:100%"><button class="btn btn-primary mt" id="redeemAccessBtn" type="button">Unlock with access code</button></div><div class="panel"><h3>Country price table</h3>
-      <p>Starter/premium agent sessions (₹49/₹129 in India; $4.99/$12.99 in the USA), local price everywhere. All revenue goes to Agent Bazaar to build more agents.</p>
-      <div style="overflow-x:auto"><table class="tier"><thead><tr><th>Country</th><th>Currency</th><th>Starter session</th><th>Premium session</th><th>Plus plan</th><th>Pro plan</th></tr></thead>
-      <tbody>${C.COUNTRIES.map(x=>`<tr${x.code===state.country?' style="color:var(--amber);font-weight:800"':''}>
-        <td>${x.flag} ${x.name}</td><td>${x.currency}</td><td>${C.fmtAgent(0.19,x.code)}</td><td>${C.fmtAgent(0.99,x.code)}</td><td>${C.fmtPlan('plus',x.code)}/mo</td><td>${C.fmtPlan('pro',x.code)}/mo</td></tr>`).join('')}
-      </tbody></table></div>
-    </div>
-    ${footerHTML()}
-  </div>`;
+  return `<div class="view"><section class="hero"><span class="kicker"><i></i>Free access</span>
+  <h1 style="font-size:clamp(30px,7.6vw,46px)">Free for now,<br><span class="grad">all agents unlocked.</span></h1>
+  <p>No coins, top-up or payment is needed. Sign in with Google and use every agent. Agent replies are guided on-device responses — not a live large language model.</p>
+  <button class="btn btn-primary" data-nav="store">Browse agents</button></section></div>`;
 }
-
-function applyEntitlement(meta){
-  if(!meta) return;
-  if(meta.type==='plan'){ const p=C.plan(meta.planId); state.plan=p.id; state.credits+=p.credits; toast(`🎉 ${p.name} active · +${p.credits} ◉`); }
-  else if(meta.type==='credits'){ state.credits+=meta.credits; toast(`+${meta.credits} ◉ added`); }
-  save(); syncWallet(); render();
-}
-
 function pendingOrderText(r){return 'PAYVERIFY\nAPP: agent-bazaar\nORDER_ID: '+(r.orderId||r.id)+'\nITEM: '+r.title+'\nAMOUNT_PAISE: '+(r.amountPaise||r.amountINR*100)+'\nEMAIL: '+r.email+'\nUTR: '+r.utr;}
 async function shaHex(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(x).trim().toLowerCase()));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');}
 function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0));}
 async function redeemAccessCode(code){try{const [body,sig]=String(code||'').trim().split('.');if(!body||!sig)throw 0;const key=await crypto.subtle.importKey('jwk',C.PAYMENT.accessPublicKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(body));if(!ok)throw 0;const payload=JSON.parse(new TextDecoder().decode(b64uBytes(body)));if(payload.app!=='agent-bazaar'||payload.exp*1000<Date.now())throw 0;const r=state.paymentRequests.find(x=>(x.orderId||x.id)===payload.orderId&&x.status==='pending');if(!r)throw 0;if(payload.amountPaise!==(r.amountPaise||r.amountINR*100)||payload.emailHash!==await shaHex(r.email)||payload.utrHash!==await shaHex(r.utr))throw 0;if(state.paymentRequests.some(x=>x.utr===r.utr&&x.status==='approved'))throw 0;r.status='approved';r.approvedBy='FamApp email auto-verification';save();applyEntitlement(r.meta);toast('✅ Access code verified — unlocked');}catch(e){toast('Invalid / mismatched access code');}}
-function openCheckout(title, amountUSD, onDone, meta){
+function openCheckout(title, amountUSD, onDone, meta){ toast('Free for now — all agents unlocked'); return; /* disabled checkout */ if(false){
   const local = C.fmtUSDValue(amountUSD, state.country);
   const amountINR = Math.max(49, Math.round(amountUSD * 84));
   const orderId='AB-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
@@ -772,7 +730,7 @@ function openCheckout(title, amountUSD, onDone, meta){
     openModal(`<div class="panel" style="text-align:center"><style>@keyframes pvspin{to{transform:rotate(360deg)}}.pv-spin{width:44px;height:44px;margin:6px auto;border-radius:50%;border:5px solid #0003;border-top-color:#0b7a4b;animation:pvspin .9s linear infinite}</style><div class="pv-spin" aria-hidden="true"></div><h3>Wait few minutes, we are verifying your payment</h3><p>⏳ <b>Pending Verification</b> — access is not unlocked yet.<br>1) <b>Email order record (required)</b> tap and send it.<br>2) When the FamApp alert matches ${C.fmtPaise(amountPaise)}  + UTR exactly, your access code will arrive by email (checked every 2 minutes — check inbox/spam).<br>3) When the code arrives, paste it in the Access code box to unlock.</p><p>${esc(email)}</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="mailto:${C.PAYMENT.verifyEmail}?subject=${encodeURIComponent('PAYVERIFY '+orderId)}&body=${encodeURIComponent(pendingOrderText(req))}">Email order record (required)</a><a class="btn btn-ghost btn-block mt" target="_blank" rel="noopener" href="https://wa.me/919047070597?text=${encodeURIComponent(pendingOrderText(req))}">WhatsApp backup record</a><button class="btn btn-ghost btn-block mt" onclick="document.querySelector('#modalRoot').innerHTML=''">Close</button></div>`);
     toast('⏳ Verifying payment — please send the email record');
   };
-}
+}}
 
 /* ---------- modal + router ---------- */
 function openModal(html){

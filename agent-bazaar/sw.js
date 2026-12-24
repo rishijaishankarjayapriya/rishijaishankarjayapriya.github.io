@@ -1,5 +1,5 @@
-const CACHE = 'agent-bazaar-v26-azfix4-logopng1';
-const ASSETS = ['./?v=azfix4','index.html?v=azfix4','styles.css?v=azfix4','core.js?v=azfix4','app.js?v=azfix4','manifest.webmanifest?v=azfix4','icon.svg?v=azfix4','https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg'];
+const CACHE = 'agent-bazaar-v26-free1-logopng1-free1';
+const ASSETS = ['./?v=free1','index.html?v=free1','styles.css?v=free1','core.js?v=free1','app.js?v=free1','manifest.webmanifest?v=free1','icon.svg?v=free1','https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=azfix4'))));
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html?v=free1'))));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {

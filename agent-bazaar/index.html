@@ -154,7 +154,7 @@ try{
       <span id="countryFlag" aria-hidden="true">🇮🇳</span>
       <select id="countrySelect" aria-label="Country pricing"></select>
     </label>
-    <button class="wallet-chip" id="walletChip" data-nav="pricing" title="Your coins">
+    <button class="wallet-chip" id="walletChip" data-nav="pricing" title="Free access">
       <span class="coin" aria-hidden="true">◉</span><span id="walletCredits">200</span>
     </button>
   </div>
@@ -162,7 +162,7 @@ try{
 
 <div style="max-width:1100px;margin:0 auto;padding:0 14px">
 </div>
-<main id="app" tabindex="-1"><div class="empty" style="padding:48px 16px;text-align:center"><h3>Loading agents…</h3><p>200 free coins for every new user.</p></div></main>
+<main id="app" tabindex="-1"><div class="empty" style="padding:48px 16px;text-align:center"><h3>Loading agents…</h3><p>Free for now — all agents unlocked after Google login.</p></div></main>
 
 <nav class="bottomnav" aria-label="Main">
   <button data-nav="home" class="bn-item"><span class="bn-ico">⌂</span><span data-i18n="store">Store</span></button>
@@ -176,8 +176,8 @@ try{
 <div id="toastRoot" aria-live="polite"></div>
 
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="core.js?v=azfix4"></script>
-<script src="app.js?v=azfix4"></script>
+<script src="core.js?v=free1"></script>
+<script src="app.js?v=free1"></script>
 <footer style="text-align:center;padding:18px 16px 96px;font-size:.78rem;letter-spacing:.04em;color:#8a6d3b"><img src="https://rishijaishankarjayapriya.github.io/virelion-technologies/assets/virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.<div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div><div style="margin-top:10px"><a href="privacy.html" style="color:#8a6d3b;font-weight:700">Privacy Policy</a> · <a href="privacy.html#terms" style="color:#8a6d3b;font-weight:700">Terms of Use</a></div></footer>
 
 <!--tcs-wave2-->
@@ -731,10 +731,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique paise) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.'+CFG.name+' to see all plans with features. Trial starts at just ₹10.xx for 1 day in most apps.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
- if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/refund|cancel/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|tamil|hindi|english/.test(q))return CFG.name+' is English by default for the whole world.';
  if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
@@ -919,5 +919,20 @@ header,.topbar{padding-right:60px!important}
   window.virelionIsNativeApp = isNative;
 })();
 
-</script><!--/native-google-login--></body>
+</script><!--/native-google-login-->
+<style id="free-mode-css">#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"]{display:none!important}</style>
+<script id="free-mode-20261224">
+(function(){var slug="agent-bazaar";try{localStorage.setItem("tcs_access_"+slug,JSON.stringify({app:slug,plan:"Free",exp:4102444800}));}catch(e){}
+window.__freeForNow=true;
+["openCheckout","submitPayment","submitPay","openPay","showCheckout"].forEach(function(f){window[f]=function(){if(window.toast)toast("Free for now — all features unlocked");return false;};});
+var busy=false;
+function clean(){if(busy)return;busy=true;try{
+document.querySelectorAll('#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"],a[href="#pricing"]').forEach(function(e){e.remove();});
+document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||"").trim();var oc=(e.getAttribute&&e.getAttribute("onclick"))||"";if(/openCheckout|submitPayment|submitPay/.test(oc)||/^(pay\b|start ₹|see pricing|pricing$|access code|🔑 access code)/i.test(t))e.remove();});
+}finally{busy=false;}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
+new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body>
 </html>

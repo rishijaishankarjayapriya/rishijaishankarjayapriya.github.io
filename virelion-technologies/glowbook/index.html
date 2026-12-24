@@ -401,7 +401,7 @@ try{
       </div>
       <h3 class="serif" style="font-size:1.5rem;margin:1.6rem 0 1rem">GlowBook subscription — for your salon</h3>
       <div class="grid g4" id="planGrid" style="padding-top:1rem"></div>
-      <div class="note mt">Payment is by FamPay UPI. Access unlocks only when the exact amount + exact UTR both match — a screenshot cannot unlock it. The access code comes by email.</div>
+      <div class="note mt">GlowBook is free for now — all features are unlocked after Google login. No payment is needed.</div>
     </section>
 
     <!-- ACCOUNT -->
@@ -1359,9 +1359,9 @@ function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(w
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
  if(/price|plan|cost|charge|subscription|rate/.test(q))return 'GlowBook plans: Trial ₹10 for 1 day, Pilot ₹499/month, Popular ₹999/month, Pro ₹1,499/month. Customer memberships: Silver ₹999, Gold ₹1,999, Platinum ₹3,499 for 6 months. See Plans for features.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks automatically after exact amount + UTR match. Never share a screenshot alone.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. Your data syncs to your account, and you stay logged in on this device.';
- if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
+ if(/refund|cancel/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|english/.test(q))return CFG.name+' is in English for users everywhere. Please ask me in English.';
  if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
@@ -1509,7 +1509,7 @@ window.tcsPrintReport=function(title,lines){
  w.document.close();};
 /* ---- service worker (cache-bust for installed app) ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=azfix2').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=free1').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
 })();
 </script>
@@ -1649,5 +1649,20 @@ try{renderServices();updateBkSummary();}catch(e){}
   window.virelionIsNativeApp = isNative;
 })();
 
-</script><!--/native-google-login--></body>
+</script><!--/native-google-login-->
+<style id="free-mode-css">#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"]{display:none!important}</style>
+<script id="free-mode-20261224">
+(function(){var slug="glowbook";try{localStorage.setItem("tcs_access_"+slug,JSON.stringify({app:slug,plan:"Free",exp:4102444800}));}catch(e){}
+window.__freeForNow=true;
+["openCheckout","submitPayment","submitPay","openPay","showCheckout"].forEach(function(f){window[f]=function(){if(window.toast)toast("Free for now — all features unlocked");return false;};});
+var busy=false;
+function clean(){if(busy)return;busy=true;try{
+document.querySelectorAll('#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"],a[href="#pricing"]').forEach(function(e){e.remove();});
+document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||"").trim();var oc=(e.getAttribute&&e.getAttribute("onclick"))||"";if(/openCheckout|submitPayment|submitPay/.test(oc)||/^(pay\b|start ₹|see pricing|pricing$|access code|🔑 access code)/i.test(t))e.remove();});
+}finally{busy=false;}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
+new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body>
 </html>

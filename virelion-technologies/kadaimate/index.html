@@ -2216,7 +2216,7 @@ document.addEventListener("submit",e=>{
 
 /* service worker */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=azfix6").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=free1").catch(()=>{});
 }
 
 
@@ -2306,8 +2306,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
     const el=$("#accessState");if(!el)return;
     el.innerHTML=A.approved
       ?`<div class="live-banner">✅ LIVE MODE UNLOCKED — ${esc(A.shop||"Approved shop")} · ${esc(A.email||"")} · ${esc(A.plan||"License")} · License ••••${esc(String(A.key||"").slice(-4))}${A.expiresAt?` · ⏱️ <b>${leftText(A.expiresAt)}</b> · Valid until ${fmtWhen(A.expiresAt)}`:""} · All live features are open.</div>`
-      :(A.expiredAt?`<div class="demo-banner">⏱️ <b>${esc(A.expiredPlan||"Trial")} expired</b> (${fmtWhen(A.expiredAt)}). Demo mode continues — pay ₹10 to auto-unlock 24 hours of Live Mode again.</div>`
-      :`<div class="demo-banner">🧪 UNLIMITED DEMO MODE — try all modules, AI chatbot, POS and export with no limits. <b>₹10 / 1 day trial</b> pay to auto-unlock 24 hours of Live Mode.</div>`);
+      :(A.expiredAt?`<div class="demo-banner">⏱️ <b>${esc(A.expiredPlan||"Trial")} expired</b> (${fmtWhen(A.expiredAt)}). All features are free for now — no payment needed.</div>`
+      :`<div class="demo-banner">✅ FREE FOR NOW — all modules, AI chatbot, POS and export are unlocked. No payment needed.</div>`);
     const list=$("#adminList");
     if(list)list.innerHTML=A.requests.length?("<b>Requests ("+A.requests.length+") — tap to auto-fill the admin form</b>"+A.requests.slice(-6).reverse().map((r,i)=>
       `<div class="row"><div class="grow"><b>${esc(r.shop)}</b><small>${esc(r.owner)} · ${esc(r.email||"")} · ${esc(r.phone)} · ${esc(r.area||"")}</small></div><button type="button" class="tag gold" data-reqfill="${A.requests.length-1-i}" style="cursor:pointer;border:none">${reqCode(r)}</button></div>`).join("")):"";
@@ -2504,7 +2504,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
     <p class="note">No supplier listings yet. The marketplace opens only after real suppliers are onboarded and their prices are verified — no demo listings are shown as live.</p></div>
    <div class="card" style="grid-column:span 2"><h3>🛠️ Live Guides <small>honest — connects in the pilot</small></h3>
     ${[["💬 WhatsApp Business API","Meta app + WABA + phone verify + webhook backend → customer orders come directly to KadaiMate. Cost: Meta conversation charges, confirmed in the pilot."],
-       ["💳 Real UPI","Exact unique-paise UPI (9047070597@fam) + UTR + PAYVERIFY email → FamApp alert matches, a signed access code is emailed. No payment gateway."],
+       ["✅ Free access","KadaiMate is free for now. All features are unlocked after Google login. No payment is needed."],
        ["🧾 OCR Bill Scan","Google Vision / Tesseract backend → items, quantity and expiry auto-entered from a supplier bill photo."],
        ["📱 Android App","Play Store closed testing is in progress."],
        ["🖥️ Desktop App","Windows/Mac/Linux + printer support, coming soon."],
@@ -3410,5 +3410,19 @@ label{min-width:0}
   window.virelionIsNativeApp = isNative;
 })();
 
-</script><!--/native-google-login--></body>
+</script><!--/native-google-login-->
+<style id="free-mode-css">#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"],#access,.price-grid{display:none!important}</style>
+<script id="free-mode-20261224">
+(function(){try{localStorage.setItem("tcs_access_kadaimate",JSON.stringify({app:"kadaimate",plan:"Free",exp:4102444800}));}catch(e){}
+window.__freeForNow=true;
+["openCheckout","submitPayment","submitPay","openPay","showCheckout"].forEach(function(f){window[f]=function(){if(window.toast)toast("Free for now — all features unlocked");return false;};});
+var busy=false;function clean(){if(busy)return;busy=true;try{
+document.querySelectorAll('#tcs-pay-redeem,#access,.price-grid,a[href="#access"]').forEach(function(e){e.remove();});
+document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||"").trim();if(/₹10 Trial|Trial start|Join pilot|Book demo/i.test(t))e.remove();});
+}finally{busy=false;}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
+new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body>
 </html>
