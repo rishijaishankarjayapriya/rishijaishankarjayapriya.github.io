@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix16"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix17"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix16<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix17<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix16";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix17";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1530,7 +1530,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix16',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix17',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1714,7 +1714,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix16').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix17').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1968,7 +1968,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix16')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix17')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3255,7 +3255,7 @@ window.__rfSanitizeCalHtml=sanitizeCalHtml;
 window.tcsExportBackup=function(){
  /* save current fields first via a synthetic input on a work field */
  var anchor=$('pShop');if(anchor)anchor.dispatchEvent(new Event('input',{bubbles:true}));
- var payload={app:'reelforge',name:'ReelForge',version:'azfix16',
+ var payload={app:'reelforge',name:'ReelForge',version:'azfix17',
   exportedAt:new Date().toISOString(),data:collect11(),profile:safeProfile()};
  download11(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
   'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
@@ -4194,7 +4194,7 @@ function cacheGuard14(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix16',
+   navigator.serviceWorker.register('sw.js?v=azfix17',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4210,8 +4210,8 @@ function cacheGuard14(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix16'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix16','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix17','1');
     }catch(e){}
     location.reload();
    });
@@ -4417,7 +4417,7 @@ function cacheGuard15(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix16',
+   navigator.serviceWorker.register('sw.js?v=azfix17',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4433,8 +4433,8 @@ function cacheGuard15(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix16'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix16','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix17','1');
     }catch(e){}
     location.reload();
    });
@@ -4808,7 +4808,7 @@ function cacheGuard16(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix16',
+   navigator.serviceWorker.register('sw.js?v=azfix17',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4824,8 +4824,8 @@ function cacheGuard16(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix16'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix16','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix17','1');
     }catch(e){}
     location.reload();
    });
@@ -4866,6 +4866,318 @@ function init16(){
 if(document.readyState==='loading')
  document.addEventListener('DOMContentLoaded',init16);
 else init16();
+})();
+</script>
+<style id="reelforge-azfix17-css">
+/* azfix17 toast/FAB/share. Root bug azfix16: share opens via CSS class
+   .open{display:grid} but sync tested style.display, so rf-share-open
+   was stripped and FABs returned over the share dialog, toasts covering
+   its buttons. azfix17 syncs from class, hides FABs under every
+   panel/dialog (class + :has), removes bottom nav under FABs, one
+   safe-area FAB row, plain toast pointer-events-none. */
+.bottom-nav{display:none!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#tcsChatFab{left:12px!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;min-height:48px;max-width:calc(50vw - 18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+#tcs-pay-redeem{right:12px!important;left:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+#tcsRedeemOpen{min-height:48px;max-width:calc(50vw - 18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+#tcsChatPanel{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 96px)}
+#tcsRedeemCard{bottom:60px!important;width:min(330px,calc(100vw - 24px))!important;max-height:calc(100dvh - 96px)}
+body.rf-share-open #tcsChatFab,body.rf-share-open #tcs-pay-redeem,body.rf-confirm-open #tcsChatFab,body.rf-confirm-open #tcs-pay-redeem,body.rf-chat-open #tcsChatFab,body.rf-chat-open #tcs-pay-redeem,body.rf-access-open #tcsChatFab,body.rf-access-open #tcs-pay-redeem,body.rf-drawer-open #tcsChatFab,body.rf-drawer-open #tcs-pay-redeem,body.rf-gate-open #tcsChatFab,body.rf-gate-open #tcs-pay-redeem,body:has(#rf-share-overlay.open) #tcsChatFab,body:has(#rf-share-overlay.open) #tcs-pay-redeem,body:has(#rf-confirm-overlay.open) #tcsChatFab,body:has(#rf-confirm-overlay.open) #tcs-pay-redeem,body:has(#tcsChatPanel.open) #tcsChatFab,body:has(#tcsChatPanel.open) #tcs-pay-redeem{visibility:hidden!important;pointer-events:none!important}
+#toast{pointer-events:none!important;max-width:min(92vw,520px);box-sizing:border-box;word-break:break-word;text-align:center;left:50%;transform:translateX(-50%)}
+#tcs-toast{pointer-events:none!important;max-width:min(92vw,520px);box-sizing:border-box;word-break:break-word;left:50%;transform:translateX(-50%)}
+#tcs-toast button{pointer-events:auto!important;min-height:44px}
+#rf-share-overlay{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#rf-share-card{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+#rf-share-text{max-height:36dvh;box-sizing:border-box}
+.rf-share-row{display:flex;flex-wrap:wrap;gap:10px}
+.rf-share-row button{flex:1 1 118px;min-height:48px}
+.rf-share-row button[disabled]{opacity:.55}
+#rf-share-close{min-width:44px;min-height:44px}
+#tcsChatFab:focus-visible,#tcsRedeemOpen:focus-visible,.rf-share-row button:focus-visible,#rf-share-close:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+</style>
+<script id="reelforge-azfix17-js">
+/* azfix17 toast/FAB/share: class-based floater sync (self-healing if an
+   older sync strips rf-share-open), toast dedupe + no toast over share
+   dialog (status line is feedback), share Copy/WhatsApp/Share read the
+   dialog textarea, double-tap guarded, popup-block/cancel reported in
+   status, Esc/backdrop/X close with focus return + scroll lock, chat
+   and access FAB panels mutually exclusive. Auth bridge untouched. */
+(function(){
+window.__REELFORGE_VERSION='azfix17';
+var $=function(id){return document.getElementById(id)};
+function isOpen17(el){return !!(el&&(el.classList.contains('open')||(el.style&&el.style.display&&el.style.display!=='none')))}
+function shareOpen17(){return isOpen17($('rf-share-overlay'))}
+function confirmOpen17(){return isOpen17($('rf-confirm-overlay'))}
+function chatOpen17(){var p=$('tcsChatPanel');return !!(p&&p.classList.contains('open'))}
+function accessOpen17(){var c=$('tcsRedeemCard');return !!(c&&!c.hidden)}
+function drawerOpen17(){var m=$('tcs-profile-menu');return !!(m&&m.classList.contains('open'))}
+function panelOpen17(){return shareOpen17()||confirmOpen17()||chatOpen17()||accessOpen17()}
+window.__rfShareOpen17=shareOpen17;window.__rfPanelOpen17=panelOpen17;
+var scrollLocked17=false,prevOverflow17='';
+function lockScroll17(on){
+ if(on&&!scrollLocked17){prevOverflow17=document.body.style.overflow||'';document.body.style.overflow='hidden';scrollLocked17=true}
+ else if(!on&&scrollLocked17){document.body.style.overflow=prevOverflow17;scrollLocked17=false}
+}
+function headerH17(){
+ if(window.__rfHeaderH)try{return window.__rfHeaderH()}catch(e){}
+ var h=document.querySelector('header');var v=h?Math.ceil(h.getBoundingClientRect().height):0;
+ return (v>40&&v<220)?v:104;
+}
+function visible17(e){
+ if(!e)return false;
+ var cs=window.getComputedStyle?getComputedStyle(e):null;
+ if(cs&&(cs.display==='none'||cs.visibility==='hidden'))return false;
+ var r=e.getBoundingClientRect();return r.height>0&&r.width>0;
+}
+function fabBase17(){
+ var base=76;
+ ['tcsChatFab','tcsRedeemOpen'].forEach(function(id){
+  var e=$(id);if(!visible17(e))return;
+  var clearance=(window.innerHeight||0)-e.getBoundingClientRect().top+14;
+  if(clearance>base&&clearance<320)base=clearance;
+ });
+ return Math.round(base);
+}
+window.__rfToastBase17=fabBase17;
+function restack17(){
+ var plain=$('toast'),undo=$('tcs-toast');if(!plain&&!undo)return;
+ var plainOn=!!(plain&&plain.classList.contains('show')&&plain.textContent.trim());
+ var plainH=plainOn?(plain.getBoundingClientRect().height||plain.offsetHeight||48):0;
+ if(panelOpen17()&&!drawerOpen17()){
+  var top=headerH17()+10;
+  if(plain){plain.style.top='calc('+top+'px + env(safe-area-inset-top,0px))';plain.style.bottom='auto'}
+  if(undo){undo.style.top='calc('+(top+(plainOn?plainH+10:0))+'px + env(safe-area-inset-top,0px))';undo.style.bottom='auto'}
+ }else{
+  var base=fabBase17();
+  if(plain){plain.style.bottom='calc('+base+'px + env(safe-area-inset-bottom,0px))';plain.style.top='auto'}
+  if(undo){undo.style.bottom='calc('+(base+(plainOn?plainH+10:0))+'px + env(safe-area-inset-bottom,0px))';undo.style.top='auto'}
+ }
+}
+window.__rfStackToasts17=restack17;window.__rfStackToasts=restack17;window.__rfToastBase=fabBase17;
+function restackSoon17(){restack17();if(window.requestAnimationFrame)requestAnimationFrame(restack17);[80,360].forEach(function(ms){setTimeout(restack17,ms)})}
+var syncing17=false;
+function setBody17(cls,on){if(document.body.classList.contains(cls)!==!!on)document.body.classList.toggle(cls,!!on)}
+function sync17(){
+ if(syncing17)return drawerOpen17();
+ syncing17=true;
+ try{
+  if(shareOpen17()||confirmOpen17()){
+   var cp17=$('tcsChatPanel');if(cp17&&cp17.classList.contains('open'))cp17.classList.remove('open');
+   var ac17=$('tcsRedeemCard');if(ac17&&!ac17.hidden)ac17.hidden=true;
+  }
+  if(drawerOpen17()){
+   var cp18=$('tcsChatPanel');if(cp18&&cp18.classList.contains('open'))cp18.classList.remove('open');
+   var ac18=$('tcsRedeemCard');if(ac18&&!ac18.hidden)ac18.hidden=true;
+  }
+  setBody17('rf-share-open',shareOpen17());
+  setBody17('rf-confirm-open',confirmOpen17());
+  setBody17('rf-chat-open',chatOpen17());
+  setBody17('rf-access-open',accessOpen17());
+  setBody17('rf-drawer-open',drawerOpen17());
+  lockScroll17(shareOpen17()||confirmOpen17());
+  var menu17=$('tcs-profile-menu');
+  if(menu17)menu17.setAttribute('aria-hidden',drawerOpen17()?'false':'true');
+  ['tcs-profile-btn','tcs-hamburger'].forEach(function(id){
+   var b=$(id);if(b)b.setAttribute('aria-expanded',drawerOpen17()?'true':'false');
+  });
+  var fabHidden=panelOpen17()||drawerOpen17();
+  ['tcsChatFab','tcsRedeemOpen'].forEach(function(id){
+   var b=$(id);if(!b)return;
+   if(fabHidden)b.setAttribute('aria-hidden','true');else b.removeAttribute('aria-hidden');
+   b.tabIndex=fabHidden?-1:0;
+  });
+ }finally{syncing17=false}
+ restack17();return drawerOpen17();
+}
+window.__rfSyncFloaters17=sync17;window.__rfSyncFloaters16=sync17;window.__rfSyncFloaters=sync17;window.__rfDrawerSync=sync17;
+var lastToast17={text:'',at:0};
+if(window.toast&&!window.toast.__rf17){
+ var origToast17=window.toast;
+ var wrappedToast17=function(t){
+  var text=String(t==null?'':t);
+  if(shareOpen17()){var s=$('rf-share-status');if(s&&text)s.textContent=text;return}
+  var now=Date.now();
+  if(text&&text===lastToast17.text&&now-lastToast17.at<800)return;
+  lastToast17={text:text,at:now};
+  var r=origToast17.apply(this,arguments);restackSoon17();return r;
+ };
+ wrappedToast17.__rf17=true;window.toast=wrappedToast17;
+}
+['tcsToast','tcsUndo'].forEach(function(name){
+ var orig=window[name];
+ if(orig&&!orig.__rf17){
+  var wrapped=function(){var r=orig.apply(this,arguments);restackSoon17();return r};
+  wrapped.__rf17=true;window[name]=wrapped;
+ }
+});
+window.addEventListener('resize',restackSoon17);
+window.addEventListener('orientationchange',restackSoon17);
+var shareTrigger17=null,shareBusy17=false;
+function shareStatus17(t){var s=$('rf-share-status');if(s)s.textContent=t}
+function shareText17(){var ta=$('rf-share-text');return ta?ta.value:''}
+function setShareBusy17(on){
+ shareBusy17=!!on;
+ ['rf-share-copy','rf-share-wa','rf-share-native'].forEach(function(id){var b=$(id);if(b)b.disabled=!!on});
+}
+window.__rfShareBusy17=function(){return shareBusy17};
+function closeShare17(){
+ var o=$('rf-share-overlay');if(o)o.classList.remove('open');
+ setShareBusy17(false);sync17();
+ if(shareTrigger17&&shareTrigger17.focus&&document.contains(shareTrigger17)){
+  try{shareTrigger17.focus({preventScroll:true})}catch(e){shareTrigger17.focus()}
+ }
+ shareTrigger17=null;
+}
+window.__rfCloseShare17=closeShare17;window.__rfCloseShare=closeShare17;
+if(window.__rfOpenShare&&!window.__rfOpenShare.__rf17){
+ var origOpenShare17=window.__rfOpenShare;
+ var wrappedOpenShare17=function(title,text){
+  var ae=document.activeElement;
+  if(ae&&ae!==document.body&&ae.id!=='rf-share-copy')shareTrigger17=ae;
+  var r=origOpenShare17.apply(this,arguments);
+  setShareBusy17(false);sync17();restackSoon17();return r;
+ };
+ wrappedOpenShare17.__rf17=true;window.__rfOpenShare=wrappedOpenShare17;
+}
+function copyShare17(){
+ var text=shareText17();
+ function done(){shareStatus17('Copied ✅ Paste it in WhatsApp, Instagram or anywhere.');setShareBusy17(false)}
+ function fail(){
+  shareStatus17('Copy failed — long-press the text above and copy it manually.');
+  var ta=$('rf-share-text');if(ta){ta.focus();ta.select()}
+  setShareBusy17(false);
+ }
+ function legacy(){
+  try{var ta=$('rf-share-text');ta.focus();ta.select();
+   var ok=document.execCommand&&document.execCommand('copy');
+   if(ok)done();else fail();
+  }catch(e){fail()}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  return navigator.clipboard.writeText(text).then(done).catch(legacy);
+ legacy();return Promise.resolve();
+}
+function whatsAppShare17(){
+ var text=shareText17();
+ if(!text.trim()){setShareBusy17(false);return}
+ var url=window.__rfWhatsAppShareUrl?window.__rfWhatsAppShareUrl(text):
+  'https://api.whatsapp.com/send?text='+encodeURIComponent(text);
+ var win=null;try{win=window.open(url,'_blank');if(win)win.opener=null}catch(e){}
+ if(win)shareStatus17('Opening WhatsApp… pick a chat and tap send. Your text stays here too.');
+ else shareStatus17('WhatsApp could not open here — tap Copy text and paste it in WhatsApp.');
+ setTimeout(function(){setShareBusy17(false)},600);
+}
+function nativeShare17(){
+ var text=shareText17();
+ var titleEl=$('rf-share-title');
+ var title=titleEl?titleEl.textContent.replace(/^Share\s*[—-]\s*/,''):'ReelForge';
+ if(!navigator.share){
+  shareStatus17('Share apps are not available in this browser — tap Copy text or WhatsApp instead.');
+  setShareBusy17(false);return Promise.resolve();
+ }
+ shareStatus17('Opening share…');
+ var timedOut=false;
+ var timer=setTimeout(function(){timedOut=true;setShareBusy17(false);
+  shareStatus17('Share is taking long — tap Copy text instead, your text is safe above.')},8000);
+ return navigator.share({title:title,text:text}).then(function(){
+  clearTimeout(timer);setShareBusy17(false);
+  if(!timedOut)shareStatus17('Shared ✅');
+ }).catch(function(e){
+  clearTimeout(timer);setShareBusy17(false);
+  if(e&&e.name==='AbortError')shareStatus17('Share cancelled — your text is still here. Tap Copy text to share it.');
+  else shareStatus17('Share failed here — tap Copy text or WhatsApp instead.');
+ });
+}
+document.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||!t.closest)return;
+ var b=t.closest('#rf-share-copy,#rf-share-wa,#rf-share-native,#rf-share-close,#rf-share-close2');
+ if(b){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  if(b.id==='rf-share-close'||b.id==='rf-share-close2'){closeShare17();return}
+  if(shareBusy17)return;
+  setShareBusy17(true);
+  if(b.id==='rf-share-copy')copyShare17();
+  else if(b.id==='rf-share-wa')whatsAppShare17();
+  else nativeShare17();
+  return;
+ }
+ if(t.id==='rf-share-overlay'){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();closeShare17();return;
+ }
+ if(t.closest('#tcsChatFab')){
+  if(!chatOpen17()){var card=$('tcsRedeemCard');if(card)card.hidden=true}
+  setTimeout(sync17,30);
+ }else if(t.closest('#tcsRedeemOpen')){
+  if(!accessOpen17()){var p=$('tcsChatPanel');if(p)p.classList.remove('open')}
+  setTimeout(sync17,30);
+ }else if(t.closest('#tcsChatClose'))setTimeout(sync17,30);
+},true);
+window.addEventListener('keydown',function(ev){
+ if(ev.key!=='Escape')return;
+ if(shareOpen17()){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();closeShare17();return;
+ }
+ if(confirmOpen17()){var o=$('rf-confirm-overlay');if(o)o.classList.remove('open');sync17()}
+},true);
+function cacheGuard17(){
+ try{
+  var meta=document.querySelector('meta[name="reelforge-version"]');
+  var pageVer=meta?meta.getAttribute('content'):'';
+  var want=new URLSearchParams(location.search).get('v');
+  if(want&&pageVer&&want!==pageVer&&!sessionStorage.getItem('rf_cache_reload_'+want)){
+   sessionStorage.setItem('rf_cache_reload_'+want,'1');
+   var u=new URL(location.href);u.searchParams.set('v',want);u.searchParams.set('_rf',String(Date.now()));
+   location.replace(u.toString());return true;
+  }
+  if(pageVer==='azfix17'&&location.search.indexOf('_rf=')>-1){
+   var u2=new URL(location.href);u2.searchParams.delete('_rf');
+   history.replaceState(null,'',u2.pathname+u2.search+u2.hash);
+  }
+ }catch(e){}
+ if('serviceWorker' in navigator){
+  try{
+   navigator.serviceWorker.register('sw.js?v=azfix17',{updateViaCache:'none'}).then(function(reg){
+    if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+    reg.addEventListener('updatefound',function(){
+     var nw=reg.installing;if(!nw)return;
+     nw.addEventListener('statechange',function(){
+      if(nw.state==='installed'&&navigator.serviceWorker.controller)nw.postMessage({type:'SKIP_WAITING'});
+     });
+    });
+    if(reg.update)reg.update().catch(function(){});
+   }).catch(function(){});
+   var hadController=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController)return;
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix17','1')}catch(e){}
+    location.reload();
+   });
+  }catch(e){}
+ }
+ return false;
+}
+window.__rfCacheGuard17=cacheGuard17;window.__rfCacheGuard=cacheGuard17;
+function init17(){
+ sync17();cacheGuard17();restackSoon17();
+ if(window.MutationObserver){
+  var mo=new MutationObserver(function(){sync17()});
+  ['rf-share-overlay','rf-confirm-overlay','tcsChatPanel','tcs-profile-menu','tcs-drawer-backdrop'].forEach(function(id){
+   var el=$(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class','style']});
+  });
+  var card=$('tcsRedeemCard');
+  if(card)mo.observe(card,{attributes:true,attributeFilter:['hidden','class','style']});
+  mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(window.ResizeObserver){
+   var ro=new ResizeObserver(function(){restack17()});
+   var plain=$('toast'),undo=$('tcs-toast');
+   if(plain)ro.observe(plain);if(undo)ro.observe(undo);
+  }
+ }
+ [600,1800].forEach(function(ms){setTimeout(function(){sync17()},ms)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init17);
+else init17();
 })();
 </script>
 </body>
