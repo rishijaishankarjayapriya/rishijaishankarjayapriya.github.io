@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix7"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix7<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix8<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix8";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1113,7 +1113,7 @@ function openDrawer(){showProfileBtn();
 function openApp(){setLoading(false);say("");gate.hidden=true;closeDrawer();showProfileBtn();
  pullSync();startSyncWatch();}
 function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
- if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||/password|passwd|auth|session|token|_users$/i.test(k))continue;
+ if(/^sb-/.test(k)||/^tcs_profile_/.test(k)||k==="rf_local_edit_ts"||k==="tcs_sync_ts_"+SLUG||/password|passwd|auth|session|token|_users$/i.test(k))continue;
  var _v=localStorage.getItem(k);if(window.__virelionScrubString)_v=window.__virelionScrubString(_v);d[k]=window.__tcsPurgeString?window.__tcsPurgeString(_v):_v;}return d;}
 function pushRow(app,data){if(!user||syncOff)return Promise.resolve(false);
  var row={user_id:user.id,app:app,data:data,updated_at:new Date().toISOString()};
@@ -1132,11 +1132,15 @@ function fetchRow(app){if(syncOff)return Promise.resolve(null);var c=client();
   "&app=eq."+encodeURIComponent(app)).then(function(r){
   return (r.ok&&r.json&&r.json[0]&&r.json[0].data)||null;});}
 function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
- if(h===lastHash)return;lastHash=h;
- pushRow(SLUG,{keys:d,ts:Date.now()}).then(function(ok){if(ok)localStorage.setItem("tcs_sync_ts_"+SLUG,String(Date.now()));});}
+ if(h===lastHash)return;var ts=Date.now();
+ pushRow(SLUG,{keys:d,ts:ts}).then(function(ok){
+  if(ok){lastHash=h;localStorage.setItem("tcs_sync_ts_"+SLUG,String(ts));}
+  else lastHash="";}).catch(function(){lastHash="";});}
 function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
+  var editTs=+localStorage.getItem("rf_local_edit_ts")||0;
+  if(cloud.keys&&editTs>(cloud.ts||0)&&editTs>localTs){lastHash="";pushSync();return;}
   if(cloud.keys&&(cloud.ts||0)>localTs){Object.keys(cloud.keys).forEach(function(k){
    if(!/password|auth|session|token|_users$/i.test(k)){var _cv=cloud.keys[k];if(window.__virelionScrubString)_cv=window.__virelionScrubString(_cv);localStorage.setItem(k,window.__tcsPurgeString?window.__tcsPurgeString(_cv):_cv)}});lastHash="";setTimeout(function(){try{pushSync();}catch(e){}},500);if(window.__tcsSamplePurgedReload!==1){window.__tcsSamplePurgedReload=1;var _raw=JSON.stringify(cloud.keys);if(window.__tcsPurgeString&&window.__tcsPurgeString(_raw)!==_raw)setTimeout(function(){location.reload();},800);}
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
@@ -1395,7 +1399,7 @@ try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>D
 open.onclick=function(){card.hidden=!card.hidden;};
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);if(window.toast)toast("✅ Access unlocked");setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";if(window.toast)toast("❌ Invalid / mismatched access code");}};})();
 </script>
 
 <!-- tcs-chatbot-ai v1 -->
@@ -1500,7 +1504,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix7',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix8',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1682,7 +1686,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix7').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix8').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1936,7 +1940,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix7')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix8')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -1953,7 +1957,7 @@ body.rf-gate-open #tcsChatFab,body.rf-gate-open .tcs-fab{display:none!important}
 <script id="reelforge-azfix5-js">
 /* azfix5: calendar-search autofill, text-share feedback, logout markup/email, stale toast */
 (function(){
-window.__REELFORGE_VERSION='azfix7';
+window.__REELFORGE_VERSION='azfix8';
 var $=function(id){return document.getElementById(id)};
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -2111,7 +2115,7 @@ body.rf-share-open #tcsChatFab,body.rf-share-open #tcs-quick-add,body.rf-share-o
 /* azfix6: text-share dialog, toast stack, calendar initial, logout email,
    clear-shop refill, AI preview status, another-version/surprise guarantee */
 (function(){
-window.__REELFORGE_VERSION='azfix7';
+window.__REELFORGE_VERSION='azfix8';
 var $=function(id){return document.getElementById(id)};
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -2377,7 +2381,7 @@ body.rf-confirm-open #tcsChatFab,body.rf-confirm-open #tcsChatPanel{display:none
 /* azfix7: AI calendar/share/sync answers, AI button state, share reel/poster
    feedback + dialog fallback, toast stack, shop sync, another poster */
 (function(){
-window.__REELFORGE_VERSION='azfix7';
+window.__REELFORGE_VERSION='azfix8';
 var $=function(id){return document.getElementById(id)};
 
 /* ---------- toast stack: plain above AI button, undo above plain ---------- */
@@ -2434,7 +2438,7 @@ function aiAnswer(q){
  if(/another|surprise|different version|new version/.test(q))
   return '🔄 Another version always gives a different script/caption. 🎲 Surprise headline always changes the poster headline and theme. Undo can bring back the previous script/caption.';
  if(/sync|saved|save|backup|cloud/.test(q))
-  return '💾 Your shop name syncs across Poster, Reel, Caption and Calendar (fields you typed differently are not overwritten). Work saves on this device and syncs to your signed-in account; export a backup for extra safety.';
+  return window.__rfSyncAnswer?window.__rfSyncAnswer():'💾 Your shop name and phone sync across Poster, Reel, Caption and Calendar. Work saves on this device and syncs to your signed-in account; export a backup for extra safety.';
  if(/ai voice|voice.*download|download.*voice/.test(q))
   return '🔊 AI voice plays in Preview only. The downloaded reel has music + subtitles; record your own voice to embed voice in the file.';
  return null;
@@ -2585,6 +2589,144 @@ function init7(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init7);
 else init7();
+})();
+</script>
+<style id="reelforge-azfix8-css">
+/* azfix8: toasts above share/access dialogs, drawer sync+phone lines */
+#toast{z-index:2147483640!important;pointer-events:auto}
+#tcs-toast{z-index:2147483640!important}
+#rf-share-overlay{z-index:2147483200!important}
+#tcs-pay-redeem{z-index:2147483000!important}
+#tcs-pm-phone,#tcs-pm-sync{font-size:13px;font-weight:700;opacity:.85;margin:2px 0;word-break:break-word}
+</style>
+<script id="reelforge-azfix8-js">
+/* azfix8: share/access toast visibility, sync timestamp + local-edit guard,
+   AI sync answer with time, profile phone apply/sync, auth-hash cleanup */
+(function(){
+window.__REELFORGE_VERSION='azfix8';
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- sync timestamp helpers ---------- */
+function syncTs(){try{return +localStorage.getItem('tcs_sync_ts_reelforge')||0}catch(e){return 0}}
+function fmtTs(ts){
+ if(!ts)return 'not synced yet';
+ try{return new Date(ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}
+ catch(e){return new Date(ts).toISOString()}
+}
+window.__rfSyncTs=syncTs;window.__rfFmtSyncTs=fmtTs;
+window.__rfSyncAnswer=function(){
+ var ts=syncTs();
+ return '💾 Your shop name and phone sync across Poster, Reel, Caption and Calendar (fields you typed differently are not overwritten). Work saves on this device and syncs to your signed-in account. Last synced: '+fmtTs(ts)+(ts?'.':'. It syncs automatically after login when you are online.')+' Export a backup for extra safety.';
+};
+
+/* local-edit timestamp: newer local edits must not be overwritten by pull */
+document.addEventListener('input',function(e){
+ if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')){
+  try{localStorage.setItem('rf_local_edit_ts',String(Date.now()))}catch(err){}
+ }
+},true);
+
+/* ---------- profile phone: apply to poster/reel, show in drawer ---------- */
+var PHONE=['pPhone','rPhone'],lastPhone='';
+function profile8(){try{return JSON.parse(localStorage.getItem('tcs_profile_reelforge')||'null')||{}}catch(e){return{}}}
+function drawerLine(id,afterId,text){
+ var menu=$('tcs-profile-menu');if(!menu)return;
+ var d=$(id);
+ if(!d){d=document.createElement('div');d.id=id;
+  var a=$(afterId);
+  if(a&&a.parentNode)a.parentNode.insertBefore(d,a.nextSibling);else menu.appendChild(d)}
+ d.textContent=text;d.style.display=text?'':'none';
+}
+function applyProfilePhone(){
+ var p=profile8(),phone=(p.phone||'').trim();
+ if(phone){
+  var pp=$('pPhone');if(pp&&!pp.value.trim())pp.value=phone;
+  var rp=$('rPhone');if(rp&&!rp.value.trim())rp.value=phone;
+  if(!lastPhone)lastPhone=phone;
+ }
+ drawerLine('tcs-pm-phone','tcs-pm-email',phone?('📞 '+phone):'');
+ drawerLine('tcs-pm-sync','tcs-pm-phone','☁️ Last synced: '+fmtTs(syncTs()));
+ if(window.drawPoster)drawPoster();if(window.rfDraw)rfDraw(0);
+}
+window.__rfApplyProfilePhone=applyProfilePhone;
+/* phone sync poster <-> reel (only empty or previously-synced field) */
+function phoneSync(source){
+ var src=$(source);if(!src)return;
+ var val=src.value,prev=lastPhone;
+ PHONE.forEach(function(id){if(id===source)return;var e=$(id);if(!e)return;
+  if(!e.value.trim()||e.value===prev)e.value=val});
+ lastPhone=val;
+ if(window.drawPoster)drawPoster();if(window.rfDraw)rfDraw(0);
+}
+window.__rfPhoneSync=phoneSync;
+document.addEventListener('input',function(e){
+ if(e.target&&PHONE.indexOf(e.target.id)>-1)phoneSync(e.target.id)});
+
+/* ---------- auth hash cleanup + #access deep link ---------- */
+function cleanAuthHash(){
+ var h=location.hash||'';
+ if(/access_token=|refresh_token=|error_description=|error=/.test(h)){
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  return true;
+ }
+ return false;
+}
+window.__rfCleanAuthHash=cleanAuthHash;
+function hashAccess(){
+ if(location.hash==='#access'||location.hash==='#access-code'){
+  var card=$('tcsRedeemCard'),open=$('tcsRedeemOpen');
+  if(card&&open){card.hidden=false;
+   document.body.classList.add('rf-access-open');
+   var em=$('tcsRedeemEmail');if(em&&!em.value.trim()){
+    var p=profile8();if(p.email)em.value=p.email}
+   var code=$('tcsRedeemCode');if(code)code.focus();
+   if(window.toast)toast('🔑 Paste your access code to unlock');
+  }
+ }
+}
+window.__rfHashAccess=hashAccess;
+window.addEventListener('hashchange',hashAccess);
+
+/* ---------- access toast: mirror result, clear stale on open ---------- */
+function accessToastSync(){
+ var msg=$('tcsRedeemMsg');if(!msg||msg.__rfObs8)return;
+ msg.__rfObs8=new MutationObserver(function(){
+  var t=(msg.textContent||'').trim();
+  if(t&&!/^Verifying/.test(t)&&window.toast)toast(t);
+ });
+ msg.__rfObs8.observe(msg,{childList:true,characterData:true,subtree:true});
+}
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==='tcsRedeemOpen'){
+  setTimeout(function(){
+   var card=$('tcsRedeemCard'),msg=$('tcsRedeemMsg');
+   if(card&&!card.hidden&&msg&&/Invalid|Paste|Enter|looks invalid/.test(msg.textContent||''))
+    msg.textContent='';
+   applyProfilePhone();
+  },40);
+ }
+ if(e.target&&(e.target.id==='tcs-profile-btn'||e.target.id==='tcs-hamburger'))
+  setTimeout(applyProfilePhone,60);
+},true);
+
+/* share toast: ensure plain toast re-stacks above dialog on copy/share */
+document.addEventListener('click',function(e){
+ if(e.target&&['rf-share-copy','rf-share-native'].indexOf(e.target.id)>-1){
+  setTimeout(function(){if(window.__rfStackToasts)window.__rfStackToasts()},80);
+  setTimeout(function(){if(window.__rfStackToasts)window.__rfStackToasts()},400);
+ }
+},true);
+
+function init8(){
+ applyProfilePhone();accessToastSync();hashAccess();
+ PHONE.forEach(function(id){var e=$(id);if(e&&e.value.trim()&&!lastPhone)lastPhone=e.value});
+ /* let Supabase SDK read the hash first, then strip tokens from URL */
+ setTimeout(cleanAuthHash,1500);setTimeout(cleanAuthHash,4000);
+ setInterval(function(){drawerLine('tcs-pm-sync','tcs-pm-phone','☁️ Last synced: '+fmtTs(syncTs()))},15000);
+ [300,1000,2500].forEach(function(ms){setTimeout(applyProfilePhone,ms)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init8);
+else init8();
 })();
 </script>
 </body>
