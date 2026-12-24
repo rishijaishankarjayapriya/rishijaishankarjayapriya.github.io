@@ -1,8 +1,8 @@
-/* ReelForge azfix22 service worker: HTML always fresh from network,
+/* ReelForge azfix23 service worker: HTML always fresh from network,
    never cached, never served stale. Fetch by URL (not the navigate
    request, whose cache mode can throw and silently fall back to the
    HTTP cache = previous build). Old caches purged, SKIP_WAITING. */
-const CACHE='reelforge-v22-azfix22';
+const CACHE='reelforge-v23-azfix23';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('message',e=>{
  if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();
