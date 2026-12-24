@@ -27,7 +27,7 @@ function start(){fixDom();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix4">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix5">
 <title>CropWise — Farm Helper | Virelion Technologies</title>
 <meta name="description" content="CropWise: crop calendar, fertilizer guidance, mandi price calculator, farm accounts ledger and Salem weather — English, for farmers. Product of Virelion Technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,7 +332,7 @@ try{
           <button class="btn" data-goto="crop">🌾 View crop calendar</button>
           
         </div>
-        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix4</p>
+        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix5</p>
       </div>
 
       <div class="grid c2">
@@ -742,7 +742,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
       <div><b><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</b></div>
-      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix4</div>
+      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix5</div>
       <div>Please note: mandi rates are the ones you enter; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
       <div><a href="../">← Back to the Virelion Technologies website</a></div>
     <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
@@ -867,7 +867,8 @@ var CROPS = {
   maize:    {icon:"🌽", en:"Maize", stages:[["Germination",12],["Vegetative",35],["Tasseling & silking",20],["Grain filling",30],["Harvest",10]], npk:[60,30,20]},
   cotton:   {icon:"☁️", en:"Cotton", stages:[["Germination",15],["Vegetative",45],["Flowering",40],["Boll development",45],["Picking",35]], npk:[40,20,20]},
   sugarcane:{icon:"🎋", en:"Sugarcane", stages:[["Germination",45],["Tillering",75],["Grand growth",150],["Maturity",60],["Harvest",30]], npk:[100,40,40]},
-  onion:    {icon:"🧅", en:"Onion", stages:[["Nursery",40],["Vegetative",35],["Bulb swelling",35],["Maturity",15],["Harvest",7]], npk:[50,25,25]}
+  onion:    {icon:"🧅", en:"Onion", stages:[["Nursery",40],["Vegetative",35],["Bulb swelling",35],["Maturity",15],["Harvest",7]], npk:[50,25,25]},
+  tomato:   {icon:"🍅", en:"Tomato", stages:[["Nursery",25],["Vegetative",30],["Flowering",25],["Fruiting",30],["Harvest (pickings)",20]], npk:[75,40,25]}
 };
 var selectedCrop = "paddy";
 function renderCropPick(){
@@ -982,7 +983,8 @@ var CROP_EXTRA = {
   maize:{sow:[6,7,9,10,1,2],season:"Jun–Jul · Sep–Oct · Jan–Feb",water:5,yield:[20,25]},
   cotton:{sow:[8,9,2,3],season:"Aug–Sep · Feb–Mar",water:5.5,yield:[8,10]},
   sugarcane:{sow:[12,1,2,6,7],season:"Dec–Feb · Jun–Jul",water:7,yield:[350,400]},
-  onion:{sow:[6,7,10,11],season:"Jun–Jul · Oct–Nov",water:4,yield:[60,80]}
+  onion:{sow:[6,7,10,11],season:"Jun–Jul · Oct–Nov",water:4,yield:[60,80]},
+  tomato:{sow:[6,7,10,11,12,1],season:"Jun–Jul · Oct–Jan",water:5,yield:[100,140]}
 };
 function cropOptions(sel){ if(!sel) return; sel.innerHTML=Object.keys(CROPS).map(function(k){var c=CROPS[k];return '<option value="'+k+'">'+c.icon+" "+esc(c.en)+"</option>";}).join(""); }
 ["fldCrop","irrCrop","yldCrop","sellCrop"].forEach(function(id){ cropOptions($(id)); });
@@ -1427,7 +1429,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/cropwise/";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/cropwise/?v=azfix5";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1788,10 +1790,10 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  if(/fertil|urea|dap|mop|potash|npk/.test(q)){
-  var aliases={paddy:'paddy',rice:'paddy',banana:'banana',turmeric:'turmeric',groundnut:'groundnut',peanut:'groundnut',maize:'maize',corn:'maize',cotton:'cotton',sugarcane:'sugarcane',onion:'onion'};
+  var aliases={paddy:'paddy',rice:'paddy',banana:'banana',turmeric:'turmeric',groundnut:'groundnut',peanut:'groundnut',maize:'maize',corn:'maize',cotton:'cotton',sugarcane:'sugarcane',onion:'onion',tomato:'tomato'};
   var cropKey='';for(var a in aliases){if(q.indexOf(' '+a+' ')>-1||q.indexOf(' '+a+'?')>-1){cropKey=aliases[a];break;}}
   var am=q.match(/(\d+(?:\.\d+)?)\s*(?:acre|acres|ac)\b/);
-  if(!cropKey||!am)return 'Tell me the crop and acres and I will calculate the quantity. Example: "How much urea for 2 acres of paddy?" Crops I know: paddy, banana, turmeric, groundnut, maize, cotton, sugarcane and onion.';
+  if(!cropKey||!am)return 'Tell me the crop and acres and I will calculate the quantity. Example: "How much urea for 2 acres of paddy?" Crops I know: paddy, banana, turmeric, groundnut, maize, cotton, sugarcane, onion and tomato.';
   var acres=parseFloat(am[1]);if(!isFinite(acres)||acres<=0||acres>100000)return 'Please give acres correctly, for example: "urea for 2 acres of paddy".';
   var crop=(window.CROPS||{})[cropKey];if(!crop)return 'Open the Fertilizer Calculator in CropWise for the full quantity and split schedule.';
   var N=crop.npk[0]*acres,P=crop.npk[1]*acres,K=crop.npk[2]*acres;
@@ -1833,10 +1835,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<script>window.__CROPWISE_VERSION='azfix4';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix4').catch(function(){});});}</script>
+<script>window.__CROPWISE_VERSION='azfix5';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix5').catch(function(){});});}</script>
 
-<style id="cropwise-azfix4-css">
-/* azfix4: duplicate hamburger overlapped rail toggle on phone */
+<style id="cropwise-azfix5-css">
+/* azfix5: duplicate hamburger overlapped rail toggle on phone */
 #tcs-hamburger{display:none!important}
 #tcs-toast{z-index:2147482100!important;max-width:calc(100vw - 24px);box-sizing:border-box}
 .field-card,.rem-row{overflow-wrap:anywhere}
@@ -1844,7 +1846,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  #tcs-pay-redeem{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
  .rem-row{flex-wrap:wrap}}
 </style>
-<script id="cropwise-azfix4-js">
+<script id="cropwise-azfix5-js">
 (function(){
 function $(id){return document.getElementById(id);}
 var input=$("ledger-search");
@@ -1883,8 +1885,8 @@ if(pf&&window.MutationObserver)new MutationObserver(function(){
 })();
 </script>
 
-<style id="cropwise-azfix4-css">
-/* azfix4: AI/access pills opposite corners, panels mutually exclusive (JS), no overlap */
+<style id="cropwise-azfix5-css">
+/* azfix5: AI/access pills opposite corners, panels mutually exclusive (JS), no overlap */
 #tcsChatFab{left:12px!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tcs-pay-redeem{right:12px!important;left:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;z-index:2147481600!important;max-width:48vw}
 #tcsRedeemOpen{max-width:48vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 13px!important;font-size:13px!important}
@@ -1925,7 +1927,7 @@ td,th{overflow-wrap:anywhere;word-break:break-word}
 #tcs-profile-form{padding-bottom:110px;box-sizing:border-box}
 input,select,textarea{min-width:0;box-sizing:border-box}
 </style>
-<script id="cropwise-azfix4-js">
+<script id="cropwise-azfix5-js">
 (function(){
 function $(id){return document.getElementById(id);}
 /* Panels mutually exclusive: opening one closes the other */
@@ -1984,8 +1986,8 @@ backupStatus();
 })();
 </script>
 
-<style id="cropwise-azfix4-overlap-css">
-/* azfix4 overlap only: sidebar scroll, FABs clear of nav/content, panels fit,
+<style id="cropwise-azfix5-overlap-css">
+/* azfix5 overlap only: sidebar scroll, FABs clear of nav/content, panels fit,
    toast clear of FABs, checkout close, longer delete confirm (JS timers). */
 html{scroll-padding-bottom:150px}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
@@ -2077,7 +2079,7 @@ body.cw-panel-open #tcs-quick-add{visibility:hidden!important;pointer-events:non
  #checkoutTitle{padding-right:92px}
 }
 </style>
-<script id="cropwise-azfix4-overlap-js">
+<script id="cropwise-azfix5-overlap-js">
 (function(){
 function $(id){return document.getElementById(id);}
 var gate=$("tcs-auth-gate"),profile=$("tcs-profile-menu"),rail=document.querySelector(".rail"),
@@ -2122,8 +2124,8 @@ sync();
 })();
 </script>
 
-<style id="cropwise-azfix4-css">
-/* azfix4: FABs live inside the rail/drawer (never floating over content),
+<style id="cropwise-azfix5-css">
+/* azfix5: FABs live inside the rail/drawer (never floating over content),
    sidebar labels unclipped, saved-price delete, login email not autofilled. */
 main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
 html{scroll-padding-bottom:40px}
@@ -2155,7 +2157,7 @@ body.cw-fabs-hidden #cwRailActions #tcs-pay-redeem{visibility:visible!important;
  main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<script id="cropwise-azfix4-js">
+<script id="cropwise-azfix5-js">
 (function(){
 function $(id){return document.getElementById(id);}
 var rail=document.querySelector(".rail"),chatFab=$("tcsChatFab"),
@@ -2231,6 +2233,70 @@ function renderClearPrice(){
 window.__cwRenderClearPrice=renderClearPrice;
 renderClearPrice();
 if(sellBtn)sellBtn.addEventListener("click",function(){setTimeout(renderClearPrice,60);});
+})();
+</script>
+
+<style id="cropwise-azfix5-css">
+/* azfix5: active rail icon never overlaps label; splash never blocks;
+   toast + access card never clipped. */
+.rail .nav-btn{position:relative;overflow:hidden;box-sizing:border-box}
+.rail .nav-btn .ic{flex:0 0 32px!important;width:32px!important;height:32px;
+ display:grid!important;place-items:center;font-size:1.15rem!important;
+ line-height:1!important;overflow:hidden}
+.rail .nav-btn>span:last-child{flex:1 1 0!important;min-width:0!important}
+.rail .nav-btn.active{box-shadow:inset 4px 0 0 var(--leaf)}
+.rail .nav-btn.active .ic{background:rgba(76,138,63,.16);border-radius:9px}
+#tcsSplash{animation:cwSplashGone .45s ease 1.15s forwards}
+#tcsSplash.hide{pointer-events:none!important}
+@keyframes cwSplashGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+#tcs-toast{left:calc(228px + (100vw - 228px)/2)!important;
+ max-width:min(560px,calc(100vw - 260px))!important;width:max-content;
+ box-sizing:border-box!important}
+#cwRailActions #tcsRedeemCard{box-sizing:border-box!important;overflow-wrap:anywhere}
+#cwRailActions #tcsRedeemCard input,#cwRailActions #tcsRedeemCard textarea,
+#cwRailActions #tcsRedeemCard button{max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important}
+#cwRailActions #tcsRedeemOpen{overflow-wrap:anywhere}
+@media(max-width:860px){
+ #tcs-toast{left:50%!important;max-width:calc(100vw - 24px)!important}
+}
+</style>
+<script id="cropwise-azfix5-js">
+(function(){
+function $(id){return document.getElementById(id);}
+var splash=$("tcsSplash");
+function killSplash(){if(splash&&splash.parentNode){splash.classList.add("hide");
+ setTimeout(function(){if(splash.parentNode)splash.remove();},480);}}
+setTimeout(killSplash,900);
+if(document.readyState!=="loading")setTimeout(killSplash,900);
+else document.addEventListener("DOMContentLoaded",function(){setTimeout(killSplash,900);});
+try{
+ var v=new URLSearchParams(location.search).get("v");
+ if(v)sessionStorage.setItem("cropwise_v",v);
+ else{
+  var saved=sessionStorage.getItem("cropwise_v");
+  if(saved&&!location.hash){
+   var u=new URL(location.href);u.searchParams.set("v",saved);
+   history.replaceState(null,"",u.toString());
+  }
+ }
+}catch(e){}
+var redeemOpen=$("tcsRedeemOpen");
+if(redeemOpen)redeemOpen.addEventListener("click",function(){
+ setTimeout(function(){var card=$("tcsRedeemCard");
+  if(card&&!card.hidden&&card.scrollIntoView)
+   card.scrollIntoView({block:"nearest",behavior:"smooth"});},140);
+});
+try{
+ var p=JSON.parse(localStorage.getItem("tcs_profile_cropwise")||"null");
+ if(p&&/tomato/i.test(p.crop||"")){
+  ["fertCrop","sellCrop","fldCrop","irrCrop","yldCrop"].forEach(function(id){
+   var el=$(id);if(el&&el.querySelector('option[value="tomato"]'))el.value="tomato";});
+  var pick=document.querySelector('.crop-opt[data-crop="tomato"]');
+  if(pick)pick.click();
+ }
+}catch(e){}
+window.__cwAzfix5=true;
 })();
 </script>
 </body>
