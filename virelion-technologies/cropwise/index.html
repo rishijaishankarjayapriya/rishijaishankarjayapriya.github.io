@@ -27,7 +27,7 @@ function start(){fixDom();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="app-version" content="azfix3">
 <title>CropWise — Farm Helper | Virelion Technologies</title>
 <meta name="description" content="CropWise: crop calendar, fertilizer guidance, mandi price calculator, farm accounts ledger and Salem weather — English, for farmers. Product of Virelion Technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,7 +332,7 @@ try{
           <button class="btn" data-goto="crop">🌾 View crop calendar</button>
           
         </div>
-        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix2</p>
+        <p style="margin:16px 0 0;font-size:.85rem" id="heroUserLine">Your entries sync to your account.</p><p style="margin:6px 0 0;font-size:.8rem;opacity:.85">Version azfix3</p>
       </div>
 
       <div class="grid c2">
@@ -719,7 +719,7 @@ window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
 var undoFn=null,undoTimer=null;
 window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
- clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},10000);};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
 window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
 window.tcsFilter=function(input,itemSelector){var q=(input.value||"").toLowerCase();var shown=0;
@@ -742,7 +742,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <!--/tcs-wave2-->
 <footer>
       <div><b><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</b></div>
-      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix2</div>
+      <div>Privacy: your farm data is saved on this device and syncs to your account. Backups never include passwords, sessions or tokens. <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> · Version azfix3</div>
       <div>Please note: mandi rates are the ones you enter; fertilizer and crop dates are guidance only; weather is live (Open-Meteo). Paid access unlocks only after exact amount + UTR verification.</div>
       <div><a href="../">← Back to the Virelion Technologies website</a></div>
     <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
@@ -1833,10 +1833,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<script>window.__CROPWISE_VERSION='azfix2';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix2').catch(function(){});});}</script>
+<script>window.__CROPWISE_VERSION='azfix3';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix3').catch(function(){});});}</script>
 
-<style id="cropwise-azfix2-css">
-/* azfix2: duplicate hamburger overlapped rail toggle on phone */
+<style id="cropwise-azfix3-css">
+/* azfix3: duplicate hamburger overlapped rail toggle on phone */
 #tcs-hamburger{display:none!important}
 #tcs-toast{z-index:2147482100!important;max-width:calc(100vw - 24px);box-sizing:border-box}
 .field-card,.rem-row{overflow-wrap:anywhere}
@@ -1844,7 +1844,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  #tcs-pay-redeem{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
  .rem-row{flex-wrap:wrap}}
 </style>
-<script id="cropwise-azfix2-js">
+<script id="cropwise-azfix3-js">
 (function(){
 function $(id){return document.getElementById(id);}
 var input=$("ledger-search");
@@ -1883,8 +1883,8 @@ if(pf&&window.MutationObserver)new MutationObserver(function(){
 })();
 </script>
 
-<style id="cropwise-azfix2-css">
-/* azfix2: AI/access pills opposite corners, panels mutually exclusive (JS), no overlap */
+<style id="cropwise-azfix3-css">
+/* azfix3: AI/access pills opposite corners, panels mutually exclusive (JS), no overlap */
 #tcsChatFab{left:12px!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tcs-pay-redeem{right:12px!important;left:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;z-index:2147481600!important;max-width:48vw}
 #tcsRedeemOpen{max-width:48vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 13px!important;font-size:13px!important}
@@ -1925,7 +1925,7 @@ td,th{overflow-wrap:anywhere;word-break:break-word}
 #tcs-profile-form{padding-bottom:110px;box-sizing:border-box}
 input,select,textarea{min-width:0;box-sizing:border-box}
 </style>
-<script id="cropwise-azfix2-js">
+<script id="cropwise-azfix3-js">
 (function(){
 function $(id){return document.getElementById(id);}
 /* Panels mutually exclusive: opening one closes the other */
@@ -1936,10 +1936,10 @@ if(redeemOpen&&chatPanel)redeemOpen.addEventListener("click",function(){chatPane
 /* Inline two-tap delete (confirm() can be suppressed in installed app / TWA) */
 var pending={};
 function arm(btn,key,label,doDelete){
- if(pending[key]&&Date.now()-pending[key]<4000){delete pending[key];btn.classList.remove("cw-confirm");doDelete();return;}
+ if(pending[key]&&Date.now()-pending[key]<10000){delete pending[key];btn.classList.remove("cw-confirm");doDelete();return;}
  pending[key]=Date.now();btn.classList.add("cw-confirm");var old=btn.textContent;btn.textContent="Tap again to delete";
- setTimeout(function(){if(pending[key]&&Date.now()-pending[key]>=4000){delete pending[key];btn.classList.remove("cw-confirm");btn.textContent=old;}},4200);
- if(window.tcsToast)tcsToast("Tap Delete again to confirm deleting "+label);
+ setTimeout(function(){if(pending[key]&&Date.now()-pending[key]>=10000){delete pending[key];btn.classList.remove("cw-confirm");btn.textContent=old;}},10200);
+ if(window.tcsToast)tcsToast("Tap Delete again within 10 seconds to confirm deleting "+label);
 }
 function deleteFrom(storageKey,id,renderName,msg){
  var all=[];try{all=JSON.parse(localStorage.getItem(storageKey)||"[]");}catch(e){}
@@ -1981,6 +1981,144 @@ document.addEventListener("submit",function(){setTimeout(backupStatus,60);},true
 window.addEventListener("storage",backupStatus);
 setInterval(backupStatus,1500);
 backupStatus();
+})();
+</script>
+
+<style id="cropwise-azfix3-overlap-css">
+/* azfix3 overlap only: sidebar scroll, FABs clear of nav/content, panels fit,
+   toast clear of FABs, checkout close, longer delete confirm (JS timers). */
+html{scroll-padding-bottom:150px}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+footer{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+section.page,#pricing,#checkoutCard{scroll-margin-top:18px}
+#checkoutCard{scroll-margin-bottom:150px}
+/* Sidebar (rail): always scrollable, safe padding, items never clipped */
+.rail{height:100dvh;max-height:100dvh;overflow-y:auto!important;overflow-x:hidden;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;
+ box-sizing:border-box;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(26px + env(safe-area-inset-bottom,0px))!important}
+.rail .logo,.rail .nav-btn,.rail .rail-foot{flex:0 0 auto;min-width:0}
+.rail .nav-btn{min-height:52px}
+.rail .nav-btn>span{min-width:0;overflow-wrap:anywhere}
+.rail-foot{margin-top:auto;padding-bottom:6px;overflow-wrap:anywhere}
+/* FABs: below drawers/scrim, clear of the 228px desktop rail, content end reserved above */
+#tcsChatFab{z-index:850!important;left:calc(228px + 16px)!important;right:auto!important;
+ bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;max-width:min(220px,42vw);min-height:48px}
+#tcs-pay-redeem{z-index:850!important;right:16px!important;left:auto!important;
+ bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;max-width:min(240px,46vw)}
+#tcsRedeemOpen{max-width:100%;min-height:48px}
+#tcs-quick-add{z-index:840!important;right:16px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;max-width:46vw}
+body.cw-fabs-hidden #tcsChatFab,body.cw-fabs-hidden #tcs-pay-redeem,body.cw-fabs-hidden #tcs-quick-add{
+ visibility:hidden!important;pointer-events:none!important}
+body.cw-panel-open #tcs-quick-add{visibility:hidden!important;pointer-events:none!important}
+/* Panels fit viewport, scroll inside, clear of rail on desktop */
+#tcsChatPanel{z-index:860!important;left:calc(228px + 16px)!important;
+ bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+ width:min(380px,calc(100vw - 260px))!important;height:min(540px,calc(100dvh - 100px))!important;
+ max-height:calc(100dvh - 100px)!important;box-sizing:border-box}
+#tcsChatBody{min-height:0}
+#tcsChatChips{max-height:96px;overflow-y:auto;flex:0 0 auto}
+#tcsChatFoot{flex:0 0 auto;padding-bottom:calc(11px + env(safe-area-inset-bottom,0px))}
+#tcsRedeemCard{width:min(340px,calc(100vw - 32px))!important;max-height:calc(100dvh - 100px)!important;
+ overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box;
+ padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+#cwRedeemClose{float:right;width:40px;height:40px;border:0;border-radius:50%;background:#eef2f7;
+ color:#14201a;font-size:16px;font-weight:800;cursor:pointer;margin:-4px -4px 6px 10px}
+/* Profile drawer: fits, scrolls, safe padding, close stays reachable */
+#tcs-profile-menu{width:min(300px,88vw)!important;height:100dvh!important;max-height:100dvh;
+ overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))!important}
+#tcs-pm-close{position:sticky!important;top:0;float:right;z-index:2;width:42px;height:42px}
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{overflow-wrap:anywhere}
+#tcs-drawer-nav button{overflow-wrap:anywhere;white-space:normal;text-align:left}
+/* Profile form inside auth card: no fake bottom padding, card scrolls */
+#tcs-profile-form{padding-bottom:8px!important}
+#tcs-auth-gate{padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box}
+.tcs-auth-card{max-height:calc(100dvh - 28px)!important;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+@media(max-height:640px){#tcs-auth-gate{align-items:flex-start!important}}
+/* Toast: top-centre of content area, clear of FABs/nav/profile, wraps + scrolls if long */
+#tcs-toast{top:calc(14px + env(safe-area-inset-top,0px))!important;bottom:auto!important;
+ left:calc(228px + (100vw - 228px)/2)!important;transform:translateX(-50%)!important;
+ width:max-content;max-width:min(560px,calc(100vw - 260px));max-height:42dvh;overflow-y:auto;
+ box-sizing:border-box;flex-wrap:wrap;justify-content:center;text-align:center;z-index:2147482100!important}
+#tcs-toast-msg{min-width:0;overflow-wrap:anywhere}
+#tcs-toast-undo{min-height:44px;flex:0 0 auto}
+#tcs-offline{left:calc(228px + 16px)!important;right:16px!important;
+ bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:845!important;box-sizing:border-box}
+/* Checkout close */
+#checkoutCard{position:relative}
+#checkoutTitle{padding-right:118px;overflow-wrap:anywhere}
+#cwCheckoutClose{position:absolute;top:14px;right:14px;z-index:3;border:1.5px solid var(--earth2);
+ background:#fff;color:var(--earth);border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;min-height:44px}
+.checkout>div{min-width:0}
+.qr-box img{max-width:min(220px,70vw);height:auto}
+/* Armed delete button wraps instead of overflowing its row/cell */
+[data-del].cw-confirm,[data-rem-del].cw-confirm,[data-fld-del].cw-confirm{
+ white-space:normal!important;overflow-wrap:anywhere;min-height:44px;line-height:1.25}
+@media(max-width:860px){
+ .rail{width:min(262px,86vw)!important;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(30px + env(safe-area-inset-bottom,0px))!important}
+ main{padding:72px 14px calc(150px + env(safe-area-inset-bottom,0px))!important}
+ section.page,#pricing,#checkoutCard{scroll-margin-top:72px}
+ #tcsChatFab{left:12px!important;max-width:44vw}
+ #tcs-pay-redeem{right:12px!important;max-width:48vw}
+ #tcs-quick-add{right:12px!important}
+ #tcsChatPanel{left:12px!important;width:calc(100vw - 24px)!important;
+  height:min(540px,calc(100dvh - 100px))!important}
+ #tcsRedeemCard{width:min(340px,calc(100vw - 24px))!important}
+ #tcs-toast{top:calc(66px + env(safe-area-inset-top,0px))!important;left:50%!important;
+  max-width:calc(100vw - 24px)}
+ #tcs-offline{left:12px!important;right:12px!important}
+ #checkoutTitle{padding-right:104px}
+}
+@media(max-width:400px){
+ #tcsChatFab,#tcsRedeemOpen{font-size:12px!important;padding:9px 10px!important}
+ #cwCheckoutClose{padding:8px 11px}
+ #checkoutTitle{padding-right:92px}
+}
+</style>
+<script id="cropwise-azfix3-overlap-js">
+(function(){
+function $(id){return document.getElementById(id);}
+var gate=$("tcs-auth-gate"),profile=$("tcs-profile-menu"),rail=document.querySelector(".rail"),
+    checkout=$("checkoutCard"),chat=$("tcsChatPanel"),redeem=$("tcsRedeemCard");
+/* Checkout close button (was: no way to close checkout) */
+if(checkout&&!$("cwCheckoutClose")){
+ var cb=document.createElement("button");cb.type="button";cb.id="cwCheckoutClose";
+ cb.textContent="✕ Close";cb.setAttribute("aria-label","Close checkout");
+ cb.onclick=function(){checkout.classList.add("hidden");sync();
+  var pricing=$("pricing");if(pricing)pricing.scrollIntoView({behavior:"smooth",block:"start"});
+  var buy=document.querySelector(".buyBtn");if(buy)setTimeout(function(){buy.focus();},350);};
+ checkout.appendChild(cb);
+}
+/* Access panel close button */
+if(redeem&&!$("cwRedeemClose")){
+ var rb=document.createElement("button");rb.type="button";rb.id="cwRedeemClose";
+ rb.textContent="✕";rb.setAttribute("aria-label","Close access code panel");
+ rb.onclick=function(){redeem.hidden=true;sync();var o=$("tcsRedeemOpen");if(o)o.focus();};
+ redeem.insertBefore(rb,redeem.firstChild);
+}
+function sync(){
+ var overlay=(gate&&!gate.hidden)||(profile&&profile.classList.contains("open"))||
+   (rail&&rail.classList.contains("open"))||(checkout&&!checkout.classList.contains("hidden"));
+ var panel=(chat&&chat.classList.contains("open"))||(redeem&&!redeem.hidden);
+ /* Drawer/sidebar opening closes floating panels so nothing stacks */
+ if(((profile&&profile.classList.contains("open"))||(rail&&rail.classList.contains("open")))&&panel){
+   if(chat)chat.classList.remove("open");if(redeem)redeem.hidden=true;panel=false;}
+ document.body.classList.toggle("cw-fabs-hidden",!!overlay);
+ document.body.classList.toggle("cw-panel-open",!!panel);
+}
+window.__cwSyncFabs=sync;
+[gate,profile,rail,checkout,chat,redeem].forEach(function(el){
+ if(el&&window.MutationObserver)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:["class","hidden"]});});
+document.addEventListener("click",function(){setTimeout(sync,30);});
+document.addEventListener("keydown",function(ev){
+ if(ev.key!=="Escape")return;
+ if(redeem&&!redeem.hidden){redeem.hidden=true;sync();}
+ else if(chat&&chat.classList.contains("open")){chat.classList.remove("open");sync();}
+ else if(checkout&&!checkout.classList.contains("hidden")){checkout.classList.add("hidden");sync();}
+});
+sync();
 })();
 </script>
 </body>
