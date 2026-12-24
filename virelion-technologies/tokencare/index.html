@@ -164,7 +164,7 @@ footer a{color:#6ee7b7;font-weight:800}
   .bottom-nav,.toast{display:none!important}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#06302b"><meta name="app-version" content="azfix4"><script>/*TCS-SAMPLE-PURGE-V2*/
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#06302b"><meta name="app-version" content="azfix5"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -749,7 +749,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer>
   <div class="wrap">
     <p><a href="../">← Back to Virelion Technologies</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a></p>
-    <p style="margin-top:8px"><span style="border:1px solid #6ee7b7;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800">Version azfix4</span></p>
+    <p style="margin-top:8px"><span style="border:1px solid #6ee7b7;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800">Version azfix5</span></p>
     <p style="margin-top:14px;font-weight:800;color:#fff">TokenCare — Product of Virelion Technologies</p>
     <p style="margin-top:8px">Privacy note: Your business data (tokens, appointments, visitors, bills) syncs to your account and is kept on this device. Clear the device copy anytime with “Clear all my local data”.</p>
     <p style="margin-top:14px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.</p>
@@ -760,8 +760,8 @@ document.addEventListener("DOMContentLoaded",function(){
 <div class="toast" id="toast" role="status"></div>
 <div id="printBill" aria-hidden="true"></div>
 
-<script id="tokencare-azfix4-guard">
-/* azfix4: migrate clinic/doctor/patient field names to business/staff/visitor,
+<script id="tokencare-azfix5-guard">
+/* azfix5: migrate clinic/doctor/patient field names to business/staff/visitor,
    and reset corrupt (non-array/non-object) business data so the app never crashes. */
 (function(){try{
  var ARR=["tokencare_tokens","tokencare_appts","tokencare_patients","tokencare_bills","tokencare_followups","tokencare_priority"];
@@ -1253,14 +1253,24 @@ try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>D
 open.onclick=function(){card.hidden=!card.hidden;};
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(!email){msg.textContent="❌ Enter your registered email first.";card.hidden=false;document.getElementById("tcsRedeemEmail").focus();return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="❌ That email does not look correct.";return;}if(!code){msg.textContent="❌ Paste your access code first.";card.hidden=false;document.getElementById("tcsRedeemCode").focus();return;}msg.textContent="Verifying…";card.hidden=false;var _rb=document.getElementById("tcsRedeemBtn");_rb.disabled=true;_rb.textContent="Verifying…";if(parts.length!==2)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code. Check the email and paste the full code again.";
+document.getElementById("tcsRedeemBtn").onclick=async function(){try{var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(!email){msg.textContent="❌ Enter your registered email first.";card.hidden=false;document.getElementById("tcsRedeemEmail").focus();return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="❌ That email does not look correct.";card.hidden=false;document.getElementById("tcsRedeemEmail").focus();return;}if(!code){msg.textContent="❌ Paste your access code first.";card.hidden=false;document.getElementById("tcsRedeemCode").focus();return;}msg.textContent="Verifying…";card.hidden=false;var _rb=document.getElementById("tcsRedeemBtn");_rb.disabled=true;_rb.textContent="Verifying…";if(parts.length!==2)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code. Check the email and paste the full code again.";
 card.hidden=false;if(window.tcsToast)tcsToast("❌ Invalid / mismatched access code",null,9000);}
 finally{var _rb2=document.getElementById("tcsRedeemBtn");if(_rb2){_rb2.disabled=false;_rb2.textContent="Verify & unlock";}}};})();
 </script>
 <script>
 window.tcsShareBill=function(){var t=document.getElementById("billTotals");var p=document.getElementById("bPatient");
- if(t&&/Total Payable\s*₹0(\.00)?\b/.test(t.textContent.replace(/\s+/g," "))){if(window.tcsToast)tcsToast("Bill is empty — add a fee or an item first");return;}
- var txt="TokenCare bill"+(p&&p.value?" for "+p.value:"")+": "+(t?t.textContent.replace(/\s+/g," ").trim():"");
+ var rows=t?Array.prototype.map.call(t.querySelectorAll(".list-item"),function(r){
+   var cells=Array.prototype.map.call(r.children,function(c){
+     return c.textContent.replace(/\s+/g," ").trim();}).filter(Boolean);
+   return cells.join(": ");}).filter(Boolean):[];
+ var totalRow=rows.filter(function(r){return /^Total Payable:/.test(r);})[0]||"";
+ if(!rows.length||/^Total Payable:\s*₹0(\.00)?$/.test(totalRow)){
+   if(window.tcsToast)tcsToast("Bill is empty — add a fee or an item first");
+   var st=document.getElementById("tcShareStatus");
+   if(st){st.textContent="Bill is empty — add a fee or an item first, then share.";
+     st.style.display="block";}
+   return;}
+ var txt="TokenCare bill"+(p&&p.value.trim()?" for "+p.value.trim():"")+" — "+rows.join(" · ");
  if(window.tcsShare)tcsShare("TokenCare Bill",txt);};
 window.tcsDayReport=function(){var bills=[];try{bills=JSON.parse(localStorage.getItem("tokencare_bills")||"[]")}catch(e){}
  var today;try{today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){today=new Date().toISOString().slice(0,10)}var todays=bills.filter(function(b){return b.date===today});
@@ -1948,10 +1958,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<script>window.__TOKENCARE_VERSION='azfix4';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix4').catch(function(){});});}</script>
+<script>window.__TOKENCARE_VERSION='azfix5';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix5').catch(function(){});});}</script>
 
-<!-- tokencare-azfix4 -->
-<style id="tokencare-azfix4-css">
+<!-- tokencare-azfix5 -->
+<style id="tokencare-azfix5-css">
 .list-item,.list-item b,.muted,#ccBoardName,#nowName{overflow-wrap:anywhere}
 #tcsRedeemCard:not([hidden]){position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(360px,calc(100vw - 28px))!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;z-index:2147482100!important}
 #tcRedeemBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147482050;display:none}
@@ -1961,7 +1971,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body.tc-redeem-open #tcsChatFab,body.tc-redeem-open #tcsRedeemOpen{visibility:hidden!important}
 #ccBoardName{word-break:break-word}
 </style>
-<script id="tokencare-azfix4-js">
+<script id="tokencare-azfix5-js">
 (function(){
 /* queue/appointment search (was calling undefined tcsSearch) */
 window.tcsSearch=function(input,selector,noResultId){
@@ -2014,8 +2024,8 @@ document.querySelectorAll(".tcs-search").forEach(function(inp,i){
 })();
 </script>
 
-<!-- tokencare-azfix4 -->
-<style id="tokencare-azfix4-css">
+<!-- tokencare-azfix5 -->
+<style id="tokencare-azfix5-css">
 .tcs-noresult{display:none;padding:14px;text-align:center;color:#5b7a6e;font-weight:700}
 #tc-confirm-overlay{position:fixed;inset:0;z-index:2147482200;background:rgba(4,33,29,.55);display:none;place-items:center;padding:18px}
 #tc-confirm-overlay.open{display:grid}
@@ -2045,7 +2055,7 @@ body:has(#tcsChatPanel.open) #tcs-pay-redeem{visibility:hidden!important}
 @media(max-width:640px){table{min-width:0}th,td{padding:10px 8px}
  .brand p{white-space:normal}.stat b{overflow-wrap:anywhere}}
 </style>
-<script id="tokencare-azfix4-js">
+<script id="tokencare-azfix5-js">
 (function(){
 /* access error visible above button + live region */
 var msg=document.getElementById("tcsRedeemMsg"),btn=document.getElementById("tcsRedeemBtn");
@@ -2079,8 +2089,8 @@ setInterval(function(){document.querySelectorAll(".tcs-search").forEach(function
 })();
 </script>
 
-<!-- tokencare-azfix4 -->
-<style id="tokencare-azfix4-css">
+<!-- tokencare-azfix5 -->
+<style id="tokencare-azfix5-css">
 #tcs-quick-add{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;right:12px!important;padding:11px 16px!important;font-size:14px!important;max-width:46vw}
 #tcs-pay-redeem{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
 #tcsChatFab{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;left:12px!important}
@@ -2109,7 +2119,7 @@ body:has(#tcs-auth-gate:not([hidden])) .toast,body:has(#tcs-auth-gate:not([hidde
 .stat b,.stat span,.stat em{overflow-wrap:anywhere}
 .list-item{flex-wrap:wrap;gap:8px}
 </style>
-<script id="tokencare-azfix4-js">
+<script id="tokencare-azfix5-js">
 (function(){
 function profile(){try{return JSON.parse(localStorage.getItem("tcs_profile_tokencare")||"null")}catch(e){return null}}
 function knownEmail(){var p=profile();if(p&&p.email)return p.email;
@@ -2145,8 +2155,8 @@ setInterval(function(){document.querySelectorAll(".stat b,.stat em,#nowName,#ccB
 })();
 </script>
 
-<!-- tokencare-azfix4 -->
-<style id="tokencare-azfix4-css">
+<!-- tokencare-azfix5 -->
+<style id="tokencare-azfix5-css">
 .cc-pri-row{align-items:flex-start}
 .cc-pri-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;flex:1 1 240px}
 .cc-pri-badge{width:auto!important;min-width:58px;height:40px;flex:0 0 auto;padding:0 10px;white-space:nowrap}
@@ -2172,7 +2182,7 @@ body.tc-redeem-open #tcs-quick-add{visibility:hidden!important}
  #tcsRedeemCard:not([hidden]){width:calc(100vw - 20px)!important}
 }
 </style>
-<script id="tokencare-azfix4-js">
+<script id="tokencare-azfix5-js">
 (function(){
 var card=document.getElementById("tcsRedeemCard"),
     msg=document.getElementById("tcsRedeemMsg"),
@@ -2186,6 +2196,94 @@ if(card&&msg&&window.MutationObserver){
  new MutationObserver(function(){
   if(card.hidden&&/❌/.test(msg.textContent))card.hidden=false;
  }).observe(card,{attributes:true,attributeFilter:["hidden"]});}
+})();
+</script>
+
+<!-- tokencare-azfix5 -->
+<style id="tokencare-azfix5-css">
+/* Reserved bottom toolbar: AI Chat + Access code sit in a bar with body
+   padding reserved, instead of floating over bill/queue content. */
+#tcToolbarBar{position:fixed;left:0;right:0;bottom:0;z-index:2147481350;
+ height:calc(66px + env(safe-area-inset-bottom,0px));
+ background:rgba(255,255,255,.96);border-top:1px solid #d1fae5;
+ box-shadow:0 -10px 30px rgba(6,78,59,.10);backdrop-filter:blur(6px)}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;
+ scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tcsChatFab{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+ left:12px!important;z-index:2147481400!important;min-height:44px;
+ max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcs-pay-redeem{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+ right:12px!important;z-index:2147481400!important}
+#tcsRedeemOpen{min-height:44px;max-width:46vw;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+#tcsChatPanel{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;
+ z-index:2147481500!important}
+#tcs-offline{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+/* Access backdrop must stay BELOW the redeem container (was z 2147482050,
+   above #tcs-pay-redeem, so taps on Verify hit the backdrop and the card
+   silently closed on empty/invalid codes). */
+#tcRedeemBackdrop{z-index:2147481300!important}
+#tcsRedeemCard:not([hidden]){z-index:2147481450!important}
+/* Toolbar + FABs hide whenever a gate/drawer/chat/access/confirm/display
+   surface is open, so nothing floats over those surfaces. */
+body:has(>#tcs-auth-gate:not([hidden])) #tcToolbarBar,
+body:has(#tcs-profile-menu.open) #tcToolbarBar,
+body:has(#tcsChatPanel.open) #tcToolbarBar,
+body.tc-redeem-open #tcToolbarBar,
+body.tc-confirm-open #tcToolbarBar,
+body:has(#ccBoard:not([hidden])) #tcToolbarBar{display:none!important}
+body:has(>#tcs-auth-gate:not([hidden])) #tcsChatFab,
+body:has(>#tcs-auth-gate:not([hidden])) #tcs-pay-redeem,
+body:has(#tcs-profile-menu.open) #tcsChatFab,
+body:has(#tcs-profile-menu.open) #tcs-pay-redeem,
+body:has(#tcsChatPanel.open) #tcsChatFab,
+body:has(#ccBoard:not([hidden])) #tcsChatFab,
+body:has(#ccBoard:not([hidden])) #tcs-pay-redeem,
+body:has(#ccBoard:not([hidden])) #tcs-hamburger,
+body:has(#ccBoard:not([hidden])) #tcs-profile-btn{visibility:hidden!important}
+/* Display board above every floating control; close always reachable. */
+#ccBoard{z-index:2147482300!important;overflow-y:auto;
+ padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;
+ box-sizing:border-box}
+#ccBoardClose{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+ min-height:52px;padding:12px 26px;border-radius:999px;font-size:16px;
+ font-weight:900;z-index:2;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+@media print{#tcToolbarBar{display:none!important}}
+</style>
+<script id="tokencare-azfix5-js">
+(function(){
+if(!document.getElementById("tcToolbarBar")){
+ var bar=document.createElement("div");bar.id="tcToolbarBar";
+ bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);}
+/* Access: empty/invalid must keep the card open with a visible error.
+   Reopen if anything closed it while an error is showing; only the
+   explicit Close/backdrop/Escape (error cleared first) may close it. */
+var card=document.getElementById("tcsRedeemCard"),
+    msg=document.getElementById("tcsRedeemMsg"),
+    closeBtn=document.getElementById("tcRedeemClose"),
+    backdrop=document.getElementById("tcRedeemBackdrop");
+function clearErr(){if(msg&&/❌/.test(msg.textContent))msg.textContent="";}
+if(closeBtn)closeBtn.addEventListener("click",clearErr,true);
+if(backdrop)backdrop.addEventListener("click",clearErr,true);
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")clearErr();},true);
+if(card&&msg&&window.MutationObserver){
+ new MutationObserver(function(){
+  if(card.hidden&&/❌/.test(msg.textContent))card.hidden=false;
+ }).observe(card,{attributes:true,attributeFilter:["hidden"]});}
+/* Display board close: reinforced handler (close + leave fullscreen),
+   focus the close button when the board opens. */
+var board=document.getElementById("ccBoard"),
+    boardClose=document.getElementById("ccBoardClose");
+function closeBoard(){if(!board)return;board.hidden=true;
+ try{var xp=document.exitFullscreen&&document.exitFullscreen();
+  if(xp&&xp.catch)xp.catch(function(){});}catch(e){}}
+if(boardClose)boardClose.addEventListener("click",closeBoard);
+if(board&&window.MutationObserver){
+ new MutationObserver(function(){
+  if(!board.hidden&&boardClose){
+   try{boardClose.focus({preventScroll:true});}catch(e){}}
+ }).observe(board,{attributes:true,attributeFilter:["hidden"]});}
 })();
 </script>
 </body>
