@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix8<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix9<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix8";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix9";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1135,7 +1135,10 @@ function pushSync(){if(!user)return;var d=collect();var h=JSON.stringify(d);
  if(h===lastHash)return;var ts=Date.now();
  pushRow(SLUG,{keys:d,ts:ts}).then(function(ok){
   if(ok){lastHash=h;localStorage.setItem("tcs_sync_ts_"+SLUG,String(ts));}
-  else lastHash="";}).catch(function(){lastHash="";});}
+  else lastHash="";
+  if(window.__rfRefreshSyncStatus)window.__rfRefreshSyncStatus(!!ok);
+ }).catch(function(){lastHash="";
+  if(window.__rfRefreshSyncStatus)window.__rfRefreshSyncStatus(false);});}
 function pullSync(){if(!user)return;
  fetchRow(SLUG).then(function(cloud){if(!cloud)return;
   var localTs=+localStorage.getItem("tcs_sync_ts_"+SLUG)||0;
@@ -1146,7 +1149,10 @@ function pullSync(){if(!user)return;
    localStorage.setItem("tcs_sync_ts_"+SLUG,String(cloud.ts));lastHash=JSON.stringify(collect());}})
  .catch(function(){});}
 function startSyncWatch(){if(syncTimer)return;
- syncTimer=setInterval(pushSync,15000);
+ syncTimer=setInterval(pushSync,5000);
+ var pushT=null;
+ document.addEventListener("input",function(){clearTimeout(pushT);
+  pushT=setTimeout(pushSync,1500);},true);
  window.addEventListener("beforeunload",pushSync);
  window.addEventListener("online",function(){pullSync();pushSync();});}
 function afterLogin(u){user=u;var lp=localProfile();
@@ -1479,7 +1485,7 @@ body.rf-access-open #tcsChatFab,body.rf-access-open #tcs-quick-add{display:none!
 (function(){
 window.__REELFORGE_VERSION='azfix3';
 var $=function(id){return document.getElementById(id)};
-var WORK='reelforge_work_v1', ALLOW=[WORK,'reelforge_lang'];
+var WORK='reelforge_work_v1', ALLOW=[WORK,'reelforge_lang','rf_script_variant','rf_caption_variant'];
 var FIELDS=['pShop','pCat','pHead','pOffer','pPrice','pPhone','pPlace','pSize','sTopic','sAud','sTone','sPrice','rScript','rLang','rVisual','rBiz','rOffer','rPhone','rVoice','rMusic','rSpeed','cWhat','cShop','cPlace','calType','calShop'];
 function saveWork(){try{var d={};FIELDS.forEach(function(id){var e=$(id);if(e)d[id]=(e.type==='checkbox')?e.checked:e.value});
  ['scriptOut','captionOut'].forEach(function(id){var e=$(id);if(e)d[id]=e.textContent});
@@ -1504,7 +1510,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix8',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix9',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1535,7 +1541,7 @@ function calSearch(){var inp=$('cal-search');if(!inp)return;
 window.__rfCalSearch=calSearch;
 
 /* --- validation + working audience/tone + another-version --- */
-var scriptVariant=0,captionVariant=0;
+var scriptVariant=+localStorage.getItem('rf_script_variant')||0,captionVariant=+localStorage.getItem('rf_caption_variant')||0;
 window.genScript=function(){var topicEl=$('sTopic'),topic=topicEl.value.trim();
  if(!topic){toast('Please enter your topic / product first ✍️');topicEl.focus();return}
  var aud=$('sAud').value,tone=$('sTone').value,price=$('sPrice').value.trim();
@@ -1554,6 +1560,7 @@ window.genScript=function(){var topicEl=$('sTopic'),topic=topicEl.value.trim();
   if(scriptVariant++%2===1)body=body+' ('+aud+')';}
  $('scriptOut').textContent='🎬 HOOK:\n'+hook+'\n\n🎤 BODY:\n'+body+'\n\n📣 CTA:\n'+cta+'\n\n🌐 Language: '+(window.rfLangName?rfLangName():'English')+' • For: '+aud+' • Style: '+$('sTone').selectedOptions[0].textContent+' • Then tap “Use this script → Create Reel” below.';
  var rs=$('rScript');if(rs)rs.value=hook+'\n'+body+'\n'+cta;
+ try{localStorage.setItem('rf_script_variant',String(scriptVariant))}catch(e){}
  if(window.rfDraw)rfDraw(0);saveWork();};
 window.genCaption=function(){var what=$('cWhat').value.trim(),shop=$('cShop').value.trim(),place=$('cPlace').value.trim();
  if(!what){toast('Please enter what the post is about first ✍️');$('cWhat').focus();return}
@@ -1564,6 +1571,7 @@ window.genCaption=function(){var what=$('cWhat').value.trim(),shop=$('cShop').va
   '😍 '+what+'\nQuality plus price, both super — only at '+shop+'!'];
  var tags=[place?('#'+place.replace(/\s+/g,'')):null,'#'+shop.replace(/[^a-zA-Z0-9]/g,''),'#LocalBusiness','#SmallBusiness','#OfferAlert','#SupportLocal','#Reels','#ShopLocal','#DailyOffer'].filter(Boolean);
  $('captionOut').textContent=lines[v]+'\n\n🏪 '+shop+(place?(', '+place):'')+'\n📞 WhatsApp us for orders / details\n👉 Follow for daily offers!\n\n'+tags.join(' ');
+ try{localStorage.setItem('rf_caption_variant',String(captionVariant))}catch(e){}
  saveWork();};
 /* azfix3: Clear really clears topic/shop/output/plan + saved state (undo restores) */
 function rfSnapshot(ids){var s={};ids.forEach(function(id){var e=$(id);s[id]=e?e.value:''});return s}
@@ -1686,7 +1694,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix8').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix9').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1940,7 +1948,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix8')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix9')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -2727,6 +2735,153 @@ function init8(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init8);
 else init8();
+})();
+</script>
+<style id="reelforge-azfix9-css">
+/* azfix9: sync status line */
+#rf-sync-status{font-size:13px;font-weight:700;opacity:.9;margin:4px 0}
+#tcs-pm-sync{word-break:break-word}
+</style>
+<script id="reelforge-azfix9-js">
+/* azfix9: profile prefill from app data, live sync status,
+   another-version always different (even after reload / confirm path) */
+(function(){
+window.__REELFORGE_VERSION='azfix9';
+var $=function(id){return document.getElementById(id)};
+function val(id){var e=$(id);return e?(e.value||'').trim():''}
+function firstVal(ids){for(var i=0;i<ids.length;i++){var v=val(ids[i]);if(v)return v}return ''}
+function profile9(){try{return JSON.parse(localStorage.getItem('tcs_profile_reelforge')||'null')||{}}catch(e){return{}}}
+
+/* ---------- profile prefill: Edit profile / setup never blank when app has data ---------- */
+function appBusiness(){return firstVal(['pShop','rBiz','cShop','calShop'])}
+function appPhone(){return firstVal(['pPhone','rPhone'])}
+function prefillProfileForm(){
+ var f=$('tcs-profile-form');if(!f||f.hidden)return false;
+ var p=profile9();
+ var drawerName=($('tcs-pm-name')||{}).textContent||'';
+ if(drawerName==='My profile')drawerName='';
+ var fills={
+  name:(p.name||drawerName||'').trim(),
+  phone:(p.phone||appPhone()||'').trim(),
+  business:(p.business||appBusiness()||'').trim()
+ };
+ var filled=0;
+ Object.keys(fills).forEach(function(k){
+  var inp=f.elements&&f.elements[k];
+  if(inp&&!inp.value.trim()&&fills[k]){inp.value=fills[k];filled++}
+ });
+ return filled>0;
+}
+window.__rfPrefillProfile=prefillProfileForm;
+window.__rfAppBusiness=appBusiness;window.__rfAppPhone=appPhone;
+/* drawer lines fall back to app data when profile fields are empty */
+function drawerFallback(){
+ var p=profile9();
+ var biz=(p.business||appBusiness()||'').trim();
+ var phone=(p.phone||appPhone()||'').trim();
+ var bd=$('tcs-pm-business');
+ if(bd&&biz&&!/🏪/.test(bd.textContent))bd.textContent='🏪 '+biz;
+ var pd=$('tcs-pm-phone');
+ if(pd&&phone&&!/📞/.test(pd.textContent)){pd.textContent='📞 '+phone;pd.style.display=''}
+}
+window.__rfDrawerFallback=drawerFallback;
+document.addEventListener('click',function(e){
+ if(!e.target)return;
+ if(e.target.id==='tcs-pm-edit'){
+  [0,60,200].forEach(function(ms){setTimeout(prefillProfileForm,ms)});
+ }
+ if(e.target.id==='tcs-profile-btn'||e.target.id==='tcs-hamburger'){
+  setTimeout(drawerFallback,80);setTimeout(drawerFallback,300);
+ }
+},true);
+/* profile form can also appear on first setup without a click */
+var formObs=null;
+function watchProfileForm(){
+ var f=$('tcs-profile-form');if(!f||formObs)return;
+ formObs=new MutationObserver(function(){if(!f.hidden)prefillProfileForm()});
+ formObs.observe(f,{attributes:true,attributeFilter:['hidden'],childList:true});
+}
+
+/* ---------- sync status: pending / syncing / synced / offline, updated promptly ---------- */
+function syncTs(){try{return +localStorage.getItem('tcs_sync_ts_reelforge')||0}catch(e){return 0}}
+function editTs(){try{return +localStorage.getItem('rf_local_edit_ts')||0}catch(e){return 0}}
+function fmtTs(ts){
+ if(!ts)return 'not synced yet';
+ try{return new Date(ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}
+ catch(e){return new Date(ts).toISOString()}
+}
+var lastState='';
+function syncState(){
+ var ts=syncTs(),et=editTs();
+ if(typeof navigator!=='undefined'&&navigator.onLine===false)
+  return {key:'offline',text:'📴 Offline — saved on this device, will sync when you are back online'+(ts?(' (last synced '+fmtTs(ts)+')'):'')};
+ if(et>ts&&et>0)
+  return {key:'pending',text:'☁️ Saved on this device — syncing to your account…'+(ts?(' Last synced: '+fmtTs(ts)):'')};
+ if(ts)return {key:'synced',text:'☁️ Synced to your account • Last synced: '+fmtTs(ts)};
+ return {key:'never',text:'☁️ Saved on this device — syncs to your account after login when you are online'};
+}
+function refreshSyncStatus(notify){
+ var st=syncState();
+ var line=$('tcs-pm-sync');
+ if(line){line.textContent=st.text;line.style.display=''}
+ var el=$('rf-sync-status');
+ if(!el){
+  var anchor=$('tcs-backup-status');
+  if(anchor&&anchor.parentNode){
+   el=document.createElement('p');el.id='rf-sync-status';el.className='note';
+   anchor.parentNode.insertBefore(el,anchor.nextSibling);
+  }
+ }
+ if(el)el.textContent=st.text;
+ if(notify&&lastState==='pending'&&st.key==='synced'&&window.toast)
+  toast('☁️ Synced to your account');
+ lastState=st.key;
+ return st.text;
+}
+window.__rfSyncStatus=function(){return syncState().text};
+window.__rfSyncState=function(){return syncState().key};
+window.__rfRefreshSyncStatus=refreshSyncStatus;
+window.addEventListener('online',function(){refreshSyncStatus(true)});
+window.addEventListener('offline',function(){refreshSyncStatus(false)});
+document.addEventListener('input',function(e){
+ if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||''))
+  setTimeout(function(){refreshSyncStatus(false)},30);
+},true);
+
+/* ---------- another version: variant counters persist (core azfix9 patch),
+   so Another after reload never repeats the restored version.
+   Here we only mark the edit for sync status; no retry loop, because a
+   retry would re-open the overwrite-confirm dialog. ---------- */
+function confirmOpen(){var o=$('rf-confirm-overlay');return !!(o&&o.classList.contains('open'))}
+function markGenerated(outId,inner){
+ return function(){
+  var el=$(outId),before=el?el.textContent:'';
+  var r=inner.apply(this,arguments);
+  if(!confirmOpen()&&el&&el.textContent!==before&&!/will appear here/.test(el.textContent)){
+   try{localStorage.setItem('rf_local_edit_ts',String(Date.now()))}catch(e){}
+   refreshSyncStatus(false);
+  }
+  return r;
+ };
+}
+var _gs9=window.genScript,_gc9=window.genCaption;
+if(_gs9)window.genScript=markGenerated('scriptOut',_gs9);
+if(_gc9)window.genCaption=markGenerated('captionOut',_gc9);
+window.__rfMarkGenerated=markGenerated;
+
+/* AI sync answer uses the live status, not just the timestamp */
+window.__rfSyncAnswer=function(){
+ return '💾 Your shop name and phone sync across Poster, Reel, Caption and Calendar (fields you typed differently are not overwritten). '+syncState().text+'. Export a backup for extra safety.';
+};
+
+function init9(){
+ watchProfileForm();prefillProfileForm();drawerFallback();refreshSyncStatus(false);
+ [300,1000,2500].forEach(function(ms){setTimeout(function(){
+  prefillProfileForm();drawerFallback();refreshSyncStatus(false)},ms)});
+ setInterval(function(){refreshSyncStatus(true)},2000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init9);
+else init9();
 })();
 </script>
 </body>
