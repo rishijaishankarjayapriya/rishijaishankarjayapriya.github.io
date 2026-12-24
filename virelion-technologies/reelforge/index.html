@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix17"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix18"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix17<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix18<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix17";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix18";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1530,7 +1530,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix17',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix18',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1714,7 +1714,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix17').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix18').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1968,7 +1968,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix17')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix18')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3255,7 +3255,7 @@ window.__rfSanitizeCalHtml=sanitizeCalHtml;
 window.tcsExportBackup=function(){
  /* save current fields first via a synthetic input on a work field */
  var anchor=$('pShop');if(anchor)anchor.dispatchEvent(new Event('input',{bubbles:true}));
- var payload={app:'reelforge',name:'ReelForge',version:'azfix17',
+ var payload={app:'reelforge',name:'ReelForge',version:'azfix18',
   exportedAt:new Date().toISOString(),data:collect11(),profile:safeProfile()};
  download11(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
   'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
@@ -4194,7 +4194,7 @@ function cacheGuard14(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix17',
+   navigator.serviceWorker.register('sw.js?v=azfix18',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4210,8 +4210,8 @@ function cacheGuard14(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix17','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix18'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix18','1');
     }catch(e){}
     location.reload();
    });
@@ -4417,7 +4417,7 @@ function cacheGuard15(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix17',
+   navigator.serviceWorker.register('sw.js?v=azfix18',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4433,8 +4433,8 @@ function cacheGuard15(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix17','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix18'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix18','1');
     }catch(e){}
     location.reload();
    });
@@ -4808,7 +4808,7 @@ function cacheGuard16(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix17',
+   navigator.serviceWorker.register('sw.js?v=azfix18',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4824,8 +4824,8 @@ function cacheGuard16(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix17','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix18'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix18','1');
     }catch(e){}
     location.reload();
    });
@@ -5136,7 +5136,7 @@ function cacheGuard17(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix17',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix18',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5149,8 +5149,8 @@ function cacheGuard17(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix17'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix17','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix18'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix18','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5178,6 +5178,316 @@ function init17(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init17);
 else init17();
+})();
+</script>
+<style id="reelforge-azfix18-css">
+/* azfix18 toast/access/menu-hang/FAB. Root causes azfix17: (1) both FABs
+   were hidden while chat/access was open, so the FAB toggle-close could
+   never be tapped and the panel felt hung; (2) the Undo toast bar itself
+   still captured taps and sat above the drawer, blocking menu buttons;
+   (3) a stuck drawer backdrop / body scroll-lock / stale rf-* body class
+   left the whole page untappable; (4) stacked Mutation/Resize observers
+   from azfix14-17 restacked/synced on every mutation (phone jank).
+   azfix18: toggle FAB stays visible under its own panel (panel sits above
+   the FAB row), toasts never capture taps and sit below the drawer,
+   backdrop only intercepts while the menu is really open, no backdrop
+   blur on floaters, one coalesced sync + anti-hang watchdog. */
+header,#tcs-profile-menu,#tcsChatPanel,#tcsRedeemCard,#tcsChatFab,#tcsRedeemOpen{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#toast,#tcs-toast{pointer-events:none!important;z-index:2147481500!important;max-width:min(92vw,520px);max-height:32dvh;overflow:hidden;box-sizing:border-box}
+#tcs-toast button{pointer-events:auto!important;min-height:44px}
+body.rf-drawer-open #toast,body.rf-drawer-open #tcs-toast,body:has(#tcs-profile-menu.open) #toast,body:has(#tcs-profile-menu.open) #tcs-toast{visibility:hidden!important}
+body:not(:has(#tcs-profile-menu.open)) #tcs-drawer-backdrop{opacity:0!important;pointer-events:none!important}
+body:has(#tcs-profile-menu.open) #tcs-drawer-backdrop{opacity:1;pointer-events:auto}
+#tcsRedeemCard{position:fixed!important;right:12px!important;left:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;width:min(330px,calc(100vw - 24px))!important;max-height:calc(100dvh - 150px)!important;overflow-y:auto;z-index:2147481600;box-sizing:border-box}
+#rf-access-close{position:sticky;top:0;float:right;width:44px!important;height:44px!important;min-width:44px;min-height:44px;z-index:2}
+#tcsChatPanel{z-index:2147481600!important;max-height:calc(100dvh - 150px)!important}
+/* toggle FAB stays tappable under its own panel; the other FAB hides */
+body.rf-access-open #tcs-pay-redeem,body:has(#tcsRedeemCard:not([hidden])) #tcs-pay-redeem{visibility:visible!important;pointer-events:auto!important}
+body.rf-chat-open #tcsChatFab,body:has(#tcsChatPanel.open) #tcsChatFab{visibility:visible!important;pointer-events:auto!important}
+body.rf-access-open #tcsChatFab,body:has(#tcsRedeemCard:not([hidden])) #tcsChatFab{visibility:hidden!important;pointer-events:none!important}
+body.rf-chat-open #tcs-pay-redeem,body:has(#tcsChatPanel.open) #tcs-pay-redeem{visibility:hidden!important;pointer-events:none!important}
+/* share/confirm/drawer/gate still hide both FABs */
+body.rf-share-open #tcsChatFab,body.rf-share-open #tcs-pay-redeem,body.rf-confirm-open #tcsChatFab,body.rf-confirm-open #tcs-pay-redeem,body.rf-drawer-open #tcsChatFab,body.rf-drawer-open #tcs-pay-redeem,body.rf-gate-open #tcsChatFab,body.rf-gate-open #tcs-pay-redeem,body:has(#rf-share-overlay.open) #tcsChatFab,body:has(#rf-share-overlay.open) #tcs-pay-redeem,body:has(#rf-confirm-overlay.open) #tcsChatFab,body:has(#rf-confirm-overlay.open) #tcs-pay-redeem,body:has(#tcs-profile-menu.open) #tcsChatFab,body:has(#tcs-profile-menu.open) #tcs-pay-redeem{visibility:hidden!important;pointer-events:none!important}
+#tcsChatFab,#tcsRedeemOpen{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tcs-profile-menu{will-change:auto}
+</style>
+<script id="reelforge-azfix18-js">
+/* azfix18: one coalesced floater sync (rAF + 50ms floor, no body-class
+   observer, class writes only on change) so azfix14-17 observers cannot
+   ping-pong into a hang; anti-hang watchdog clears stuck backdrop,
+   scroll-lock, stale rf-* classes and over-age toasts; access/chat FAB
+   toggle-close works; Esc closes topmost (share>confirm>drawer>chat>
+   access); toast dedupe + share-status routing kept. Bridge untouched. */
+(function(){
+window.__REELFORGE_VERSION='azfix18';
+var $=function(id){return document.getElementById(id)};
+function isOpen18(el){return !!(el&&(el.classList.contains('open')||(el.style&&el.style.display&&el.style.display!=='none')))}
+function shareOpen18(){return isOpen18($('rf-share-overlay'))}
+function confirmOpen18(){return isOpen18($('rf-confirm-overlay'))}
+function chatOpen18(){var p=$('tcsChatPanel');return !!(p&&p.classList.contains('open'))}
+function accessOpen18(){var c=$('tcsRedeemCard');return !!(c&&!c.hidden)}
+function drawerOpen18(){var m=$('tcs-profile-menu');return !!(m&&m.classList.contains('open'))}
+function gateOpen18(){var g=$('tcs-auth-gate');return !!(g&&!g.hidden)}
+function panelOpen18(){return shareOpen18()||confirmOpen18()||chatOpen18()||accessOpen18()}
+
+/* anti-storm: redundant class/attribute writes must not retrigger the
+   stacked azfix14-17 MutationObservers (menu/access hang) */
+(function(){
+ var P=window.DOMTokenList&&DOMTokenList.prototype;
+ if(P&&!P.__rf18){
+  var add=P.add,rem=P.remove,tog=P.toggle;
+  P.add=function(){var self=this,a=[].filter.call(arguments,function(x){return !self.contains(x)});if(a.length)add.apply(this,a)};
+  P.remove=function(){var self=this,a=[].filter.call(arguments,function(x){return self.contains(x)});if(a.length)rem.apply(this,a)};
+  P.toggle=function(x,f){var has=this.contains(x);var want=f===undefined?!has:!!f;if(want===has)return has;return tog.call(this,x,f)};
+  P.__rf18=true;
+ }
+ var sa=window.Element&&Element.prototype.setAttribute;
+ if(sa&&!sa.__rf18){
+  var wrapped=function(n,v){if(this.getAttribute(n)===String(v))return;return sa.call(this,n,v)};
+  wrapped.__rf18=true;Element.prototype.setAttribute=wrapped;
+ }
+ ['tcsRedeemCard','tcs-auth-gate'].forEach(function(id){
+  var el=$(id);if(!el||el.__rfHidden18)return;
+  var desc=Object.getOwnPropertyDescriptor(window.HTMLElement.prototype,'hidden');
+  if(!desc||!desc.set)return;
+  Object.defineProperty(el,'hidden',{configurable:true,enumerable:true,
+   get:function(){return desc.get.call(el)},
+   set:function(v){if(desc.get.call(el)!==!!v)desc.set.call(el,v)}});
+  el.__rfHidden18=true;
+ });
+})();
+window.__rfShareOpen18=shareOpen18;window.__rfPanelOpen18=panelOpen18;
+window.__rfAccessOpen18=accessOpen18;window.__rfDrawerOpen18=drawerOpen18;
+function setBody18(cls,on){if(document.body.classList.contains(cls)!==!!on)document.body.classList.toggle(cls,!!on)}
+function headerH18(){
+ if(window.__rfHeaderH)try{return window.__rfHeaderH()}catch(e){}
+ var h=document.querySelector('header');var v=h?Math.ceil(h.getBoundingClientRect().height):0;
+ return (v>40&&v<220)?v:104;
+}
+function fabBase18(){
+ var base=76;
+ ['tcsChatFab','tcsRedeemOpen'].forEach(function(id){
+  var e=$(id);if(!e)return;
+  var cs=window.getComputedStyle?getComputedStyle(e):null;
+  if(cs&&(cs.display==='none'||cs.visibility==='hidden'))return;
+  var r=e.getBoundingClientRect();if(!r.height)return;
+  var clearance=(window.innerHeight||0)-r.top+14;
+  if(clearance>base&&clearance<320)base=clearance;
+ });
+ return Math.round(base);
+}
+window.__rfToastBase18=fabBase18;
+var restackQueued18=false,restackTimer18=null;
+function restack18(){
+ var plain=$('toast'),undo=$('tcs-toast');if(!plain&&!undo)return;
+ var plainOn=!!(plain&&plain.classList.contains('show')&&plain.textContent.trim());
+ var plainH=plainOn?(plain.getBoundingClientRect().height||plain.offsetHeight||48):0;
+ if(panelOpen18()&&!drawerOpen18()){
+  var top=headerH18()+10;
+  if(plain){plain.style.top='calc('+top+'px + env(safe-area-inset-top,0px))';plain.style.bottom='auto'}
+  if(undo){undo.style.top='calc('+(top+(plainOn?plainH+10:0))+'px + env(safe-area-inset-top,0px))';undo.style.bottom='auto'}
+ }else{
+  var base=fabBase18();
+  if(plain){plain.style.bottom='calc('+base+'px + env(safe-area-inset-bottom,0px))';plain.style.top='auto'}
+  if(undo){undo.style.bottom='calc('+(base+(plainOn?plainH+10:0))+'px + env(safe-area-inset-bottom,0px))';undo.style.top='auto'}
+ }
+}
+function restackSoon18(){
+ if(restackQueued18)return;restackQueued18=true;
+ var run=function(){restackQueued18=false;restack18()};
+ if(window.requestAnimationFrame)requestAnimationFrame(run);else setTimeout(run,16);
+ if(restackTimer18)clearTimeout(restackTimer18);
+ restackTimer18=setTimeout(restack18,140);
+}
+window.__rfStackToasts18=restackSoon18;window.__rfStackToasts=restackSoon18;
+window.__rfStackToasts16=restackSoon18;window.__rfStackToasts17=restackSoon18;
+window.__rfToastBase=fabBase18;window.__rfToastBase16=function(){return Math.max(96,fabBase18())};window.__rfToastBase17=fabBase18;
+var syncing18=false,syncQueued18=false,lastSync18=0,syncTimer18=null;
+function sync18(){
+ if(syncing18){syncQueued18=true;return drawerOpen18()}
+ syncing18=true;lastSync18=Date.now();
+ try{
+  var share=shareOpen18(),confirm=confirmOpen18(),drawer=drawerOpen18(),gate=gateOpen18();
+  if(share||confirm||drawer){
+   var cp=$('tcsChatPanel');if(cp&&cp.classList.contains('open'))cp.classList.remove('open');
+   var ac=$('tcsRedeemCard');if(ac&&!ac.hidden)ac.hidden=true;
+  }
+  /* backdrop follows the menu exactly: never a stuck tap-blocker */
+  var bd=$('tcs-drawer-backdrop');
+  if(bd&&bd.classList.contains('open')!==drawer)bd.classList.toggle('open',drawer);
+  setBody18('rf-share-open',share);
+  setBody18('rf-confirm-open',confirm);
+  setBody18('rf-chat-open',chatOpen18());
+  setBody18('rf-access-open',accessOpen18());
+  setBody18('rf-drawer-open',drawer);
+  setBody18('rf-gate-open',gate);
+  /* scroll-lock only while share/confirm is really open */
+  if(share||confirm){if(document.body.style.overflow!=='hidden')document.body.style.overflow='hidden'}
+  else if(document.body.style.overflow==='hidden')document.body.style.overflow='';
+  var menu=$('tcs-profile-menu');
+  if(menu)menu.setAttribute('aria-hidden',drawer?'false':'true');
+  ['tcs-profile-btn','tcs-hamburger'].forEach(function(id){
+   var b=$(id);if(b)b.setAttribute('aria-expanded',drawer?'true':'false');
+  });
+  /* FAB state: hidden under share/confirm/drawer/gate; under chat/access
+     only the other FAB hides, the toggle FAB stays tappable */
+  var hideChat=share||confirm||drawer||gate||accessOpen18();
+  var hideAccess=share||confirm||drawer||gate||chatOpen18();
+  var cf=$('tcsChatFab'),af=$('tcsRedeemOpen');
+  if(cf){if(hideChat)cf.setAttribute('aria-hidden','true');else cf.removeAttribute('aria-hidden');cf.tabIndex=hideChat?-1:0}
+  if(af){if(hideAccess)af.setAttribute('aria-hidden','true');else af.removeAttribute('aria-hidden');af.tabIndex=hideAccess?-1:0}
+ }finally{syncing18=false}
+ restackSoon18();
+ if(syncQueued18){syncQueued18=false;scheduleSync18()}
+ return drawerOpen18();
+}
+function scheduleSync18(){
+ var wait=Math.max(0,16-(Date.now()-lastSync18));
+ if(syncTimer18)return;
+ syncTimer18=setTimeout(function(){
+  syncTimer18=null;
+  if(window.requestAnimationFrame)requestAnimationFrame(sync18);else sync18();
+ },wait);
+}
+window.__rfSyncFloaters18=sync18;window.__rfScheduleSync18=scheduleSync18;
+window.__rfSyncFloaters=sync18;window.__rfSyncFloaters16=sync18;
+window.__rfSyncFloaters17=sync18;window.__rfDrawerSync=sync18;
+/* toast: dedupe, share-status routing, age tracking for the watchdog */
+var lastToast18={text:'',at:0},plainShownAt18=0,undoShownAt18=0;
+if(window.toast&&!window.toast.__rf18){
+ var origToast18=window.toast;
+ var wrappedToast18=function(t){
+  var text=String(t==null?'':t);
+  if(shareOpen18()){var s=$('rf-share-status');if(s&&text)s.textContent=text;return}
+  var now=Date.now();
+  if(text&&text===lastToast18.text&&now-lastToast18.at<800)return;
+  lastToast18={text:text,at:now};plainShownAt18=now;
+  var r=origToast18.apply(this,arguments);restackSoon18();return r;
+ };
+ wrappedToast18.__rf18=true;window.toast=wrappedToast18;
+}
+['tcsToast','tcsUndo'].forEach(function(name){
+ var orig=window[name];
+ if(orig&&!orig.__rf18){
+  var wrapped=function(){undoShownAt18=Date.now();var r=orig.apply(this,arguments);restackSoon18();return r};
+  wrapped.__rf18=true;window[name]=wrapped;
+ }
+});
+/* anti-hang watchdog: cheap, only repairs stuck state */
+var watchdogRuns18=0;
+function watchdog18(){
+ watchdogRuns18++;
+ var bd=$('tcs-drawer-backdrop');
+ if(bd&&bd.classList.contains('open')&&!drawerOpen18())bd.classList.remove('open');
+ if(document.body.style.overflow==='hidden'&&!shareOpen18()&&!confirmOpen18())
+  document.body.style.overflow='';
+ var stale=(document.body.classList.contains('rf-access-open')!==accessOpen18())||
+  (document.body.classList.contains('rf-chat-open')!==chatOpen18())||
+  (document.body.classList.contains('rf-drawer-open')!==drawerOpen18())||
+  (document.body.classList.contains('rf-share-open')!==shareOpen18())||
+  (document.body.classList.contains('rf-gate-open')!==gateOpen18());
+ if(stale)scheduleSync18();
+ var now=Date.now(),plain=$('toast'),undo=$('tcs-toast');
+ if(plain&&plain.classList.contains('show')&&plainShownAt18&&now-plainShownAt18>6000){
+  plain.classList.remove('show');plainShownAt18=0;
+ }
+ if(undo&&undo.style.display==='flex'&&undoShownAt18&&now-undoShownAt18>14000){
+  undo.style.display='none';undoShownAt18=0;
+ }
+}
+window.__rfWatchdog18=watchdog18;
+window.__rfWatchdogRuns18=function(){return watchdogRuns18};
+/* FAB toggles + menu/access close paths, capture so older handlers
+   cannot double-toggle; original onclick still runs for open/close */
+document.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||!t.closest)return;
+ if(t.closest('#tcsChatFab')){
+  if(!chatOpen18()){var card=$('tcsRedeemCard');if(card)card.hidden=true}
+  setTimeout(sync18,35);
+ }else if(t.closest('#tcsRedeemOpen')){
+  if(!accessOpen18()){var p=$('tcsChatPanel');if(p)p.classList.remove('open')}
+  setTimeout(sync18,35);
+ }else if(t.closest('#tcsChatClose,#rf-access-close,#tcs-pm-close,#tcs-drawer-backdrop')){
+  setTimeout(sync18,35);
+ }
+},true);
+window.addEventListener('keydown',function(ev){
+ if(ev.key!=='Escape')return;
+ if(shareOpen18()||confirmOpen18())return; /* azfix17 closes share/confirm */
+ if(drawerOpen18()){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  if(window.__rfCloseDrawer)window.__rfCloseDrawer();
+  else{var m=$('tcs-profile-menu');if(m)m.classList.remove('open')}
+  scheduleSync18();return;
+ }
+ if(chatOpen18()){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  var p=$('tcsChatPanel');if(p)p.classList.remove('open');
+  var cf=$('tcsChatFab');if(cf)cf.focus();scheduleSync18();return;
+ }
+ if(accessOpen18()){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  var c=$('tcsRedeemCard');if(c)c.hidden=true;
+  var af=$('tcsRedeemOpen');if(af)af.focus();scheduleSync18();
+ }
+},true);
+window.addEventListener('resize',restackSoon18);
+window.addEventListener('orientationchange',restackSoon18);
+function cacheGuard18(){
+ try{
+  var meta=document.querySelector('meta[name="reelforge-version"]');
+  var pageVer=meta?meta.getAttribute('content'):'';
+  var want=new URLSearchParams(location.search).get('v');
+  if(want&&pageVer&&want!==pageVer&&!sessionStorage.getItem('rf_cache_reload_'+want)){
+   sessionStorage.setItem('rf_cache_reload_'+want,'1');
+   var u=new URL(location.href);u.searchParams.set('v',want);u.searchParams.set('_rf',String(Date.now()));
+   location.replace(u.toString());return true;
+  }
+  if(pageVer==='azfix18'&&location.search.indexOf('_rf=')>-1){
+   var u2=new URL(location.href);u2.searchParams.delete('_rf');
+   history.replaceState(null,'',u2.pathname+u2.search+u2.hash);
+  }
+ }catch(e){}
+ if('serviceWorker' in navigator){
+  try{
+   navigator.serviceWorker.register('sw.js?v=azfix18',{updateViaCache:'none'}).then(function(reg){
+    if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+    reg.addEventListener('updatefound',function(){
+     var nw=reg.installing;if(!nw)return;
+     nw.addEventListener('statechange',function(){
+      if(nw.state==='installed'&&navigator.serviceWorker.controller)nw.postMessage({type:'SKIP_WAITING'});
+     });
+    });
+    if(reg.update)reg.update().catch(function(){});
+   }).catch(function(){});
+   var hadController=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController)return;
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix18'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix18','1')}catch(e){}
+    location.reload();
+   });
+  }catch(e){}
+ }
+ return false;
+}
+window.__rfCacheGuard18=cacheGuard18;window.__rfCacheGuard=cacheGuard18;
+function init18(){
+ sync18();cacheGuard18();restackSoon18();
+ if(window.MutationObserver){
+  /* observe panels only, never body class: no observer ping-pong */
+  var mo=new MutationObserver(function(){scheduleSync18()});
+  ['rf-share-overlay','rf-confirm-overlay','tcsChatPanel','tcs-profile-menu','tcs-drawer-backdrop','tcs-auth-gate'].forEach(function(id){
+   var el=$(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class','style','hidden']});
+  });
+  var card=$('tcsRedeemCard');
+  if(card)mo.observe(card,{attributes:true,attributeFilter:['hidden','class','style']});
+ }
+ setInterval(watchdog18,1500);
+ [600,1800].forEach(function(ms){setTimeout(scheduleSync18,ms)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init18);
+else init18();
 })();
 </script>
 </body>
