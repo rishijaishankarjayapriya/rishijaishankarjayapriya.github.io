@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix12"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix11<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix12<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix11";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix12";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1524,7 +1524,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix11',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix12',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1708,7 +1708,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix11').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix12').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1962,7 +1962,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix11')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix12')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3249,7 +3249,7 @@ window.__rfSanitizeCalHtml=sanitizeCalHtml;
 window.tcsExportBackup=function(){
  /* save current fields first via a synthetic input on a work field */
  var anchor=$('pShop');if(anchor)anchor.dispatchEvent(new Event('input',{bubbles:true}));
- var payload={app:'reelforge',name:'ReelForge',version:'azfix11',
+ var payload={app:'reelforge',name:'ReelForge',version:'azfix12',
   exportedAt:new Date().toISOString(),data:collect11(),profile:safeProfile()};
  download11(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
   'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
@@ -3333,6 +3333,295 @@ function init11(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init11);
 else init11();
+})();
+</script>
+<style id="reelforge-azfix12-css">
+/* azfix12: drawer never overlaps FABs/toasts/header, hash sections land
+   below the sticky header, long profile text wraps inside the drawer */
+section[id]{scroll-margin-top:104px}
+#tcs-profile-menu{width:min(320px,88vw)!important;max-width:88vw!important;box-sizing:border-box!important;overscroll-behavior:contain;padding-right:52px!important;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important}
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email,
+#tcs-pm-phone,#tcs-pm-sync,#tcs-pm-business{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+#tcs-pm-close{position:sticky!important;float:right;top:calc(4px + env(safe-area-inset-top,0px))!important;right:0!important;margin:-6px -40px 0 8px;z-index:2;flex:none}
+body.rf-drawer-open{overflow:hidden!important}
+body.rf-drawer-open #tcsChatFab,body.rf-drawer-open #tcsChatPanel,
+body.rf-drawer-open #tcs-quick-add,body.rf-drawer-open #tcs-hamburger,
+body.rf-drawer-open #tcs-profile-btn,body.rf-drawer-open #tcsRedeemOpen,
+body.rf-drawer-open .tcs-fab{visibility:hidden!important;pointer-events:none!important}
+#toast,#tcs-toast{max-width:calc(100vw - 32px)!important;box-sizing:border-box;overflow-wrap:anywhere}
+#rShare[aria-disabled="true"]{opacity:.62}
+@media(max-width:560px){section[id]{scroll-margin-top:92px}}
+</style>
+<script id="reelforge-azfix12-js">
+/* azfix12: drawer overlap guard, hash navigation that matches the section
+   in view, Share reel always gives feedback, cleared shop stays cleared
+   (Undo restores it), phone shown in one clean format everywhere */
+(function(){
+window.__REELFORGE_VERSION='azfix12';
+var $=function(id){return document.getElementById(id)};
+var SHOP=['pShop','rBiz','cShop','calShop'];
+var SECTIONS=['poster-sec','script-sec','reel-sec','caption-sec','calendar-sec','pricing'];
+
+/* ---------- phone: one format (98765 43210) in poster/reel/profile ---------- */
+function normalize12(raw){
+ if(window.__rfNormalizePhone)return window.__rfNormalizePhone(raw);
+ var d=String(raw||'').replace(/\D/g,'');
+ if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);
+ if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);
+ return /^[6-9]\d{9}$/.test(d)?d:'';
+}
+function formatPhone12(raw){
+ var n=normalize12(raw);
+ if(/^[6-9]\d{9}$/.test(n))return n.slice(0,5)+' '+n.slice(5);
+ return String(raw||'').trim();
+}
+window.__rfFormatPhone=formatPhone12;
+function phonePlace(){
+ var rp=$('rPhone'),place='';
+ if(rp){var parts=rp.value.split('•');
+  if(parts.length>1)place=parts.slice(1).join('•').trim();}
+ if(!place&&$('pPlace'))place=$('pPlace').value.trim();
+ return place;
+}
+function formatPhoneFields(source){
+ var raw='';
+ if(source==='rPhone'&&$('rPhone'))raw=$('rPhone').value.split('•')[0];
+ else if($('pPhone')&&$('pPhone').value.trim())raw=$('pPhone').value;
+ else if($('rPhone'))raw=$('rPhone').value.split('•')[0];
+ var n=normalize12(raw);if(!n)return '';
+ var fmt=formatPhone12(n),place=phonePlace();
+ var pp=$('pPhone');if(pp)pp.value=fmt;
+ var rp=$('rPhone');if(rp)rp.value=[fmt,place].filter(Boolean).join(' • ');
+ var pd=$('tcs-pm-phone');if(pd)pd.textContent='📞 '+fmt;
+ var f=$('tcs-profile-form');
+ if(f&&f.elements&&f.elements.phone&&normalize12(f.elements.phone.value)===n)
+  f.elements.phone.value=fmt;
+ if(window.drawPoster)drawPoster();
+ if(window.rfDraw)rfDraw(0);
+ return fmt;
+}
+window.__rfFormatPhoneFields=formatPhoneFields;
+['pPhone','rPhone'].forEach(function(id){
+ var e=$(id);if(!e)return;
+ e.setAttribute('type','tel');e.setAttribute('inputmode','tel');
+ e.setAttribute('autocomplete','tel');
+ e.addEventListener('blur',function(){formatPhoneFields(id)});
+ e.addEventListener('change',function(){formatPhoneFields(id)});
+});
+
+/* ---------- cleared shop stays cleared; Undo brings it back ---------- */
+function cleared12(){
+ try{return JSON.parse(sessionStorage.getItem('rf_cleared_shop')||'{}')}catch(e){return{}}
+}
+function saveCleared12(c){
+ try{sessionStorage.setItem('rf_cleared_shop',JSON.stringify(c))}catch(e){}
+}
+function markCleared12(ids){
+ var c=cleared12();ids.forEach(function(id){c[id]=1});saveCleared12(c);
+}
+function unmarkCleared12(ids){
+ var c=cleared12();ids.forEach(function(id){delete c[id]});saveCleared12(c);
+}
+function enforceClearedShop(){
+ var c=cleared12(),changed=false;
+ SHOP.forEach(function(id){
+  var e=$(id);
+  if(c[id]&&e&&e.value){e.value='';changed=true}
+ });
+ if(changed){if(window.drawPoster)drawPoster();if(window.rfDraw)rfDraw(0)}
+ return c;
+}
+window.__rfEnforceClearedShop=enforceClearedShop;
+['__rfApplyProfileBusiness','__rfApplyProfileToFields'].forEach(function(name){
+ var orig=window[name];
+ if(orig&&!orig.__rf12){
+  var wrapped=function(){var r=orig.apply(this,arguments);enforceClearedShop();formatPhoneFields('pPhone');return r};
+  wrapped.__rf12=true;window[name]=wrapped;
+ }
+});
+var lastShop12='';
+SHOP.forEach(function(id){var e=$(id);if(e&&e.value.trim()&&!lastShop12)lastShop12=e.value.trim()});
+document.addEventListener('input',function(e){
+ if(!e.target||SHOP.indexOf(e.target.id)===-1)return;
+ var v=e.target.value.trim();
+ if(v){lastShop12=v;unmarkCleared12([e.target.id]);return}
+ SHOP.forEach(function(id){
+  var el=$(id);if(el)el.value='';
+ });
+ markCleared12(SHOP.slice());
+ lastShop12='';
+ if(window.drawPoster)drawPoster();
+ if(window.rfDraw)rfDraw(0);
+},true);
+function wrapClear12(name,ids,onlyCaption){
+ var orig=window[name];if(!orig||orig.__rf12)return;
+ var wrapped=function(id,label){
+  if(onlyCaption&&id!=='captionOut')return orig.apply(this,arguments);
+  var before={};ids.forEach(function(i){var e=$(i);before[i]=e?e.value:''});
+  markCleared12(ids);
+  var r=orig.apply(this,arguments);
+  enforceClearedShop();
+  var undoBtn=document.querySelector('#tcs-toast button');
+  if(undoBtn){
+   var handler=function(){
+    setTimeout(function(){
+     var restored=ids.some(function(i){var e=$(i);return e&&e.value.trim()});
+     if(!restored)ids.forEach(function(i){var e=$(i);if(e&&before[i])e.value=before[i]});
+     if(ids.some(function(i){var e=$(i);return e&&e.value.trim()}))
+      unmarkCleared12(ids);
+    },60);
+    undoBtn.removeEventListener('click',handler,true);
+   };
+   undoBtn.addEventListener('click',handler,true);
+  }
+  return r;
+ };
+ wrapped.__rf12=true;window[name]=wrapped;
+}
+wrapClear12('clearOut',['cShop'],true);
+wrapClear12('clearCalendar',['calShop'],false);
+
+/* ---------- drawer: no FAB/toast/header overlap, Esc + focus return ---------- */
+var drawerReturn=null;
+function drawerSync12(){
+ var menu=$('tcs-profile-menu');
+ var open=!!(menu&&menu.classList.contains('open'));
+ document.body.classList.toggle('rf-drawer-open',open);
+ var pb=$('tcs-profile-btn'),hb=$('tcs-hamburger');
+ if(pb)pb.setAttribute('aria-expanded',open?'true':'false');
+ if(hb)hb.setAttribute('aria-expanded',open?'true':'false');
+ if(menu)menu.setAttribute('aria-hidden',open?'false':'true');
+ return open;
+}
+window.__rfDrawerSync=drawerSync12;
+function closeDrawer12(){
+ var menu=$('tcs-profile-menu'),bd=$('tcs-drawer-backdrop');
+ if(menu)menu.classList.remove('open');
+ if(bd)bd.classList.remove('open');
+ drawerSync12();
+ if(drawerReturn&&drawerReturn.focus)drawerReturn.focus();
+}
+window.__rfCloseDrawer=closeDrawer12;
+document.addEventListener('click',function(e){
+ if(e.target&&['tcs-profile-btn','tcs-hamburger'].indexOf(e.target.id)>-1){
+  drawerReturn=e.target;setTimeout(drawerSync12,40);setTimeout(drawerSync12,250);
+ }
+ if(e.target&&['tcs-pm-close','tcs-drawer-backdrop'].indexOf(e.target.id)>-1)
+  setTimeout(function(){drawerSync12();
+   if(drawerReturn&&drawerReturn.focus)drawerReturn.focus()},40);
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&drawerSync12())closeDrawer12();
+});
+var menu12=$('tcs-profile-menu');
+if(menu12&&window.MutationObserver)
+ new MutationObserver(drawerSync12).observe(menu12,{attributes:true,attributeFilter:['class']});
+
+/* ---------- hash: nav/drawer hash matches section actually shown ---------- */
+function goSection12(id,push){
+ var el=$(id);if(!el)return false;
+ closeDrawer12();
+ try{el.scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){el.scrollIntoView()}
+ if(push!==false){
+  try{history.pushState(null,'','#'+id)}
+  catch(e){location.hash=id}
+ }
+ SECTIONS.forEach(function(s){
+  document.querySelectorAll('a[href="#'+s+'"]').forEach(function(a){
+   if(s===id)a.setAttribute('aria-current','true');
+   else a.removeAttribute('aria-current');
+  });
+ });
+ return true;
+}
+window.__rfGoSection=goSection12;
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(a){
+  var id=(a.getAttribute('href')||'').slice(1);
+  if(SECTIONS.indexOf(id)>-1){e.preventDefault();goSection12(id);return}
+  if(id==='access'||id==='access-code')return;
+  if(id===''||id==='#'){e.preventDefault();return}
+ }
+ var b=e.target&&e.target.closest?e.target.closest('#tcs-drawer-nav button'):null;
+ if(b){
+  var key=(b.textContent||'').toLowerCase().replace(/[^a-z]/g,'');
+  var map={poster:'poster-sec',script:'script-sec',createreel:'reel-sec',
+   reel:'reel-sec',caption:'caption-sec',calendar:'calendar-sec',
+   pricing:'pricing',price:'pricing'};
+  if(map[key]){e.preventDefault();e.stopPropagation();goSection12(map[key])}
+ }
+},true);
+function hashInit12(){
+ var h=(location.hash||'').slice(1);
+ if(SECTIONS.indexOf(h)>-1){
+  [350,900].forEach(function(ms){setTimeout(function(){goSection12(h,false)},ms)});
+ }else if(h&&h!=='access'&&h!=='access-code'&&
+   !/access_token|refresh_token|error/.test(h)&&!$(h)){
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ }
+}
+window.addEventListener('hashchange',function(){
+ var h=(location.hash||'').slice(1);
+ if(SECTIONS.indexOf(h)>-1)goSection12(h,false);
+});
+
+/* ---------- Share reel: always visible, always feedback, no double tap ---------- */
+var shareBusy12=false;
+function reelReady12(){
+ var dl=$('rDownload'),href=dl?dl.getAttribute('href')||'':'';
+ return /^(blob:|data:)/.test(href);
+}
+function shareReelSync12(){
+ var b=$('rShare');if(!b)return;
+ b.style.display='inline-block';
+ b.setAttribute('aria-disabled',reelReady12()?'false':'true');
+ b.title=reelReady12()?'Share your reel':'Create the reel first, then share it';
+}
+window.__rfShareReelSync=shareReelSync12;
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('#rShare'):null;
+ if(!b)return;
+ if(!reelReady12()){
+  e.preventDefault();e.stopPropagation();
+  if(window.toast)toast('🎬 Create the reel first — tap “Create & Download Reel”, then Share reel.');
+  var st=$('rStatus');
+  if(st)st.textContent='🎬 Create the reel first, then tap Share reel. Your script and details stay here.';
+  var ex=$('rExportBtn');if(ex)ex.focus();
+  return;
+ }
+ if(shareBusy12){
+  e.preventDefault();e.stopPropagation();
+  if(window.toast)toast('📤 Share is already opening…');
+  return;
+ }
+ shareBusy12=true;
+ formatPhoneFields('pPhone');
+ setTimeout(function(){shareBusy12=false;shareReelSync12()},3500);
+},true);
+var dl12=$('rDownload');
+if(dl12&&window.MutationObserver)
+ new MutationObserver(shareReelSync12)
+  .observe(dl12,{attributes:true,attributeFilter:['href','style']});
+
+
+/* import/profile restore also lands in the one phone format */
+var _import12=window.tcsImportBackup;
+if(_import12&&!_import12.__rf12){
+ var wrappedImport=function(){var r=_import12.apply(this,arguments);
+  enforceClearedShop();formatPhoneFields('pPhone');return r};
+ wrappedImport.__rf12=true;window.tcsImportBackup=wrappedImport;
+}
+
+function init12(){
+ drawerSync12();enforceClearedShop();shareReelSync12();hashInit12();
+ formatPhoneFields('pPhone');
+ [300,1000,2500].forEach(function(ms){setTimeout(function(){
+  drawerSync12();enforceClearedShop();shareReelSync12()},ms)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init12);
+else init12();
 })();
 </script>
 </body>
