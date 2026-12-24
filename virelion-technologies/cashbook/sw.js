@@ -1,5 +1,5 @@
-/* CashBook Sound Box azfix12 service worker: fresh HTML always, old caches purged. */
-const CACHE='cashbook-v1-azfix12';
+/* CashBook Sound Box azfix13 service worker: fresh HTML always, old caches purged. */
+const CACHE='cashbook-v1-azfix13';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

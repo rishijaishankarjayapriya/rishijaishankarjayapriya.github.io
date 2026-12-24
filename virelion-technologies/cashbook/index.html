@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook Sound Box — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix12"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix12').catch(function(){});});}</script>
+<meta name="app-version" content="azfix13"><script>window.__CASHBOOK_VERSION='azfix12';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix13').catch(function(){});});}</script>
 <meta name="description" content="CashBook Sound Box: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -591,7 +591,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook Sound Box</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix12<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix13<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -3291,6 +3291,346 @@ function init12(){installToast12();installShare12();sanitizeBudgets12();cache12(
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init12);else init12();
 setTimeout(init12,900);setTimeout(init12,2000);
 setInterval(function(){installToast12();sanitizeBudgets12()},1500);
+})();
+</script>
+<!--cashbook-azfix13-->
+<style id="cashbook-azfix13-css">
+/* budget label never blank, even before JS sanitizes a legacy row */
+#cbBudgets .goal-head b{min-height:1.2em}
+#cbBudgets .goal-head b:empty::after{content:"Other"}
+#cb13SbShare[disabled]{opacity:.65}
+</style>
+<script id="cashbook-azfix13-js">
+(function(){
+function $(id){return document.getElementById(id)}
+function inr13(n){
+ try{if(window.__cbMoney&&__cbMoney.inr)return __cbMoney.inr(n)}catch(e){}
+ var v=Math.round((+n||0)*100)/100;
+ return "₹"+v.toLocaleString("en-IN",{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2});
+}
+function round2(n){return Math.round((+n)*100)/100}
+
+/* ============================================================
+   1) SHARE PAYMENT REQUEST (Sound Box)
+   - validates UPI + amount at the source (no silent fallthrough
+     to the old handler with a stale/invalid amount)
+   - amount in text AND link is the same rounded value, formatted
+   - native share -> abort feedback -> clipboard -> legacy copy
+     -> share dialog with text selected (never a dead end)
+   - fields are snapshotted and restored: sharing must never
+     mutate the amount / UPI / name / note the user typed
+   ============================================================ */
+function sbSnapshot(){
+ var g=function(id){var el=$(id);return el?el.value:""};
+ return {upi:g("cbSbUpi"),name:g("cbSbName"),amt:g("cbSbAmt"),note:g("cbSbNote")};
+}
+function sbRestore(snap){
+ if(!snap)return;
+ [["cbSbUpi",snap.upi],["cbSbName",snap.name],["cbSbAmt",snap.amt],["cbSbNote",snap.note]]
+ .forEach(function(p){var el=$(p[0]);if(el&&el.value!==p[1])el.value=p[1]});
+}
+function sbPayment13(){
+ var snap=sbSnapshot();
+ var upi=snap.upi.trim(),name=snap.name.trim()||"CashBook Sound Box",
+     amt=round2(parseFloat(snap.amt)),note=snap.note.trim(),st=$("cbSbStatus");
+ function fail(msg,focusId){
+  if(st)st.textContent=msg;
+  if(window.toast)toast(msg);
+  var el=focusId&&$(focusId);if(el&&el.focus)el.focus();
+  sbRestore(snap);
+  return null;
+ }
+ if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}/.test(upi))
+  return fail("Enter your correct UPI ID first.","cbSbUpi");
+ if(!isFinite(amt)||amt<=0||amt>999999999)
+  return fail("Enter an amount above ₹0.","cbSbAmt");
+ var link="upi://pay?pa="+encodeURIComponent(upi)
+  +"&pn="+encodeURIComponent(name)
+  +"&am="+amt.toFixed(2)+"&cu=INR"
+  +(note?"&tn="+encodeURIComponent(note):"");
+ return {snap:snap,upi:upi,name:name,amt:amt,note:note,link:link,
+  title:"Payment request — "+name,
+  text:"Please pay "+inr13(amt)+" to "+name+" ("+upi+").\nPayment link: "+link
+       +(note?"\nNote: "+note:"")};
+}
+window.cb13SbPayment=sbPayment13;
+function legacyCopy13(text){
+ try{
+  var ta=document.createElement("textarea");ta.value=text;
+  ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.top="0";ta.style.left="0";
+  ta.style.width="2em";ta.style.height="2em";ta.style.opacity="0.01";
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{ta.setSelectionRange(0,text.length)}catch(e){}
+  var ok=document.execCommand&&document.execCommand("copy");
+  ta.remove();return !!ok;
+ }catch(e){return false}
+}
+function copy13(text){
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext!==false){
+  return navigator.clipboard.writeText(text).then(function(){return true})
+   .catch(function(){return legacyCopy13(text)});
+ }
+ return Promise.resolve(legacyCopy13(text));
+}
+var sharing13=false;
+function sharePayment13(){
+ if(sharing13)return Promise.resolve(false);
+ var p=sbPayment13();if(!p)return Promise.resolve(false);
+ sharing13=true;
+ var btn=$("cb13SbShare");if(btn)btn.disabled=true;
+ var st=$("cbSbStatus");
+ function done(ok,msg){
+  sharing13=false;if(btn)btn.disabled=false;
+  sbRestore(p.snap); /* amount/fields exactly as typed, always */
+  if(st&&msg)st.textContent=msg;
+  if(msg&&window.toast)toast(msg);
+  return ok;
+ }
+ function fallback(){
+  return copy13(p.text).then(function(ok){
+   if(ok)return done(true,"Payment request copied for "+inr13(p.amt)+" — paste anywhere to share ✅");
+   /* last resort: open the share dialog with the text selected */
+   if(window.tcsShare){
+    try{window.tcsShare(p.title,p.text)}catch(e){}
+    var ta=$("cbShareText");
+    if(ta){ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}}
+    var ss=$("cbShareStatus");
+    if(ss)ss.textContent="Text selected — tap Copy to copy it.";
+   }
+   return done(false,"Copy failed — text selected, tap Copy to copy it.");
+  });
+ }
+ if(navigator.share&&(!navigator.canShare||navigator.canShare({title:p.title,text:p.text}))){
+  if(st)st.textContent="Opening share for "+inr13(p.amt)+"…";
+  return navigator.share({title:p.title,text:p.text})
+   .then(function(){return done(true,"Payment request shared for "+inr13(p.amt)+" ✅")})
+   .catch(function(err){
+    if(err&&err.name==="AbortError")
+     return done(false,"Share cancelled — copy the payment link instead.");
+    return fallback();
+   });
+ }
+ return fallback();
+}
+window.cb13SharePayment=sharePayment13;
+function installShare13(){
+ var old=$("cb10SbShare");
+ if(!old||$("cb13SbShare"))return;
+ /* fresh node: drops old onclick/listeners; new id means the
+    azfix12 document-capture interceptor no longer matches */
+ var btn=old.cloneNode(true);
+ btn.id="cb13SbShare";
+ btn.removeAttribute("data-cb11");
+ btn.textContent="📤 Share payment request";
+ old.parentNode.replaceChild(btn,old);
+ btn.addEventListener("click",function(e){
+  e.preventDefault();e.stopPropagation();
+  sharePayment13();
+ });
+}
+
+/* ============================================================
+   2) BUDGET LABEL
+   - blank / whitespace / marker / prototype keys purged from
+     storage AND in-memory render (cbReload), not just the row
+   - a rendered blank label becomes "Other" (amount kept, no
+     row flicker from remove -> re-render -> remove)
+   - category select always has options + a real value, so a
+     blank key can never be created at submit time again
+   - hint never reads "No budget yet for ."
+   ============================================================ */
+var CATS13=["Food","Travel","Shopping","Bills","Health","Education","Entertainment","Other"];
+var BADKEY13={"":1,"samplepurgev2":1,"__proto__":1,"constructor":1,"prototype":1,"undefined":1,"null":1,"nan":1};
+function sanitizeBudgets13(){
+ var changed=false,out={};
+ try{
+  var b=JSON.parse(localStorage.getItem("mm_budgets")||"{}");
+  if(!b||typeof b!=="object"||Array.isArray(b)){b={};changed=true}
+  Object.keys(b).forEach(function(k){
+   var cat=String(k==null?"":k).trim(),v=round2(+b[k]);
+   if(BADKEY13[cat.toLowerCase()]||!cat||!(v>0&&v<=999999999)){changed=true;return}
+   if(cat!==k)changed=true;
+   if(cat in out){changed=true;out[cat]=Math.max(out[cat],v)}
+   else out[cat]=v;
+  });
+  if(changed)localStorage.setItem("mm_budgets",JSON.stringify(out));
+ }catch(e){}
+ /* category select: options + non-blank value, always */
+ var sel=$("cbBudgetCat");
+ if(sel){
+  if(!sel.options.length)
+   sel.innerHTML=CATS13.map(function(c){return "<option>"+c+"</option>"}).join("");
+  if(!String(sel.value||"").trim())sel.selectedIndex=0;
+ }
+ /* fix any already-rendered blank labels in place (keep the row
+    and its amount; deleting it only made render re-add it) */
+ var blankRow=false,box=$("cbBudgets");
+ if(box)box.querySelectorAll(".goal").forEach(function(row){
+  var head=row.querySelector(".goal-head b");
+  if(head&&!head.textContent.trim()){head.textContent="Other";blankRow=true}
+ });
+ var hint=$("cbBudgetHint");
+ if(hint&&/for\s*\./.test(hint.textContent)){
+  var cat=(sel&&sel.value)||"Food";
+  hint.textContent=(out[cat]>0)
+   ?("Current "+cat+" budget: "+inr13(out[cat])+" / month. Set a new limit above to change it.")
+   :("No budget yet for "+cat+". Set a monthly limit above.");
+ }
+ /* sync in-memory budgets so the next render cannot resurrect
+    a blank label from stale state */
+ if((changed||blankRow)&&window.cbReload){
+  try{cbReload()}catch(e){}
+  var box2=$("cbBudgets");
+  if(box2)box2.querySelectorAll(".goal").forEach(function(row){
+   var head=row.querySelector(".goal-head b");
+   if(head&&!head.textContent.trim())head.textContent="Other";
+  });
+ }
+ return changed;
+}
+window.cb13SanitizeBudgets=sanitizeBudgets13;
+function installBudget13(){
+ var form=$("cbBudgetForm");
+ if(!form||form.dataset.cb13)return;
+ form.dataset.cb13="1";
+ /* capture phase: guarantee a real category BEFORE any submit
+    handler reads it, so "" can never become a budget key */
+ document.addEventListener("submit",function(e){
+  if(!e.target||e.target.id!=="cbBudgetForm")return;
+  var sel=$("cbBudgetCat"),amtEl=$("cbBudgetAmt");
+  if(sel){
+   if(!sel.options.length)
+    sel.innerHTML=CATS13.map(function(c){return "<option>"+c+"</option>"}).join("");
+   if(!String(sel.value||"").trim())sel.value=sel.options[0].value;
+  }
+  var cat=sel?sel.value:"Food";
+  var amt=amtEl?round2(parseFloat(amtEl.value)):NaN;
+  if(!(amt>0&&amt<=999999999))return;
+  /* after the original handlers + form reset: label, category
+     and saved amount must be exactly what the user set */
+  setTimeout(function(){
+   try{
+    var b=JSON.parse(localStorage.getItem("mm_budgets")||"{}");
+    if(!b||typeof b!=="object"||Array.isArray(b))b={};
+    var dirty=false;
+    Object.keys(b).forEach(function(k){
+     if(BADKEY13[String(k).trim().toLowerCase()]){delete b[k];dirty=true}
+    });
+    if(+b[cat]!==amt){b[cat]=amt;dirty=true}
+    if(dirty){localStorage.setItem("mm_budgets",JSON.stringify(b));
+     if(window.cbReload)cbReload();}
+   }catch(err){}
+   if(sel&&sel.value!==cat)sel.value=cat;
+   sanitizeBudgets13();
+  },220);
+ },true);
+}
+
+/* ============================================================
+   3) AMOUNT MUTATION
+   a) Render-loop guard: MutationObservers re-render on their own
+      DOM writes, recreating amount/budget rows over and over
+      (flicker + blank-label resurrection). Identical data +
+      rapid repeat render = skip. Real data change always renders.
+   b) Focused amount inputs are never overwritten by a periodic
+      sync/restore while the user is typing in them.
+   c) Payment received keeps the amount/note fields (persisted
+      by azfix11) instead of clearing them after announce.
+   ============================================================ */
+var renderStats13={actual:0,skipped:0};
+window.cb13RenderStats=renderStats13;
+function dataHash13(){
+ try{
+  return ["mm_tx","mm_goals","mm_lending","mm_budgets","mm_bills"]
+   .map(function(k){return localStorage.getItem(k)||""}).join("|");
+ }catch(e){return ""}
+}
+function installRenderGuard13(){
+ if(!window.cbRender||window.cbRender.__cb13)return;
+ var orig=window.cbRender,lastHash=null,lastAt=0;
+ function guarded(){
+  var h=dataHash13(),now=Date.now();
+  if(h===lastHash&&now-lastAt<800){renderStats13.skipped++;return}
+  lastHash=h;lastAt=now;renderStats13.actual++;
+  var r=orig.apply(this,arguments);
+  /* a render must never leave a blank budget label behind */
+  var box=$("cbBudgets");
+  if(box)box.querySelectorAll(".goal-head b").forEach(function(head){
+   if(!head.textContent.trim())head.textContent="Other";
+  });
+  return r;
+ }
+ guarded.__cb13=1;
+ window.cbRender=guarded;
+}
+var AMT_IDS13=["txAmt","cbBudgetAmt","cbSbAmt","goalTarget","goalSaved","udAmt","cbBillAmt"];
+function installAmountGuard13(){
+ AMT_IDS13.forEach(function(id){
+  var el=$(id);if(!el||el.dataset.cb13amt)return;
+  el.dataset.cb13amt="1";
+  var userVal=null,typing=false;
+  el.addEventListener("input",function(){userVal=el.value;typing=true});
+  el.addEventListener("focus",function(){userVal=el.value;typing=true});
+  el.addEventListener("blur",function(){typing=false;userVal=null});
+  /* if something rewrites the field mid-typing (sync/restore/
+     re-render), put the user's own value straight back */
+  setInterval(function(){
+   if(typing&&document.activeElement===el&&userVal!==null&&el.value!==userVal)
+    el.value=userVal;
+  },400);
+ });
+}
+function installReceivedKeep13(){
+ var btn=$("cbSbReceived");
+ if(!btn||btn.dataset.cb13)return;
+ btn.dataset.cb13="1";
+ btn.addEventListener("click",function(){
+  var snap=sbSnapshot();
+  /* announce/add-as-income may clear amount+note; restore them
+     so the next customer payment needs no re-typing and the
+     persisted Sound Box fields stay in sync with the screen */
+  [350,900].forEach(function(ms){
+   setTimeout(function(){
+    var amtEl=$("cbSbAmt"),noteEl=$("cbSbNote");
+    if(snap.amt&&amtEl&&!amtEl.value)amtEl.value=snap.amt;
+    if(snap.note&&noteEl&&!noteEl.value)noteEl.value=snap.note;
+    if(window.cb11SbSave)try{cb11SbSave()}catch(e){}
+   },ms);
+  });
+ },true);
+}
+
+/* ---------- cache: azfix13 fresh, old caches purged ---------- */
+function cache13(){
+ try{
+  var seen=localStorage.getItem("cb_version_seen");
+  if(seen&&seen!=="azfix13"&&window.caches){
+   caches.keys().then(function(ks){ks.forEach(function(k){
+    if(k.indexOf("azfix13")===-1)caches.delete(k)})});
+  }
+  localStorage.setItem("cb_version_seen","azfix13");
+ }catch(e){}
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistration().then(function(reg){
+   if(!reg)return;
+   reg.update().catch(function(){});
+   if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+  }).catch(function(){});
+ }
+}
+function init13(){
+ installShare13();
+ installBudget13();
+ sanitizeBudgets13();
+ installRenderGuard13();
+ installAmountGuard13();
+ installReceivedKeep13();
+ cache13();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init13);else init13();
+setTimeout(init13,900);setTimeout(init13,2000);
+setInterval(function(){installShare13();sanitizeBudgets13();installRenderGuard13()},2500);
 })();
 </script>
 </body>
