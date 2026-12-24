@@ -1,6 +1,6 @@
-/* ReelForge azfix18 service worker: HTML always fresh (no-store),
+/* ReelForge azfix19 service worker: HTML always fresh (no-store),
    old caches purged, SKIP_WAITING message honoured. */
-const CACHE='reelforge-v18-azfix18';
+const CACHE='reelforge-v19-azfix19';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('message',e=>{
  if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();
