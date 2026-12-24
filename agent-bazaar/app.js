@@ -100,7 +100,7 @@ function analyticsHTML(){
 
 /* ---------- i18n (key UI strings; chat replies adapt to detected language) ---------- */
 const I18N = {
- en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Free',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">Free for now.</span>',heroP:'Free for now — all agents unlocked after Google login. No coins or payment needed. Replies are guided on-device responses, not a live large language model.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
+ en:{store:'Store',favorites:'Favorites',create:'Idea',earn:'About',pricing:'Free',heroK:'Platform-owned agents · All languages',heroH:'Powerful AI agents.<br><span class="grad">Free for now.</span>',heroP:'Free for now — all agents unlocked — no login needed. No coins or payment needed. Replies are guided on-device responses, not a live large language model.',ctaCreate:'Suggest an idea',ctaBrowse:'Browse agents',searchPh:'Search agents and skills…',trending:'Trending agents',trendingSub:'Start with these — free try available',perUse:'/ use',free:'FREE',useAgent:'Use agent',how:'How it works'},
  hi:{store:'स्टोर',favorites:'पसंदीदा',create:'आइडिया',earn:'बारे में',pricing:'कीमत',heroK:'हमारे agents · हर भाषा',heroH:'शक्तिशाली AI agents।<br><span class="grad">एक आसान subscription।</span>',heroP:'इस स्टोर के सभी agents Agent Bazaar बनाता और own करता है। आप बस उपयोग करें — per-use या subscription। हर भाषा, हर देश के लिए सही कीमत।',ctaCreate:'आइडिया दें',ctaBrowse:'Agents देखें',searchPh:'Agent खोजें…',trending:'ट्रेंडिंग agents',trendingSub:'इस हफ्ते दुनिया भर में',perUse:'/ उपयोग',free:'मुफ़्त',useAgent:'उपयोग करें',how:'कैसे काम करता है'},
  es:{store:'Tienda',favorites:'Favoritos',create:'Idea',earn:'Info',pricing:'Precios',heroK:'Agentes propios · Todos los idiomas',heroH:'Agentes de IA potentes.<br><span class="grad">Una suscripción simple.</span>',heroP:'Agent Bazaar crea y es dueño de cada agente de esta tienda. Tú solo los usas: paga por uso o suscríbete. Todos los idiomas, precio justo en cada país.',ctaCreate:'Sugerir una idea',ctaBrowse:'Ver agentes',searchPh:'Buscar agentes…',trending:'Agentes en tendencia',trendingSub:'Los más usados esta semana',perUse:'/ uso',free:'GRATIS',useAgent:'Usar agente',how:'Cómo funciona'},
  ar:{store:'المتجر',favorites:'المفضلة',create:'فكرة',earn:'حول',pricing:'الأسعار',heroK:'وكلاؤنا · كل اللغات',heroH:'وكلاء ذكاء اصطناعي أقوياء.<br><span class="grad">اشتراك واحد بسيط.</span>',heroP:'Agent Bazaar يبني ويمتلك كل وكيل في هذا المتجر. أنت تستخدم فقط: ادفع لكل استخدام أو اشترك. كل اللغات، وسعر عادل في كل دولة.',ctaCreate:'اقترح فكرة',ctaBrowse:'تصفح الوكلاء',searchPh:'ابحث عن وكيل…',trending:'الوكلاء الرائجون',trendingSub:'الأكثر استخدامًا هذا الأسبوع',perUse:'/ استخدام',free:'مجاني',useAgent:'استخدم الوكيل',how:'كيف يعمل'},
@@ -685,7 +685,7 @@ function bindDashboard(){}
 function viewPricing(){
   return `<div class="view"><section class="hero"><span class="kicker"><i></i>Free access</span>
   <h1 style="font-size:clamp(30px,7.6vw,46px)">Free for now,<br><span class="grad">all agents unlocked.</span></h1>
-  <p>No coins, top-up or payment is needed. Sign in with Google and use every agent. Agent replies are guided on-device responses — not a live large language model.</p>
+  <p>No coins, top-up or payment is needed. Just open Agent Bazaar and use every agent — no login needed. Agent replies are guided on-device responses — not a live large language model.</p>
   <button class="btn btn-primary" data-nav="store">Browse agents</button></section></div>`;
 }
 function pendingOrderText(r){return 'PAYVERIFY\nAPP: agent-bazaar\nORDER_ID: '+(r.orderId||r.id)+'\nITEM: '+r.title+'\nAMOUNT_PAISE: '+(r.amountPaise||r.amountINR*100)+'\nEMAIL: '+r.email+'\nUTR: '+r.utr;}
@@ -867,6 +867,6 @@ window.abNav=nav;window.abOpenAgent=openAgent;
   if (tt) tt.innerHTML = `<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
   render();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js?v=azfix4').catch(()=>{});
+    navigator.serviceWorker.register('sw.js?v=nologin1').catch(()=>{});
   }
 })();

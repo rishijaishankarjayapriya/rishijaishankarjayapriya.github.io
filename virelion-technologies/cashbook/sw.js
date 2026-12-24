@@ -1,5 +1,5 @@
-/* CashBook Sound Box free1 service worker: fresh HTML always, old caches purged. */
-const CACHE='cashbook-v1-free1';
+/* CashBook Sound Box nologin1 service worker: fresh HTML always, old caches purged. */
+const CACHE='cashbook-v1-nologin1';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

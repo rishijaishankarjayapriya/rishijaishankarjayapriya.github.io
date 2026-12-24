@@ -147,9 +147,9 @@ try{
 <div class="hero"><div class="wrap">
 <span class="badge">Schools • Tuition Centres • Salem → India</span>
 <h1>School register, attendance &amp; fees — <em>all in one app!</em></h1>
-<p>Student register, daily attendance with %, fees collection + due list, homework &amp; notice board, parent WhatsApp updates. Login to start.</p>
+<p>Student register, daily attendance with %, fees collection + due list, homework &amp; notice board, parent WhatsApp updates. Start free — no login.</p>
 <div class="cta"><a class="btn yel" href="#app" style="text-decoration:none">▶ Start with my students</a><a class="btn" href="#pricing">Free for now</a></div>
-<p class="note" style="color:#e0e7ff;margin-top:14px">Add your own students — data syncs to your account.</p>
+<p class="note" style="color:#e0e7ff;margin-top:14px">Add your own students — data stays on this device.</p>
 </div></div>
 
 <div class="wrap"><div class="stats">
@@ -209,7 +209,7 @@ try{
 <div class="pricing" id="plans"></div></div></section>
 
 <section><div class="wrap"><div class="card">
-<h3>🔒 Privacy</h3><p>Student data syncs to your account and this device. Login is mandatory: Continue with Google, email login code, or email + password. Order details are emailed only for payment verification. Only students you add appear here — no fake users or ratings. <a href="privacy.html" style="text-decoration:underline;font-weight:800">Read the Privacy Policy</a> · Contact: <a href="mailto:vireliontechnologies@gmail.com" style="text-decoration:underline;font-weight:800">vireliontechnologies@gmail.com</a></p>
+<h3>🔒 Privacy</h3><p>Student data stays on this device. No login is needed: every feature is free and open. Order details are emailed only for payment verification. Only students you add appear here — no fake users or ratings. <a href="privacy.html" style="text-decoration:underline;font-weight:800">Read the Privacy Policy</a> · Contact: <a href="mailto:vireliontechnologies@gmail.com" style="text-decoration:underline;font-weight:800">vireliontechnologies@gmail.com</a></p>
 </div></div></section>
 
 
@@ -482,8 +482,8 @@ save('session',{email,name:u.name});toast('👋 Welcome back '+u.name+'!')}
 closeModal('authModal');renderAuth()};
 function logout(){localStorage.removeItem(APP+'_session');renderAuth();toast('Logged out')}
 function renderAuth(){const s=load('session',null);
-(($('authArea')||document.createElement("div"))||document.createElement("div")).innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span> <button class="btn sm ghost" onclick="logout()">Logout</button>`
-:`<button class="btn sm ghost" onclick="openAuth('login')">Account</button>`}
+(($('authArea')||document.createElement("div"))||document.createElement("div")).innerHTML=s?`<span class="pill info">👋 ${esc(s.name)}</span>`
+:`<span class="pill info">👋 Guest · Free access</span>`}
 
 /* ---------- pricing + FamPay ---------- */
 const PLANS=[
@@ -670,13 +670,10 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
 #tcs-quick-add[hidden]{display:none}
 #tcs-quick-add:active{transform:scale(.96)}
 </style>
-<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Login required">
+<div id="tcs-auth-gate" role="dialog" aria-modal="true" aria-label="Edit profile (optional)" hidden>
  <div class="tcs-auth-card"><div style="text-align:center;margin-bottom:10px"><img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:54px;height:54px;border-radius:14px"><div style="font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#6b7280;margin-top:6px">PRODUCT OF VIRELION TECHNOLOGIES</div></div>
   <h1>ClassBook</h1>
-  <p id="tcs-auth-sub">Login to continue. Your data syncs safely to your account.</p>
-  <div id="tcs-auth-login">
-   <button type="button" class="tcs-auth-btn tcs-auth-google" id="tcs-google" disabled><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
-   </div>
+  <p id="tcs-auth-sub">Free access — no login needed. Editing your profile is optional; your data stays on this device.</p>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
   <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies.</div>
@@ -692,7 +689,6 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
  <button type="button" id="tcs-pm-dp-btn" role="menuitem">📷 Change DP photo</button>
  <input type="file" id="tcs-dp-file" accept="image/*" hidden>
  <button type="button" id="tcs-pm-edit" role="menuitem">Edit profile</button>
- <button type="button" id="tcs-pm-logout" role="menuitem">Logout</button>
 </aside>
 <button type="button" id="tcs-quick-add" hidden>＋ Add student</button>
 <script id="tcs-auth-js">
@@ -711,9 +707,7 @@ window.__tcsAuthCdns=CDNS;
 function client(){if(sb)return sb;if(!window.supabase||!window.supabase.createClient)return null;
  try{sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){return null;}return sb;}
 function authBtns(){return ["tcs-google","tcs-send-otp","tcs-verify","tcs-pw-login","tcs-pw-signup"].map(function(i){return document.getElementById(i);}).filter(Boolean);}
-function setLoading(on){authBtns().forEach(function(b){b.disabled=!!on&&b.id!=="tcs-google";});
- var so=document.getElementById("tcs-send-otp");if(so)so.textContent=on?"Loading login…":"Continue with Google";
- if(on)say("Loading login…",1);else if(msg.textContent==="Loading login…")say("");}
+function setLoading(on){if(!on&&msg.textContent==="Loading login…")say("");}
 function loadScript(src,ms){return new Promise(function(res){var done=false;
  var sc=document.createElement("script");sc.src=src;sc.async=true;
  var t=setTimeout(function(){if(!done){done=true;try{sc.remove();}catch(e){}res(false);}},ms);
@@ -758,22 +752,21 @@ window.__tcsGoogleUrl=googleUrl;
 function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
 function showProfile(prefill,editing){setLoading(false);
- document.getElementById("tcs-auth-login").hidden=true;
  document.getElementById("tcs-auth-sub").textContent="One last step — tell us about you so "+NAME+" is ready for you.";
  var f=document.getElementById("tcs-profile-form");f.hidden=false;f.innerHTML="";
- FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1]+(fd[3]?" *":"");
-  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=!!fd[3];
+ FIELDS.forEach(function(fd){var l=document.createElement("label");l.textContent=fd[1];
+  var i=document.createElement("input");i.name=fd[0];i.type=fd[2];i.required=false;
   if(prefill&&prefill[fd[0]])i.value=prefill[fd[0]];
   if(fd[0]==="name"&&user&&user.user_metadata&&user.user_metadata.full_name&&!i.value)i.value=user.user_metadata.full_name;
   f.appendChild(l);f.appendChild(i);});
- var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent=editing?"Save profile":"Save & open "+NAME;f.appendChild(b);
- if(editing){var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
-  cb.onclick=function(){say("");openApp();};f.appendChild(cb);}
- f.onsubmit=function(ev){ev.preventDefault();var p={email:user?user.email:""};
+ var b=document.createElement("button");b.type="submit";b.className="tcs-auth-btn";b.textContent="Save profile";f.appendChild(b);
+ {var cb=document.createElement("button");cb.type="button";cb.className="tcs-auth-alt";cb.textContent="Cancel";
+  cb.onclick=function(){say("");delete gate.dataset.editing;openApp();};f.appendChild(cb);}
+ f.onsubmit=function(ev){ev.preventDefault();var _old=localProfile()||{};var p={email:(user&&user.email)||_old.email||""};if(_old.dp)p.dp=_old.dp;
   FIELDS.forEach(function(fd){p[fd[0]]=f.elements[fd[0]].value.trim();});
-  for(var i=0;i<FIELDS.length;i++){if(FIELDS[i][3]&&!p[FIELDS[i][0]]){say("Please fill: "+FIELDS[i][1]);return;}}
+  /* no required fields: profile is optional */
   if(p.phone&&p.phone.replace(/\D/g,"").length<10){say("Please enter a valid phone number.");return;}
-  localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));say("Saving…",1);
+  try{localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(p));}catch(e){}say("Saved ✓",1);delete gate.dataset.editing;
   pushRow(profileKey(),p).then(function(){openApp();});};
  gate.hidden=false;}
 function dpKey(){return "tcs_dp_"+SLUG;}
@@ -784,8 +777,8 @@ function showProfileBtn(){var p=localProfile()||{};var nm=p.name||(user&&user.us
  if(dp){btn.innerHTML='<img alt="Profile photo">';btn.querySelector("img").src=dp;
   var d=document.getElementById("tcs-pm-dp");d.innerHTML='<img alt="Profile photo">';d.querySelector("img").src=dp;}
  else{btn.textContent=initial;document.getElementById("tcs-pm-dp").textContent=initial;}
- document.getElementById("tcs-pm-name").textContent=nm||"My profile";
- document.getElementById("tcs-pm-email").textContent=em;
+ document.getElementById("tcs-pm-name").textContent=nm||"Guest";
+ document.getElementById("tcs-pm-email").textContent=em||"Virelion user · Free access, no login";
  btn.hidden=false;document.getElementById("tcs-quick-add").hidden=false;}
 function closeDrawer(){document.getElementById("tcs-profile-menu").classList.remove("open");
  document.getElementById("tcs-drawer-backdrop").classList.remove("open");
@@ -836,105 +829,12 @@ function afterLogin(u){user=u;var lp=localProfile();
   if(d&&d.name){localStorage.setItem("tcs_profile_"+SLUG,JSON.stringify(d));openApp();}
   else showProfile(lp);})
  .catch(function(){if(lp)openApp();else showProfile(lp);});}
-function init(){
- document.querySelectorAll("button,a").forEach(function(el){
-  var t=(el.textContent||"").trim().toLowerCase();
-  if(/continue without account|no account needed|continue as guest|guest login|demo account/.test(t))el.remove();});
- gate.hidden=false;setLoading(true);
- if(location.hash&&location.hash.indexOf("access_token=")>-1){
-  var hp=new URLSearchParams(location.hash.slice(1));
-  var at=hp.get("access_token");
-  if(at){restSession={access_token:at,refresh_token:hp.get("refresh_token")};
-   try{history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
-   restFetch("/auth/v1/user").then(function(r){
-    if(r.ok&&r.json){restSession.user=r.json;saveRestSession(restSession);
-     restMode=true;setLoading(false);afterLogin(r.json);}
-    else{restSession=null;ensureAuth();}}).catch(function(){ensureAuth();});
-   return;}}
- var stored=storedSession();
- if(stored){restSession=stored;
-  if(localProfile()&&localProfile().email===stored.user.email){setLoading(false);afterLogin(stored.user);
-   ensureAuth().then(function(){var c=client();if(c)c.auth.getSession().then(function(r){
-    if(r.data&&r.data.session&&r.data.session.user)user=r.data.session.user;}).catch(function(){});});
-   return;}}
- if(!navigator.onLine)say("You are offline. Login needs internet the first time; after that the app opens offline.");
- ensureAuth().then(function(){
-  var c=client();if(!c){gate.hidden=false;return;}
-  c.auth.onAuthStateChange(function(ev,session){if(session&&session.user&&!user)afterLogin(session.user);});
-  c.auth.getSession().then(function(r){var s=r.data&&r.data.session;
-   if(s&&s.user)afterLogin(s.user);else gate.hidden=false;})
-  .catch(function(){gate.hidden=false;});});
-}
-document.getElementById("tcs-google").onclick=function(){
- say("Opening Google…",1);
- if(window.virelionIsNativeApp&&window.virelionIsNativeApp()&&window.virelionGoogleSignIn){
-  ensureAuth().then(function(){var c=client();if(!c)throw new Error("Google sign-in unavailable. Check internet and try again.");
-   return window.virelionGoogleSignIn(c,AUTH_REDIRECT);})
-  .then(function(r){if(r&&r.error)say(r.error.message||"Google sign-in failed. Try again.");else say("Signed in with Google \u2713",1);})
-  .catch(function(e){say((e&&e.message)||"Google sign-in cancelled.");});
-  return;}
- if(!client()){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
- ensureAuth().then(function(){var c=client();
-  if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
-  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
-  .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
-  .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
-(document.getElementById("tcs-send-otp")||{}).onclick=function(){
- var email=document.getElementById("tcs-email").value.trim();
- if(!validEmail(email))return say("Please enter a valid email address.");
- say("Sending code…",1);
- ensureAuth().then(function(){var c=client();
-  var done=function(err){if(err)return say(err);
-   document.getElementById("tcs-otp-row").hidden=false;
-   say("Code sent to "+email+". Check inbox (and spam).",1);};
-  if(c)c.auth.signInWithOtp({email:email,options:{shouldCreateUser:true,emailRedirectTo:AUTH_REDIRECT}})
-   .then(function(r){done(r.error?(r.error.message||"Could not send code. Try again."):null);})
-   .catch(function(){done("Could not send code. Check internet and try again.");});
-  else restFetch("/auth/v1/otp?redirect_to="+encodeURIComponent(AUTH_REDIRECT),{method:"POST",body:{email:email,create_user:true}})
-   .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
-   .catch(function(){done("Could not send code. Check internet and try again.");});});};
-(document.getElementById("tcs-verify")||{}).onclick=function(){
- var email=document.getElementById("tcs-email").value.trim();
- var code=document.getElementById("tcs-otp").value.trim();
- if(!/^\d{6}$/.test(code))return say("Enter the 6-digit code from your email.");
- say("Verifying…",1);
- ensureAuth().then(function(){var c=client();
-  if(c)c.auth.verifyOtp({email:email,token:code,type:"email"})
-   .then(function(r){if(r.error)return say("Wrong or expired code. Try again.");
-    if(r.data&&r.data.user)afterLogin(r.data.user);})
-   .catch(function(){say("Verification failed. Try again.");});
-  else restFetch("/auth/v1/verify",{method:"POST",body:{email:email,token:code,type:"email"}})
-   .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong or expired code. Try again.");
-    saveRestSession(r.json);afterLogin(r.json.user);})
-   .catch(function(){say("Verification failed. Try again.");});});};
-(document.getElementById("tcs-toggle-pw")||{}).onclick=function(){
- var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
-function pwAuth(signup){
- var email=document.getElementById("tcs-email").value.trim();
- var pw=document.getElementById("tcs-pw").value;
- if(!validEmail(email))return say("Please enter a valid email address.");
- if(!pw||pw.length<6)return say("Password must be at least 6 characters.");
- say(signup?"Creating account…":"Logging in…",1);
- ensureAuth().then(function(){var c=client();
-  if(c){var p=signup?c.auth.signUp({email:email,password:pw,options:{emailRedirectTo:AUTH_REDIRECT}}):c.auth.signInWithPassword({email:email,password:pw});
-   p.then(function(r){if(r.error)return say(r.error.message||"Login failed.");
-    if(r.data&&r.data.user&&r.data.session)afterLogin(r.data.user);
-    else say("Account created. Confirm your email, then login.",1);})
-   .catch(function(){say("Login failed. Check internet and try again.");});return;}
-  var path=signup?"/auth/v1/signup?redirect_to="+encodeURIComponent(AUTH_REDIRECT):"/auth/v1/token?grant_type=password";
-  restFetch(path,{method:"POST",body:{email:email,password:pw}}).then(function(r){
-   if(!r.ok)return say((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Login failed.");
-   if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
-   else say("Account created. Confirm your email, then login.",1);})
-  .catch(function(){say("Login failed. Check internet and try again.");});});}
-(document.getElementById("tcs-pw-login")||{}).onclick=function(){pwAuth(false);};
-(document.getElementById("tcs-pw-signup")||{}).onclick=function(){pwAuth(true);};
-function doLogout(){var c=client();pushSync();
- function done(){user=null;localStorage.removeItem("tcs_profile_"+SLUG);location.reload();}
- if(c)c.auth.signOut().then(done).catch(done);
- else if(restToken())restFetch("/auth/v1/logout",{method:"POST"}).then(function(){saveRestSession(null);done();}).catch(function(){saveRestSession(null);done();});
- else{saveRestSession(null);done();}}
-document.getElementById("tcs-pm-logout").onclick=doLogout;
+function init(){gate.hidden=true;
+ try{if(location.hash&&location.hash.indexOf("access_token=")>-1)history.replaceState(null,"",location.href.split("#")[0]);}catch(e){}
+ try{var stored=storedSession();if(stored&&stored.user){restSession=stored;user=stored.user;restMode=true;}}catch(e){}
+ openApp();}
+/* no-login: Google/OTP/password sign-in handlers removed */
+function doLogout(){closeDrawer();gate.hidden=true;showProfileBtn();}
 window.tcsAuthLogout=doLogout;
 document.getElementById("tcs-profile-btn").onclick=function(ev){ev.stopPropagation();openDrawer();};
 document.getElementById("tcs-pm-close").onclick=closeDrawer;
@@ -1098,10 +998,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.'+CFG.name+' to see all plans with features. ClassBook Trial is ₹10 for 1 day, Pilot ₹499/month, Popular ₹999/month and Pro ₹1,499/month. The checkout shows a unique exact amount to pay.';
- if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.';
- if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email login code, or email + password. Your data syncs to your account.';
- if(/refund|cancel/.test(q))return 'This app is free for now. All features are unlocked after Google login. No payment is needed.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'This app is free for now. All features are unlocked — no login needed. No payment is needed.'+CFG.name+' to see all plans with features. ClassBook Trial is ₹10 for 1 day, Pilot ₹499/month, Popular ₹999/month and Pro ₹1,499/month. The checkout shows a unique exact amount to pay.';
+ if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'This app is free for now. All features are unlocked — no login needed. No payment is needed.';
+ if(/login|sign|google|otp|password|account/.test(q))return 'No login is needed at all. Open the app and use everything free; your data stays on this device.';
+ if(/refund|cancel/.test(q))return 'This app is free for now. All features are unlocked — no login needed. No payment is needed.';
  if(/contact|support|help|whatsapp|phone|problem|issue|error/.test(q))return 'I can help here — ask about features, price, payment or login. For human support, WhatsApp Virelion Technologies: 9047070597.';
  if(/language|english/.test(q))return CFG.name+' is in English for users everywhere. Please ask me in English.';
  if(/hi|hello|hey/.test(q))return 'Hello! 👋 I am '+CFG.name+' AI. Ask me about '+CFG.tag.toLowerCase()+', price, payment or login.';
@@ -1162,7 +1062,7 @@ function show(){
  ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
  +'<div style="font-size:40px;line-height:1">🔐</div>'
  +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
- +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Free access — no login needed.</p>'
  +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
  +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
  +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
@@ -1335,7 +1235,7 @@ function autofillHints(){
 autofillHints();
 /* ---- service worker ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=free1').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=nologin1').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
 })();
 </script>
@@ -2037,63 +1937,7 @@ var v=$('cb-version');
 if(v)v.textContent='ClassBook · Version azfix5 · Product of Virelion Technologies';
 })();
 </script>
-<!--native-google-login--><script>window.VIRELION_GOOGLE_WEB_CLIENT_ID="42980391198-aqgkf47gd5udvsoqkau4r56mr1g6n5o3.apps.googleusercontent.com";</script><script>
-/* Virelion native Google login bridge — include in every app page.
-   Native (Capacitor): system account sheet inside app, no browser/address bar.
-   Web/PWA: existing Supabase redirect (browser is expected there).
-   Set window.VIRELION_GOOGLE_WEB_CLIENT_ID to the Web OAuth client ID
-   from Google Cloud / Supabase Google provider before use. It is a public
-   client ID, not a secret. Do not put any client secret in the app. */
-(function () {
-  'use strict';
-  function isNative() {
-    return !!(window.Capacitor && window.Capacitor.isNativePlatform
-      && window.Capacitor.isNativePlatform());
-  }
-  function randomNonce() {
-    var a = new Uint8Array(32); crypto.getRandomValues(a);
-    return Array.from(a, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-  }
-  async function sha256Hex(text) {
-    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf), function (b) {
-      return b.toString(16).padStart(2, '0');
-    }).join('');
-  }
-  /* supabaseClient: the app's existing supabase-js client.
-     Returns {data,error} like signInWithOAuth, or throws on cancel. */
-  window.virelionGoogleSignIn = async function (supabaseClient, authRedirect) {
-    if (!isNative()) {
-      return supabaseClient.auth.signInWithOAuth({
-        provider: 'google', options: { redirectTo: authRedirect }
-      });
-    }
-    var plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth;
-    if (!plugin) throw new Error('Native Google sign-in unavailable. Please update the app.');
-    var rawNonce = randomNonce();
-    var nonceHash = await sha256Hex(rawNonce);
-    var result;
-    try {
-      result = await plugin.signIn({
-        serverClientId: window.VIRELION_GOOGLE_WEB_CLIENT_ID || '',
-        nonceHash: nonceHash
-      });
-    } catch (e) {
-      var m = (e && e.message) || '';
-      if (/reauth|\[16\]|no credentials|cancel/i.test(m)) {
-        throw new Error('Google sign-in could not verify this account. Tap Continue with Google again and choose your account.');
-      }
-      throw e;
-    }
-    if (!result || !result.idToken) throw new Error('Google sign-in cancelled.');
-    return supabaseClient.auth.signInWithIdToken({
-      provider: 'google', token: result.idToken, nonce: rawNonce
-    });
-  };
-  window.virelionIsNativeApp = isNative;
-})();
-
-</script><!--/native-google-login-->
+<!--no-login: native google login removed-->
 <style id="free-mode-css">#tcs-pay-redeem,#pay-overlay,#payModal,#paySheet,#checkoutCard,#pricing,#view-pricing,[data-view="pricing"],[data-nav="pricing"]{display:none!important}</style>
 <script id="free-mode-20261224">
 (function(){var slug="classbook";try{localStorage.setItem("tcs_access_"+slug,JSON.stringify({app:slug,plan:"Free",exp:4102444800}));}catch(e){}
@@ -2106,6 +1950,23 @@ document.querySelectorAll('button,a').forEach(function(e){var t=(e.textContent||
 document.querySelectorAll('.card,.sticky,.pill,.ticks span,.need').forEach(function(e){var t=e.textContent||'';if(/₹10 trial|Pay by UPI|Pro Plans|Trial \/ Live/i.test(t))e.remove();});/*freeCleanCards*/}finally{busy=false;}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
 new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<style id="nologin-css">#tcs-auth-gate[hidden]{display:none!important}</style>
+<script id="nologin-mode">
+(function(){window.__noLogin=true;window.__freeForNow=true;
+function clean(){try{var g=document.getElementById("tcs-auth-gate");
+ if(g&&!g.dataset.editing)g.hidden=true;
+ var pb=document.getElementById("tcs-profile-btn");if(pb)pb.hidden=false;
+ document.querySelectorAll("button,a").forEach(function(e){
+  if(e.closest&&e.closest("#tcs-auth-gate"))return;
+  var t=(e.textContent||"").trim().toLowerCase();
+  if(t==="login"||t==="log in"||t==="logout"||t==="log out"||t==="sign in"||t==="sign up"||t.indexOf("continue with "+"google")>-1)e.remove();});
+ }catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();
+try{new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+window.openAuth=function(){clean();if(window.toast)toast("Free access — no login needed");return false;};
+window.logout=function(){clean();if(window.toast)toast("Free access — no login needed");return false;};
 })();
 </script>
 </body></html>
