@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix1"><script>window.__CASHBOOK_VERSION='azfix1';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix1').catch(function(){});});}</script>
+<meta name="app-version" content="azfix2"><script>window.__CASHBOOK_VERSION='azfix2';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix2').catch(function(){});});}</script>
 <meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -224,7 +224,7 @@ try{
 <a class="btn btn-gold" href="#tracker">Add an expense →</a>
 <a class="btn btn-ghost" href="#command">💰 Money Command</a>
 </div>
-<p style="margin-top:16px;font-size:.88rem">Login to start. Your own entries sync to your account.</p>
+<p style="margin-top:16px;font-size:.88rem" id="cb-hero-login-note">Your own entries sync to your account.</p>
 </div>
 <div class="wallet">
 <div class="lbl">THIS MONTH'S BALANCE</div>
@@ -322,12 +322,12 @@ try{
 <h2 class="sec-h">💎 Pricing</h2>
 <p class="sec-p">Start with the ₹10 Trial and upgrade if you like it. Every plan uses FamPay UPI checkout — access unlocks only after amount + UTR verification.</p>
 <div class="price-grid">
-<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><ul><li>All Pro features for 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
-<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Get Pilot</button></div>
-<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync to your account</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
-<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><ul><li>Everything in Popular</li><li>Lending + goals reports</li><li>Works on phone + laptop</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
+<div class="plan"><h3>Trial</h3><div class="amt">₹10<small style="font-size:1rem;color:var(--mut)">/1 day</small></div><p class="hint">Checkout exact amount: ₹10 + unique paise (shown before you pay)</p><ul><li>All Pro features for 1 day</li><li>Unlimited goals</li><li>CSV export</li><li>Lending + EMI full</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Trial — 1 day',10)">Start trial</button></div>
+<div class="plan"><h3>Pilot</h3><div class="amt">₹49<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹49 + unique paise (shown before you pay)</p><ul><li>Expense/income tracker</li><li>5 savings goals</li><li>Lending ledger</li><li>EMI calculator</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pilot — 1 month',49)">Get Pilot</button></div>
+<div class="plan hot"><span class="tag">POPULAR</span><h3>Popular</h3><div class="amt">₹99<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹99 + unique paise (shown before you pay)</p><ul><li>Unlimited goals</li><li>CSV + monthly report</li><li>Simple money tips</li><li>Cloud sync to your account</li></ul><button class="btn btn-gold full" onclick="openCheckout('CashBook Popular — 1 month',99)">Get Popular →</button></div>
+<div class="plan"><h3>Pro</h3><div class="amt">₹199<small style="font-size:1rem;color:var(--mut)">/month</small></div><p class="hint">Checkout exact amount: ₹199 + unique paise (shown before you pay)</p><ul><li>Everything in Popular</li><li>Lending + goals reports</li><li>Works on phone + laptop</li><li>Priority support</li></ul><button class="btn btn-ghost full" onclick="openCheckout('CashBook Pro — 1 month',199)">Get Pro</button></div>
 </div>
-<p class="hint mt">Paid access starts only after exact amount + UTR verification.</p>
+<p class="hint mt">Plan price + unique paise = the exact checkout amount (for example ₹10.68 for the ₹10 Trial). You see the exact amount before paying. Paid access starts only after exact amount + UTR verification.</p>
 </section>
 
 <section id="command">
@@ -549,7 +549,7 @@ window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast")
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
  clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
-window.tcsConfirmDelete=function(label,onDelete){if(!confirm("Delete "+label+"? You can undo for a few seconds."))return false;onDelete();return true;};
+window.tcsConfirmDelete=function(label,onDelete){onDelete();return true;};
 window.tcsFilter=function(input,itemSelector){var q=(input.value||"").trim().toLowerCase().replace(/\s+/g," ");var shown=0;
  document.querySelectorAll(itemSelector).forEach(function(el){var hit=!q||el.textContent.toLowerCase().replace(/\s+/g," ").indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
 window.tcsShare=function(title,text){
@@ -574,7 +574,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix1<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix2<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -638,8 +638,18 @@ store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending
 function fillCats(){$("txCat").innerHTML=CATS[txType].map(c=>`<option>${c[0]}</option>`).join("")}
 $("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txType=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});fillCats()});
 $("txDate").value=istToday();fillCats();
-$("txForm").addEventListener("submit",e=>{e.preventDefault();const amt=+$("txAmt").value;if(!validAmt(amt))return toast("Enter an amount above ₹0");if(!validDate($("txDate").value))return toast("Choose a valid date");tx.unshift({type:txType,cat:$("txCat").value,amt:round2(amt),note:$("txNote").value.trim().slice(0,120),date:$("txDate").value});store.set("mm_tx",tx);e.target.reset();$("txDate").value=istToday();render();if(window.cbRender)cbRender();toast("Entry saved ✓")});
-function editTx(i){const e=tx[i];if(!e)return;const a=prompt("Amount ₹",e.amt);if(a===null)return;if(!validAmt(+String(a).replace(/,/g,"")))return toast("Enter an amount above ₹0");const n=prompt("Note",e.note||"");if(n===null)return;const d=prompt("Date (YYYY-MM-DD)",e.date);if(d===null)return;if(!validDate(d.trim()))return toast("Choose a valid date (YYYY-MM-DD)");e.amt=round2(+String(a).replace(/,/g,""));e.note=n.trim().slice(0,120);e.date=d.trim();store.set("mm_tx",tx);render();if(window.cbRender)cbRender();toast("Entry updated ✓")} function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();if(window.cbRender)cbRender();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
+let editingTx=-1;
+$("txForm").addEventListener("submit",e=>{e.preventDefault();const amt=+$("txAmt").value;if(!validAmt(amt))return toast("Enter an amount above ₹0");if(!validDate($("txDate").value))return toast("Choose a valid date");
+const rec={type:txType,cat:$("txCat").value,amt:round2(amt),note:$("txNote").value.trim().slice(0,120),date:$("txDate").value};
+if(editingTx>=0&&tx[editingTx]){tx[editingTx]=rec;editingTx=-1;var b=document.querySelector('#txForm button[type="submit"],#txForm .btn-mint');if(b)b.textContent="Add ✓";store.set("mm_tx",tx);e.target.reset();$("txDate").value=istToday();render();if(window.cbRender)cbRender();toast("Entry updated ✓");return}
+tx.unshift(rec);store.set("mm_tx",tx);e.target.reset();$("txDate").value=istToday();render();if(window.cbRender)cbRender();toast("Entry saved ✓")});
+function editTx(i){const e=tx[i];if(!e)return;editingTx=i;txType=e.type;
+document.querySelectorAll("#typeSeg button").forEach(x=>{const on=x.dataset.t===txType;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
+fillCats();if(![...$("txCat").options].some(o=>o.value===e.cat)){const o=document.createElement("option");o.textContent=e.cat;$("txCat").appendChild(o)}
+$("txCat").value=e.cat;$("txAmt").value=e.amt;$("txNote").value=e.note||"";$("txDate").value=e.date;
+var b=document.querySelector('#txForm button[type="submit"],#txForm .btn-mint');if(b)b.textContent="Update entry ✓";
+document.getElementById("tracker").scrollIntoView({behavior:"smooth"});$("txAmt").focus();
+toast("Editing entry — change details, then tap Update entry")} function delTx(i){const gone=tx[i];if(!gone)return;tcsConfirmDelete(gone.cat+" entry",()=>{tx.splice(i,1);store.set("mm_tx",tx);render();if(window.cbRender)cbRender();tcsUndo("Entry deleted",()=>{tx.splice(Math.min(i,tx.length),0,gone);store.set("mm_tx",tx);render()})})}
 function iconFor(cat){for(const k in CATS){const f=CATS[k].find(c=>c[0]===cat);if(f)return f[1]}return "🧾"}
 function render(){
 const ip=istParts(),mk=istMonthKey();
@@ -684,7 +694,9 @@ $("emiOut").innerHTML=`Monthly EMI<br><b class="big">${inr(emi)}</b><br>Total pa
 function exportCSV(){if(!tx.length)return toast("No entries to export yet");
 const q=v=>'"'+String(v??"").replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g,'""')+'"';const csv="date,type,category,amount,note\n"+tx.map(t=>[t.date,t.type,q(t.cat),t.amt,q(t.note||"")].join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cashbook-export.csv";a.click();toast("CSV downloaded ⬇")}
-function clearAll(){const hasBB=(localStorage.getItem("mm_budgets")||"{}")!=="{}"||(localStorage.getItem("mm_bills")||"[]")!=="[]";if(!tx.length&&!goals.length&&!lending.length&&!hasBB){toast("Nothing to clear yet");return}if(!confirm("Delete all entries, goals, lending, budgets and bills? You can undo for a few seconds."))return;const pTx=tx,pG=goals,pL=lending,pB=localStorage.getItem("mm_budgets"),pBi=localStorage.getItem("mm_bills");tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);localStorage.setItem("mm_budgets","{}");localStorage.setItem("mm_bills","[]");render();if(window.cbReload)cbReload();tcsUndo("All data cleared",()=>{tx=pTx;goals=pG;lending=pL;store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);if(pB!==null)localStorage.setItem("mm_budgets",pB);if(pBi!==null)localStorage.setItem("mm_bills",pBi);render();if(window.cbReload)cbReload()})}
+function clearAll(){const hasBB=(localStorage.getItem("mm_budgets")||"{}")!=="{}"||(localStorage.getItem("mm_bills")||"[]")!=="[]";if(!tx.length&&!goals.length&&!lending.length&&!hasBB){toast("Nothing to clear yet");return}
+if(!window.__cbClearArm||Date.now()-window.__cbClearArm>6000){window.__cbClearArm=Date.now();toast("Tap Clear all again to delete everything — Undo will appear");return}
+window.__cbClearArm=0;const pTx=tx,pG=goals,pL=lending,pB=localStorage.getItem("mm_budgets"),pBi=localStorage.getItem("mm_bills");tx=[];goals=[];lending=[];store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);localStorage.setItem("mm_budgets","{}");localStorage.setItem("mm_bills","[]");render();if(window.cbReload)cbReload();tcsUndo("All data cleared",()=>{tx=pTx;goals=pG;lending=pL;store.set("mm_tx",tx);store.set("mm_goals",goals);store.set("mm_lending",lending);if(pB!==null)localStorage.setItem("mm_budgets",pB);if(pBi!==null)localStorage.setItem("mm_bills",pBi);render();if(window.cbReload)cbReload()})}
 /* auth */
 let authMode="login";
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
@@ -1281,7 +1293,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&q.indexOf(ks[j])>-1)return CFG.topics[i][1]}}
- if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. CashBook Trial is ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month and Pro ₹199/month. Checkout shows a unique exact amount to pay.';
+ if(/price|plan|cost|charge|subscription|rate/.test(q))return 'Open the Pricing section in '+CFG.name+' to see all plans with features. CashBook Trial is ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month and Pro ₹199/month. Checkout exact amount is the plan price + unique paise (for example ₹10.68 for the ₹10 Trial), shown before you pay.';
  if(/pay|upi|fampay|utr|access code|unlock|verify/.test(q))return 'Pay the exact amount shown (unique decimal amount) to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks after the exact amount + UTR match is verified. Never share a screenshot alone.';
  if(/login|sign|google|otp|password|account/.test(q))return 'Login is mandatory and safe: Continue with Google, or email + password. An email code option is also shown on the login screen. Your data syncs to your account.';
  if(/refund|cancel/.test(q))return 'For refund or cancellation help, message Virelion Technologies on WhatsApp: 9047070597 with your payment UTR.';
@@ -1305,10 +1317,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 </script>
 <!-- /tcs-chatbot-ai -->
 <!--tcs-login-visible-->
-<!-- azfix1: login-visible re-login overlay removed; mandatory auth gate remains -->
+<!-- azfix2: login-visible re-login overlay removed; mandatory auth gate remains -->
 
 <!--/tcs-login-visible-->
-<style id="cashbook-azfix1-css">
+<style id="cashbook-azfix2-css">
 .tx,.ud,.goal-head{flex-wrap:wrap}.tx>div{min-width:0;flex:1}.tx b,.tx small,.ud b,.goal-head b{overflow-wrap:anywhere}
 .wallet .bal,.wmini b{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}
 #tcsChatFab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
@@ -1317,5 +1329,110 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{background:#fff!important;color:#111!important;padding:0}.card,.wallet{background:#fff!important;color:#111!important;box-shadow:none}
 .sec-p,.hint,.card .hint,footer{color:#333!important}}
 </style>
+
+<!--cashbook-azfix2-->
+<style id="cashbook-azfix2-css">
+/* toasts: top, never covering buttons/content for long; no empty pill */
+.toast{bottom:auto!important;top:calc(76px + env(safe-area-inset-top,0px))!important;z-index:2147481600!important;opacity:0;visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#tcs-toast{bottom:auto!important;top:calc(132px + env(safe-area-inset-top,0px))!important;z-index:2147481601!important;max-width:min(94vw,560px);flex-wrap:wrap;justify-content:center;text-align:center}
+#tcs-offline{bottom:auto!important;top:calc(188px + env(safe-area-inset-top,0px))!important;z-index:2147481599!important}
+/* floating buttons: separate corners, clear of access card + content */
+#tcsChatFab{left:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;padding:11px 14px!important;font-size:13px!important;z-index:2147481500!important}
+#tcs-pay-redeem{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;z-index:2147481500!important}
+#tcs-quick-add{right:12px!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;padding:12px 16px!important;z-index:2147481499!important}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+#tcsRedeemCard{bottom:56px!important;max-height:min(70dvh,520px);overflow-y:auto}
+/* sticky header: anchors not hidden; brand wraps, no cramped drawer text */
+section[id],main[id]{scroll-margin-top:96px}
+header{padding-left:64px!important;padding-right:64px!important}
+.logo{min-width:0}.logo>span:last-child{overflow-wrap:anywhere;line-height:1.15}
+.logo small{letter-spacing:.12em!important;overflow-wrap:anywhere}
+@media(max-width:640px){.logo small{display:none}header{padding-left:60px!important;padding-right:60px!important}.nav{gap:8px}}
+#tcs-profile-menu{overflow-y:auto!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
+#tcs-profile-menu .tcs-pm-name,#tcs-profile-menu .tcs-pm-email{white-space:normal!important;overflow-wrap:anywhere}
+.tcs-auth-card{max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}
+#tcs-profile-form{padding-bottom:12px}
+#tcs-profile-form .tcs-auth-alt{min-height:48px;margin-bottom:8px}
+</style>
+<script id="cashbook-azfix2-js">
+(function(){
+function $(id){return document.getElementById(id)}
+/* samplePurge budget: purge marker key from budgets (was rendering as a budget) */
+try{var b=JSON.parse(localStorage.getItem("mm_budgets")||"null");
+ if(b&&typeof b==="object"&&!Array.isArray(b)&&("samplePurgeV2" in b)){delete b.samplePurgeV2;localStorage.setItem("mm_budgets",JSON.stringify(b));}
+}catch(e){}
+/* toast timers: single timer, auto-clear text (no stuck/stacked toasts) */
+var toastTimer=null;
+window.toast=function(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");t.textContent="";},3400);};
+var undoTimer=null,undoFn2=null;
+window.tcsToast=function(msg,restore){var t=$("tcs-toast");if(!t){window.toast(msg);return}
+ $("tcs-toast-msg").textContent=msg;undoFn2=restore||null;
+ var ub=$("tcs-toast-undo");if(ub)ub.style.display=restore?"":"none";
+ t.style.display="flex";clearTimeout(undoTimer);
+ undoTimer=setTimeout(function(){t.style.display="none";undoFn2=null;},restore?6000:3400);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+document.addEventListener("click",function(e){
+ if(e.target&&e.target.id==="tcs-toast-undo"){var f=undoFn2;undoFn2=null;
+  var t=$("tcs-toast");if(t)t.style.display="none";clearTimeout(undoTimer);if(f)f();}
+},true);
+/* share feedback: shared / copied / fallback toast */
+window.tcsShare=function(title,text){
+ function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)
+   return navigator.clipboard.writeText(text).then(function(){window.toast("Copied — paste anywhere to share ✅")})
+    .catch(function(){window.toast(text)});
+  window.toast(text);return Promise.resolve();}
+ if(navigator.share)return navigator.share({title:title,text:text})
+   .then(function(){window.toast("Shared ✅")})
+   .catch(function(err){if(err&&err.name==="AbortError"){window.toast("Share cancelled");return}return copy();});
+ return copy();};
+/* persist EMI / split / net-worth inputs + results */
+var KEY="mm_calc_v1";
+function saveCalc(){try{var d={};
+ ["emiP","emiR","emiN","cbSplitAmt","cbSplitN","cbSplitNote","cbAssets","cbDebts"].forEach(function(id){var el=$(id);if(el)d[id]=el.value;});
+ ["emiOut","cbSplitOut","cbNetOut"].forEach(function(id){var el=$(id);if(el)d[id]=el.innerHTML;});
+ localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function restoreCalc(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
+ ["emiP","emiR","emiN","cbSplitAmt","cbSplitN","cbSplitNote","cbAssets","cbDebts"].forEach(function(id){var el=$(id);if(el&&d[id]!=null&&d[id]!=="")el.value=d[id];});
+ ["emiOut","cbSplitOut","cbNetOut"].forEach(function(id){var el=$(id);if(el&&d[id])el.innerHTML=d[id];});
+ /* rebind split share button after restore */
+ var sb=$("cbSplitShare");if(sb&&window.cbSplit)sb.onclick=function(){window.cbSplit();var b2=$("cbSplitShare");if(b2)b2.click();};
+}catch(e){}}
+["emiP","emiR","emiN","cbSplitAmt","cbSplitN","cbSplitNote","cbAssets","cbDebts"].forEach(function(id){
+ var el=$(id);if(el)el.addEventListener("input",saveCalc);});
+var emiForm=$("emiForm");if(emiForm)emiForm.addEventListener("submit",function(){setTimeout(saveCalc,0);});
+["cbSplit","cbNetWorth"].forEach(function(fn){var orig=window[fn];if(orig)window[fn]=function(){var r=orig.apply(this,arguments);saveCalc();return r;};});
+restoreCalc();
+/* hero note: signed-in state */
+function heroNote(){var n=$("cb-hero-login-note");if(!n)return;
+ var signed=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(k&&/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k)){signed=true;break}}}catch(e){}
+ var gate=$("tcs-auth-gate");if(gate&&gate.hidden)signed=true;
+ n.textContent=signed?"You are signed in. Your own entries sync to your account.":"Sign in with Google to start. Your own entries sync to your account.";}
+heroNote();setInterval(heroNote,1500);
+/* AI chat: actual balance/income/expense from displayed month totals */
+function moneyAnswer(q){
+ if(!/balance|income|expense|spent|how much.*(have|left|money)/.test(q))return null;
+ var bal=$("wBal"),inc=$("wInc"),exp=$("wExp");
+ if(!bal)return null;
+ return "This month in CashBook: balance "+bal.textContent+", income "+(inc?inc.textContent:"₹0")+", expenses "+(exp?exp.textContent:"₹0")+". Add entries in the Tracker and this updates live.";}
+function handleChat(e){
+ var inp=$("tcsChatIn");if(!inp)return;
+ var q=(inp.value||"").trim();if(!q)return;
+ var ans=moneyAnswer(q.toLowerCase());if(!ans)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var body=$("tcsChatBody");
+ if(body){var me=document.createElement("div");me.className="tc-msg tc-me";me.textContent=q;body.appendChild(me);
+  var ai=document.createElement("div");ai.className="tc-msg tc-ai";ai.textContent=ans;body.appendChild(ai);
+  body.scrollTop=body.scrollHeight;}
+ inp.value="";}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="tcsChatSend")handleChat(e);},true);
+document.addEventListener("keydown",function(e){
+ if(e.target&&e.target.id==="tcsChatIn"&&e.key==="Enter")handleChat(e);},true);
+/* re-render budgets after purge */
+if(window.cbReload)try{cbReload();}catch(e){}
+})();
+</script>
 </body>
 </html>
