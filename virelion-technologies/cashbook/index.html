@@ -29,7 +29,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CashBook — Money Tracker | Virelion Technologies</title>
-<meta name="app-version" content="azfix4"><script>window.__CASHBOOK_VERSION='azfix4';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix4').catch(function(){});});}</script>
+<meta name="app-version" content="azfix5"><script>window.__CASHBOOK_VERSION='azfix5';if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=azfix5').catch(function(){});});}</script>
 <meta name="description" content="CashBook: expense tracker, EMI calculator, savings goals and lending ledger for India. Product of Virelion Technologies, Salem.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -348,7 +348,7 @@ try{
 <div id="cbBills" class="mt"></div></div>
 </div>
 <div class="grid mt">
-<div class="card"><h3>🎤 Quick add (voice / type)</h3><p class="hint">Say or type: “500 food” · “salary 30000” · “200 petrol travel”.</p>
+<div class="card"><h3>🎤 Quick add (voice / type)</h3><p class="hint">Say or type: “500 food hotel lunch” · “salary 30000 June” · “200 petrol” — words after the category are saved as the note.</p>
 <div class="row"><div><label for="cbQuick">Quick entry</label><input id="cbQuick" maxlength="120" autocomplete="off" placeholder="Type amount and category"></div><div><button class="btn btn-mint full" type="button" onclick="cbQuickAdd()">Add ✓</button></div></div>
 <button class="btn btn-ghost full mt" type="button" onclick="cbVoice()">🎤 Speak entry</button><p class="hint" id="cbVoiceMsg"></p></div>
 <div class="card"><h3>👥 Split expense</h3><p class="hint">Hotel / trip bill split equally, with WhatsApp-ready text.</p>
@@ -359,9 +359,9 @@ try{
 <div class="grid mt">
 <div class="card"><h3>⬆ Import entries (CSV)</h3><p class="hint">Columns: date,type,category,amount,note — same format as CashBook export.</p>
 <input type="file" id="cbCsv" accept=".csv,text/csv"><p class="hint" id="cbCsvMsg"></p></div>
-<div class="card"><h3>🏦 Net worth</h3><p class="hint">Assets minus what you owe (from lending ledger + your values).</p>
+<div class="card"><h3>🏦 Net worth</h3><p class="hint">Assets minus what you owe (from lending ledger + your values). Auto-refreshes as values change.</p>
 <div class="row"><div><label for="cbAssets">Bank + cash (₹)</label><input id="cbAssets" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div><div><label for="cbDebts">Other loans owed (₹)</label><input id="cbDebts" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></div></div>
-<button class="btn btn-mint full mt" type="button" onclick="cbNetWorth()">Calculate net worth</button><div id="cbNetOut" class="mt"></div></div>
+<button class="btn btn-mint full mt" type="button" onclick="cbNetWorth()">Refresh net worth</button><div id="cbNetOut" class="mt"></div></div>
 </div>
 </section>
 <script>
@@ -443,8 +443,25 @@ window.cbQuickAdd=function(txt){
  if(!cat)for(i=0;i<expMap.length;i++){if(new RegExp("\\b("+expMap[i][0]+")\\b").test(v)){cat=expMap[i][1];break}}
  if(!cat)cat=incomeWord?"Other income":"Other expense";
  income=income||incomeWord&&["Salary","Business","Freelance","Other income"].indexOf(cat)>-1;
- tx.unshift({type:income?"income":"expense",cat:cat,amt:amt,note:raw.slice(0,120),date:window.__cbMoney.istToday()});
- store.set("mm_tx",tx);render();cbRender();$("cbQuick").value="";toast("Added "+inr(amt)+" · "+cat+" ✓");return true;
+ var note="";
+ var sep=raw.match(/(?:\s[-–—:]\s|\bnote\s*[:\-]?\s+)(.+)$/i);
+ if(sep&&sep[1].trim()&&!/^\d/.test(sep[1].trim()))note=sep[1].trim();
+ else{
+  var drop={add:1,expense:1,income:1,rupees:1,rupee:1,rs:1,for:1,please:1,received:1};
+  var catWords={};cat.toLowerCase().split(/[^a-z]+/).forEach(function(w){if(w){drop[w]=1;catWords[w]=1}});
+  var triggerRemoved=false;
+  note=raw.replace(/₹/g," ").split(/\s+/).filter(function(w){
+   var lw=w.toLowerCase().replace(/[^a-z0-9.]/g,"");
+   if(!lw)return false;
+   if(/^\d[\d,]*(\.\d{1,2})?$/.test(lw))return false;
+   if(drop[lw]){if(catWords[lw])triggerRemoved=true;return false}
+   if(!triggerRemoved&&/^(food|hotel|eat|grocery|groceries|travel|petrol|bus|auto|train|rent|home|shop|shopping|cloth|mobile|recharge|phone|health|medicine|doctor|hospital|education|course|book|fees|salary|freelance|business)$/.test(lw)){triggerRemoved=true;return false}
+   return true;
+  }).join(" ").trim();
+ }
+ note=note.replace(/\s+/g," ").slice(0,120);
+ tx.unshift({type:income?"income":"expense",cat:cat,amt:amt,note:note,date:window.__cbMoney.istToday()});
+ store.set("mm_tx",tx);render();cbRender();$("cbQuick").value="";toast("Added "+inr(amt)+" · "+cat+(note?" · "+note:"")+" ✓");return true;
 };
 window.cbVoice=function(){
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -464,9 +481,9 @@ window.cbSplit=function(){
 window.cbNetWorth=function(){
  var assets=$("cbAssets").value===""?0:+$("cbAssets").value,debts=$("cbDebts").value===""?0:+$("cbDebts").value;
  if(!Number.isFinite(assets)||assets<0||assets>999999999||!Number.isFinite(debts)||debts<0||debts>999999999){$("cbNetOut").innerHTML='<p class="err">Amounts cannot be negative.</p>';return}
- var recv=lending.filter(function(u){return u.dir==="lent"&&!u.done}).reduce(function(s,u){return s+(+u.amt||0)},0);
- var owe=lending.filter(function(u){return u.dir==="borrowed"&&!u.done}).reduce(function(s,u){return s+(+u.amt||0)},0);
- var goalSaved=goals.reduce(function(s,g){return s+(+g.saved||0)},0);
+ var recv=(store.get("mm_lending",lending)||[]).filter(function(u){return u.dir==="lent"&&!u.done}).reduce(function(s,u){return s+(+u.amt||0)},0);
+ var owe=(store.get("mm_lending",lending)||[]).filter(function(u){return u.dir==="borrowed"&&!u.done}).reduce(function(s,u){return s+(+u.amt||0)},0);
+ var goalSaved=(store.get("mm_goals",goals)||[]).reduce(function(s,g){return s+(+g.saved||0)},0);
  var net=assets+recv+goalSaved-debts-owe;
  $("cbNetOut").innerHTML='<div class="result">Net worth<br><b class="big">'+inr(net)+'</b><br><small style="color:var(--mut)">Bank/cash '+inr(assets)+' + to receive '+inr(recv)+' + goals saved '+inr(goalSaved)+' − loans '+inr(debts)+' − to repay '+inr(owe)+'</small></div>';
 };
@@ -574,7 +591,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="tcs-perm" id="tcs-perm-center" aria-label="App Permissions"><h2>App Permissions — make it super ⚡</h2><p class="sub">Allow only what helps you. Each permission is used on your device for the benefit shown — deny anytime in browser settings, the app still works.</p><div class="tcs-perm-grid"><div class="tcs-perm-card"><b>🔔 Notifications</b><p>Payment and due-date reminders.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="notif">Enable</button><span class="tcs-perm-status" data-tcs-status="notif"></span></div><div class="tcs-perm-card"><b>🎤 Microphone</b><p>Add income and expense by voice.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="mic">Enable</button><span class="tcs-perm-status" data-tcs-status="mic"></span></div><div class="tcs-perm-card"><b>💾 Offline storage</b><p>Keep your money book safe offline.</p><button type="button" class="tcs-perm-btn" data-tcs-perm="storage">Enable</button><span class="tcs-perm-status" data-tcs-status="storage"></span></div></div><video id="tcs-perm-video" autoplay playsinline muted></video><p class="note">We never ask for contacts, SMS or call logs.</p></section>
 <footer><div class="wrap">
 <b style="color:var(--txt)">CashBook</b> · <a href="../" style="color:var(--gold2)">← Virelion Technologies</a><br>
-Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix4<br>
+Privacy: your entries sync to your account for backup across devices. This is a tracking tool only — not investment or financial advice. <a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="mailto:vireliontechnologies@gmail.com" style="color:var(--gold2)">vireliontechnologies@gmail.com</a> · Version azfix5<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1317,10 +1334,10 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 </script>
 <!-- /tcs-chatbot-ai -->
 <!--tcs-login-visible-->
-<!-- azfix4: login-visible re-login overlay removed; mandatory auth gate remains -->
+<!-- azfix5: login-visible re-login overlay removed; mandatory auth gate remains -->
 
 <!--/tcs-login-visible-->
-<style id="cashbook-azfix4-css">
+<style id="cashbook-azfix5-css">
 .tx,.ud,.goal-head{flex-wrap:wrap}.tx>div{min-width:0;flex:1}.tx b,.tx small,.ud b,.goal-head b{overflow-wrap:anywhere}
 .wallet .bal,.wmini b{overflow-wrap:anywhere}.result{overflow-wrap:anywhere}
 #tcsChatFab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
@@ -1330,8 +1347,8 @@ body{background:#fff!important;color:#111!important;padding:0}.card,.wallet{back
 .sec-p,.hint,.card .hint,footer{color:#333!important}}
 </style>
 
-<!--cashbook-azfix4-->
-<style id="cashbook-azfix4-css">
+<!--cashbook-azfix5-->
+<style id="cashbook-azfix5-css">
 /* toasts: top, never covering buttons/content for long; no empty pill */
 .toast{bottom:auto!important;top:calc(76px + env(safe-area-inset-top,0px))!important;z-index:2147481600!important;opacity:0;visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -1355,7 +1372,7 @@ header{padding-left:64px!important;padding-right:64px!important}
 #tcs-profile-form{padding-bottom:12px}
 #tcs-profile-form .tcs-auth-alt{min-height:48px;margin-bottom:8px}
 </style>
-<script id="cashbook-azfix4-js">
+<script id="cashbook-azfix5-js">
 (function(){
 function $(id){return document.getElementById(id)}
 /* samplePurge budget: purge marker key from budgets (was rendering as a budget) */
@@ -1417,10 +1434,48 @@ function moneyAnswer(q){
  var bal=$("wBal"),inc=$("wInc"),exp=$("wExp");
  if(!bal)return null;
  return "This month in CashBook: balance "+bal.textContent+", income "+(inc?inc.textContent:"₹0")+", expenses "+(exp?exp.textContent:"₹0")+". Add entries in the Tracker and this updates live.";}
+function cbStore(key){try{var v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function cbInr(n){try{return inr(n)}catch(e){return "₹"+Math.round(n)}}
+function partAnswers(q){
+ var found=[];
+ function add(re,fn){var m=q.match(re);if(m){var a=fn();if(a)found.push({at:m.index,ans:a})}}
+ add(/balance|income|expense|spent|how much.*(have|left|money)/,function(){return moneyAnswer(q)});
+ add(/net ?worth|assets|wealth/,function(){
+  if(window.cbNetWorthAutoRefresh)try{cbNetWorthAutoRefresh()}catch(e){}
+  var o=$("cbNetOut"),t=o?o.textContent.replace(/\s+/g," ").trim():"";
+  return t?("Net worth: "+t.replace(/^Net worth\s*/,"")):"Net worth: enter Bank + cash and Other loans in the Net worth card — it auto-updates, including lending and goals saved."});
+ add(/\bgoals?\b|savings? target/,function(){
+  var g=cbStore("mm_goals");
+  if(!g.length)return "Goals: no savings goal yet. Create one in Savings goals with target, saved amount and optional target date.";
+  return "Goals: "+g.slice(0,3).map(function(x){return x.name+" "+cbInr(+x.saved||0)+" / "+cbInr(+x.target||0)+(x.targetDate?" (target "+x.targetDate.split("-").reverse().join("/")+")":"")}).join("; ")+".";});
+ add(/lending|\bowe[sd]?\b|borrow|receive|repay|udhaar/,function(){
+  var l=cbStore("mm_lending").filter(function(u){return !u.done});
+  var recv=l.filter(function(u){return u.dir==="lent"}).reduce(function(a,u){return a+(+u.amt||0)},0);
+  var owe=l.filter(function(u){return u.dir==="borrowed"}).reduce(function(a,u){return a+(+u.amt||0)},0);
+  return "Lending: to receive "+cbInr(recv)+", to repay "+cbInr(owe)+" ("+l.length+" pending). Settle or add records in the Lending ledger.";});
+ add(/\bemi\b|loan|interest/,function(){return "EMI: use the EMI calculator — enter loan amount, interest rate and months to see monthly EMI and total interest before you borrow."});
+ add(/price|plan|cost|charge|subscription|rate/,function(){return "Price: Trial ₹10 for 1 day, Pilot ₹49/month, Popular ₹99/month, Pro ₹199/month. Checkout exact amount is plan price + unique paise, shown before you pay."});
+ add(/pay|upi|fampay|utr|access code|unlock|verify/,function(){return "Payment: pay the exact amount shown to the FamPay UPI QR, then enter your email + 12-digit UTR. Access unlocks only after exact amount + UTR match."});
+ add(/login|sign|google|otp|password|account/,function(){return "Login: Continue with Google is the main way in. Your entries sync to your account."});
+ add(/budget/,function(){var b=$("cbBudgets"),t=b?b.textContent.replace(/\s+/g," ").trim():"";return "Budgets: "+(t&&!/No budgets/.test(t)?t:"set a monthly limit per category in Category budgets and CashBook warns before you cross it.")});
+ add(/\bbills?\b|due date|bill reminder/,function(){var b=$("cbBills"),t=b?b.textContent.replace(/\s+/g," ").trim():"";return "Bills: "+(t&&!/No bills/.test(t)?t:"add rent, recharge or EMI in Bills & subscriptions with the due day.")});
+ add(/split|share.*(expense|bill)|per person/,function(){return "Split: enter total and number of people in Split expense — it shows each share and a share-ready text."});
+ add(/quick add|add (an? )?(expense|income|entry)|voice/,function(){return "Quick add: type or speak like \u201c500 food hotel lunch\u201d — amount and category are detected and the remaining words are saved as the note."});
+ add(/forecast|month.?end|projection/,function(){var f=$("cbForecast"),t=f?f.textContent.replace(/\s+/g," ").trim():"";return "Forecast: "+(t||"add income and expenses first, then the month-end forecast appears.")});
+ add(/health score|savings rate/,function(){var h=$("cbHealth"),t=h?h.textContent.replace(/\s+/g," ").trim():"";return "Health: "+(t||"add income and expenses first, then your health score appears.")});
+ add(/backup|export|csv|import/,function(){return "Backup: export CSV or a backup from the backup section, and import entries with date,type,category,amount,note columns."});
+ found.sort(function(a,b){return a.at-b.at});
+ var seen={},out=[];
+ found.forEach(function(f){if(!seen[f.ans]){seen[f.ans]=1;out.push(f.ans)}});
+ return out;}
 function handleChat(e){
  var inp=$("tcsChatIn");if(!inp)return;
  var q=(inp.value||"").trim();if(!q)return;
- var ans=moneyAnswer(q.toLowerCase());if(!ans)return;
+ var parts=partAnswers(q.toLowerCase());
+ var ans=null;
+ if(parts.length>=2)ans=parts.map(function(a,i){return (i+1)+") "+a}).join("\n");
+ else ans=moneyAnswer(q.toLowerCase());
+ if(!ans)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  var body=$("tcsChatBody");
  if(body){var me=document.createElement("div");me.className="tc-msg tc-me";me.textContent=q;body.appendChild(me);
@@ -1434,8 +1489,8 @@ document.addEventListener("keydown",function(e){
 if(window.cbReload)try{cbReload();}catch(e){}
 })();
 </script>
-<!--cashbook-azfix4-->
-<style id="cashbook-azfix4-css">
+<!--cashbook-azfix5-->
+<style id="cashbook-azfix5-css">
 header{padding-left:66px!important;padding-right:58px!important}
 header .nav{gap:10px;min-height:58px}
 section[id],main[id]{scroll-margin-top:104px!important}
@@ -1461,7 +1516,7 @@ body.cb-fab-hide #tcsChatFab,body.cb-fab-hide #tcs-pay-redeem,body.cb-fab-hide #
 @media(max-width:640px){header{padding-left:62px!important;padding-right:54px!important}.nav a{display:none}.logo{font-size:1.05rem}}
 @media print{#tcsChatFab,#tcsChatPanel,#tcs-quick-add,#tcs-pay-redeem{display:none!important}}
 </style>
-<script id="cashbook-azfix4-js">
+<script id="cashbook-azfix5-js">
 (function(){
 function $(id){return document.getElementById(id)}
 function toastMsg(m){if(window.toast)window.toast(m)}
@@ -1617,8 +1672,8 @@ document.addEventListener("click",function(e){
 decorateGoals();fmtDates();forecastSync();
 })();
 </script>
-<!--cashbook-azfix4-->
-<style id="cashbook-azfix4-css">
+<!--cashbook-azfix5-->
+<style id="cashbook-azfix5-css">
 /* access/chat FAB: the open panel's own FAB stays visible (azfix3 hid the whole redeem container) */
 body.cb-fab-hide #tcs-pay-redeem.cb-keep,body.cb-fab-hide #tcsChatFab.cb-keep{visibility:visible!important;pointer-events:auto!important}
 #tcsRedeemCard{visibility:visible!important}
@@ -1669,7 +1724,7 @@ header{padding-left:70px!important;padding-right:70px!important}
   </div>
  </div>
 </div>
-<script id="cashbook-azfix4-js">
+<script id="cashbook-azfix5-js">
 (function(){
 function $(id){return document.getElementById(id)}
 function toastMsg(m){if(window.toast)window.toast(m)}
@@ -1787,6 +1842,51 @@ var gd=$("goalDate");
 if(gd){
  try{gd.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}
 }
+})();
+</script>
+<!--cashbook-azfix5-->
+<style id="cashbook-azfix5-css">
+#cbNetAutoNote{color:var(--mut);font-size:.85rem;margin-top:8px}
+</style>
+<script id="cashbook-azfix5-js">
+(function(){
+function $(id){return document.getElementById(id)}
+/* ---------- net worth: auto-refresh, never stale ---------- */
+var assets=$("cbAssets"),debts=$("cbDebts"),out=$("cbNetOut");
+if(!assets||!debts||!out||typeof window.cbNetWorth!=="function")return;
+if(!$("cbNetAutoNote")){
+ var note=document.createElement("p");note.id="cbNetAutoNote";
+ note.textContent="Auto-updates as you type and whenever lending or goals change — no need to tap Calculate again.";
+ out.parentNode.insertBefore(note,out.nextSibling);
+}
+var lastSig=null,timer=null;
+function sig(){
+ var l="",g="";
+ try{l=localStorage.getItem("mm_lending")||"";g=localStorage.getItem("mm_goals")||""}catch(e){}
+ return [assets.value,debts.value,l,g].join("|");
+}
+function refresh(force){
+ var s=sig();
+ if(!force&&s===lastSig)return;
+ /* only auto-show once user has values, a result, or lending/goals data */
+ var has=assets.value!==""||debts.value!==""||out.textContent.trim()!=="";
+ if(!has){try{has=(JSON.parse(localStorage.getItem("mm_lending")||"[]").length>0)||(JSON.parse(localStorage.getItem("mm_goals")||"[]").length>0)}catch(e){}}
+ if(!has){lastSig=s;return}
+ lastSig=s;
+ try{window.cbNetWorth()}catch(e){}
+}
+function queue(){clearTimeout(timer);timer=setTimeout(function(){refresh(false)},250)}
+assets.addEventListener("input",queue);
+debts.addEventListener("input",queue);
+assets.addEventListener("change",queue);
+debts.addEventListener("change",queue);
+/* lending settle/delete, goal create/edit, undo, import: re-check after the click settles */
+document.addEventListener("click",function(){setTimeout(function(){refresh(false)},350);setTimeout(function(){refresh(false)},900)},true);
+document.addEventListener("submit",function(){setTimeout(function(){refresh(false)},350)},true);
+setInterval(function(){if(!document.hidden)refresh(false)},800);
+/* restored saved assets/debts on load: show result immediately, not blank */
+[100,600,1500].forEach(function(ms){setTimeout(function(){refresh(true)},ms)});
+window.cbNetWorthAutoRefresh=function(){refresh(true)};
 })();
 </script>
 </body>
