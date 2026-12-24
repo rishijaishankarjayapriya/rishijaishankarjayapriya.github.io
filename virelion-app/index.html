@@ -947,7 +947,7 @@ document.getElementById("tcs-google").onclick=function(){
   .catch(function(e){say((e&&e.message)||"Google sign-in cancelled.");});
   return;}
  window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();};
-document.getElementById("tcs-send-otp").onclick=function(){
+(document.getElementById("tcs-send-otp")||{}).onclick=function(){
  var email=document.getElementById("tcs-email").value.trim();
  if(!validEmail(email))return say("Please enter a valid email address.");
  say("Sending code…",1);
@@ -961,7 +961,7 @@ document.getElementById("tcs-send-otp").onclick=function(){
   else restFetch("/auth/v1/otp",{method:"POST",body:{email:email,create_user:true}})
    .then(function(r){done(r.ok?null:((r.json&&(r.json.msg||r.json.message||r.json.error_description))||"Could not send code. Try again."));})
    .catch(function(){done("Could not send code. Check internet and try again.");});});};
-document.getElementById("tcs-verify").onclick=function(){
+(document.getElementById("tcs-verify")||{}).onclick=function(){
  var email=document.getElementById("tcs-email").value.trim();
  var code=document.getElementById("tcs-otp").value.trim();
  if(!/^\d{6}$/.test(code))return say("Please enter the 6-digit login code from your email.");
@@ -975,7 +975,7 @@ document.getElementById("tcs-verify").onclick=function(){
    .then(function(r){if(!r.ok||!r.json||!r.json.user)return say("Wrong/expired email code. Please try again.");
     saveRestSession(r.json);afterLogin(r.json.user);})
    .catch(function(){say("Verification failed. Try again.");});});};
-document.getElementById("tcs-toggle-pw").onclick=function(){
+(document.getElementById("tcs-toggle-pw")||{}).onclick=function(){
  var r=document.getElementById("tcs-pw-row");r.hidden=!r.hidden;};
 function pwAuth(signup){
  var email=document.getElementById("tcs-email").value.trim();
@@ -995,8 +995,8 @@ function pwAuth(signup){
    if(r.json&&r.json.access_token&&r.json.user){saveRestSession(r.json);afterLogin(r.json.user);}
    else say("Account created. Confirm your email, then login.",1);})
   .catch(function(){say("Login failed. Check internet and try again.");});});}
-document.getElementById("tcs-pw-login").onclick=function(){pwAuth(false);};
-document.getElementById("tcs-pw-signup").onclick=function(){pwAuth(true);};
+(document.getElementById("tcs-pw-login")||{}).onclick=function(){pwAuth(false);};
+(document.getElementById("tcs-pw-signup")||{}).onclick=function(){pwAuth(true);};
 /* ---- Staff direct entry: mail id + staff password only, no code ---- */
 document.getElementById("tcs-staff-toggle").onclick=function(){
  var f=document.getElementById("tcs-staff-form");f.hidden=!f.hidden;
@@ -2027,10 +2027,19 @@ setInterval(tick7,700);setTimeout(tick7,200);setTimeout(tick7,1200);tick7();
     if (!plugin) throw new Error('Native Google sign-in unavailable. Please update the app.');
     var rawNonce = randomNonce();
     var nonceHash = await sha256Hex(rawNonce);
-    var result = await plugin.signIn({
-      serverClientId: window.VIRELION_GOOGLE_WEB_CLIENT_ID || '',
-      nonceHash: nonceHash
-    });
+    var result;
+    try {
+      result = await plugin.signIn({
+        serverClientId: window.VIRELION_GOOGLE_WEB_CLIENT_ID || '',
+        nonceHash: nonceHash
+      });
+    } catch (e) {
+      var m = (e && e.message) || '';
+      if (/reauth|\[16\]|no credentials|cancel/i.test(m)) {
+        throw new Error('Google sign-in could not verify this account. Tap Continue with Google again and choose your account.');
+      }
+      throw e;
+    }
     if (!result || !result.idToken) throw new Error('Google sign-in cancelled.');
     return supabaseClient.auth.signInWithIdToken({
       provider: 'google', token: result.idToken, nonce: rawNonce
