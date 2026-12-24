@@ -28,8 +28,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- english1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="azfix3">
-<script>window.__CUTSTUDIO_VERSION='azfix3';</script>
+<meta name="app-version" content="azfix4">
+<script>window.__CUTSTUDIO_VERSION='azfix4';</script>
 <title>CutStudio — Browser Video Editor | Virelion Technologies</title>
 <meta name="description" content="CutStudio by Virelion Technologies: trim, filter, text overlay, captions and export video right in your browser. Files never leave your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,7 +357,7 @@ try{
 <button class="btn" onclick="genHooks()">✨ Generate hooks</button>
 </div>
 <div style="display:flex;gap:8px;align-items:center"><input class="tcs-search" id="hook-search" type="search" placeholder="🔍 Search hook ideas…" aria-label="Search hook ideas" autocomplete="off" style="flex:1;min-width:0"><button type="button" class="btn ghost small" id="hook-search-clear" aria-label="Clear hook search">Clear</button></div>
-  <p id="hook-nomatch" style="display:none;color:var(--mut)">No hook ideas match your search.</p>
+  <p id="hook-nomatch" role="status" style="display:none;color:var(--mut)">No hook ideas match your search. Clear the search to see all hooks.</p>
   <div class="hooks" id="hookOut" style="margin-top:14px">Your hook ideas will appear here. Enter a topic and tap “Generate hooks”.</div>
 <div class="row"><button class="btn ghost small" onclick="copyHooks()">📋 Copy hooks</button><button class="btn ghost small" onclick="shareHooks()">📤 Share hooks</button></div>
 </div></div></section>
@@ -411,7 +411,7 @@ try{
 <script id="tcs-wave2-js">
 (function(){
 var SLUG="cutstudio",NAME="CutStudio";
-/* azfix3: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
+/* azfix4: allowlist ONLY app data. Never export credentials/session/auth/access keys. */
 var ALLOW=["cutstudio_projects"];
 function keys(){return ALLOW.filter(function(k){return localStorage.getItem(k)!==null;});}
 function collect(){var d={};keys().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
@@ -440,11 +440,17 @@ window.tcsExportCSV=function(){var rows=[["key","value"]];var d=collect();
  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
  download(new Blob([csv],{type:"text/csv"}),SLUG+"-export-"+new Date().toISOString().slice(0,10)+".csv");window.tcsToast("CSV downloaded ✅");};
 var undoFn=null,undoTimer=null;
+window.tcsUndoMs=15000;
 window.tcsToast=function(msg,restore){var t=document.getElementById("tcs-toast");document.getElementById("tcs-toast-msg").textContent=msg;
  document.getElementById("tcs-toast-undo").style.display=restore?"":"none";undoFn=restore||null;t.style.display="flex";
- clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},6000);};
+ function arm(){clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display="none";undoFn=null;},window.tcsUndoMs);}
+ arm();
+ t.onmouseenter=function(){clearTimeout(undoTimer);};
+ t.onmouseleave=arm;
+ t.onfocusin=function(){clearTimeout(undoTimer);};
+ t.onfocusout=arm;};
 window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
-/* azfix3: in-page confirm dialog instead of native browser confirm */
+/* azfix4: in-page confirm dialog instead of native browser confirm */
 window.tcsConfirmAction=function(title,msg,confirmLabel,onYes){
  var old=document.getElementById("cs-confirm-overlay");if(old)old.remove();
  var ov=document.createElement("div");ov.id="cs-confirm-overlay";
@@ -476,7 +482,7 @@ window.tcsConfirmAction=function(title,msg,confirmLabel,onYes){
  document.body.appendChild(ov);cancel.focus();return true;};
 window.tcsConfirmDelete=function(label,onDelete){
  return window.tcsConfirmAction("Delete "+label+"?",
-  "This will remove "+label+". You can undo for a few seconds after deleting.",
+  "This will remove "+label+". You can undo for 15 seconds after deleting.",
   "Delete",onDelete);};
 window.tcsFilter=function(input,itemSelector){var q=(input.value||"").trim().toLowerCase();var shown=0;
  document.querySelectorAll(itemSelector).forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?"":"none";if(hit)shown++;});return shown;};
@@ -500,7 +506,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <b>CutStudio</b> — browser video editor for creators worldwide.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • <a href="mailto:vireliontechnologies@gmail.com">vireliontechnologies@gmail.com</a> • <a href="privacy.html">Privacy Policy</a><br>
 Privacy: video files are processed on your device and never uploaded anywhere. Your account syncs your data across phones. Email + UTR are used only for payment verification.<br>
-<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix3</span>
+<img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies. <span id="cs-version">Version azfix4</span>
 <div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
 
@@ -817,6 +823,7 @@ function genHooks(){
  const lang=$("hookLang")?$("hookLang").value:"en";
  const t=$("hookTopic").value.trim().slice(0,100);
  if(!t){$("hookOut").textContent="Enter a topic first, then tap \u201cGenerate hooks\u201d.";
+  var nm0=document.getElementById("hook-nomatch");if(nm0)nm0.style.display="none";
   toast("Enter a topic first");$("hookTopic").focus();return}
  const hooks=[
   "Stop scrolling — nobody tells you this about "+t+"! 🔥",
@@ -831,6 +838,7 @@ function genHooks(){
   "Save this reel — you will need "+t+" again!"
  ];
  $("hookOut").innerHTML=hooks.map((h,i)=>'<div class="hook-line">'+(i+1)+". "+escHtml(h)+"</div>").join("");
+ var hs=document.getElementById("hook-search");if(hs)hs.value="";
  if(window.__csHookSearch)window.__csHookSearch();
 }
 function shareHooks(){var t=[...document.querySelectorAll('#hookOut .hook-line')].map(e=>e.textContent).join('\n');if(!t){toast('Generate hooks first, then share');return}Promise.resolve(tcsShare('Hook title ideas',t)).catch(function(){toast('Sharing was cancelled')})}
@@ -917,7 +925,7 @@ body:has(>#tcs-auth-gate:not([hidden]))>*:not(#tcs-auth-gate):not(#tcs-profile-b
   </div>
   <form id="tcs-profile-form" hidden></form>
   <div id="tcs-auth-msg" role="status"></div>
-  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix3</div>
+  <div class="tcs-auth-foot">© 2026 Virelion Technologies. Product of Virelion Technologies. <a href="privacy.html">Privacy Policy</a> · Version azfix4</div>
  </div>
 </div>
 <button type="button" id="tcs-profile-btn" hidden aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false">?</button>
@@ -1313,15 +1321,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <input id="tcsRedeemEmail" type="email" placeholder="Registered email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px">
 <textarea id="tcsRedeemCode" placeholder="Paste access code" rows="3" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:10px"></textarea>
 <button id="tcsRedeemBtn" type="button" style="width:100%;border:0;border-radius:11px;padding:12px;background:#0b7a4b;color:#fff;font-weight:800;cursor:pointer">Verify & unlock</button>
-<div id="tcsRedeemMsg" style="font-size:13px;margin-top:9px"></div></div></div>
+<div id="tcsRedeemMsg" role="alert" style="font-size:13px;margin-top:9px"></div></div></div>
 <script>
 (function(){var slug="cutstudio",key="tcs_access_"+slug,card=document.getElementById("tcsRedeemCard"),msg=document.getElementById("tcsRedeemMsg"),open=document.getElementById("tcsRedeemOpen");
 function showUnlocked(x){open.textContent="✅ "+(x.item||"Access unlocked");msg.textContent="✅ Access unlocked: "+(x.item||"")+" · Order "+(x.orderId||"");}
 try{var old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.exp*1000>Date.now())showUnlocked(old);}catch(e){}
 open.onclick=function(){card.hidden=!card.hidden;};
+["tcsRedeemEmail","tcsRedeemCode"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",function(){if(/^❌ (Enter|Paste)/.test(msg.textContent)){msg.textContent="";msg.style.color="";}});});
 function b64u(v){v=v.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";var b=atob(v),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function sha(v){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(v).trim().toLowerCase()));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
-document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textContent="Verifying…";var email=document.getElementById("tcsRedeemEmail").value.trim().toLowerCase(),code=document.getElementById("tcsRedeemCode").value.trim(),parts=code.split(".");if(parts.length!==2||!email)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.textContent="❌ Invalid / mismatched access code";}};})();
+document.getElementById("tcsRedeemBtn").onclick=async function(){var emailEl=document.getElementById("tcsRedeemEmail"),codeEl=document.getElementById("tcsRedeemCode"),email=emailEl.value.trim().toLowerCase(),code=codeEl.value.trim();
+ if(!email){msg.style.color="#b42318";msg.textContent="❌ Enter your registered email first.";emailEl.focus();return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.style.color="#b42318";msg.textContent="❌ Enter a valid email address.";emailEl.focus();return;}
+ if(!code){msg.style.color="#b42318";msg.textContent="❌ Paste your access code first.";codeEl.focus();return;}
+ try{msg.style.color="";msg.textContent="Verifying…";var parts=code.split(".");if(parts.length!==2)throw 0;var pub={"kty":"EC","x":"2wRwBYqXWAupOCKJ7bbvDg2D_TMaCGZK_yqX6TK31IA","y":"dBJ_gErbpG7gqvgSSNjBM3A_8uCvw5JHlXE1ulGW2Wc","crv":"P-256"};var k=await crypto.subtle.importKey("jwk",pub,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(parts[1]),new TextEncoder().encode(parts[0])))throw 0;var payload=JSON.parse(new TextDecoder().decode(b64u(parts[0])));if(payload.app!==slug||!payload.exp||payload.exp*1000<Date.now()||payload.emailHash!==await sha(email))throw 0;localStorage.setItem(key,JSON.stringify(payload));showUnlocked(payload);setTimeout(function(){card.hidden=true;},1200);}catch(e){msg.style.color="#b42318";msg.textContent="❌ Invalid / mismatched access code";}};})();
 </script>
 
 <!-- tcs-chatbot-ai v1 -->
@@ -1351,7 +1364,7 @@ document.getElementById("tcsRedeemBtn").onclick=async function(){try{msg.textCon
 <div id="tcsChatFoot"><button class="tc-mic" id="tcsChatMic" aria-label="Voice input">🎤</button><input id="tcsChatIn" placeholder="Ask in English…" autocomplete="off"><button id="tcsChatSend">Send</button></div>
 </div>
 <script>
-(function(){var CFG={"slug": "cutstudio", "name": "CutStudio", "tag": "Browser video editor", "topics": [["edit video", "Add your video, trim, add text, stickers, filters and music — everything happens in your browser."], ["export", "Export gives HD or Full HD video. Format is WebM, which plays everywhere and uploads to social apps."], ["music", "Add a music file in the Music section and adjust volume before export."], ["cover", "Cover image button saves any frame as a PNG thumbnail with text and stickers."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
+(function(){var CFG={"slug": "cutstudio", "name": "CutStudio", "tag": "Browser video editor", "topics": [["captions caption srt subtitles subtitle", "Captions: write one line per subtitle in Caption Lines, set seconds per line, tap Preview, then SRT download to upload subtitles to YouTube / Instagram. To burn captions into the video itself, tick 'Burn captions into export' in the editor before exporting."], ["edit video", "Add your video, trim, add text, stickers, filters and music — everything happens in your browser."], ["export", "Export gives HD or Full HD video. Format is WebM, which plays everywhere and uploads to social apps."], ["music", "Add a music file in the Music section and adjust volume before export."], ["cover", "Cover image button saves any frame as a PNG thumbnail with text and stickers."]]};var KEY='tcs-chat-'+CFG.slug;var body=document.getElementById('tcsChatBody'),panel=document.getElementById('tcsChatPanel'),input=document.getElementById('tcsChatIn');
 function add(t,who){var d=document.createElement('div');d.className='tc-msg '+(who==='me'?'tc-me':'tc-ai');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push([who,t]);localStorage.setItem(KEY,JSON.stringify(h.slice(-30)))}catch(e){}return d}
 function reply(q){q=(' '+q.toLowerCase()+' ');
  for(var i=0;i<CFG.topics.length;i++){var ks=CFG.topics[i][0].split(' ');for(var j=0;j<ks.length;j++){if(ks[j].length>2&&new RegExp('\\b'+ks[j]+'\\b').test(q))return CFG.topics[i][1]}}
@@ -1387,26 +1400,30 @@ window.TCSChat={open:function(){panel.classList.add('open')},ask:send};
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tabsbar{display:none!important}
 </style>
-<style id="cutstudio-azfix3-css">
+<style id="cutstudio-azfix4-css">
 .proj{min-width:0}.proj>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.proj>span:last-child{flex:0 0 auto;white-space:nowrap}
 .transport .seg{flex-wrap:wrap}.hooks{overflow-wrap:anywhere}
 #hook-search{margin:10px 0}
 @media(max-width:480px){.topbar{gap:8px}.logo{font-size:20px}.plan .amt{font-size:34px}
  .stage.r916{width:min(300px,100%)}#tcsRedeemOpen{max-width:44vw}}
 </style>
-<script id="cutstudio-azfix3-js">
-/* azfix3: hook search (trim + clear), service worker registration */
+<script id="cutstudio-azfix4-js">
+/* azfix4: hook search (trim + clear), service worker registration */
 (function(){
  var inp=document.getElementById('hook-search'),clr=document.getElementById('hook-search-clear');
  function hookSearch(){if(!inp)return;var q=(inp.value||'').trim().toLowerCase(),shown=0;
-  document.querySelectorAll('#hookOut .hook-line').forEach(function(el){
+  var lines=document.querySelectorAll('#hookOut .hook-line');
+  lines.forEach(function(el){
    var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;
    el.style.display=hit?'':'none';if(hit)shown++;});
   var nm=document.getElementById('hook-nomatch');
-  if(nm)nm.style.display=(q&&!shown)?'block':'none';}
+  if(nm){
+   if(q&&!lines.length){nm.textContent='Generate hooks first, then search them.';nm.style.display='block';}
+   else if(q&&!shown){nm.textContent='No hook ideas match your search. Clear the search to see all hooks.';nm.style.display='block';}
+   else nm.style.display='none';}}
  if(inp){inp.oninput=hookSearch;window.__csHookSearch=hookSearch;}
  if(clr)clr.onclick=function(){if(inp){inp.value='';hookSearch();inp.focus();}};
- if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix3').catch(function(){});}catch(e){}}
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js?v=azfix4').catch(function(){});}catch(e){}}
 })();
 </script>
 </body>
