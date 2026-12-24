@@ -126,7 +126,7 @@ footer b{color:#fff}
  .bottom-nav a:active{background:rgba(255,77,109,.35)}
 }
 </style>
-<meta name="reelforge-version" content="azfix19"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
+<meta name="reelforge-version" content="azfix20"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a0a3a"><script>/*TCS-SAMPLE-PURGE-V2*/
 (function(){
 var NAMES={"Meena Akka":1,"Rajendran Anna":1,"Priya Madam":1,"Kumar (Tea Stall)":1,"Selvi Amma":1,
 "Sri Murugan Stores":1,"Sri Murugan Stores — Branch 2":1,"Salem Wholesale Mart":1,"Ponni Rice Traders":1,
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <footer><div class="wrap">
 <b>ReelForge</b> — script-to-reel creator in 48 languages, business poster, caption & content calendar studio for small shops and creators.<br>
 <a href="../">← Virelion Technologies</a> • Salem, Tamil Nadu • vireliontechnologies@gmail.com<br>
-<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix19<br>
+<a href="privacy.html">Privacy Policy</a>: your work is saved on this device and syncs to your signed-in account. Email + UTR are used only for payment verification. Backup files never include passwords, sessions or tokens.<br>ReelForge · Version azfix20<br>
 <img src="virelion-logo.svg" alt="Virelion Technologies logo" style="width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px">© 2026 Virelion Technologies. Product of Virelion Technologies.
 </div><div class="virelion-wa-support" style="margin:14px 0;text-align:center"><a href="https://wa.me/919047070597" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">💬 WhatsApp Support</a></div></footer>
 
@@ -1067,7 +1067,7 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
-var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix19";
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/virelion-technologies/reelforge/?v=azfix20";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
  encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
@@ -1530,7 +1530,7 @@ function backupStatus(){var el=$('tcs-backup-status');if(!el)return;
  var days=Math.floor((Date.now()-+last)/86400000);
  el.textContent='Last backup: '+new Date(+last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'+(days>=7?' — over a week ago, export a fresh backup.':' ✅');}
 window.__rfBackupStatus=backupStatus;
-window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix19',exportedAt:new Date().toISOString(),data:collectAllow()};
+window.tcsExportBackup=function(){saveWork();var payload={app:'reelforge',name:'ReelForge',version:'azfix20',exportedAt:new Date().toISOString(),data:collectAllow()};
  download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
  localStorage.setItem('reelforge_last_backup',String(Date.now()));backupStatus();
  if(window.tcsToast)tcsToast('Backup downloaded ✅');return payload};
@@ -1714,7 +1714,7 @@ function init(){
  patchDrawer();var tries=0,iv=setInterval(function(){patchDrawer();if(++tries>12)clearInterval(iv)},700);
  backupStatus();
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js?v=azfix19').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=azfix20').then(function(reg){
    if(reg&&reg.update)reg.update();}).catch(function(){});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1968,7 +1968,7 @@ function init(){calRestore();applyProfileBusiness();fillAccessEmail();
    .observe(out,{childList:true})}
  var search=$('cal-search');
  if(search)search.addEventListener('input',function(){setTimeout(calSave,60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix19')
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=azfix20')
   .then(function(r){if(r&&r.update)r.update()}).catch(function(){})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3255,7 +3255,7 @@ window.__rfSanitizeCalHtml=sanitizeCalHtml;
 window.tcsExportBackup=function(){
  /* save current fields first via a synthetic input on a work field */
  var anchor=$('pShop');if(anchor)anchor.dispatchEvent(new Event('input',{bubbles:true}));
- var payload={app:'reelforge',name:'ReelForge',version:'azfix19',
+ var payload={app:'reelforge',name:'ReelForge',version:'azfix20',
   exportedAt:new Date().toISOString(),data:collect11(),profile:safeProfile()};
  download11(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),
   'reelforge-backup-'+new Date().toISOString().slice(0,10)+'.json');
@@ -4194,7 +4194,7 @@ function cacheGuard14(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix19',
+   navigator.serviceWorker.register('sw.js?v=azfix20',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4210,8 +4210,8 @@ function cacheGuard14(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix19'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix19','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1');
     }catch(e){}
     location.reload();
    });
@@ -4417,7 +4417,7 @@ function cacheGuard15(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix19',
+   navigator.serviceWorker.register('sw.js?v=azfix20',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4433,8 +4433,8 @@ function cacheGuard15(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix19'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix19','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1');
     }catch(e){}
     location.reload();
    });
@@ -4808,7 +4808,7 @@ function cacheGuard16(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix19',
+   navigator.serviceWorker.register('sw.js?v=azfix20',
     {updateViaCache:'none'}).then(function(reg){
      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
      reg.addEventListener('updatefound',function(){
@@ -4824,8 +4824,8 @@ function cacheGuard16(){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-     if(sessionStorage.getItem('rf_sw_reload_azfix19'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix19','1');
+     if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1');
     }catch(e){}
     location.reload();
    });
@@ -5136,7 +5136,7 @@ function cacheGuard17(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix19',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix20',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5149,8 +5149,8 @@ function cacheGuard17(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix19'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix19','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5450,7 +5450,7 @@ function cacheGuard18(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix19',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix20',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5463,8 +5463,8 @@ function cacheGuard18(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix19'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix19','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5677,7 +5677,7 @@ function cacheGuard19(){
  }catch(e){}
  if('serviceWorker' in navigator){
   try{
-   navigator.serviceWorker.register('sw.js?v=azfix19',{updateViaCache:'none'}).then(function(reg){
+   navigator.serviceWorker.register('sw.js?v=azfix20',{updateViaCache:'none'}).then(function(reg){
     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing;if(!nw)return;
@@ -5690,8 +5690,8 @@ function cacheGuard19(){
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
-    try{if(sessionStorage.getItem('rf_sw_reload_azfix19'))return;
-     sessionStorage.setItem('rf_sw_reload_azfix19','1')}catch(e){}
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1')}catch(e){}
     location.reload();
    });
   }catch(e){}
@@ -5702,6 +5702,271 @@ window.__rfCacheGuard19=cacheGuard19;window.__rfCacheGuard=cacheGuard19;
 function init19(){watch19();cacheGuard19();restackSoon19()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init19);
 else init19();
+})();
+</script>
+<style id="reelforge-azfix20-css">
+/* azfix20 toast/share/download-gate/cancel-anchor. Downloads are the paid
+   product (pricing lists poster PNG + reel downloads in every plan), so
+   they need a valid access code; preview/generate/text-share stay free.
+   Share cancel must never click a download anchor. */
+#rf-pay-cancel{width:100%;margin-top:10px;min-height:48px}
+</style>
+<script id="reelforge-azfix20-js">
+/* azfix20:
+   1) Download gate: Download PNG, Share poster (file), Create & Download
+      Reel, Download reel anchor and Share reel (file) require a valid,
+      unexpired access code (tcs_access_reelforge). Locked tap opens the
+      access card + one compact toast, work kept, nothing downloads.
+      Backup/CSV export (user's own data) and text share stay free.
+   2) Cancel anchor: native share AbortError (user cancel) never triggers
+      a download anchor click / file download, poster or reel. Old azfix7
+      poster share 2.5s timeout fallback (downloaded while share sheet
+      still open) removed. Fallback download only when file-share is
+      unavailable or fails for a non-cancel reason.
+   3) Toast/share: share fallback shows ONE message (share-dialog status),
+      not download toast + share toast stacked over the dialog.
+   4) Checkout cancel: explicit Cancel button; cancelling/closing resets
+      UPI anchor href to '#' so a stale pay link can never be tapped, and
+      a '#' pay anchor never jumps the page.
+   Native Google bridge untouched. */
+(function(){
+window.__REELFORGE_VERSION='azfix20';
+var $=function(id){return document.getElementById(id)};
+function access20(){
+ try{
+  var x=JSON.parse(localStorage.getItem('tcs_access_reelforge')||'null');
+  if(x&&x.exp&&x.exp*1000>Date.now()&&(!x.app||x.app==='reelforge'))return x;
+ }catch(e){}
+ return null;
+}
+window.__rfAccess20=access20;window.__rfDownloadUnlocked20=function(){return !!access20()};
+var gateToastAt20=0;
+function gateBlock20(what){
+ var card=$('tcsRedeemCard');
+ if(card){card.hidden=false;document.body.classList.add('rf-access-open')}
+ var msg=$('tcsRedeemMsg');
+ if(msg)msg.textContent='🔑 '+(what||'Downloads')+' unlock with your access code. Paste it here, or start the ₹10 trial in Pricing.';
+ if(window.__rfSyncFloaters18)try{window.__rfSyncFloaters18()}catch(e){}
+ if(window.__rfStackToasts19)try{window.__rfStackToasts19()}catch(e){}
+ var now=Date.now();
+ if(now-gateToastAt20>1200&&window.toast){
+  gateToastAt20=now;
+  toast('🔑 Access code needed for downloads — your work is saved here.');
+ }
+ var code=$('tcsRedeemCode');
+ if(code)setTimeout(function(){try{code.focus()}catch(e){}},60);
+ return false;
+}
+window.__rfGateBlock20=gateBlock20;
+function posterReady20(){
+ var shop=(($('pShop')||{}).value||'').trim(),head=(($('pHead')||{}).value||'').trim();
+ if(!shop&&!head){
+  if(window.toast)toast('Please enter your business name or headline first ✍️');
+  var s=$('pShop');if(s)s.focus();return false;
+ }
+ return true;
+}
+function silentPosterDownload20(){
+ var c=$('poster');if(!c)return false;
+ var a=document.createElement('a');
+ a.download='reelforge-poster.png';a.href=c.toDataURL('image/png');
+ document.body.appendChild(a);a.click();a.remove();return true;
+}
+window.__rfSilentPosterDownload20=silentPosterDownload20;
+window.downloadPoster=function(){
+ if(!posterReady20())return false;
+ if(!access20())return gateBlock20('Poster PNG download');
+ if(silentPosterDownload20()&&window.toast)toast('Poster downloaded 🎨');
+ return true;
+};
+if(window.rfExport&&!window.rfExport.__rf20){
+ var origExport20=window.rfExport;
+ var wrappedExport20=function(){
+  if(!access20())return gateBlock20('Reel download');
+  return origExport20.apply(this,arguments);
+ };
+ wrappedExport20.__rf20=true;window.rfExport=wrappedExport20;
+}
+function posterText20(){
+ var head=(($('pHead')||{}).value||''),shop=(($('pShop')||{}).value||''),
+     offer=(($('pOffer')||{}).value||''),price=(($('pPrice')||{}).value||'');
+ var phone=(($('pPhone')||{}).value||'').trim();
+ var lines=[head,shop,[offer,price].filter(Boolean).join(' • ')];
+ if(phone)lines.push('📞 WhatsApp: '+phone);
+ return lines.filter(function(x){return String(x).trim()}).join('\n');
+}
+var sharePosterBusy20=false;
+window.sharePoster=function(){
+ if(!posterReady20())return Promise.resolve(false);
+ if(!access20()){gateBlock20('Poster share');return Promise.resolve(false)}
+ if(sharePosterBusy20){if(window.toast)toast('📤 Share is already opening…');return Promise.resolve(false)}
+ sharePosterBusy20=true;
+ function done(v){sharePosterBusy20=false;return v}
+ function fallback(){
+  silentPosterDownload20();
+  if(window.__rfOpenShare)
+   window.__rfOpenShare('Poster',posterText20()+'\n\n(Poster PNG downloaded — attach it from your gallery.)');
+  var s=$('rf-share-status');
+  if(s)s.textContent='Poster downloaded — attach the PNG from your gallery, or copy this text.';
+  return done(true);
+ }
+ var canvas=$('poster');
+ if(!canvas||!canvas.toBlob)return Promise.resolve(fallback());
+ return new Promise(function(res){
+  var settled=false;
+  function finish(v){if(!settled){settled=true;res(done(v))}}
+  try{
+   canvas.toBlob(function(blob){
+    if(settled)return;
+    if(!blob){fallback();finish(true);return}
+    var file;
+    try{file=new File([blob],'reelforge-poster.png',{type:'image/png'})}
+    catch(e){fallback();finish(true);return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+     navigator.share({files:[file],title:'ReelForge poster'}).then(function(){
+      if(window.toast)toast('Poster shared ✅');finish(true);
+     }).catch(function(e){
+      if(e&&e.name==='AbortError'){
+       if(window.toast)toast('Share cancelled — your poster is still here.');
+       finish(false);
+      }else{fallback();finish(true)}
+     });
+    }else{fallback();finish(true)}
+   },'image/png');
+  }catch(e){fallback();finish(true)}
+ });
+};
+window.__rfSharePosterBusy20=function(){return sharePosterBusy20};
+var shareReelBusy20=false;
+function reelHref20(){var dl=$('rDownload');return dl?dl.getAttribute('href')||'':''}
+function reelReady20(){return /^(blob:|data:)/.test(reelHref20())}
+function reelFallback20(){
+ var dl=$('rDownload');
+ if(dl&&reelReady20())dl.click();
+ var cap=(($('captionOut')||{}).textContent||'');
+ if(!cap.trim()||/will appear here/.test(cap))cap=(($('rScript')||{}).value||'My ReelForge reel');
+ if(window.__rfOpenShare)
+  window.__rfOpenShare('Reel',cap.trim()+'\n\n(Reel file downloaded — attach it from your gallery.)');
+ var s=$('rf-share-status');
+ if(s)s.textContent='Reel downloaded — attach the file from your gallery, or copy this text.';
+}
+window.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||!t.closest)return;
+ var dl=t.closest('#rDownload');
+ if(dl){
+  if(!reelReady20()){ev.preventDefault();ev.stopPropagation();return}
+  if(!access20()){ev.preventDefault();ev.stopPropagation();gateBlock20('Reel download');return}
+  return;
+ }
+ var b=t.closest('#rShare');
+ if(!b)return;
+ ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+ if(!reelReady20()){
+  if(window.toast)toast('🎬 Create the reel first — tap “Create & Download Reel”, then Share reel.');
+  var st=$('rStatus');
+  if(st)st.textContent='🎬 Create the reel first, then tap Share reel. Your script and details stay here.';
+  var ex=$('rExportBtn');if(ex)ex.focus();
+  return;
+ }
+ if(!access20()){gateBlock20('Reel share');return}
+ if(shareReelBusy20){if(window.toast)toast('📤 Share is already opening…');return}
+ shareReelBusy20=true;
+ function doneReel(){shareReelBusy20=false}
+ var href=reelHref20();
+ if(typeof fetch!=='function'){reelFallback20();doneReel();return}
+ fetch(href).then(function(r){return r.blob()}).then(function(blob){
+  var ext=(($('rDownload')||{}).download||'reelforge-reel.webm').split('.').pop()||'webm';
+  var file=new File([blob],'reelforge-reel.'+ext,{type:blob.type||'video/webm'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   return navigator.share({files:[file],title:'My ReelForge reel'}).then(function(){
+    if(window.toast)toast('Reel shared ✅');doneReel();
+   }).catch(function(err){
+    if(err&&err.name==='AbortError'){
+     if(window.toast)toast('Share cancelled — your reel is still here.');
+    }else reelFallback20();
+    doneReel();
+   });
+  }
+  reelFallback20();doneReel();
+ }).catch(function(){reelFallback20();doneReel()});
+},true);
+window.__rfShareReelBusy20=function(){return shareReelBusy20};
+function resetPayAnchor20(){
+ var link=$('payLink');if(link)link.setAttribute('href','#');
+ var utr=$('payUtr');if(utr)utr.value='';
+ var msg=$('payMsg');if(msg)msg.textContent='';
+}
+window.__rfResetPayAnchor20=resetPayAnchor20;
+function closePay20(){
+ var m=$('payModal');if(m)m.classList.remove('open');
+ resetPayAnchor20();
+ if(window.toast)toast('Checkout cancelled — nothing was paid.');
+}
+window.__rfClosePay20=closePay20;
+function initPayCancel20(){
+ var modal=$('payModal');if(!modal)return;
+ var sheet=modal.querySelector('.sheet')||modal;
+ if(sheet&&!$('rf-pay-cancel')){
+  var btn=document.createElement('button');
+  btn.type='button';btn.id='rf-pay-cancel';btn.className='btn ghost';
+  btn.textContent='Cancel — I have not paid';
+  btn.addEventListener('click',closePay20);
+  sheet.appendChild(btn);
+ }
+ modal.addEventListener('click',function(ev){
+  if(ev.target===modal||(ev.target.closest&&ev.target.closest('.x')))
+   setTimeout(resetPayAnchor20,0);
+ });
+ var link=$('payLink');
+ if(link)link.addEventListener('click',function(ev){
+  var href=link.getAttribute('href')||'';
+  if(!/^upi:/i.test(href)){ev.preventDefault();ev.stopPropagation()}
+ });
+}
+window.__rfInitPayCancel20=initPayCancel20;
+function cacheGuard20(){
+ try{
+  var meta=document.querySelector('meta[name="reelforge-version"]');
+  var pageVer=meta?meta.getAttribute('content'):'';
+  var want=new URLSearchParams(location.search).get('v');
+  if(want&&pageVer&&want!==pageVer&&!sessionStorage.getItem('rf_cache_reload_'+want)){
+   sessionStorage.setItem('rf_cache_reload_'+want,'1');
+   var u=new URL(location.href);u.searchParams.set('v',want);u.searchParams.set('_rf',String(Date.now()));
+   location.replace(u.toString());return true;
+  }
+  if(pageVer==='azfix20'&&location.search.indexOf('_rf=')>-1){
+   var u2=new URL(location.href);u2.searchParams.delete('_rf');
+   history.replaceState(null,'',u2.pathname+u2.search+u2.hash);
+  }
+ }catch(e){}
+ if('serviceWorker' in navigator){
+  try{
+   navigator.serviceWorker.register('sw.js?v=azfix20',{updateViaCache:'none'}).then(function(reg){
+    if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+    reg.addEventListener('updatefound',function(){
+     var nw=reg.installing;if(!nw)return;
+     nw.addEventListener('statechange',function(){
+      if(nw.state==='installed'&&navigator.serviceWorker.controller)nw.postMessage({type:'SKIP_WAITING'});
+     });
+    });
+    if(reg.update)reg.update().catch(function(){});
+   }).catch(function(){});
+   var hadController=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController)return;
+    try{if(sessionStorage.getItem('rf_sw_reload_azfix20'))return;
+     sessionStorage.setItem('rf_sw_reload_azfix20','1')}catch(e){}
+    location.reload();
+   });
+  }catch(e){}
+ }
+ return false;
+}
+window.__rfCacheGuard20=cacheGuard20;window.__rfCacheGuard=cacheGuard20;
+function init20(){initPayCancel20();cacheGuard20();
+ if(window.__rfStackToasts19)try{window.__rfStackToasts19()}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init20);
+else init20();
 })();
 </script>
 </body>
