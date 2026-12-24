@@ -1204,9 +1204,9 @@ setTimeout(check,350);
 </script>
 <!--/tcs-login-visible-->
 
-<!--classbook-azfix1-->
-<meta name="classbook-version" content="azfix1">
-<style id="classbook-azfix1-css">
+<!--classbook-azfix2-->
+<meta name="classbook-version" content="azfix2">
+<style id="classbook-azfix2-css">
 .tcs-noresult{display:none;color:var(--mut);font-weight:700;margin:8px 0}
 .cb-clear{margin:0 0 10px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ind);font-weight:800;cursor:pointer;min-height:44px}
 #cb-version{text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;padding:6px 12px 96px}
@@ -1219,9 +1219,9 @@ setTimeout(check,350);
  #tcs-quick-add{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
  .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px));width:max-content}}
 </style>
-<script id="classbook-azfix1-js">
+<script id="classbook-azfix2-js">
 (function(){
-window.__CLASSBOOK_VERSION='azfix1';
+window.__CLASSBOOK_VERSION='azfix2';
 function $(id){return document.getElementById(id)}
 /* splash fallback + guaranteed removal */
 var sp=$('tcsSplash');
@@ -1231,7 +1231,7 @@ if(sp){var img=sp.querySelector('img.lg');
   setTimeout(function(){if(sp.parentNode)sp.remove()},500);}},1400);}
 /* version badge */
 if(!$('cb-version')){var v=document.createElement('div');v.id='cb-version';
- v.textContent='ClassBook · Version azfix1 · Product of Virelion Technologies';
+ v.textContent='ClassBook · Version azfix2 · Product of Virelion Technologies';
  document.body.appendChild(v);}
 /* purge dead legacy local-auth credentials (never used by mandatory login) */
 try{localStorage.removeItem('classbook_users');localStorage.removeItem('classbook_session');}catch(e){}
@@ -1353,8 +1353,308 @@ function autofillHints(){
 autofillHints();setInterval(autofillHints,2000);
 /* ---- service worker ---- */
 if('serviceWorker' in navigator){try{
- navigator.serviceWorker.register('sw.js?v=azfix1').then(function(r){
+ navigator.serviceWorker.register('sw.js?v=azfix2').then(function(r){
   if(r&&r.update)r.update();}).catch(function(){});}catch(e){}}
+})();
+</script>
+<!--classbook-azfix2-->
+<style id="classbook-azfix2-css">
+/* azfix2: bottom toolbar (no floating overlap), in-page dialogs, receipt modal */
+html{scroll-padding-bottom:110px;scroll-padding-top:84px}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+#cb-version{padding-bottom:24px!important}
+#tcsChatFab,#tcs-pay-redeem,#tcs-quick-add{position:fixed!important;z-index:900!important;min-height:48px;max-width:32vw}
+#tcsChatFab{left:10px!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+#tcs-pay-redeem{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+#tcsRedeemOpen{min-height:48px;max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcs-quick-add{right:10px!important;left:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;white-space:nowrap}
+body.cb-fabs-hidden #tcsChatFab,body.cb-fabs-hidden #tcs-pay-redeem,body.cb-fabs-hidden #tcs-quick-add{visibility:hidden!important;pointer-events:none!important}
+#tcsChatPanel{z-index:950!important;left:10px!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;width:min(380px,calc(100vw - 20px))!important;height:min(540px,calc(100dvh - 96px))!important}
+#tcsRedeemCard{bottom:60px!important;left:50%;right:auto!important;transform:translateX(-50%);max-height:calc(100dvh - 110px);overflow:auto}
+#tcs-toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:2147482100!important;max-width:94vw;flex-wrap:wrap;justify-content:center}
+.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:2147482100!important}
+.modal{z-index:2147482050!important}
+#tcs-profile-menu{z-index:2147482200!important;overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
+#tcs-drawer-backdrop{z-index:2147482150!important}
+#tcs-pm-close{position:sticky!important;top:0;float:right;width:48px;height:48px;min-height:48px;border-radius:50%;border:2px solid #e5e7eb;background:#fff;font-size:18px;font-weight:900;cursor:pointer;z-index:3}
+#tcs-hamburger,#tcs-profile-btn{z-index:2147482100!important}
+.cb-dialog{position:fixed;inset:0;z-index:2147482300;background:rgba(15,18,45,.62);display:none;place-items:center;padding:16px}
+.cb-dialog.open{display:grid}
+.cb-sheet{background:#fff;color:#171a3d;border-radius:22px;width:100%;max-width:460px;max-height:92dvh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.cb-sheet h3{font-size:21px;font-weight:900;margin-bottom:8px;overflow-wrap:anywhere}
+.cb-sheet .cb-err{color:#b91c1c;font-weight:700;font-size:13px;min-height:18px;margin-top:8px}
+.cb-sheet label{margin-top:12px}
+.cb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cb-actions .btn{flex:1;min-height:50px}
+.cb-danger{background:#b91c1c!important;box-shadow:0 6px 0 #7f1d1d!important}
+#cb-receipt-box{border:3px solid #3730a3;border-radius:16px;padding:20px;margin-top:12px}
+#cb-receipt-box table{width:100%}
+#cb-receipt-box td{padding:8px 0;border-bottom:1px dashed #c7cbe8;overflow-wrap:anywhere}
+#attHistory .cb-att-day{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+#attHistory .cb-att-day p{flex:1;min-width:200px}
+#cb-fee-hint{grid-column:1/-1}
+@media(max-width:640px){#tcsChatFab,#tcsRedeemOpen,#tcs-quick-add{font-size:13px!important;padding:11px 10px!important}}
+@media print{body>*{display:none!important}body>#cb-dialog{display:block!important;position:static;background:#fff;padding:0}
+ #cb-dialog .cb-actions,#cb-dialog h3{display:none!important}.cb-sheet{box-shadow:none;max-height:none;overflow:visible}}
+</style>
+<script id="classbook-azfix2-js">
+(function(){
+window.__CLASSBOOK_VERSION='azfix2';
+function $(id){return document.getElementById(id)}
+function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast2(m){if(window.tcsToast)window.tcsToast(m);else{var t=$('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3200)}}}
+/* ---- undo toast: 15s, own timer/button ---- */
+var undoFn=null,undoTimer=null;
+window.tcsToast=function(msg,restore){var t=$('tcs-toast');if(!t)return;
+ $('tcs-toast-msg').textContent=msg;var ub=$('tcs-toast-undo');
+ ub.style.display=restore?'':'none';undoFn=restore||null;t.style.display='flex';
+ ub.onclick=function(){if(undoFn)undoFn();t.style.display='none';undoFn=null;};
+ clearTimeout(undoTimer);undoTimer=setTimeout(function(){t.style.display='none';undoFn=null;},15000);};
+window.tcsUndo=function(msg,restore){window.tcsToast(msg,restore);};
+(function(){var ub=$('tcs-toast-undo');if(!ub)return;var clone=ub.cloneNode(true);
+ ub.parentNode.replaceChild(clone,ub);
+ clone.onclick=function(){if(undoFn)undoFn();$('tcs-toast').style.display='none';undoFn=null;};})();
+/* ---- in-page dialog (native confirm/prompt are suppressed in TWA/browser) ---- */
+var dlg=document.createElement('div');dlg.id='cb-dialog';dlg.className='cb-dialog';
+dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
+dlg.innerHTML='<div class="cb-sheet" id="cb-sheet"></div>';document.body.appendChild(dlg);
+function closeDlg(){dlg.classList.remove('open');dlg.querySelector('#cb-sheet').innerHTML='';syncFabs();}
+function openDlg(html){$('cb-sheet').innerHTML=html;dlg.classList.add('open');syncFabs();
+ var f=$('cb-sheet').querySelector('input,select,textarea,button');if(f)setTimeout(function(){f.focus()},60);}
+dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDlg();closeDrawer2();}});
+window.cbConfirm=function(title,msg,okLabel,danger,cb){
+ openDlg('<h3>'+esc2(title)+'</h3><p class="note">'+esc2(msg)+'</p>'+
+  '<div class="cb-actions"><button type="button" class="btn ghost" id="cb-no">Cancel</button>'+
+  '<button type="button" class="btn'+(danger?' cb-danger':'')+'" id="cb-yes">'+esc2(okLabel)+'</button></div>');
+ $('cb-no').onclick=closeDlg;
+ $('cb-yes').onclick=function(){closeDlg();cb();};};
+window.tcsConfirmDelete=function(label,onDelete){
+ window.cbConfirm('Delete '+label+'?','You can undo for 15 seconds after deleting.','Delete',true,onDelete);return true;};
+/* ---- edit student: real prefilled form ---- */
+window.editStudent=function(id){var s=students.find(function(x){return x.id==id});if(!s)return;
+ openDlg('<h3>✏️ Edit student</h3><form id="cb-edit-form">'+
+  '<label for="cb-e-name">Student name</label><input id="cb-e-name" maxlength="80" autocomplete="off" value="'+esc2(s.name)+'">'+
+  '<label for="cb-e-cls">Class</label><input id="cb-e-cls" maxlength="30" autocomplete="off" value="'+esc2(s.cls)+'">'+
+  '<label for="cb-e-fee">Monthly fee ₹</label><input id="cb-e-fee" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="'+esc2(s.fee)+'">'+
+  '<label for="cb-e-phone">Parent phone (WhatsApp)</label><input id="cb-e-phone" type="tel" inputmode="tel" maxlength="15" value="'+esc2(s.phone||'')+'">'+
+  '<p class="cb-err" id="cb-e-err" role="alert"></p>'+
+  '<div class="cb-actions"><button type="button" class="btn ghost" id="cb-e-cancel">Cancel</button>'+
+  '<button type="submit" class="btn">Save student</button></div></form>');
+ $('cb-e-cancel').onclick=closeDlg;
+ $('cb-edit-form').onsubmit=function(e){e.preventDefault();
+  var name=cleanText($('cb-e-name').value,80),cls=cleanText($('cb-e-cls').value,30),
+      feeRaw=$('cb-e-fee').value.trim(),phone=normPhone($('cb-e-phone').value),err=$('cb-e-err');
+  if(name.length<2){err.textContent='Name must be at least 2 characters.';$('cb-e-name').focus();return;}
+  if(!cls){err.textContent='Class cannot be empty.';$('cb-e-cls').focus();return;}
+  if(feeRaw===''||!isFinite(+feeRaw)||+feeRaw<0||+feeRaw>1000000){err.textContent='Enter a monthly fee between ₹0 and ₹10,00,000.';$('cb-e-fee').focus();return;}
+  if($('cb-e-phone').value.trim()&&phone.length!==10){err.textContent='Parent phone must be 10 digits, or empty.';$('cb-e-phone').focus();return;}
+  s.name=name;s.cls=cls;s.fee=money(feeRaw);s.phone=phone;
+  save('students',students);closeDlg();renderStudents();feeHint();toast2('✅ Student updated');};};
+/* ---- edit notice: real form ---- */
+window.editNotice=function(id){var n=notices.find(function(x){return x.id==id});if(!n)return;
+ openDlg('<h3>✏️ Edit notice</h3><form id="cb-n-form">'+
+  '<label for="cb-n-msg">Message</label><input id="cb-n-msg" maxlength="500" autocomplete="off" value="'+esc2(n.msg)+'">'+
+  '<label for="cb-n-cls">Class</label><input id="cb-n-cls" maxlength="30" autocomplete="off" value="'+esc2(n.cls)+'">'+
+  '<p class="cb-err" id="cb-n-err" role="alert"></p>'+
+  '<div class="cb-actions"><button type="button" class="btn ghost" id="cb-n-cancel">Cancel</button>'+
+  '<button type="submit" class="btn">Save notice</button></div></form>');
+ $('cb-n-cancel').onclick=closeDlg;
+ $('cb-n-form').onsubmit=function(e){e.preventDefault();
+  var msg=cleanText($('cb-n-msg').value,500);
+  if(msg.length<2){$('cb-n-err').textContent='Message cannot be empty.';$('cb-n-msg').focus();return;}
+  n.msg=msg;n.cls=cleanText($('cb-n-cls').value,30)||'All';
+  save('notices',notices);closeDlg();renderNotices();toast2('✅ Notice updated');};};
+/* ---- add student: duplicate check in-page ---- */
+(function(){var form=$('stuForm');if(!form)return;
+ form.onsubmit=function(e){e.preventDefault();
+  var name=cleanText($('sName').value,80),feeRaw=$('sFee').value.trim(),phone=normPhone($('sPhone').value);
+  if(name.length<2)return toast2('Enter the student name (at least 2 characters)');
+  if(feeRaw===''||!isFinite(+feeRaw)||+feeRaw<0||+feeRaw>1000000)return toast2('Enter a monthly fee between ₹0 and ₹10,00,000');
+  if($('sPhone').value.trim()&&phone.length!==10)return toast2('Parent phone must be a 10-digit WhatsApp number, or leave it empty');
+  function add(){students.push({id:uid(),name:name,cls:$('sClass').value||'All',phone:phone,fee:money(feeRaw),photo:photoData});
+   photoData='';save('students',students);form.reset();renderStudents();feeHint();toast2('✅ Student added!');}
+  if(students.some(function(x){return x.name.toLowerCase()===name.toLowerCase()&&x.cls===$('sClass').value}))
+   window.cbConfirm(name+' is already in Class '+$('sClass').value,'Add another student with the same name?','Add another',false,add);
+  else add();};})();
+/* ---- attendance history: detailed + updates on save ---- */
+window.renderAttHistory=function(){var el=$('attHistory');if(!el)return;
+ var days=Object.keys(attendance).sort().reverse().slice(0,14);
+ if(!days.length){el.innerHTML='<p class="note">No attendance saved yet. Tick present students and tap Save Attendance.</p>';return;}
+ el.innerHTML='<p class="note"><b>Recent attendance (last '+days.length+' saved day'+(days.length===1?'':'s')+'):</b></p>'+
+  days.map(function(d){var rec=attendance[d]||{};
+   var present=students.filter(function(s){return rec[s.id]}),absent=students.filter(function(s){return !rec[s.id]});
+   var pct=students.length?Math.round(present.length/students.length*100):0;
+   return '<div class="cb-att-day"><p class="note"><b>'+esc2(d)+'</b> — '+present.length+'/'+students.length+
+    ' present ('+pct+'%)'+(absent.length?'<br>Absent: '+esc2(absent.map(function(s){return s.name}).join(', ')):'<br>All present ✓')+
+    '</p><button type="button" class="btn sm ghost" onclick="cbDelAttDay(\''+d+'\')">Delete day</button></div>';}).join('');};
+window.cbDelAttDay=function(day){if(!attendance[day])return;var gone=attendance[day];
+ window.cbConfirm('Delete attendance for '+day+'?','You can undo for 15 seconds.','Delete',true,function(){
+  delete attendance[day];save('attendance',attendance);renderAttendance();
+  window.tcsUndo('Attendance day deleted',function(){attendance[day]=gone;save('attendance',attendance);renderAttendance();});});};
+window.saveAttendance=function(){if(!students.length)return toast2('Add students first');
+ var rec={};document.querySelectorAll('.attChk').forEach(function(c){rec[c.value]=c.checked});
+ attendance[today()]=rec;save('attendance',attendance);renderAttHistory();
+ toast2('✅ Attendance saved — '+$('attResult').textContent);};
+/* ---- fee amount: autofill due + hint ---- */
+function feeHint(){var sel=$('fStudent'),amt=$('fAmount'),mon=$('fMonth');if(!sel||!amt||!mon)return;
+ var hint=$('cb-fee-hint');
+ if(!hint){hint=document.createElement('p');hint.id='cb-fee-hint';hint.className='note';
+  hint.setAttribute('role','status');$('feeForm').appendChild(hint);}
+ var stu=students.find(function(x){return x.id==sel.value});
+ if(!stu){hint.textContent=students.length?'Select a student to see the fee due.':'Add a student first, then collect fees.';return;}
+ var month=/^\d{4}-\d{2}$/.test(mon.value)?mon.value:thisMonth();
+ var due=Math.max(0,stu.fee-paidOf(stu.id,month));
+ hint.textContent=stu.name+' · '+monthLabel(month)+' fee '+inr(stu.fee)+' · paid '+inr(paidOf(stu.id,month))+' · due '+inr(due)+'.';
+ if(document.activeElement!==amt)amt.value=due>0?due:'';
+ amt.placeholder=due>0?String(due):'Advance amount';}
+window.cbFeeHint=feeHint;
+['fStudent','fMonth'].forEach(function(id){var el=$(id);if(el)el.addEventListener('change',feeHint);});
+/* ---- collect fees: in-page advance confirm + receipt modal ---- */
+(function(){var form=$('feeForm');if(!form)return;
+ form.onsubmit=function(e){e.preventDefault();
+  var sid=+$('fStudent').value,amtRaw=$('fAmount').value.trim(),month=$('fMonth').value;
+  var stu=students.find(function(x){return x.id===sid});
+  if(!stu)return toast2('Add and select a student first');
+  if(amtRaw===''||!isFinite(+amtRaw)||+amtRaw<1||+amtRaw>1000000)return toast2('Enter an amount between ₹1 and ₹10,00,000');
+  if(!/^\d{4}-\d{2}$/.test(month))return toast2('Select the fee month');
+  var amt=money(amtRaw),due=Math.max(0,stu.fee-paidOf(sid,month));
+  function collect(){var rec={id:uid(),sid:sid,amount:amt,month:month,date:today()};
+   fees.unshift(rec);save('fees',fees);$('fAmount').value='';renderStudents();feeHint();
+   toast2('💰 '+inr(amt)+' collected!');window.printReceipt(rec);}
+  if(amt>due)window.cbConfirm(inr(amt)+' is more than the due',
+   monthLabel(month)+' due for '+stu.name+' is '+inr(due)+'. Record '+inr(amt)+' as advance / extra payment?',
+   'Record advance',false,collect);
+  else collect();};})();
+/* ---- receipt: real PDF download + print modal ---- */
+function receiptLines(f){var s=students.find(function(x){return x.id==f.sid})||{name:'Student',cls:'-'};
+ var paid=paidOf(f.sid,f.month),due=Math.max(0,(s.fee||0)-paid);
+ return {s:s,lines:['ClassBook - Fee Receipt','Receipt No: SM-'+f.id,'Date: '+f.date,
+  'Student: '+s.name+' (Class '+s.cls+')','Month: '+monthLabel(f.month),
+  'Amount Paid: Rs. '+Number(f.amount).toLocaleString('en-IN'),
+  'Paid for month: Rs. '+paid.toLocaleString('en-IN'),
+  'Balance due: Rs. '+due.toLocaleString('en-IN'),'',
+  'Product of Virelion Technologies','Support: vireliontechnologies@gmail.com']}; }
+function makePdf(lines){function e(t){return String(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')
+   .replace(/[^\x20-\x7E]/g,'?')}
+ var content='BT /F1 20 Tf 56 770 Td ('+e(lines[0])+') Tj ET\n';
+ lines.slice(1).forEach(function(l,i){content+='BT /F1 13 Tf 56 '+(730-i*26)+' Td ('+e(l)+') Tj ET\n';});
+ var objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+  '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+  '<< /Length '+content.length+' >>\nstream\n'+content+'endstream',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+ var pdf='%PDF-1.4\n',offsets=[];
+ objs.forEach(function(o,i){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+ var xref=pdf.length;pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ offsets.forEach(function(o){pdf+=String(o).padStart(10,'0')+' 00000 n \n';});
+ pdf+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ return new Blob([pdf],{type:'application/pdf'});}
+window.downloadReceiptPdf=function(id){var f=fees.find(function(x){return x.id==id});if(!f)return toast2('Receipt not found');
+ var blob=makePdf(receiptLines(f).lines),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='classbook-fee-receipt-SM-'+f.id+'.pdf';
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},600);
+ toast2('⬇ Fee receipt PDF downloaded');return blob;};
+window.printReceipt=function(f){if(!f)return;var r=receiptLines(f),s=r.s;
+ var paid=paidOf(f.sid,f.month),due=Math.max(0,(s.fee||0)-paid);
+ openDlg('<h3>🧾 Fee Receipt</h3><div id="cb-receipt-box"><h3>🎓 ClassBook — Fee Receipt</h3><table>'+
+  '<tr><td>Receipt No</td><td><b>SM-'+esc2(f.id)+'</b></td></tr>'+
+  '<tr><td>Date</td><td>'+esc2(f.date)+'</td></tr>'+
+  '<tr><td>Student</td><td><b>'+esc2(s.name)+'</b> (Class '+esc2(s.cls)+')</td></tr>'+
+  '<tr><td>Month</td><td>'+esc2(monthLabel(f.month))+'</td></tr>'+
+  '<tr><td>Amount Paid</td><td><b>'+inr(f.amount)+'</b></td></tr>'+
+  '<tr><td>Paid for month</td><td>'+inr(paid)+'</td></tr>'+
+  '<tr><td>Balance due</td><td>'+inr(due)+'</td></tr></table>'+
+  '<p class="note mt">© 2026 Virelion Technologies. Product of Virelion Technologies.</p></div>'+
+  '<div class="cb-actions"><button type="button" class="btn" id="cb-r-pdf">⬇ Download PDF</button>'+
+  '<button type="button" class="btn ghost" id="cb-r-print">🖨 Print</button>'+
+  '<button type="button" class="btn ghost" id="cb-r-close">Close</button></div>');
+ $('cb-r-pdf').onclick=function(){window.downloadReceiptPdf(f.id);};
+ $('cb-r-print').onclick=function(){window.print();};
+ $('cb-r-close').onclick=closeDlg;};
+window.printReceiptById=function(id){var f=fees.find(function(x){return x.id==id});
+ if(f)window.printReceipt(f);else toast2('Receipt not found');};
+/* ---- collections rows get PDF button ---- */
+window.renderFees=function(){var dm=$('dueMonth');if(dm)dm.textContent=monthLabel();
+ var fc=$('feeCount');if(fc)fc.textContent=fees.length?('Showing latest '+Math.min(30,fees.length)+' of '+fees.length+' collections. Search filters the rows shown.'):'No collections yet.';
+ $('dueBody').innerHTML=students.map(function(s){var paid=paidOf(s.id),due=Math.max(0,s.fee-paid);
+  var wa=waLink(s.phone,'Hello! '+s.name+' fees due for '+monthLabel()+' is '+inr(due)+' — please pay. ClassBook / Virelion Technologies');
+  return '<tr><td><b>'+esc2(s.name)+'</b></td><td>'+esc2(s.cls)+'</td><td>'+inr(s.fee)+'</td><td>'+inr(paid)+'</td>'+
+   '<td>'+(due?'<span class="pill due">'+inr(due)+'</span>':'<span class="pill ok">Clear ✓</span>')+'</td>'+
+   '<td>'+(wa?'<a class="btn sm yel" target="_blank" rel="noopener" href="'+wa+'">💬 Remind</a>':'—')+'</td></tr>';}).join('')
+  ||'<tr><td colspan="6">No students yet</td></tr>';
+ $('feeBody').innerHTML=fees.slice(0,30).map(function(f){var s=students.find(function(x){return x.id==f.sid});
+  return '<tr><td>'+esc2(f.date)+'</td><td>'+esc2(s?s.name:'(deleted student)')+'</td><td>'+esc2(monthLabel(f.month))+
+   '</td><td><b>'+inr(f.amount)+'</b></td><td>'+
+   '<button class="btn sm ghost" onclick="downloadReceiptPdf('+f.id+')">⬇ PDF</button> '+
+   '<button class="btn sm ghost" onclick="printReceiptById('+f.id+')">🖨 Receipt</button> '+
+   '<button class="btn sm ghost" onclick="tcsShareReceipt('+f.id+')">📤 Share</button> '+
+   '<button class="btn sm ghost" onclick="delFee('+f.id+')">Delete</button></td></tr>';}).join('')
+  ||'<tr><td colspan="5">No collections yet</td></tr>';};
+/* ---- invalid UTR: specific rejection, modal stays open ---- */
+function utrProblem(utr){
+ if(!utr)return 'Enter the 12-digit UTR from your payment receipt.';
+ if(!/^\d+$/.test(utr))return 'UTR must contain digits only.';
+ if(utr.length!==12)return 'UTR must be exactly 12 digits — you entered '+utr.length+'. Check your payment receipt.';
+ if(/^(\d)\1{11}$/.test(utr)||utr==='123456789012'||utr==='012345678901'||/^(\d{2,4})\1+$/.test(utr)||/^0{4}/.test(utr))
+  return 'That does not look like a real UTR. Copy the exact 12-digit UTR from your FamPay / bank payment receipt — a typed or sample number cannot unlock access.';
+ return '';}
+window.cbUtrProblem=utrProblem;
+window.submitPayment=function(){var err=$('payErr');
+ if(!order){if(err)err.textContent='Please choose a plan again.';return;}
+ var email=$('payEmail').value.trim().toLowerCase(),utr=$('payUtr').value.replace(/[\s-]/g,'');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter a valid email address — the access code comes to this email.';
+  err.setAttribute('role','alert');$('payEmail').focus();return;}
+ var problem=utrProblem(utr);
+ if(problem){err.textContent=problem;err.setAttribute('role','alert');$('payUtr').focus();$('payUtr').select();return;}
+ err.textContent='';
+ var body=['PAYVERIFY','APP: '+APP,'ORDER_ID: '+order.id,'ITEM: '+order.item,
+  'AMOUNT_PAISE: '+order.paise,'EMAIL: '+email,'UTR: '+utr].join('\n');
+ var mail='mailto:rishijayapriya@gmail.com?subject='+encodeURIComponent('PAYVERIFY '+order.id)+'&body='+encodeURIComponent(body);
+ $('paySheet').innerHTML='<div style="text-align:center"><div class="spin"></div>'+
+  '<h3>⏳ Wait few minutes, we are verifying your payment</h3>'+
+  '<p class="note mt">Order <b>'+esc2(order.id)+'</b> • ₹'+(order.paise/100).toFixed(2)+'<br>'+
+  'Access unlocks only when the exact amount + exact UTR match. The access code is emailed to <b>'+esc2(email)+'</b>.</p>'+
+  '<a class="btn yel mt" style="display:inline-block" href="'+mail+'">📧 Send Verification Email (1 tap)</a>'+
+  '<p class="note mt">This email starts verification — please make sure to send it.</p>'+
+  '<button class="btn ghost sm mt" onclick="closeModal(\'payModal\')">Close</button></div>';};
+/* access code empty validation (capture, before original handler) */
+(function(){var btn=$('tcsRedeemBtn');if(!btn)return;
+ btn.addEventListener('click',function(e){
+  var email=$('tcsRedeemEmail').value.trim(),code=$('tcsRedeemCode').value.trim(),msg=$('tcsRedeemMsg');
+  if(!email){e.stopImmediatePropagation();msg.textContent='❌ Enter your registered email first.';$('tcsRedeemEmail').focus();}
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){e.stopImmediatePropagation();msg.textContent='❌ Enter a valid email address.';$('tcsRedeemEmail').focus();}
+  else if(!code){e.stopImmediatePropagation();msg.textContent='❌ Paste your access code first.';$('tcsRedeemCode').focus();}
+ },true);})();
+/* ---- drawer close: button, backdrop, nav, swipe-left ---- */
+function closeDrawer2(){var m=$('tcs-profile-menu'),b=$('tcs-drawer-backdrop'),pb=$('tcs-profile-btn');
+ if(m)m.classList.remove('open');if(b)b.classList.remove('open');
+ if(pb)pb.setAttribute('aria-expanded','false');syncFabs();}
+window.cbCloseDrawer=closeDrawer2;
+(function(){var close=$('tcs-pm-close');if(close)close.onclick=closeDrawer2;
+ var bd=$('tcs-drawer-backdrop');if(bd)bd.onclick=closeDrawer2;
+ document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#tcs-drawer-nav button'))setTimeout(closeDrawer2,30);});
+ var menu=$('tcs-profile-menu'),sx=null;
+ if(menu){menu.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  menu.addEventListener('touchmove',function(e){
+   if(sx!==null&&sx-e.touches[0].clientX>60){closeDrawer2();sx=null;}},{passive:true});}})();
+/* ---- overlap: hide floating buttons while gate/drawer/modal/chat/dialog open ---- */
+function syncFabs(){var gate=$('tcs-auth-gate'),menu=$('tcs-profile-menu'),chat=$('tcsChatPanel');
+ var hide=(gate&&!gate.hidden)||(menu&&menu.classList.contains('open'))||
+  (chat&&chat.classList.contains('open'))||dlg.classList.contains('open')||
+  !!document.querySelector('.modal.on');
+ document.body.classList.toggle('cb-fabs-hidden',!!hide);}
+window.cbSyncFabs=syncFabs;
+syncFabs();setInterval(syncFabs,500);
+if(window.MutationObserver)new MutationObserver(syncFabs).observe(document.body,
+ {attributes:true,subtree:true,attributeFilter:['class','hidden']});
+var qa2=$('tcs-quick-add');if(qa2)qa2.onclick=function(){
+ var tab=document.querySelector('#tabs .tab[data-p="students"]');if(tab)tab.click();
+ var inp=$('sName');if(inp){try{inp.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+  setTimeout(function(){inp.focus();},350);}};
+/* refresh overridden renders */
+try{renderStudents();renderAttHistory();feeHint();}catch(e){}
 })();
 </script>
 </body></html>
