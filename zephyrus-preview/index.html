@@ -497,7 +497,29 @@ nav.sbs-nav .brand small{color:#e8c97a!important}
 .nav-pill{min-width:0!important;overflow:hidden!important}
 @media(max-width:1240px){.nav-pill .nav-links a[href="#about"],.nav-pill .nav-links a[data-page="estimator"]{display:none!important}}
 @media(max-width:760px){nav.sbs-nav{left:8px!important;right:8px!important;gap:8px!important}nav.sbs-nav .brand{font-size:1.15rem!important;padding-left:2px!important}}
-</style></head>
+</style><style id="phone-nav-fit-fix">
+/* Phone nav: brand + Book + Menu always fit, MENU never cut */
+@media(max-width:760px){
+ nav.sbs-nav{left:8px!important;right:8px!important;width:auto!important;max-width:none!important;gap:6px!important;box-sizing:border-box!important}
+ nav.sbs-nav .brand{flex:0 1 auto!important;min-width:0!important;font-size:1rem!important;gap:6px!important;padding-left:0!important}
+ nav.sbs-nav .brand .brand-logo{width:34px!important;height:34px!important;flex:none!important}
+ nav.sbs-nav .brand small{display:none!important}
+ .nav-pill{flex:1 1 auto!important;min-width:0!important;width:auto!important;padding:5px!important;gap:5px!important;overflow:visible!important;justify-content:flex-end!important}
+ .nav-pill .nav-links,.nav-pill .nav-mail,.nav-pill .nav-login,.nav-pill .nav-spacer,.nav-pill .icon-btn{display:none!important}
+ .nav-book{flex:0 1 auto!important;min-width:0!important;padding:10px 11px!important;font-size:.62rem!important;letter-spacing:.06em!important;white-space:nowrap!important}
+ .nav-menu{flex:0 0 auto!important;padding:10px 10px!important;font-size:.62rem!important;letter-spacing:.06em!important;white-space:nowrap!important}
+}
+@media(max-width:400px){
+ nav.sbs-nav .brand{font-size:.92rem!important}
+ nav.sbs-nav .brand .brand-logo{width:30px!important;height:30px!important}
+ .nav-book{padding:9px 9px!important;font-size:.58rem!important;letter-spacing:.04em!important}
+ .nav-menu{padding:9px 8px!important;font-size:.58rem!important;letter-spacing:.04em!important}
+}
+@media(max-width:340px){
+ nav.sbs-nav .brand span{display:none!important}
+}
+</style>
+</head>
 <body>
 <div id="preloader" aria-hidden="true"><div class="za-ring"><span>ZA</span></div><p>Zephyrus Aviation</p></div>
 <noscript><style>#preloader{display:none!important}</style></noscript>
