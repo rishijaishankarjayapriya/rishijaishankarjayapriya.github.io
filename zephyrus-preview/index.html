@@ -468,7 +468,7 @@ nav.sbs-nav .brand{flex:0 1 auto;min-width:0}
       <div class="ar-hud ar-hud-r" id="arHudLoc">MAA · AIRSTAIRS</div>
       <div class="ar-reticle" id="arReticle" aria-hidden="true"><span></span></div>
       <div class="ar-hotspots" id="arHotspots" hidden><button type="button" class="ar-hot" style="--x:13%;--y:70%" data-seat="1A" data-label="Window club seat" aria-label="Sit in seat 1A, Window club seat"><b>1A</b></button><button type="button" class="ar-hot" style="--x:26%;--y:59%" data-seat="3A" data-label="Window club seat, rear cabin" aria-label="Sit in seat 3A, Window club seat, rear cabin"><b>3A</b></button><button type="button" class="ar-hot" style="--x:36%;--y:51%" data-seat="2A" data-label="Window facing seat" aria-label="Sit in seat 2A, Window facing seat"><b>2A</b></button><button type="button" class="ar-hot" style="--x:45%;--y:49%" data-seat="2B" data-label="Aisle facing seat" aria-label="Sit in seat 2B, Aisle facing seat"><b>2B</b></button><button type="button" class="ar-hot" style="--x:53%;--y:44%" data-seat="4A" data-label="Rear divan, lie-flat" aria-label="Sit in seat 4A, Rear divan, lie-flat"><b>4A</b></button><button type="button" class="ar-hot" style="--x:61%;--y:44%" data-seat="4B" data-label="Rear divan, lie-flat" aria-label="Sit in seat 4B, Rear divan, lie-flat"><b>4B</b></button><button type="button" class="ar-hot" style="--x:71%;--y:61%" data-seat="3B" data-label="Aisle club seat, rear cabin" aria-label="Sit in seat 3B, Aisle club seat, rear cabin"><b>3B</b></button><button type="button" class="ar-hot" style="--x:88%;--y:71%" data-seat="1B" data-label="Aisle club seat" aria-label="Sit in seat 1B, Aisle club seat"><b>1B</b></button></div>
-      <div class="ar-progress" aria-hidden="true"><i id="arProgress"></i></div><div class="ar-drag-hint" id="arDragHint">↔ Drag to look around</div>
+      <div class="ar-switch" id="arSwitch" hidden aria-label="Change seat"><span>Try a seat</span><button type="button" data-switch="1A">1A</button><button type="button" data-switch="1B">1B</button><button type="button" data-switch="2A">2A</button><button type="button" data-switch="2B">2B</button><button type="button" data-switch="3A">3A</button><button type="button" data-switch="3B">3B</button><button type="button" data-switch="4A">4A</button><button type="button" data-switch="4B">4B</button></div><div class="ar-progress" aria-hidden="true"><i id="arProgress"></i></div><div class="ar-drag-hint" id="arDragHint">↔ Drag to look around</div>
       <button type="button" class="ar-full" id="arFull" aria-label="Open walkthrough fullscreen">⛶</button>
     </div>
     <div class="ar-bar">
@@ -478,7 +478,7 @@ nav.sbs-nav .brand{flex:0 1 auto;min-width:0}
         <span id="arDesc">Red carpet, warm cabin light, door open. This is how your departure actually begins.</span>
       </div>
       <div class="ar-controls">
-        <button type="button" class="ghost-btn" id="arWalk">▶ Walk me inside</button><button type="button" class="ghost-btn" id="arBack" disabled>← Back</button>
+        <button type="button" class="ghost-btn" id="arWalk">▶ Walk me inside</button><button type="button" class="ghost-btn" id="arHold">👣 Hold to walk</button><button type="button" class="ghost-btn" id="arBack" disabled>← Back</button>
         <button type="button" class="ghost-btn" id="arGyro">◎ Look with phone</button>
         <button type="button" class="pill-btn" id="arNext">Step inside →</button>
       </div>
@@ -502,8 +502,8 @@ nav.sbs-nav .brand{flex:0 1 auto;min-width:0}
         <b id="arSumRoute">Chennai (MAA) → Dubai (DXB)</b>
         <span id="arSumAc">Bombardier Challenger 605 — ₹7,00,000/hr</span>
         <span class="ar-sum-seat" id="arSumSeat">Seat: tap a seat in the cabin above</span>
-        <button type="button" class="pill-btn" id="arConfirm">Confirm this seat →</button>
-        <p>Seat is your preference — our ops desk confirms the exact layout of your aircraft before you fly.</p>
+        <div class="ar-book-actions"><button type="button" class="pill-btn" id="arConfirm">Book this seat ✈</button><button type="button" class="ghost-btn" id="arBrief">⬇ Download brief</button></div>
+        <p>Don’t like the view? Tap any other seat above and sit there instead. Book this seat sends your ticket enquiry; the brief downloads beside it. Seat is your preference — our ops desk confirms the exact layout before you fly.</p>
       </div>
     </div>
   </div>
@@ -1017,11 +1017,11 @@ footer ul{list-style:none;display:grid;gap:8px}
     </div>
     <div class="pass-stub">
       <div class="stub-row"><span>Gate</span><b>ZA · 01</b></div>
-      <div class="stub-row"><span>Seat</span><b id="stubSeat">Choose in AR</b></div>
+      <div class="stub-row"><span>Seat</span><b id="stubSeat">Choose in AR</b></div><div class="stub-row"><span>Aircraft</span><b id="stubAc">—</b></div><div class="stub-row"><span>Route</span><b id="stubRoute">—</b></div><div class="stub-row"><span>Date</span><b id="stubDate">Flexible</b></div>
       <div class="stub-row"><span>Boarding</span><b>On your word</b></div>
       <div class="stub-row"><span>Desk</span><b>info@zebrasaerovision.com</b></div>
       <div class="stub-row"><span>Call</span><b><a href="tel:+918344999680" style="color:inherit">Manoj Kumar · +91 83449 99680</a></b></div>
-      <button class="pill-btn" type="submit" style="padding:15px;width:100%">Send enquiry ✈</button>
+      <div class="stub-actions"><button class="pill-btn" type="submit" style="padding:15px">Send ticket enquiry ✈</button><button class="ghost-btn" type="button" id="passBrief" style="padding:15px">⬇ Download brief</button><button class="stub-change" type="button" id="stubChange">↩ Change my seat in AR</button></div>
       <div class="barcode" aria-hidden="true"></div>
     </div>
   </form>
@@ -1766,6 +1766,31 @@ if(reset)reset.addEventListener('click',function(){if(lab){lab.pause();lab.curre
 }
 .ar-progress{position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.14);z-index:8}.ar-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s linear}.ar-scene{transition:opacity 1.15s ease}.ar-hot{width:46px;height:46px;font-size:.72rem}@media(max-width:640px){.ar-hot{width:38px;height:38px;font-size:.62rem}}@media(prefers-reduced-motion:reduce){.ar-scene.active.walk,.ar-hot,.ar-hud i{animation:none}}
 </style>
+<style id="ar-prime-css">
+/* PRIME: original walk, per-seat camera, change-seat switcher, book+brief */
+.ar-scene img{transform:scaleX(var(--flip,1)) scale(var(--seatScale,1.14)) translate(calc(var(--panx,0px) + var(--seatX,0px)),calc(var(--pany,0px) + var(--seatY,0px)));transition:transform .5s ease-out}
+.ar-scene.active.walk{animation:arWalkPrime 4.6s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes arWalkPrime{0%{transform:scale(1.01) translateY(7px) rotate(.14deg)}16%{transform:scale(1.045) translateY(-5px) rotate(-.16deg)}34%{transform:scale(1.07) translateY(5px) rotate(.13deg)}52%{transform:scale(1.095) translateY(-4px) rotate(-.11deg)}70%{transform:scale(1.12) translateY(3px) rotate(.08deg)}100%{transform:scale(1.15) translateY(0) rotate(0)}}
+.ar-stage.ar-holding .ar-scene.active{animation:arBob .42s ease-in-out infinite alternate}
+@keyframes arBob{from{transform:translateY(4px) rotate(.14deg) scale(1.06)}to{transform:translateY(-5px) rotate(-.14deg) scale(1.09)}}
+.ar-switch{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:7;display:flex;gap:6px;align-items:center;max-width:96%;overflow-x:auto;padding:8px 10px;border-radius:999px;background:rgba(5,9,18,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,.5);scrollbar-width:none}
+.ar-switch[hidden]{display:none}
+.ar-switch span{color:#f2ecdf;font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;padding:0 4px}
+.ar-switch button{min-width:44px;padding:9px 10px;border-radius:999px;border:1px solid rgba(242,236,223,.35);color:#f2ecdf;font-weight:800;font-size:.8rem;transition:background .25s,color .25s,transform .25s}
+.ar-switch button:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.ar-switch button.sel{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14100a;border-color:var(--gold)}
+.ar-book-actions{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin-top:6px}
+.ar-book-actions button{flex:1 1 170px;padding:15px 18px}
+.ar-summary .ar-book-actions .pill-btn{margin-top:0}
+.stub-actions{display:grid;gap:10px;margin-top:14px}
+.stub-actions button{width:100%}
+.stub-change{padding:6px;color:var(--gold2);font-weight:700;font-size:.86rem;text-decoration:underline;text-underline-offset:4px}
+[data-theme="light"] .stub-change{color:#8a6a1d}
+.pass.prime-flash{animation:primeFlash 1.6s ease}
+@keyframes primeFlash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 3px var(--gold2),0 24px 70px rgba(201,162,75,.55)}}
+@media(max-width:640px){.ar-switch{bottom:26px}.ar-switch span{display:none}.ar-switch button{min-width:40px;padding:8px 7px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.ar-scene.active.walk,.ar-stage.ar-holding .ar-scene.active,.pass.prime-flash{animation:none}}
+</style>
 <script id="ar-booking-js">(function(){
 "use strict";
 var stage=document.getElementById("arStage");if(!stage)return;
@@ -1778,6 +1803,22 @@ var data=[
  {no:"Step 3 of 4 · Every seat",t:"Every seat is in front of you",d:"Club seats, facing seats around the walnut table, rear divan — tap any seat and you will sit in it.",hud:"CABIN · ALL 8 SEATS",next:"Sit in my seat →"},
  {no:"Step 4 of 4 · Your seat",t:"You are sitting in your seat",d:"This is your exact view from this seat. Tap another seat below to try it, or confirm this one.",hud:"41,000 FT · GOLDEN HOUR",next:"Confirm this seat →"}];
 var sitScene={"1A":3,"3A":3,"1B":4,"3B":4,"2A":5,"2B":5,"4A":6,"4B":6};
+var seatLabels={"1A":"Window club seat","1B":"Aisle club seat","2A":"Window facing seat","2B":"Aisle facing seat","3A":"Window club seat, rear cabin","3B":"Aisle club seat, rear cabin","4A":"Rear divan, lie-flat","4B":"Rear divan, lie-flat"};
+var seatCam={"1A":{s:1.16,x:0,y:0,f:1},"3A":{s:1.3,x:-34,y:6,f:1},"1B":{s:1.16,x:0,y:0,f:-1},"3B":{s:1.3,x:30,y:8,f:-1},"2A":{s:1.18,x:-16,y:0,f:1},"2B":{s:1.18,x:16,y:0,f:-1},"4A":{s:1.16,x:-14,y:4,f:1},"4B":{s:1.16,x:14,y:4,f:-1}};
+var seatView={"1A":"Front window club seat — oval window at your shoulder, wing and golden clouds beside you, club seat opposite in view.",
+"3A":"Rear window club seat — deeper in the cabin, window closer, quieter corner with the sunset right beside you.",
+"1B":"Front aisle club seat — aisle at your elbow, full cabin length in front of you, first to the door on landing.",
+"3B":"Rear aisle club seat — aisle view from the back of the cabin, divan behind you, whole cabin ahead.",
+"2A":"Window facing seat — walnut table in front of you, facing seats across, window light over your shoulder.",
+"2B":"Aisle facing seat — walnut table in front of you, facing seats across, aisle at your side for easy movement.",
+"4A":"Rear divan, left side — lie-flat with legs stretched, sunset windows running beside you.",
+"4B":"Rear divan, right side — lie-flat with legs stretched, sunset windows running beside you."};
+function applySeatCam(){
+ var cam=(cur===3&&seatCam[seat])?seatCam[seat]:{s:1.14,x:0,y:0,f:1};
+ scenes.forEach(function(sc){var im=sc.querySelector("img");
+  im.style.setProperty("--seatScale",cam.s);im.style.setProperty("--seatX",cam.x+"px");
+  im.style.setProperty("--seatY",cam.y+"px");im.style.setProperty("--flip",cam.f);});
+}
 var cur=0,seat="",seatLabel="";
 var el=function(id){return document.getElementById(id)};
 function go(i){
@@ -1788,19 +1829,26 @@ function go(i){
  steps.forEach(function(st,k){st.classList.toggle("active",k===cur)});
  el("arStepNo").textContent=data[cur].no;
  el("arTitle").textContent=cur===3&&seat?("You are sitting in "+seat):data[cur].t;
- el("arDesc").textContent=cur===3&&seat?(seatLabel+" — this is your exact view from "+seat+". Tap any other seat below to sit there instead, or confirm this one."):data[cur].d;
+ el("arDesc").textContent=cur===3&&seat?((seatView[seat]||seatLabel)+" Don’t like this view? Tap any seat in the bar above the photo and sit there instead — then book that seat."):data[cur].d;
  el("arHudLoc").textContent=cur===3&&seat?("SEAT "+seat+" · 41,000 FT"):data[cur].hud;
  el("arNext").textContent=data[cur].next;el("arBack").disabled=cur===0;
  el("arHotspots").hidden=cur!==2;el("arReticle").classList.toggle("hide",cur===2);
+ var sw=el("arSwitch");if(sw){sw.hidden=cur<2;
+  sw.querySelectorAll("button").forEach(function(b){b.classList.toggle("sel",b.dataset.switch===seat)});}
+ applySeatCam();
  var pr=el("arProgress");if(pr)pr.style.width=((cur+1)/4*100)+"%";
 }
-var walkTimer=null;
-function stopWalk(){if(walkTimer){clearInterval(walkTimer);walkTimer=null;el("arWalk").textContent="▶ Walk me inside";}}
-el("arWalk").addEventListener("click",function(){
- if(walkTimer){stopWalk();return;}
- go(0);el("arWalk").textContent="⏸ Pause walk";
+var walkTimer=null,walkPaused=false;
+function stopWalk(){if(walkTimer){clearInterval(walkTimer);walkTimer=null;}walkPaused=false;el("arWalk").textContent="▶ Walk me inside";}
+function startWalk(fromStart){
+ if(fromStart)go(0);
+ walkPaused=false;el("arWalk").textContent="⏸ Pause walk";
  if(reduced){go(2);stopWalk();return;}
- walkTimer=setInterval(function(){if(cur<2)go(cur+1);else stopWalk();},4200);
+ walkTimer=setInterval(function(){if(cur<2)go(cur+1);else stopWalk();},4600);
+}
+el("arWalk").addEventListener("click",function(){
+ if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkPaused=true;el("arWalk").textContent="▶ Resume walk";return;}
+ startWalk(!walkPaused);
 });
 el("arNext").addEventListener("click",function(){stopWalk();if(cur===2&&!seat){el("arDesc").textContent="Tap any seat in the cabin first — then you will sit in it.";return;}if(cur<3)go(cur+1);else confirmSeat();});
 el("arBack").addEventListener("click",function(){stopWalk();go(cur-1)});
@@ -1859,6 +1907,9 @@ function selectSeat(code,label){
   var on=b.dataset.seat===code;b.classList.toggle("sel",on);
   b.setAttribute("aria-pressed",on?"true":"false");});
  el("arSumSeat").textContent="Seat "+code+" · "+label+" ✓";
+ window.__zephSeat={code:code,label:label};
+ try{localStorage.setItem("zephyrus_seat_v1",code)}catch(e){}
+ var sw=el("arSwitch");if(sw)sw.querySelectorAll("button").forEach(function(b){b.classList.toggle("sel",b.dataset.switch===code)});
  var stub=el("stubSeat");if(stub)stub.textContent=code+" · "+label;
  var note=el("fNote");
  if(note){note.value=note.value.replace(/\s*Seat preference:[^.]*\.?/,"").trim();
@@ -1872,11 +1923,14 @@ document.querySelectorAll(".ar-hot,.ar-seat").forEach(function(b){
 });
 /* summary follows the booking desk */
 function syncSummary(){
- var f=el("bFrom"),t=el("bTo"),ac=el("bAc");
- if(f&&t)el("arSumRoute").textContent=f.value+" → "+t.value;
- if(ac)el("arSumAc").textContent=ac.value;
+ var f=el("bFrom"),t=el("bTo"),ac=el("bAc"),d=el("bDate");
+ if(f&&t){el("arSumRoute").textContent=f.value+" → "+t.value;
+  var sr=el("stubRoute");if(sr)sr.textContent=f.value+" → "+t.value;}
+ if(ac){el("arSumAc").textContent=ac.value;
+  var sa=el("stubAc");if(sa)sa.textContent=ac.value;}
+ var sd=el("stubDate");if(sd)sd.textContent=(d&&d.value)?d.value:"Flexible";
 }
-["bFrom","bTo","bAc"].forEach(function(id){var n=el(id);
+["bFrom","bTo","bAc","bDate"].forEach(function(id){var n=el(id);
  if(n){n.addEventListener("input",syncSummary);n.addEventListener("change",syncSummary);}});
 syncSummary();
 function confirmSeat(){
@@ -1889,11 +1943,84 @@ function confirmSeat(){
  var f=el("bFrom"),t=el("bTo"),d=el("bDate"),route=el("fRoute"),date=el("fDate");
  if(route&&f&&t)route.value=f.value+" → "+t.value;
  if(date&&d&&d.value)date.value=d.value;
+ syncSummary();
  var target=el("enquire");
  if(target&&target.scrollIntoView)target.scrollIntoView({behavior:reduced?"auto":"smooth"});
+ var pass=el("passForm");
+ if(pass){pass.classList.remove("prime-flash");void pass.offsetWidth;pass.classList.add("prime-flash");}
+ setTimeout(function(){var nm=el("fName");if(nm&&!nm.value)nm.focus({preventScroll:true});},reduced?50:900);
 }
 el("arConfirm").addEventListener("click",confirmSeat);
+/* PRIME: change seat in-stage, hold-to-walk, download brief beside booking */
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+document.querySelectorAll("#arSwitch button").forEach(function(b){
+ b.addEventListener("click",function(){
+  stopWalk();var code=b.dataset.switch;
+  selectSeat(code,seatLabels[code]||code);go(3);
+ });
+});
+var holdTimer=null;
+function holdStart(e){e.preventDefault();stopWalk();stage.classList.add("ar-holding");
+ if(holdTimer)return;
+ holdTimer=setInterval(function(){
+  if(cur<2)go(cur+1);
+  else{holdStop();var sw=el("arSwitch");if(sw)sw.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});}
+ },1500);}
+function holdStop(){stage.classList.remove("ar-holding");
+ if(holdTimer){clearInterval(holdTimer);holdTimer=null;}}
+var holdBtn=el("arHold");
+if(holdBtn){
+ holdBtn.addEventListener("pointerdown",holdStart);
+ ["pointerup","pointerleave","pointercancel"].forEach(function(ev){holdBtn.addEventListener(ev,holdStop)});
+ holdBtn.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter")holdStart(e)});
+ holdBtn.addEventListener("keyup",holdStop);
+}
+stage.addEventListener("keydown",function(e){
+ var codes=["1A","1B","2A","2B","3A","3B","4A","4B"],n=parseInt(e.key,10);
+ if(n>=1&&n<=8){stopWalk();selectSeat(codes[n-1],seatLabels[codes[n-1]]);go(3);e.preventDefault();}
+});
+function downloadBrief(){
+ var f=el("bFrom"),t=el("bTo"),ac=el("bAc"),d=el("bDate"),pax=el("bPax");
+ var route=(f&&t)?f.value+" → "+t.value:"Chennai (MAA) → Dubai (DXB)";
+ var aircraft=ac?ac.value:"Advise me";
+ var date=(d&&d.value)?d.value:"Flexible";
+ var guests=pax?pax.value:"—";
+ var seatLine=seat?(seat+" · "+seatLabel):"To be chosen in the AR cabin";
+ var viewLine=seat?(seatView[seat]||""):"Walk inside in AR and tap any seat to see its exact view.";
+ var today=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+ var html="<!doctype html><html><head><meta charset='utf-8'><title>Flight Brief — Zephyrus Aviation</title>"+
+ "<style>body{font-family:Georgia,serif;color:#101a2c;max-width:720px;margin:48px auto;padding:0 24px;line-height:1.65}"+
+ "h1{font-size:2.1rem;margin:.2em 0}em{color:#8a6a1d}.box{border:1.5px solid #c9a24b;border-radius:18px;padding:26px;margin:24px 0}"+
+ ".seat{font-size:1.7rem;color:#8a6a1d}.row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #e5dcc4;padding:8px 0}"+
+ ".row span{letter-spacing:.18em;font-size:.68rem;text-transform:uppercase;color:#6b7280;padding-top:4px}</style></head><body>"+
+ "<p style='letter-spacing:.3em;font-size:.7rem'>ZEPHYRUS AVIATION PRIVATE LIMITED · ZEBRAS AEROVISION</p>"+
+ "<h1>Flight <em>Brief</em></h1><p>Issued "+esc(today)+" · Your walked-in seat selection</p><div class='box'>"+
+ "<p class='seat'>Seat "+esc(seatLine)+"</p><p>"+esc(viewLine)+"</p>"+
+ "<div class='row'><span>Route</span><b>"+esc(route)+"</b></div>"+
+ "<div class='row'><span>Aircraft</span><b>"+esc(aircraft)+"</b></div>"+
+ "<div class='row'><span>Date</span><b>"+esc(date)+"</b></div>"+
+ "<div class='row'><span>Guests</span><b>"+esc(guests)+"</b></div>"+
+ "<p>Rates are per flying hour in INR. Charges may vary with Aviation Turbine Fuel (ATF) prices; ground handling is billed at airport-specific rates. Seat is your preference — our ops desk confirms the exact layout and final quote before you fly.</p></div>"+
+ "<p>No. 114, Gangai Amman Kovil Street, Vadapalani, Chennai – 600 026<br>"+
+ "info@zebrasaerovision.com · ops@zebrasaerovision.com<br>Call — Manoj Kumar, +91 83449 99680</p>"+
+ "<p><em>Tip: print this brief or save it as PDF from your browser menu.</em></p></body></html>";
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+ a.download="Zephyrus-Flight-Brief"+(seat?"-Seat-"+seat:"")+".html";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+window.zephyrusDownloadBrief=downloadBrief;
+["arBrief","passBrief"].forEach(function(id){var b=el(id);if(b)b.addEventListener("click",downloadBrief)});
+var changeBtn=el("stubChange");
+if(changeBtn)changeBtn.addEventListener("click",function(){
+ stopWalk();go(2);
+ var card=el("arCard");if(card&&card.scrollIntoView)card.scrollIntoView({behavior:reduced?"auto":"smooth"});
+});
+window.zephyrusArGo=go;
+try{var savedSeat=localStorage.getItem("zephyrus_seat_v1");
+ if(savedSeat&&seatLabels[savedSeat])selectSeat(savedSeat,seatLabels[savedSeat]);}catch(e){}
 go(0);
+
 })();</script>
 </body>
 </html>
