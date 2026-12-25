@@ -55,8 +55,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 /* preloader */
-#preloader{position:fixed;inset:0;z-index:200;background:#060b16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
-#preloader.done{opacity:0;visibility:hidden}
+#preloader{position:fixed;inset:0;z-index:200;background:#060b16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s;animation:preFailsafe .45s ease 1.15s forwards}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes preFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .za-ring{width:110px;height:110px;border-radius:50%;border:1px solid rgba(201,162,75,.35);display:grid;place-items:center;position:relative}
 .za-ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid transparent;border-top-color:var(--gold);animation:spin 1.1s linear infinite}
 .za-ring span{font-family:var(--serif);font-size:2rem;color:var(--gold2);letter-spacing:.08em}
@@ -442,6 +443,8 @@ nav.sbs-nav .brand{flex:0 1 auto;min-width:0}
 </style></head>
 <body>
 <div id="preloader" aria-hidden="true"><div class="za-ring"><span>ZA</span></div><p>Zephyrus Aviation</p></div>
+<noscript><style>#preloader{display:none!important}</style></noscript>
+<script id="preloader-failsafe">(function(){var done=false;function h(){if(done)return;done=true;var p=document.getElementById('preloader');if(!p)return;p.classList.add('done');p.style.opacity='0';p.style.visibility='hidden';p.style.pointerEvents='none';setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p)},700)}setTimeout(h,900);document.addEventListener('DOMContentLoaded',function(){setTimeout(h,450)});window.addEventListener('load',function(){setTimeout(h,150)});})();</script>
 
 <nav class="sbs-nav" aria-label="Primary">
   <a class="brand" href="#top"><span><b>Z</b>ephyrus<small>Aviation</small></span></a>
@@ -1341,7 +1344,7 @@ var $=function(s){return document.querySelector(s)},$$=function(s){return Array.
 var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
 var mail=function(to,subj,body){location.href="mailto:"+to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body)};
 /* preloader 1.4s */
-setTimeout(function(){$("#preloader").classList.add("done")},650);
+setTimeout(function(){var p=$("#preloader");if(p)p.classList.add("done")},650);
 /* theme */
 $("#themeBtn").addEventListener("click",function(){
   var h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";});
@@ -1586,9 +1589,44 @@ $("#briefBtn").addEventListener("click",function(){
   "<p class='price'>"+inr(eLow)+" – "+inr(eHigh)+"</p>"+
   "<p>Includes positioning, ground handling and standard catering. Taxes extra as applicable. Final quote on confirmation.</p></div>"+
   "<p>No. 114, Gangai Amman Kovil Street, Vadapalani, Chennai – 600 026<br>info@zephyrusaviationz.com · ops@zephyrusaviationz.com<br>WhatsApp — Manoj Kumar, +91 83449 99680</p>"+
-  "<p><em>Tip: print this brief or save it as PDF from your browser menu.</em></p>
+  "<p><em>Tip: print this brief or save it as PDF from your browser menu.</em></p></body></html>";
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+  a.download="Zephyrus-Flight-Brief.html";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+});
+/* empty legs */
+var legs=[
+ {r:"Chennai <span>→</span> Bengaluru",m:"Beechcraft King Air B200 · ₹2,50,000/hr · flexible this week",p:145000,w:200000},
+ {r:"Dubai <span>→</span> Chennai",m:"Gulfstream G150 · ₹5,25,000/hr · repositioning sector",p:1180000,w:2310000},
+ {r:"Hyderabad <span>→</span> Chennai",m:"Cessna Citation CJ2 · ₹3,50,000/hr · same-day turnaround",p:215000,w:390000}];
+$("#emptyCards").innerHTML=legs.map(function(l){
+  return '<article class="card"><span class="tag">Empty leg</span><div class="route">'+l.r+'</div>'+
+  '<p class="meta">'+l.m+'</p><div class="price">'+inr(l.p)+' <span class="was">'+inr(l.w)+'</span></div>'+
+  '<a class="pill-btn" href="mailto:ops@zephyrusaviationz.com?subject='+encodeURIComponent("Empty leg enquiry — "+l.r.replace(/<[^>]+>/g,""))+'">Lock this sector</a></article>'}).join("");
+/* boarding pass */
+$("#passForm").addEventListener("submit",function(e){e.preventDefault();
+  mail("info@zephyrusaviationz.com","Boarding pass enquiry — "+$("#fRoute").value,
+  "Hello Zephyrus Aviation,\n\nName: "+$("#fName").value+"\nEmail: "+$("#fMail").value+
+  "\nRoute: "+$("#fRoute").value+"\nDate: "+$("#fDate").value+
+  "\nNotes: "+($("#fNote").value||"—")+"\n\nPlease share availability and an INR estimate.\n\nRegards,\n"+$("#fName").value);});
+/* cookie consent */
+var cookieKey="zephyrus_cookie_consent_v1";
+function cookieChoice(){try{return localStorage.getItem(cookieKey)}catch(e){return null}}
+function showCookie(){var c=$("#cookie");if(!c)return;c.classList.remove("hide");c.classList.add("show")}
+function saveCookie(v){try{localStorage.setItem(cookieKey,v)}catch(e){}var c=$("#cookie");if(c){c.classList.remove("show");c.classList.add("hide")}}
+if(!cookieChoice())setTimeout(showCookie,1200);
+$("#cookieOk").addEventListener("click",function(){saveCookie("all")});
+$("#cookieEssential").addEventListener("click",function(){saveCookie("essential")});
+window.zephyrusCookieSettings=function(){try{localStorage.removeItem(cookieKey)}catch(e){}showCookie()};
+/* default dates = tomorrow */
+var tm=new Date(Date.now()+864e5).toISOString().slice(0,10);
+["bDate","pDate","fDate","eDate"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=tm});
+estimate();
+})();
+</script>
 <style id="mega-visible-css">
-/* MEGA VISIBLE UPGRADE v20261226-0227 */
+/* MEGA VISIBLE UPGRADE v20261226-0232 */
 .hero h1{font-size:clamp(3.4rem,9vw,7.5rem)!important;line-height:.98!important}
 .hero h1 em{background:linear-gradient(100deg,#8a6a1d,#e8c97a 30%,#fff3cf 50%,#e8c97a 70%,#8a6a1d);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:megaShine 3.2s linear infinite}
 @keyframes megaShine{to{background-position:-220% 0}}
@@ -1625,7 +1663,7 @@ $("#briefBtn").addEventListener("click",function(){
 <script id="mega-visible-js">(function(){
 var hero=document.querySelector('.hero');
 if(hero&&!document.querySelector('.mega-ver')){
- var v=document.createElement('div');v.className='mega-ver';v.textContent='✦ NEW MEGA UPGRADE · v20261226';hero.appendChild(v);
+ var v=document.createElement('div');v.className='mega-ver';v.textContent='✦ NEW MEGA UPGRADE · v20261226-0232';hero.appendChild(v);
  var j=document.createElement('div');j.className='mega-jet';j.setAttribute('aria-hidden','true');j.textContent='✈️';hero.appendChild(j);
  var t=document.createElement('div');t.className='mega-ticker';var line=' <b>13 AIRCRAFT</b> · 9 PRIVATE JETS · 1 TURBOPROP · 3 HELICOPTERS · <b>UP TO 19 GUESTS</b> · ₹1.70L–₹25L / FLYING HOUR · WALK INSIDE IN AR · CHENNAI → ANYWHERE ✈ ';
  t.innerHTML='<div>'+line.repeat(4)+'</div>';hero.appendChild(t);
@@ -1635,42 +1673,6 @@ if(ar&&!document.querySelector('.mega-ar-banner')){var b=document.createElement(
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('mega-in')})},{threshold:.12});
 document.querySelectorAll('.sec').forEach(function(x){io.observe(x)});
 })();</script>
-</body></html>";
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
-  a.download="Zephyrus-Flight-Brief.html";a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-});
-/* empty legs */
-var legs=[
- {r:"Chennai <span>→</span> Bengaluru",m:"Beechcraft King Air B200 · ₹2,50,000/hr · flexible this week",p:145000,w:200000},
- {r:"Dubai <span>→</span> Chennai",m:"Gulfstream G150 · ₹5,25,000/hr · repositioning sector",p:1180000,w:2310000},
- {r:"Hyderabad <span>→</span> Chennai",m:"Cessna Citation CJ2 · ₹3,50,000/hr · same-day turnaround",p:215000,w:390000}];
-$("#emptyCards").innerHTML=legs.map(function(l){
-  return '<article class="card"><span class="tag">Empty leg</span><div class="route">'+l.r+'</div>'+
-  '<p class="meta">'+l.m+'</p><div class="price">'+inr(l.p)+' <span class="was">'+inr(l.w)+'</span></div>'+
-  '<a class="pill-btn" href="mailto:ops@zephyrusaviationz.com?subject='+encodeURIComponent("Empty leg enquiry — "+l.r.replace(/<[^>]+>/g,""))+'">Lock this sector</a></article>'}).join("");
-/* boarding pass */
-$("#passForm").addEventListener("submit",function(e){e.preventDefault();
-  mail("info@zephyrusaviationz.com","Boarding pass enquiry — "+$("#fRoute").value,
-  "Hello Zephyrus Aviation,\n\nName: "+$("#fName").value+"\nEmail: "+$("#fMail").value+
-  "\nRoute: "+$("#fRoute").value+"\nDate: "+$("#fDate").value+
-  "\nNotes: "+($("#fNote").value||"—")+"\n\nPlease share availability and an INR estimate.\n\nRegards,\n"+$("#fName").value);});
-/* cookie consent */
-var cookieKey="zephyrus_cookie_consent_v1";
-function cookieChoice(){try{return localStorage.getItem(cookieKey)}catch(e){return null}}
-function showCookie(){var c=$("#cookie");if(!c)return;c.classList.remove("hide");c.classList.add("show")}
-function saveCookie(v){try{localStorage.setItem(cookieKey,v)}catch(e){}var c=$("#cookie");if(c){c.classList.remove("show");c.classList.add("hide")}}
-if(!cookieChoice())setTimeout(showCookie,1200);
-$("#cookieOk").addEventListener("click",function(){saveCookie("all")});
-$("#cookieEssential").addEventListener("click",function(){saveCookie("essential")});
-window.zephyrusCookieSettings=function(){try{localStorage.removeItem(cookieKey)}catch(e){}showCookie()};
-/* default dates = tomorrow */
-var tm=new Date(Date.now()+864e5).toISOString().slice(0,10);
-["bDate","pDate","fDate","eDate"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=tm});
-estimate();
-})();
-</script>
 
 <style id="mass-motion">
 :root{--ease:cubic-bezier(.16,1,.3,1)}
@@ -2632,7 +2634,7 @@ document.addEventListener("click",function(e){
 #backTopBtn.show{opacity:1;pointer-events:auto}
 @media(max-width:640px){#floatActions{left:10px;bottom:10px}#floatActions a,#floatActions button{padding:8px 11px;font-size:.75rem}}
 </style>
-<script src="hero-data.js?v=20261226-0227"></script>
+<script src="hero-data.js?v=20261226-0232"></script>
 <div id="floatActions" aria-label="Quick actions">
 <a href="tel:+918344999680" aria-label="Call Manoj Kumar">📞 Call</a>
 <button type="button" id="shareBtn" aria-label="Share Zephyrus Aviation">↗ Share</button>
