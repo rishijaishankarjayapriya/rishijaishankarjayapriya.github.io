@@ -1,0 +1,9 @@
+services:
+  zero-day-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Set a real key before exposing beyond localhost.
+      ZD_API_KEY: "${ZD_API_KEY:-}"
+    restart: unless-stopped

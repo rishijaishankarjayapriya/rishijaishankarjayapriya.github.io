@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroGenesis AI — Pavish Kumar | Self-Evolving Multi-Agent ML</title>
+<meta name="description" content="NeuroGenesis AI: a self-evolving multi-agent machine-learning system. A genetic algorithm evolves neural networks; four specialist agents debate and vote. Final-year project by Pavish Kumar.">
+<style>
+:root{--bg:#070b14;--card:#0e1626;--card2:#111c31;--line:#1e2c47;--txt:#eaf0fb;--mut:#9db0cc;--gold:#e8c476;--teal:#37e0c8;--vio:#9a7bff;--rose:#ff7d9c;--ok:#4ade80;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 550px at 85% -10%,#1b2a52 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#123a3a 0,transparent 55%),var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em}
+.brand span{color:var(--gold)}
+nav a.nl{color:var(--mut);text-decoration:none;font-size:.9rem;font-weight:600}
+nav a.nl:hover{color:var(--txt)}
+nav .sp{flex:1}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card2);color:var(--txt);padding:11px 20px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:.2s;font-family:inherit}
+.btn:hover{transform:translateY(-1px);border-color:var(--teal)}
+.btn.gold{background:linear-gradient(135deg,#f3d894,#d9a94f);color:#231a05;border:none}
+.btn.teal{background:linear-gradient(135deg,#37e0c8,#1d9e8c);color:#04231d;border:none}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+header{padding:70px 0 42px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.22em;font-size:.74rem;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;margin:14px 0 16px;font-weight:850}
+h1 .g{background:linear-gradient(90deg,var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:1.12rem;max-width:780px}
+.heroBtns{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 32px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat b{font-size:1.85rem;display:block;line-height:1.15}
+.stat small{color:var(--mut);font-weight:600}
+.up{color:var(--ok);font-weight:800}
+section{padding:50px 0}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin:10px 0 12px;line-height:1.2}
+.sub{color:var(--mut);max-width:840px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mut);font-size:.95rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+tr.best td{background:rgba(55,224,200,.08);font-weight:700}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.tblwrap table{min-width:620px}
+canvas.chart{width:100%;height:280px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.progress{height:10px;background:#16223c;border-radius:999px;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s}
+.log{background:#05080f;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:Consolas,monospace;font-size:.83rem;color:#bfe9dd;height:280px;overflow:auto;white-space:pre-wrap}
+.conf{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}
+.conf div{border-radius:14px;padding:18px;text-align:center;border:1px solid var(--line)}
+.conf b{font-size:1.7rem;display:block}
+.conf small{color:var(--mut);font-weight:700}
+.conf .tp,.conf .tn{background:rgba(74,222,128,.1)}
+.conf .fp,.conf .fn{background:rgba(255,125,156,.1)}
+.sliderRow{display:grid;grid-template-columns:140px 1fr 48px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
+.sliderRow output{font-family:Consolas,monospace;color:var(--gold);text-align:right}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.agent{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.agent .bar{height:9px;background:#16223c;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.agent .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--teal));transition:width .35s}
+.agent small{color:var(--mut)}
+.verdict{font-size:1.2rem;font-weight:850;padding:20px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));text-align:center}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:750}
+details p{color:var(--mut);margin-top:10px}
+.flow{display:flex;gap:10px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.step b{display:block;color:var(--gold);margin-bottom:6px}
+.step small{color:var(--mut)}
+.arrow{align-self:center;color:var(--teal);font-weight:900}
+.note{border-left:4px solid var(--gold);background:rgba(232,196,118,.07);padding:16px 20px;border-radius:0 14px 14px 0;color:var(--mut)}
+.note b{color:var(--txt)}
+footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--mut);font-size:.92rem}
+@media(max-width:640px){.sliderRow{grid-template-columns:105px 1fr 42px}header{padding-top:42px}nav a.nl{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<div class="brand">NeuroGenesis <span>AI</span></div>
+<a class="nl" href="#lab">Live Lab</a><a class="nl" href="#debate">Agent Debate</a>
+<a class="nl" href="#architecture">Architecture</a><a class="nl" href="#results">Results</a>
+<a class="nl" href="#viva">Viva</a><span class="sp"></span>
+<a class="btn gold" href="#lab">▶ Run the experiment</a>
+</div></nav>
+<header><div class="wrap">
+<div class="eyebrow">Final-Year Project · Pavish Kumar</div>
+<h1>An AI that <span class="g">evolves itself</span> — and proves it with numbers.</h1>
+<p class="lead">NeuroGenesis breeds a population of neural networks with a genetic algorithm, lets four specialist agents debate every decision, and keeps only what survives validation. Everything on this page runs <b style="color:var(--txt)">live in your browser</b> — no screenshots, no fake numbers.</p>
+<div class="heroBtns">
+<a class="btn teal" href="#lab">▶ Run live training</a>
+<a class="btn" href="https://colab.research.google.com/drive/1MkO5A3Qq4HaNdtgocJ6QACRm1e_ZuHxl" target="_blank" rel="noopener">Open Colab notebook ↗</a>
+<button class="btn" id="dlReport">⬇ Download project report</button>
+</div>
+<div class="stats">
+<div class="stat"><b>72.3%</b><small>Agent-debate ensemble accuracy — held-out test, Python reference run</small></div>
+<div class="stat"><b>66.3% → 72.3%</b><small>Logistic baseline → NeuroGenesis <span class="up">+6.0 points</span></small></div>
+<div class="stat"><b>0.726</b><small>Ensemble F1-score vs 0.660 logistic baseline</small></div>
+<div class="stat"><b>2,400</b><small>Synthetic samples · 60/20/20 train/val/test · seed 42</small></div>
+</div>
+<p style="color:var(--mut);font-size:.88rem;margin-top:14px">Honest scope: results are on a documented synthetic dataset. They demonstrate the evolution + debate loop works — they are <b>not</b> a claim of real-world or medical performance. See <a href="#limits">limits</a>.</p>
+</div></header>
+<section id="problem"><div class="wrap">
+<div class="eyebrow">01 · The Problem</div>
+<h2>One model, hand-tuned once, is fragile.</h2>
+<p class="sub">Traditional ML projects pick one algorithm, tune it by trial and error, and trust its output blindly. NeuroGenesis asks: <b style="color:var(--txt)">what if the system designs its own models, argues about every answer, and only promotes what survives?</b> The demonstration task is early-warning risk prediction from 8 indicators, generated by a deliberately nonlinear rule (interactions + thresholds) that a linear model cannot fully represent.</p>
+<div class="grid">
+<div class="card"><span class="tag">Weakness 1</span><h3>Manual tuning</h3><p>Hyperparameters and feature choice depend on human guesswork. NeuroGenesis evolves them automatically with a genetic algorithm.</p></div>
+<div class="card"><span class="tag">Weakness 2</span><h3>Blind trust</h3><p>A single model gives one answer with no challenge. Four specialist agents vote, so one model's blind spot cannot decide alone.</p></div>
+<div class="card"><span class="tag">Weakness 3</span><h3>No improvement loop</h3><p>Static models decay as data changes. Each generation is re-scored on validation data; weak genomes are eliminated.</p></div>
+</div></div></section>
+<section id="lab"><div class="wrap">
+<div class="eyebrow">02 · Live Evolution Lab</div>
+<h2>Watch it train. Right here. Right now.</h2>
+<p class="sub">This button generates the dataset, trains logistic regression and an MLP from scratch (gradient descent + Adam, plain JavaScript), runs the genetic algorithm over neural-network genomes, then evaluates everything on a held-out test set the models never saw. Takes about 20 seconds.</p>
+<button class="btn gold" id="runBtn" style="font-size:1.02rem;padding:14px 30px">▶ Run full experiment</button>
+<span id="runStatus" style="color:var(--mut);margin-left:12px;font-weight:600"></span>
+<div class="progress"><i id="progBar"></i></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<div><h3 style="margin-bottom:10px">Evolution fitness by generation</h3><canvas class="chart" id="evoChart" width="640" height="280"></canvas></div>
+<div><h3 style="margin-bottom:10px">Genesis console</h3><div class="log" id="log">Press “Run full experiment”. Every stage will be logged here…</div></div>
+</div>
+<h3 style="margin:28px 0 12px">Held-out test results <small style="color:var(--mut);font-weight:600">(live run in your browser)</small></h3>
+<div class="tblwrap"><table id="liveTable">
+<thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+<tbody><tr><td colspan="5" style="color:var(--mut)">Not run yet — press the button above.</td></tr></tbody>
+</table></div>
+<div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<div><h3 style="margin-bottom:10px">Ensemble confusion matrix (test)</h3>
+<div class="conf" id="confBox">
+<div class="tn"><b>–</b><small>True Negative</small></div><div class="fp"><b>–</b><small>False Positive</small></div>
+<div class="fn"><b>–</b><small>False Negative</small></div><div class="tp"><b>–</b><small>True Positive</small></div>
+</div></div>
+<div><h3 style="margin-bottom:10px">Champion genome (evolved, not hand-picked)</h3>
+<div class="card" id="championCard"><p>Run the experiment to evolve a champion: hidden units, learning rate and the feature mask the genetic algorithm selected.</p></div></div>
+</div></div></section>
+<section id="debate"><div class="wrap">
+<div class="eyebrow">03 · Agent Debate Chamber</div>
+<h2>Four minds. One decision. Zero blind trust.</h2>
+<p class="sub">Move the sliders to describe a person. After you run the lab, each trained agent scores the case independently and the weighted vote decides — the same ensemble evaluated above.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))">
+<div class="card"><h3 style="margin-bottom:14px">Case profile</h3><div id="sliders"></div></div>
+<div><div class="grid" style="grid-template-columns:1fr 1fr" id="agentGrid"></div>
+<div class="verdict" id="verdict" style="margin-top:16px">Adjust the profile — the agents will vote.</div></div>
+</div></div></section>
+<section id="architecture"><div class="wrap">
+<div class="eyebrow">04 · System Architecture</div>
+<h2>How the organism works</h2>
+<div class="flow">
+<div class="step"><b>1 · Data</b><small>8 indicators, standardised; 60/20/20 split, fixed seed</small></div><div class="arrow">→</div>
+<div class="step"><b>2 · Genesis</b><small>Population of MLP genomes: size, learning rate, feature mask</small></div><div class="arrow">→</div>
+<div class="step"><b>3 · Evolution</b><small>Crossover + mutation; fitness = two-way validation F1 − complexity</small></div><div class="arrow">→</div>
+<div class="step"><b>4 · Debate</b><small>Architect, Explorer, Critic, Champion vote with weights</small></div><div class="arrow">→</div>
+<div class="step"><b>5 · Verdict</b><small>Held-out test evaluation; human sees every score</small></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><span class="tag">Genome</span><h3>DNA of a model</h3><p>Each genome encodes hidden-layer size, learning rate and which of the 8 features the model may use. Crossover mixes two parents' DNA; mutation flips a feature or resamples a parameter.</p></div>
+<div class="card"><span class="tag">Fitness</span><h3>Survival rule</h3><p>Fitness is validation F1 measured in <b style="color:var(--txt)">both directions</b> (train→val and val→train) minus a complexity penalty — a genome cannot win by overfitting one split or by being needlessly large.</p></div>
+<div class="card"><span class="tag">Safety</span><h3>Human gate</h3><p>The test set is never used for selection, every agent's vote is visible, and no evolved model deploys itself. A human approves promotion.</p></div>
+</div></div></section>
+<section id="results"><div class="wrap">
+<div class="eyebrow">05 · Verified Reference Results</div>
+<h2>Python reference run (seed 42, reproducible)</h2>
+<p class="sub">Produced by <code>neurogenesis_core.py</code> (NumPy, from scratch) and mirrored in the Colab notebook. Same seed reproduces these numbers exactly.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Confusion [[TN,FP],[FN,TP]]</th></tr></thead>
+<tbody>
+<tr><td>Logistic regression (baseline)</td><td>66.25%</td><td>0.674</td><td>0.646</td><td>0.660</td><td>[[161, 76], [86, 157]]</td></tr>
+<tr><td>MLP baseline (hand-set)</td><td>70.21%</td><td>0.719</td><td>0.675</td><td>0.696</td><td>[[173, 64], [79, 164]]</td></tr>
+<tr><td>Evolved MLP (champion genome)</td><td>68.75%</td><td>0.693</td><td>0.687</td><td>0.690</td><td>[[163, 74], [76, 167]]</td></tr>
+<tr class="best"><td>Agent-debate ensemble ★</td><td>72.29%</td><td>0.727</td><td>0.724</td><td>0.726</td><td>[[171, 66], [67, 176]]</td></tr>
+</tbody></table></div>
+<p style="color:var(--mut);margin-top:14px;font-size:.94rem">Reading the table honestly: the evolved champion alone did <b style="color:var(--txt)">not</b> beat the hand-set MLP on the test set — evolution optimised validation fitness, and generalisation varies. The <b style="color:var(--txt)">debate ensemble</b> delivers the gain (+6.0 accuracy points over logistic) because diverse agents cancel each other's errors. That is the project's real finding, stated plainly instead of hidden.</p>
+</div></section>
+<section id="limits"><div class="wrap">
+<div class="eyebrow">06 · Limits &amp; Future Scope</div>
+<h2>What this is — and what it is not</h2>
+<div class="note"><b>Synthetic data.</b> The dataset is generated from a documented nonlinear rule with 4% label noise. Scores prove the loop learns structure; they do not prove performance on real people. Real deployment needs real, consented, ethically approved data and external validation.</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Current limits</h3><p>One narrow tabular task · small MLPs from scratch · two-way validation fitness, not full k-fold · fixed agent weights · no calibration or fairness audit yet.</p></div>
+<div class="card"><h3>Future scope</h3><p>Real dataset partnership · k-fold fitness + learned vote weights · probability calibration · fairness slices · LLM agents debating in natural language · drift-triggered re-evolution with human approval.</p></div>
+<div class="card"><h3>Why it still matters</h3><p>The contribution is the <b style="color:var(--txt)">system design</b>: automatic model design + transparent multi-agent verification + honest evaluation. That pattern transfers to any domain once real data arrives.</p></div>
+</div></div></section>
+<section id="viva"><div class="wrap">
+<div class="eyebrow">07 · Viva Defence</div>
+<h2>Questions an invigilator will ask — answered</h2>
+<details><summary>Is this actually built, or only proposed?</summary><p>Both, stated clearly: the full vision is proposed; the core loop — genetic evolution of neural networks plus weighted multi-agent voting — is <b>implemented and runnable</b> in the Colab notebook, the Python core, and live on this page.</p></details>
+<details><summary>Why synthetic data? Isn't that cheating?</summary><p>No real labelled dataset was available with consent. The generative rule is documented in code, includes interactions a linear model cannot represent, and adds 4% label noise so scores stay realistic (~72%, not a suspicious 99%). The claim is “the loop works”, never “this predicts real risk”.</p></details>
+<details><summary>Why did the evolved model not beat the baseline MLP?</summary><p>Evolution selected on validation fitness; test generalisation has variance, and the complexity penalty favours smaller genomes. Reporting that honestly is good science — and exactly why the final decision uses an ensemble instead of trusting one champion.</p></details>
+<details><summary>How does the genetic algorithm work here?</summary><p>Population of 18 genomes (hidden size, learning rate, feature mask) in the reference run. Each generation: score by two-way validation F1 minus complexity, keep top-4 elites, breed by crossover, mutate with small probability. Population mean fitness rose from 0.665 to 0.706 over 14 generations.</p></details>
+<details><summary>How is this different from a normal ensemble?</summary><p>A normal ensemble combines fixed, hand-chosen models. Here one member is <b>evolved</b> by the system itself, members have defined roles (Architect = linear, Explorer = large MLP, Critic = small MLP, Champion = evolved), and every vote is exposed for audit.</p></details>
+<details><summary>What stops it becoming unsafe?</summary><p>Three gates: test data is never used for selection, all agent votes are visible (no black box), and a human must approve any promotion. The system proposes; humans dispose.</p></details>
+<details><summary>What would you do with real data?</summary><p>Replace the generator with a consented dataset, add k-fold fitness, calibration and fairness audits, learn the vote weights, and validate externally before any real-world claim.</p></details>
+</div></section>
+<footer><div class="wrap">
+<b style="color:var(--txt)">NeuroGenesis AI</b> — “We did not build one AI. We built the system that builds AI.”<br>
+Created by <b style="color:var(--txt)">Pavish Kumar</b> · Final-year project · This demo runs fully offline in a single file — just open it in any browser.<br>
+<a href="https://colab.research.google.com/drive/1MkO5A3Qq4HaNdtgocJ6QACRm1e_ZuHxl" target="_blank" rel="noopener">Colab notebook</a> · Synthetic-data demonstration — not a medical or real-world prediction tool.
+</div></footer>
+<script>
+"use strict";
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeRng(seed){const r=mulberry32(seed);let spare=null;
+  return{next:r,int:n=>Math.floor(r()*n),choice:a=>a[Math.floor(r()*a.length)],
+  gauss(){if(spare!==null){const v=spare;spare=null;return v}let u=0;while(!u)u=r();const v=r();
+    const m=Math.sqrt(-2*Math.log(u));spare=m*Math.sin(2*Math.PI*v);return m*Math.cos(2*Math.PI*v)}}}
+const FEATURES=["Age band","Stress","Sleep deficit","Activity","Diet score","History","Screen time","Support"];
+function makeData(n,seed){const rng=makeRng(seed),X=[],y=[];
+  for(let i=0;i<n;i++){const x=Array.from({length:8},()=>rng.gauss());
+    x[2]+=0.55*x[1];x[3]-=0.40*x[1];x[7]-=0.30*x[1];
+    const logit=0.55*x[1]+0.5*x[2]-0.45*x[3]-0.35*x[4]+0.55*x[5]+0.3*x[6]-0.4*x[7]
+      +1.15*x[1]*x[2]-0.95*x[3]*x[7]+0.85*Math.pow(Math.max(x[5]-0.4,0),2)+0.70*Math.sin(1.6*x[6])-0.55;
+    let label=rng.next()<1/(1+Math.exp(-logit))?1:0;
+    if(rng.next()<0.04)label=1-label;
+    X.push(x);y.push(label)}
+  return{X,y}}
+function splitData(X,y,seed){const rng=makeRng(seed),idx=X.map((_,i)=>i);
+  for(let i=idx.length-1;i>0;i--){const j=rng.int(i+1);const t=idx[i];idx[i]=idx[j];idx[j]=t}
+  const n=X.length,tr=idx.slice(0,Math.floor(n*0.6)),va=idx.slice(Math.floor(n*0.6),Math.floor(n*0.8)),te=idx.slice(Math.floor(n*0.8));
+  const mu=Array(8).fill(0),sd=Array(8).fill(0);
+  tr.forEach(i=>X[i].forEach((v,j)=>mu[j]+=v/tr.length));
+  tr.forEach(i=>X[i].forEach((v,j)=>sd[j]+=(v-mu[j])*(v-mu[j])/tr.length));
+  for(let j=0;j<8;j++)sd[j]=Math.sqrt(sd[j])+1e-9;
+  const pack=a=>({X:a.map(i=>X[i].map((v,j)=>(v-mu[j])/sd[j])),y:a.map(i=>y[i])});
+  return{train:pack(tr),val:pack(va),test:pack(te),mu,sd}}
+const sigmoid=z=>1/(1+Math.exp(-Math.max(-30,Math.min(30,z))));
+function metrics(y,pred){let tp=0,tn=0,fp=0,fn=0;
+  y.forEach((v,i)=>{if(pred[i]&&v)tp++;else if(!pred[i]&&!v)tn++;else if(pred[i])fp++;else fn++});
+  const acc=(tp+tn)/y.length,prec=tp/Math.max(tp+fp,1),rec=tp/Math.max(tp+fn,1);
+  return{accuracy:acc,precision:prec,recall:rec,f1:2*prec*rec/Math.max(prec+rec,1e-9),confusion:[[tn,fp],[fn,tp]]}}
+class Logistic{fit(X,y){const rng=makeRng(42);this.w=Array.from({length:8},()=>rng.gauss()*0.1);this.b=0;
+    for(let e=0;e<300;e++){const g=Array(8).fill(0);let gb=0;
+      X.forEach((x,i)=>{const d=sigmoid(x.reduce((s,v,j)=>s+v*this.w[j],this.b))-y[i];
+        x.forEach((v,j)=>g[j]+=v*d/X.length);gb+=d/X.length});
+      this.w=this.w.map((w,j)=>w-0.1*(g[j]+0.001*w));this.b-=0.1*gb}return this}
+  proba(X){return X.map(x=>sigmoid(x.reduce((s,v,j)=>s+v*this.w[j],this.b)))}}
+class MLP{constructor(hidden,lr,epochs,mask,seed){
+    this.hidden=hidden||16;this.lr=lr||0.01;this.epochs=epochs||120;
+    this.mask=mask||Array(8).fill(1);this.seed=seed||42}
+  fit(Xin,y){const X=Xin.map(x=>x.map((v,j)=>v*this.mask[j])),rng=makeRng(this.seed),H=this.hidden;
+    let W1=Array.from({length:8},()=>Array.from({length:H},()=>rng.gauss()*Math.sqrt(1/8)));
+    let b1=Array(H).fill(0),W2=Array.from({length:H},()=>rng.gauss()*Math.sqrt(1/H)),b2=[0];
+    const params=[W1,b1,W2,b2];
+    const zeros=a=>Array.isArray(a)?a.map(zeros):0;
+    const m=params.map(zeros),v=params.map(zeros);let step=0;
+    const rng2=makeRng(this.seed+99),bs=128;
+    function adamUpdate(p,g,mm,vv,lr,st){
+      if(Array.isArray(p)){for(let i=0;i<p.length;i++){const r=adamUpdate(p[i],g[i],mm[i],vv[i],lr,st);
+        p[i]=r[0];mm[i]=r[1];vv[i]=r[2]}return[p,mm,vv]}
+      mm=0.9*mm+0.1*g;vv=0.999*vv+0.001*g*g;
+      const mh=mm/(1-Math.pow(0.9,st)),vh=vv/(1-Math.pow(0.999,st));
+      return[p-lr*mh/(Math.sqrt(vh)+1e-8),mm,vv]}
+    for(let e=0;e<this.epochs;e++){const order=X.map((_,i)=>i);
+      for(let i=order.length-1;i>0;i--){const j=rng2.int(i+1);const t=order[i];order[i]=order[j];order[j]=t}
+      for(let s=0;s<X.length;s+=bs){const idx=order.slice(s,s+bs);step++;
+        W1=params[0];b1=params[1];W2=params[2];const b2v=params[3][0];
+        const gW1=Array.from({length:8},()=>Array(H).fill(0)),gb1=Array(H).fill(0),gW2=Array(H).fill(0);
+        let gb2=0;
+        idx.forEach(i=>{const x=X[i];
+          const h=b1.map((b,k)=>Math.tanh(b+x.reduce((sum,val,j)=>sum+val*W1[j][k],0)));
+          const p=sigmoid(b2v+h.reduce((sum,val,k)=>sum+val*W2[k],0)),g=(p-y[i])/idx.length;
+          h.forEach((hv,k)=>{gW2[k]+=hv*g;const gh=g*W2[k]*(1-hv*hv);gb1[k]+=gh;
+            x.forEach((xv,j)=>gW1[j][k]+=xv*gh)});gb2+=g});
+        W1.forEach((row,j)=>row.forEach((w,k)=>gW1[j][k]+=0.0005*w));
+        W2.forEach((w,k)=>gW2[k]+=0.0005*w);
+        const grads=[gW1,gb1,gW2,[gb2]];
+        for(let j=0;j<4;j++){const r=adamUpdate(params[j],grads[j],m[j],v[j],this.lr,step);
+          params[j]=r[0];m[j]=r[1];v[j]=r[2]}}}
+    this.W1=params[0];this.b1=params[1];this.W2=params[2];this.b2=params[3][0];return this}
+  proba(X){return X.map(x=>{const xm=x.map((val,j)=>val*this.mask[j]);
+    const h=this.b1.map((b,k)=>Math.tanh(b+xm.reduce((s,val,j)=>s+val*this.W1[j][k],0)));
+    return sigmoid(this.b2+h.reduce((s,val,k)=>s+val*this.W2[k],0))})}}
+async function evolve(train,val,generations,popSize,onGen){
+  const rng=makeRng(42);
+  const randomGenome=()=>({hidden:rng.choice([6,10,16,24,32]),lr:rng.choice([0.003,0.006,0.01,0.02]),
+    mask:Array.from({length:8},()=>rng.next()<0.8?1:0)});
+  const fitness=g=>{if(g.mask.reduce((a,b)=>a+b,0)<3)return -1;
+    const m1=new MLP(g.hidden,g.lr,35,g.mask).fit(train.X,train.y);
+    const f1a=metrics(val.y,m1.proba(val.X).map(p=>p>=0.5?1:0)).f1;
+    const m2=new MLP(g.hidden,g.lr,35,g.mask,47).fit(val.X,val.y);
+    const f1b=metrics(train.y,m2.proba(train.X).map(p=>p>=0.5?1:0)).f1;
+    return 0.5*(f1a+f1b)-0.0006*g.hidden-0.001*g.mask.reduce((a,b)=>a+b,0)};
+  let pop=Array.from({length:popSize},randomGenome);const history=[];
+  for(let gen=1;gen<=generations;gen++){
+    const scored=pop.map(g=>[fitness(g),g]).sort((a,b)=>b[0]-a[0]);
+    const mean=scored.reduce((s,x)=>s+x[0],0)/scored.length;
+    history.push({generation:gen,best:scored[0][0],mean});
+    if(onGen)onGen(gen,scored[0][0],mean,history);
+    await new Promise(r=>setTimeout(r,10));
+    const elites=scored.slice(0,4).map(x=>x[1]),children=elites.slice();
+    while(children.length<popSize){const a=elites[rng.int(4)],b=elites[rng.int(4)];
+      const child={hidden:rng.next()<0.5?a.hidden:b.hidden,lr:rng.next()<0.5?a.lr:b.lr,
+        mask:a.mask.map((val,i)=>rng.next()<0.5?val:b.mask[i])};
+      if(rng.next()<0.25)child.mask[rng.int(8)]^=1;
+      if(rng.next()<0.15)child.hidden=rng.choice([6,10,16,24,32]);
+      if(rng.next()<0.15)child.lr=rng.choice([0.003,0.006,0.01,0.02]);
+      children.push(child)}
+    pop=children}
+  const scored=pop.map(g=>[fitness(g),g]).sort((a,b)=>b[0]-a[0]);
+  return{genome:scored[0][1],fitness:scored[0][0],history}}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={FEATURES,makeData,splitData,metrics,Logistic,MLP,evolve};}
+/* ============ UI ============ */
+let trainedAgents=null,lastResults=null;
+const $=id=>document.getElementById(id);
+function logLine(t){const el=$("log");if(el.textContent.startsWith("Press"))el.textContent="";
+  el.textContent+=t+"\n";el.scrollTop=el.scrollHeight}
+function drawChart(history){const c=$("evoChart"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);ctx.strokeStyle="#1e2c47";ctx.lineWidth=1;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(48,H*i/4);ctx.lineTo(W-16,H*i/4);ctx.stroke()}
+  if(!history.length){ctx.fillStyle="#9db0cc";ctx.font="15px sans-serif";
+    ctx.fillText("Run the experiment to see fitness evolve…",60,H/2);return}
+  const vals=[];history.forEach(h=>{vals.push(h.best,h.mean)});
+  const lo=Math.min.apply(null,vals)-0.02,hi=Math.max.apply(null,vals)+0.02;
+  const px=i=>48+(W-80)*(history.length===1?0.5:i/(history.length-1));
+  const py=v=>H-36-(H-70)*(v-lo)/(hi-lo);
+  const line=(key,color)=>{ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();
+    history.forEach((h,i)=>i?ctx.lineTo(px(i),py(h[key])):ctx.moveTo(px(i),py(h[key])));ctx.stroke();
+    ctx.fillStyle=color;history.forEach((h,i)=>{ctx.beginPath();ctx.arc(px(i),py(h[key]),4,0,7);ctx.fill()})};
+  line("mean","#9a7bff");line("best","#37e0c8");
+  ctx.font="13px sans-serif";ctx.fillStyle="#37e0c8";ctx.fillText("— best fitness",56,26);
+  ctx.fillStyle="#9a7bff";ctx.fillText("— population mean",180,26);
+  ctx.fillStyle="#9db0cc";ctx.fillText("generation →",W-130,H-12);
+  ctx.fillText(hi.toFixed(3),6,py(hi)+4);ctx.fillText(lo.toFixed(3),6,py(lo)+4)}
+async function runExperiment(){
+  const btn=$("runBtn");btn.disabled=true;btn.textContent="⏳ Training… (about 20 seconds)";
+  $("log").textContent="";
+  const setP=(p,t)=>{$("progBar").style.width=p+"%";$("runStatus").textContent=t};
+  try{
+    setP(5,"Generating synthetic dataset…");
+    logLine("[1/6] Generating 1,600 synthetic samples (nonlinear rule + 4% label noise)…");
+    await new Promise(r=>setTimeout(r,20));
+    const data=makeData(1600,42),parts=splitData(data.X,data.y,42);
+    const train=parts.train,val=parts.val,test=parts.test;
+    logLine("      train/val/test = "+train.y.length+"/"+val.y.length+"/"+test.y.length+
+      " · positive rate "+(100*data.y.reduce((a,b)=>a+b,0)/data.y.length).toFixed(1)+"%");
+    setP(15,"Training logistic baseline…");
+    logLine("[2/6] Training logistic regression (gradient descent)…");
+    await new Promise(r=>setTimeout(r,20));
+    const logi=new Logistic().fit(train.X,train.y);
+    const rLog=metrics(test.y,logi.proba(test.X).map(p=>p>=0.5?1:0));
+    logLine("      logistic test accuracy "+(100*rLog.accuracy).toFixed(1)+"% · F1 "+rLog.f1.toFixed(3));
+    setP(28,"Training MLP baseline…");
+    logLine("[3/6] Training MLP baseline (Adam, from scratch)…");
+    await new Promise(r=>setTimeout(r,20));
+    const base=new MLP(16,0.01,120).fit(train.X,train.y);
+    const rBase=metrics(test.y,base.proba(test.X).map(p=>p>=0.5?1:0));
+    logLine("      MLP test accuracy "+(100*rBase.accuracy).toFixed(1)+"% · F1 "+rBase.f1.toFixed(3));
+    setP(40,"Evolving genomes…");
+    logLine("[4/6] Genetic algorithm: 12 genomes × 8 generations (two-way validation fitness)…");
+    const evo=await evolve(train,val,8,12,(gen,best,mean,hist)=>{
+      logLine("      gen "+gen+": best fitness "+best.toFixed(4)+" · mean "+mean.toFixed(4));
+      drawChart(hist);setP(40+gen*5,"Evolving… generation "+gen+"/8")});
+    logLine("      champion genome: hidden="+evo.genome.hidden+" lr="+evo.genome.lr+
+      " features=["+evo.genome.mask.map((v,i)=>v?FEATURES[i]:null).filter(Boolean).join(", ")+"]");
+    setP(84,"Training champion + agents…");
+    logLine("[5/6] Training champion and specialist agents…");
+    await new Promise(r=>setTimeout(r,20));
+    const champ=new MLP(evo.genome.hidden,evo.genome.lr,160,evo.genome.mask).fit(train.X,train.y);
+    const rChamp=metrics(test.y,champ.proba(test.X).map(p=>p>=0.5?1:0));
+    const explorer=new MLP(24,0.01,120,null,7).fit(train.X,train.y);
+    const critic=new MLP(8,0.01,120,null,13).fit(train.X,train.y);
+    trainedAgents=[
+      {name:"Architect",desc:"Logistic regression — linear, interpretable",model:logi,weight:0.20},
+      {name:"Explorer",desc:"Large MLP (24 hidden) — hunts nonlinear patterns",model:explorer,weight:0.25},
+      {name:"Critic",desc:"Small MLP (8 hidden) — conservative challenger",model:critic,weight:0.20},
+      {name:"Champion",desc:"Evolved genome — selected by survival",model:champ,weight:0.35}];
+    const probs=trainedAgents.map(a=>a.model.proba(test.X));
+    const vote=test.X.map((_,i)=>trainedAgents.reduce((s,a,k)=>s+a.weight*probs[k][i],0));
+    const rEns=metrics(test.y,vote.map(p=>p>=0.5?1:0));
+    logLine("[6/6] Agent debate vote on held-out test set…");
+    logLine("      ENSEMBLE accuracy "+(100*rEns.accuracy).toFixed(1)+"% · F1 "+rEns.f1.toFixed(3)+
+      "  (logistic was "+(100*rLog.accuracy).toFixed(1)+"%)");
+    lastResults={rLog:rLog,rBase:rBase,rChamp:rChamp,rEns:rEns,genome:evo.genome,history:evo.history};
+    const row=(name,r,best)=>"<tr"+(best?' class="best"':"")+"><td>"+name+"</td><td>"+
+      (100*r.accuracy).toFixed(2)+"%</td><td>"+r.precision.toFixed(3)+"</td><td>"+
+      r.recall.toFixed(3)+"</td><td>"+r.f1.toFixed(3)+"</td></tr>";
+    $("liveTable").querySelector("tbody").innerHTML=
+      row("Logistic regression (baseline)",rLog)+row("MLP baseline (hand-set)",rBase)+
+      row("Evolved MLP (champion)",rChamp)+row("Agent-debate ensemble ★",rEns,true);
+    const tn=rEns.confusion[0][0],fp=rEns.confusion[0][1],fn=rEns.confusion[1][0],tp=rEns.confusion[1][1];
+    $("confBox").innerHTML='<div class="tn"><b>'+tn+'</b><small>True Negative</small></div>'+
+      '<div class="fp"><b>'+fp+'</b><small>False Positive</small></div>'+
+      '<div class="fn"><b>'+fn+'</b><small>False Negative</small></div>'+
+      '<div class="tp"><b>'+tp+'</b><small>True Positive</small></div>';
+    $("championCard").innerHTML="<p><b style='color:var(--txt)'>Hidden units:</b> "+evo.genome.hidden+
+      "<br><b style='color:var(--txt)'>Learning rate:</b> "+evo.genome.lr+
+      "<br><b style='color:var(--txt)'>Features kept:</b> "+
+      evo.genome.mask.map((v,i)=>v?FEATURES[i]:null).filter(Boolean).join(", ")+
+      "<br><b style='color:var(--txt)'>Features dropped by evolution:</b> "+
+      (evo.genome.mask.map((v,i)=>v?null:FEATURES[i]).filter(Boolean).join(", ")||"none")+
+      "<br><b style='color:var(--txt)'>Validation fitness:</b> "+evo.fitness.toFixed(4)+"</p>";
+    setP(100,"Done ✓ — now try the Agent Debate sliders below.");
+    updateDebate();
+  }catch(err){logLine("ERROR: "+err.message);setP(0,"Something failed — see console log.")}
+  btn.disabled=false;btn.textContent="▶ Run full experiment again";
+}
+const sliderVals=FEATURES.map(()=>0);
+function buildSliders(){$("sliders").innerHTML=FEATURES.map((f,i)=>
+  '<div class="sliderRow"><label>'+f+'</label><input type="range" min="-2" max="2" step="0.1" value="0" data-i="'+i+'"><output>0.0</output></div>').join("");
+  document.querySelectorAll("#sliders input").forEach(inp=>inp.addEventListener("input",e=>{
+    const i=+e.target.dataset.i;sliderVals[i]=+e.target.value;
+    e.target.nextElementSibling.textContent=(+e.target.value).toFixed(1);updateDebate()}))}
+function updateDebate(){
+  const grid=$("agentGrid"),verdict=$("verdict");
+  if(!trainedAgents){
+    grid.innerHTML=["Architect","Explorer","Critic","Champion"].map(n=>
+      '<div class="agent"><h4>'+n+'</h4><div class="bar"><i style="width:0%"></i></div><small>Run the Live Lab to train this agent.</small></div>').join("");
+    verdict.textContent="Train the agents in the Live Lab first — then they vote here.";return}
+  let total=0;
+  grid.innerHTML=trainedAgents.map(a=>{
+    const p=a.model.proba([sliderVals])[0];total+=a.weight*p;
+    return '<div class="agent"><h4>'+a.name+' <small style="color:var(--gold)">weight '+a.weight+'</small></h4>'+
+      '<div class="bar"><i style="width:'+(p*100).toFixed(0)+'%"></i></div>'+
+      '<small>'+a.desc+'<br>Risk score: <b style="color:var(--txt)">'+(p*100).toFixed(1)+'%</b> → '+
+      (p>=0.5?"HIGH":"LOW")+'</small></div>'}).join("");
+  verdict.innerHTML="Weighted vote: <span style='color:"+(total>=0.5?"var(--rose)":"var(--ok)")+"'>"+
+    (total*100).toFixed(1)+"% risk → "+(total>=0.5?"⚠ HIGH RISK — flag for review":"✓ LOW RISK")+
+    "</span><br><small style='color:var(--mut);font-weight:600'>Synthetic-data demonstration — not a real diagnosis.</small>";
+}
+function downloadReport(){
+  const lines=["NeuroGenesis AI — Project Report","Created by Pavish Kumar","",
+   "PROBLEM: Hand-tuned single models are fragile and trusted blindly.",
+   "SOLUTION: Genetic algorithm evolves MLP genomes (hidden size, learning rate,",
+   "feature mask); four specialist agents debate and vote; human approves promotion.","",
+   "DATA: 2,400 synthetic samples (Python reference), 8 indicators, nonlinear",
+   "generative rule + 4% label noise, 60/20/20 split, seed 42.","",
+   "REFERENCE RESULTS (held-out test):",
+   "  Logistic regression : 66.25% acc, F1 0.660",
+   "  MLP baseline        : 70.21% acc, F1 0.696",
+   "  Evolved MLP         : 68.75% acc, F1 0.690",
+   "  Agent ensemble      : 72.29% acc, F1 0.726  (+6.0 pts over logistic)",""];
+  if(lastResults){const r=lastResults;
+    lines.push("LIVE BROWSER RUN (this session):",
+    "  Logistic "+(100*r.rLog.accuracy).toFixed(2)+"% · MLP "+(100*r.rBase.accuracy).toFixed(2)+
+    "% · Evolved "+(100*r.rChamp.accuracy).toFixed(2)+"% · Ensemble "+(100*r.rEns.accuracy).toFixed(2)+"%","")}
+  lines.push("HONEST LIMITS: Synthetic data only. Scores demonstrate the evolution +",
+   "debate loop; they are not real-world performance. Real use needs consented",
+   "real data, calibration, fairness audit and external validation.","",
+   "Colab: https://colab.research.google.com/drive/1MkO5A3Qq4HaNdtgocJ6QACRm1e_ZuHxl");
+  const blob=new Blob([lines.join("\n")],{type:"text/plain"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="NeuroGenesis-AI-Report-Pavish-Kumar.txt";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.addEventListener("DOMContentLoaded",()=>{
+  drawChart([]);buildSliders();updateDebate();
+  $("runBtn").addEventListener("click",runExperiment);
+  $("dlReport").addEventListener("click",downloadReport)});
+</script>
+</body>
+</html>

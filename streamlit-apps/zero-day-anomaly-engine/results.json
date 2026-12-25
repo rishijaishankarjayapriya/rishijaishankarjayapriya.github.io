@@ -1,0 +1,388 @@
+{
+  "operating_point": {
+    "target_fpr": 0.01,
+    "ensemble_threshold": 1.8690057481464104,
+    "test_normal_fpr": 0.010166666666666666,
+    "rf_test_normal_fpr": 0.004833333333333334
+  },
+  "families": {
+    "BotnetC2": {
+      "group": "known",
+      "n": 1000,
+      "ensemble_detection": 0.137,
+      "ensemble_ci95": [
+        0.117,
+        0.15802499999999997
+      ],
+      "rf_detection": 0.636
+    },
+    "BruteForce": {
+      "group": "known",
+      "n": 1000,
+      "ensemble_detection": 0.171,
+      "ensemble_ci95": [
+        0.147,
+        0.19302499999999997
+      ],
+      "rf_detection": 0.695
+    },
+    "DoS": {
+      "group": "known",
+      "n": 1000,
+      "ensemble_detection": 0.826,
+      "ensemble_ci95": [
+        0.804,
+        0.849
+      ],
+      "rf_detection": 0.91
+    },
+    "PortScan": {
+      "group": "known",
+      "n": 1000,
+      "ensemble_detection": 0.874,
+      "ensemble_ci95": [
+        0.853,
+        0.895
+      ],
+      "rf_detection": 0.931
+    },
+    "CryptoMining": {
+      "group": "zero_day",
+      "n": 1000,
+      "ensemble_detection": 0.257,
+      "ensemble_ci95": [
+        0.23,
+        0.282
+      ],
+      "rf_detection": 0.266
+    },
+    "DNSTunneling": {
+      "group": "zero_day",
+      "n": 1000,
+      "ensemble_detection": 0.763,
+      "ensemble_ci95": [
+        0.736,
+        0.789025
+      ],
+      "rf_detection": 0.0
+    },
+    "DataExfiltration": {
+      "group": "zero_day",
+      "n": 1000,
+      "ensemble_detection": 0.222,
+      "ensemble_ci95": [
+        0.195,
+        0.250025
+      ],
+      "rf_detection": 0.0
+    },
+    "Slowloris": {
+      "group": "zero_day",
+      "n": 1000,
+      "ensemble_detection": 0.818,
+      "ensemble_ci95": [
+        0.793,
+        0.84
+      ],
+      "rf_detection": 0.01
+    }
+  },
+  "detectors": {
+    "isolation_forest": {
+      "weight": 0.25,
+      "known_detection": 0.58125,
+      "zero_day_detection": 0.56775
+    },
+    "autoencoder": {
+      "weight": 0.25,
+      "known_detection": 0.33825,
+      "zero_day_detection": 0.4785
+    },
+    "mahalanobis": {
+      "weight": 0.2,
+      "known_detection": 0.4565,
+      "zero_day_detection": 0.37925
+    },
+    "lof": {
+      "weight": 0.15,
+      "known_detection": 0.504,
+      "zero_day_detection": 0.493
+    },
+    "pca": {
+      "weight": 0.15,
+      "known_detection": 0.34925,
+      "zero_day_detection": 0.442
+    }
+  },
+  "known": {
+    "ensemble": {
+      "roc_auc": 0.909086125,
+      "pr_auc": 0.8964013213995718,
+      "detection_rate": 0.502
+    },
+    "random_forest": {
+      "roc_auc": 0.9786725416666667,
+      "pr_auc": 0.9761130496766142,
+      "detection_rate": 0.793
+    }
+  },
+  "zero_day": {
+    "ensemble": {
+      "roc_auc": 0.9240780833333333,
+      "pr_auc": 0.9132473053393946,
+      "detection_rate": 0.515
+    },
+    "random_forest": {
+      "roc_auc": 0.683148125,
+      "pr_auc": 0.6300966234451895,
+      "detection_rate": 0.069
+    }
+  },
+  "ablation": {
+    "without_isolation_forest": 0.4795,
+    "without_autoencoder": 0.52575,
+    "without_mahalanobis": 0.53025,
+    "without_lof": 0.517,
+    "without_pca": 0.5385
+  },
+  "alert_burden": {
+    "0.001": {
+      "precision": 0.048259382467319506,
+      "alerts_per_100k_flows": 1067.1499999999999,
+      "true_alerts_per_100k": 51.50000000000001,
+      "false_alerts_per_100k": 1015.6499999999999
+    },
+    "0.01": {
+      "precision": 0.3384817614196517,
+      "alerts_per_100k_flows": 1521.5,
+      "true_alerts_per_100k": 515.0,
+      "false_alerts_per_100k": 1006.4999999999999
+    },
+    "0.05": {
+      "precision": 0.7272299364556367,
+      "alerts_per_100k_flows": 3540.8333333333335,
+      "true_alerts_per_100k": 2575.0,
+      "false_alerts_per_100k": 965.8333333333331
+    }
+  },
+  "latency": {
+    "flows": 6000,
+    "seconds": 1.3146096780001244,
+    "ms_per_flow": 0.21910161300002073,
+    "flows_per_second": 4564.092369324116
+  },
+  "robustness": {
+    "noise": {
+      "0.1": 0.5125,
+      "0.25": 0.53,
+      "0.5": 0.591
+    },
+    "feature_dropout": {
+      "0.1": 0.433,
+      "0.25": 0.3105,
+      "0.5": 0.133
+    },
+    "drift_fpr": {
+      "0.1": 0.009,
+      "0.25": 0.0105,
+      "0.5": 0.022
+    },
+    "mimicry": {
+      "0.0": 0.5105,
+      "0.25": 0.141,
+      "0.5": 0.0,
+      "0.75": 0.0
+    },
+    "psi_drift_0.25_top": {
+      "burstiness": 0.7610381236334061,
+      "syn_ratio": 0.3179779004045248,
+      "rst_ratio": 0.21980090700857424,
+      "ack_ratio": 0.18478964960941224,
+      "payload_entropy": 0.17376325741923657
+    }
+  },
+  "alert_cards": [
+    {
+      "family": "Slowloris",
+      "ensemble_score": 4.301029995664029,
+      "alert": true,
+      "detector_percentiles": {
+        "isolation_forest": 1.0,
+        "autoencoder": 1.0,
+        "mahalanobis": 1.0,
+        "lof": 1.0,
+        "pca": 1.0
+      },
+      "top_deviating_features": [
+        {
+          "feature": "duration_s",
+          "value": 1855.4428862656957,
+          "normal_median": 2.823802117847909,
+          "robust_z": 652.6795657822547
+        },
+        {
+          "feature": "iat_std_ms",
+          "value": 2612.287133211296,
+          "normal_median": 21.36034260997456,
+          "robust_z": 133.81853120812445
+        },
+        {
+          "feature": "iat_mean_ms",
+          "value": 806.9226542741027,
+          "normal_median": 28.11071534656927,
+          "robust_z": 33.67346031291187
+        },
+        {
+          "feature": "fwd_packets",
+          "value": 76.94361121916543,
+          "normal_median": 16.00670009650081,
+          "robust_z": 4.50049695055399
+        }
+      ]
+    },
+    {
+      "family": "Slowloris",
+      "ensemble_score": 4.301029995664029,
+      "alert": true,
+      "detector_percentiles": {
+        "isolation_forest": 1.0,
+        "autoencoder": 1.0,
+        "mahalanobis": 1.0,
+        "lof": 1.0,
+        "pca": 1.0
+      },
+      "top_deviating_features": [
+        {
+          "feature": "iat_std_ms",
+          "value": 13121.793727520895,
+          "normal_median": 21.36034260997456,
+          "robust_z": 676.6230370221265
+        },
+        {
+          "feature": "duration_s",
+          "value": 1281.4019794452843,
+          "normal_median": 2.823802117847909,
+          "robust_z": 450.4443772264092
+        },
+        {
+          "feature": "iat_mean_ms",
+          "value": 1448.3653511426833,
+          "normal_median": 28.11071534656927,
+          "robust_z": 61.40749226131153
+        },
+        {
+          "feature": "rst_ratio",
+          "value": 0.20430197447397996,
+          "normal_median": 0.06856532444555889,
+          "robust_z": 3.0907028409712125
+        }
+      ]
+    },
+    {
+      "family": "Slowloris",
+      "ensemble_score": 4.161235994796825,
+      "alert": true,
+      "detector_percentiles": {
+        "isolation_forest": 1.0,
+        "autoencoder": 1.0,
+        "mahalanobis": 0.99975,
+        "lof": 1.0,
+        "pca": 1.0
+      },
+      "top_deviating_features": [
+        {
+          "feature": "duration_s",
+          "value": 676.6870426935603,
+          "normal_median": 2.823802117847909,
+          "robust_z": 237.40269708917646
+        },
+        {
+          "feature": "iat_mean_ms",
+          "value": 2752.581655998532,
+          "normal_median": 28.11071534656927,
+          "robust_z": 117.79783989965507
+        },
+        {
+          "feature": "iat_std_ms",
+          "value": 1885.039496931841,
+          "normal_median": 21.36034260997456,
+          "robust_z": 96.25698726001836
+        },
+        {
+          "feature": "payload_entropy",
+          "value": 0.5,
+          "normal_median": 4.7826376018038115,
+          "robust_z": 3.4392505460592395
+        }
+      ]
+    },
+    {
+      "family": "CryptoMining",
+      "ensemble_score": 0.011116639015287684,
+      "alert": false,
+      "detector_percentiles": {
+        "isolation_forest": 0.01075,
+        "autoencoder": 0.02125,
+        "mahalanobis": 0.00875,
+        "lof": 0.07575,
+        "pca": 0.026
+      },
+      "top_deviating_features": [
+        {
+          "feature": "dns_query_len",
+          "value": 32.982441647781194,
+          "normal_median": 21.69992805297263,
+          "robust_z": 1.0333624609221728
+        },
+        {
+          "feature": "fwd_packets",
+          "value": 28.8904074270324,
+          "normal_median": 16.00670009650081,
+          "robust_z": 0.9515264965788776
+        },
+        {
+          "feature": "unique_dst_ports",
+          "value": 0.6006565698846238,
+          "normal_median": 1.284234510907973,
+          "robust_z": 0.8211509049117305
+        },
+        {
+          "feature": "bwd_packets",
+          "value": 23.07802988246047,
+          "normal_median": 14.231055143128241,
+          "robust_z": 0.8158971427819999
+        }
+      ]
+    }
+  ],
+  "rf_permutation_importance": {
+    "syn_ratio": 0.0595,
+    "fwd_packets": 0.027749999999999997,
+    "bytes_per_packet": 0.027749999999999997,
+    "pkt_len_mean": 0.014375000000000027,
+    "unique_dst_ports": 0.01325000000000004,
+    "iat_mean_ms": 0.010375000000000023,
+    "rst_ratio": 0.007875000000000021,
+    "bwd_packets": 0.005875000000000019
+  },
+  "dataset": {
+    "train_normal": 12000,
+    "val_normal": 4000,
+    "test_normal": 6000,
+    "train_known": 6000,
+    "test_known": 4000,
+    "test_zero_day": 4000
+  },
+  "honesty": {
+    "data": "Synthetic telemetry generated in engine.py; not real traffic.",
+    "zero_day_protocol": "4 families held out of train/val/threshold tuning.",
+    "warning": "Perfect or near-perfect scores on synthetic data are not evidence of real-world performance."
+  },
+  "plots": [
+    "roc.png",
+    "per_family.png",
+    "scores.png",
+    "robustness.png",
+    "pca_map.png"
+  ]
+}

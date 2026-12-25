@@ -1,0 +1,30 @@
+services:
+  neurogenesis:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Set a real key before any public deployment (never commit it).
+      NEUROGENESIS_API_KEY: "${NEUROGENESIS_API_KEY:-}"
+      REQUIRE_AUTH: "${REQUIRE_AUTH:-0}"
+      RATE_LIMIT_PER_MINUTE: "120"
+    volumes:
+      - neurogenesis-data:/srv/neurogenesis/data
+      - neurogenesis-models:/srv/neurogenesis/models
+    restart: unless-stopped
+  streamlit:
+    build: .
+    profiles: ["streamlit"]
+    command: ["streamlit", "run", "streamlit_app.py",
+              "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      NEUROGENESIS_API_KEY: "${NEUROGENESIS_API_KEY:-}"
+    volumes:
+      - neurogenesis-data:/srv/neurogenesis/data
+      - neurogenesis-models:/srv/neurogenesis/models
+    restart: unless-stopped
+volumes:
+  neurogenesis-data:
+  neurogenesis-models:

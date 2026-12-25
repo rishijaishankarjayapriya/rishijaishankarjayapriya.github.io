@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroGenesis AI — Pavish Kumar</title>
+<style>
+:root{--bg:#070b16;--card:#0e1626;--line:#1d2c47;--txt:#eaf1ff;--mut:#93a7c9;--gold:#e8b64c;--grn:#3ddc97;--red:#ff7a7a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#16294d,var(--bg));color:var(--txt)}
+header{padding:28px 20px 8px;max-width:1080px;margin:auto}
+h1{margin:0;font-size:clamp(28px,5vw,44px)}h1 span{color:var(--gold)}
+.sub{color:var(--mut);max-width:760px;line-height:1.55}
+main{max-width:1080px;margin:auto;padding:16px 20px 48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{margin:0 0 12px;font-size:18px}
+.row{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;margin:10px 0}
+.row label{color:var(--mut);font-size:14px}.row output{text-align:right}
+input[type=range]{width:100%;accent-color:var(--gold)}
+button{background:var(--gold);border:0;color:#14100a;font-weight:700;padding:13px 18px;border-radius:12px;cursor:pointer;width:100%;font-size:16px}
+button:disabled{opacity:.55}
+.big{font-size:52px;font-weight:800;line-height:1}.big small{font-size:18px;color:var(--mut)}
+.bar{height:12px;background:#1a2740;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),var(--gold),var(--red));width:0;transition:width .5s}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:12px}
+.note{color:var(--mut);font-size:13px;line-height:1.55}.err{color:var(--red)}
+canvas{width:100%;height:150px}
+footer{max-width:1080px;margin:auto;padding:0 20px 32px;color:var(--mut);font-size:13px;line-height:1.6}
+</style></head><body>
+<header>
+<h1>Neuro<span>Genesis</span> AI</h1>
+<p class="sub">A self-evolving multi-agent ML system — genetic algorithm evolves the
+network, four specialist agents debate the decision. Final-year project by
+<b>Pavish Kumar</b>. Live production API: <span class="pill" id="health">checking…</span></p>
+</header>
+<main>
+<section class="card"><h2>1 · Profile input</h2><div id="sliders"></div>
+<button id="predictBtn">Run agent debate →</button>
+<p class="note">Sliders are standardized feature values (−2 … +2). The API validates
+the full −5 … +5 range server-side.</p></section>
+<section class="card"><h2>2 · Debate result</h2>
+<div class="big"><span id="prob">—</span><small> risk probability</small></div>
+<div class="bar"><i id="barFill"></i></div>
+<p id="verdict" class="note">Move the sliders and run the debate.</p>
+<table><thead><tr><th>Agent</th><th>Vote</th><th>Weight</th></tr></thead>
+<tbody id="agents"><tr><td colspan="3" class="note">No run yet</td></tr></tbody></table>
+<p class="note" id="factors"></p></section>
+<section class="card"><h2>3 · Held-out test metrics (real run)</h2>
+<table><thead><tr><th>Model</th><th>Accuracy</th><th>F1</th></tr></thead>
+<tbody id="metrics"><tr><td colspan="3" class="note">Loading /api/v1/metrics…</td></tr></tbody></table>
+<p class="note" id="honest"></p></section>
+<section class="card"><h2>4 · Evolution — fitness per generation</h2>
+<canvas id="evo" width="480" height="150"></canvas>
+<p class="note" id="genome"></p></section>
+</main>
+<footer><b>Honest limits:</b> trained on documented <b>synthetic</b> data (2,400 samples,
+nonlinear rule + 4% label noise). Scores prove the evolution + debate loop works —
+they do <b>not</b> prove real-world or medical performance. The champion alone does not
+beat the MLP baseline; the ensemble gain is the real finding, shown openly above.</footer>
+<script>
+const FEATURES=[["age_band","Age band"],["stress","Stress"],["sleep_deficit","Sleep deficit"],
+["activity","Activity"],["diet_score","Diet score"],["history","History"],
+["screen_time","Screen time"],["support","Support"]];
+const box=document.getElementById('sliders');
+FEATURES.forEach(([name,label])=>{
+  const d=document.createElement('div');d.className='row';
+  d.innerHTML='<label>'+label+'</label><input type="range" id="f_'+name+'" min="-2" max="2" step="0.1" value="0"><output id="o_'+name+'">0.0</output>';
+  box.appendChild(d);
+  d.querySelector('input').addEventListener('input',e=>{
+    document.getElementById('o_'+name).textContent=Number(e.target.value).toFixed(1);});
+});
+async function api(path,opts){const r=await fetch(path,opts);const j=await r.json();
+  if(!r.ok)throw new Error(j.error||r.status);return j;}
+document.getElementById('predictBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('predictBtn');btn.disabled=true;
+  const features={};FEATURES.forEach(([n])=>features[n]=Number(document.getElementById('f_'+n).value));
+  try{
+    const r=await api('/api/v1/predict',{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({features})});
+    document.getElementById('prob').textContent=Math.round(r.probability*100)+'%';
+    document.getElementById('barFill').style.width=(r.probability*100)+'%';
+    document.getElementById('verdict').innerHTML='<b>'+r.label.replace('_',' ')+
+      '</b> · confidence '+Math.round(r.confidence*100)+'% · model v'+r.model_version;
+    document.getElementById('agents').innerHTML=r.agents.map(a=>
+      '<tr><td>'+a.agent+'</td><td>'+Math.round(a.probability*100)+'%</td><td>'+a.weight+'</td></tr>').join('');
+    document.getElementById('factors').textContent='Top factors: '+
+      r.top_factors.map(f=>f.label+' ('+(f.contribution>0?'+':'')+f.contribution+')').join(' · ');
+  }catch(e){document.getElementById('verdict').innerHTML=
+    '<span class="err">API error: '+e.message+'. Start the server: python3 -m app.server</span>';}
+  btn.disabled=false;
+});
+(async()=>{
+  try{const h=await api('/health');
+    document.getElementById('health').textContent='API ok · v'+h.model_version;
+  }catch(e){document.getElementById('health').textContent='API offline';}
+  try{
+    const m=await api('/api/v1/metrics');
+    const names={logistic_regression:'Logistic regression',mlp_baseline:'MLP baseline',
+      evolved_mlp:'Evolved MLP (champion)',agent_debate_ensemble:'★ Agent-debate ensemble'};
+    document.getElementById('metrics').innerHTML=Object.entries(m.test_results).map(([k,v])=>
+      '<tr><td>'+(names[k]||k)+'</td><td>'+(v.accuracy*100).toFixed(1)+'%</td><td>'+v.f1.toFixed(3)+'</td></tr>').join('');
+    document.getElementById('honest').textContent=m.samples+' synthetic samples · train/val/test '+
+      m.split.train+'/'+m.split.val+'/'+m.split.test+' · seed '+m.seed+'. '+m.note;
+    document.getElementById('genome').textContent='Champion genome: hidden='+
+      m.champion_genome.hidden+', lr='+m.champion_genome.lr+', feature mask=['+
+      m.champion_genome.mask.join(',')+']';
+    const hist=m.evolution_history||[],c=document.getElementById('evo'),x=c.getContext('2d');
+    if(hist.length){const vals=hist.map(h=>h.mean_fitness),lo=Math.min(...vals)-.01,hi=Math.max(...vals)+.01;
+      x.strokeStyle='#e8b64c';x.lineWidth=2.5;x.beginPath();
+      vals.forEach((v,i)=>{const px=14+i*(c.width-28)/(vals.length-1),
+        py=c.height-16-(v-lo)/(hi-lo)*(c.height-32);i?x.lineTo(px,py):x.moveTo(px,py);});
+      x.stroke();x.fillStyle='#93a7c9';x.font='12px system-ui';
+      x.fillText('mean fitness '+vals[0].toFixed(3)+' → '+vals[vals.length-1].toFixed(3),14,16);}
+  }catch(e){document.getElementById('metrics').innerHTML=
+    '<tr><td colspan="3" class="err">Metrics unavailable: '+e.message+'</td></tr>';}
+})();
+</script></body></html>
