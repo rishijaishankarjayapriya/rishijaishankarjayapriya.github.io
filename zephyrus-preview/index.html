@@ -571,6 +571,9 @@ nav.sbs-nav .brand small{color:#e8c97a!important}
   <button id="soundBtn" aria-label="Toggle hero video sound">🔇 Sound off</button>
   <div class="scroll-cue">Scroll</div>
 </header>
+<script src="hero-data.js?v=20261226-0335"></script>
+<script>(function(){var v=document.getElementById('heroVideo');if(v&&window.__heroHQ){var src=v.querySelector('source');if(src){src.src=window.__heroHQ;v.load();v.play().catch(function(){});}}})();</script>
+
 
 <section class="booking wrap" id="about" aria-label="Charter booking">
   <div class="booking-card reveal in">
@@ -2696,14 +2699,12 @@ document.addEventListener("click",function(e){
 #backTopBtn.show{opacity:1;pointer-events:auto}
 @media(max-width:640px){#floatActions{left:10px;bottom:10px}#floatActions a,#floatActions button{padding:8px 11px;font-size:.75rem}}
 </style>
-<script src="hero-data.js?v=20261226-0310"></script>
 <div id="floatActions" aria-label="Quick actions">
 <a href="tel:+918344999680" aria-label="Call Manoj Kumar">📞 Call</a>
 <button type="button" id="shareBtn" aria-label="Share Zephyrus Aviation">↗ Share</button>
 <button type="button" id="backTopBtn" aria-label="Back to top">↑ Top</button>
 </div>
 <script>
-(function(){var v=document.getElementById('heroVideo');if(v&&window.__heroHQ){var src=v.querySelector('source');if(src){src.src=window.__heroHQ;v.load();v.play().catch(function(){});}}})();
 (function(){
 var topBtn=document.getElementById('backTopBtn');
 addEventListener('scroll',function(){topBtn.classList.toggle('show',scrollY>600)},{passive:true});
@@ -3035,6 +3036,54 @@ body.ar-immersive:not(.ar-navpeek) nav.sbs-nav{transform:translateY(-150%)!impor
 .ar-stage{aspect-ratio:auto!important;height:78svh!important}
 .ar-seatcard{max-height:calc(100% - 124px)!important}
 }
+</style>
+<style id="browser-fix-complete">
+/* Browser A-Z fix: header, floats, hero, gaps, AR, hangar, compass, acquisition */
+.sec{content-visibility:visible!important;contain-intrinsic-size:none!important;padding:72px 0!important}
+nav.sbs-nav{left:16px!important;right:16px!important;width:auto!important;max-width:1320px!important;margin-inline:auto!important;transform:none!important;gap:12px!important}
+nav.sbs-nav.shrunk{transform:translateY(-3px) scale(.995)!important}
+body.ar-immersive:not(.ar-navpeek) nav.sbs-nav{transform:translateY(-150%)!important}
+nav.sbs-nav .brand{flex:0 0 auto!important;min-width:0!important}
+.nav-pill{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+.nav-links{flex:0 1 auto!important;min-width:0!important;flex-wrap:nowrap!important}
+.nav-links a{white-space:nowrap!important}
+.nav-book,.nav-menu,.nav-login{flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:1500px){.nav-phone{display:none!important}}
+@media(max-width:1380px){.nav-pill .nav-links a[href="#about"],.nav-pill .nav-links a[data-page="estimator"]{display:none!important}.nav-links a{padding:9px 9px!important}}
+@media(max-width:1240px){.nav-login{display:none!important}}
+@media(max-width:1020px){.nav-links{display:none!important}}
+#heroVideo{opacity:1!important;transform:none!important;object-position:center center!important}
+.hero-inner{padding-top:140px!important;padding-bottom:132px!important}
+.hero-alt{top:96px!important;bottom:auto!important;right:28px!important;z-index:6!important}
+#soundBtn{bottom:60px!important;right:22px!important;z-index:6!important}
+.scroll-cue{bottom:56px!important;z-index:5!important;pointer-events:none!important}
+.mega-ticker{z-index:4!important}
+.booking{margin-top:20px!important;z-index:6!important}
+.book-form{grid-template-columns:1.15fr 1.15fr .95fr .55fr 1.45fr auto!important}
+.book-form .field{min-width:0!important}
+.book-form select{width:100%!important;min-width:0!important;text-overflow:ellipsis!important;font-size:.94rem!important}
+@media(max-width:1200px){.book-form{grid-template-columns:1fr 1fr 1fr!important}}
+@media(max-width:760px){.book-form{grid-template-columns:1fr 1fr!important}.sec{padding:56px 0!important}.hero-inner{padding-top:118px!important;padding-bottom:150px!important}.scroll-cue{display:none!important}#soundBtn{bottom:60px!important}}
+@media(max-height:700px){.scroll-cue{display:none!important}.hero-inner{padding-top:116px!important;padding-bottom:118px!important}.hero h1{font-size:clamp(2.6rem,7vw,4.6rem)!important}}
+body:has(#menu.open) #floatActions,body:has(#menu.open) .concierge-btn,body:has(#menu.open) #waFloat,body:has(#loginModal.open) #floatActions,body:has(#loginModal.open) .concierge-btn,body:has(#loginModal.open) #waFloat{opacity:0!important;pointer-events:none!important}
+#floatActions a,#floatActions button{min-height:36px!important;padding:7px 11px!important;font-size:.76rem!important}
+.concierge-btn{padding:9px 13px!important;font-size:.8rem!important}
+#waFloat{padding:11px 15px!important;font-size:.86rem!important}
+.ar-hot{transform:translate(-50%,-50%) scale(1)!important}
+.ar-hot.sel{transform:translate(-50%,-50%) scale(1.12)!important}
+.ar-hot.mini{width:36px!important;height:36px!important;min-height:36px!important;font-size:9.5px!important}
+.ar-hot::after{bottom:auto!important;top:calc(100% + 12px)!important}
+#hangar{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 12px!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}
+#hangar button{flex:0 0 auto!important;min-height:42px!important}
+.compass-grid{overflow:visible!important}
+.compass{width:min(440px,calc(100vw - 150px))!important;margin:34px auto!important}
+.pt{width:104px!important;padding:10px 6px!important;font-size:.78rem!important}
+@media(max-width:760px){.compass{width:min(360px,calc(100vw - 130px))!important}.pt{width:92px!important;font-size:.72rem!important}.compass .hub{width:88px!important;height:88px!important}}
+.ha-acq-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important}
+.ha-acq{min-width:0!important;overflow:hidden!important}
+.ha-acq .rowline{align-items:flex-start!important}
+.ha-acq .rowline span{min-width:0!important}
+.ha-acq .rowline b{white-space:normal!important;text-align:right!important;overflow-wrap:anywhere!important;min-width:0!important}
 </style>
 </body>
 
