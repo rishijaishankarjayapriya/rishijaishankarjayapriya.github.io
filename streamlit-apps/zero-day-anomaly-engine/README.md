@@ -1,8 +1,4 @@
-# Zero-Day Anomaly Detection Engine
-
-Production Streamlit + FastAPI project: anomaly ensemble detects held-out
-zero-day attack families on synthetic network telemetry.
-
-Run: `pip install -r requirements.txt && streamlit run streamlit_app.py`
-
-Honest limit: synthetic data, not real-world proof. See VIVA_AND_REPORT.md.
+# Zero-Day Anomaly Engine (Real Data)
+Real dataset: UNSW-NB15 sample (17,682 flows). Fuzzers+Worms held out as zero-day.
+Anomaly ensemble (Isolation Forest + Mahalanobis + PCA) vs supervised Random Forest vs hybrid.
+Honest held-out metrics in app.
