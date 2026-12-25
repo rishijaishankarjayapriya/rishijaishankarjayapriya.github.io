@@ -2693,6 +2693,156 @@ footer{padding-bottom:130px!important}
    setTimeout(function(){if(panelOpen())document.body.classList.remove('floats-hidden');},0);
  });
 })();</script>
+<style id="ar-mega-prime-css">
+/* ===== AR MEGA PRIME: immersive seat view + nav overlap fix ===== */
+/* Nav: never spill, brand never clipped */
+nav.sbs-nav{width:min(1320px,calc(100% - 24px))!important;box-sizing:border-box}
+nav.sbs-nav .brand{flex:none!important;min-width:max-content}
+.nav-pill{min-width:0!important;overflow:hidden}
+@media(max-width:1380px){.nav-pill .nav-links a{padding:10px 8px!important;letter-spacing:.13em!important}}
+@media(max-width:1180px){.nav-pill .nav-links a[href="#about"],.nav-pill .nav-links a[href="#estimator"]{display:none}}
+/* Immersive: while AR stage is on screen, nav + floats get out of the cabin */
+nav.sbs-nav{transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .45s}
+body.ar-immersive:not(.ar-navpeek) nav.sbs-nav{transform:translateX(-50%) translateY(-140%)!important;opacity:0;pointer-events:none}
+body.ar-immersive #floatActions,body.ar-immersive .concierge-btn,body.ar-immersive #waFloat,body.ar-immersive .concierge-panel{opacity:0!important;pointer-events:none!important;transform:translateY(18px)!important}
+#ar-booking{scroll-margin-top:96px}
+.ar-card{border-radius:34px!important;box-shadow:0 40px 110px rgba(0,0,0,.45),0 0 0 1px rgba(232,201,122,.35),0 0 90px rgba(201,162,75,.18)!important}
+.ar-stage{aspect-ratio:16/8.4!important;background:#04070f}
+@media(max-width:760px){.ar-stage{aspect-ratio:4/4.6!important}}
+.ar-stage:fullscreen{aspect-ratio:auto!important}
+.ar-hud{top:18px!important}.ar-hud-l{left:18px!important}.ar-hud-r{right:18px!important}
+.ar-corner{width:26px;height:26px;opacity:.8}
+.ar-full{bottom:88px!important;right:18px!important;z-index:10!important}
+.ar-switch{bottom:16px!important;max-width:calc(100% - 24px)!important;z-index:10!important;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.ar-switch button.sel{box-shadow:0 8px 22px rgba(201,162,75,.55)}
+/* Golden light sweep + seat-sit cinematic */
+.ar-sweep{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 30%,rgba(255,214,140,.34) 48%,rgba(255,244,214,.12) 54%,transparent 72%);transform:translateX(-70%)}
+.ar-stage.prime-sitting .ar-sweep{animation:arSweep 1s ease forwards}
+@keyframes arSweep{0%{opacity:0;transform:translateX(-70%)}25%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
+.ar-stage.prime-sitting .ar-scene.active img{animation:arSit 1.05s cubic-bezier(.22,.61,.36,1)}
+@keyframes arSit{0%{filter:blur(7px) brightness(1.35) saturate(1.25)}55%{filter:blur(1.5px) brightness(1.12)}100%{filter:blur(0) brightness(1)}}
+/* View modes */
+.ar-stage[data-view="window"] .ar-scene.active img{filter:saturate(1.22) contrast(1.06) brightness(1.05)}
+.ar-stage[data-view="sunset"] .ar-scene.active img{filter:saturate(1.4) contrast(1.05) brightness(1.02) sepia(.28)}
+.ar-stage[data-view="cabin"] .ar-scene.active img{filter:saturate(1.05) brightness(1.1)}
+/* Hotspots: prime rings + label tooltip */
+.ar-hot{width:50px!important;height:50px!important;border-width:2px!important;box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 0 rgba(232,201,122,.55)!important}
+.ar-hot::after{content:attr(data-label);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(5,9,18,.88);border:1px solid rgba(232,201,122,.6);color:#fff8ea;font-size:.68rem;font-weight:700;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ar-hot:hover::after,.ar-hot:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.ar-hot.sel{transform:translate(-50%,-50%) scale(1.14)}
+/* Seat view prime card inside stage */
+.ar-seatcard{position:absolute;left:18px;bottom:76px;z-index:9;width:min(360px,calc(100% - 36px));padding:18px 20px;border-radius:22px;background:linear-gradient(160deg,rgba(8,12,24,.82),rgba(8,12,24,.62));border:1px solid rgba(232,201,122,.65);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:#fff8ea;box-shadow:0 28px 70px rgba(0,0,0,.55);opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.22,.61,.36,1)}
+.ar-seatcard.show{opacity:1;transform:none;pointer-events:auto}
+.ar-seatcard small{letter-spacing:.26em;text-transform:uppercase;font-size:.62rem;font-weight:800;color:var(--gold2)}
+.ar-seatcard h3{font-family:var(--serif);font-size:2rem;line-height:1;margin:4px 0 2px}
+.ar-seatcard h3 em{color:var(--gold2)}
+.ar-seatcard p{margin:6px 0 10px;color:rgba(255,248,234,.86);font-size:.86rem;line-height:1.45}
+.ar-seatfeats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ar-seatfeats span{padding:5px 10px;border-radius:999px;border:1px solid rgba(232,201,122,.5);font-size:.68rem;font-weight:700;letter-spacing:.04em}
+.ar-viewmodes{display:flex;gap:6px;margin-bottom:12px}
+.ar-viewmodes button{flex:1;padding:8px 4px;border-radius:999px;border:1px solid rgba(255,248,234,.35);color:#fff8ea;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
+.ar-viewmodes button.sel{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14100a;border-color:var(--gold)}
+.ar-seatcard-actions{display:flex;gap:8px}
+.ar-seatcard-actions button{flex:1;padding:12px 10px;border-radius:999px;font-weight:800;font-size:.82rem}
+.ar-seatcard-book{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14100a}
+.ar-seatcard-next{border:1px solid rgba(255,248,234,.45);color:#fff8ea}
+.ar-seatcard-x{position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,248,234,.35);color:#fff8ea;font-size:.8rem}
+@media(max-width:760px){.ar-seatcard{bottom:70px;padding:14px 16px}.ar-seatcard h3{font-size:1.55rem}.ar-seatcard p{font-size:.8rem}.ar-hud{font-size:.58rem;padding:7px 10px}.ar-hud-r{display:none}}
+@media(prefers-reduced-motion:reduce){.ar-stage.prime-sitting .ar-sweep,.ar-stage.prime-sitting .ar-scene.active img{animation:none}nav.sbs-nav{transition:none}}
+</style>
+<script id="ar-mega-prime-js">(function(){
+"use strict";
+var stage=document.getElementById("arStage");if(!stage)return;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* light sweep layer */
+var sweep=document.createElement("div");sweep.className="ar-sweep";sweep.setAttribute("aria-hidden","true");stage.appendChild(sweep);
+/* seat view prime card */
+var card=document.createElement("div");card.className="ar-seatcard";card.id="arSeatCard";card.setAttribute("aria-live","polite");
+card.innerHTML='<button type="button" class="ar-seatcard-x" aria-label="Close seat view card">✕</button>'
++'<small>You are sitting in</small><h3>Seat <em id="arCardSeat">—</em></h3>'
++'<p id="arCardView"></p><div class="ar-seatfeats" id="arCardFeats"></div>'
++'<div class="ar-viewmodes" role="group" aria-label="Seat view mode">'
++'<button type="button" data-view="window">◉ Window</button>'
++'<button type="button" data-view="cabin" class="sel">Cabin</button>'
++'<button type="button" data-view="sunset">☀ Sunset</button></div>'
++'<div class="ar-seatcard-actions"><button type="button" class="ar-seatcard-book" id="arCardBook">Book this seat ✈</button>'
++'<button type="button" class="ar-seatcard-next" id="arCardNext">Try next seat →</button></div>';
+stage.appendChild(card);
+stage.dataset.view="cabin";
+function feats(label){
+ label=(label||"").toLowerCase();
+ if(label.indexOf("divan")>-1)return["Lie-flat divan","Legs stretched","Sunset windows","Rear cabin quiet"];
+ if(label.indexOf("facing")>-1)return["Walnut table","Facing seats","Dine / meet","Window light"];
+ if(label.indexOf("window")>-1)return["Oval window","Wing view","Golden clouds","Club seat"];
+ return["Aisle access","Full cabin view","Club seat","Easy movement"];
+}
+function viewText(code,label){
+ label=label||"";
+ if(/divan/i.test(label))return "Lie-flat on the rear divan — legs stretched, sunset windows running beside you, the quietest corner of the cabin.";
+ if(/facing/i.test(label))return "Walnut table in front of you, facing seats across — dine, meet or work, with window light over your shoulder.";
+ if(/window/i.test(label))return "Oval window at your shoulder, wing below, golden clouds beside you — this is your exact view at 41,000 ft.";
+ return "Aisle at your elbow, the full cabin length in front of you — move freely, first to the door on landing.";
+}
+var currentSeat="";
+function showSeat(code,label){
+ currentSeat=code;
+ document.getElementById("arCardSeat").textContent=code;
+ document.getElementById("arCardView").textContent=(label?label+" · ":"")+viewText(code,label);
+ document.getElementById("arCardFeats").innerHTML=feats(label).map(function(f){return "<span>"+f+"</span>"}).join("");
+ card.classList.add("show");
+ if(!reduced){stage.classList.remove("prime-sitting");void stage.offsetWidth;stage.classList.add("prime-sitting");
+  setTimeout(function(){stage.classList.remove("prime-sitting")},1150);}
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest(".ar-hot,.ar-seat,#arSwitch button[data-switch]"):null;
+ if(!b)return;
+ var code=b.dataset.seat||b.dataset.switch;
+ var label=b.dataset.label||"";
+ if(!label){var m=document.querySelector('.ar-seat[data-seat="'+code+'"]');label=m?m.dataset.label:"";}
+ setTimeout(function(){showSeat(code,label)},60);
+});
+card.querySelector(".ar-seatcard-x").addEventListener("click",function(){card.classList.remove("show")});
+card.querySelectorAll(".ar-viewmodes button").forEach(function(b){
+ b.addEventListener("click",function(){
+  stage.dataset.view=b.dataset.view;
+  card.querySelectorAll(".ar-viewmodes button").forEach(function(x){x.classList.toggle("sel",x===b)});
+ });
+});
+document.getElementById("arCardBook").addEventListener("click",function(){
+ var c=document.getElementById("arConfirm");if(c)c.click();
+});
+document.getElementById("arCardNext").addEventListener("click",function(){
+ var btns=[].slice.call(document.querySelectorAll("#arSwitch button[data-switch]"));
+ if(!btns.length)return;
+ var i=btns.findIndex(function(b){return b.dataset.switch===currentSeat});
+ btns[(i+1)%btns.length].click();
+});
+/* double-tap / double-click stage toggles closer seat zoom */
+var zoomed=false;
+stage.addEventListener("dblclick",function(e){
+ if(e.target.closest("button"))return;
+ zoomed=!zoomed;
+ stage.querySelectorAll(".ar-scene img").forEach(function(im){
+  im.style.setProperty("--seatScale",zoomed?"1.42":"1.14");
+ });
+});
+/* immersive nav/floats hide while AR stage dominates screen; peek at top edge */
+if("IntersectionObserver" in window){
+ new IntersectionObserver(function(en){
+  document.body.classList.toggle("ar-immersive",en[0].intersectionRatio>0.42);
+ },{threshold:[0,0.42,0.7]}).observe(stage);
+}
+var peekTimer=null;
+addEventListener("mousemove",function(e){
+ if(!document.body.classList.contains("ar-immersive"))return;
+ if(e.clientY<72){document.body.classList.add("ar-navpeek");clearTimeout(peekTimer);}
+ else{clearTimeout(peekTimer);peekTimer=setTimeout(function(){document.body.classList.remove("ar-navpeek")},700);}
+},{passive:true});
+var nav=document.querySelector("nav.sbs-nav");
+if(nav){nav.addEventListener("focusin",function(){document.body.classList.add("ar-navpeek")});
+ nav.addEventListener("focusout",function(){document.body.classList.remove("ar-navpeek")});}
+})();
+</script>
 </body>
 
 </html>
