@@ -1627,14 +1627,19 @@ estimate();
 </script>
 <style id="mega-visible-css">
 /* MEGA VISIBLE UPGRADE v20261226-0232 */
+/* route-map containment fix: SVG must stay inside its card, never spill into weather */
+#mega-explore .mega-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#route-map,#weather{min-width:0;overflow:hidden}
+#route-map .mega-route{position:static!important;inset:auto!important;width:100%!important;max-width:100%;height:auto!important;display:block;overflow:hidden;pointer-events:auto;z-index:auto}
+@media(max-width:680px){#mega-explore .mega-grid.two{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(3.4rem,9vw,7.5rem)!important;line-height:.98!important}
 .hero h1 em{background:linear-gradient(100deg,#8a6a1d,#e8c97a 30%,#fff3cf 50%,#e8c97a 70%,#8a6a1d);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:megaShine 3.2s linear infinite}
 @keyframes megaShine{to{background-position:-220% 0}}
 .hero .eyebrow{font-size:.85rem!important;background:rgba(6,11,22,.55);display:inline-block;padding:8px 18px;border:1px solid rgba(232,201,122,.6);border-radius:999px;color:#e8c97a!important;backdrop-filter:blur(6px)}
 .mega-ver{position:absolute;z-index:6;top:96px;right:18px;background:linear-gradient(135deg,#e8c97a,#c9a24b);color:#14100a;font-weight:800;font-size:.72rem;letter-spacing:.14em;padding:9px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(201,162,75,.55);animation:megaPulse 1.6s ease-in-out infinite}
 @keyframes megaPulse{50%{transform:scale(1.07)}}
-.mega-route{position:absolute;z-index:2;left:0;right:0;top:16%;height:220px;pointer-events:none;overflow:visible}
-.mega-route path{fill:none;stroke:rgba(232,201,122,.85);stroke-width:2.5;stroke-dasharray:8 9;animation:megaDash 1.2s linear infinite}
+.hero .mega-route{position:absolute;z-index:2;left:0;right:0;top:16%;height:220px;pointer-events:none;overflow:visible}
+.hero .mega-route path{fill:none;stroke:rgba(232,201,122,.85);stroke-width:2.5;stroke-dasharray:8 9;animation:megaDash 1.2s linear infinite}
 @keyframes megaDash{to{stroke-dashoffset:-34}}
 .mega-jet{position:absolute;z-index:3;top:13%;left:-90px;font-size:52px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6));animation:megaFly 9s cubic-bezier(.4,.1,.4,1) infinite;pointer-events:none}
 @keyframes megaFly{0%{left:-90px;transform:translateY(70px) rotate(8deg) scale(.8)}45%{transform:translateY(-30px) rotate(-4deg) scale(1.15)}100%{left:105%;transform:translateY(-90px) rotate(-10deg) scale(.9)}}
