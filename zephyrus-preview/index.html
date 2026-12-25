@@ -477,6 +477,18 @@ select,input,textarea{max-width:100%!important;width:100%!important;font-size:16
 table{display:block!important;overflow-x:auto!important;max-width:100%!important}
 footer{padding-bottom:150px!important}
 }
+</style><style id="hero-ivory-fix">
+/* Hero text ivory on phone AND laptop, both themes */
+.hero{color:#fff8e7!important}
+.hero .hero-scrim{background:linear-gradient(90deg,rgba(5,8,18,.82) 0%,rgba(5,8,18,.58) 48%,rgba(5,8,18,.18) 78%,rgba(5,8,18,.28) 100%),linear-gradient(to top,rgba(5,8,18,.72),transparent 48%)!important}
+.hero h1,.hero h2,.hero p,.hero .eyebrow,.hero .scroll-cue{color:#fff8e7!important;text-shadow:0 2px 22px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.95)!important}
+.hero h1 em,.hero h1 i{color:#f3c96b!important}
+.mega-ver{display:none!important}
+@media (max-width:760px){
+ .hero{min-height:94svh!important}
+ .hero video{object-fit:cover!important;object-position:62% 50%!important;width:100%!important;height:100%!important}
+ .hero .hero-scrim{background:linear-gradient(180deg,rgba(5,8,18,.68) 0%,rgba(5,8,18,.42) 42%,rgba(5,8,18,.84) 100%)!important}
+}
 </style></head>
 <body>
 <div id="preloader" aria-hidden="true"><div class="za-ring"><span>ZA</span></div><p>Zephyrus Aviation</p></div>
@@ -1705,7 +1717,7 @@ estimate();
 <script id="mega-visible-js">(function(){
 var hero=document.querySelector('.hero');
 if(hero&&!document.querySelector('.mega-ver')){
- var v=document.createElement('div');v.className='mega-ver';v.textContent='✦ NEW MEGA UPGRADE · v20261226-0232';hero.appendChild(v);
+ 
  var j=document.createElement('div');j.className='mega-jet';j.setAttribute('aria-hidden','true');j.textContent='✈️';hero.appendChild(j);
  var t=document.createElement('div');t.className='mega-ticker';var line=' <b>13 AIRCRAFT</b> · 9 PRIVATE JETS · 1 TURBOPROP · 3 HELICOPTERS · <b>UP TO 19 GUESTS</b> · ₹1.70L–₹25L / FLYING HOUR · WALK INSIDE IN AR · CHENNAI → ANYWHERE ✈ ';
  t.innerHTML='<div>'+line.repeat(4)+'</div>';hero.appendChild(t);
@@ -2676,7 +2688,7 @@ document.addEventListener("click",function(e){
 #backTopBtn.show{opacity:1;pointer-events:auto}
 @media(max-width:640px){#floatActions{left:10px;bottom:10px}#floatActions a,#floatActions button{padding:8px 11px;font-size:.75rem}}
 </style>
-<script src="hero-data.js?v=20261226-0232"></script>
+<script src="hero-data.js?v=20261226-0310"></script>
 <div id="floatActions" aria-label="Quick actions">
 <a href="tel:+918344999680" aria-label="Call Manoj Kumar">📞 Call</a>
 <button type="button" id="shareBtn" aria-label="Share Zephyrus Aviation">↗ Share</button>
