@@ -983,13 +983,17 @@ footer ul{list-style:none;display:grid;gap:8px}
       <li>Operations — <a href="mailto:ops@zebrasaerovision.com">ops@zebrasaerovision.com</a></li>
       <li>Call — Manoj Kumar, <a href="tel:+918344999680">+91 83449 99680</a></li>
       <li><a href="#helicopters">Helicopters</a> · <a href="#acquisition">Acquisition &amp; ACMI</a></li>
+      <li><a href="#" onclick="window.zephyrusCookieSettings&&window.zephyrusCookieSettings();return false">Cookie settings</a></li>
       <li><a href="planner.html" data-page="planner">Plan a journey</a> · <a href="estimator.html" data-page="estimator">Estimate a sector</a></li>
     </ul></div>
 </div></footer>
 
-<div id="cookie" role="dialog" aria-label="Cookie notice">
-  <span>We use only essential cookies to keep this site flying smoothly.</span>
-  <button class="pill-btn" id="cookieOk" style="margin-left:auto">Accept</button>
+<div id="cookie" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-describedby="cookieText">
+  <span id="cookieText"><strong>Your privacy, on board.</strong><br>We use essential cookies to keep this site flying smoothly and remember your choices. With your permission, we may also use analytics cookies to improve the experience.</span>
+  <span style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end">
+    <button class="pill-btn" id="cookieEssential" type="button">Essential only</button>
+    <button class="pill-btn" id="cookieOk" type="button">Accept all</button>
+  </span>
 </div>
 <script>
 (function(){
@@ -1233,11 +1237,15 @@ $("#passForm").addEventListener("submit",function(e){e.preventDefault();
   "Hello Zephyrus Aviation,\n\nName: "+$("#fName").value+"\nEmail: "+$("#fMail").value+
   "\nRoute: "+$("#fRoute").value+"\nDate: "+$("#fDate").value+
   "\nNotes: "+($("#fNote").value||"—")+"\n\nPlease share availability and an INR estimate.\n\nRegards,\n"+$("#fName").value);});
-/* cookie */
-var cookieShown=false;function showCookie(){if(cookieShown)return;cookieShown=true;$("#cookie").classList.add("show")}
-window.addEventListener("scroll",function(){if(window.scrollY>700)showCookie()},{passive:true});
-setTimeout(showCookie,9000);
-$("#cookieOk").addEventListener("click",function(){$("#cookie").classList.add("hide")});
+/* cookie consent */
+var cookieKey="zephyrus_cookie_consent_v1";
+function cookieChoice(){try{return localStorage.getItem(cookieKey)}catch(e){return null}}
+function showCookie(){var c=$("#cookie");if(!c)return;c.classList.remove("hide");c.classList.add("show")}
+function saveCookie(v){try{localStorage.setItem(cookieKey,v)}catch(e){}var c=$("#cookie");if(c){c.classList.remove("show");c.classList.add("hide")}}
+if(!cookieChoice())setTimeout(showCookie,1200);
+$("#cookieOk").addEventListener("click",function(){saveCookie("all")});
+$("#cookieEssential").addEventListener("click",function(){saveCookie("essential")});
+window.zephyrusCookieSettings=function(){try{localStorage.removeItem(cookieKey)}catch(e){}showCookie()};
 /* default dates = tomorrow */
 var tm=new Date(Date.now()+864e5).toISOString().slice(0,10);
 ["bDate","pDate","fDate"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=tm});
