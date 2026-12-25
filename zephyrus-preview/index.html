@@ -2642,5 +2642,57 @@ body:has(#cookie.show) #floatActions,body:has(#cookie.show) .concierge-btn,body:
    document.body.classList.toggle('seat-actions-visible',entries[0].isIntersecting);
  },{threshold:0.12,rootMargin:'-70px 0px -40px 0px'}).observe(target);
 })();</script>
+<style id="float-overlap-fix">
+/* Floating buttons: never cover hero text or cards.
+   Hidden on hero + while scrolling (JS adds .floats-hidden);
+   compact single-row dock when shown. */
+#floatActions{flex-direction:row!important;left:14px!important;bottom:14px!important;gap:6px!important}
+#floatActions a,#floatActions button{min-width:0!important;min-height:38px!important;padding:8px 13px!important;font-size:.8rem!important}
+#backTopBtn{display:none!important}
+#backTopBtn.show{display:flex!important;opacity:1!important;pointer-events:auto!important}
+.concierge-btn{left:14px!important;bottom:62px!important;padding:10px 15px!important;font-size:.85rem!important}
+.concierge-panel{left:14px!important;bottom:116px!important;max-height:min(560px,calc(100vh - 140px))!important}
+#waFloat{right:14px!important;bottom:14px!important;padding:12px 17px!important}
+#floatActions,.concierge-btn,#waFloat{transition:opacity .3s ease,transform .3s ease!important;will-change:opacity,transform}
+body.floats-hidden #floatActions,body.floats-hidden .concierge-btn,body.floats-hidden #waFloat{opacity:0!important;pointer-events:none!important;transform:translateY(18px)!important}
+footer{padding-bottom:130px!important}
+@media(max-width:640px){
+ #floatActions{left:10px!important;bottom:62px!important}
+ #floatActions a,#floatActions button{min-height:36px!important;padding:7px 11px!important;font-size:.75rem!important}
+ .concierge-btn{left:10px!important;bottom:12px!important;padding:10px 13px!important;font-size:.8rem!important}
+ .concierge-panel{left:10px!important;bottom:64px!important;width:calc(100vw - 20px)!important;max-height:calc(100vh - 84px)!important}
+ #waFloat{right:10px!important;bottom:12px!important;padding:11px 14px!important;font-size:.85rem!important}
+}
+@media(prefers-reduced-motion:reduce){#floatActions,.concierge-btn,#waFloat{transition:none!important}}
+</style>
+<script id="float-overlap-fix-js">(function(){
+ var hero=document.getElementById('top');
+ var timer=null,ticking=false;
+ function panelOpen(){var p=document.querySelector('.concierge-panel');return p&&p.classList.contains('open');}
+ function pastHero(){if(!hero)return scrollY>500;return scrollY>Math.max(320,hero.offsetHeight*0.72);}
+ function update(){
+   ticking=false;
+   if(!pastHero()&&!panelOpen())document.body.classList.add('floats-hidden');
+ }
+ function onScroll(){
+   if(!ticking){ticking=true;requestAnimationFrame(update);}
+   if(pastHero()&&!panelOpen()){
+     document.body.classList.add('floats-hidden');
+     clearTimeout(timer);
+     timer=setTimeout(function(){
+       if(pastHero())document.body.classList.remove('floats-hidden');
+     },850);
+   }
+ }
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',update,{passive:true});
+ if(!pastHero())document.body.classList.add('floats-hidden');
+ else document.body.classList.remove('floats-hidden');
+ var btn=document.getElementById('conciergeBtn');
+ if(btn)btn.addEventListener('click',function(){
+   setTimeout(function(){if(panelOpen())document.body.classList.remove('floats-hidden');},0);
+ });
+})();</script>
 </body>
+
 </html>
