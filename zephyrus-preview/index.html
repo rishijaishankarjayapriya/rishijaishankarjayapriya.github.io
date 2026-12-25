@@ -581,14 +581,33 @@ nav.sbs-nav .brand small{color:#e8c97a!important}
     <span class="city" style="bottom:12%;left:18%">Singapore</span>
   </div>
   <div class="hero-inner">
-    <p class="eyebrow">Zephyrus Aviation</p>
-    <h1>From the tarmac to the <em>sky.</em></h1>
-    <p>Private charter, aircraft management and complete trip support — planned in Chennai, flown anywhere. One email and our operations desk builds your sector.</p>
+    <p class="eyebrow">Zephyrus Aviation · Chennai → Anywhere</p>
+    <h1>Your jet. Your seat.<br><em>Your sky.</em></h1>
+    <p>Private jet &amp; helicopter charter from <strong>₹1.70 lakh/hr</strong>. See your live price, walk inside in AR, pick your seat — then book on WhatsApp in 30 seconds.</p>
     <div class="hero-ctas">
-      <a class="pill-btn" href="planner.html" data-page="planner">Plan my journey →</a>
-      <a class="ghost-btn" href="estimator.html" data-page="estimator">Estimate in ₹</a>
+      <a class="pill-btn wow-book-cta" id="wowBookBtn" href="#about">Book in 30 seconds →</a>
       <a class="ghost-btn ar-hero-cta" href="#ar-booking">◉ Walk inside in AR</a>
+      <a class="ghost-btn" href="estimator.html" data-page="estimator">Estimate in ₹</a>
     </div>
+    <div class="wow-trust" aria-label="Why Zephyrus">
+      <span><b data-count="13">13</b> aircraft</span>
+      <span><b data-count="19">19</b> guests max</span>
+      <span><b>Live ₹</b> price</span>
+      <span><b>Ops reply</b> within the hour</span>
+    </div>
+    <div class="wow-routes" aria-label="Popular sectors">
+      <span class="wow-routes-label">Popular sectors — tap, price ready:</span>
+      <button type="button" class="wow-chip" data-to="Dubai (DXB)">Chennai → Dubai</button>
+      <button type="button" class="wow-chip" data-to="Delhi (DEL)">Chennai → Delhi</button>
+      <button type="button" class="wow-chip" data-to="Singapore (SIN)">Chennai → Singapore</button>
+      <button type="button" class="wow-chip" data-to="Mumbai (BOM)">Chennai → Mumbai</button>
+    </div>
+    <ol class="wow-steps" aria-label="How booking works">
+      <li><b>1</b> Tap your route</li>
+      <li><b>2</b> See live price</li>
+      <li><b>3</b> WhatsApp confirm</li>
+      <li class="wow-free">No payment to enquire</li>
+    </ol>
   </div>
   <button id="soundBtn" aria-label="Toggle hero video sound">🔇 Sound off</button>
   <div class="scroll-cue">Scroll</div>
@@ -3340,6 +3359,62 @@ if(form)form.addEventListener("submit",function(ev){
 });
 })();
 </script>
+
+<style id="wow-marketing">
+.hero-inner>*{animation:wowUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.12s}.hero-inner>*:nth-child(3){animation-delay:.24s}
+.hero-inner>*:nth-child(4){animation-delay:.36s}.hero-inner>*:nth-child(5){animation-delay:.5s}
+.hero-inner>*:nth-child(6){animation-delay:.62s}.hero-inner>*:nth-child(7){animation-delay:.74s}
+@keyframes wowUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero h1 em{position:relative}
+.wow-book-cta{box-shadow:0 10px 34px rgba(212,175,55,.45);animation:wowPulse 2.2s ease-in-out infinite}
+@keyframes wowPulse{0%,100%{box-shadow:0 10px 34px rgba(212,175,55,.35)}50%{box-shadow:0 10px 44px rgba(212,175,55,.75)}}
+.wow-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;max-width:720px}
+.wow-trust span{background:rgba(8,12,24,.55);border:1px solid rgba(212,175,55,.45);color:#fff8e7;border-radius:999px;padding:8px 14px;font-size:13px;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.wow-trust b{color:#ffe9a8}
+.wow-routes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;max-width:860px}
+.wow-routes-label{color:#fff8e7;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.wow-chip{cursor:pointer;background:rgba(255,248,231,.92);color:#141a2e;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:9px 15px;font:600 13px Manrope,sans-serif;transition:transform .25s,background .25s}
+.wow-chip:hover,.wow-chip:focus-visible{background:#ffe9a8;transform:translateY(-2px)}
+.wow-steps{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:14px 0 0;padding:0;color:#fff8e7;font-size:13px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.wow-steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d4af37;color:#141a2e;font-size:12px;margin-right:6px}
+.wow-free{color:#ffe9a8;font-weight:700}
+.booking-card.wow-flash{outline:3px solid #d4af37;outline-offset:4px;transition:outline-color .4s}
+@media(max-width:760px){
+ .wow-trust{display:grid;grid-template-columns:1fr 1fr;max-width:100%}
+ .wow-trust span{text-align:center;padding:8px 6px;font-size:12px}
+ .wow-routes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;max-width:100%}
+ .wow-routes::-webkit-scrollbar{display:none}
+ .wow-routes-label{flex:none}.wow-chip{flex:none;min-height:44px}
+ .wow-steps{gap:8px 12px;font-size:12px}
+ .hero-inner{padding-bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){.hero-inner>*,.wow-book-cta{animation:none}}
+</style>
+<script id="wow-marketing-js">(function(){
+function flashBook(focusId){
+ var card=document.querySelector('.booking-card'),sec=document.getElementById('about');
+ if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+ if(card){card.classList.add('wow-flash');setTimeout(function(){card.classList.remove('wow-flash')},2400);}
+ if(focusId)setTimeout(function(){var el=document.getElementById(focusId);if(el)el.focus({preventScroll:true});},650);
+}
+var book=document.getElementById('wowBookBtn');
+if(book)book.addEventListener('click',function(e){e.preventDefault();flashBook('bTo');});
+document.querySelectorAll('.wow-chip').forEach(function(chip){
+ chip.addEventListener('click',function(){
+  var from=document.getElementById('bFrom'),to=document.getElementById('bTo');
+  if(from)from.value='Chennai (MAA)';
+  if(to)to.value=chip.getAttribute('data-to');
+  [from,to].forEach(function(el){if(el){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}});
+  flashBook('bDate');
+ });
+});
+document.querySelectorAll('[data-count]').forEach(function(el){
+ var target=+el.getAttribute('data-count'),start=null;
+ function step(ts){if(!start)start=ts;var k=Math.min(1,(ts-start)/1200);el.textContent=Math.round(target*k);if(k<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+});
+})();</script>
 </body>
 
 </html>
