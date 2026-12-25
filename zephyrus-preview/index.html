@@ -2611,5 +2611,36 @@ if(bp)bp.addEventListener('click',function(){
 });
 })();
 </script>
+
+<style id="alignment-fix">
+/* Alignment fix: floating dock, concierge, WhatsApp, seat actions */
+.ar-book-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%;align-items:stretch}
+.ar-book-actions>*{box-sizing:border-box;width:100%;min-height:54px;height:100%;margin:0!important;border-radius:16px!important;padding:12px 16px!important;white-space:normal!important;line-height:1.25;text-align:center;align-items:center;justify-content:center}
+.ar-book-actions .wa-btn{grid-column:1/-1}
+#floatActions{left:14px!important;bottom:14px!important;z-index:95!important;gap:8px}
+#floatActions a,#floatActions button{box-sizing:border-box;min-width:92px;min-height:40px;justify-content:center;white-space:nowrap}
+.concierge-btn{left:14px!important;bottom:172px!important;z-index:95!important;padding:11px 16px!important;white-space:nowrap}
+.concierge-panel{left:14px!important;bottom:228px!important;z-index:96!important;max-height:min(560px,calc(100vh - 252px))!important}
+#waFloat{right:14px!important;bottom:14px!important;z-index:95!important;padding:13px 18px!important;white-space:nowrap;transition:opacity .25s,transform .25s}
+#floatActions,.concierge-btn{transition:opacity .25s,transform .25s}
+body.seat-actions-visible #waFloat,body.seat-actions-visible #floatActions,body.seat-actions-visible .concierge-btn{opacity:0!important;pointer-events:none!important;transform:translateY(12px)}
+body:has(#cookie.show) #floatActions,body:has(#cookie.show) .concierge-btn,body:has(#cookie.show) #waFloat{opacity:0!important;pointer-events:none!important}
+@media(max-width:640px){
+ .ar-book-actions{grid-template-columns:1fr}
+ .ar-book-actions .wa-btn{grid-column:auto}
+ #floatActions{left:10px!important;bottom:10px!important}
+ #floatActions a,#floatActions button{min-width:82px;min-height:38px}
+ .concierge-btn{left:10px!important;bottom:160px!important;padding:10px 14px!important;font-size:.85rem}
+ .concierge-panel{left:10px!important;bottom:212px!important;width:calc(100vw - 20px)!important;max-height:calc(100vh - 232px)!important}
+ #waFloat{right:10px!important;bottom:10px!important;padding:12px 15px!important;font-size:.88rem}
+}
+</style>
+<script id="alignment-fix-js">(function(){
+ var target=document.querySelector('.ar-book-actions');
+ if(!target||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(entries){
+   document.body.classList.toggle('seat-actions-visible',entries[0].isIntersecting);
+ },{threshold:0.12,rootMargin:'-70px 0px -40px 0px'}).observe(target);
+})();</script>
 </body>
 </html>
