@@ -489,6 +489,14 @@ footer{padding-bottom:150px!important}
  .hero video{object-fit:cover!important;object-position:62% 50%!important;width:100%!important;height:100%!important}
  .hero .hero-scrim{background:linear-gradient(180deg,rgba(5,8,18,.68) 0%,rgba(5,8,18,.42) 42%,rgba(5,8,18,.84) 100%)!important}
 }
+</style><style id="toy-plane-brand-fix">.mega-jet,.hero .fly-plane{display:none!important;animation:none!important}
+nav.sbs-nav{left:16px!important;right:16px!important;width:auto!important;max-width:1320px!important;margin:0 auto!important;transform:none!important;box-sizing:border-box!important}
+nav.sbs-nav.shrunk{transform:translateY(-3px) scale(.995)!important}
+nav.sbs-nav .brand{flex:0 0 auto!important;color:#fff8ea!important;text-shadow:0 2px 16px rgba(0,0,0,.75)!important;padding-left:6px!important;overflow:visible!important}
+nav.sbs-nav .brand small{color:#e8c97a!important}
+.nav-pill{min-width:0!important;overflow:hidden!important}
+@media(max-width:1240px){.nav-pill .nav-links a[href="#about"],.nav-pill .nav-links a[data-page="estimator"]{display:none!important}}
+@media(max-width:760px){nav.sbs-nav{left:8px!important;right:8px!important;gap:8px!important}nav.sbs-nav .brand{font-size:1.15rem!important;padding-left:2px!important}}
 </style></head>
 <body>
 <div id="preloader" aria-hidden="true"><div class="za-ring"><span>ZA</span></div><p>Zephyrus Aviation</p></div>
@@ -1718,7 +1726,7 @@ estimate();
 var hero=document.querySelector('.hero');
 if(hero&&!document.querySelector('.mega-ver')){
  
- var j=document.createElement('div');j.className='mega-jet';j.setAttribute('aria-hidden','true');j.textContent='✈️';hero.appendChild(j);
+ 
  var t=document.createElement('div');t.className='mega-ticker';var line=' <b>13 AIRCRAFT</b> · 9 PRIVATE JETS · 1 TURBOPROP · 3 HELICOPTERS · <b>UP TO 19 GUESTS</b> · ₹1.70L–₹25L / FLYING HOUR · WALK INSIDE IN AR · CHENNAI → ANYWHERE ✈ ';
  t.innerHTML='<div>'+line.repeat(4)+'</div>';hero.appendChild(t);
 }
