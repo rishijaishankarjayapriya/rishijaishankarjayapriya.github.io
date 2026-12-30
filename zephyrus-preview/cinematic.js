@@ -92,3 +92,51 @@ t=t.replace(/Your seat is already warm/gi,'Your charter is already waiting')
 .replace(/tap a seat/gi,'explore the cabin').replace(/Seat:/gi,'Cabin:')
 .replace(/choose in AR/gi,'walk through in AR');n.nodeValue=t;}}
 fix();setTimeout(fix,800);setTimeout(fix,2500);})();
+
+/* GOATED PRIME v2: scroll-scrubbed VIDEO chapters (site's own films),
+   film grain, giant outline type, chapter rail, velocity-aware zoom. */
+(function(){try{
+var st=document.createElement('style');st.textContent=`
+.cine-scene{height:360vh}.cine-vid{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;will-change:transform,opacity;filter:saturate(1.12) contrast(1.06)}
+.cine-vid::after{content:''}.cine-grade{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.62) 100%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 32%,transparent 58%,rgba(0,0,0,.9))}
+.cine-grain{position:absolute;inset:-60px;z-index:2;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");animation:cineGrain .42s steps(4) infinite}
+@keyframes cineGrain{0%{transform:translate(0,0)}25%{transform:translate(-22px,14px)}50%{transform:translate(16px,-20px)}75%{transform:translate(-12px,-8px)}100%{transform:translate(0,0)}}
+.cine-giant{position:absolute;z-index:2;left:0;right:0;top:16vh;text-align:center;font:800 clamp(64px,13vw,190px)/1 system-ui;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(245,214,123,.34);white-space:nowrap;pointer-events:none;will-change:transform,opacity}
+.cine-rail{position:absolute;z-index:4;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;align-items:center}
+.cine-rail i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.32);transition:all .4s}.cine-rail i.on{background:#f5d67b;box-shadow:0 0 16px #d4af37;transform:scale(1.7)}
+.cine-rail b{writing-mode:vertical-rl;color:rgba(245,214,123,.85);font:700 10px system-ui;letter-spacing:.4em}
+@media(max-width:700px){.cine-rail{right:12px}.cine-giant{top:12vh}}
+`;document.head.appendChild(st);
+var scene=document.querySelector('.cine-scene');if(!scene)return;
+var sticky=scene.querySelector('.cine-sticky');
+var srcs=[].slice.call(document.querySelectorAll('video')).filter(function(v){return !v.closest('.cine-scene')&&(v.currentSrc||v.src||v.querySelector('source'));});
+var vids=[];
+for(var i=0;i<3;i++){var s=srcs[Math.min(i,srcs.length-1)];if(!s)break;
+var v=document.createElement('video');v.className='cine-vid';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
+var url=s.currentSrc||s.src||(s.querySelector('source')||{}).src;if(url)v.src=url;
+if(s.poster)v.poster=s.poster;sticky.insertBefore(v,sticky.firstChild);vids.push(v);}
+var grade=document.createElement('div');grade.className='cine-grade';sticky.appendChild(grade);
+var grain=document.createElement('div');grain.className='cine-grain';sticky.appendChild(grain);
+var giant=document.createElement('div');giant.className='cine-giant';giant.textContent='ZEPHYRUS';sticky.appendChild(giant);
+var rail=document.createElement('div');rail.className='cine-rail';rail.innerHTML='<b>MAA \u2192 DXB</b><i></i><i></i><i></i>';sticky.appendChild(rail);
+var dots=rail.querySelectorAll('i');
+function cl(x){return Math.max(0,Math.min(1,x))}function sg(p,a,b){return cl((p-a)/(b-a))}
+var lastY=scrollY,vel=0,tick=false;
+function upd(){tick=false;var vh=innerHeight,r=scene.getBoundingClientRect();
+var p=cl(-r.top/Math.max(scene.offsetHeight-vh,1));
+vel=vel*.82+Math.abs(scrollY-lastY)*.18;lastY=scrollY;
+var zoom=1+Math.min(vel,60)/900;
+var ps=[sg(p,0,.34),sg(p,.33,.67),sg(p,.66,1)];
+vids.forEach(function(v,i){var fade=i===0?1-sg(p,.30,.42):i===1?sg(p,.30,.42)*(1-sg(p,.63,.75)):sg(p,.63,.75);
+v.style.opacity=fade;v.style.transform='scale('+((1.18-ps[i]*.18)*zoom)+') translateY('+((ps[i]-.5)*-30)+'px)';
+if(fade>0.02){if(v.paused)v.play().catch(function(){});
+if(v.duration&&isFinite(v.duration)){var target=ps[i]*(v.duration-.08);
+if(Math.abs(v.currentTime-target)>0.45){try{v.currentTime=target;}catch(e){}}
+v.playbackRate=Math.max(.35,Math.min(2.4,.55+vel/26));}}
+else if(!v.paused)v.pause();});
+dots.forEach(function(d,i){d.classList.toggle('on',p>=i/3&&p<(i+1)/3||(i===2&&p>=.99));});
+giant.style.transform='translateX('+((p-.5)*-14)+'vw)';giant.style.opacity=.25+Math.sin(p*Math.PI)*.75;
+giant.textContent=p<.34?'DEPARTURE':p<.67?'THE CABIN':'DUBAI';}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+addEventListener('resize',upd);upd();setTimeout(upd,600);
+}catch(e){}})();
