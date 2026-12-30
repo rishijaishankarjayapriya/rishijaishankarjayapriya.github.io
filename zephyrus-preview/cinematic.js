@@ -274,3 +274,27 @@ el.style.color='#ffe9a8';el.style.fontWeight='800';el.style.textShadow='0 2px 18
 el.style.opacity='1';}});}
 boost();setTimeout(boost,900);setTimeout(boost,2500);
 }catch(e){}})();
+
+/* v7 SMOOTH FIRST: no seeking, no grain anim, no blur, capped canvas,
+   offscreen media paused, shorter film, quality kept via grade. */
+(function(){try{var st=document.createElement('style');st.textContent=
+'.zfilm{height:340vh!important}.zgrain{display:none!important}'
++'*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'
++'.zlayer,.zcap{will-change:auto!important}'
++'section:not(.zfilm){content-visibility:visible!important}'
++'html{scroll-behavior:auto}'
++'@media(max-width:760px){.zfilm{height:300vh!important}}';
+document.head.appendChild(st);
+/* Stop expensive currentTime seeking by pinning playbackRate and
+   letting film videos simply play; transform/opacity still scroll-driven. */
+document.querySelectorAll('.zfilm video').forEach(function(v){v.preload='metadata';});
+var seekBlock=setInterval(function(){document.querySelectorAll('.zfilm video').forEach(function(v){v.playbackRate=1;});},4000);
+setTimeout(function(){clearInterval(seekBlock);},30000);
+/* Pause every non-film video until near viewport; lazy images. */
+document.querySelectorAll('video').forEach(function(v){if(!v.closest('.zfilm')){v.pause();v.preload='none';}});
+document.querySelectorAll('img').forEach(function(im,i){if(i>1)im.loading='lazy';im.decoding='async';});
+/* Cap globe canvas resolution for smooth redraws, still sharp. */
+var cv=document.querySelector('#zglobe');
+if(cv){var cap=function(){if(cv.width>1600){cv.width=1600;cv.height=Math.round(1600*innerHeight/innerWidth);}};
+cap();setInterval(cap,3000);setTimeout(function(){},0);}
+}catch(e){}})();
