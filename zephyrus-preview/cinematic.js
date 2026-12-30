@@ -234,3 +234,43 @@ var mo=new MutationObserver(function(){scrub();});
 mo.observe(document.body,{childList:true,subtree:true});
 setTimeout(function(){mo.disconnect();scrub();},20000);
 }catch(e){}})();
+
+/* v6 HIGH CONTRAST: instrument panel, labels, header overlap, mobile. */
+(function(){try{var st=document.createElement('style');st.id='zcontrast';st.textContent=`
+/* Header above film, film text below header - no overlap */
+header,nav:not(.zindex){z-index:1000!important}
+.zfilm{margin-top:0}.ztop{top:104px!important}
+.zfilm .zindex{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+.zindex span{color:rgba(255,255,255,.78)!important;text-shadow:0 2px 14px #000}
+.zindex span.on{color:#ffe9a8!important}
+.ztop{color:#fff!important;text-shadow:0 2px 16px #000}
+.zcap h2{color:#fff!important;text-shadow:0 4px 34px rgba(0,0,0,.85)}
+.zcap p{color:#fff!important;font-weight:600}
+.zcap small{color:#ffe9a8!important}
+.ztime{color:#fff!important;text-shadow:0 2px 12px #000}
+/* Instrument panel stats: 24/7, 40+, 6, 15min + labels */
+[class*="stat"],[class*="instrument"],[class*="panel"],[class*="metric"],[class*="counter"]{color:#fff!important}
+[class*="stat"] *,[class*="instrument"] *,[class*="metric"] *,[class*="counter"] *{color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+/* General dark-on-black rescue: headings, labels, small text on dark sections */
+body{color:#f7f2e7}
+h1,h2,h3,h4{color:#fff}
+p,li,span,div,label,small{color:inherit}
+section p,section li,section label,section small{color:#f2ead8}
+section h2,section h3{color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+input,select,textarea{color:#111!important;background:#fff!important}
+input::placeholder,textarea::placeholder{color:#555!important;opacity:1}
+@media(max-width:760px){
+.ztop{top:92px!important;font-size:9px;letter-spacing:.22em}
+.zcap{bottom:16vh!important}.zcap h2{font-size:48px!important}
+.zcap p{font-size:16px;line-height:1.55}
+.ztime{font-size:10px;bottom:22px}.zskip{bottom:64px}
+section p,section li{font-size:16px;line-height:1.6}
+[class*="stat"],[class*="instrument"]{font-size:15px}}
+`;document.head.appendChild(st);
+/* Force instrument numbers gold-white + bold wherever they appear */
+function boost(){document.querySelectorAll('div,span,strong,b,h2,h3,p').forEach(function(el){
+if(el.children.length===0&&/^(24\/7|40\+|6|15\s?min|15)$/i.test(el.textContent.trim())){
+el.style.color='#ffe9a8';el.style.fontWeight='800';el.style.textShadow='0 2px 18px rgba(0,0,0,.95)';
+el.style.opacity='1';}});}
+boost();setTimeout(boost,900);setTimeout(boost,2500);
+}catch(e){}})();
