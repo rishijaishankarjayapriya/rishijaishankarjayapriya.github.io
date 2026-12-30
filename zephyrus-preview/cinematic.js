@@ -176,3 +176,61 @@ n.nodeValue=t.replace(/Your seat is already warm/gi,'Your charter is already wai
 .replace(/window seat is every seat/gi,'whole cabin is yours');}}
 scrub();setInterval(scrub,2500);
 }catch(e){}})();
+
+/* v5 10/10: bright sharp cabin, lazy performance, zero seat wording. */
+(function(){try{
+var st=document.createElement('style');st.textContent=
+'.zfilm .zlayer:nth-child(2){background:#1a1208}'
++'.zfilm .zlayer:nth-child(2) .zimg{filter:brightness(1.22) saturate(1.18) contrast(1.08);background-position:center 42%}'
++'.zfilm .zlayer:nth-child(2) video{opacity:.34!important;mix-blend-mode:screen;filter:brightness(1.35) saturate(1.2)}'
++'.zfilm .zshade{background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 54%),linear-gradient(180deg,rgba(0,0,0,.42),transparent 30%,transparent 58%,rgba(0,0,0,.86))}'
++'.zcap p{text-shadow:0 2px 18px rgba(0,0,0,.9)}'
++'section:not(.zfilm){content-visibility:auto;contain-intrinsic-size:auto 900px}'
++'img{content-visibility:auto}'
++'@media(max-width:760px){.zcap h2{font-size:52px}.zcap{bottom:15vh}}'
++'a:focus-visible,button:focus-visible{outline:2px solid #f5d67b;outline-offset:3px}';
+document.head.appendChild(st);
+/* Cabin: best image, correctly quoted, no dark video cover */
+var film=document.querySelector('.zfilm');
+var imgs=[].slice.call(document.querySelectorAll('img'));
+var cabin=imgs.find(function(i){return /cream leather|guest seated|inside the cabin aisle/i.test(i.alt||'');});
+if(film&&cabin&&(cabin.currentSrc||cabin.src)){
+var bg=film.querySelectorAll('.zlayer')[1].querySelector('.zimg');
+if(bg)bg.style.backgroundImage='url("'+(cabin.currentSrc||cabin.src)+'")';}
+/* Performance: lazy images, offscreen videos paused + preload none,
+   film grain only while film on screen, decode async. */
+document.querySelectorAll('img').forEach(function(im,i){
+if(i>2){im.loading='lazy';}im.decoding='async';});
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){
+var v=e.target;if(e.isIntersecting){v.preload='metadata';}
+else{v.pause();v.preload='none';}});},{rootMargin:'600px'});
+document.querySelectorAll('video').forEach(function(v){
+if(!v.closest('.zfilm')){v.preload='none';vio.observe(v);}});
+if(film){new IntersectionObserver(function(es){es.forEach(function(e){
+var g=film.querySelector('.zgrain');if(g)g.style.animationPlayState=e.isIntersecting?'running':'paused';
+if(!e.isIntersecting)film.querySelectorAll('video').forEach(function(v){v.pause();});
+});}).observe(film);}
+/* Zero legacy seat wording: text + attributes, observer for dynamic UI.
+   Keeps factual capacity like '9-12 guests' untouched. */
+var rules=[[/Your seat is already warm/gi,'Your charter is already waiting'],
+[/window seat is every seat/gi,'whole cabin is yours'],
+[/tap any seat[^.]*book that seat/gi,'walk through the cabin'],
+[/choose your actual seat/gi,'see the cabin'],
+[/book this seat|try next seat|change my seat/gi,'see the cabin'],
+[/can i choose my seat[^?]*/gi,'the whole cabin is yours'],
+[/Seat: tap a seat in the cabin above/gi,'Cabin: the whole aircraft is yours'],
+[/tap a seat/gi,'explore the cabin'],[/Choose in AR/gi,'Whole aircraft'],
+[/see every seat/gi,'see the whole cabin'],[/every seat/gi,'every guest'],
+[/seat map/gi,'cabin layout'],[/Seat is your preference/gi,'Cabin layout is your preference'],
+[/^Seat$/g,'Cabin'],[/\bseat\b/gi,'cabin place']];
+function clean(t){rules.forEach(function(r){t=t.replace(r[0],r[1]);});return t;}
+function scrub(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(/seat/i.test(n.nodeValue)&&!/SCRIPT|STYLE/.test(n.parentElement.tagName))n.nodeValue=clean(n.nodeValue);}
+document.querySelectorAll('[alt],[title],[aria-label]').forEach(function(el){
+['alt','title','aria-label'].forEach(function(a){var v=el.getAttribute(a);
+if(v&&/seat/i.test(v))el.setAttribute(a,clean(v));});});}
+scrub();setTimeout(scrub,800);setTimeout(scrub,2500);
+var mo=new MutationObserver(function(){scrub();});
+mo.observe(document.body,{childList:true,subtree:true});
+setTimeout(function(){mo.disconnect();scrub();},20000);
+}catch(e){}})();
