@@ -130,3 +130,21 @@ if(fades[2]>.01)drawGlobe(ps[2],performance.now()/1000);}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
 addEventListener('resize',upd);upd();setTimeout(upd,700);
 }catch(e){}})();
+
+/* v4.1 essential fix: best-suited exterior film (night jet), cabin film,
+   film first in page, overlays above video. Unnecessary layers removed. */
+(function(){try{
+var film=document.querySelector('.zfilm');if(!film)return;
+document.body.insertBefore(film,document.body.firstChild);
+var st=document.createElement('style');st.textContent=
+'.zfilm{z-index:40}.zfilm-pin{z-index:40}.zlayer{z-index:1}.zshade{z-index:8}.zgrain{z-index:9}'
++'.ztop,.zindex,.zcap{z-index:20}.ztime,.zskip,.zscroll{z-index:21}'
++'.zcap{text-shadow:0 2px 24px rgba(0,0,0,.8)}';document.head.appendChild(st);
+var all=[].slice.call(document.querySelectorAll('video')).filter(function(v){return !v.closest('.zfilm');});
+function src(v){return v?(v.currentSrc||v.src||(v.querySelector('source')||{}).src||''):'';}
+var ext=src(all[all.length-1]),cab=src(all[2]||all[1]);
+var fv=film.querySelectorAll('.zlayer video');
+if(fv[0]&&ext&&fv[0].src!==ext){fv[0].src=ext;fv[0].load();}
+if(fv[1]&&cab&&fv[1].src!==cab){fv[1].src=cab;fv[1].load();}
+scrollTo(0,0);
+}catch(e){}})();
