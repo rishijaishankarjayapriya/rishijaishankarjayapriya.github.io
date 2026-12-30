@@ -250,7 +250,7 @@ nav.sbs-nav .brand{color:#fff8ea;text-shadow:0 2px 16px rgba(0,0,0,.65);flex:non
 .hero-flight .jet{filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
 .lab-jet{width:min(330px,58%);fill:none;filter:drop-shadow(0 26px 28px rgba(0,0,0,.58))}
 @media(max-width:640px){.lab-jet{width:min(240px,62%)}}
-.glyph-box{height:auto;min-height:230px;padding:18px 10px 4px}
+.glyph-box{height:auto;min-height:230px;padding:18px 10px 4px}#glyph{width:min(920px,100%);height:340px;object-fit:cover;border-radius:16px;display:block}
 #glyph{width:min(620px,92%);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 30px 34px rgba(0,0,0,.58));animation:glyphFloat 5.5s ease-in-out infinite}
 .ultra-globe{box-shadow:var(--shadow),inset -54px -34px 90px rgba(0,0,0,.5),0 0 70px rgba(64,140,220,.28)}
 #loginModal{position:fixed;inset:0;z-index:170;display:none;place-items:center;background:rgba(3,6,14,.72);backdrop-filter:blur(10px);padding:20px}
@@ -1543,7 +1543,7 @@ function setFleet(k){
     "<div><b>"+f.pax+"</b><span>Capacity</span></div>"+
     "<div><b>"+f.range+"</b><span>Range</span></div>"+
     "<div><b>"+inr(f.rate)+"/hr</b><span>"+(f.est?"Estimate per flying hour — confirm with ops":"Per flying hour")+"</span></div>";
-  var ps=pdfSpecs[show];var gn=(show==="challenger605"?6:5),gal='<div class="fleet-gallery">';for(var gi=1;gi<=gn;gi++){gal+='<img src="fleet-images/'+show+'-'+gi+'.jpg" alt="'+f.name+' photo '+gi+'" loading="lazy">';}gal+='</div><a class="book-now fleet-book" href="https://wa.me/918344999680?text='+encodeURIComponent("Hello Manoj, I want to book the "+f.name+" ("+inr(f.rate)+"/hr, "+f.pax+"). Please confirm availability.")+'" target="_blank" rel="noopener">Book Now on WhatsApp</a>';
+  var ps=pdfSpecs[show];var _g=$("#glyph");if(_g){_g.src="fleet-images/"+show+"-2.jpg";_g.alt=f.name;}var gn=(show==="challenger605"?6:5),gal='<div class="fleet-gallery">';for(var gi=1;gi<=gn;gi++){gal+='<img src="fleet-images/'+show+'-'+gi+'.jpg" alt="'+f.name+' photo '+gi+'" loading="lazy">';}gal+='</div><a class="book-now fleet-book" href="https://wa.me/918344999680?text='+encodeURIComponent("Hello Manoj, I want to book the "+f.name+" ("+inr(f.rate)+"/hr, "+f.pax+"). Please confirm availability.")+'" target="_blank" rel="noopener">Book Now on WhatsApp</a>';
   if(ps){$("#fleetSpecs").innerHTML='<p class="eyebrow">'+ps.cat+'</p><h3>'+f.name+'</h3><p class="desc">'+ps.desc+'</p>'+
     '<div class="spec-grid">'+ps.rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+
     '<div><span>Charter rate</span><b>'+inr(f.rate)+' per flying hour</b></div></div>'+
