@@ -1,0 +1,25 @@
+name: Atara patch
+"on":
+  push:
+    paths:
+      - ".github/workflows/atara-patch.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Atara logo and Command Deck
+        run: |
+          python3 atara-preview/atara_patch.py
+          perl -i -pe 's/\\u2726/\x{2726}/g' atara-preview/index.html
+          grep -q 'command-deck' atara-preview/index.html
+          grep -q 'heroLogo' atara-preview/index.html
+          rm atara-preview/atara_patch.py .github/workflows/atara-patch.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A atara-preview .github/workflows/atara-patch.yml
+          git commit -m "Show Atara logo and add premium Command Deck"
+          git push
