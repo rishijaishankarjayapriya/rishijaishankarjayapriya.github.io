@@ -83,3 +83,12 @@ size();addEventListener('resize',size);
 (function draw(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(function(pt){pt.y-=pt.s;if(pt.y<-4){pt.y=cv.height+4;pt.x=Math.random()*cv.width;}
 ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,7);ctx.fillStyle='rgba(245,214,123,'+pt.o+')';ctx.fill();});requestAnimationFrame(draw);})();}
 }catch(err){}})();
+
+/* Seat-copy cleanup: whole aircraft charter, no seat selection. */
+(function(){function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+while(n=w.nextNode()){var t=n.nodeValue;if(!/seat/i.test(t))continue;
+t=t.replace(/Your seat is already warm/gi,'Your charter is already waiting')
+.replace(/Your seat\./gi,'Your charter.').replace(/Your seat/gi,'Your charter')
+.replace(/tap a seat/gi,'explore the cabin').replace(/Seat:/gi,'Cabin:')
+.replace(/choose in AR/gi,'walk through in AR');n.nodeValue=t;}}
+fix();setTimeout(fix,800);setTimeout(fix,2500);})();
