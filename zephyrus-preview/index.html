@@ -1446,7 +1446,7 @@ $$("#menu a.big").forEach(function(a){a.addEventListener("click",function(){menu
 document.addEventListener("keydown",function(e){if(e.key==="Escape")menu.classList.remove("open")});
 /* sound */
 var vid=$("#heroVideo"),sb=$("#soundBtn");
-sb.addEventListener("click",function(){
+if(sb&&vid)sb.addEventListener("click",function(){
   vid.muted=!vid.muted;
   sb.textContent=vid.muted?"🔇 Sound off":"🔊 Sound on";
   if(!vid.muted)vid.play();
@@ -1454,7 +1454,7 @@ sb.addEventListener("click",function(){
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.14});
 $$(".reveal").forEach(function(el){io.observe(el)});
-/* scroll reveal only — no blanket timeout */
+setTimeout(function(){$$(".reveal").forEach(function(el){el.classList.add("in")});$$(".sec").forEach(function(el){el.classList.add("mega-in")});},1200);
 /* clocks */
 function tick(){
   var now=new Date(),fmt=function(tz){return new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:tz}).format(now)};
@@ -1462,7 +1462,7 @@ function tick(){
   $("#clkGST").textContent=fmt("Asia/Dubai");
   $("#clkUTC").textContent=fmt("UTC");
 }
-tick();setInterval(tick,1000);
+try{tick();}catch(e){}setInterval(function(){try{tick();}catch(e){}},1000);
 /* booking */
 var bookType="Private Charter";
 $$("#bookTabs button").forEach(function(b){b.addEventListener("click",function(){
