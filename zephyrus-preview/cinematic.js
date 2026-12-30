@@ -148,3 +148,13 @@ if(fv[0]&&ext&&fv[0].src!==ext){fv[0].src=ext;fv[0].load();}
 if(fv[1]&&cab&&fv[1].src!==cab){fv[1].src=cab;fv[1].load();}
 scrollTo(0,0);
 }catch(e){}})();
+
+/* v4.2: old hero is unnecessary duplicate - hide it, film is the hero. */
+(function(){try{function hideOld(){
+var vids=[].slice.call(document.querySelectorAll('video')).filter(function(v){return !v.closest('.zfilm');});
+if(vids[0]){var el=vids[0];el.pause();
+var host=el.closest('section,header');
+if(host&&host.offsetHeight<innerHeight*2.2&&!/aircraft collection/i.test(host.textContent))host.style.display='none';
+else{el.style.display='none';if(el.parentElement)el.parentElement.style.display='none';}}
+document.querySelectorAll('button').forEach(function(b){if(/hero video sound/i.test(b.getAttribute('aria-label')||''))b.style.display='none';});}
+hideOld();setTimeout(hideOld,600);setTimeout(hideOld,2000);}catch(e){}})();
