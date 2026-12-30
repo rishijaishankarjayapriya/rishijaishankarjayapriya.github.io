@@ -303,7 +303,7 @@ nav.sbs-nav .brand{flex:0 1 auto;min-width:0}
 #hangar{gap:6px;flex-wrap:wrap!important}
 #hangar button{padding:8px 11px;letter-spacing:.04em;font-size:.68rem}
 .scale-rows{gap:10px}
-.scale-row{grid-template-columns:218px 1fr 158px;cursor:pointer;padding:9px 12px;border:1px solid transparent;border-radius:16px}
+.scale-row{grid-template-columns:218px 1fr auto auto;align-items:center}.fleet-pic{width:100%;max-width:340px;height:74px;object-fit:cover;border-radius:12px;justify-self:center}.scale-row .pr{text-align:center}.book-now{background:linear-gradient(135deg,#e8c476,#b98a2e);color:#1a1405;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}.fleet-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.fleet-gallery img{width:100%;height:150px;object-fit:cover;border-radius:12px}.fleet-book{display:inline-block;margin:8px 0 16px}.scale-row{cursor:pointer;padding:9px 12px;border:1px solid transparent;border-radius:16px}
 .scale-row:hover{border-color:var(--line);background:rgba(201,162,75,.06)}
 .scale-row.active{border-color:rgba(201,162,75,.65);background:rgba(201,162,75,.10);opacity:1!important}
 .scale-row .pr b{color:var(--gold2);font-size:1.02rem}
@@ -1526,8 +1526,8 @@ var pdfSpecs={
 var order=["global7500","global6000","g550","legacy600","challenger605","falcon2000lx","g150","premieria","cj2","kingairb200"];
 $("#scaleRows").innerHTML=order.map(function(k){var f=fleet[k];
   return '<div class="scale-row" id="row-'+k+'" data-k="'+k+'" role="button" tabindex="0" aria-label="Inspect '+f.name+', '+inr(f.rate)+(f.est?' estimate':'')+' per flying hour"><div class="nm">'+f.name+"<small>"+f.len.toFixed(1)+' m · '+f.pax+' · '+f.range+'</small></div>'+
-  '<div class="bar"><i data-w="'+(f.len/34*100)+'"></i></div>'+
-   '<div class="pr"><b>'+inr(f.rate)+'</b>/hr<small>'+(f.est?'estimate · ':'')+'per flying hour</small></div></div>'}).join("");
+  '<img class="fleet-pic" src="fleet-images/'+k+'.jpg" alt="'+f.name+'" loading="lazy">'+
+   '<div class="pr"><b>'+inr(f.rate)+'</b>/hr<small>'+(f.est?'estimate · ':'')+'per flying hour</small></div><a class="book-now" href="planner.html?aircraft='+k+'">Book Now</a></div>'}).join("");
 $$("#scaleRows .scale-row").forEach(function(row){
   function pick(){setFleet(row.dataset.k)}
   row.addEventListener("click",pick);
@@ -1543,21 +1543,21 @@ function setFleet(k){
     "<div><b>"+f.pax+"</b><span>Capacity</span></div>"+
     "<div><b>"+f.range+"</b><span>Range</span></div>"+
     "<div><b>"+inr(f.rate)+"/hr</b><span>"+(f.est?"Estimate per flying hour — confirm with ops":"Per flying hour")+"</span></div>";
-  var ps=pdfSpecs[show];
+  var ps=pdfSpecs[show];var gn=(show==="challenger605"?6:5),gal='<div class="fleet-gallery">';for(var gi=1;gi<=gn;gi++){gal+='<img src="fleet-images/'+show+'-'+gi+'.jpg" alt="'+f.name+' photo '+gi+'" loading="lazy">';}gal+='</div><a class="book-now fleet-book" href="https://wa.me/918344999680?text='+encodeURIComponent("Hello Manoj, I want to book the "+f.name+" ("+inr(f.rate)+"/hr, "+f.pax+"). Please confirm availability.")+'" target="_blank" rel="noopener">Book Now on WhatsApp</a>';
   if(ps){$("#fleetSpecs").innerHTML='<p class="eyebrow">'+ps.cat+'</p><h3>'+f.name+'</h3><p class="desc">'+ps.desc+'</p>'+
     '<div class="spec-grid">'+ps.rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+
     '<div><span>Charter rate</span><b>'+inr(f.rate)+' per flying hour</b></div></div>'+
     '<div class="feat-grid">'+ps.feats.map(function(x){return '<div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'}).join("")+'</div>'+
     '<p class="spec-note">'+ps.note+' Charges may vary with Aviation Turbine Fuel (ATF) prices; ground handling is billed at airport-specific rates.</p>';}
-  order.forEach(function(key){
+  $("#fleetSpecs").innerHTML+=gal;order.forEach(function(key){
     var row=$("#row-"+key);
     row.classList.toggle("dim",!(k==="all"||k===key));
     row.classList.toggle("active",k===key);
-    row.querySelector(".bar i").style.width=row.querySelector(".bar i").dataset.w+"%";
+    
   });
 }
 $$("#hangar button").forEach(function(b){b.addEventListener("click",function(){setFleet(b.dataset.k)})});
-setFleet("challenger605");
+var _ak=new URLSearchParams(location.search).get("aircraft");if(_ak&&fleet[_ak]){setFleet(_ak);setTimeout(function(){var el=$("#fleetSpecs");if(el)el.scrollIntoView();},300);}else{setFleet("challenger605");}
 /* compass services */
 var services=[
  {t:"Private Charter",d:"N",p:"The whole aircraft, your schedule. Domestic hops to intercontinental sectors, quoted in rupees with no hidden positioning surprises.",li:["One-way, return & multi-city sectors","Catering and ground transfers arranged","Quote from ops@zephyrusaviationz.com within the hour"]},
