@@ -140,3 +140,47 @@ giant.textContent=p<.34?'DEPARTURE':p<.67?'THE CABIN':'DUBAI';}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
 addEventListener('resize',upd);upd();setTimeout(upd,600);
 }catch(e){}})();
+
+/* BEYOND EXPECTATIONS v3: private intro, gold cursor aura, magnetic CTAs,
+   private-viewing end card, stronger no-seat-selection copy. */
+(function(){try{
+function seatFix(){document.querySelectorAll('h1').forEach(function(h){h.innerHTML=h.innerHTML.replace(/seat/gi,'charter');});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var t=n.nodeValue;if(!/seat/i.test(t))continue;
+n.nodeValue=t.replace(/Your seat is already warm/gi,'Your charter is already waiting')
+.replace(/Seat: tap a seat in the cabin above/gi,'Cabin: the whole aircraft is yours')
+.replace(/tap a seat/gi,'explore the cabin').replace(/Choose in AR/gi,'Whole aircraft')
+.replace(/^Seat$/,'Cabin').replace(/window seat is every seat/gi,'whole cabin is yours');}}
+seatFix();setTimeout(seatFix,900);setTimeout(seatFix,3000);
+var st=document.createElement('style');st.textContent=`
+#cineIntro{position:fixed;inset:0;z-index:10001;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .8s ease,visibility .8s}
+#cineIntro.done{opacity:0;visibility:hidden}#cineIntro .z{font:italic 600 clamp(44px,8vw,96px) Georgia,serif;color:#f5d67b;letter-spacing:.06em}
+#cineIntro .s{color:rgba(255,255,255,.75);font:700 11px system-ui;letter-spacing:.5em}
+#cineIntro .line{width:min(340px,70vw);height:1px;background:rgba(212,175,55,.25);overflow:hidden}#cineIntro .line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a1c,#f5d67b);transition:width 1.15s ease}
+#cineAura{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 62%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+.cine-end{position:relative;z-index:2;background:linear-gradient(180deg,#050505,#120d04 55%,#050505);border-block:1px solid rgba(212,175,55,.45);padding:84px 6vw;text-align:center;color:#fff}
+.cine-end small{color:#f5d67b;letter-spacing:.42em;font:700 11px system-ui}.cine-end h2{font:italic 600 clamp(38px,6vw,72px)/1.05 Georgia,serif;margin:16px auto;max-width:900px}
+.cine-end p{color:rgba(255,255,255,.78);max-width:680px;margin:0 auto 30px;line-height:1.65}
+.cine-end a{display:inline-block;margin:6px;padding:16px 30px;border-radius:999px;background:linear-gradient(135deg,#f5d67b,#b98a24);color:#171106;font:800 14px system-ui;text-decoration:none;box-shadow:0 18px 44px rgba(212,175,55,.28)}
+.cine-end a.ghost{background:transparent;color:#f5d67b;border:1px solid rgba(212,175,55,.65);box-shadow:none}
+.cine-mag{transition:transform .25s ease}
+@media(pointer:coarse){#cineAura{display:none}}
+`;document.head.appendChild(st);
+if(!sessionStorage.getItem('cineIntro')){sessionStorage.setItem('cineIntro','1');
+var intro=document.createElement('div');intro.id='cineIntro';
+intro.innerHTML='<div class="z">Zephyrus</div><div class="s">PRIVATE AVIATION \u00b7 CHENNAI \u2192 DUBAI</div><div class="line"><i></i></div>';
+document.body.appendChild(intro);requestAnimationFrame(function(){intro.querySelector('i').style.width='100%';});
+setTimeout(function(){intro.classList.add('done');setTimeout(function(){intro.remove();},900);},1350);}
+var aura=document.createElement('div');aura.id='cineAura';document.body.appendChild(aura);
+addEventListener('pointermove',function(e){aura.style.left=e.clientX+'px';aura.style.top=e.clientY+'px';},{passive:true});
+document.querySelectorAll('a[href^="aircraft.html"],a[href*="wa.me"]').forEach(function(a){a.classList.add('cine-mag');
+a.addEventListener('pointermove',function(e){var b=a.getBoundingClientRect();a.style.transform='translate('+((e.clientX-b.left-b.width/2)*.14)+'px,'+((e.clientY-b.top-b.height/2)*.22)+'px)';});
+a.addEventListener('pointerleave',function(){a.style.transform='';});});
+var scene=document.querySelector('.cine-scene');
+if(scene){var end=document.createElement('section');end.className='cine-end';
+end.innerHTML='<small>THE ZEPHYRUS PRIVATE VIEWING</small><h2>Don\u2019t compare charters. Experience yours.</h2>'
++'<p>Walk the cabin in AR, see the honest rupee price live, and let Manoj Kumar\u2019s desk confirm your sector on WhatsApp \u2014 the whole aircraft, your schedule, Chennai to Dubai and beyond.</p>'
++'<a href="https://wa.me/918344999680?text=Hello%20Zephyrus%2C%20I%20would%20like%20a%20private%20viewing%20and%20charter%20quote." target="_blank" rel="noopener">Request private viewing \u2192</a>'
++'<a class="ghost" href="#fleet">Explore the 10 aircraft</a>';
+var mq=document.querySelector('.cine-marquee');(mq||scene).after(end);}
+}catch(e){}})();
