@@ -1527,7 +1527,7 @@ var order=["global7500","global6000","g550","legacy600","challenger605","falcon2
 $("#scaleRows").innerHTML=order.map(function(k){var f=fleet[k];
   return '<div class="scale-row" id="row-'+k+'" data-k="'+k+'" role="button" tabindex="0" aria-label="Inspect '+f.name+', '+inr(f.rate)+(f.est?' estimate':'')+' per flying hour"><div class="nm">'+f.name+"<small>"+f.len.toFixed(1)+' m · '+f.pax+' · '+f.range+'</small></div>'+
   '<img class="fleet-pic" src="fleet-images/'+k+'.jpg" alt="'+f.name+'" loading="lazy">'+
-   '<div class="pr"><b>'+inr(f.rate)+'</b>/hr<small>'+(f.est?'estimate · ':'')+'per flying hour</small></div><a class="book-now" href="planner.html?aircraft='+k+'">Book Now</a></div>'}).join("");
+   '<div class="pr"><b>'+inr(f.rate)+'</b>/hr<small>'+(f.est?'estimate · ':'')+'per flying hour</small></div><a class="book-now" href="aircraft.html?aircraft='+k+'">Book Now</a></div>'}).join("");
 $$("#scaleRows .scale-row").forEach(function(row){
   function pick(){setFleet(row.dataset.k)}
   row.addEventListener("click",pick);
