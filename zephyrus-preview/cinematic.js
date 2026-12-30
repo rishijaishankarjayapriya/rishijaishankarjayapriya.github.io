@@ -158,3 +158,21 @@ if(host&&host.offsetHeight<innerHeight*2.2&&!/aircraft collection/i.test(host.te
 else{el.style.display='none';if(el.parentElement)el.parentElement.style.display='none';}}
 document.querySelectorAll('button').forEach(function(b){if(/hero video sound/i.test(b.getAttribute('aria-label')||''))b.style.display='none';});}
 hideOld();setTimeout(hideOld,600);setTimeout(hideOld,2000);}catch(e){}})();
+
+/* v4.3 top quality: cabin uses site's cream-leather cabin image over
+   window film, chapter index transparent, seat copy scrubbed repeatedly. */
+(function(){try{
+var st=document.createElement('style');st.textContent=
+'.zfilm .zindex{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;padding:0!important}'
++'.zfilm .zlayer:nth-child(2) video{opacity:.55;mix-blend-mode:screen}';document.head.appendChild(st);
+var film=document.querySelector('.zfilm');
+var cabinImg=[].slice.call(document.querySelectorAll('img')).find(function(i){return /cream leather private jet cabin|guest seated/i.test(i.alt||'');});
+if(film&&cabinImg){var layer=film.querySelectorAll('.zlayer')[1];var bg=layer.querySelector('.zimg');
+if(bg)bg.style.backgroundImage='url('+cabinImg.currentSrc||cabinImg.src+')';}
+function scrub(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var t=n.nodeValue;if(!/seat/i.test(t))continue;
+n.nodeValue=t.replace(/Your seat is already warm/gi,'Your charter is already waiting')
+.replace(/Choose in AR/gi,'Whole aircraft').replace(/^Seat$/,'Cabin')
+.replace(/window seat is every seat/gi,'whole cabin is yours');}}
+scrub();setInterval(scrub,2500);
+}catch(e){}})();
