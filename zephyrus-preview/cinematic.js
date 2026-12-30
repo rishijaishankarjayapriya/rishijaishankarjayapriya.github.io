@@ -37,7 +37,7 @@ var hero=document.querySelector('.hero')||document.querySelector('header')||docu
 var scene=document.createElement('section');scene.className='cine-scene';scene.setAttribute('aria-label','Cinematic journey from Chennai to Dubai');
 scene.innerHTML='<div class="cine-sticky">'
 +'<div class="cine-img" style="background-image:url(https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=2000&q=80)"></div>'
-+'<div class="cine-img" style="background-image:url(https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=2000&q=80)"></div>'
++'<div class="cine-img" style="background-image:url(https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=2000&q=80)"></div>'
 +'<div class="cine-img" style="background-image:url(https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=80)"></div>'
 +'<svg class="cine-route" viewBox="0 0 1000 600" preserveAspectRatio="none"><path id="cineArc" d="M120,470 Q500,60 880,300"/></svg>'
 +'<div class="cine-city" style="left:10%;top:72%"><b></b>CHENNAI \u00b7 MAA</div><div class="cine-city" style="right:8%;top:42%"><b></b>DUBAI \u00b7 DXB</div>'
